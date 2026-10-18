@@ -1,0 +1,146 @@
+{
+  "profile": "scc-sibling-call-allowances-v1",
+  "JSONBase": "exact inspected JSONLimits.balanced",
+  "JSONBaseLimits": {
+    "inputBytes": 33554432,
+    "maxDepth": 128,
+    "nodes": 1000000,
+    "objectMembers": 100000,
+    "arrayItems": 1000000,
+    "stringBytes": 8388608,
+    "aggregateTextBytes": 16777216,
+    "keyBytes": 65536,
+    "numberDigits": 4096,
+    "numberTokenBytes": 8192,
+    "absoluteExponent": 1000000,
+    "retainedBytes": 67108864,
+    "workUnits": 64000000,
+    "numericWorkUnits": 1000000,
+    "outputBytes": 33554432,
+    "sourceMapEntries": 1000000,
+    "issues": 128,
+    "diagnosticBytes": 262144,
+    "cancellationQuantum": 1024,
+    "schemaDocuments": 128,
+    "schemaBytes": 33554432,
+    "schemaNodes": 100000,
+    "referenceEdges": 200000,
+    "compileWorkUnits": 32000000,
+    "compiledPlanBytes": 33554432,
+    "evaluationWorkUnits": 16000000,
+    "evaluationFrames": 1024,
+    "annotationEntries": 100000,
+    "annotationBytes": 8388608,
+    "regexPatternBytes": 16384,
+    "aggregateRegexPatternBytes": 262144,
+    "regexProgramInstructions": 100000,
+    "regexCompileWorkUnits": 2000000,
+    "regexSearchWorkUnits": 500000,
+    "aggregateRegexWorkUnits": 2000000,
+    "regexRetainedBytes": 8388608,
+    "regexCaptureGroups": 512,
+    "chunkBytes": 262144,
+    "pendingEvents": 1,
+    "pendingValues": 1,
+    "totalInputBytes": 1073741824,
+    "totalRecords": 1000000,
+    "totalWorkUnits": 2147483648,
+    "operations": 1024,
+    "pointerBytes": 16384,
+    "pointerTokens": 128,
+    "patchWorkUnits": 16000000,
+    "totalScannedNodes": 16000000,
+    "maxReusableBufferBytes": 2097152
+  },
+  "profiles": [
+    {
+      "name": "parseOrCompose",
+      "JSONOverrides": {
+        "workUnits": 16000000,
+        "retainedBytes": 67108864,
+        "inputBytes": 8388608,
+        "numberTokenBytes": 4096,
+        "chunkBytes": 65536
+      },
+      "outerWorkAllowance": 16000000,
+      "nativeNumericAllowance": 1000000,
+      "nominalLiveReservationBytes": 67108864,
+      "publicRoute": "JSON.withComposition for actual supported operations; other actual public report call only when explicitly qualified"
+    },
+    {
+      "name": "valueInspection",
+      "JSONOverrides": {
+        "workUnits": 262144,
+        "numericWorkUnits": 4096,
+        "retainedBytes": 16777216
+      },
+      "outerWorkAllowance": 262144,
+      "nativeNumericAllowance": 4096,
+      "nominalLiveReservationBytes": 16777216,
+      "publicRoute": "actual public inspection/nodeWithReport where available"
+    },
+    {
+      "name": "schemaCompilation",
+      "JSONOverrides": {
+        "workUnits": 64000000,
+        "retainedBytes": 134217728
+      },
+      "outerWorkAllowance": 64000000,
+      "nativeNumericAllowance": 1000000,
+      "nominalLiveReservationBytes": 134217728,
+      "publicRoute": "JSONSchemaCompiler.compileWithReport raw JSON or admitted document overload"
+    },
+    {
+      "name": "schemaEvaluation",
+      "JSONOverrides": {
+        "workUnits": 8000000,
+        "evaluationWorkUnits": 8000000,
+        "retainedBytes": 67108864
+      },
+      "outerWorkAllowance": 8000000,
+      "nativeNumericAllowance": 1000000,
+      "nominalLiveReservationBytes": 67108864,
+      "publicRoute": "JSONSchemaValidator.validateWithReport(instance,against:)"
+    },
+    {
+      "name": "JSONWriting",
+      "JSONOverrides": {
+        "workUnits": 16000000,
+        "retainedBytes": 134217728,
+        "outputBytes": 67108864
+      },
+      "outerWorkAllowance": 16000000,
+      "nativeNumericAllowance": 1000000,
+      "nominalLiveReservationBytes": 134217728,
+      "publicRoute": "actual public writer report route if qualified; otherwise full allowance"
+    },
+    {
+      "name": "genericUnreportedJSONCall",
+      "JSONOverrides": {
+        "workUnits": 65536,
+        "numericWorkUnits": 4096,
+        "retainedBytes": 16777216
+      },
+      "outerWorkAllowance": 65536,
+      "nativeNumericAllowance": 4096,
+      "nominalLiveReservationBytes": 16777216,
+      "publicRoute": "actual selected public API; no report means full debit"
+    },
+    {
+      "name": "legacyNumericProjection",
+      "JSONOverrides": {
+        "workUnits": 4096,
+        "numericWorkUnits": 4096,
+        "retainedBytes": 8388608
+      },
+      "outerWorkAllowance": 8192,
+      "nativeNumericAllowance": 4096,
+      "nominalLiveReservationBytes": 8388608,
+      "publicRoute": "S12 actual numeric API; full conservative allowance on success/failure"
+    }
+  ],
+  "effectiveSizing": "Before issuance, clamp nominal outer cumulative allowances to actually available ancestors; clamp native work/subwork ceilings to corresponding allocated work allowance and native numeric ceiling to numeric escrow. Clamp native retainedBytes and nominal live reservation together to available live allowance. Local source/format/record/output ceilings additionally apply; validate all resulting native options. Legacy numeric requires full 8192 work and 4096 numeric allocation or fails before call. No automatic grow/retry after failure.",
+  "unknownAPICall": "genericUnreportedJSONCall only when actual finite API/retention bound qualified; otherwise unsupported required capability",
+  "completedInvalidSchemaVerdict": "validateWithReport returning isValid=false still has a successful eligible call report; settle actual once, then latch data rejection. A thrown call has no success report and consumes full allowance.",
+  "noRSSGuarantee": true
+}

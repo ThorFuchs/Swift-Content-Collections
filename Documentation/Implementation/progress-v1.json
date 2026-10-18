@@ -109,7 +109,9 @@
         "cc01-external",
         "cc01-portable",
         "cc01-private",
-        "cc02-private"
+        "cc02-private",
+        "cc03-core-private",
+        "cc03-storage-private"
       ],
       "reason": "CC01 implements all 95 Core declarations and common operational primitives; production owning gateways/integration and final exact-source qualification remain separate. See CC01-NOTES.md and return evidence."
     },
@@ -129,8 +131,13 @@
     },
     {
       "id": "T05",
-      "state": "notStarted",
-      "records": []
+      "state": "inProgress",
+      "records": [
+        "cc03-storage-build",
+        "cc03-storage-private",
+        "cc03-storage-external"
+      ],
+      "scope": "Private SCCV/value and budget/digest ownership only; all public services/physical/typed codecs/readers/store remain absent"
     },
     {
       "id": "T06",
@@ -218,6 +225,6 @@
       "records": []
     }
   ],
-  "currentTranche": "Documentation/Implementation/CC02-NOTES.md",
-  "latestTranche": "CC02: cleanup corrections and private T04 byte primitives; review before T05"
+  "currentTranche": "Documentation/Implementation/CC03-NOTES.md",
+  "latestTranche": "CC03: bounded T05 SCCV/public-JSON owner/raw Crypto slice; return for review before further work"
 }

@@ -190,6 +190,42 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
             return ContentBudgetAllowance(ledger: self, caps: caps)
         }
     }
+    /// Atomic ancestor sizing/admission for a private unreported call. This is
+    /// escrow plus live ownership only, never settlement by caller statistics.
+    package func admitUnreportedCall(work: UInt64, numeric: UInt64?, live: UInt64,
+                                    minimumWork: UInt64 = 1, minimumLive: UInt64 = 1) throws -> _ContentUnreportedCall {
+        try domain.health.withLock { health in
+            try check(&health)
+            guard work > 0, live > 0, minimumWork > 0, minimumWork <= work,
+                  minimumLive > 0, minimumLive <= live, Int(exactly: live) != nil,
+                  numeric == nil || numeric! > 0 else { throw health.observe(.invalidOperationalPolicy, phase: phase) }
+            let nodes = chain()
+            func available(_ metric: ContentBudgetMetric, live: Bool = false) -> UInt64 {
+                nodes.map { n in
+                    live ? n.caps[metric]! - n.live[metric, default: 0]
+                         : n.caps[metric]! - n.spent[metric, default: 0] - n.pending[metric, default: 0]
+                }.min()!
+            }
+            let effectiveWork = min(work, available(.workUnits))
+            let effectiveNumeric = numeric.map { min($0, available(.numericWorkUnits)) }
+            let effectiveLive = min(live, available(.retainedBytes, live: true))
+            for (metric, amount, minimum) in [(ContentBudgetMetric.workUnits, effectiveWork, minimumWork),
+                                               (.numericWorkUnits, effectiveNumeric ?? 1, 1),
+                                               (.retainedBytes, effectiveLive, minimumLive)] where amount < minimum {
+                throw reject(&health, metric: metric, limit: amount, attempted: minimum, overflow: false)
+            }
+            var caps: [ContentBudgetMetric: UInt64] = [.workUnits: effectiveWork]
+            if let effectiveNumeric { caps[.numericWorkUnits] = effectiveNumeric }
+            for n in nodes {
+                for (metric, amount) in caps { n.pending[metric, default: 0] += amount }
+                n.live[.retainedBytes, default: 0] += effectiveLive
+                n.peaks[.retainedBytes] = max(n.peaks[.retainedBytes, default: 0], n.live[.retainedBytes]!)
+            }
+            return _ContentUnreportedCall(work: effectiveWork, numeric: effectiveNumeric, live: effectiveLive,
+                allowance: ContentBudgetAllowance(ledger: self, caps: caps),
+                retention: ContentBudgetLease(ledger: self, metric: .retainedBytes, amount: effectiveLive))
+        }
+    }
     package func snapshot() -> ContentBudgetSnapshot {
         domain.health.withLock { health in
             ContentBudgetSnapshot(spent: node.spent, pending: node.pending, live: node.live, peaks: node.peaks,
@@ -359,6 +395,19 @@ package final class _ContentCleanupBudget: Sendable {
             main.finishCleanup(result, pendingNative: pendingNative, resource: resource)
             return result
         }
+    }
+}
+
+/// Only the ledger creates this admitted attempt. Owners may consume full escrow
+/// and release synchronous scratch; no arbitrary-report settlement route exists.
+package struct _ContentUnreportedCall: Sendable {
+    package let work: UInt64
+    package let numeric: UInt64?
+    package let live: UInt64
+    package let allowance: ContentBudgetAllowance
+    package let retention: ContentBudgetLease
+    fileprivate init(work: UInt64, numeric: UInt64?, live: UInt64, allowance: ContentBudgetAllowance, retention: ContentBudgetLease) {
+        self.work = work; self.numeric = numeric; self.live = live; self.allowance = allowance; self.retention = retention
     }
 }
 

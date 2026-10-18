@@ -5870,9 +5870,17 @@
         "T14",
         "T15"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null
+      "state": "inProgress",
+      "checks": [
+        "cc03-storage-private"
+      ],
+      "blocker": "CC03 SCCV/owner Mac debug scope only; full inherited services/production typed issuers and other required lanes remain unqualified.",
+      "assertions": [
+        "CC03_002_allHistoricalAndSupplementalExactFramesAndRawHashes",
+        "CC03_003_allHostileInputsHavePreciseSafeRefusals",
+        "CC03_004_exhaustiveStrictPrefixesNeverExposePartialValue",
+        "CC03_005_localCapsExactOneOverAndZero"
+      ]
     },
     {
       "key": "S06-S08:requirement:S08-R010",
@@ -5886,9 +5894,17 @@
         "T14",
         "T15"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null
+      "state": "inProgress",
+      "checks": [
+        "cc03-storage-private"
+      ],
+      "blocker": "CC03 SCCV/owner Mac debug scope only; full inherited services/production typed issuers and other required lanes remain unqualified.",
+      "assertions": [
+        "CC03_001_actualPublicFiniteAPIAnd49ValueBase",
+        "CC03_002_allHistoricalAndSupplementalExactFramesAndRawHashes",
+        "CC03_010_actualJSONFailureAndNoncanonicalValidationFullDebit",
+        "CC03_016_numericCapsAndStructuredOverflow"
+      ]
     },
     {
       "key": "S06-S08:requirement:S08-R011",
@@ -5904,13 +5920,17 @@
       ],
       "state": "inProgress",
       "checks": [
-        "cc02-digest-driver"
+        "cc02-digest-driver",
+        "cc03-storage-private"
       ],
-      "blocker": "Private raw/SCCD primitive qualified only on recorded Mac debug tuple. Production typed artifact codecs, acceptance and owner budget mapping remain T05/T14/T15; no trust elevation.",
+      "blocker": "CC03 SCCV/owner Mac debug scope only; full inherited services/production typed issuers and other required lanes remain unqualified.",
       "assertions": [
         "CC02-N01..N10",
         "CC02-P_*",
-        "CC02-V_*"
+        "CC02-V_*",
+        "CC03_002_allHistoricalAndSupplementalExactFramesAndRawHashes",
+        "CC03_013_cryptoSuccessDenialFailureAndResultCancellationActualSnapshots",
+        "CC03_017_multichunkOwnerHashAndSecondChunkCancellation"
       ]
     },
     {
@@ -14432,12 +14452,14 @@
       "state": "inProgress",
       "checks": [
         "cc01-private",
-        "cc02-private"
+        "cc02-private",
+        "cc03-storage-private"
       ],
-      "blocker": "Full inherited owner context remains unqualified; listed assertions cover only local Core expectations.",
+      "blocker": "CC03 SCCV/owner Mac debug scope only; full inherited services/production typed issuers and other required lanes remain unqualified.",
       "assertions": [
         "BUD_012_firstCauseAndBoundedSecondaries",
-        "CC02_CLEANUP_001_explicitTimeoutPreservesDispositionAndFirstCause"
+        "CC02_CLEANUP_001_explicitTimeoutPreservesDispositionAndFirstCause",
+        "CC03_014_cancelEntryWorkSiblingCryptoAndResultFirstCause"
       ]
     },
     {
@@ -14454,12 +14476,16 @@
       ],
       "state": "inProgress",
       "checks": [
-        "cc01-private"
+        "cc01-private",
+        "cc03-storage-private"
       ],
-      "blocker": "Full inherited owner context remains unqualified; listed assertions cover only local Core expectations.",
+      "blocker": "CC03 SCCV/owner Mac debug scope only; full inherited services/production typed issuers and other required lanes remain unqualified.",
       "assertions": [
         "BUD_011_failedCallDebitsFullEscrow",
-        "CC01_016_actualAccessCauseAndInvalidUTF8HaveSafeProjection"
+        "CC01_016_actualAccessCauseAndInvalidUTF8HaveSafeProjection",
+        "CC03_003_allHostileInputsHavePreciseSafeRefusals",
+        "CC03_010_actualJSONFailureAndNoncanonicalValidationFullDebit",
+        "CC03_015_actualSiblingSeesTaskCancellationAndFullFailureDebit"
       ]
     },
     {
@@ -14597,9 +14623,10 @@
       ],
       "state": "inProgress",
       "checks": [
-        "cc01-private"
+        "cc01-private",
+        "cc03-storage-private"
       ],
-      "blocker": "Full inherited owner context remains unqualified; listed assertions cover only local Core expectations.",
+      "blocker": "CC03 SCCV/owner Mac debug scope only; full inherited services/production typed issuers and other required lanes remain unqualified.",
       "assertions": [
         "BUD_001_zeroDeniesConsumptionAndReservation",
         "BUD_003_childFailureLatchesSharedOperation",
@@ -14607,7 +14634,10 @@
         "BUD_005_concurrentAdmissionLinearizes",
         "BUD_017_metricKindsAreNotInterchangeable",
         "BUD_018_concurrentLiveReservationsAreAtomic",
-        "CC01_007_exactAncestorSpentPendingAndScopeFailure"
+        "CC01_007_exactAncestorSpentPendingAndScopeFailure",
+        "CC03_007_actualSharedSiblingRootAndFullDebitSchedule",
+        "CC03_008_atomicAncestorClampPendingAndIdempotentFullConsume",
+        "CC03_009_concurrentAdmissionClampsCompleteAncestorTuple"
       ]
     },
     {
@@ -14624,16 +14654,21 @@
       ],
       "state": "inProgress",
       "checks": [
-        "cc01-private"
+        "cc01-private",
+        "cc03-storage-private"
       ],
-      "blocker": "Full inherited owner context remains unqualified; listed assertions cover only local Core expectations.",
+      "blocker": "CC03 SCCV/owner Mac debug scope only; full inherited services/production typed issuers and other required lanes remain unqualified.",
       "assertions": [
         "BUD_001_zeroDeniesConsumptionAndReservation",
         "BUD_002_exactCapAndOverflowAreAtomic",
         "BUD_016_policiesRequireCompleteFiniteCaps",
+        "CC01_017_targetIntWidthIsCheckedBeforeMutation",
+        "CC03_005_localCapsExactOneOverAndZero",
+        "CC03_006_widthOverflowAndImpossibleClaimsDoNotAllocateFromWire",
+        "CC03_011_exactWorkNumericLiveAndPrecallDenial",
+        "CC03_016_numericCapsAndStructuredOverflow",
         "testPUB_005_invalidPolicyIsTypedConfigurationFailure",
-        "testPUB_006_zeroAndCapacityWidths",
-        "CC01_017_targetIntWidthIsCheckedBeforeMutation"
+        "testPUB_006_zeroAndCapacityWidths"
       ]
     },
     {
@@ -14650,11 +14685,15 @@
       ],
       "state": "inProgress",
       "checks": [
-        "cc01-private"
+        "cc01-private",
+        "cc03-storage-private"
       ],
-      "blocker": "Full inherited owner context remains unqualified; listed assertions cover only local Core expectations.",
+      "blocker": "CC03 SCCV/owner Mac debug scope only; full inherited services/production typed issuers and other required lanes remain unqualified.",
       "assertions": [
-        "CC01_007_exactAncestorSpentPendingAndScopeFailure"
+        "CC01_007_exactAncestorSpentPendingAndScopeFailure",
+        "CC03_007_actualSharedSiblingRootAndFullDebitSchedule",
+        "CC03_008_atomicAncestorClampPendingAndIdempotentFullConsume",
+        "CC03_010_actualJSONFailureAndNoncanonicalValidationFullDebit"
       ]
     },
     {
@@ -14671,14 +14710,16 @@
       ],
       "state": "inProgress",
       "checks": [
-        "cc01-private"
+        "cc01-private",
+        "cc03-storage-private"
       ],
-      "blocker": "Full inherited owner context remains unqualified; listed assertions cover only local Core expectations.",
+      "blocker": "CC03 SCCV/owner Mac debug scope only; full inherited services/production typed issuers and other required lanes remain unqualified.",
       "assertions": [
         "BUD_006_leasesRetainAncestorsAndReleaseIdempotently",
         "BUD_018_concurrentLiveReservationsAreAtomic",
         "CC01_001_residentProductsStrictUTF8LengthAndSharedLifetime",
-        "CC01_002_pagesKeepOriginalPositionsAndTokenBinding"
+        "CC01_002_pagesKeepOriginalPositionsAndTokenBinding",
+        "CC03_012_outputBundlesRetainLeaseAfterCloseAndAliases"
       ]
     },
     {
@@ -14695,15 +14736,21 @@
       ],
       "state": "inProgress",
       "checks": [
-        "cc01-private"
+        "cc01-private",
+        "cc03-storage-private"
       ],
-      "blocker": "Full inherited owner context remains unqualified; listed assertions cover only local Core expectations.",
+      "blocker": "CC03 SCCV/owner Mac debug scope only; full inherited services/production typed issuers and other required lanes remain unqualified.",
       "assertions": [
         "BUD_007_pendingEscrowCountsAcrossSiblings",
         "BUD_008_multiMetricEscrowFailureIsAtomic",
         "BUD_017_metricKindsAreNotInterchangeable",
         "CC01_007_exactAncestorSpentPendingAndScopeFailure",
-        "CC01_009_concurrentEscrowAdmissionCannotOverbook"
+        "CC01_009_concurrentEscrowAdmissionCannotOverbook",
+        "CC03_007_actualSharedSiblingRootAndFullDebitSchedule",
+        "CC03_008_atomicAncestorClampPendingAndIdempotentFullConsume",
+        "CC03_009_concurrentAdmissionClampsCompleteAncestorTuple",
+        "CC03_011_exactWorkNumericLiveAndPrecallDenial",
+        "CC03_013_cryptoSuccessDenialFailureAndResultCancellationActualSnapshots"
       ]
     },
     {
@@ -14742,15 +14789,22 @@
       ],
       "state": "inProgress",
       "checks": [
-        "cc01-private"
+        "cc01-private",
+        "cc03-storage-private"
       ],
-      "blocker": "Full inherited owner context remains unqualified; listed assertions cover only local Core expectations.",
+      "blocker": "CC03 SCCV/owner Mac debug scope only; full inherited services/production typed issuers and other required lanes remain unqualified.",
       "assertions": [
         "BUD_009_droppedAllowanceConsumesFullAmount",
         "BUD_011_failedCallDebitsFullEscrow",
         "BUD_019_actualResourceReportFailureKeepsStructuredCauseAndFullDebit",
         "CC01_008_actualReportMappingAndRejectedProvenanceChallenges",
-        "CC01_020_actualSiblingCancellationConsumesFullEscrow"
+        "CC01_020_actualSiblingCancellationConsumesFullEscrow",
+        "CC03_007_actualSharedSiblingRootAndFullDebitSchedule",
+        "CC03_008_atomicAncestorClampPendingAndIdempotentFullConsume",
+        "CC03_010_actualJSONFailureAndNoncanonicalValidationFullDebit",
+        "CC03_013_cryptoSuccessDenialFailureAndResultCancellationActualSnapshots",
+        "CC03_015_actualSiblingSeesTaskCancellationAndFullFailureDebit",
+        "CC03_017_multichunkOwnerHashAndSecondChunkCancellation"
       ]
     },
     {
@@ -14884,13 +14938,18 @@
       ],
       "state": "inProgress",
       "checks": [
-        "cc01-private"
+        "cc01-private",
+        "cc03-storage-private"
       ],
-      "blocker": "Full inherited owner context remains unqualified; listed assertions cover only local Core expectations.",
+      "blocker": "CC03 SCCV/owner Mac debug scope only; full inherited services/production typed issuers and other required lanes remain unqualified.",
       "assertions": [
         "BUD_019_actualResourceReportFailureKeepsStructuredCauseAndFullDebit",
         "CC01_019_budgetFailureProjectionPreservesOverflowWithoutNativeText",
-        "CC01_020_actualSiblingCancellationConsumesFullEscrow"
+        "CC01_020_actualSiblingCancellationConsumesFullEscrow",
+        "CC03_010_actualJSONFailureAndNoncanonicalValidationFullDebit",
+        "CC03_014_cancelEntryWorkSiblingCryptoAndResultFirstCause",
+        "CC03_015_actualSiblingSeesTaskCancellationAndFullFailureDebit",
+        "CC03_016_numericCapsAndStructuredOverflow"
       ]
     },
     {
@@ -15113,13 +15172,15 @@
       "state": "inProgress",
       "checks": [
         "cc01-private",
-        "cc02-private"
+        "cc02-private",
+        "cc03-storage-private"
       ],
-      "blocker": "Full inherited owner context remains unqualified; listed assertions cover only local Core expectations.",
+      "blocker": "CC03 SCCV/owner Mac debug scope only; full inherited services/production typed issuers and other required lanes remain unqualified.",
       "assertions": [
         "BUD_014_expiredInheritedDeadlineDoesNotRenew",
         "CC01_010_monotonicDeadlineControlAndCleanupAfterFailure",
-        "CC02_CLEANUP_002_finalizationDeadlineBeforeExactAfterWithoutCheckpoint"
+        "CC02_CLEANUP_002_finalizationDeadlineBeforeExactAfterWithoutCheckpoint",
+        "CC03_014_cancelEntryWorkSiblingCryptoAndResultFirstCause"
       ]
     },
     {
@@ -15137,13 +15198,16 @@
       "state": "inProgress",
       "checks": [
         "cc01-private",
-        "cc02-private"
+        "cc02-private",
+        "cc03-storage-private"
       ],
-      "blocker": "Full inherited owner context remains unqualified; listed assertions cover only local Core expectations.",
+      "blocker": "CC03 SCCV/owner Mac debug scope only; full inherited services/production typed issuers and other required lanes remain unqualified.",
       "assertions": [
         "BUD_003_childFailureLatchesSharedOperation",
         "BUD_015_cancellationCheckpointLatchesCause",
-        "CC02_CLEANUP_003_finishWinsAtActualAdmissionGate"
+        "CC02_CLEANUP_003_finishWinsAtActualAdmissionGate",
+        "CC03_014_cancelEntryWorkSiblingCryptoAndResultFirstCause",
+        "CC03_015_actualSiblingSeesTaskCancellationAndFullFailureDebit"
       ]
     },
     {
@@ -15239,15 +15303,18 @@
       "state": "inProgress",
       "checks": [
         "cc01-private",
-        "cc02-private"
+        "cc02-private",
+        "cc03-storage-private"
       ],
-      "blocker": "Full inherited owner context remains unqualified; listed assertions cover only local Core expectations.",
+      "blocker": "CC03 SCCV/owner Mac debug scope only; full inherited services/production typed issuers and other required lanes remain unqualified.",
       "assertions": [
         "BUD_009_droppedAllowanceConsumesFullAmount",
         "CC01_001_residentProductsStrictUTF8LengthAndSharedLifetime",
         "CC01_011_cleanupDeadlineQuarantineProjectionAndFirstFailure",
         "CC02_CLEANUP_004_admissionWinsLeaseSurvivesAndReleaseIsIdempotent",
-        "CC02_CLEANUP_005_failureAndOwnerPendingNativeAreSeparateFacts"
+        "CC02_CLEANUP_005_failureAndOwnerPendingNativeAreSeparateFacts",
+        "CC03_012_outputBundlesRetainLeaseAfterCloseAndAliases",
+        "CC03_013_cryptoSuccessDenialFailureAndResultCancellationActualSnapshots"
       ]
     },
     {

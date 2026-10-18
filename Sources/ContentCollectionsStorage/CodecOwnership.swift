@@ -1,0 +1,205 @@
+import ContentCollectionsCore
+import JSON
+import _ContentDigestSupport
+
+/// Private logical bounds. Zero denies usage, except a positive depth/quantum is
+/// required. These are not public defaults or allocator/RSS promises.
+package struct _SCCVLimits: Sendable {
+    package var wireBytes: UInt64 = 262144
+    package var nodes: UInt64 = 4096
+    package var items: UInt64 = 4096
+    package var stringBytes: UInt64 = 262144
+    package var keyBytes: UInt64 = 65536
+    package var textBytes: UInt64 = 262144
+    package var depth: UInt64 = 64
+    package var numberTokenBytes: UInt64 = 8192
+    package var numberDigits: UInt64 = 4096
+    package var absoluteExponent: UInt64 = 1000000
+    package var quantum: UInt64 = 1024
+    package init() {}
+}
+package enum _SCCVJSONCall: String { case admission, numberParse, numberRender, objectBuild }
+package enum _SCCVEvent: Equatable {
+    case entry, work, jsonAdmitted(_SCCVJSONCall), jsonEntered(_SCCVJSONCall), jsonReturned(_SCCVJSONCall)
+    case cryptoAdmitted, cryptoBegin, cryptoBytes, cryptoFinalize, cryptoResult
+}
+
+/// Trusted owning callers MUST retain the bundle for the lifetime of every
+/// extracted copyable JSON/byte alias. Swift's copyable carriers cannot enforce
+/// that protocol. No public value/handle or accepted artifact is returned here.
+package final class _SCCVBytes {
+    package let bytes: [UInt8]
+    fileprivate let region: ContentBudgetLease
+    init(_ bytes: [UInt8], region: ContentBudgetLease) { self.bytes = bytes; self.region = region }
+}
+package final class _SCCVDecoded {
+    package let value: JSON
+    private let region: ContentBudgetLease
+    init(_ value: JSON, region: ContentBudgetLease) { self.value = value; self.region = region }
+}
+package final class _SCCVBlob {
+    package let id: ContentBlobID
+    private let region: ContentBudgetLease
+    init(_ id: ContentBlobID, region: ContentBudgetLease) { self.id = id; self.region = region }
+}
+package struct _SCCVEncoded {
+    package let wire: _SCCVBytes
+    package let blob: _SCCVBlob
+}
+
+/// One owner-issued operation/ancestor tree, no reset or fresh-root retries.
+package final class _SCCVCodec {
+    package static let profile = "sccv-owner-logical-v1"
+    package static let cryptoProfile = "scc-crypto-raw-owner-v1"
+    let budget: _ContentBudgetLedger
+    let limits: _SCCVLimits
+    let regionBytes: UInt64
+    private var quantumWork: UInt64 = 0
+    #if DEBUG
+    package var _probe: ((_SCCVEvent) -> Void)?
+    package private(set) var _lastNativeLimits: JSONLimits?
+    package private(set) var _lastCryptoChunkBytes: UInt64?
+    #endif
+    package init(budget: _ContentBudgetLedger, limits: _SCCVLimits = .init()) throws {
+        self.budget = budget; self.limits = limits
+        let values = [limits.wireBytes, limits.nodes, limits.items, limits.stringBytes, limits.keyBytes, limits.textBytes,
+                      limits.depth, limits.numberTokenBytes, limits.numberDigits, limits.absoluteExponent]
+        guard values.allSatisfy({ $0 < UInt64(Int.max) }), limits.depth > 0, limits.depth <= 128,
+              (1...1024).contains(limits.quantum), limits.absoluteExponent <= 1000000 else {
+            throw budget.observe(.invalidProfileConfiguration, phase: .admission)
+        }
+        // v1 conservative logical region covers geometric output growth, borrowed
+        // frame-to-String overlap, numeric lexeme/coefficient/render buffers,
+        // containers, exact-key index/member metadata and bounded recursion frames.
+        var size: UInt64 = 65536
+        for (count, weight) in [(limits.wireBytes, UInt64(8)), (limits.nodes, 512), (limits.depth, 128)] {
+            let (bytes, o1) = count.multipliedReportingOverflow(by: weight)
+            let (next, o2) = size.addingReportingOverflow(bytes)
+            guard !o1 && !o2 else { throw budget.observe(.counterOverflow, phase: .admission,
+                resource: .init(metric: .retainedBytes, limit: UInt64(Int.max), attempted: nil, overflow: true)) }
+            guard next < UInt64(Int.max) else { throw budget.observe(.limitExceeded, phase: .admission,
+                resource: .init(metric: .retainedBytes, limit: UInt64(Int.max) - 1, attempted: next, overflow: false)) }
+            size = next
+        }
+        regionBytes = size
+    }
+    func event(_ value: _SCCVEvent, after: Bool = true) throws {
+        try budget.checkCancellation()
+        #if DEBUG
+        _probe?(value) // No ledger lock is held over an owner/test callback.
+        #endif
+        if after { try budget.checkCancellation() }
+    }
+    func work(_ units: UInt64 = 1) throws {
+        precondition(units <= 1024) // All owned loops pass a byte/node or bounded chunk.
+        try budget.charge(.workUnits, amount: units)
+        quantumWork += units
+        if quantumWork >= limits.quantum { quantumWork = 0; try event(.work) }
+    }
+    func fail(_ code: ContentFailureCode = .artifactEncodingInvalid) -> ContentFailure { budget.observe(code, phase: .decoding) }
+    func cap(_ amount: UInt64, _ maximum: UInt64, _ metric: ContentBudgetMetric = .outputBytes) throws {
+        guard amount <= maximum else { throw budget.observe(.limitExceeded, phase: .decoding,
+            resource: .init(metric: metric, limit: maximum, attempted: amount, overflow: false)) }
+    }
+    func adding(_ a: UInt64, _ b: UInt64) throws -> UInt64 {
+        let (result, overflow) = a.addingReportingOverflow(b)
+        guard !overflow else { throw budget.observe(.counterOverflow, phase: .decoding,
+            resource: .init(metric: .workUnits, limit: UInt64.max, attempted: nil, overflow: true)) }
+        return result
+    }
+    func map(_ error: Error) -> ContentFailure {
+        if let failure = error as? ContentFailure { return failure }
+        if error is CancellationError { return fail(.cancelled) }
+        if let json = error as? JSONFailure {
+            switch json.category {
+            case .resource: return budget.observe(json.code == .counterOverflow ? .counterOverflow : .limitExceeded,
+                phase: .decoding, resource: json.resource.map { .init(json: $0) })
+            case .configuration: return fail(.invalidProfileConfiguration)
+            case .syntax: return fail()
+            default: return fail(.upstreamFailure)
+            }
+        }
+        if let digest = error as? SCCDigestFailure {
+            switch digest {
+            case .invalidPolicy: return fail(.invalidProfileConfiguration)
+            case .capacity: return fail(.limitExceeded)
+            case .overflow: return fail(.counterOverflow)
+            case .cancelled: return fail(.cancelled)
+            case .state, .lengthMismatch, .partCount: return fail(.accountingFailure)
+            }
+        }
+        return fail(.upstreamFailure)
+    }
+    func json<T>(_ call: _SCCVJSONCall, _ body: (JSONLimits) throws -> T) throws -> T {
+        try budget.charge(.operations, amount: 1)
+        let attempt = try budget.admitUnreportedCall(work: 65536, numeric: 4096, live: min(16777216, regionBytes))
+        defer { attempt.allowance.consumeRemaining(); attempt.retention.release() }
+        do {
+            var native = JSONLimits.balanced // exact selected 49-value base
+            native[.workUnits] = attempt.work; native[.numericWorkUnits] = attempt.numeric!
+            native[.retainedBytes] = attempt.live; native[.maxDepth] = min(limits.depth, budget.snapshot().caps[.valueDepth]!)
+            native[.nodes] = limits.nodes; native[.arrayItems] = limits.items; native[.objectMembers] = limits.items
+            native[.inputBytes] = limits.wireBytes; native[.outputBytes] = limits.wireBytes
+            native[.keyBytes] = min(limits.keyBytes, budget.snapshot().caps[.persistedJSONKeyBytes]!)
+            native[.stringBytes] = limits.stringBytes; native[.aggregateTextBytes] = limits.textBytes
+            native[.numberTokenBytes] = limits.numberTokenBytes; native[.numberDigits] = limits.numberDigits
+            native[.absoluteExponent] = limits.absoluteExponent; native[.cancellationQuantum] = min(limits.quantum, 1024)
+            try native.validate()
+            #if DEBUG
+            _lastNativeLimits = native // One fixed 49-value instrumentation slot.
+            #endif
+            try event(.jsonAdmitted(call))
+            // No owner recheck after this DEBUG hook: a Task cancellation here
+            // reaches the actual sibling's own checkpoint, then owner mapping.
+            try event(.jsonEntered(call), after: false)
+            let result = try body(native)
+            try event(.jsonReturned(call))
+            // The outer pre-reserved region already covers returned native data;
+            // only synchronous scratch is released, never a reported peak/refund.
+            return result
+        } catch { throw map(error) }
+    }
+    func admit(_ value: JSON) throws -> JSON {
+        try json(.admission) { options in try JSON.withComposition(limits: options) { scope in try scope.admitTrusted(value) }.result }
+    }
+    package func rawBlob(_ input: _SCCVBytes) throws -> _SCCVBlob {
+        try event(.entry)
+        let count = UInt64(input.bytes.count)
+        try cap(count, limits.wireBytes)
+        let cost = try adding(256, try adding(count, 1023) / 1024 * 128)
+        try budget.charge(.operations, amount: 1)
+        let call = try budget.admitUnreportedCall(work: cost, numeric: nil, live: 5152, minimumWork: cost, minimumLive: 5152)
+        var digest: SCCDigest?
+        defer {
+            digest = nil // Destroy context AND captured input before releasing ownership.
+            call.allowance.consumeRemaining(); call.retention.release()
+        }
+        do {
+            try event(.cryptoAdmitted)
+            let resultLease = try budget.reserve(.retainedBytes, amount: 64)
+            var transferred = false
+            defer { if !transferred { resultLease.release() } }
+            digest = try SCCDigest(rawByteCount: count, limits: .init(frameBytes: limits.wireBytes, parts: 0, labelBytes: 0, chunkBytes: 1024), boundary: { [input, self] boundary in
+                withExtendedLifetime(input) {}
+                switch boundary {
+                case .begin: try event(.cryptoBegin)
+                case .bytes(let bytes):
+                    #if DEBUG
+                    _lastCryptoChunkBytes = bytes
+                    #endif
+                    try work(bytes); try event(.cryptoBytes)
+                case .finalize: try event(.cryptoFinalize)
+                case .result: try event(.cryptoResult)
+                }
+            })
+            for start in stride(from: 0, to: input.bytes.count, by: 1024) {
+                try digest!.update(input.bytes[start..<min(start + 1024, input.bytes.count)])
+            }
+            let bytes = try digest!.finalize()
+            let id = try ContentBlobID(verifiedBytes: bytes)
+            try budget.checkCancellation()
+            transferred = true
+            return _SCCVBlob(id, region: resultLease)
+        } catch { throw map(error) }
+    }
+}
