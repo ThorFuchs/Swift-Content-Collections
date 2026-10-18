@@ -208,5 +208,167 @@
     "member": "spent",
     "reason": "cannot assign",
     "positiveControl": "checkBudgetPort and positive-after-negatives"
+  },
+  "ContentRevisionID": {
+    "type": "ContentRevisionID",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentDescriptorID": {
+    "type": "ContentDescriptorID",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentCollection": {
+    "type": "ContentCollection",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentEntry": {
+    "type": "ContentEntry",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentField": {
+    "type": "ContentField",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentSemanticFacets": {
+    "type": "ContentSemanticFacets",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentView": {
+    "type": "ContentView",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentRepresentation": {
+    "type": "ContentRepresentation",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentResourceReference": {
+    "type": "ContentResourceReference",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentBudgetFailure": {
+    "type": "ContentBudgetFailure",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentSchemaIdentity": {
+    "type": "ContentSchemaIdentity",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentDescriptorOrigin": {
+    "type": "ContentDescriptorOrigin",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentResourceRevision": {
+    "type": "ContentResourceRevision",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentTemporalFacet": {
+    "type": "ContentTemporalFacet",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentURLFacet": {
+    "type": "ContentURLFacet",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentBodyAssociation": {
+    "type": "ContentBodyAssociation",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentResourceAssociation": {
+    "type": "ContentResourceAssociation",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentViewEntryReference": {
+    "type": "ContentViewEntryReference",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentViewItem": {
+    "type": "ContentViewItem",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentStoreID": {
+    "type": "ContentStoreID",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentBuildID": {
+    "type": "ContentBuildID",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentActivationRequestID": {
+    "type": "ContentActivationRequestID",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentBlobID": {
+    "type": "ContentBlobID",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentFailure": {
+    "type": "ContentFailure",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentOperationDisposition": {
+    "type": "ContentOperationDisposition",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentDiagnostic": {
+    "type": "ContentDiagnostic",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "snapshot-init": {
+    "type": "ContentBudgetSnapshot",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
   }
 }

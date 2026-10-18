@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Regression checks for authored audit boundaries and the actual private harness."""
-import hashlib,json,tempfile,unittest
+import hashlib,json,tempfile,unittest,re
 from pathlib import Path
 from audit_scaffold import ROOT,authored_symlinks
 
@@ -33,5 +33,17 @@ class CoreScaffoldChecks(unittest.TestCase):
    folder=ROOT/('Tests' if target['type']=='test' else 'Sources')/target['name']
    for document in ['IMPLEMENTATION.md','README.md']:
     if (folder/document).is_file():self.assertIn(document,target['exclude'])
+ def test_CC01_AUD_004_complete_core_ownership_and_authority(self):
+  canonical=json.loads((ROOT/'Documentation/Implementation/api-ownership.json').read_text())['types']
+  expected={r['type'] for r in canonical if r['owner']=='ContentCollectionsCore'}
+  status=json.loads((ROOT/'Documentation/Implementation/core-api-status-v1.json').read_text())
+  self.assertEqual(len(expected),95);self.assertEqual({r['type'] for r in status['types']},expected)
+  self.assertEqual(len(status['priorPendingNames']),31)
+  for row in status['types']:
+   self.assertRegex((ROOT/row['source']).read_text(),r'public (?:struct|enum|final class|protocol) '+re.escape(row['type'])+r'\b')
+  authority=json.loads((ROOT/'Documentation/Implementation/core-authority-status-v1.json').read_text())['rows']
+  self.assertEqual({r['type'] for r in authority},expected)
+  for row in authority:
+   if row['access'].startswith(('package/','internal','private')):self.assertTrue(row['negativeFixtures'],row['type'])
 
 if __name__=='__main__':unittest.main(verbosity=2)

@@ -54,13 +54,16 @@ private enum CC01 {
             expectedActive: .init(storeID: store(), scopeID: scope, selectionEpoch: 0, generationID: nil, authorityRevision: revision),
             engineProfiles: profiles, durabilityProfile: .init(kind: .processResident, backendProfileRevision: revision), targets: [], removedCollections: [], views: [],
             productCatalog: revision, sourceEvidence: revision, stageEvidence: revision, dependencyLedger: revision,
-            authorityTransition: revision, acceptancePolicy: revision, artifacts: [], budget: budget)
+            authorityTransition: revision, acceptancePolicy: revision, artifacts: [],
+            retention: budget.reserve(.retainedBytes,amount: 4096),lifetime: .init(onRelease: {}),budget: budget)
     }
 }
 
 @Suite struct CC01CoreContracts {
     @Test func CC01_001_residentProductsStrictUTF8LengthAndSharedLifetime() throws {
         let ledger = try CC01.ledger(), resource = try CC01.resource(), releases = Mutex(0)
+        do { _ = try PreparedContentResource(verified: resource,bytes: [1,2,3],limit: 0,lifetime: .init(onRelease: {}),budget: ledger); Issue.record("zero cap accepted") }
+        catch let failure as ContentFailure { #expect(failure.code == .readLimitExceeded) }
         var retained: PreparedContentResource?
         do {
             let product = try PreparedContentResource(verified: resource, bytes: [1,2,3], limit: 3,
@@ -144,9 +147,11 @@ private enum CC01 {
         let report = try ContentExposureReport(storeID: CC01.store(), generationID: CC01.gen(), planRevision: revision, policyRevision: revision,
             bindings: [.init(name: "omitted",outcome: .omittedMissing,selectedAddresses: [],pageInfo: nil),.init(name: "item",outcome: .present,selectedAddresses: [value.address],pageInfo: nil)],
             counters: [:],limitations: [.logicalAccountingOnly],limits: limits,budget: ledger)
-        let exposure = try PreparedContentExposure(bindings: [binding],verifiedReport: report,limits: limits,lifetime: .init(onRelease: {}),budget: ledger)
+        let exposure = try PreparedContentExposure(bindings: [binding],verifiedReport: report,limits: limits,
+            retention: ledger.reserve(.retainedBytes,amount: 4096),lifetime: .init(onRelease: {}),budget: ledger)
         #expect(exposure.bindings.count == 1); #expect(exposure.report.bindings.count == 2)
-        #expect(throws: ContentFailure.self) { try PreparedContentExposure(bindings: [],verifiedReport: report,limits: limits,lifetime: .init(onRelease: {}),budget: ledger) }
+        #expect(throws: ContentFailure.self) { try PreparedContentExposure(bindings: [],verifiedReport: report,limits: limits,
+            retention: ledger.reserve(.retainedBytes,amount: 4096),lifetime: .init(onRelease: {}),budget: ledger) }
         let pageInfo = try ContentExposurePageInfo(binding: CC01.binding(),positions: [],continuation: nil,population: 0,limit: 0,budget: ledger)
         #expect(!pageInfo.hasMore); #expect(pageInfo.positions.isEmpty)
     }
@@ -211,6 +216,11 @@ private enum CC01 {
         #expect(escrow.snapshot().pending[.workUnits] == 40)
         #expect(throws: ContentFailure.self) { try escrow.beginAllowance([.workUnits: 1]) }
         a.close(); b.close(); #expect(escrow.snapshot().spent[.workUnits] == 100)
+        let rejected = try CC01.ledger([.workUnits: 100]); try rejected.charge(.workUnits,amount: 60)
+        let pending = try rejected.beginAllowance([.workUnits: 20])
+        #expect(throws: ContentFailure.self) { try rejected.beginAllowance([.workUnits: 21]) }
+        #expect(rejected.snapshot().pending[.workUnits] == 20); #expect(rejected.snapshot().spent[.workUnits] == 60)
+        pending.close()
     }
     @Test func CC01_008_actualReportMappingAndRejectedProvenanceChallenges() throws {
         let bytes = Array("123456789012345678901234567890".utf8)
@@ -301,11 +311,17 @@ private enum CC01 {
         #expect(throws: ContentFailure.self) { try ContentCapabilityEvidence(profile: "p",revision: revision,level: .runtimeQualified,target: "mac",buildRevision: build,pinSetDigest: revision,checkEvidenceDigest: nil) }
         let evidence = try ContentCapabilityEvidence(profile: "p",revision: revision,level: .runtimeQualified,target: "mac",buildRevision: build,pinSetDigest: revision,checkEvidenceDigest: revision)
         let request = try ContentCapabilityRequirement(profile: "p",revision: revision,target: "mac",required: true,guarantee: .logicalBounds)
-        #expect(throws: ContentFailure.self) { try _contentAdmitCapabilities([request],verified: [],budget: CC01.ledger()) }
-        try _contentAdmitCapabilities([request],verified: [.init(hostVerified: evidence,guarantees: [.logicalBounds])],budget: CC01.ledger())
+        let inspected = try ContentCapabilityEvidence(profile: "p",revision: revision,level: .sourceInspected,target: "mac",buildRevision: build,pinSetDigest: revision,checkEvidenceDigest: nil)
+        #expect(throws: ContentFailure.self) { try _contentAdmitCapabilities([request],verified: [.init(hostVerified: inspected,guarantees: [.logicalBounds])],buildRevision: build,pinSetDigest: revision,budget: CC01.ledger()) }
+        #expect(throws: ContentFailure.self) { try _contentAdmitCapabilities([request],verified: [],buildRevision: build,pinSetDigest: revision,budget: CC01.ledger()) }
+        try _contentAdmitCapabilities([request],verified: [.init(hostVerified: evidence,guarantees: [.logicalBounds])],buildRevision: build,pinSetDigest: revision,budget: CC01.ledger())
+        #expect(throws: ContentFailure.self) { try _contentAdmitCapabilities([request],verified: [.init(hostVerified: evidence,guarantees: [.logicalBounds])],
+            buildRevision: Array(repeating: 3,count: 20),pinSetDigest: revision,budget: CC01.ledger()) }
+        #expect(throws: ContentFailure.self) { try _contentAdmitCapabilities([request],verified: [.init(hostVerified: evidence,guarantees: [.logicalBounds])],
+            buildRevision: build,pinSetDigest: Array(repeating: 3,count: 32),budget: CC01.ledger()) }
         for guarantee: ContentCapabilityRequirement.Guarantee in [.hardRSS,.nativePreemption,.hardPhysicalDiskQuota] {
             let strict = try ContentCapabilityRequirement(profile: "p",revision: revision,target: "mac",required: true,guarantee: guarantee)
-            #expect(throws: ContentFailure.self) { try _contentAdmitCapabilities([strict],verified: [.init(hostVerified: evidence,guarantees: [.logicalBounds])],budget: CC01.ledger()) }
+            #expect(throws: ContentFailure.self) { try _contentAdmitCapabilities([strict],verified: [.init(hostVerified: evidence,guarantees: [.logicalBounds])],buildRevision: build,pinSetDigest: revision,budget: CC01.ledger()) }
         }
     }
     @Test func CC01_013_diagnosticTripwireSafeProjectionAndTruncation() throws {
@@ -341,6 +357,9 @@ private enum CC01 {
         #expect(ContentOperationDisposition(activation: .unknown,output: .partial).exitCode(primary: first,complete: false) == 8)
         #expect(ContentOperationDisposition(activation: .committed).exitCode(primary: first,complete: false) == 6)
         #expect(ContentOperationDisposition(candidate: .sealedInactive,activation: .notCommitted).exitCode(primary: .init(code: .activationConflict,phase: .activation),complete: false) == 9)
+        let data = try CC01.ledger(), cause = data.observe(.sourceDataRejected)
+        data.observe(.outputDeliveryFailed,phase: .output); data.observe(.cancelled,signal: .sigint)
+        #expect(data.snapshot().primary == cause); #expect(late.exitCode(primary: cause,complete: false) == 7)
     }
     @Test func CC01_015_observationSequenceExhaustionCannotWrapOrDuplicate() throws {
         let root = try CC01.ledger(), first = root.observe(.sourceDataRejected)
@@ -402,5 +421,31 @@ private enum CC01 {
         #expect(throws: ContentFailure.self) { try ContentValue.prepare(verifiedJSON: .null,address: source,
             metadata: [.init(): .init(descriptor: descriptor,representations: ["bad": .optionalFailure(.init(code: .limitExceeded,phase: .representation))])],
             retention: ledger.reserve(.retainedBytes,amount: 4096),generationLifetime: .init(onRelease: {}),budget: ledger) }
+    }
+    @Test func CC01_019_budgetFailureProjectionPreservesOverflowWithoutNativeText() throws {
+        let resource = ContentFailure.Resource(metric: .workUnits,limit: 10,attempted: nil,overflow: true)
+        let failure = ContentFailure(code: .counterOverflow,phase: .materialization,resource: resource)
+        let wrapper = ContentBudgetFailure(failure)
+        let projected = ContentFailure.project(wrapper,phase: .cleanup)
+        #expect(projected == failure); #expect(wrapper.resource?.overflow == true); #expect(wrapper.resource?.attemptedUsage == nil)
+        #expect(projected.phase == .materialization); #expect(projected.resource?.metric == "workUnits")
+        // Unqualified decoded error data tests only the closed classifier; it is
+        // never used as a successful call report or settlement authority.
+        let violation = try JSONValueDecoder().decode(JSONResourceViolation.self,from: JSON.parse(#"{"domain":"parsing","metric":"workUnits","limit":10,"attemptedUsage":null,"overflow":true}"#))
+        let mapped = ContentFailure.project(JSONFailure(.resource,code: .counterOverflow,resource: violation),phase: .decoding)
+        #expect(mapped.resource?.domain == .json(.parsing)); #expect(mapped.resource?.overflow == true); #expect(mapped.resource?.attemptedUsage == nil)
+    }
+    @Test func CC01_020_actualSiblingCancellationConsumesFullEscrow() async throws {
+        let root = try CC01.ledger(), allowance = try root.beginAllowance([.workUnits: 1000,.numericWorkUnits: 1000])
+        let task = Task {
+            var limits = JSONLimits.balanced; limits[.retainedBytes] = 65536
+            do { _ = try allowance._challengeParse(Array("null".utf8),limits: limits,challenge: .cancelAtSiblingBoundary); Issue.record("cancelled sibling succeeded") }
+            catch let failure as ContentFailure { #expect(failure.code == .cancelled) }
+            catch { Issue.record("unmapped cancellation") }
+        }
+        await task.value
+        #expect(root.snapshot().spent[.workUnits] == 1000); #expect(root.snapshot().pending[.workUnits] == 0)
+        #expect(root.snapshot().primary?.code == .cancelled); #expect(root.snapshot().live[.retainedBytes] == 0)
+        print("CC01_REPORT_CHALLENGE actual-sibling-cancellation rejected workDebit=1000 pending=0")
     }
 }

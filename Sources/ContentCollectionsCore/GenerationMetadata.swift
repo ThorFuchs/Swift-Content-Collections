@@ -126,6 +126,7 @@ public struct ContentGenerationManifest: Sendable {
     public let authorityTransition: ContentRevisionID
     public let acceptancePolicy: ContentRevisionID
     public let artifacts: [ContentArtifactRecord]
+    private let region: _ContentResidentRegion
     /// Complete, owner-verified logical metadata. This initializer does not run
     /// the S08 acceptance gate, load artifacts, or manufacture a closure witness.
     package init(verifiedStoreID storeID: ContentStoreID, scopeID: ContentGenerationScopeID,
@@ -135,7 +136,8 @@ public struct ContentGenerationManifest: Sendable {
                  views: [View], productCatalog: ContentRevisionID, sourceEvidence: ContentRevisionID,
                  stageEvidence: ContentRevisionID, dependencyLedger: ContentRevisionID,
                  authorityTransition: ContentRevisionID, acceptancePolicy: ContentRevisionID,
-                 artifacts: [ContentArtifactRecord], budget: any ContentBudgetContext) throws {
+                 artifacts: [ContentArtifactRecord], retention: ContentBudgetLease, lifetime: _ContentLifetime,
+                 budget: any ContentBudgetContext) throws {
         guard storeID == expectedActive.storeID, scopeID == expectedActive.scopeID,
               generationID != expectedActive.generationID else { throw ContentFailure(code: .generationMismatch, phase: .verification) }
         func ordered(_ keys: [[UInt8]]) throws {
@@ -164,6 +166,9 @@ public struct ContentGenerationManifest: Sendable {
         self.removedCollections = removedCollections; self.views = views; self.productCatalog = productCatalog
         self.sourceEvidence = sourceEvidence; self.stageEvidence = stageEvidence; self.dependencyLedger = dependencyLedger
         self.authorityTransition = authorityTransition; self.acceptancePolicy = acceptancePolicy; self.artifacts = artifacts
+        // The owning preparer admits the complete metadata region before
+        // loading/decoding it, exactly as for ContentValue.prepare.
+        region = .init(lease: retention, lifetime: lifetime)
     }
 }
 public struct ContentSealVerification: Sendable {

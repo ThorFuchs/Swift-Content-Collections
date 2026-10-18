@@ -47,7 +47,7 @@ The test boundaries remain separate: public XCTest Portable; @testable private
 implementation harness importing the actual root Core; and an external package
 outside the source tree against a clean committed checkout. The external fixture
 compiles all 95 owner names plus prepared read signatures and marks its runtime
-assertions separately. Thirty-five negative fixtures target exact access/member
+assertions separately. Sixty-two negative fixtures target exact access/member
 diagnostics with a successful shared positive control. The private harness mirrors
 root semantic/budget/CC01 suites, not implementation sources. Evidence records
 capture the actual module source paths, package name and enable-testing flags.

@@ -81,20 +81,35 @@
   "tasks": [
     {
       "id": "T00",
-      "state": "inProgress",
-      "records": [],
-      "reason": "W00 resolver/tuple observed; scoped Core implementation and test work exists. Final clean-source records are returned under Evidence/runs; T01/T02 remain incomplete."
+      "state": "completed",
+      "records": [
+        "cc01-manifest",
+        "cc01-resolve",
+        "cc01-lock",
+        "cc01-scaffold"
+      ],
+      "reason": "Actual resolver closure and full-Xcode tuple/source/static evidence, bounded to this Core tranche; no native runtime qualification."
     },
     {
       "id": "T01",
       "state": "inProgress",
-      "records": [],
+      "records": [
+        "cc01-core-build",
+        "cc01-private",
+        "cc01-portable",
+        "cc01-external"
+      ],
       "reason": "CC01 implements all 95 Core declarations and common operational primitives; production owning gateways/integration and final exact-source qualification remain separate. See CC01-NOTES.md and return evidence."
     },
     {
       "id": "T02",
       "state": "inProgress",
-      "records": [],
+      "records": [
+        "cc01-core-build",
+        "cc01-private",
+        "cc01-portable",
+        "cc01-external"
+      ],
       "reason": "CC01 implements all 95 Core declarations and common operational primitives; production owning gateways/integration and final exact-source qualification remain separate. See CC01-NOTES.md and return evidence."
     },
     {

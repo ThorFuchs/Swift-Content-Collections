@@ -13,23 +13,27 @@
       "implemented": true,
       "applicableAssertions": [
         "CORE_002",
-        "CORE_004",
-        "CORE_006",
-        "CORE_011"
+        "PUB_002"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
-      "publiclyExercised": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
+      "publiclyExercised": true,
       "publicRuntimeApplicable": true,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "ordinary finite host declaration"
+      "implementationScope": "ordinary finite host declaration",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private",
+        "cc01-portable"
+      ]
     },
     {
       "type": "ContentEntryID",
@@ -40,24 +44,26 @@
       "wasPendingAtW01": false,
       "implemented": true,
       "applicableAssertions": [
-        "CORE_002",
-        "CORE_004",
-        "CORE_006",
-        "CORE_011"
+        "PUB_002"
       ],
-      "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
-      "publiclyExercised": false,
+      "privatelyTested": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
+      "publiclyExercised": true,
       "publicRuntimeApplicable": true,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "ordinary finite host declaration"
+      "implementationScope": "ordinary finite host declaration",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-portable"
+      ]
     },
     {
       "type": "ContentViewID",
@@ -68,24 +74,26 @@
       "wasPendingAtW01": false,
       "implemented": true,
       "applicableAssertions": [
-        "CORE_002",
-        "CORE_004",
-        "CORE_006",
-        "CORE_011"
+        "PUB_002"
       ],
-      "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
-      "publiclyExercised": false,
+      "privatelyTested": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
+      "publiclyExercised": true,
       "publicRuntimeApplicable": true,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "ordinary finite host declaration"
+      "implementationScope": "ordinary finite host declaration",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-portable"
+      ]
     },
     {
       "type": "ContentGenerationID",
@@ -96,24 +104,26 @@
       "wasPendingAtW01": false,
       "implemented": true,
       "applicableAssertions": [
-        "CORE_002",
-        "CORE_004",
-        "CORE_006",
         "CORE_011"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentRevisionID",
@@ -124,24 +134,26 @@
       "wasPendingAtW01": false,
       "implemented": true,
       "applicableAssertions": [
-        "CORE_002",
-        "CORE_004",
-        "CORE_006",
         "CORE_011"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentRootMode",
@@ -152,24 +164,26 @@
       "wasPendingAtW01": false,
       "implemented": true,
       "applicableAssertions": [
-        "CORE_002",
-        "CORE_004",
-        "CORE_006",
-        "CORE_011"
+        "CC01_002"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "closed vocabulary/pure port"
+      "implementationScope": "closed vocabulary/pure port",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentPresence",
@@ -180,24 +194,27 @@
       "wasPendingAtW01": false,
       "implemented": true,
       "applicableAssertions": [
-        "CORE_002",
-        "CORE_004",
-        "CORE_006",
-        "CORE_011"
+        "CORE_001"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
-      "publiclyExercised": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
+      "publiclyExercised": true,
       "publicRuntimeApplicable": true,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "closed vocabulary/pure port"
+      "implementationScope": "closed vocabulary/pure port",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private",
+        "cc01-portable"
+      ]
     },
     {
       "type": "ContentPathSegment",
@@ -208,24 +225,27 @@
       "wasPendingAtW01": false,
       "implemented": true,
       "applicableAssertions": [
-        "CORE_002",
-        "CORE_004",
-        "CORE_006",
-        "CORE_011"
+        "CORE_004"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
-      "publiclyExercised": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
+      "publiclyExercised": true,
       "publicRuntimeApplicable": true,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "closed vocabulary/pure port"
+      "implementationScope": "closed vocabulary/pure port",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private",
+        "cc01-portable"
+      ]
     },
     {
       "type": "ContentValuePath",
@@ -236,24 +256,27 @@
       "wasPendingAtW01": false,
       "implemented": true,
       "applicableAssertions": [
-        "CORE_002",
-        "CORE_004",
-        "CORE_006",
-        "CORE_011"
+        "CORE_004"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
-      "publiclyExercised": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
+      "publiclyExercised": true,
       "publicRuntimeApplicable": true,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "ordinary finite host declaration"
+      "implementationScope": "ordinary finite host declaration",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private",
+        "cc01-portable"
+      ]
     },
     {
       "type": "ContentEvidencePath",
@@ -264,24 +287,27 @@
       "wasPendingAtW01": false,
       "implemented": true,
       "applicableAssertions": [
-        "CORE_002",
-        "CORE_004",
-        "CORE_006",
-        "CORE_011"
+        "CORE_004"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
-      "publiclyExercised": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
+      "publiclyExercised": true,
       "publicRuntimeApplicable": true,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "ordinary finite host declaration"
+      "implementationScope": "ordinary finite host declaration",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private",
+        "cc01-portable"
+      ]
     },
     {
       "type": "ContentEntryLocator",
@@ -292,24 +318,26 @@
       "wasPendingAtW01": false,
       "implemented": true,
       "applicableAssertions": [
-        "CORE_002",
-        "CORE_004",
-        "CORE_006",
-        "CORE_011"
+        "CORE_007"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "ordinary finite host declaration"
+      "implementationScope": "ordinary finite host declaration",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentValueAddress",
@@ -320,24 +348,26 @@
       "wasPendingAtW01": false,
       "implemented": true,
       "applicableAssertions": [
-        "CORE_002",
-        "CORE_004",
-        "CORE_006",
-        "CORE_011"
+        "CORE_004"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "ordinary finite host declaration"
+      "implementationScope": "ordinary finite host declaration",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentDescriptorID",
@@ -348,24 +378,26 @@
       "wasPendingAtW01": false,
       "implemented": true,
       "applicableAssertions": [
-        "CORE_002",
-        "CORE_004",
-        "CORE_006",
-        "CORE_011"
+        "CORE_004"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentSchemaAuthority",
@@ -380,18 +412,23 @@
         "CORE_009"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "closed vocabulary/pure port"
+      "implementationScope": "closed vocabulary/pure port",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentCollection",
@@ -402,22 +439,26 @@
       "wasPendingAtW01": false,
       "implemented": true,
       "applicableAssertions": [
-        "CORE_004",
-        "CORE_009"
+        "CC01_002"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentEntry",
@@ -436,18 +477,23 @@
         "CORE_009"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentField",
@@ -466,18 +512,23 @@
         "CORE_009"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentValue",
@@ -496,18 +547,23 @@
         "CORE_009"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentValueKind",
@@ -526,18 +582,23 @@
         "CORE_009"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "closed vocabulary/pure port"
+      "implementationScope": "closed vocabulary/pure port",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentDescriptor",
@@ -552,18 +613,23 @@
         "CORE_009"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentConstraintKnowledge",
@@ -578,18 +644,23 @@
         "CORE_009"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "closed vocabulary/pure port"
+      "implementationScope": "closed vocabulary/pure port",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentSemanticFacets",
@@ -599,20 +670,27 @@
       "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
       "wasPendingAtW01": false,
       "implemented": true,
-      "applicableAssertions": [],
-      "privatelyTested": false,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "applicableAssertions": [
+        "CC01_018"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentReference",
@@ -622,20 +700,27 @@
       "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
       "wasPendingAtW01": false,
       "implemented": true,
-      "applicableAssertions": [],
-      "privatelyTested": false,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "applicableAssertions": [
+        "CC01_018"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentView",
@@ -645,20 +730,27 @@
       "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
       "wasPendingAtW01": false,
       "implemented": true,
-      "applicableAssertions": [],
-      "privatelyTested": false,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "applicableAssertions": [
+        "CC01_018"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentRepresentation",
@@ -668,20 +760,27 @@
       "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
       "wasPendingAtW01": false,
       "implemented": true,
-      "applicableAssertions": [],
-      "privatelyTested": false,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "applicableAssertions": [
+        "CC01_001"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentRepresentationAvailability",
@@ -691,20 +790,27 @@
       "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
       "wasPendingAtW01": false,
       "implemented": true,
-      "applicableAssertions": [],
-      "privatelyTested": false,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "applicableAssertions": [
+        "CC01_018"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "closed vocabulary/pure port"
+      "implementationScope": "closed vocabulary/pure port",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "PreparedContentRepresentation",
@@ -718,18 +824,23 @@
         "CC01_001"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentResourceReference",
@@ -739,20 +850,27 @@
       "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
       "wasPendingAtW01": false,
       "implemented": true,
-      "applicableAssertions": [],
-      "privatelyTested": false,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "applicableAssertions": [
+        "CC01_001"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentBody",
@@ -766,18 +884,23 @@
         "CC01_001"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentRecordPage",
@@ -791,18 +914,23 @@
         "CC01_002"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentCatalogPage",
@@ -816,18 +944,23 @@
         "CC01_002"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentBudgetContext",
@@ -843,12 +976,12 @@
         "CC01_017"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T08",
@@ -856,7 +989,12 @@
         "T18",
         "T20"
       ],
-      "implementationScope": "closed vocabulary/pure port"
+      "implementationScope": "closed vocabulary/pure port",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentBudgetMetric",
@@ -872,12 +1010,12 @@
         "CC01_017"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
-      "publiclyExercised": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
+      "publiclyExercised": true,
       "publicRuntimeApplicable": true,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T08",
@@ -885,7 +1023,13 @@
         "T18",
         "T20"
       ],
-      "implementationScope": "closed vocabulary/pure port"
+      "implementationScope": "closed vocabulary/pure port",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private",
+        "cc01-portable"
+      ]
     },
     {
       "type": "ContentBudgetLease",
@@ -909,12 +1053,12 @@
         "CC01_011"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T08",
@@ -922,7 +1066,12 @@
         "T18",
         "T20"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentBudgetFailure",
@@ -933,20 +1082,15 @@
       "wasPendingAtW01": false,
       "implemented": true,
       "applicableAssertions": [
-        "BUD_012",
-        "BUD_013",
-        "CC01_013",
-        "CC01_014",
-        "CC01_015",
-        "CC01_016"
+        "CC01_019"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T08",
@@ -954,7 +1098,12 @@
         "T18",
         "T20"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentSchemaIdentity",
@@ -969,18 +1118,23 @@
         "CORE_009"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentDescriptorOrigin",
@@ -995,18 +1149,23 @@
         "CORE_009"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentResourceID",
@@ -1017,24 +1176,26 @@
       "wasPendingAtW01": false,
       "implemented": true,
       "applicableAssertions": [
-        "CORE_002",
-        "CORE_004",
-        "CORE_006",
-        "CORE_011"
+        "PUB_002"
       ],
-      "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
-      "publiclyExercised": false,
+      "privatelyTested": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
+      "publiclyExercised": true,
       "publicRuntimeApplicable": true,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "ordinary finite host declaration"
+      "implementationScope": "ordinary finite host declaration",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-portable"
+      ]
     },
     {
       "type": "ContentResourceRevision",
@@ -1045,24 +1206,26 @@
       "wasPendingAtW01": false,
       "implemented": true,
       "applicableAssertions": [
-        "CORE_002",
-        "CORE_004",
-        "CORE_006",
-        "CORE_011"
+        "CC01_001"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentResource",
@@ -1076,18 +1239,23 @@
         "CC01_001"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "PreparedContentResource",
@@ -1101,18 +1269,23 @@
         "CC01_001"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "PreparedContentBody",
@@ -1126,18 +1299,23 @@
         "CC01_001"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentTemporalFacet",
@@ -1147,20 +1325,27 @@
       "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
       "wasPendingAtW01": false,
       "implemented": true,
-      "applicableAssertions": [],
-      "privatelyTested": false,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "applicableAssertions": [
+        "CC01_018"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentURLFacet",
@@ -1170,20 +1355,27 @@
       "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
       "wasPendingAtW01": false,
       "implemented": true,
-      "applicableAssertions": [],
-      "privatelyTested": false,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "applicableAssertions": [
+        "CC01_018"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentBodyAssociation",
@@ -1193,20 +1385,27 @@
       "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
       "wasPendingAtW01": false,
       "implemented": true,
-      "applicableAssertions": [],
-      "privatelyTested": false,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "applicableAssertions": [
+        "CC01_001"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentResourceAssociation",
@@ -1216,20 +1415,27 @@
       "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
       "wasPendingAtW01": false,
       "implemented": true,
-      "applicableAssertions": [],
-      "privatelyTested": false,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "applicableAssertions": [
+        "CC01_018"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentRepresentationName",
@@ -1240,24 +1446,26 @@
       "wasPendingAtW01": false,
       "implemented": true,
       "applicableAssertions": [
-        "CORE_002",
-        "CORE_004",
-        "CORE_006",
-        "CORE_011"
+        "PUB_002"
       ],
-      "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
-      "publiclyExercised": false,
+      "privatelyTested": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
+      "publiclyExercised": true,
       "publicRuntimeApplicable": true,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "ordinary finite host declaration"
+      "implementationScope": "ordinary finite host declaration",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-portable"
+      ]
     },
     {
       "type": "ContentRepresentationContext",
@@ -1267,20 +1475,27 @@
       "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
       "wasPendingAtW01": false,
       "implemented": true,
-      "applicableAssertions": [],
-      "privatelyTested": false,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "applicableAssertions": [
+        "CC01_018"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "closed vocabulary/pure port"
+      "implementationScope": "closed vocabulary/pure port",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentQualificationReceipt",
@@ -1290,20 +1505,27 @@
       "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
       "wasPendingAtW01": false,
       "implemented": true,
-      "applicableAssertions": [],
-      "privatelyTested": false,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "applicableAssertions": [
+        "CC01_001"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentReferenceTarget",
@@ -1313,20 +1535,27 @@
       "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
       "wasPendingAtW01": false,
       "implemented": true,
-      "applicableAssertions": [],
-      "privatelyTested": false,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "applicableAssertions": [
+        "CC01_018"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "ordinary finite host declaration"
+      "implementationScope": "ordinary finite host declaration",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentReferenceResolution",
@@ -1336,20 +1565,27 @@
       "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
       "wasPendingAtW01": false,
       "implemented": true,
-      "applicableAssertions": [],
-      "privatelyTested": false,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "applicableAssertions": [
+        "CC01_018"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "closed vocabulary/pure port"
+      "implementationScope": "closed vocabulary/pure port",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentViewLifetime",
@@ -1359,20 +1595,27 @@
       "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
       "wasPendingAtW01": false,
       "implemented": true,
-      "applicableAssertions": [],
-      "privatelyTested": false,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "applicableAssertions": [
+        "CC01_018"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "closed vocabulary/pure port"
+      "implementationScope": "closed vocabulary/pure port",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentViewDuplicatePolicy",
@@ -1382,20 +1625,27 @@
       "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
       "wasPendingAtW01": false,
       "implemented": true,
-      "applicableAssertions": [],
-      "privatelyTested": false,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "applicableAssertions": [
+        "CC01_018"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "closed vocabulary/pure port"
+      "implementationScope": "closed vocabulary/pure port",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentViewEntryReference",
@@ -1405,20 +1655,27 @@
       "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
       "wasPendingAtW01": false,
       "implemented": true,
-      "applicableAssertions": [],
-      "privatelyTested": false,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "applicableAssertions": [
+        "CC01_002"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentViewItem",
@@ -1428,20 +1685,27 @@
       "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
       "wasPendingAtW01": false,
       "implemented": true,
-      "applicableAssertions": [],
-      "privatelyTested": false,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "applicableAssertions": [
+        "CC01_002"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
       "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentViewPage",
@@ -1455,18 +1719,23 @@
         "CC01_002"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentStoreID",
@@ -1477,24 +1746,26 @@
       "wasPendingAtW01": false,
       "implemented": true,
       "applicableAssertions": [
-        "CORE_002",
-        "CORE_004",
-        "CORE_006",
-        "CORE_011"
+        "CC01_003"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentBuildID",
@@ -1505,24 +1776,26 @@
       "wasPendingAtW01": false,
       "implemented": true,
       "applicableAssertions": [
-        "CORE_002",
-        "CORE_004",
-        "CORE_006",
-        "CORE_011"
+        "CC01_003"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentGenerationScopeID",
@@ -1533,24 +1806,26 @@
       "wasPendingAtW01": false,
       "implemented": true,
       "applicableAssertions": [
-        "CORE_002",
-        "CORE_004",
-        "CORE_006",
-        "CORE_011"
+        "PUB_002"
       ],
-      "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
-      "publiclyExercised": false,
+      "privatelyTested": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
+      "publiclyExercised": true,
       "publicRuntimeApplicable": true,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "ordinary finite host declaration"
+      "implementationScope": "ordinary finite host declaration",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-portable"
+      ]
     },
     {
       "type": "ContentActivationRequestID",
@@ -1561,24 +1836,26 @@
       "wasPendingAtW01": false,
       "implemented": true,
       "applicableAssertions": [
-        "CORE_002",
-        "CORE_004",
-        "CORE_006",
-        "CORE_011"
+        "CC01_003"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentBlobID",
@@ -1589,24 +1866,26 @@
       "wasPendingAtW01": false,
       "implemented": true,
       "applicableAssertions": [
-        "CORE_002",
-        "CORE_004",
-        "CORE_006",
-        "CORE_011"
+        "CC01_003"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentArtifactKind",
@@ -1620,18 +1899,23 @@
         "CC01_003"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "closed vocabulary/pure port"
+      "implementationScope": "closed vocabulary/pure port",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentArtifactRecord",
@@ -1645,18 +1929,23 @@
         "CC01_003"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentGenerationManifest",
@@ -1670,18 +1959,23 @@
         "CC01_003"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentDurabilityProfile",
@@ -1695,18 +1989,23 @@
         "CC01_003"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentSealVerification",
@@ -1720,18 +2019,23 @@
         "CC01_003"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "SealedContentGeneration",
@@ -1745,18 +2049,23 @@
         "CC01_003"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentActiveState",
@@ -1770,18 +2079,23 @@
         "CC01_003"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentActivationReceipt",
@@ -1795,18 +2109,23 @@
         "CC01_003"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentPageContinuation",
@@ -1820,18 +2139,23 @@
         "CC01_002"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T06",
         "T08"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentExposureLimits",
@@ -1845,12 +2169,12 @@
         "CC01_004"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
-      "publiclyExercised": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
+      "publiclyExercised": true,
       "publicRuntimeApplicable": true,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T08",
@@ -1858,7 +2182,13 @@
         "T19",
         "T20"
       ],
-      "implementationScope": "ordinary finite host declaration"
+      "implementationScope": "ordinary finite host declaration",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private",
+        "cc01-portable"
+      ]
     },
     {
       "type": "ContentDescriptorVisibility",
@@ -1872,12 +2202,12 @@
         "CC01_004"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T08",
@@ -1885,7 +2215,12 @@
         "T19",
         "T20"
       ],
-      "implementationScope": "closed vocabulary/pure port"
+      "implementationScope": "closed vocabulary/pure port",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "PreparedContentExposure",
@@ -1899,12 +2234,12 @@
         "CC01_004"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T08",
@@ -1912,7 +2247,12 @@
         "T19",
         "T20"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "PreparedContentBinding",
@@ -1926,12 +2266,12 @@
         "CC01_004"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T08",
@@ -1939,7 +2279,12 @@
         "T19",
         "T20"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentExposurePageInfo",
@@ -1953,12 +2298,12 @@
         "CC01_004"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T08",
@@ -1966,7 +2311,12 @@
         "T19",
         "T20"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentExposureReport",
@@ -1980,12 +2330,12 @@
         "CC01_004"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T08",
@@ -1993,7 +2343,12 @@
         "T19",
         "T20"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentPublicationMap",
@@ -2007,12 +2362,12 @@
         "CC01_005"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T08",
@@ -2020,7 +2375,12 @@
         "T19",
         "T20"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentPublicationResource",
@@ -2034,12 +2394,12 @@
         "CC01_005"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T08",
@@ -2047,7 +2407,12 @@
         "T19",
         "T20"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentPublicationPolicy",
@@ -2061,12 +2426,12 @@
         "CC01_005"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T08",
@@ -2074,7 +2439,12 @@
         "T19",
         "T20"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentExportFormat",
@@ -2088,18 +2458,24 @@
         "CC01_006"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
-      "publiclyExercised": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
+      "publiclyExercised": true,
       "publicRuntimeApplicable": true,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T18",
         "T20"
       ],
-      "implementationScope": "closed vocabulary/pure port"
+      "implementationScope": "closed vocabulary/pure port",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private",
+        "cc01-portable"
+      ]
     },
     {
       "type": "ContentTabularColumn",
@@ -2113,18 +2489,24 @@
         "CC01_006"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
-      "publiclyExercised": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
+      "publiclyExercised": true,
       "publicRuntimeApplicable": true,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T18",
         "T20"
       ],
-      "implementationScope": "ordinary finite host declaration"
+      "implementationScope": "ordinary finite host declaration",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private",
+        "cc01-portable"
+      ]
     },
     {
       "type": "ContentTabularExportPolicy",
@@ -2138,18 +2520,24 @@
         "CC01_006"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
-      "publiclyExercised": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
+      "publiclyExercised": true,
       "publicRuntimeApplicable": true,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T18",
         "T20"
       ],
-      "implementationScope": "ordinary finite host declaration"
+      "implementationScope": "ordinary finite host declaration",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private",
+        "cc01-portable"
+      ]
     },
     {
       "type": "ContentExportReport",
@@ -2163,18 +2551,23 @@
         "CC01_006"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T18",
         "T20"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "PreparedContentExport",
@@ -2188,18 +2581,23 @@
         "CC01_006"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T18",
         "T20"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentFailure",
@@ -2218,12 +2616,12 @@
         "CC01_016"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
-      "publiclyExercised": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
+      "publiclyExercised": true,
       "publicRuntimeApplicable": true,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T08",
@@ -2231,7 +2629,13 @@
         "T18",
         "T20"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private",
+        "cc01-portable"
+      ]
     },
     {
       "type": "ContentFailureCode",
@@ -2250,12 +2654,12 @@
         "CC01_016"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
-      "publiclyExercised": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
+      "publiclyExercised": true,
       "publicRuntimeApplicable": true,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T08",
@@ -2263,7 +2667,13 @@
         "T18",
         "T20"
       ],
-      "implementationScope": "closed vocabulary/pure port"
+      "implementationScope": "closed vocabulary/pure port",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private",
+        "cc01-portable"
+      ]
     },
     {
       "type": "ContentFailureCategory",
@@ -2282,12 +2692,12 @@
         "CC01_016"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
-      "publiclyExercised": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
+      "publiclyExercised": true,
       "publicRuntimeApplicable": true,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T08",
@@ -2295,7 +2705,13 @@
         "T18",
         "T20"
       ],
-      "implementationScope": "closed vocabulary/pure port"
+      "implementationScope": "closed vocabulary/pure port",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private",
+        "cc01-portable"
+      ]
     },
     {
       "type": "ContentOperationPhase",
@@ -2314,12 +2730,12 @@
         "CC01_016"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
-      "publiclyExercised": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
+      "publiclyExercised": true,
       "publicRuntimeApplicable": true,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T08",
@@ -2327,7 +2743,13 @@
         "T18",
         "T20"
       ],
-      "implementationScope": "closed vocabulary/pure port"
+      "implementationScope": "closed vocabulary/pure port",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private",
+        "cc01-portable"
+      ]
     },
     {
       "type": "ContentOperationDisposition",
@@ -2346,12 +2768,12 @@
         "CC01_016"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T08",
@@ -2359,7 +2781,12 @@
         "T18",
         "T20"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentDiagnostic",
@@ -2378,12 +2805,12 @@
         "CC01_016"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T08",
@@ -2391,7 +2818,12 @@
         "T18",
         "T20"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentBudgetAllowance",
@@ -2415,12 +2847,12 @@
         "CC01_011"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T08",
@@ -2428,7 +2860,12 @@
         "T18",
         "T20"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentBudgetSnapshot",
@@ -2444,12 +2881,12 @@
         "CC01_017"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
       "publiclyExercised": false,
       "publicRuntimeApplicable": false,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T08",
@@ -2457,7 +2894,12 @@
         "T18",
         "T20"
       ],
-      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private"
+      ]
     },
     {
       "type": "ContentOperationalPolicy",
@@ -2473,12 +2915,12 @@
         "CC01_017"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
-      "publiclyExercised": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
+      "publiclyExercised": true,
       "publicRuntimeApplicable": true,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T08",
@@ -2486,7 +2928,13 @@
         "T18",
         "T20"
       ],
-      "implementationScope": "ordinary finite host declaration"
+      "implementationScope": "ordinary finite host declaration",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private",
+        "cc01-portable"
+      ]
     },
     {
       "type": "ContentCapabilityRequirement",
@@ -2500,12 +2948,12 @@
         "CC01_012"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
-      "publiclyExercised": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
+      "publiclyExercised": true,
       "publicRuntimeApplicable": true,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T08",
@@ -2513,7 +2961,13 @@
         "T18",
         "T20"
       ],
-      "implementationScope": "ordinary finite host declaration"
+      "implementationScope": "ordinary finite host declaration",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private",
+        "cc01-portable"
+      ]
     },
     {
       "type": "ContentCapabilityEvidence",
@@ -2527,12 +2981,12 @@
         "CC01_012"
       ],
       "privatelyTested": true,
-      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
-      "publiclyCompiled": false,
-      "publiclyExercised": false,
+      "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
+      "publiclyCompiled": true,
+      "publiclyExercised": true,
       "publicRuntimeApplicable": true,
-      "qualifiedInScope": false,
-      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "qualifiedInScope": true,
+      "publicEvidence": "cc01-portable public runtime; cc01-external all 95 names/read signatures, EXT_CORE_001..008 and 62 negative builds; accepted handles are signature-only publicly",
       "remainingOwnerTasks": [
         "T05",
         "T08",
@@ -2540,7 +2994,13 @@
         "T18",
         "T20"
       ],
-      "implementationScope": "ordinary finite host declaration"
+      "implementationScope": "ordinary finite host declaration",
+      "qualifiedScope": "Only listed local carrier/ledger/configuration assertions and public signature compilation; production issuers/readback remain deferred",
+      "checks": [
+        "cc01-external",
+        "cc01-private",
+        "cc01-portable"
+      ]
     }
   ],
   "priorPendingNames": [
@@ -2576,5 +3036,7 @@
     "ContentExportReport",
     "PreparedContentExport"
   ],
-  "scope": "CC01 source and definition reconciliation, execution columns separately evidenced; no broad task acceptance"
+  "scope": "CC01 source and definition reconciliation, execution columns separately evidenced; no broad task acceptance",
+  "executionColumnRule": "Source-matched observed checks are prerequisites. The CC01 return records final clean reruns; no assignment is execution evidence.",
+  "finalEvidenceRequirement": "These scoped columns require the source-matched final check records in the CC01 return; they do not authenticate producer provenance or pass a whole task."
 }

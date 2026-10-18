@@ -7,7 +7,7 @@ private final class ParseInvocation: Sendable {
     let options: JSONLimits
     init(options: JSONLimits) { self.options = options }
 }
-internal enum _ContentParseChallenge { case none, wrongVersion, wrongDomain, foreignInvocation, overReport, duplicate }
+internal enum _ContentParseChallenge { case none, wrongVersion, wrongDomain, foreignInvocation, overReport, duplicate, cancelAtSiblingBoundary }
 
 // One synchronization domain per host-admitted operation. No global/task-local authority.
 // Node and handle fields marked below are accessed only while this domain is locked.
@@ -373,6 +373,9 @@ public final class ContentBudgetAllowance: Sendable {
         do {
             try ledger.checkCancellation()
             // No ledger lock crosses the actual sibling call.
+            #if DEBUG
+            if challenge == .cancelAtSiblingBoundary { withUnsafeCurrentTask { $0?.cancel() } }
+            #endif
             let report = try JSONParser(options: .init(limits: invocation.options)).parseWithReport(bytes)
             try ledger.finishParse(self, invocation: invocation, statistics: report.statistics, challenge: challenge)
             if challenge == .duplicate { try ledger.finishParse(self, invocation: invocation, statistics: report.statistics, challenge: .none) }

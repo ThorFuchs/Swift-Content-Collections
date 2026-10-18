@@ -15,7 +15,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentEntryID",
@@ -31,7 +32,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentViewID",
@@ -47,7 +49,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentGenerationID",
@@ -65,7 +68,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentRevisionID",
@@ -75,13 +79,16 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentRevisionID.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentRootMode",
@@ -97,7 +104,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentPresence",
@@ -113,7 +121,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentPathSegment",
@@ -129,7 +138,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentValuePath",
@@ -145,7 +155,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentEvidencePath",
@@ -161,7 +172,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentEntryLocator",
@@ -177,7 +189,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentValueAddress",
@@ -193,7 +206,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentDescriptorID",
@@ -203,13 +217,16 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentDescriptorID.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentSchemaAuthority",
@@ -225,7 +242,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentCollection",
@@ -235,13 +253,16 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentCollection.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentEntry",
@@ -251,13 +272,16 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentEntry.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentField",
@@ -267,19 +291,22 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentField.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentValue",
       "source": "Sources/ContentCollectionsCore/Values.swift",
       "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
-      "access": "package/fileprivate issuer constructor; no public factory",
+      "access": "private memberwise initializer; package prepare checks local coverage",
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
@@ -291,7 +318,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentValueKind",
@@ -307,7 +335,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentDescriptor",
@@ -325,7 +354,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentConstraintKnowledge",
@@ -341,7 +371,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentSemanticFacets",
@@ -351,13 +382,16 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentSemanticFacets.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentReference",
@@ -375,7 +409,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentView",
@@ -385,13 +420,16 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentView.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentRepresentation",
@@ -401,13 +439,16 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentRepresentation.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentRepresentationAvailability",
@@ -423,7 +464,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "PreparedContentRepresentation",
@@ -441,7 +483,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentResourceReference",
@@ -451,13 +494,16 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentResourceReference.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentBody",
@@ -475,7 +521,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentRecordPage",
@@ -493,7 +540,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentCatalogPage",
@@ -511,7 +559,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentBudgetContext",
@@ -529,7 +578,8 @@
         "T18",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentBudgetMetric",
@@ -547,7 +597,8 @@
         "T18",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentBudgetLease",
@@ -567,7 +618,8 @@
         "T18",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentBudgetFailure",
@@ -577,7 +629,9 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentBudgetFailure.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T08",
@@ -585,7 +639,8 @@
         "T18",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentSchemaIdentity",
@@ -595,13 +650,16 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentSchemaIdentity.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentDescriptorOrigin",
@@ -611,13 +669,16 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentDescriptorOrigin.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentResourceID",
@@ -633,7 +694,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentResourceRevision",
@@ -643,13 +705,16 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentResourceRevision.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentResource",
@@ -667,7 +732,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "PreparedContentResource",
@@ -685,7 +751,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "PreparedContentBody",
@@ -703,7 +770,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentTemporalFacet",
@@ -713,13 +781,16 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentTemporalFacet.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentURLFacet",
@@ -729,13 +800,16 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentURLFacet.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentBodyAssociation",
@@ -745,13 +819,16 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentBodyAssociation.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentResourceAssociation",
@@ -761,13 +838,16 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentResourceAssociation.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentRepresentationName",
@@ -783,7 +863,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentRepresentationContext",
@@ -799,7 +880,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentQualificationReceipt",
@@ -817,7 +899,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentReferenceTarget",
@@ -833,7 +916,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentReferenceResolution",
@@ -849,7 +933,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentViewLifetime",
@@ -865,7 +950,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentViewDuplicatePolicy",
@@ -881,7 +967,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentViewEntryReference",
@@ -891,13 +978,16 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentViewEntryReference.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentViewItem",
@@ -907,13 +997,16 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentViewItem.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentViewPage",
@@ -931,7 +1024,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentStoreID",
@@ -941,13 +1035,16 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentStoreID.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentBuildID",
@@ -957,13 +1054,16 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentBuildID.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentGenerationScopeID",
@@ -979,7 +1079,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentActivationRequestID",
@@ -989,13 +1090,16 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentActivationRequestID.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentBlobID",
@@ -1005,13 +1109,16 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentBlobID.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentArtifactKind",
@@ -1027,7 +1134,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentArtifactRecord",
@@ -1045,7 +1153,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentGenerationManifest",
@@ -1063,7 +1172,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentDurabilityProfile",
@@ -1081,7 +1191,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentSealVerification",
@@ -1099,7 +1210,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "SealedContentGeneration",
@@ -1117,7 +1229,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentActiveState",
@@ -1135,7 +1248,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentActivationReceipt",
@@ -1153,7 +1267,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentPageContinuation",
@@ -1171,7 +1286,8 @@
         "T06",
         "T08"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentExposureLimits",
@@ -1189,7 +1305,8 @@
         "T19",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentDescriptorVisibility",
@@ -1207,7 +1324,8 @@
         "T19",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "PreparedContentExposure",
@@ -1227,7 +1345,8 @@
         "T19",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "PreparedContentBinding",
@@ -1247,7 +1366,8 @@
         "T19",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentExposurePageInfo",
@@ -1267,7 +1387,8 @@
         "T19",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentExposureReport",
@@ -1287,7 +1408,8 @@
         "T19",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentPublicationMap",
@@ -1307,7 +1429,8 @@
         "T19",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentPublicationResource",
@@ -1327,7 +1450,8 @@
         "T19",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentPublicationPolicy",
@@ -1347,7 +1471,8 @@
         "T19",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentExportFormat",
@@ -1363,7 +1488,8 @@
         "T18",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentTabularColumn",
@@ -1379,7 +1505,8 @@
         "T18",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentTabularExportPolicy",
@@ -1395,7 +1522,8 @@
         "T18",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentExportReport",
@@ -1413,7 +1541,8 @@
         "T18",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "PreparedContentExport",
@@ -1431,7 +1560,8 @@
         "T18",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentFailure",
@@ -1441,7 +1571,9 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentFailure.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T08",
@@ -1449,7 +1581,8 @@
         "T18",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentFailureCode",
@@ -1467,7 +1600,8 @@
         "T18",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentFailureCategory",
@@ -1485,7 +1619,8 @@
         "T18",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentOperationPhase",
@@ -1503,7 +1638,8 @@
         "T18",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentOperationDisposition",
@@ -1513,7 +1649,9 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentOperationDisposition.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T08",
@@ -1521,7 +1659,8 @@
         "T18",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentDiagnostic",
@@ -1531,7 +1670,9 @@
       "issuer": "owning producer or verified decoder; see remaining tasks",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
-      "negativeFixtures": [],
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentDiagnostic.swift"
+      ],
       "deferredOwnerGateways": [
         "T05",
         "T08",
@@ -1539,7 +1680,8 @@
         "T18",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentBudgetAllowance",
@@ -1561,18 +1703,20 @@
         "T18",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentBudgetSnapshot",
       "source": "Sources/ContentCollectionsCore/BudgetContracts.swift",
       "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
-      "access": "package/fileprivate issuer constructor; no public factory",
+      "access": "internal synthesized initializer; root ledger implementation only",
       "issuer": "ledger admission/actual adapter",
       "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
       "negativeFixtures": [
-        "Examples/PublicCoreConsumer/Negative/snapshot.swift"
+        "Examples/PublicCoreConsumer/Negative/snapshot.swift",
+        "Examples/PublicCoreConsumer/Negative/snapshot-init.swift"
       ],
       "deferredOwnerGateways": [
         "T05",
@@ -1581,7 +1725,8 @@
         "T18",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentOperationalPolicy",
@@ -1599,7 +1744,8 @@
         "T18",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentCapabilityRequirement",
@@ -1617,7 +1763,8 @@
         "T18",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     },
     {
       "type": "ContentCapabilityEvidence",
@@ -1635,7 +1782,8 @@
         "T18",
         "T20"
       ],
-      "productionAcceptedValueReadbackQualified": false
+      "productionAcceptedValueReadbackQualified": false,
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     }
   ]
 }

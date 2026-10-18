@@ -54,7 +54,11 @@ package struct _ContentVerifiedCapability: Sendable {
     }
 }
 package func _contentAdmitCapabilities(_ requirements: [ContentCapabilityRequirement],
-                                       verified: [_ContentVerifiedCapability], budget: any ContentBudgetContext) throws {
+                                       verified: [_ContentVerifiedCapability], buildRevision: [UInt8], pinSetDigest: [UInt8],
+                                       budget: any ContentBudgetContext) throws {
+    guard buildRevision.count == 20, pinSetDigest.count == 32 else {
+        throw ContentFailure(code: .invalidProfileConfiguration, phase: .admission)
+    }
     func rank(_ level: ContentCapabilityEvidence.Level) -> Int {
         switch level { case .sourceInspected: 0; case .built: 1; case .runtimeQualified: 2 }
     }
@@ -64,7 +68,8 @@ package func _contentAdmitCapabilities(_ requirements: [ContentCapabilityRequire
         for attestation in verified {
             try budget.checkCancellation(); try budget.charge(.workUnits, amount: 1)
             let evidence = attestation.evidence
-            if evidence.profile == requirement.profile && evidence.revision == requirement.revision && evidence.target == requirement.target &&
+            if evidence.buildRevision == buildRevision && evidence.pinSetDigest == pinSetDigest &&
+                evidence.profile == requirement.profile && evidence.revision == requirement.revision && evidence.target == requirement.target &&
                 rank(evidence.level) >= rank(requirement.minimumEvidence) && attestation.guarantees.contains(requirement.guarantee) { found = true }
         }
         if requirement.required && !found { throw ContentFailure(code: .unsupportedRequiredCapability, phase: .admission) }

@@ -202,7 +202,8 @@ public struct PreparedContentExposure: Sendable {
     public let report: ContentExposureReport
     private let region: _ContentResidentRegion
     package init(bindings: [PreparedContentBinding], verifiedReport report: ContentExposureReport,
-                 limits: ContentExposureLimits, lifetime: _ContentLifetime, budget: any ContentBudgetContext) throws {
+                 limits: ContentExposureLimits, retention: ContentBudgetLease,
+                 lifetime: _ContentLifetime, budget: any ContentBudgetContext) throws {
         let present = report.bindings.filter { $0.outcome == .present }
         guard present.map(\.name) == bindings.map(\.name), bindings.allSatisfy({ $0.generationID == report.generationID }),
               UInt64(bindings.count) <= limits.caps[.bindings]! else { throw ContentFailure(code: .evidenceMismatch, phase: .exposure) }
@@ -221,7 +222,10 @@ public struct PreparedContentExposure: Sendable {
         }
         let (overhead, overflow) = UInt64(bindings.count).multipliedReportingOverflow(by: 128)
         guard !overflow, overhead <= limits.caps[.logicalRetainedBytes]! else { throw ContentFailure(code: .exposureLimitExceeded, phase: .exposure) }
-        region = try .admit(bytes: overhead, lifetime: lifetime, budget: budget)
+        // Preparation owns the complete occurrence/metadata accounting. It
+        // transfers its pre-admitted region; a binding-count estimate cannot
+        // replace ownership of descriptor/report/association UTF8 and paths.
+        region = .init(lease: retention, lifetime: lifetime)
         generationID = report.generationID; self.bindings = bindings; self.report = report
     }
 }

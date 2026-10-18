@@ -29,9 +29,10 @@ public struct PreparedContentRepresentation: Sendable {
     public var context: ContentRepresentationContext { representation.context }
     package init(verified representation: ContentRepresentation, utf8: [UInt8], limit: UInt64,
                  lifetime: _ContentLifetime, budget: any ContentBudgetContext) throws {
-        guard UInt64(utf8.count) == representation.byteLength, UInt64(utf8.count) <= limit else {
+        guard UInt64(utf8.count) == representation.byteLength else {
             throw ContentFailure(code: .artifactIntegrityFailure, phase: .reading)
         }
+        guard UInt64(utf8.count) <= limit else { throw ContentFailure(code: .readLimitExceeded, phase: .reading) }
         let region = try _ContentResidentRegion.admit(bytes: UInt64(utf8.count), lifetime: lifetime, budget: budget)
         guard let text = String(validating: utf8, as: UTF8.self) else {
             throw ContentFailure(code: .artifactEncodingInvalid, phase: .reading)
@@ -72,9 +73,10 @@ public struct PreparedContentBody: Sendable {
     private let region: _ContentResidentRegion
     package init(verified body: ContentBody, utf8: [UInt8], limit: UInt64,
                  lifetime: _ContentLifetime, budget: any ContentBudgetContext) throws {
-        guard UInt64(utf8.count) == body.byteLength, UInt64(utf8.count) <= limit else {
+        guard UInt64(utf8.count) == body.byteLength else {
             throw ContentFailure(code: .artifactIntegrityFailure, phase: .reading)
         }
+        guard UInt64(utf8.count) <= limit else { throw ContentFailure(code: .readLimitExceeded, phase: .reading) }
         let region = try _ContentResidentRegion.admit(bytes: UInt64(utf8.count), lifetime: lifetime, budget: budget)
         guard let text = String(validating: utf8, as: UTF8.self) else {
             throw ContentFailure(code: .artifactEncodingInvalid, phase: .reading)
@@ -105,9 +107,10 @@ public struct PreparedContentResource: Sendable {
     private let region: _ContentResidentRegion
     package init(verified resource: ContentResource, bytes: [UInt8], limit: UInt64,
                  lifetime: _ContentLifetime, budget: any ContentBudgetContext) throws {
-        guard UInt64(bytes.count) == resource.byteLength, UInt64(bytes.count) <= limit else {
+        guard UInt64(bytes.count) == resource.byteLength else {
             throw ContentFailure(code: .artifactIntegrityFailure, phase: .reading)
         }
+        guard UInt64(bytes.count) <= limit else { throw ContentFailure(code: .readLimitExceeded, phase: .reading) }
         region = try .admit(bytes: UInt64(bytes.count), lifetime: lifetime, budget: budget)
         self.resource = resource; self.bytes = bytes
     }

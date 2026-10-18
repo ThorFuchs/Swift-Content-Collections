@@ -1,0 +1,3048 @@
+{
+  "profile": "scc-cc01-obligation-scope-v1",
+  "rows": [
+    {
+      "key": "S00-S02:scenario:Q-S01",
+      "state": "inProgress",
+      "assertions": [
+        "CORE_001_missingNullAndEmptyAreDistinct"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T05"
+      ]
+    },
+    {
+      "key": "S00-S02:scenario:Q-S04",
+      "state": "inProgress",
+      "assertions": [
+        "CORE_007_ordinalIsNotStableIdentity"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T05",
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:scenario:Q-S12",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S00-S02:scenario:Q-S14",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:scenario:Q-S16",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T05",
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:scenario:Q-S17",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T05",
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:scenario:Q-S18",
+      "state": "inProgress",
+      "assertions": [
+        "CORE_007_ordinalIsNotStableIdentity"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T05",
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:scenario:Q-S19",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T05",
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:scenario:Q-S20",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T05",
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:scenario:Q-S21",
+      "state": "inProgress",
+      "assertions": [
+        "CORE_006_checkedIndexConversion",
+        "CORE_009_incompleteMetadataRejected"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T05",
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:scenario:Q-S22",
+      "state": "inProgress",
+      "assertions": [
+        "CORE_008_childRetainsRegionAfterScopeClose"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T05",
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:scenario:Q-S23",
+      "state": "inProgress",
+      "assertions": [
+        "CORE_007_ordinalIsNotStableIdentity",
+        "CORE_011_opaqueIdentityValidationAndDomains"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T05",
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:scenario:Q-S24",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T05",
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:scenario:Q-S25",
+      "state": "inProgress",
+      "assertions": [
+        "CORE_010_unknownRepresentationThrows"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T05",
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:scenario:Q-S26",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T05",
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:scenario:Q-S27",
+      "state": "inProgress",
+      "assertions": [
+        "EXT_CORE_001",
+        "EXT_CORE_002",
+        "EXT_CORE_003",
+        "EXT_CORE_004",
+        "EXT_CORE_005"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T05",
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:scenario:Q-S28",
+      "state": "inProgress",
+      "assertions": [
+        "EXT_NEG_allowance",
+        "EXT_NEG_descriptor",
+        "EXT_NEG_forged-report",
+        "EXT_NEG_generation",
+        "EXT_NEG_invocation",
+        "EXT_NEG_lease",
+        "EXT_NEG_receipt",
+        "EXT_NEG_reference",
+        "EXT_NEG_snapshot",
+        "EXT_NEG_value"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T05",
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:scenario:Q-S29",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T05",
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:scenario:Q-S30",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T05",
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:scenario:Q-S31",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T05",
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:scenario:Q-S32",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T05",
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:foundationalRule:BASE-D01",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:foundationalRule:BASE-D02",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:foundationalRule:BASE-D03",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:foundationalRule:BASE-D04",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:foundationalRule:BASE-D05",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:foundationalRule:BASE-D06",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:foundationalRule:BASE-D07",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:foundationalRule:BASE-D08",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:foundationalRule:BASE-D09",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:foundationalRule:BASE-D10",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:foundationalRule:BASE-D11",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:foundationalRule:BASE-D12",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:foundationalRule:BASE-D13",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:foundationalRule:BASE-D14",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:foundationalRule:BASE-D15",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:foundationalRule:BASE-D16",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:foundationalRule:BASE-D17",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:foundationalRule:BASE-D18",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:foundationalRule:BASE-D19",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:foundationalRule:BASE-D20",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:foundationalRule:BASE-D21",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S00-S02:foundationalRule:BASE-D22",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T14",
+        "T20"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R001",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R002",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R003",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R004",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R005",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R006",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R007",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R008",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R009",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R010",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R011",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R012",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R013",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R014",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R015",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R016",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R017",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R018",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R019",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R020",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R021",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R022",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R023",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R024",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R025",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R026",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R027",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R028",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R029",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R030",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R031",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R032",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R033",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R034",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R035",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R036",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R037",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R038",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R039",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R040",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R041",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:requirement:S12-R042",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q001",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q002",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q003",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q004",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q005",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q006",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q007",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q008",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q009",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q010",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q011",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q012",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q013",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q014",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q015",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q016",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q017",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q018",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q019",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q020",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q021",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q022",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q023",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q024",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q025",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q026",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q027",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q028",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q029",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q030",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q031",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q032",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q033",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q034",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q035",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q036",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q037",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q038",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q039",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q040",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q041",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S12:scenario:S12-Q042",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R001",
+      "state": "inProgress",
+      "assertions": [
+        "BUD_012_firstCauseAndBoundedSecondaries"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R002",
+      "state": "inProgress",
+      "assertions": [
+        "BUD_011_failedCallDebitsFullEscrow",
+        "CC01_016_actualAccessCauseAndInvalidUTF8HaveSafeProjection"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R003",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R004",
+      "state": "inProgress",
+      "assertions": [
+        "CC01_018_referencesViewsFacetsAndOptionalFailureRemainTyped"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R005",
+      "state": "inProgress",
+      "assertions": [
+        "BUD_013_unknownMutationThenKnownOutputExitPrecedence",
+        "CC01_014_firstCauseAndIndependentLateFacts"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R006",
+      "state": "inProgress",
+      "assertions": [
+        "CC01_014_firstCauseAndIndependentLateFacts"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R007",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R008",
+      "state": "inProgress",
+      "assertions": [
+        "BUD_013_unknownMutationThenKnownOutputExitPrecedence",
+        "testPUB_008_metricAndErrorVocabulary",
+        "CC01_014_firstCauseAndIndependentLateFacts"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R009",
+      "state": "inProgress",
+      "assertions": [
+        "BUD_001_zeroDeniesConsumptionAndReservation",
+        "BUD_003_childFailureLatchesSharedOperation",
+        "BUD_004_parentFailureDoesNotAdvanceChild",
+        "BUD_005_concurrentAdmissionLinearizes",
+        "BUD_017_metricKindsAreNotInterchangeable",
+        "BUD_018_concurrentLiveReservationsAreAtomic",
+        "CC01_007_exactAncestorSpentPendingAndScopeFailure"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R010",
+      "state": "inProgress",
+      "assertions": [
+        "BUD_001_zeroDeniesConsumptionAndReservation",
+        "BUD_002_exactCapAndOverflowAreAtomic",
+        "BUD_016_policiesRequireCompleteFiniteCaps",
+        "testPUB_005_invalidPolicyIsTypedConfigurationFailure",
+        "testPUB_006_zeroAndCapacityWidths",
+        "CC01_017_targetIntWidthIsCheckedBeforeMutation"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R011",
+      "state": "inProgress",
+      "assertions": [
+        "CC01_007_exactAncestorSpentPendingAndScopeFailure"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R012",
+      "state": "inProgress",
+      "assertions": [
+        "BUD_006_leasesRetainAncestorsAndReleaseIdempotently",
+        "BUD_018_concurrentLiveReservationsAreAtomic",
+        "CC01_001_residentProductsStrictUTF8LengthAndSharedLifetime",
+        "CC01_002_pagesKeepOriginalPositionsAndTokenBinding"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R013",
+      "state": "inProgress",
+      "assertions": [
+        "BUD_007_pendingEscrowCountsAcrossSiblings",
+        "BUD_008_multiMetricEscrowFailureIsAtomic",
+        "BUD_017_metricKindsAreNotInterchangeable",
+        "CC01_007_exactAncestorSpentPendingAndScopeFailure",
+        "CC01_009_concurrentEscrowAdmissionCannotOverbook"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R014",
+      "state": "inProgress",
+      "assertions": [
+        "BUD_010_realReportSettlesOnceAndRetainsConservativeLiveBound",
+        "CC01_008_actualReportMappingAndRejectedProvenanceChallenges"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R015",
+      "state": "inProgress",
+      "assertions": [
+        "BUD_009_droppedAllowanceConsumesFullAmount",
+        "BUD_011_failedCallDebitsFullEscrow",
+        "BUD_019_actualResourceReportFailureKeepsStructuredCauseAndFullDebit",
+        "CC01_008_actualReportMappingAndRejectedProvenanceChallenges",
+        "CC01_020_actualSiblingCancellationConsumesFullEscrow"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R016",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R017",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R018",
+      "state": "inProgress",
+      "assertions": [
+        "BUD_010_realReportSettlesOnceAndRetainsConservativeLiveBound",
+        "CC01_008_actualReportMappingAndRejectedProvenanceChallenges"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R019",
+      "state": "inProgress",
+      "assertions": [
+        "BUD_010_realReportSettlesOnceAndRetainsConservativeLiveBound",
+        "CC01_008_actualReportMappingAndRejectedProvenanceChallenges"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R020",
+      "state": "inProgress",
+      "assertions": [
+        "BUD_010_realReportSettlesOnceAndRetainsConservativeLiveBound",
+        "CC01_008_actualReportMappingAndRejectedProvenanceChallenges"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R021",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R022",
+      "state": "inProgress",
+      "assertions": [
+        "BUD_019_actualResourceReportFailureKeepsStructuredCauseAndFullDebit",
+        "CC01_019_budgetFailureProjectionPreservesOverflowWithoutNativeText",
+        "CC01_020_actualSiblingCancellationConsumesFullEscrow"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R023",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R024",
+      "state": "inProgress",
+      "assertions": [
+        "CC01_012_policyTighteningAndAttestationIsNotPublicEvidence"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R025",
+      "state": "inProgress",
+      "assertions": [
+        "BUD_016_policiesRequireCompleteFiniteCaps",
+        "testPUB_004_completeDefaultPolicies",
+        "CC01_012_policyTighteningAndAttestationIsNotPublicEvidence"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R026",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R027",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R028",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R029",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R030",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R031",
+      "state": "inProgress",
+      "assertions": [
+        "CC01_012_policyTighteningAndAttestationIsNotPublicEvidence"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R032",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R033",
+      "state": "inProgress",
+      "assertions": [
+        "testPUB_007_quantumAndDeadlineBounds"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R034",
+      "state": "inProgress",
+      "assertions": [
+        "BUD_014_expiredInheritedDeadlineDoesNotRenew",
+        "CC01_010_monotonicDeadlineControlAndCleanupAfterFailure"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R035",
+      "state": "inProgress",
+      "assertions": [
+        "BUD_003_childFailureLatchesSharedOperation",
+        "BUD_015_cancellationCheckpointLatchesCause"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R036",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R037",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R038",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R039",
+      "state": "inProgress",
+      "assertions": [
+        "CC01_010_monotonicDeadlineControlAndCleanupAfterFailure",
+        "CC01_011_cleanupDeadlineQuarantineProjectionAndFirstFailure"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R040",
+      "state": "inProgress",
+      "assertions": [
+        "BUD_009_droppedAllowanceConsumesFullAmount",
+        "CC01_001_residentProductsStrictUTF8LengthAndSharedLifetime",
+        "CC01_011_cleanupDeadlineQuarantineProjectionAndFirstFailure"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R041",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R042",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R043",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R044",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R045",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R046",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R047",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R048",
+      "state": "inProgress",
+      "assertions": [
+        "CC01_002_pagesKeepOriginalPositionsAndTokenBinding"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R049",
+      "state": "inProgress",
+      "assertions": [
+        "BUD_020_diagnosticDoesNotRetainRejectedSource",
+        "CC01_013_diagnosticTripwireSafeProjectionAndTruncation"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R050",
+      "state": "inProgress",
+      "assertions": [
+        "BUD_020_diagnosticDoesNotRetainRejectedSource",
+        "CC01_013_diagnosticTripwireSafeProjectionAndTruncation"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R051",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R052",
+      "state": "inProgress",
+      "assertions": [
+        "CC01_013_diagnosticTripwireSafeProjectionAndTruncation"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R053",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R054",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R055",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R056",
+      "state": "inProgress",
+      "assertions": [
+        "CC01_005_publicationDescriptorCollisionAndMediaGate"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R057",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R058",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R059",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R060",
+      "state": "inProgress",
+      "assertions": [
+        "testPUB_009_capabilityRecordsRemainObservations",
+        "CC01_012_policyTighteningAndAttestationIsNotPublicEvidence"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R061",
+      "state": "inProgress",
+      "assertions": [
+        "CC01_012_policyTighteningAndAttestationIsNotPublicEvidence"
+      ],
+      "checks": [
+        "cc01-private"
+      ],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R062",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R063",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:requirement:S14-R064",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q001",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q002",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q003",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q004",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q005",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q006",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q007",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q008",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q009",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q010",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q011",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q012",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q013",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q014",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q015",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q016",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q017",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q018",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q019",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q020",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q021",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q022",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q023",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q024",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q025",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q026",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q027",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q028",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q029",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q030",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q031",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q032",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q033",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q034",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q035",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q036",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q037",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q038",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q039",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q040",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q041",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q042",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q043",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q044",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q045",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q046",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q047",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q048",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q049",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q050",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q051",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q052",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q053",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q054",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q055",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q056",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q057",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q058",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q059",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q060",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q061",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q062",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q063",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    },
+    {
+      "key": "S14:scenario:S14-Q064",
+      "state": "notRun",
+      "assertions": [],
+      "checks": [],
+      "scope": "Local assertion only; no full inherited scenario acceptance",
+      "remainingTasks": [
+        "T06",
+        "T20"
+      ]
+    }
+  ]
+}
