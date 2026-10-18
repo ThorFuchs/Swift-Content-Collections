@@ -1,0 +1,65 @@
+{
+  "profile": "scc-cc02-streaming-negatives-v1",
+  "cases": [
+    {
+      "id": "CC02-N01",
+      "input": "declared part length 3, exactly 2 bytes then end",
+      "expected": "fail length mismatch; no finalized digest",
+      "execution": "planned_not_executed"
+    },
+    {
+      "id": "CC02-N02",
+      "input": "declared part length 3, update tries a fourth byte",
+      "expected": "fail overrun before accepting excess; no usable digest",
+      "execution": "planned_not_executed"
+    },
+    {
+      "id": "CC02-N03",
+      "input": "declared part count 1, start a second part",
+      "expected": "fail extra part; no new invocation/result",
+      "execution": "planned_not_executed"
+    },
+    {
+      "id": "CC02-N04",
+      "input": "declared part count 2, finish after one",
+      "expected": "fail missing part; no digest",
+      "execution": "planned_not_executed"
+    },
+    {
+      "id": "CC02-N05",
+      "input": "UInt64.max part length plus nonzero framing overhead or smaller finite input cap",
+      "expected": "checked failure before allocation; no huge fixture buffer",
+      "execution": "planned_not_executed"
+    },
+    {
+      "id": "CC02-N06",
+      "input": "header/count/byte arithmetic exceeds selected target/addressable or caller cap",
+      "expected": "fail without wrapping or truncating",
+      "execution": "planned_not_executed"
+    },
+    {
+      "id": "CC02-N07",
+      "input": "mutating update/finalization after a completed invocation",
+      "expected": "reject new mutation/finalization; a separately documented cached read is not a second invocation",
+      "execution": "planned_not_executed"
+    },
+    {
+      "id": "CC02-N08",
+      "input": "update or reset/retry after a terminal error/cancel",
+      "expected": "refuse same invocation; a new call needs new actual admission",
+      "execution": "planned_not_executed"
+    },
+    {
+      "id": "CC02-N09",
+      "input": "actual cancellation hook observes cancel at chunk/finalization boundary",
+      "expected": "no successful digest exposed; preserve conservative owner settlement",
+      "execution": "planned_not_executed"
+    },
+    {
+      "id": "CC02-N10",
+      "input": "empty data or empty parts at zero/exact caller capacity",
+      "expected": "format-valid emptiness still checks policy/state; exact admitted case works and insufficient header allowance fails",
+      "execution": "planned_not_executed"
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "profile": "scc-cc02-coordination-v1",
+  "baseRevision": "97908c688b2225fff24a58d307ef921708a8a098",
+  "historicalReturnsUnchanged": true,
+  "canonicalTaskMap": [
+    {
+      "id": "T00",
+      "owners": [],
+      "work": "Record Swift 6.4, host/SDK/architecture, clean source identity and actual resolver closure; run manifest dump and lock audit."
+    },
+    {
+      "id": "T01",
+      "owners": [
+        "ContentCollectionsCore"
+      ],
+      "work": "Implement semantic IDs, presence, exact addressing, resident values, descriptors and pure ports from S01 and later ownership refinements."
+    },
+    {
+      "id": "T02",
+      "owners": [
+        "ContentCollectionsCore"
+      ],
+      "work": "Implement S14 first-cause failure/disposition, synchronous ancestor ledger, live leases, report-bound allowance escrow, finite policy and cancellation."
+    },
+    {
+      "id": "T03",
+      "owners": [
+        "CSQLite",
+        "CContentFilesystem",
+        "CContentYAML",
+        "CContentTOML",
+        "CContentXML",
+        "CContentMarkdown",
+        "CContentHTML",
+        "CContentMedia"
+      ],
+      "work": "Prepare exact native source/config/notice closure, namespace every external symbol and generate Native.lock from actual bytes; qualify each backend independently."
+    },
+    {
+      "id": "T04",
+      "owners": [
+        "_ContentDigestSupport"
+      ],
+      "work": "Implement Crypto-backed selected SHA256 domains; no new digest implementation."
+    },
+    {
+      "id": "T05",
+      "owners": [
+        "ContentCollectionsStorage"
+      ],
+      "work": "Implement pure canonical SCCV/SCCT and artifact codecs, immutable store ports, bounded readers/pins/continuations and exact export payload preparation."
+    },
+    {
+      "id": "T06",
+      "owners": [
+        "ContentCollectionsSQLiteStore"
+      ],
+      "work": "Implement private single-DB DELETE/EXTRA activation CAS/journal, flock/pins/recovery/GC and crash proofs; no system SQLite fallback."
+    },
+    {
+      "id": "T07",
+      "owners": [
+        "ContentCollectionsSchema"
+      ],
+      "work": "Implement authored/declaration/bootstrap/frozen authority, inference and immutable descriptors using actual public JSONSchema reports/annotations."
+    },
+    {
+      "id": "T08",
+      "owners": [
+        "ContentCollectionsAcquisition"
+      ],
+      "work": "Implement admission, issuer-bound sessions/grants and all route-specific terminal receipts, lifetime/backpressure and direct-value routes."
+    },
+    {
+      "id": "T09",
+      "owners": [
+        "ContentCollectionsFormats"
+      ],
+      "work": "Implement JSON/NDJSON using actual JSONStreaming plus exact CSV/TSV/text profiles and complete-tail validation."
+    },
+    {
+      "id": "T10",
+      "owners": [
+        "ContentCollectionsYAML",
+        "ContentCollectionsTOML",
+        "ContentCollectionsXML"
+      ],
+      "work": "Implement selected native format profiles and exact projections; no replacement parsers, locale numeric or entity fallback."
+    },
+    {
+      "id": "T11",
+      "owners": [
+        "ContentCollectionsFilesystem"
+      ],
+      "work": "Implement descriptor-relative grants, inventories, absence/inheritance evidence and mutation/race/cancel behavior."
+    },
+    {
+      "id": "T12",
+      "owners": [
+        "ContentCollectionsSQLiteSource"
+      ],
+      "work": "Implement readonly private SQLite query/typed-cell/authorizer/snapshot source; keep source/store transaction scopes distinct."
+    },
+    {
+      "id": "T13",
+      "owners": [
+        "_ContentURLSupport",
+        "ContentCollectionsHTTP"
+      ],
+      "work": "Implement WebURL admission and NIO/TLS transport, actual connected-peer authority, redirect/pagination/retry/cancel and controlled TLS server proofs."
+    },
+    {
+      "id": "T14",
+      "owners": [
+        "ContentCollectionsCompiler"
+      ],
+      "work": "Implement dependency-independent Compiler plan/admission/receipt/coverage/seal primitives; do not certify unfinished plan codecs or transforms."
+    },
+    {
+      "id": "T15",
+      "owners": [
+        "ContentCollectionsCompiler"
+      ],
+      "work": "Integrate actual public S04 JSONTransform program codec/evaluator and token/ordinal membership; implement stage DAG, views/references, derivation and reuse."
+    },
+    {
+      "id": "T16",
+      "owners": [
+        "_ContentHTMLSupport",
+        "ContentCollectionsMarkdown"
+      ],
+      "work": "Implement cmark AST/front matter dispatch and Lexbor fragment observations/round trip with WebURL; prepare qualified representations."
+    },
+    {
+      "id": "T17",
+      "owners": [
+        "CContentMedia"
+      ],
+      "work": "Implement all five bounded static-image decoders and owner-only Compiler media receipts, allocation/cancel/terminal qualification."
+    },
+    {
+      "id": "T18",
+      "owners": [
+        "ContentCollections",
+        "ContentCLI"
+      ],
+      "work": "Implement explicit facade aliases, S13 strict configuration/lowering, eleven CLI operations, grants, durable operation file and exact output/disposition rules."
+    },
+    {
+      "id": "T19",
+      "owners": [
+        "ContentCollectionsLiquid"
+      ],
+      "work": "Create separate adapter package and external rich Liquid/Vapor consumers only after actual upstream closed system/exact registry and coordinated pins exist."
+    },
+    {
+      "id": "T20",
+      "owners": [],
+      "work": "Execute all thirteen source-to-seal cases/counterexamples and inherited suites, reached native faults, external public consumers, lane-qualified builds and return provenance."
+    },
+    {
+      "id": "T21",
+      "owners": [],
+      "work": "Implement separate correctness-gated benchmark executable and deterministic workloads, measure process repetitions and record baselinePending until actual baseline."
+    },
+    {
+      "id": "T22",
+      "owners": [],
+      "work": "Reconcile every obligation/claim/lock/notice and actual return evidence; publish only a scoped, owner-approved release after required functional gates pass."
+    }
+  ],
+  "supersessions": [
+    {
+      "historical": "CC01 return nextTasks: T06 Schema / T07 Acquisition / T08 Compiler",
+      "current": "T07 Schema / T08 Acquisition / T14 independent Compiler; T06 SQLiteStore"
+    },
+    {
+      "historical": "CC01 notes: native inventory T03/T14/T20",
+      "current": "T03 prepares native inventory; T17 media and T20 qualify backends; T14 consumes Compiler primitives"
+    },
+    {
+      "historical": "progress currentTranche W01",
+      "current": "Documentation/Implementation/CC02-NOTES.md"
+    }
+  ],
+  "continuationGate": {
+    "state": "blockedBeforeT05PublicSCCC",
+    "inheritedOutcome": "S09 continuationInvalid",
+    "stockS14Catalogue": "missing member",
+    "currentCheckedCarrier": "artifactEncodingInvalid is local opaque carrier rejection, not public SCCC decoding",
+    "resolution": "Explicit catalogue/codec review before T05; no speculative profile change in CC02"
+  }
+}

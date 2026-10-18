@@ -1,9 +1,9 @@
 {
-  "profile": "scc-cc01-scoped-expectation-coverage-v1",
+  "profile": "scc-cc02-scoped-expectation-coverage-v1",
   "assertions": [
     {
       "assertion": "CORE_001_missingNullAndEmptyAreDistinct",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S01",
         "S00-S02:scenario:Q-S10"
@@ -12,7 +12,7 @@
     },
     {
       "assertion": "CORE_002_scalarSpellingAndEscapedKeyIdentity",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S07",
         "S00-S02:scenario:Q-S08"
@@ -21,7 +21,7 @@
     },
     {
       "assertion": "CORE_003_wrongKindNeverBecomesMissing",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S10"
       ],
@@ -29,7 +29,7 @@
     },
     {
       "assertion": "CORE_004_typedPathsAndEvidencePatterns",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S09",
         "S00-S02:scenario:Q-S13"
@@ -38,7 +38,7 @@
     },
     {
       "assertion": "CORE_005_exactNumbersAndBoundedEquality",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S11"
       ],
@@ -46,7 +46,7 @@
     },
     {
       "assertion": "CORE_006_checkedIndexConversion",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S21"
       ],
@@ -54,7 +54,7 @@
     },
     {
       "assertion": "CORE_007_ordinalIsNotStableIdentity",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S04",
         "S00-S02:scenario:Q-S18",
@@ -64,7 +64,7 @@
     },
     {
       "assertion": "CORE_008_childRetainsRegionAfterScopeClose",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S22"
       ],
@@ -72,7 +72,7 @@
     },
     {
       "assertion": "CORE_009_incompleteMetadataRejected",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S21"
       ],
@@ -80,7 +80,7 @@
     },
     {
       "assertion": "CORE_010_unknownRepresentationThrows",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S25"
       ],
@@ -88,7 +88,7 @@
     },
     {
       "assertion": "CORE_011_opaqueIdentityValidationAndDomains",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S23"
       ],
@@ -96,7 +96,7 @@
     },
     {
       "assertion": "BUD_001_zeroDeniesConsumptionAndReservation",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R009",
         "S14:requirement:S14-R010"
@@ -105,7 +105,7 @@
     },
     {
       "assertion": "BUD_002_exactCapAndOverflowAreAtomic",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R010"
       ],
@@ -113,7 +113,7 @@
     },
     {
       "assertion": "BUD_003_childFailureLatchesSharedOperation",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R009",
         "S14:requirement:S14-R035"
@@ -122,7 +122,7 @@
     },
     {
       "assertion": "BUD_004_parentFailureDoesNotAdvanceChild",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R009"
       ],
@@ -130,7 +130,7 @@
     },
     {
       "assertion": "BUD_005_concurrentAdmissionLinearizes",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R009"
       ],
@@ -138,7 +138,7 @@
     },
     {
       "assertion": "BUD_006_leasesRetainAncestorsAndReleaseIdempotently",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R012"
       ],
@@ -146,7 +146,7 @@
     },
     {
       "assertion": "BUD_007_pendingEscrowCountsAcrossSiblings",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R013"
       ],
@@ -154,7 +154,7 @@
     },
     {
       "assertion": "BUD_008_multiMetricEscrowFailureIsAtomic",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R013"
       ],
@@ -162,7 +162,7 @@
     },
     {
       "assertion": "BUD_009_droppedAllowanceConsumesFullAmount",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R015",
         "S14:requirement:S14-R040"
@@ -171,7 +171,7 @@
     },
     {
       "assertion": "BUD_010_realReportSettlesOnceAndRetainsConservativeLiveBound",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R014",
         "S14:requirement:S14-R018",
@@ -182,7 +182,7 @@
     },
     {
       "assertion": "BUD_011_failedCallDebitsFullEscrow",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R002",
         "S14:requirement:S14-R015"
@@ -191,7 +191,7 @@
     },
     {
       "assertion": "BUD_012_firstCauseAndBoundedSecondaries",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R001"
       ],
@@ -199,7 +199,7 @@
     },
     {
       "assertion": "BUD_013_unknownMutationThenKnownOutputExitPrecedence",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R005",
         "S14:requirement:S14-R008"
@@ -208,7 +208,7 @@
     },
     {
       "assertion": "BUD_014_expiredInheritedDeadlineDoesNotRenew",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R034"
       ],
@@ -216,7 +216,7 @@
     },
     {
       "assertion": "BUD_015_cancellationCheckpointLatchesCause",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R035"
       ],
@@ -224,7 +224,7 @@
     },
     {
       "assertion": "BUD_016_policiesRequireCompleteFiniteCaps",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R010",
         "S14:requirement:S14-R025"
@@ -233,7 +233,7 @@
     },
     {
       "assertion": "BUD_017_metricKindsAreNotInterchangeable",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R009",
         "S14:requirement:S14-R013"
@@ -242,7 +242,7 @@
     },
     {
       "assertion": "BUD_018_concurrentLiveReservationsAreAtomic",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R009",
         "S14:requirement:S14-R012"
@@ -251,7 +251,7 @@
     },
     {
       "assertion": "BUD_019_actualResourceReportFailureKeepsStructuredCauseAndFullDebit",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R015",
         "S14:requirement:S14-R022"
@@ -260,7 +260,7 @@
     },
     {
       "assertion": "BUD_020_diagnosticDoesNotRetainRejectedSource",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R049",
         "S14:requirement:S14-R050"
@@ -269,7 +269,7 @@
     },
     {
       "assertion": "testPUB_001_presencePreservesNullAndEmpty",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S10"
       ],
@@ -277,7 +277,7 @@
     },
     {
       "assertion": "testPUB_002_exactLogicalIdentities",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S07"
       ],
@@ -285,7 +285,7 @@
     },
     {
       "assertion": "testPUB_003_typedPathsDoNotAlias",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S09"
       ],
@@ -293,7 +293,7 @@
     },
     {
       "assertion": "testPUB_004_completeDefaultPolicies",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R025"
       ],
@@ -301,7 +301,7 @@
     },
     {
       "assertion": "testPUB_005_invalidPolicyIsTypedConfigurationFailure",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R010"
       ],
@@ -309,7 +309,7 @@
     },
     {
       "assertion": "testPUB_006_zeroAndCapacityWidths",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R010"
       ],
@@ -317,7 +317,7 @@
     },
     {
       "assertion": "testPUB_007_quantumAndDeadlineBounds",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R033"
       ],
@@ -325,7 +325,7 @@
     },
     {
       "assertion": "testPUB_008_metricAndErrorVocabulary",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R008"
       ],
@@ -333,7 +333,7 @@
     },
     {
       "assertion": "testPUB_009_capabilityRecordsRemainObservations",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S14:requirement:S14-R060"
       ],
@@ -341,7 +341,7 @@
     },
     {
       "assertion": "EXT_CORE_001",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S27"
       ],
@@ -349,7 +349,7 @@
     },
     {
       "assertion": "EXT_CORE_002",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S27"
       ],
@@ -357,7 +357,7 @@
     },
     {
       "assertion": "EXT_CORE_003",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S27"
       ],
@@ -365,7 +365,7 @@
     },
     {
       "assertion": "EXT_CORE_004",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S27"
       ],
@@ -373,7 +373,7 @@
     },
     {
       "assertion": "EXT_CORE_005",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S27"
       ],
@@ -381,7 +381,7 @@
     },
     {
       "assertion": "EXT_NEG_allowance",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S28"
       ],
@@ -389,7 +389,7 @@
     },
     {
       "assertion": "EXT_NEG_descriptor",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S28"
       ],
@@ -397,7 +397,7 @@
     },
     {
       "assertion": "EXT_NEG_forged-report",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S28"
       ],
@@ -405,7 +405,7 @@
     },
     {
       "assertion": "EXT_NEG_generation",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S28"
       ],
@@ -413,7 +413,7 @@
     },
     {
       "assertion": "EXT_NEG_invocation",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S28"
       ],
@@ -421,7 +421,7 @@
     },
     {
       "assertion": "EXT_NEG_lease",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S28"
       ],
@@ -429,7 +429,7 @@
     },
     {
       "assertion": "EXT_NEG_receipt",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S28"
       ],
@@ -437,7 +437,7 @@
     },
     {
       "assertion": "EXT_NEG_reference",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S28"
       ],
@@ -445,7 +445,7 @@
     },
     {
       "assertion": "EXT_NEG_snapshot",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S28"
       ],
@@ -453,7 +453,7 @@
     },
     {
       "assertion": "EXT_NEG_value",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "obligations": [
         "S00-S02:scenario:Q-S28"
       ],
@@ -461,7 +461,7 @@
     },
     {
       "assertion": "CC01_001_residentProductsStrictUTF8LengthAndSharedLifetime",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "sourceCaseIDs": [
         "S14-C023",
         "S14-C079"
@@ -475,7 +475,7 @@
     },
     {
       "assertion": "CC01_002_pagesKeepOriginalPositionsAndTokenBinding",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "sourceCaseIDs": [
         "S14-C023",
         "S14-C095"
@@ -489,7 +489,7 @@
     },
     {
       "assertion": "CC01_003_generationCarrierBindingDoesNotCertifyClosure",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "sourceCaseIDs": [],
       "obligations": [],
       "coverage": "Only actual Core assertion in this function. Illustrative counts may differ (real parser work151/numeric120); source/native/store/CLI owner context is unexecuted.",
@@ -497,7 +497,7 @@
     },
     {
       "assertion": "CC01_004_exposureMetadataAbsenceAndAddressChecks",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "sourceCaseIDs": [],
       "obligations": [],
       "coverage": "Only actual Core assertion in this function. Illustrative counts may differ (real parser work151/numeric120); source/native/store/CLI owner context is unexecuted.",
@@ -505,7 +505,7 @@
     },
     {
       "assertion": "CC01_005_publicationDescriptorCollisionAndMediaGate",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "sourceCaseIDs": [
         "S14-C111"
       ],
@@ -517,7 +517,7 @@
     },
     {
       "assertion": "CC01_006_tabularDeclarationAndPreparedExportAreDistinctFromWriter",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "sourceCaseIDs": [],
       "obligations": [],
       "coverage": "Only actual Core assertion in this function. Illustrative counts may differ (real parser work151/numeric120); source/native/store/CLI owner context is unexecuted.",
@@ -525,7 +525,7 @@
     },
     {
       "assertion": "CC01_007_exactAncestorSpentPendingAndScopeFailure",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "sourceCaseIDs": [
         "S14-C017",
         "S14-C018",
@@ -543,7 +543,7 @@
     },
     {
       "assertion": "CC01_008_actualReportMappingAndRejectedProvenanceChallenges",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "sourceCaseIDs": [
         "S14-C027",
         "S14-C028",
@@ -569,7 +569,7 @@
     },
     {
       "assertion": "CC01_009_concurrentEscrowAdmissionCannotOverbook",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "sourceCaseIDs": [
         "S14-C131"
       ],
@@ -581,7 +581,7 @@
     },
     {
       "assertion": "CC01_010_monotonicDeadlineControlAndCleanupAfterFailure",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "sourceCaseIDs": [
         "S14-C067",
         "S14-C077"
@@ -595,7 +595,7 @@
     },
     {
       "assertion": "CC01_011_cleanupDeadlineQuarantineProjectionAndFirstFailure",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "sourceCaseIDs": [
         "S14-C078",
         "S14-C079",
@@ -610,7 +610,7 @@
     },
     {
       "assertion": "CC01_012_policyTighteningAndAttestationIsNotPublicEvidence",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "sourceCaseIDs": [
         "S14-C047",
         "S14-C049",
@@ -632,7 +632,7 @@
     },
     {
       "assertion": "CC01_013_diagnosticTripwireSafeProjectionAndTruncation",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "sourceCaseIDs": [
         "S14-C097",
         "S14-C098",
@@ -650,7 +650,7 @@
     },
     {
       "assertion": "CC01_014_firstCauseAndIndependentLateFacts",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "sourceCaseIDs": [
         "S14-C009",
         "S14-C010",
@@ -669,7 +669,7 @@
     },
     {
       "assertion": "CC01_015_observationSequenceExhaustionCannotWrapOrDuplicate",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "sourceCaseIDs": [],
       "obligations": [],
       "coverage": "Only actual Core assertion in this function. Illustrative counts may differ (real parser work151/numeric120); source/native/store/CLI owner context is unexecuted.",
@@ -677,7 +677,7 @@
     },
     {
       "assertion": "CC01_016_actualAccessCauseAndInvalidUTF8HaveSafeProjection",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "sourceCaseIDs": [
         "S14-C003",
         "S14-C004"
@@ -690,7 +690,7 @@
     },
     {
       "assertion": "CC01_017_targetIntWidthIsCheckedBeforeMutation",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "sourceCaseIDs": [
         "S14-C020"
       ],
@@ -702,7 +702,7 @@
     },
     {
       "assertion": "CC01_018_referencesViewsFacetsAndOptionalFailureRemainTyped",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "sourceCaseIDs": [
         "S14-C007",
         "S14-C008"
@@ -715,7 +715,7 @@
     },
     {
       "assertion": "CC01_019_budgetFailureProjectionPreservesOverflowWithoutNativeText",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "sourceCaseIDs": [
         "S14-C043"
       ],
@@ -727,7 +727,7 @@
     },
     {
       "assertion": "CC01_020_actualSiblingCancellationConsumesFullEscrow",
-      "check": "cc01-private",
+      "check": "cc02-private",
       "sourceCaseIDs": [
         "S14-C029",
         "S14-C044"
@@ -738,11 +738,60 @@
       ],
       "coverage": "Only actual Core assertion in this function. Illustrative counts may differ (real parser work151/numeric120); source/native/store/CLI owner context is unexecuted.",
       "fullInheritedScenarioAccepted": false
+    },
+    {
+      "assertion": "CC02_CLEANUP_001_explicitTimeoutPreservesDispositionAndFirstCause",
+      "check": "cc02-private",
+      "obligations": [
+        "S14:requirement:S14-R001",
+        "S14:requirement:S14-R039"
+      ],
+      "coverage": "Actual private root cleanup helper only. Deterministic clock/admission seam; no native pool, close or durable service qualification.",
+      "fullInheritedScenarioAccepted": false
+    },
+    {
+      "assertion": "CC02_CLEANUP_002_finalizationDeadlineBeforeExactAfterWithoutCheckpoint",
+      "check": "cc02-private",
+      "obligations": [
+        "S14:requirement:S14-R034",
+        "S14:requirement:S14-R039"
+      ],
+      "coverage": "Actual private root cleanup helper only. Deterministic clock/admission seam; no native pool, close or durable service qualification.",
+      "fullInheritedScenarioAccepted": false
+    },
+    {
+      "assertion": "CC02_CLEANUP_003_finishWinsAtActualAdmissionGate",
+      "check": "cc02-private",
+      "obligations": [
+        "S14:requirement:S14-R035",
+        "S14:requirement:S14-R039"
+      ],
+      "coverage": "Actual private root cleanup helper only. Deterministic clock/admission seam; no native pool, close or durable service qualification.",
+      "fullInheritedScenarioAccepted": false
+    },
+    {
+      "assertion": "CC02_CLEANUP_004_admissionWinsLeaseSurvivesAndReleaseIsIdempotent",
+      "check": "cc02-private",
+      "obligations": [
+        "S14:requirement:S14-R040"
+      ],
+      "coverage": "Actual private root cleanup helper only. Deterministic clock/admission seam; no native pool, close or durable service qualification.",
+      "fullInheritedScenarioAccepted": false
+    },
+    {
+      "assertion": "CC02_CLEANUP_005_failureAndOwnerPendingNativeAreSeparateFacts",
+      "check": "cc02-private",
+      "obligations": [
+        "S14:requirement:S14-R039",
+        "S14:requirement:S14-R040"
+      ],
+      "coverage": "Actual private root cleanup helper only. Deterministic clock/admission seam; no native pool, close or durable service qualification.",
+      "fullInheritedScenarioAccepted": false
     }
   ],
   "qualification": "Component expectations only. No full inherited native/store/source/host/CLI scenario is accepted from these projections.",
   "publicTests": "PUB_001..PUB_014: public portable XCTest",
-  "privateTests": "51 Swift Testing definitions; final check must match actual discovery and reached assertions",
+  "privateTests": "56 Swift Testing definitions; exact discovery/reached assertions required",
   "negativeBuilds": "62 exact access/member rejections with shared positive control",
-  "emptyTestingAutoRun": "Portable has 14 XCTest tests; its separate empty Swift Testing autorun is not counted. Private harness requires all 50 Swift Testing tests."
+  "emptyTestingAutoRun": "Portable has 14 XCTest tests; separate empty Swift Testing autorun excluded. Private harness requires all 56 tests."
 }

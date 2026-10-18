@@ -1,0 +1,76 @@
+{
+  "profile": "scc-cc02-domain-vectors-v1",
+  "purpose": "known domain byte separation with tiny stand-in preimages, not valid domain objects",
+  "vectors": [
+    {
+      "label": "scc.artifact-record.v1",
+      "partsHex": [
+        "53434356000100"
+      ],
+      "expectedFrameHex": "53434344000100000000000000167363632e61727469666163742d7265636f72642e76310000000000000001000000000000000753434356000100",
+      "expectedSHA256": "ca97e253a9b5124a591d8e4a918326e7b51a5392ea595bb2b66730e1e4c5730f",
+      "semanticArtifactQualified": false,
+      "SwiftExecuted": false
+    },
+    {
+      "label": "scc.plan.v1",
+      "partsHex": [
+        "53434356000100"
+      ],
+      "expectedFrameHex": "534343440001000000000000000b7363632e706c616e2e76310000000000000001000000000000000753434356000100",
+      "expectedSHA256": "7703a46e32abd91f9a4fbf211815a9fa6b2eb10b2ec7f47d65890402ae47ce9a",
+      "semanticArtifactQualified": false,
+      "SwiftExecuted": false
+    },
+    {
+      "label": "scc.manifest.v1",
+      "partsHex": [
+        "53434356000100"
+      ],
+      "expectedFrameHex": "534343440001000000000000000f7363632e6d616e69666573742e76310000000000000001000000000000000753434356000100",
+      "expectedSHA256": "cc1e13a7a0af41d29818193aba8e052cb340d166dffc3c2ee32901a03e80c5f0",
+      "semanticArtifactQualified": false,
+      "SwiftExecuted": false
+    },
+    {
+      "label": "scc.authority-state.v1",
+      "partsHex": [
+        "53434356000100"
+      ],
+      "expectedFrameHex": "53434344000100000000000000167363632e617574686f726974792d73746174652e76310000000000000001000000000000000753434356000100",
+      "expectedSHA256": "7bb0a115cda9d2d660b396695265a6d9a717e2edc578c0ce702baaf0ca442a03",
+      "semanticArtifactQualified": false,
+      "SwiftExecuted": false
+    },
+    {
+      "label": "scc.byte-node.v1",
+      "partsHex": [
+        "53434356000100"
+      ],
+      "expectedFrameHex": "53434344000100000000000000107363632e627974652d6e6f64652e76310000000000000001000000000000000753434356000100",
+      "expectedSHA256": "d26ad658ae7b1d7b41f175786177f2a090ba38e84206baf40050bded61c14a2e",
+      "semanticArtifactQualified": false,
+      "SwiftExecuted": false
+    },
+    {
+      "label": "scc.table-page.v1",
+      "partsHex": [
+        "53434356000100"
+      ],
+      "expectedFrameHex": "53434344000100000000000000117363632e7461626c652d706167652e76310000000000000001000000000000000753434356000100",
+      "expectedSHA256": "18b829549a4991bbf6bcc7902043b680236eee2a20a78b846945e31e8bb98c02",
+      "semanticArtifactQualified": false,
+      "SwiftExecuted": false
+    },
+    {
+      "label": "scc.continuation.v1",
+      "partsHex": [
+        "53434356000100"
+      ],
+      "expectedFrameHex": "53434344000100000000000000137363632e636f6e74696e756174696f6e2e76310000000000000001000000000000000753434356000100",
+      "expectedSHA256": "a6cb914edc540b13725d9ea0a51faf0dc0d095ce26a16f0e0269b2b065e0332d",
+      "semanticArtifactQualified": false,
+      "SwiftExecuted": false
+    }
+  ]
+}

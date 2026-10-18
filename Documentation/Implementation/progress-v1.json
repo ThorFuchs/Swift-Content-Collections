@@ -106,9 +106,10 @@
       "state": "inProgress",
       "records": [
         "cc01-core-build",
-        "cc01-private",
+        "cc01-external",
         "cc01-portable",
-        "cc01-external"
+        "cc01-private",
+        "cc02-private"
       ],
       "reason": "CC01 implements all 95 Core declarations and common operational primitives; production owning gateways/integration and final exact-source qualification remain separate. See CC01-NOTES.md and return evidence."
     },
@@ -119,8 +120,12 @@
     },
     {
       "id": "T04",
-      "state": "notStarted",
-      "records": []
+      "state": "inProgress",
+      "records": [
+        "cc02-digest-build",
+        "cc02-digest-driver"
+      ],
+      "scope": "Private raw/SCCD byte primitive on recorded Mac debug tuple; owner allowance/retention mapping and other tuples deferred"
     },
     {
       "id": "T05",
@@ -213,6 +218,6 @@
       "records": []
     }
   ],
-  "currentTranche": "Documentation/Implementation/W01-NOTES.md",
-  "latestTranche": "CC01: scoped Core only, return for review before next wave"
+  "currentTranche": "Documentation/Implementation/CC02-NOTES.md",
+  "latestTranche": "CC02: cleanup corrections and private T04 byte primitives; review before T05"
 }

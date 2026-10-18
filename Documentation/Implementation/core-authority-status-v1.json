@@ -12,8 +12,10 @@
       "negativeFixtures": [],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -29,8 +31,10 @@
       "negativeFixtures": [],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -46,8 +50,10 @@
       "negativeFixtures": [],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -65,8 +71,10 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -84,8 +92,10 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -101,8 +111,10 @@
       "negativeFixtures": [],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -118,8 +130,10 @@
       "negativeFixtures": [],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -135,8 +149,10 @@
       "negativeFixtures": [],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -152,8 +168,10 @@
       "negativeFixtures": [],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -169,8 +187,10 @@
       "negativeFixtures": [],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -186,8 +206,10 @@
       "negativeFixtures": [],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -203,8 +225,10 @@
       "negativeFixtures": [],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -222,8 +246,10 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -239,8 +265,9 @@
       "negativeFixtures": [],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -258,8 +285,9 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -277,8 +305,10 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -296,8 +326,10 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -315,8 +347,10 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -332,8 +366,10 @@
       "negativeFixtures": [],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -351,8 +387,9 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -368,8 +405,9 @@
       "negativeFixtures": [],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -387,8 +425,10 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -406,8 +446,10 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -425,8 +467,10 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -444,8 +488,10 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -461,8 +507,10 @@
       "negativeFixtures": [],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -480,8 +528,9 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T14",
+        "T16",
+        "T17"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -499,8 +548,10 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -518,8 +569,9 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T14",
+        "T16",
+        "T17"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -537,8 +589,8 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -556,8 +608,8 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -572,7 +624,10 @@
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
       "negativeFixtures": [],
       "deferredOwnerGateways": [
+        "T03",
         "T05",
+        "T06",
+        "T07",
         "T08",
         "T14",
         "T18",
@@ -591,7 +646,10 @@
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
       "negativeFixtures": [],
       "deferredOwnerGateways": [
+        "T03",
         "T05",
+        "T06",
+        "T07",
         "T08",
         "T14",
         "T18",
@@ -612,7 +670,10 @@
         "Examples/PublicCoreConsumer/Negative/lease.swift"
       ],
       "deferredOwnerGateways": [
+        "T03",
         "T05",
+        "T06",
+        "T07",
         "T08",
         "T14",
         "T18",
@@ -633,7 +694,10 @@
         "Examples/PublicCoreConsumer/Negative/ContentBudgetFailure.swift"
       ],
       "deferredOwnerGateways": [
+        "T03",
         "T05",
+        "T06",
+        "T07",
         "T08",
         "T14",
         "T18",
@@ -655,8 +719,9 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -674,8 +739,9 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -691,8 +757,10 @@
       "negativeFixtures": [],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -710,8 +778,10 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -729,8 +799,9 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T14",
+        "T16",
+        "T17"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -748,8 +819,9 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T14",
+        "T16",
+        "T17"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -767,8 +839,9 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T14",
+        "T16",
+        "T17"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -786,8 +859,10 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -805,8 +880,10 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -824,8 +901,10 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -843,8 +922,10 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -860,8 +941,10 @@
       "negativeFixtures": [],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -877,8 +960,10 @@
       "negativeFixtures": [],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -896,8 +981,10 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -913,8 +1000,10 @@
       "negativeFixtures": [],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -930,8 +1019,10 @@
       "negativeFixtures": [],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -947,8 +1038,10 @@
       "negativeFixtures": [],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -964,8 +1057,10 @@
       "negativeFixtures": [],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -983,8 +1078,10 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -1002,8 +1099,10 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -1021,8 +1120,8 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -1040,8 +1139,10 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -1059,8 +1160,10 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -1076,8 +1179,10 @@
       "negativeFixtures": [],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -1095,8 +1200,10 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -1114,8 +1221,10 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T07",
+        "T08",
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -1130,9 +1239,11 @@
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
       "negativeFixtures": [],
       "deferredOwnerGateways": [
+        "T04",
         "T05",
         "T06",
-        "T08"
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -1149,9 +1260,11 @@
         "Examples/PublicCoreConsumer/Negative/ContentArtifactRecord.swift"
       ],
       "deferredOwnerGateways": [
+        "T04",
         "T05",
         "T06",
-        "T08"
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -1168,9 +1281,11 @@
         "Examples/PublicCoreConsumer/Negative/ContentGenerationManifest.swift"
       ],
       "deferredOwnerGateways": [
+        "T04",
         "T05",
         "T06",
-        "T08"
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -1187,9 +1302,11 @@
         "Examples/PublicCoreConsumer/Negative/ContentDurabilityProfile.swift"
       ],
       "deferredOwnerGateways": [
+        "T04",
         "T05",
         "T06",
-        "T08"
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -1206,9 +1323,11 @@
         "Examples/PublicCoreConsumer/Negative/ContentSealVerification.swift"
       ],
       "deferredOwnerGateways": [
+        "T04",
         "T05",
         "T06",
-        "T08"
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -1225,9 +1344,11 @@
         "Examples/PublicCoreConsumer/Negative/SealedContentGeneration.swift"
       ],
       "deferredOwnerGateways": [
+        "T04",
         "T05",
         "T06",
-        "T08"
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -1244,9 +1365,11 @@
         "Examples/PublicCoreConsumer/Negative/ContentActiveState.swift"
       ],
       "deferredOwnerGateways": [
+        "T04",
         "T05",
         "T06",
-        "T08"
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -1263,9 +1386,11 @@
         "Examples/PublicCoreConsumer/Negative/ContentActivationReceipt.swift"
       ],
       "deferredOwnerGateways": [
+        "T04",
         "T05",
         "T06",
-        "T08"
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -1283,8 +1408,8 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T06",
-        "T08"
+        "T14",
+        "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
@@ -1300,8 +1425,8 @@
       "negativeFixtures": [],
       "deferredOwnerGateways": [
         "T05",
-        "T08",
         "T14",
+        "T17",
         "T19",
         "T20"
       ],
@@ -1319,8 +1444,8 @@
       "negativeFixtures": [],
       "deferredOwnerGateways": [
         "T05",
-        "T08",
         "T14",
+        "T17",
         "T19",
         "T20"
       ],
@@ -1340,8 +1465,8 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T08",
         "T14",
+        "T17",
         "T19",
         "T20"
       ],
@@ -1361,8 +1486,8 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T08",
         "T14",
+        "T17",
         "T19",
         "T20"
       ],
@@ -1382,8 +1507,8 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T08",
         "T14",
+        "T17",
         "T19",
         "T20"
       ],
@@ -1403,8 +1528,8 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T08",
         "T14",
+        "T17",
         "T19",
         "T20"
       ],
@@ -1424,8 +1549,8 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T08",
         "T14",
+        "T17",
         "T19",
         "T20"
       ],
@@ -1445,8 +1570,8 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T08",
         "T14",
+        "T17",
         "T19",
         "T20"
       ],
@@ -1466,8 +1591,8 @@
       ],
       "deferredOwnerGateways": [
         "T05",
-        "T08",
         "T14",
+        "T17",
         "T19",
         "T20"
       ],
@@ -1575,7 +1700,10 @@
         "Examples/PublicCoreConsumer/Negative/ContentFailure.swift"
       ],
       "deferredOwnerGateways": [
+        "T03",
         "T05",
+        "T06",
+        "T07",
         "T08",
         "T14",
         "T18",
@@ -1594,7 +1722,10 @@
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
       "negativeFixtures": [],
       "deferredOwnerGateways": [
+        "T03",
         "T05",
+        "T06",
+        "T07",
         "T08",
         "T14",
         "T18",
@@ -1613,7 +1744,10 @@
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
       "negativeFixtures": [],
       "deferredOwnerGateways": [
+        "T03",
         "T05",
+        "T06",
+        "T07",
         "T08",
         "T14",
         "T18",
@@ -1632,7 +1766,10 @@
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
       "negativeFixtures": [],
       "deferredOwnerGateways": [
+        "T03",
         "T05",
+        "T06",
+        "T07",
         "T08",
         "T14",
         "T18",
@@ -1653,7 +1790,10 @@
         "Examples/PublicCoreConsumer/Negative/ContentOperationDisposition.swift"
       ],
       "deferredOwnerGateways": [
+        "T03",
         "T05",
+        "T06",
+        "T07",
         "T08",
         "T14",
         "T18",
@@ -1674,7 +1814,10 @@
         "Examples/PublicCoreConsumer/Negative/ContentDiagnostic.swift"
       ],
       "deferredOwnerGateways": [
+        "T03",
         "T05",
+        "T06",
+        "T07",
         "T08",
         "T14",
         "T18",
@@ -1697,7 +1840,10 @@
         "Examples/PublicCoreConsumer/Negative/forged-report.swift"
       ],
       "deferredOwnerGateways": [
+        "T03",
         "T05",
+        "T06",
+        "T07",
         "T08",
         "T14",
         "T18",
@@ -1719,7 +1865,10 @@
         "Examples/PublicCoreConsumer/Negative/snapshot-init.swift"
       ],
       "deferredOwnerGateways": [
+        "T03",
         "T05",
+        "T06",
+        "T07",
         "T08",
         "T14",
         "T18",
@@ -1738,7 +1887,10 @@
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
       "negativeFixtures": [],
       "deferredOwnerGateways": [
+        "T03",
         "T05",
+        "T06",
+        "T07",
         "T08",
         "T14",
         "T18",
@@ -1757,7 +1909,10 @@
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
       "negativeFixtures": [],
       "deferredOwnerGateways": [
+        "T03",
         "T05",
+        "T06",
+        "T07",
         "T08",
         "T14",
         "T18",
@@ -1776,7 +1931,10 @@
       "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
       "negativeFixtures": [],
       "deferredOwnerGateways": [
+        "T03",
         "T05",
+        "T06",
+        "T07",
         "T08",
         "T14",
         "T18",
@@ -1785,5 +1943,6 @@
       "productionAcceptedValueReadbackQualified": false,
       "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
     }
-  ]
+  ],
+  "currentCorrection": "cc02-coordination-corrections-v1.json; reviewed CC01 declaration/access evidence retained, no new public API or issuer authority"
 }

@@ -1,5 +1,5 @@
 {
-  "profile": "scc-cc01-obligation-scope-v1",
+  "profile": "scc-cc02-obligation-scope-v1",
   "rows": [
     {
       "key": "S00-S02:scenario:Q-S01",
@@ -8,7 +8,7 @@
         "CORE_001_missingNullAndEmptyAreDistinct"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -22,7 +22,7 @@
         "CORE_007_ordinalIsNotStableIdentity"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -84,7 +84,7 @@
         "CORE_007_ordinalIsNotStableIdentity"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -125,7 +125,7 @@
         "CORE_009_incompleteMetadataRejected"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -141,7 +141,7 @@
         "CORE_008_childRetainsRegionAfterScopeClose"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -158,7 +158,7 @@
         "CORE_011_opaqueIdentityValidationAndDomains"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -186,7 +186,7 @@
         "CORE_010_unknownRepresentationThrows"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -218,7 +218,7 @@
         "EXT_CORE_005"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -243,7 +243,7 @@
         "EXT_NEG_value"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -1470,10 +1470,11 @@
       "key": "S14:requirement:S14-R001",
       "state": "inProgress",
       "assertions": [
-        "BUD_012_firstCauseAndBoundedSecondaries"
+        "BUD_012_firstCauseAndBoundedSecondaries",
+        "CC02_CLEANUP_001_explicitTimeoutPreservesDispositionAndFirstCause"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -1489,7 +1490,7 @@
         "CC01_016_actualAccessCauseAndInvalidUTF8HaveSafeProjection"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -1515,7 +1516,7 @@
         "CC01_018_referencesViewsFacetsAndOptionalFailureRemainTyped"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -1531,7 +1532,7 @@
         "CC01_014_firstCauseAndIndependentLateFacts"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -1546,7 +1547,7 @@
         "CC01_014_firstCauseAndIndependentLateFacts"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -1574,7 +1575,7 @@
         "CC01_014_firstCauseAndIndependentLateFacts"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -1595,7 +1596,7 @@
         "CC01_007_exactAncestorSpentPendingAndScopeFailure"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -1615,7 +1616,7 @@
         "CC01_017_targetIntWidthIsCheckedBeforeMutation"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -1630,7 +1631,7 @@
         "CC01_007_exactAncestorSpentPendingAndScopeFailure"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -1648,7 +1649,7 @@
         "CC01_002_pagesKeepOriginalPositionsAndTokenBinding"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -1667,7 +1668,7 @@
         "CC01_009_concurrentEscrowAdmissionCannotOverbook"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -1683,7 +1684,7 @@
         "CC01_008_actualReportMappingAndRejectedProvenanceChallenges"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -1702,7 +1703,7 @@
         "CC01_020_actualSiblingCancellationConsumesFullEscrow"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -1740,7 +1741,7 @@
         "CC01_008_actualReportMappingAndRejectedProvenanceChallenges"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -1756,7 +1757,7 @@
         "CC01_008_actualReportMappingAndRejectedProvenanceChallenges"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -1772,7 +1773,7 @@
         "CC01_008_actualReportMappingAndRejectedProvenanceChallenges"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -1800,7 +1801,7 @@
         "CC01_020_actualSiblingCancellationConsumesFullEscrow"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -1826,7 +1827,7 @@
         "CC01_012_policyTighteningAndAttestationIsNotPublicEvidence"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -1843,7 +1844,7 @@
         "CC01_012_policyTighteningAndAttestationIsNotPublicEvidence"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -1913,7 +1914,7 @@
         "CC01_012_policyTighteningAndAttestationIsNotPublicEvidence"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -1939,7 +1940,7 @@
         "testPUB_007_quantumAndDeadlineBounds"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -1952,10 +1953,11 @@
       "state": "inProgress",
       "assertions": [
         "BUD_014_expiredInheritedDeadlineDoesNotRenew",
-        "CC01_010_monotonicDeadlineControlAndCleanupAfterFailure"
+        "CC01_010_monotonicDeadlineControlAndCleanupAfterFailure",
+        "CC02_CLEANUP_002_finalizationDeadlineBeforeExactAfterWithoutCheckpoint"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -1968,10 +1970,11 @@
       "state": "inProgress",
       "assertions": [
         "BUD_003_childFailureLatchesSharedOperation",
-        "BUD_015_cancellationCheckpointLatchesCause"
+        "BUD_015_cancellationCheckpointLatchesCause",
+        "CC02_CLEANUP_003_finishWinsAtActualAdmissionGate"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -2017,10 +2020,14 @@
       "state": "inProgress",
       "assertions": [
         "CC01_010_monotonicDeadlineControlAndCleanupAfterFailure",
-        "CC01_011_cleanupDeadlineQuarantineProjectionAndFirstFailure"
+        "CC01_011_cleanupDeadlineQuarantineProjectionAndFirstFailure",
+        "CC02_CLEANUP_001_explicitTimeoutPreservesDispositionAndFirstCause",
+        "CC02_CLEANUP_002_finalizationDeadlineBeforeExactAfterWithoutCheckpoint",
+        "CC02_CLEANUP_003_finishWinsAtActualAdmissionGate",
+        "CC02_CLEANUP_005_failureAndOwnerPendingNativeAreSeparateFacts"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -2034,10 +2041,12 @@
       "assertions": [
         "BUD_009_droppedAllowanceConsumesFullAmount",
         "CC01_001_residentProductsStrictUTF8LengthAndSharedLifetime",
-        "CC01_011_cleanupDeadlineQuarantineProjectionAndFirstFailure"
+        "CC01_011_cleanupDeadlineQuarantineProjectionAndFirstFailure",
+        "CC02_CLEANUP_004_admissionWinsLeaseSurvivesAndReleaseIsIdempotent",
+        "CC02_CLEANUP_005_failureAndOwnerPendingNativeAreSeparateFacts"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -2129,7 +2138,7 @@
         "CC01_002_pagesKeepOriginalPositionsAndTokenBinding"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -2145,7 +2154,7 @@
         "CC01_013_diagnosticTripwireSafeProjectionAndTruncation"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -2161,7 +2170,7 @@
         "CC01_013_diagnosticTripwireSafeProjectionAndTruncation"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -2187,7 +2196,7 @@
         "CC01_013_diagnosticTripwireSafeProjectionAndTruncation"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -2235,7 +2244,7 @@
         "CC01_005_publicationDescriptorCollisionAndMediaGate"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -2284,7 +2293,7 @@
         "CC01_012_policyTighteningAndAttestationIsNotPublicEvidence"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [
@@ -2299,7 +2308,7 @@
         "CC01_012_policyTighteningAndAttestationIsNotPublicEvidence"
       ],
       "checks": [
-        "cc01-private"
+        "cc02-private"
       ],
       "scope": "Local assertion only; no full inherited scenario acceptance",
       "remainingTasks": [

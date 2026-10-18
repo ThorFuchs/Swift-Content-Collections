@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Regression checks for authored audit boundaries and the actual private harness."""
-import hashlib,json,tempfile,unittest,re
+import hashlib,json,tempfile,unittest,re,os
 from pathlib import Path
 from audit_scaffold import ROOT,authored_symlinks
 
@@ -19,14 +19,14 @@ class CoreScaffoldChecks(unittest.TestCase):
   self.assertIn('.package(name: "Swift-Content-Collections", path: "../..")',manifest)
   self.assertIn('.product(name: "ContentCollectionsCore", package: "Swift-Content-Collections")',manifest)
   pairs=[('ContentCoreTests/SemanticTests.swift','SemanticTests.swift'),
-         ('ContentCoreTests/CC01Tests.swift','CC01Tests.swift'),('ContentBudgetContractTests/BudgetTests.swift','BudgetTests.swift')]
+         ('ContentCoreTests/CC01Tests.swift','CC01Tests.swift'),('ContentCoreTests/CC02CleanupTests.swift','CC02CleanupTests.swift'),('ContentBudgetContractTests/BudgetTests.swift','BudgetTests.swift')]
   for source,copy in pairs:
    self.assertEqual((ROOT/'Tests'/source).read_bytes(),(ROOT/'Tests/CoreImplementation/Tests/CoreImplementationChecks'/copy).read_bytes())
   self.assertFalse((ROOT/'Tests/CoreImplementation/Sources').exists())
  def test_CC01_AUD_003_manifest_dump_document_excludes(self):
   # This consumes the actual SwiftPM dump captured for the current source, not
   # a regex substitute for PackageDescription's parsed target configuration.
-  dump=ROOT/'Evidence/runs/cc01/manifest-final/stdout.log'
+  dump=Path(os.environ.get('SCC_MANIFEST_DUMP', ROOT/'Evidence/runs/cc01/manifest-final/stdout.log'))
   if not dump.exists():self.fail('capture actual final dump-package before this check')
   targets=json.loads(dump.read_text())['targets']
   for target in targets:

@@ -5902,9 +5902,16 @@
         "T14",
         "T15"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null
+      "state": "inProgress",
+      "checks": [
+        "cc02-digest-driver"
+      ],
+      "blocker": "Private raw/SCCD primitive qualified only on recorded Mac debug tuple. Production typed artifact codecs, acceptance and owner budget mapping remain T05/T14/T15; no trust elevation.",
+      "assertions": [
+        "CC02-N01..N10",
+        "CC02-P_*",
+        "CC02-V_*"
+      ]
     },
     {
       "key": "S06-S08:requirement:S08-R012",
@@ -14424,11 +14431,13 @@
       ],
       "state": "inProgress",
       "checks": [
-        "cc01-private"
+        "cc01-private",
+        "cc02-private"
       ],
       "blocker": "Full inherited owner context remains unqualified; listed assertions cover only local Core expectations.",
       "assertions": [
-        "BUD_012_firstCauseAndBoundedSecondaries"
+        "BUD_012_firstCauseAndBoundedSecondaries",
+        "CC02_CLEANUP_001_explicitTimeoutPreservesDispositionAndFirstCause"
       ]
     },
     {
@@ -15103,12 +15112,14 @@
       ],
       "state": "inProgress",
       "checks": [
-        "cc01-private"
+        "cc01-private",
+        "cc02-private"
       ],
       "blocker": "Full inherited owner context remains unqualified; listed assertions cover only local Core expectations.",
       "assertions": [
         "BUD_014_expiredInheritedDeadlineDoesNotRenew",
-        "CC01_010_monotonicDeadlineControlAndCleanupAfterFailure"
+        "CC01_010_monotonicDeadlineControlAndCleanupAfterFailure",
+        "CC02_CLEANUP_002_finalizationDeadlineBeforeExactAfterWithoutCheckpoint"
       ]
     },
     {
@@ -15125,12 +15136,14 @@
       ],
       "state": "inProgress",
       "checks": [
-        "cc01-private"
+        "cc01-private",
+        "cc02-private"
       ],
       "blocker": "Full inherited owner context remains unqualified; listed assertions cover only local Core expectations.",
       "assertions": [
         "BUD_003_childFailureLatchesSharedOperation",
-        "BUD_015_cancellationCheckpointLatchesCause"
+        "BUD_015_cancellationCheckpointLatchesCause",
+        "CC02_CLEANUP_003_finishWinsAtActualAdmissionGate"
       ]
     },
     {
@@ -15198,12 +15211,17 @@
       ],
       "state": "inProgress",
       "checks": [
-        "cc01-private"
+        "cc01-private",
+        "cc02-private"
       ],
       "blocker": "Full inherited owner context remains unqualified; listed assertions cover only local Core expectations.",
       "assertions": [
         "CC01_010_monotonicDeadlineControlAndCleanupAfterFailure",
-        "CC01_011_cleanupDeadlineQuarantineProjectionAndFirstFailure"
+        "CC01_011_cleanupDeadlineQuarantineProjectionAndFirstFailure",
+        "CC02_CLEANUP_001_explicitTimeoutPreservesDispositionAndFirstCause",
+        "CC02_CLEANUP_002_finalizationDeadlineBeforeExactAfterWithoutCheckpoint",
+        "CC02_CLEANUP_003_finishWinsAtActualAdmissionGate",
+        "CC02_CLEANUP_005_failureAndOwnerPendingNativeAreSeparateFacts"
       ]
     },
     {
@@ -15220,13 +15238,16 @@
       ],
       "state": "inProgress",
       "checks": [
-        "cc01-private"
+        "cc01-private",
+        "cc02-private"
       ],
       "blocker": "Full inherited owner context remains unqualified; listed assertions cover only local Core expectations.",
       "assertions": [
         "BUD_009_droppedAllowanceConsumesFullAmount",
         "CC01_001_residentProductsStrictUTF8LengthAndSharedLifetime",
-        "CC01_011_cleanupDeadlineQuarantineProjectionAndFirstFailure"
+        "CC01_011_cleanupDeadlineQuarantineProjectionAndFirstFailure",
+        "CC02_CLEANUP_004_admissionWinsLeaseSurvivesAndReleaseIsIdempotent",
+        "CC02_CLEANUP_005_failureAndOwnerPendingNativeAreSeparateFacts"
       ]
     },
     {

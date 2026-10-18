@@ -214,10 +214,10 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
             return _ContentCleanupBudget(main: self, admitted: _ContentBudgetLedger(cleanupPolicy: cleanupPolicy, start: now))
         }
     }
-    fileprivate func finishCleanup(_ state: ContentOperationDisposition.Cleanup, pendingNative: Bool) {
+    fileprivate func finishCleanup(_ state: ContentOperationDisposition.Cleanup, pendingNative: Bool, resource: ContentFailure.Resource?) {
         domain.health.withLock { health in
             guard health.control == .cleaning else { return }
-            if state != .completed { _ = health.observe(state == .timedOut ? .deadlineExceeded : .cleanupFailed, phase: .cleanup) }
+            if state != .completed { _ = health.observe(state == .timedOut ? .deadlineExceeded : .cleanupFailed, phase: .cleanup, resource: resource) }
             health.control = pendingNative ? .quarantined : .quiescent
         }
     }
@@ -290,13 +290,28 @@ package final class _ContentCleanupBudget: Sendable {
     private let admitted: _ContentBudgetLedger
     private let completed = Mutex<ContentOperationDisposition.Cleanup?>(nil)
     fileprivate init(main: _ContentBudgetLedger, admitted: _ContentBudgetLedger) { self.main = main; self.admitted = admitted }
+    // Linearization gate shared by admission and finalization. The body is
+    // private, synchronous ledger work only: no host callback/await/native call.
+    // Lock order: completed -> admitted domain -> main domain, never reverse.
     private func perform<Result>(_ body: () throws -> Result) throws -> Result {
-        guard completed.withLock({ $0 == nil }) else { throw ContentFailure(code: .readScopeClosed, phase: .cleanup) }
-        do { return try body() }
-        catch let failure as ContentFailure {
-            main.observe(failure.code, phase: .cleanup, resource: failure.resource); throw failure
+        try completed.withLock { state in
+            guard state == nil else { throw ContentFailure(code: .readScopeClosed, phase: .cleanup) }
+            do { return try body() }
+            catch let failure as ContentFailure {
+                main.observe(failure.code, phase: .cleanup, resource: failure.resource); throw failure
+            }
         }
     }
+    #if DEBUG
+    // Rendezvous immediately before the same admission gate. Outside all locks;
+    // no public authority and no callback under a production lock.
+    internal func _challengeCharge(amount: UInt64, beforeAdmission: () -> Void) throws {
+        beforeAdmission(); try charge(.workUnits, amount: amount)
+    }
+    internal func _challengeReserve(bytes: UInt64, beforeAdmission: () -> Void) throws -> ContentBudgetLease {
+        beforeAdmission(); return try reserve(bytes: bytes)
+    }
+    #endif
     package func charge(_ metric: ContentBudgetMetric, amount: UInt64) throws {
         try perform {
             guard [.workUnits, .operations, .evidenceBytes, .diagnosticBytes, .reportItems].contains(metric) else {
@@ -311,14 +326,23 @@ package final class _ContentCleanupBudget: Sendable {
     /// The executing owner supplies its observed native completion fact. This
     /// state projection does not execute or prove any native close operation.
     @discardableResult package func finish(_ requested: ContentOperationDisposition.Cleanup,
-                                           pendingNative: Bool) -> ContentOperationDisposition.Cleanup {
+                                           pendingNative: Bool, at now: ContinuousClock.Instant = .now) -> ContentOperationDisposition.Cleanup {
         completed.withLock { state in
             if let state { return state }
+            // Completion itself is an owned checkpoint. Exact deadline is expired.
+            if requested == .completed && !pendingNative { try? admitted.checkpoint(at: now) }
+            let health = admitted.snapshot()
             let result: ContentOperationDisposition.Cleanup
-            if pendingNative { result = .timedOut }
-            else if requested == .completed && admitted.snapshot().primary == nil { result = .completed }
-            else { result = admitted.snapshot().primary?.code == .deadlineExceeded ? .timedOut : .failed }
-            state = result; admitted.close(); main.finishCleanup(result, pendingNative: pendingNative)
+            if pendingNative || requested == .timedOut || health.primary?.code == .deadlineExceeded { result = .timedOut }
+            else if requested == .completed && health.primary == nil { result = .completed }
+            else { result = .failed }
+            // An owner-observed timeout need not have a locally observed elapsed
+            // time. Record the known finite cleanup limit, never invent elapsed.
+            let resource: ContentFailure.Resource? = result == .timedOut
+                ? (health.primary?.code == .deadlineExceeded ? health.primary?.resource
+                   : .init(deadlineMilliseconds: health.deadlineMilliseconds, elapsedMilliseconds: nil)) : nil
+            state = result; admitted.close()
+            main.finishCleanup(result, pendingNative: pendingNative, resource: resource)
             return result
         }
     }
