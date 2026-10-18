@@ -1,9 +1,9 @@
 {
   "profile": "scc-progress-v1",
   "scaffoldMaterialized": true,
-  "contentImplementationPresent": false,
+  "contentImplementationPresent": true,
   "unrestrictedFullRepositoryReady": false,
-  "runtimeQualificationExecuted": false,
+  "runtimeQualificationExecuted": true,
   "gates": [
     {
       "id": "G01",
@@ -81,18 +81,21 @@
   "tasks": [
     {
       "id": "T00",
-      "state": "notStarted",
-      "records": []
+      "state": "inProgress",
+      "records": [],
+      "reason": "W00 resolver/tuple observed; scoped Core implementation and test work exists. Final clean-source records are returned under Evidence/runs; T01/T02 remain incomplete."
     },
     {
       "id": "T01",
-      "state": "notStarted",
-      "records": []
+      "state": "inProgress",
+      "records": [],
+      "reason": "W00 resolver/tuple observed; scoped Core implementation and test work exists. Final clean-source records are returned under Evidence/runs; T01/T02 remain incomplete."
     },
     {
       "id": "T02",
-      "state": "notStarted",
-      "records": []
+      "state": "inProgress",
+      "records": [],
+      "reason": "W00 resolver/tuple observed; scoped Core implementation and test work exists. Final clean-source records are returned under Evidence/runs; T01/T02 remain incomplete."
     },
     {
       "id": "T03",
@@ -194,5 +197,6 @@
       "state": "blocked",
       "records": []
     }
-  ]
+  ],
+  "currentTranche": "Documentation/Implementation/W01-NOTES.md"
 }

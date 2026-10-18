@@ -30,7 +30,7 @@ def audit():
  for name,edges in g['nodes'].items():
   assert (ROOT/'Sources'/name).is_dir()
   line=next(x for x in manifest.splitlines() if re.search(r'\.(?:target|executableTarget)\(name: "'+re.escape(name)+'"',x))
-  declared=re.search(r'dependencies: \[(.*)\](?:, publicHeadersPath|\),)',line).group(1)
+  declared=line.split('dependencies: [',1)[1].split('], exclude:',1)[0].split('], publicHeadersPath:',1)[0].removesuffix('),').removesuffix(']')
   # Remove external product expressions before extracting internal dependency strings.
   internal=re.sub(r'\.product\(name: "[^"]+", package: "[^"]+"\)','',declared)
   assert re.findall(r'"([^"]+)"',internal)==edges,(name,'edge drift')
@@ -68,7 +68,10 @@ def audit():
  for f in src:
   p=ROOT/f['path'];assert p.is_file() and p.stat().st_size==f['bytes'] and digest(p)==f['sha256'],f['path']
  assert all((ROOT/'Tests'/t/'Scaffold.swift').is_file() or list((ROOT/'Tests'/t).glob('*.swift')) for t in tests)
- assert not any(p.is_symlink() for p in ROOT.rglob('*'))
+ # SwiftPM creates build aliases and fetched upstream trees. Those are runtime
+ # artifacts, not authored scaffold files (including on the first real resolve).
+ assert not any(p.is_symlink() for p in ROOT.rglob('*')
+                if not {'.git','.build','.swiftpm'} & set(p.relative_to(ROOT).parts))
  for f in ['AGENTS.md','CODEX_KICKOFF.md','LICENSE','Documentation/Implementation/RETURN-CONTRACT.md','Tests/Portable/Package.swift','Benchmarks/Package.swift','Integrations/Swift-Content-Collections-Liquid/Package.swift']:
   assert (ROOT/f).is_file(),f
  return {'scope':'static scaffold only','products':16,'implementationTargets':27,'rootTestTargets':17,'publicOwnershipRows':239,'obligations':1126,'fixtureFiles':len(inv),'historicalFilesVerified':len(src),'SwiftRuntimeQualified':False}

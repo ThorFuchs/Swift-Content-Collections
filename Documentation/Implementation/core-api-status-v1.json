@@ -1,0 +1,672 @@
+{
+  "profile": "scc-core-api-progress-v1",
+  "declarationsPresent": 64,
+  "pendingDeclarations": 31,
+  "types": [
+    {
+      "type": "ContentCollectionID",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentEntryID",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentViewID",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentGenerationID",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentRevisionID",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentRootMode",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentPresence",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentPathSegment",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentValuePath",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentEvidencePath",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentEntryLocator",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentValueAddress",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentDescriptorID",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentSchemaAuthority",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Descriptors.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentCollection",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Descriptors.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentEntry",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Values.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentField",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Values.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentValue",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Values.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentValueKind",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Values.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentDescriptor",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Descriptors.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentConstraintKnowledge",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Descriptors.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentSemanticFacets",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentReference",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentView",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentRepresentation",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentRepresentationAvailability",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "PreparedContentRepresentation",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentResourceReference",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentBody",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentRecordPage",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentCatalogPage",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentBudgetContext",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/BudgetContracts.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentBudgetMetric",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/BudgetContracts.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentBudgetLease",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/BudgetLedger.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentBudgetFailure",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Failures.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentSchemaIdentity",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Descriptors.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentDescriptorOrigin",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Descriptors.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentResourceID",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentResourceRevision",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentResource",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "PreparedContentResource",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "PreparedContentBody",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentTemporalFacet",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentURLFacet",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentBodyAssociation",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentResourceAssociation",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentRepresentationName",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentRepresentationContext",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentQualificationReceipt",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentReferenceTarget",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentReferenceResolution",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentViewLifetime",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentViewDuplicatePolicy",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentViewEntryReference",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentViewItem",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Values.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentViewPage",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentStoreID",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentBuildID",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentGenerationScopeID",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentActivationRequestID",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentBlobID",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentArtifactKind",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentArtifactRecord",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentGenerationManifest",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentDurabilityProfile",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentSealVerification",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "SealedContentGeneration",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentActiveState",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentActivationReceipt",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentPageContinuation",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentExposureLimits",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentDescriptorVisibility",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "PreparedContentExposure",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "PreparedContentBinding",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentExposurePageInfo",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentExposureReport",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentPublicationMap",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentPublicationResource",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentPublicationPolicy",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentExportFormat",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentTabularColumn",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentTabularExportPolicy",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentExportReport",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "PreparedContentExport",
+      "owner": "ContentCollectionsCore",
+      "source": null,
+      "state": "notImplemented",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentFailure",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Failures.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentFailureCode",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Failures.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentFailureCategory",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Failures.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentOperationPhase",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Failures.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentOperationDisposition",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Failures.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentDiagnostic",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Failures.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentBudgetAllowance",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/BudgetLedger.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentBudgetSnapshot",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/BudgetContracts.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentOperationalPolicy",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/BudgetContracts.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentCapabilityRequirement",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Capabilities.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    },
+    {
+      "type": "ContentCapabilityEvidence",
+      "owner": "ContentCollectionsCore",
+      "source": "Sources/ContentCollectionsCore/Capabilities.swift",
+      "state": "declarationPresentQualificationPending",
+      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+    }
+  ]
+}

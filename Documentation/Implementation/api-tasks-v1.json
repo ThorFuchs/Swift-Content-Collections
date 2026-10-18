@@ -10,13 +10,13 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentCollectionID.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Identity.swift",
       "contractDocuments": [
         "Documentation/Specification/S00-S02/specification/S01-SEMANTIC-CORE.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -28,14 +28,14 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentEntryID.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Identity.swift",
       "contractDocuments": [
         "Documentation/Specification/S06-S08/specification/S06-IDENTITY-AND-REFERENCES.md",
         "Documentation/Specification/S00-S02/specification/S01-SEMANTIC-CORE.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -47,13 +47,13 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentViewID.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Identity.swift",
       "contractDocuments": [
         "Documentation/Specification/S00-S02/specification/S01-SEMANTIC-CORE.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -65,16 +65,16 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentGenerationID.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Identity.swift",
       "contractDocuments": [
         "Documentation/Specification/S06-S08/specification/S08-ACTIVATION.md",
         "Documentation/Specification/S06-S08/specification/S08-CANDIDATE-AND-SEAL.md",
         "Documentation/Specification/S06-S08/specification/S08-ENCODING-AND-IDENTITY.md",
         "Documentation/Specification/S00-S02/specification/S01-SEMANTIC-CORE.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -86,15 +86,15 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentRevisionID.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Identity.swift",
       "contractDocuments": [
         "Documentation/Specification/S06-S08/specification/S08-ACTIVATION.md",
         "Documentation/Specification/S06-S08/specification/S08-ENCODING-AND-IDENTITY.md",
         "Documentation/Specification/S00-S02/specification/S01-SEMANTIC-CORE.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -106,15 +106,15 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentRootMode.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Identity.swift",
       "contractDocuments": [
         "Documentation/Specification/S12/specification/S12-NATIVE-AND-EXPOSURE.md",
         "Documentation/Specification/S03-S05-S07/specification/S07-BODIES-RESOURCES-FACETS.md",
         "Documentation/Specification/S00-S02/specification/S01-API-CATALOG.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -126,7 +126,7 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentPresence.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Identity.swift",
       "contractDocuments": [
         "Documentation/Specification/S09/specification/S09-ARTIFACT-PROFILES.md",
         "Documentation/Specification/S09/specification/S09-READS-AND-CONTINUATIONS.md",
@@ -135,9 +135,9 @@
         "Documentation/Specification/S00-S02/specification/S01-API-CATALOG.md",
         "Documentation/Specification/S00-S02/specification/S01-SEMANTIC-CORE.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -149,13 +149,13 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentPathSegment.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Identity.swift",
       "contractDocuments": [
         "Documentation/Specification/S00-S02/specification/S01-API-CATALOG.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -167,7 +167,7 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentValuePath.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Identity.swift",
       "contractDocuments": [
         "Documentation/Specification/S13/specification/S13-TABULAR-EXPORT.md",
         "Documentation/Specification/S12/specification/S12-NATIVE-AND-EXPOSURE.md",
@@ -177,9 +177,9 @@
         "Documentation/Specification/S00-S02/specification/S01-API-CATALOG.md",
         "Documentation/Specification/S00-S02/specification/S01-SEMANTIC-CORE.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -191,14 +191,14 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentEvidencePath.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Identity.swift",
       "contractDocuments": [
         "Documentation/Specification/S03-S05-S07/specification/S05-SCHEMA-LIFECYCLE.md",
         "Documentation/Specification/S00-S02/specification/S01-SEMANTIC-CORE.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -210,15 +210,15 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentEntryLocator.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Identity.swift",
       "contractDocuments": [
         "Documentation/Specification/S06-S08/specification/S06-IDENTITY-AND-REFERENCES.md",
         "Documentation/Specification/S00-S02/specification/S01-API-CATALOG.md",
         "Documentation/Specification/S00-S02/specification/S01-SEMANTIC-CORE.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -230,15 +230,15 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentValueAddress.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Identity.swift",
       "contractDocuments": [
         "Documentation/Specification/S09/specification/S09-ARTIFACT-PROFILES.md",
         "Documentation/Specification/S00-S02/specification/S01-API-CATALOG.md",
         "Documentation/Specification/S00-S02/specification/S01-SEMANTIC-CORE.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -250,13 +250,13 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentDescriptorID.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Identity.swift",
       "contractDocuments": [
         "Documentation/Specification/S00-S02/specification/S01-SEMANTIC-CORE.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -268,13 +268,13 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentSchemaAuthority.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Descriptors.swift",
       "contractDocuments": [
         "Documentation/Specification/S03-S05-S07/specification/S05-SCHEMA-LIFECYCLE.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -286,7 +286,7 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentCollection.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Descriptors.swift",
       "contractDocuments": [
         "Documentation/Specification/S15/specification/S15-ACCEPTANCE-AND-RETURN.md",
         "Documentation/Specification/S14/specification/S14-COMPATIBILITY-AND-APIS.md",
@@ -301,9 +301,9 @@
         "Documentation/Specification/S00-S02/specification/S01-SEMANTIC-CORE.md",
         "Documentation/Specification/S00-S02/specification/S02-PACKAGES.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -315,7 +315,7 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentEntry.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Values.swift",
       "contractDocuments": [
         "Documentation/Specification/S09/specification/S09-READS-AND-CONTINUATIONS.md",
         "Documentation/Specification/S06-S08/specification/S06-DEPENDENCIES-AND-APIS.md",
@@ -325,9 +325,9 @@
         "Documentation/Specification/S00-S02/specification/S01-API-CATALOG.md",
         "Documentation/Specification/S00-S02/specification/S01-SEMANTIC-CORE.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -339,14 +339,14 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentField.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Values.swift",
       "contractDocuments": [
         "Documentation/Specification/S00-S02/specification/S01-API-CATALOG.md",
         "Documentation/Specification/S00-S02/specification/S01-SEMANTIC-CORE.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -358,7 +358,7 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentValue.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Values.swift",
       "contractDocuments": [
         "Documentation/Specification/S13/specification/S13-JSON-EXPORT.md",
         "Documentation/Specification/S13/specification/S13-TABULAR-EXPORT.md",
@@ -377,9 +377,9 @@
         "Documentation/Specification/S00-S02/specification/S01-API-CATALOG.md",
         "Documentation/Specification/S00-S02/specification/S01-SEMANTIC-CORE.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -391,13 +391,13 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentValueKind.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Values.swift",
       "contractDocuments": [
         "Documentation/Specification/S00-S02/specification/S01-SEMANTIC-CORE.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -409,7 +409,7 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentDescriptor.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Descriptors.swift",
       "contractDocuments": [
         "Documentation/Specification/S12/specification/S12-APIS-AND-PACKAGES.md",
         "Documentation/Specification/S03-S05-S07/specification/S05-DESCRIPTORS.md",
@@ -417,9 +417,9 @@
         "Documentation/Specification/S00-S02/specification/S01-API-CATALOG.md",
         "Documentation/Specification/S00-S02/specification/S01-SEMANTIC-CORE.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -431,16 +431,16 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentConstraintKnowledge.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Descriptors.swift",
       "contractDocuments": [
         "Documentation/Specification/S03-S05-S07/specification/S05-DESCRIPTORS.md",
         "Documentation/Specification/S03-S05-S07/specification/S05-SCHEMA-LIFECYCLE.md",
         "Documentation/Specification/S00-S02/specification/S01-API-CATALOG.md",
         "Documentation/Specification/S00-S02/specification/S01-SEMANTIC-CORE.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -452,14 +452,14 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentSemanticFacets.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Products.swift",
       "contractDocuments": [
         "Documentation/Specification/S03-S05-S07/specification/S07-BODIES-RESOURCES-FACETS.md",
         "Documentation/Specification/S00-S02/specification/S01-SEMANTIC-CORE.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -471,7 +471,7 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentReference.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Products.swift",
       "contractDocuments": [
         "Documentation/Specification/S06-S08/specification/S06-DEPENDENCIES-AND-APIS.md",
         "Documentation/Specification/S06-S08/specification/S06-IDENTITY-AND-REFERENCES.md",
@@ -479,9 +479,9 @@
         "Documentation/Specification/S00-S02/specification/S01-API-CATALOG.md",
         "Documentation/Specification/S00-S02/specification/S01-SEMANTIC-CORE.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -493,15 +493,15 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentView.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Products.swift",
       "contractDocuments": [
         "Documentation/Specification/S06-S08/specification/S06-DEPENDENCIES-AND-APIS.md",
         "Documentation/Specification/S06-S08/specification/S06-VIEWS.md",
         "Documentation/Specification/S00-S02/specification/S01-SEMANTIC-CORE.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -513,16 +513,16 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentRepresentation.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Products.swift",
       "contractDocuments": [
         "Documentation/Specification/S12/specification/S12-NATIVE-AND-EXPOSURE.md",
         "Documentation/Specification/S03-S05-S07/specification/S07-REPRESENTATIONS.md",
         "Documentation/Specification/S00-S02/specification/S01-API-CATALOG.md",
         "Documentation/Specification/S00-S02/specification/S01-SEMANTIC-CORE.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -534,14 +534,14 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentRepresentationAvailability.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Products.swift",
       "contractDocuments": [
         "Documentation/Specification/S03-S05-S07/specification/S07-REPRESENTATIONS.md",
         "Documentation/Specification/S00-S02/specification/S01-API-CATALOG.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -572,13 +572,13 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentResourceReference.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Products.swift",
       "contractDocuments": [
         "Documentation/Specification/S03-S05-S07/specification/S07-BODIES-RESOURCES-FACETS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -1003,15 +1003,15 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentBudgetContext.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/BudgetContracts.swift",
       "contractDocuments": [
         "Documentation/Specification/S14/specification/S14-BUDGET-LEDGER.md",
         "Documentation/Specification/S14/specification/S14-COMPATIBILITY-AND-APIS.md",
         "Documentation/Specification/S03-S05-S07/specification/S03-AUTHORITY-AND-BUDGETS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -1023,14 +1023,14 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentBudgetMetric.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/BudgetContracts.swift",
       "contractDocuments": [
         "Documentation/Specification/S14/specification/S14-COMPATIBILITY-AND-APIS.md",
         "Documentation/Specification/S03-S05-S07/specification/S03-AUTHORITY-AND-BUDGETS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -1042,15 +1042,15 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentBudgetLease.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/BudgetLedger.swift",
       "contractDocuments": [
         "Documentation/Specification/S14/specification/S14-BUDGET-LEDGER.md",
         "Documentation/Specification/S14/specification/S14-COMPATIBILITY-AND-APIS.md",
         "Documentation/Specification/S03-S05-S07/specification/S03-AUTHORITY-AND-BUDGETS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -1062,14 +1062,14 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentBudgetFailure.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Failures.swift",
       "contractDocuments": [
         "Documentation/Specification/S14/specification/S14-COMPATIBILITY-AND-APIS.md",
         "Documentation/Specification/S03-S05-S07/specification/S03-AUTHORITY-AND-BUDGETS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -1081,13 +1081,13 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentSchemaIdentity.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Descriptors.swift",
       "contractDocuments": [
         "Documentation/Specification/S03-S05-S07/specification/S05-SCHEMA-LIFECYCLE.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -1099,13 +1099,13 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentDescriptorOrigin.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Descriptors.swift",
       "contractDocuments": [
         "Documentation/Specification/S03-S05-S07/specification/S05-SCHEMA-LIFECYCLE.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -1117,13 +1117,13 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentResourceID.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Identity.swift",
       "contractDocuments": [
         "Documentation/Specification/S03-S05-S07/specification/S07-BODIES-RESOURCES-FACETS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -1135,13 +1135,13 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentResourceRevision.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Identity.swift",
       "contractDocuments": [
         "Documentation/Specification/S03-S05-S07/specification/S07-BODIES-RESOURCES-FACETS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -1210,13 +1210,13 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentTemporalFacet.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Products.swift",
       "contractDocuments": [
         "Documentation/Specification/S03-S05-S07/specification/S07-BODIES-RESOURCES-FACETS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -1228,13 +1228,13 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentURLFacet.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Products.swift",
       "contractDocuments": [
         "Documentation/Specification/S03-S05-S07/specification/S07-BODIES-RESOURCES-FACETS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -1246,13 +1246,13 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentBodyAssociation.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Products.swift",
       "contractDocuments": [
         "Documentation/Specification/S03-S05-S07/specification/S07-BODIES-RESOURCES-FACETS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -1264,13 +1264,13 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentResourceAssociation.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Products.swift",
       "contractDocuments": [
         "Documentation/Specification/S03-S05-S07/specification/S07-BODIES-RESOURCES-FACETS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -1282,14 +1282,14 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentRepresentationName.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Identity.swift",
       "contractDocuments": [
         "Documentation/Specification/S12/specification/S12-NATIVE-AND-EXPOSURE.md",
         "Documentation/Specification/S03-S05-S07/specification/S07-REPRESENTATIONS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -1301,13 +1301,13 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentRepresentationContext.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Products.swift",
       "contractDocuments": [
         "Documentation/Specification/S03-S05-S07/specification/S07-REPRESENTATIONS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -1319,14 +1319,14 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentQualificationReceipt.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Products.swift",
       "contractDocuments": [
         "Documentation/Specification/S14/specification/S14-DIAGNOSTICS-AND-TRUST.md",
         "Documentation/Specification/S03-S05-S07/specification/S07-REPRESENTATIONS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -1970,14 +1970,14 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentReferenceTarget.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Products.swift",
       "contractDocuments": [
         "Documentation/Specification/S06-S08/specification/S06-DEPENDENCIES-AND-APIS.md",
         "Documentation/Specification/S06-S08/specification/S06-IDENTITY-AND-REFERENCES.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -1989,14 +1989,14 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentReferenceResolution.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Products.swift",
       "contractDocuments": [
         "Documentation/Specification/S06-S08/specification/S06-DEPENDENCIES-AND-APIS.md",
         "Documentation/Specification/S06-S08/specification/S06-IDENTITY-AND-REFERENCES.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -2008,13 +2008,13 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentViewLifetime.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Products.swift",
       "contractDocuments": [
         "Documentation/Specification/S06-S08/specification/S06-DEPENDENCIES-AND-APIS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -2026,13 +2026,13 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentViewDuplicatePolicy.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Products.swift",
       "contractDocuments": [
         "Documentation/Specification/S06-S08/specification/S06-DEPENDENCIES-AND-APIS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -2044,14 +2044,14 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentViewEntryReference.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Products.swift",
       "contractDocuments": [
         "Documentation/Specification/S06-S08/specification/S06-DEPENDENCIES-AND-APIS.md",
         "Documentation/Specification/S06-S08/specification/S06-VIEWS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -2063,14 +2063,14 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentViewItem.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Values.swift",
       "contractDocuments": [
         "Documentation/Specification/S06-S08/specification/S06-DEPENDENCIES-AND-APIS.md",
         "Documentation/Specification/S06-S08/specification/S06-VIEWS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -2101,15 +2101,15 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentStoreID.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Identity.swift",
       "contractDocuments": [
         "Documentation/Specification/S06-S08/specification/S08-CANDIDATE-AND-SEAL.md",
         "Documentation/Specification/S06-S08/specification/S08-ENCODING-AND-IDENTITY.md",
         "Documentation/Specification/S06-S08/specification/S08-READERS-RECOVERY-AND-APIS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -2121,15 +2121,15 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentBuildID.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Identity.swift",
       "contractDocuments": [
         "Documentation/Specification/S06-S08/specification/S08-CANDIDATE-AND-SEAL.md",
         "Documentation/Specification/S06-S08/specification/S08-ENCODING-AND-IDENTITY.md",
         "Documentation/Specification/S06-S08/specification/S08-READERS-RECOVERY-AND-APIS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -2141,14 +2141,14 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentGenerationScopeID.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Identity.swift",
       "contractDocuments": [
         "Documentation/Specification/S06-S08/specification/S08-CANDIDATE-AND-SEAL.md",
         "Documentation/Specification/S06-S08/specification/S08-READERS-RECOVERY-AND-APIS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -2160,14 +2160,14 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentActivationRequestID.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Identity.swift",
       "contractDocuments": [
         "Documentation/Specification/S06-S08/specification/S08-ENCODING-AND-IDENTITY.md",
         "Documentation/Specification/S06-S08/specification/S08-READERS-RECOVERY-AND-APIS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -2179,15 +2179,15 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentBlobID.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Identity.swift",
       "contractDocuments": [
         "Documentation/Specification/S09/specification/S09-BYTE-TREES-AND-TABLES.md",
         "Documentation/Specification/S06-S08/specification/S08-ENCODING-AND-IDENTITY.md",
         "Documentation/Specification/S06-S08/specification/S08-READERS-RECOVERY-AND-APIS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -4212,14 +4212,14 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentFailure.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Failures.swift",
       "contractDocuments": [
         "Documentation/Specification/S14/specification/S14-COMPATIBILITY-AND-APIS.md",
         "Documentation/Specification/S14/specification/S14-ERRORS-AND-DISPOSITIONS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -4231,13 +4231,13 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentFailureCode.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Failures.swift",
       "contractDocuments": [
         "Documentation/Specification/S14/specification/S14-COMPATIBILITY-AND-APIS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -4249,13 +4249,13 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentFailureCategory.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Failures.swift",
       "contractDocuments": [
         "Documentation/Specification/S14/specification/S14-COMPATIBILITY-AND-APIS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -4267,13 +4267,13 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentOperationPhase.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Failures.swift",
       "contractDocuments": [
         "Documentation/Specification/S14/specification/S14-COMPATIBILITY-AND-APIS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -4285,14 +4285,14 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentOperationDisposition.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Failures.swift",
       "contractDocuments": [
         "Documentation/Specification/S14/specification/S14-COMPATIBILITY-AND-APIS.md",
         "Documentation/Specification/S14/specification/S14-ERRORS-AND-DISPOSITIONS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -4304,15 +4304,15 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentDiagnostic.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Failures.swift",
       "contractDocuments": [
         "Documentation/Specification/S14/specification/S14-CANCELLATION-AND-CLEANUP.md",
         "Documentation/Specification/S14/specification/S14-COMPATIBILITY-AND-APIS.md",
         "Documentation/Specification/S14/specification/S14-DIAGNOSTICS-AND-TRUST.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -4324,14 +4324,14 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentBudgetAllowance.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/BudgetLedger.swift",
       "contractDocuments": [
         "Documentation/Specification/S14/specification/S14-BUDGET-LEDGER.md",
         "Documentation/Specification/S14/specification/S14-COMPATIBILITY-AND-APIS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -4343,14 +4343,14 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentBudgetSnapshot.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/BudgetContracts.swift",
       "contractDocuments": [
         "Documentation/Specification/S14/specification/S14-BUDGET-LEDGER.md",
         "Documentation/Specification/S14/specification/S14-COMPATIBILITY-AND-APIS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -4362,13 +4362,13 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentOperationalPolicy.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/BudgetContracts.swift",
       "contractDocuments": [
         "Documentation/Specification/S14/specification/S14-COMPATIBILITY-AND-APIS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -4380,13 +4380,13 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentCapabilityRequirement.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Capabilities.swift",
       "contractDocuments": [
         "Documentation/Specification/S14/specification/S14-COMPATIBILITY-AND-APIS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -4398,13 +4398,13 @@
         "T01",
         "T02"
       ],
-      "intendedSource": "./Sources/ContentCollectionsCore/ContentCapabilityEvidence.swift",
+      "intendedSource": "./Sources/ContentCollectionsCore/Capabilities.swift",
       "contractDocuments": [
         "Documentation/Specification/S14/specification/S14-COMPATIBILITY-AND-APIS.md"
       ],
-      "implementationState": "notImplemented",
+      "implementationState": "declarationPresentQualificationPending",
       "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "signatureState": "Swift6_declaration_present_scoped_internal_and_public_checks_required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     }
   ]
