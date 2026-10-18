@@ -21,7 +21,7 @@ package struct _SCCVLimits: Sendable {
 package enum _SCCVJSONCall: String { case admission, numberParse, numberRender, objectBuild }
 package enum _SCCVEvent: Equatable {
     case entry, work, jsonAdmitted(_SCCVJSONCall), jsonEntered(_SCCVJSONCall), jsonReturned(_SCCVJSONCall)
-    case cryptoAdmitted, cryptoBegin, cryptoBytes, cryptoFinalize, cryptoResult
+    case cryptoAdmitted, cryptoBegin, cryptoBytes, cryptoUpdated, cryptoFinalize, cryptoResult
 }
 
 /// Trusted owning callers MUST retain the bundle for the lifetime of every
@@ -192,10 +192,14 @@ package final class _SCCVCodec {
                 case .result: try event(.cryptoResult)
                 }
             })
+            try budget.checkCancellation() // actual context constructor returned
             for start in stride(from: 0, to: input.bytes.count, by: 1024) {
+                try budget.checkCancellation()
                 try digest!.update(input.bytes[start..<min(start + 1024, input.bytes.count)])
+                try event(.cryptoUpdated) // actual opaque update returned
             }
             let bytes = try digest!.finalize()
+            try budget.checkCancellation()
             let id = try ContentBlobID(verifiedBytes: bytes)
             try budget.checkCancellation()
             transferred = true

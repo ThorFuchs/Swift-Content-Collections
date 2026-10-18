@@ -196,7 +196,7 @@ import JSON
         }
     }
     @Test func CC03_014_cancelEntryWorkSiblingCryptoAndResultFirstCause() throws {
-        for boundary in [_SCCVEvent.entry,.work,.jsonAdmitted(.admission),.jsonReturned(.admission),.cryptoBegin,.cryptoBytes,.cryptoFinalize,.cryptoResult] {
+        for boundary in [_SCCVEvent.entry,.work,.jsonAdmitted(.admission),.jsonReturned(.admission),.cryptoBegin,.cryptoBytes,.cryptoUpdated,.cryptoFinalize,.cryptoResult] {
             let root = try CC03.root(); var limits = _SCCVLimits(); limits.quantum = 1
             let codec = try _SCCVCodec(budget:root,limits:limits); var reached = false
             codec._probe = { event in if event == boundary && !reached { reached = true; root.observe(.cancelled) } }

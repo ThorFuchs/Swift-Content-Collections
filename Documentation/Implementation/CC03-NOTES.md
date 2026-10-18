@@ -50,7 +50,8 @@ logical call context/chunk/result scratch5152 and retained blob64. The complete 
 cost must fit, is escrowed and fully consumed without a report. Input bundle captures
 outlive the actual hash invocation; the wrapper explicitly destroys the invocation before
 releasing context ownership. Hooks check the same owner before/after opaque work and at
-post-finalize delivery. Each update is <=1024 bytes. Typed primitive failures map by context:
+post-finalize delivery. Each update is <=1024 bytes, with an explicit owner checkpoint immediately after
+its actual return and a direct post-update cancellation regression. Typed primitive failures map by context:
 invalidPolicy configuration, actual capacity/overflow resource, inconsistent trusted
 state/length/count accounting, hook ContentFailure unchanged. Hostile-wire framing is
 handled by the decoder before hashing. Unreachable primitive-error branches retain source
