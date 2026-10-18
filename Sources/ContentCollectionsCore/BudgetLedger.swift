@@ -293,8 +293,16 @@ package final class _ContentCleanupBudget: Sendable {
     // Linearization gate shared by admission and finalization. The body is
     // private, synchronous ledger work only: no host callback/await/native call.
     // Lock order: completed -> admitted domain -> main domain, never reverse.
-    private func perform<Result>(_ body: () throws -> Result) throws -> Result {
-        try completed.withLock { state in
+    private func perform<Result>(beforeAdmission: (() -> Void)? = nil, _ body: () throws -> Result) throws -> Result {
+        #if DEBUG
+        if let beforeAdmission {
+            // Pause after observing open, in exactly the old check/issue gap.
+            // The read gives no authority: the gate below must revalidate it.
+            guard completed.withLock({ $0 == nil }) else { throw ContentFailure(code: .readScopeClosed, phase: .cleanup) }
+            beforeAdmission() // outside all locks
+        }
+        #endif
+        return try completed.withLock { state in
             guard state == nil else { throw ContentFailure(code: .readScopeClosed, phase: .cleanup) }
             do { return try body() }
             catch let failure as ContentFailure {
@@ -305,22 +313,28 @@ package final class _ContentCleanupBudget: Sendable {
     #if DEBUG
     // Rendezvous immediately before the same admission gate. Outside all locks;
     // no public authority and no callback under a production lock.
-    internal func _challengeCharge(amount: UInt64, beforeAdmission: () -> Void) throws {
-        beforeAdmission(); try charge(.workUnits, amount: amount)
+    internal func _challengeCharge(amount: UInt64, beforeAdmission: @escaping () -> Void) throws {
+        try charge(.workUnits, amount: amount, beforeAdmission: beforeAdmission)
     }
-    internal func _challengeReserve(bytes: UInt64, beforeAdmission: () -> Void) throws -> ContentBudgetLease {
-        beforeAdmission(); return try reserve(bytes: bytes)
+    internal func _challengeReserve(bytes: UInt64, beforeAdmission: @escaping () -> Void) throws -> ContentBudgetLease {
+        try reserve(bytes: bytes, beforeAdmission: beforeAdmission)
     }
     #endif
     package func charge(_ metric: ContentBudgetMetric, amount: UInt64) throws {
-        try perform {
+        try charge(metric, amount: amount, beforeAdmission: nil)
+    }
+    private func charge(_ metric: ContentBudgetMetric, amount: UInt64, beforeAdmission: (() -> Void)?) throws {
+        try perform(beforeAdmission: beforeAdmission) {
             guard [.workUnits, .operations, .evidenceBytes, .diagnosticBytes, .reportItems].contains(metric) else {
                 throw admitted.observe(.authorityRevoked, phase: .cleanup)
             }
             try admitted.charge(metric, amount: amount)
         }
     }
-    package func reserve(bytes: UInt64) throws -> ContentBudgetLease { try perform { try admitted.reserve(.retainedBytes, amount: bytes) } }
+    package func reserve(bytes: UInt64) throws -> ContentBudgetLease { try reserve(bytes: bytes, beforeAdmission: nil) }
+    private func reserve(bytes: UInt64, beforeAdmission: (() -> Void)?) throws -> ContentBudgetLease {
+        try perform(beforeAdmission: beforeAdmission) { try admitted.reserve(.retainedBytes, amount: bytes) }
+    }
     package func checkpoint(at now: ContinuousClock.Instant = .now) throws { try perform { try admitted.checkpoint(at: now) } }
     package func snapshot() -> ContentBudgetSnapshot { admitted.snapshot() }
     /// The executing owner supplies its observed native completion fact. This

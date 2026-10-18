@@ -13,7 +13,9 @@ The actual root cleanup helper preserves explicit timedOut, checks its monotonic
 deadline during completion, and uses one short gate for admission and finalization.
 All work under that gate is private synchronous ledger work. No await, native call
 or user callback runs under it. DEBUG rendezvous callbacks run immediately before
-the real admission gate, outside locks. Deterministic tests cover explicit timeout,
+the real admission gate, outside locks, after an optimistic open-state read.
+That read supplies no authority; the same actual gate must revalidate it. This
+forces the former check/issue interleaving without a callback under the lock. Deterministic tests cover explicit timeout,
 before/exact/after deadline without an earlier checkpoint, prior first cause,
 repeated finish, both admission orderings and already-transferred lease release.
 A post-finish refusal cannot append a contradictory main failure. Pending native
