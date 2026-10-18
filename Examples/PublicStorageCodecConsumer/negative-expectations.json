@@ -1,26 +1,32 @@
 {
   "_SCCVCodec": {
     "member": "_SCCVCodec",
-    "reason": "inaccessible"
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
   },
   "_SCCVLimits": {
     "member": "_SCCVLimits",
-    "reason": "inaccessible"
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
   },
   "_SCCVBytes": {
     "member": "_SCCVBytes",
-    "reason": "inaccessible"
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
   },
   "_SCCVDecoded": {
     "member": "_SCCVDecoded",
-    "reason": "inaccessible"
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
   },
   "_SCCVBlob": {
     "member": "_SCCVBlob",
-    "reason": "inaccessible"
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
   },
   "_ContentUnreportedCall": {
     "member": "_ContentUnreportedCall",
-    "reason": "inaccessible"
+    "reason": "has no member named",
+    "module": "ContentCollectionsCore"
   }
 }

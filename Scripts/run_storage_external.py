@@ -25,7 +25,11 @@ def main():
      out=a.output/('negative-'+name);out.mkdir();record=bounded_run(['swift','build'],staged,out)
      logs=(out/'stdout.log').read_text()+(out/'stderr.log').read_text()
      errors=[line for line in logs.splitlines() if re.search(r'Probe.swift:\d+:\d+: error:',line)]
-     reached=record['exitCode']!=0 and record['captureFailure'] is None and bool(errors) and all(expect['member'] in line and expect['reason'] in line for line in errors)
+     # Public lookup hides package names entirely on this Swift toolchain.
+     # Private actual-root tests/source establish the same names do exist;
+     # require the exact module+name refusal and an independent positive build.
+     exact=f"module '{expect['module']}' has no member named '{expect['member']}'"
+     reached=record['exitCode']!=0 and record['captureFailure'] is None and len(errors)==1 and exact in errors[0]
      record.update(assertion='EXT_STORAGE_NEG_'+name,expected=expect,diagnostics=errors,reached=reached)
      (out/'observation.json').write_text(json.dumps(record,indent=2)+'\n');negatives.append(record);probe.unlink()
     out=a.output/'positive-after-negatives';out.mkdir();control=bounded_run(['swift','build'],staged,out)

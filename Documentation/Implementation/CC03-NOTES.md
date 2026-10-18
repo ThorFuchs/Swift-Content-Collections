@@ -69,7 +69,10 @@ qualification; this note does not substitute for those records.
 
 Final Mac checks explicitly select full Xcode-beta/SDK27.2, Swift6.4/language6 and floors27.
 Global developer selection is unchanged. Private/public/negative/digest execution remains
-separate. Early access/test-member mistakes are retained as unqualified original evidence.
+separate. Early access/test-member mistakes and the initial negative checker assumption are retained
+as unqualified original evidence. Swift public lookup hides package names as module
+"has no member named"; the checker requires that exact module/name, actual private
+source/runtime proof that the name exists, and an independent successful public control.
 No required check is skipped or inferred from a zero-test autorun.
 
 T01/T02/T04/T05 remain partial beyond the stated codec/owner/Mac-debug scope. All30 Storage
