@@ -1,0 +1,212 @@
+{
+  "allowance": {
+    "type": "ContentBudgetAllowance",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "descriptor": {
+    "type": "ContentDescriptor",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "generation": {
+    "type": "ContentGenerationID",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "invocation": {
+    "type": "ContentBudgetAllowance",
+    "member": "parseJSON",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "lease": {
+    "type": "ContentBudgetLease",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "receipt": {
+    "type": "ContentQualificationReceipt",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "reference": {
+    "type": "ContentReference",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "value": {
+    "type": "ContentValue",
+    "member": "prepare",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "PreparedContentRepresentation": {
+    "type": "PreparedContentRepresentation",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentBody": {
+    "type": "ContentBody",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentRecordPage": {
+    "type": "ContentRecordPage",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentCatalogPage": {
+    "type": "ContentCatalogPage",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentResource": {
+    "type": "ContentResource",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "PreparedContentResource": {
+    "type": "PreparedContentResource",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "PreparedContentBody": {
+    "type": "PreparedContentBody",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentViewPage": {
+    "type": "ContentViewPage",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentArtifactRecord": {
+    "type": "ContentArtifactRecord",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentGenerationManifest": {
+    "type": "ContentGenerationManifest",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentDurabilityProfile": {
+    "type": "ContentDurabilityProfile",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentSealVerification": {
+    "type": "ContentSealVerification",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "SealedContentGeneration": {
+    "type": "SealedContentGeneration",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentActiveState": {
+    "type": "ContentActiveState",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentActivationReceipt": {
+    "type": "ContentActivationReceipt",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentPageContinuation": {
+    "type": "ContentPageContinuation",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "PreparedContentExposure": {
+    "type": "PreparedContentExposure",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "PreparedContentBinding": {
+    "type": "PreparedContentBinding",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentExposurePageInfo": {
+    "type": "ContentExposurePageInfo",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentExposureReport": {
+    "type": "ContentExposureReport",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentPublicationMap": {
+    "type": "ContentPublicationMap",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentPublicationResource": {
+    "type": "ContentPublicationResource",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentPublicationPolicy": {
+    "type": "ContentPublicationPolicy",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "ContentExportReport": {
+    "type": "ContentExportReport",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "PreparedContentExport": {
+    "type": "PreparedContentExport",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "forged-report": {
+    "type": "ContentBudgetAllowance",
+    "member": "settle",
+    "reason": "has no member",
+    "positiveControl": "checkBudgetPort and positive-after-negatives"
+  },
+  "snapshot": {
+    "type": "ContentBudgetSnapshot",
+    "member": "spent",
+    "reason": "cannot assign",
+    "positiveControl": "checkBudgetPort and positive-after-negatives"
+  }
+}

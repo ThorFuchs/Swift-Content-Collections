@@ -1,0 +1,227 @@
+import JSON
+
+/// Finite host configuration; it does not admit an exposure plan or confer I/O.
+public struct ContentExposureLimits: Sendable {
+    public enum Metric: String, Sendable, CaseIterable {
+        case bindings, bindingNameUTF8Bytes, preparedNodes, maximumDepth, recordsPerBinding, totalRecords
+        case canonicalTextAndKeyUTF8Bytes, numberTokenUTF8Bytes, descriptorFields, descriptorTextUTF8Bytes
+        case representationPayloadUTF8Bytes, representationSlots, resourceMapEntries, resourceMapUTF8Bytes
+        case perBufferedResourceBytes, totalBufferedResourceBytes, reportEntries, logicalRetainedBytes
+        case workUnits, storeOperations, siblingOperations
+    }
+    public let caps: [Metric: UInt64]
+    public init(caps: [Metric: UInt64]) throws {
+        guard Metric.allCases.allSatisfy({ caps[$0] != nil }), caps[.maximumDepth, default: 0] > 0,
+              caps.values.allSatisfy({ $0 < UInt64.max && Int(exactly: $0) != nil }) else {
+            throw ContentFailure(code: .invalidExposurePlan, phase: .admission)
+        }
+        self.caps = caps
+    }
+    public static var defaults: Self {
+        try! .init(caps: [.bindings: 64, .bindingNameUTF8Bytes: 128, .preparedNodes: 100000, .maximumDepth: 64,
+                         .recordsPerBinding: 1000, .totalRecords: 10000, .canonicalTextAndKeyUTF8Bytes: 8388608,
+                         .numberTokenUTF8Bytes: 1048576, .descriptorFields: 10000, .descriptorTextUTF8Bytes: 1048576,
+                         .representationPayloadUTF8Bytes: 8388608, .representationSlots: 10000, .resourceMapEntries: 1000,
+                         .resourceMapUTF8Bytes: 1048576, .perBufferedResourceBytes: 8388608, .totalBufferedResourceBytes: 33554432,
+                         .reportEntries: 10000, .logicalRetainedBytes: 67108864, .workUnits: 10000000,
+                         .storeOperations: 20000, .siblingOperations: 20000])
+    }
+    public func tightened(_ restrictions: [Metric: UInt64]) throws -> Self {
+        var effective = caps
+        for (metric, cap) in restrictions { effective[metric] = min(cap, effective[metric]!) }
+        return try .init(caps: effective)
+    }
+}
+public enum ContentDescriptorVisibility: Sendable {
+    public enum Field: String, Sendable, CaseIterable, Hashable { case title, description, type, format, required, nullable, deprecated }
+    case none
+    case publicDescriptor(fields: Set<Field>, policyRevision: ContentRevisionID)
+}
+public struct ContentExposurePageInfo: Sendable {
+    public let generationID: ContentGenerationID
+    public let selection: ContentPageContinuation.Selection
+    public let positions: [UInt64]
+    public let continuation: ContentPageContinuation?
+    public var hasMore: Bool { continuation != nil }
+    package init(binding: _ContentPageBinding, positions: [UInt64], continuation: ContentPageContinuation?,
+                 population: UInt64, limit: UInt64, budget: any ContentBudgetContext) throws {
+        guard binding.selection != .catalog else { throw ContentFailure(code: .invalidExposurePlan, phase: .exposure) }
+        try binding.check(continuation, positions: positions, population: population, limit: limit, budget: budget)
+        generationID = binding.generationID; selection = binding.selection; self.positions = positions; self.continuation = continuation
+    }
+}
+public struct PreparedContentBinding: Sendable {
+    public enum Selection: Sendable {
+        case value(ContentValue), records(ContentRecordPage), view(ContentViewPage)
+    }
+    public struct Descriptor: Sendable {
+        public enum Value: Sendable {
+            case text(String), types([ContentValueKind]), constraint(ContentConstraintKnowledge<Bool>)
+        }
+        public let address: ContentValueAddress
+        public let fields: [ContentDescriptorVisibility.Field: Value]
+        package init(address: ContentValueAddress, fields: [ContentDescriptorVisibility.Field: Value], visibility: ContentDescriptorVisibility) throws {
+            switch visibility {
+            case .none: guard fields.isEmpty else { throw ContentFailure(code: .invalidExposurePlan, phase: .exposure) }
+            case .publicDescriptor(let permitted, _):
+                guard Set(fields.keys).isSubset(of: permitted) else { throw ContentFailure(code: .invalidExposurePlan, phase: .exposure) }
+            }
+            for (field, value) in fields {
+                let valid: Bool
+                switch (field, value) {
+                case (.title, .text), (.description, .text), (.format, .text), (.type, .types),
+                     (.required, .constraint), (.nullable, .constraint), (.deprecated, .constraint): valid = true
+                default: valid = false
+                }
+                guard valid else { throw ContentFailure(code: .invalidExposurePlan, phase: .exposure) }
+            }
+            self.address = address; self.fields = fields
+        }
+    }
+    public let name: JSONKey
+    public let generationID: ContentGenerationID
+    public let selection: Selection
+    public let descriptors: [Descriptor]
+    public let representations: [PreparedContentRepresentation]
+    public let resources: [PreparedContentResource]
+    public let pageInfo: ContentExposurePageInfo?
+    package init(name: JSONKey, generationID: ContentGenerationID, selection: Selection, descriptors: [Descriptor],
+                 representations: [PreparedContentRepresentation], resources: [PreparedContentResource],
+                 pageInfo: ContentExposurePageInfo?, limits: ContentExposureLimits, budget: any ContentBudgetContext) throws {
+        guard !name.string.isEmpty, UInt64(name.string.utf8.count) <= limits.caps[.bindingNameUTF8Bytes]! else {
+            throw ContentFailure(code: .invalidExposurePlan, phase: .exposure)
+        }
+        let values: [ContentValue], positions: [UInt64]?, token: ContentPageContinuation?, pageSelection: ContentPageContinuation.Selection?
+        switch selection {
+        case .value(let value):
+            values = [value]; positions = nil; token = nil; pageSelection = nil
+        case .records(let page):
+            guard page.generationID == generationID else { throw ContentFailure(code: .generationMismatch, phase: .exposure) }
+            values = page.entries.map(\.value); positions = page.entries.map(\.locator.ordinal)
+            token = page.continuation; pageSelection = .records(page.collectionID)
+        case .view(let page):
+            guard page.generationID == generationID else { throw ContentFailure(code: .generationMismatch, phase: .exposure) }
+            values = page.items.map(\.entry.value); positions = page.items.map(\.viewOrdinal)
+            token = page.continuation; pageSelection = .view(page.viewID)
+        }
+        let roots = values.map(\.address)
+        guard roots.allSatisfy({ $0.generationID == generationID }) else { throw ContentFailure(code: .generationMismatch, phase: .exposure) }
+        if let pageInfo {
+            guard pageInfo.generationID == generationID, pageInfo.selection == pageSelection,
+                  pageInfo.positions == positions, pageInfo.continuation?.bytes == token?.bytes else {
+                throw ContentFailure(code: .exposureIncompleteMembership, phase: .exposure)
+            }
+        } else if token != nil { throw ContentFailure(code: .exposureIncompleteMembership, phase: .exposure) }
+        func contains(_ address: ContentValueAddress) throws -> Bool {
+            for value in values {
+                let root = value.address
+                guard root.generationID == address.generationID && root.collectionID == address.collectionID &&
+                        address.path.segments.starts(with: root.path.segments) else { continue }
+                var cursor = value
+                for segment in address.path.segments.dropFirst(root.path.segments.count) {
+                    try budget.checkCancellation(); try budget.charge(.workUnits, amount: 1)
+                    let next: ContentPresence<ContentValue>
+                    switch segment { case .property(let key): next = try cursor.member(key); case .index(let index): next = try cursor.element(at: index) }
+                    guard case .present(let child) = next else { return false }
+                    cursor = child
+                }
+                return true
+            }
+            return false
+        }
+        var seen = Set<ContentValueAddress>()
+        for descriptor in descriptors {
+            try budget.checkCancellation(); try budget.charge(.workUnits, amount: 1)
+            guard try contains(descriptor.address), seen.insert(descriptor.address).inserted else { throw ContentFailure(code: .artifactIntegrityFailure, phase: .exposure) }
+        }
+        // One owner may have several differently named slots; exact duplicate
+        // slots are rejected without treating a shared underlying value as new.
+        var slotNames: [ContentValueAddress: Set<ContentRepresentationName>] = [:]
+        for representation in representations {
+            try budget.checkCancellation(); try budget.charge(.workUnits, amount: 1)
+            guard try contains(representation.owner), slotNames[representation.owner, default: []].insert(representation.representation.name).inserted else {
+                throw ContentFailure(code: .artifactIntegrityFailure, phase: .exposure)
+            }
+        }
+        var resourceIDs = Set<ContentResourceID>()
+        for resource in resources {
+            try budget.checkCancellation(); try budget.charge(.workUnits, amount: 1)
+            guard resource.resource.generationID == generationID, resourceIDs.insert(resource.resource.reference.id).inserted else {
+                throw ContentFailure(code: .generationMismatch, phase: .exposure)
+            }
+        }
+        guard UInt64(roots.count) <= limits.caps[.recordsPerBinding]!, UInt64(representations.count) <= limits.caps[.representationSlots]!,
+              UInt64(resources.count) <= limits.caps[.resourceMapEntries]! else { throw ContentFailure(code: .exposureLimitExceeded, phase: .exposure) }
+        self.name = name; self.generationID = generationID; self.selection = selection; self.descriptors = descriptors
+        self.representations = representations; self.resources = resources; self.pageInfo = pageInfo
+    }
+}
+public struct ContentExposureReport: Sendable {
+    public struct Binding: Sendable {
+        public enum Outcome: String, Sendable { case present, omittedMissing }
+        public let name: JSONKey
+        public let outcome: Outcome
+        public let selectedAddresses: [ContentValueAddress]
+        public let pageInfo: ContentExposurePageInfo?
+        package init(name: JSONKey, outcome: Outcome, selectedAddresses: [ContentValueAddress], pageInfo: ContentExposurePageInfo?) {
+            self.name = name; self.outcome = outcome; self.selectedAddresses = selectedAddresses; self.pageInfo = pageInfo
+        }
+    }
+    public enum Limitation: String, Sendable { case logicalAccountingOnly, selectedPage, descriptorsRestricted }
+    public let storeID: ContentStoreID
+    public let generationID: ContentGenerationID
+    public let planRevision: ContentRevisionID
+    public let policyRevision: ContentRevisionID
+    public let bindings: [Binding]
+    public let counters: [ContentExposureLimits.Metric: UInt64]
+    public let limitations: Set<Limitation>
+    package init(storeID: ContentStoreID, generationID: ContentGenerationID, planRevision: ContentRevisionID,
+                 policyRevision: ContentRevisionID, bindings: [Binding], counters: [ContentExposureLimits.Metric: UInt64],
+                 limitations: Set<Limitation>, limits: ContentExposureLimits, budget: any ContentBudgetContext) throws {
+        guard UInt64(bindings.count) <= limits.caps[.bindings]!, UInt64(bindings.count) <= limits.caps[.reportEntries]! else {
+            throw ContentFailure(code: .exposureLimitExceeded, phase: .exposure)
+        }
+        var names = Set<JSONKey>()
+        for binding in bindings {
+            try budget.checkCancellation(); try budget.charge(.workUnits, amount: 1)
+            guard !binding.name.string.isEmpty, UInt64(binding.name.string.utf8.count) <= limits.caps[.bindingNameUTF8Bytes]!,
+                  names.insert(binding.name).inserted, binding.selectedAddresses.allSatisfy({ $0.generationID == generationID }),
+                  binding.pageInfo.map({ $0.generationID == generationID }) ?? true,
+                  binding.outcome != .omittedMissing || (binding.selectedAddresses.isEmpty && binding.pageInfo == nil) else {
+                throw ContentFailure(code: .evidenceMismatch, phase: .exposure)
+            }
+        }
+        for (metric, count) in counters where count > limits.caps[metric]! { throw ContentFailure(code: .exposureLimitExceeded, phase: .exposure) }
+        self.storeID = storeID; self.generationID = generationID; self.planRevision = planRevision; self.policyRevision = policyRevision
+        self.bindings = bindings; self.counters = counters; self.limitations = limitations
+    }
+}
+public struct PreparedContentExposure: Sendable {
+    public let generationID: ContentGenerationID
+    public let bindings: [PreparedContentBinding]
+    public let report: ContentExposureReport
+    private let region: _ContentResidentRegion
+    package init(bindings: [PreparedContentBinding], verifiedReport report: ContentExposureReport,
+                 limits: ContentExposureLimits, lifetime: _ContentLifetime, budget: any ContentBudgetContext) throws {
+        let present = report.bindings.filter { $0.outcome == .present }
+        guard present.map(\.name) == bindings.map(\.name), bindings.allSatisfy({ $0.generationID == report.generationID }),
+              UInt64(bindings.count) <= limits.caps[.bindings]! else { throw ContentFailure(code: .evidenceMismatch, phase: .exposure) }
+        for (binding, result) in zip(bindings, present) {
+            try budget.checkCancellation(); try budget.charge(.workUnits, amount: 1)
+            let addresses: [ContentValueAddress]
+            switch binding.selection {
+            case .value(let value): addresses = [value.address]
+            case .records(let page): addresses = page.entries.map(\.value.address)
+            case .view(let page): addresses = page.items.map(\.entry.value.address)
+            }
+            guard result.selectedAddresses == addresses, result.pageInfo?.positions == binding.pageInfo?.positions,
+                  result.pageInfo?.continuation?.bytes == binding.pageInfo?.continuation?.bytes else {
+                throw ContentFailure(code: .evidenceMismatch, phase: .exposure)
+            }
+        }
+        let (overhead, overflow) = UInt64(bindings.count).multipliedReportingOverflow(by: 128)
+        guard !overflow, overhead <= limits.caps[.logicalRetainedBytes]! else { throw ContentFailure(code: .exposureLimitExceeded, phase: .exposure) }
+        region = try .admit(bytes: overhead, lifetime: lifetime, budget: budget)
+        generationID = report.generationID; self.bindings = bindings; self.report = report
+    }
+}

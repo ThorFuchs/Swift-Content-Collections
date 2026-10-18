@@ -61,10 +61,13 @@ public struct ContentOperationalPolicy: Sendable {
     public static let profile = "scc-operational-v1"
     public enum Root: String, Sendable, CaseIterable { case admit, build, read, hostRequest, export, maintenance, cleanup }
     public let caps: [ContentBudgetMetric: UInt64]
+    public let root: Root?
+    public let localProfiles: [JSONKey: ContentRevisionID]
     public let deadlineMilliseconds: UInt64
     public let cancellationQuantum: UInt64
     /// Ordinary host configuration. Admission does not make a capability attestation.
-    public init(caps: [ContentBudgetMetric: UInt64], deadlineMilliseconds: UInt64, cancellationQuantum: UInt64 = 1024) throws {
+    public init(caps: [ContentBudgetMetric: UInt64], deadlineMilliseconds: UInt64, cancellationQuantum: UInt64 = 1024,
+                root: Root? = nil, localProfiles: [JSONKey: ContentRevisionID] = [:]) throws {
         guard ContentBudgetMetric.allCases.allSatisfy({ caps[$0] != nil }),
               deadlineMilliseconds > 0, deadlineMilliseconds <= UInt64(Int64.max),
               (1...1024).contains(cancellationQuantum), caps[.valueDepth, default: 0] > 0,
@@ -79,7 +82,19 @@ public struct ContentOperationalPolicy: Sendable {
         guard caps.values.allSatisfy({ $0 < UInt64.max }) else {
             throw ContentFailure(code: .invalidOperationalPolicy, phase: .admission)
         }
+        guard localProfiles.keys.allSatisfy({ !$0.string.isEmpty && $0.string.utf8.count <= 256 }) else {
+            throw ContentFailure(code: .invalidOperationalPolicy, phase: .admission)
+        }
         self.caps = caps; self.deadlineMilliseconds = deadlineMilliseconds; self.cancellationQuantum = cancellationQuantum
+        self.root = root; self.localProfiles = localProfiles
+    }
+    public func tightened(caps restrictions: [ContentBudgetMetric: UInt64] = [:], deadlineMilliseconds: UInt64? = nil,
+                          cancellationQuantum: UInt64? = nil) throws -> Self {
+        var effective = caps
+        for (metric, cap) in restrictions { effective[metric] = min(cap, effective[metric]!) }
+        return try .init(caps: effective, deadlineMilliseconds: min(deadlineMilliseconds ?? self.deadlineMilliseconds, self.deadlineMilliseconds),
+                         cancellationQuantum: min(cancellationQuantum ?? self.cancellationQuantum, self.cancellationQuantum),
+                         root: root, localProfiles: localProfiles)
     }
     public static func defaults(for root: Root) -> Self {
         // Exact S14 aggregate defaults. Local owner profiles remain additional bounds.
@@ -121,7 +136,7 @@ public struct ContentOperationalPolicy: Sendable {
                 .coordinationRecordBytes: 65536,
                 .sqliteMinimumLimitLength: 262144,
                 .diagnosticObservations: 128,
-            ], deadlineMilliseconds: 300000)
+            ], deadlineMilliseconds: 300000, root: root)
         case .build:
             return try! .init(caps: [
                 .workUnits: 1000000000,
@@ -159,7 +174,7 @@ public struct ContentOperationalPolicy: Sendable {
                 .coordinationRecordBytes: 65536,
                 .sqliteMinimumLimitLength: 262144,
                 .diagnosticObservations: 128,
-            ], deadlineMilliseconds: 300000)
+            ], deadlineMilliseconds: 300000, root: root)
         case .read:
             return try! .init(caps: [
                 .workUnits: 100000000,
@@ -197,7 +212,7 @@ public struct ContentOperationalPolicy: Sendable {
                 .coordinationRecordBytes: 65536,
                 .sqliteMinimumLimitLength: 262144,
                 .diagnosticObservations: 128,
-            ], deadlineMilliseconds: 300000)
+            ], deadlineMilliseconds: 300000, root: root)
         case .hostRequest:
             return try! .init(caps: [
                 .workUnits: 100000000,
@@ -235,7 +250,7 @@ public struct ContentOperationalPolicy: Sendable {
                 .coordinationRecordBytes: 65536,
                 .sqliteMinimumLimitLength: 262144,
                 .diagnosticObservations: 128,
-            ], deadlineMilliseconds: 300000)
+            ], deadlineMilliseconds: 300000, root: root)
         case .export:
             return try! .init(caps: [
                 .workUnits: 100000000,
@@ -273,7 +288,7 @@ public struct ContentOperationalPolicy: Sendable {
                 .coordinationRecordBytes: 65536,
                 .sqliteMinimumLimitLength: 262144,
                 .diagnosticObservations: 128,
-            ], deadlineMilliseconds: 300000)
+            ], deadlineMilliseconds: 300000, root: root)
         case .maintenance:
             return try! .init(caps: [
                 .workUnits: 100000000,
@@ -311,7 +326,7 @@ public struct ContentOperationalPolicy: Sendable {
                 .coordinationRecordBytes: 65536,
                 .sqliteMinimumLimitLength: 262144,
                 .diagnosticObservations: 128,
-            ], deadlineMilliseconds: 300000)
+            ], deadlineMilliseconds: 300000, root: root)
         case .cleanup:
             return try! .init(caps: [
                 .workUnits: 1000000,
@@ -349,12 +364,13 @@ public struct ContentOperationalPolicy: Sendable {
                 .coordinationRecordBytes: 65536,
                 .sqliteMinimumLimitLength: 262144,
                 .diagnosticObservations: 128,
-            ], deadlineMilliseconds: 2000)
+            ], deadlineMilliseconds: 2000, root: root)
         }
     }
 }
 
 public struct ContentBudgetSnapshot: Sendable {
+    public enum ControlState: String, Sendable { case admitted, running, stopping, cleaning, quiescent, quarantined }
     public let spent: [ContentBudgetMetric: UInt64]
     public let pending: [ContentBudgetMetric: UInt64]
     public let live: [ContentBudgetMetric: UInt64]
@@ -364,4 +380,7 @@ public struct ContentBudgetSnapshot: Sendable {
     public let droppedSecondaryCount: UInt64
     public let secondaryOverflow: Bool
     public let closed: Bool
+    public let controlState: ControlState
+    public let caps: [ContentBudgetMetric: UInt64]
+    public let deadlineMilliseconds: UInt64
 }

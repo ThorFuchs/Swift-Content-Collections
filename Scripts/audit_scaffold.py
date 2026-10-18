@@ -1,10 +1,28 @@
 #!/usr/bin/env python3
 """Static repository topology, provenance-copy and work-map audit. No Swift claim."""
 from pathlib import Path
-import json, hashlib, re, collections, sys
+import json, hashlib, re, collections, sys, os
 ROOT=Path(__file__).resolve().parents[1]
 def load(p):return json.loads((ROOT/p).read_text())
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+# Only these authored package locations have disposable SwiftPM metadata. An
+# identically named directory in Documentation/Fixtures/Sources stays audited.
+PACKAGE_ROOTS = ('', 'Tests/Portable', 'Tests/CoreImplementation', 'Benchmarks',
+ 'Integrations/Swift-Content-Collections-Liquid',
+ *(f'Examples/{name}' for name in ('PublicCoreConsumer','PublicReaderConsumer','PublicSchemaConsumer',
+ 'PublicFullLinkConsumer','PublicLiquidConsumer','PublicVaporConsumer')))
+GENERATED_ROOTS = {'.git'} | {str(Path(p)/name) for p in PACKAGE_ROOTS for name in ('.build','.swiftpm')}
+def authored_symlinks(root):
+ result=[]
+ for directory, dirs, files in os.walk(root, followlinks=False):
+  parent=Path(directory)
+  for name in list(dirs)+files:
+   path=parent/name; relative=path.relative_to(root).as_posix()
+   if relative in GENERATED_ROOTS:
+    if name in dirs:dirs.remove(name)
+    continue
+   if path.is_symlink():result.append(relative)
+ return result
 def audit():
  g=load('Documentation/Implementation/module-graph.json')
  a=load('Documentation/Implementation/api-tasks-v1.json')['types']
@@ -70,8 +88,7 @@ def audit():
  assert all((ROOT/'Tests'/t/'Scaffold.swift').is_file() or list((ROOT/'Tests'/t).glob('*.swift')) for t in tests)
  # SwiftPM creates build aliases and fetched upstream trees. Those are runtime
  # artifacts, not authored scaffold files (including on the first real resolve).
- assert not any(p.is_symlink() for p in ROOT.rglob('*')
-                if not {'.git','.build','.swiftpm'} & set(p.relative_to(ROOT).parts))
+ assert not authored_symlinks(ROOT),('authored symlinks',authored_symlinks(ROOT))
  for f in ['AGENTS.md','CODEX_KICKOFF.md','LICENSE','Documentation/Implementation/RETURN-CONTRACT.md','Tests/Portable/Package.swift','Benchmarks/Package.swift','Integrations/Swift-Content-Collections-Liquid/Package.swift']:
   assert (ROOT/f).is_file(),f
  return {'scope':'static scaffold only','products':16,'implementationTargets':27,'rootTestTargets':17,'publicOwnershipRows':239,'obligations':1126,'fixtureFiles':len(inv),'historicalFilesVerified':len(src),'SwiftRuntimeQualified':False}

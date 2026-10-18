@@ -238,7 +238,7 @@ public struct ContentOperationDisposition: Sendable, Equatable {
     /// Selection consumes observed facts, never infers rollback from an exception.
     public func exitCode(primary: ContentFailure?, knownOutputFailure: Bool = false, complete: Bool) -> Int {
         if candidate == .unknown || activation == .unknown || output == .unknown { return 8 }
-        if knownOutputFailure || primary?.code == .outputDeliveryFailed || primary?.code == .outputSynchronizationFailed { return 7 }
+        if knownOutputFailure || output == .partial || output == .publishedDurabilityUnknown || primary?.code == .outputDeliveryFailed || primary?.code == .outputSynchronizationFailed { return 7 }
         if let primary {
             if primary.code == .cancelled {
                 switch primary.signal { case .sigint: return 130; case .sigterm: return 143; case nil: return 10 }
@@ -254,7 +254,7 @@ public struct ContentOperationDisposition: Sendable, Equatable {
             case .integrity, .io, .internalFailure: return 7
             }
         }
-        if cleanup == .failed || cleanup == .timedOut { return 7 }
+        if cleanup == .failed || cleanup == .timedOut || cleanup == .pending { return 7 }
         return complete ? 0 : 7
     }
 }
@@ -276,5 +276,67 @@ public struct ContentDiagnostic: Sendable {
         guard operationToken.count == 16 else { throw ContentFailure(code: .invalidOperationalPolicy, phase: .admission) }
         operation = _contentHex(operationToken)
         self.failure = failure; self.disposition = disposition; self.secondaryCount = secondaryCount
+    }
+}
+
+extension ContentFailure {
+    package enum InputDomain { case sourceData, authoredControl }
+    /// Structural classifier. Associated native/source text is never evaluated,
+    /// retained, hashed or rendered. Unknown future exceptions remain operational.
+    package static func project(_ error: any Error, phase: ContentOperationPhase, input: InputDomain = .sourceData) -> Self {
+        if let failure = error as? ContentFailure { return failure }
+        if let failure = error as? ContentBudgetFailure { return failure.failure }
+        if error is CancellationError { return .init(code: .cancelled, phase: phase) }
+        if let access = error as? JSONAccessFailure { return project(access.cause, phase: phase, input: input) }
+        if let json = error as? JSONFailure {
+            switch json.category {
+            case .resource: return .init(code: json.code == .counterOverflow ? .counterOverflow : .limitExceeded,
+                                        phase: phase, resource: json.resource.map { .init(json: $0) })
+            case .configuration: return .init(code: .invalidProfileConfiguration, phase: phase)
+            case .syntax: return .init(code: input == .sourceData ? .sourceDataRejected : .invalidAuthoredPlan, phase: phase)
+            case .typeMismatch: return .init(code: .wrongValueKind, phase: phase)
+            default: break
+            }
+        }
+        return .init(code: .upstreamFailure, phase: phase)
+    }
+}
+extension ContentDiagnostic {
+    /// Bounded in-memory observations for the owner's diagnostic writer. The CLI
+    /// still owns serialization/stderr and must enforce the actual encoded cap.
+    public struct Batch: Sendable {
+        public let observations: [ContentDiagnostic]
+        public let droppedCount: UInt64
+        public let droppedOverflow: Bool
+        public let encodedByteUpperBound: UInt64
+        public var truncationMessageReference: String? { droppedCount > 0 || droppedOverflow ? "scc.diagnostic.truncated" : nil }
+        private let lease: ContentBudgetLease
+        fileprivate init(observations: [ContentDiagnostic], droppedCount: UInt64, droppedOverflow: Bool,
+                         encodedByteUpperBound: UInt64, lease: ContentBudgetLease) {
+            self.observations = observations; self.droppedCount = droppedCount; self.droppedOverflow = droppedOverflow
+            self.encodedByteUpperBound = encodedByteUpperBound; self.lease = lease
+        }
+    }
+    package static func bounded(snapshot: ContentBudgetSnapshot, operationToken: [UInt8], disposition: ContentOperationDisposition,
+                                byteLimit: UInt64 = 65536, observationLimit: UInt64 = 128,
+                                constructionBudget: _ContentCleanupBudget) throws -> Batch {
+        // Closed ASCII fields, 32 hex token bytes, <=20 decimal digits per UInt64
+        // and closed resource names fit conservatively in 2048 bytes per envelope.
+        // Reserve another 2048 for the final fixed truncation observation.
+        guard let primary = snapshot.primary, primary.sequence > 0, byteLimit >= 4096, byteLimit <= 65536,
+              (1...128).contains(observationLimit) else { throw ContentFailure(code: .invalidOperationalPolicy, phase: .cleanup) }
+        let capacity = min(Int(observationLimit), Int((byteLimit - 2048) / 2048))
+        let lease = try constructionBudget.reserve(bytes: byteLimit)
+        var observations: [ContentDiagnostic] = []
+        for failure in [primary] + snapshot.secondary.prefix(capacity - 1) {
+            try constructionBudget.checkpoint(); try constructionBudget.charge(.workUnits, amount: 1)
+            observations.append(try .init(failure: failure, operationToken: operationToken, disposition: disposition,
+                                           secondaryCount: UInt64(snapshot.secondary.count)))
+        }
+        let omitted = UInt64(snapshot.secondary.count + 1 - observations.count)
+        let (dropped, overflow) = snapshot.droppedSecondaryCount.addingReportingOverflow(omitted)
+        return Batch(observations: observations, droppedCount: overflow ? UInt64.max : dropped,
+                     droppedOverflow: overflow || snapshot.secondaryOverflow,
+                     encodedByteUpperBound: UInt64(observations.count) * 2048 + 2048, lease: lease)
     }
 }

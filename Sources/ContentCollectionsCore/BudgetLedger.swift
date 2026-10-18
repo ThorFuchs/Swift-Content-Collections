@@ -1,6 +1,14 @@
 import Synchronization
 import JSON
 
+// Adapter revision scc-json-parse-report-v1, selected public JSON accounting v1.
+// The nonce is an unexported invocation identity, not caller report data.
+private final class ParseInvocation: Sendable {
+    let options: JSONLimits
+    init(options: JSONLimits) { self.options = options }
+}
+internal enum _ContentParseChallenge { case none, wrongVersion, wrongDomain, foreignInvocation, overReport, duplicate }
+
 // One synchronization domain per host-admitted operation. No global/task-local authority.
 // Node and handle fields marked below are accessed only while this domain is locked.
 private struct BudgetHealth {
@@ -9,15 +17,24 @@ private struct BudgetHealth {
     var nextSequence: UInt64 = 1
     var dropped: UInt64 = 0
     var overflow = false
+    var sequenceExhausted = false
     let observationCap: Int
+    var control: ContentBudgetSnapshot.ControlState = .admitted
 
     mutating func observe(_ code: ContentFailureCode, phase: ContentOperationPhase,
                           resource: ContentFailure.Resource? = nil, signal: ContentFailure.Signal? = nil) -> ContentFailure {
-        let failure = ContentFailure(code: code, phase: phase, sequence: nextSequence, resource: resource, signal: signal)
-        if nextSequence < UInt64.max { nextSequence += 1 } else { overflow = true }
+        if sequenceExhausted {
+            if dropped < UInt64.max { dropped += 1 }; overflow = true
+            return primary!
+        }
+        let exhausted = nextSequence == UInt64.max
+        let failure = ContentFailure(code: exhausted ? .counterOverflow : code, phase: phase, sequence: nextSequence,
+                                     resource: exhausted ? nil : resource, signal: exhausted ? nil : signal)
+        if !exhausted { nextSequence += 1 } else { overflow = true; sequenceExhausted = true }
         if primary == nil { primary = failure }
         else if secondary.count < observationCap - 1 { secondary.append(failure) }
         else if dropped < UInt64.max { dropped += 1 } else { overflow = true }
+        if control == .admitted || control == .running { control = .stopping }
         return primary!
     }
 }
@@ -45,6 +62,7 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
     private let deadline: ContinuousClock.Instant
     private let deadlineMilliseconds: UInt64
     private let phase: ContentOperationPhase
+    private let cleanupPolicy: ContentOperationalPolicy?
 
     package init(policy: ContentOperationalPolicy, phase: ContentOperationPhase,
                  start: ContinuousClock.Instant = .now) {
@@ -52,10 +70,21 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
         node = BudgetNode(parent: nil, caps: policy.caps)
         self.start = start; deadlineMilliseconds = policy.deadlineMilliseconds
         deadline = start.advanced(by: .milliseconds(Int64(policy.deadlineMilliseconds))); self.phase = phase
+        cleanupPolicy = .defaults(for: .cleanup)
     }
-    private init(parent: _ContentBudgetLedger, caps: [ContentBudgetMetric: UInt64]) {
+    private init(cleanupPolicy policy: ContentOperationalPolicy, start: ContinuousClock.Instant) {
+        domain = BudgetDomain(observationCap: Int(policy.caps[.diagnosticObservations]!))
+        node = BudgetNode(parent: nil, caps: policy.caps)
+        self.start = start; deadlineMilliseconds = policy.deadlineMilliseconds
+        deadline = start.advanced(by: .milliseconds(Int64(policy.deadlineMilliseconds)))
+        phase = .cleanup; cleanupPolicy = nil
+    }
+    private init(parent: _ContentBudgetLedger, caps: [ContentBudgetMetric: UInt64], deadlineMilliseconds: UInt64?) {
         domain = parent.domain; node = BudgetNode(parent: parent.node, caps: caps)
-        start = parent.start; deadline = parent.deadline; deadlineMilliseconds = parent.deadlineMilliseconds; phase = parent.phase
+        start = parent.start
+        self.deadlineMilliseconds = min(deadlineMilliseconds ?? parent.deadlineMilliseconds, parent.deadlineMilliseconds)
+        deadline = min(parent.deadline, start.advanced(by: .milliseconds(Int64(self.deadlineMilliseconds))))
+        phase = parent.phase; cleanupPolicy = parent.cleanupPolicy
     }
     private func chain() -> [BudgetNode] {
         var nodes: [BudgetNode] = []; var current: BudgetNode? = node
@@ -63,10 +92,9 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
         return nodes
     }
     /// No callback, native call, allocation of caller-controlled size or suspension under lock.
-    private func check(_ health: inout BudgetHealth) throws {
+    private func check(_ health: inout BudgetHealth, at now: ContinuousClock.Instant = .now) throws {
         if let primary = health.primary { throw primary }
-        if Task.isCancelled { throw health.observe(.cancelled, phase: phase) }
-        let now = ContinuousClock.now
+        if phase != .cleanup && Task.isCancelled { throw health.observe(.cancelled, phase: phase) }
         if now >= deadline {
             let components = start.duration(to: now).components
             let milliseconds = UInt64(exactly: components.seconds).flatMap { seconds -> UInt64? in
@@ -79,6 +107,8 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
             throw health.observe(.deadlineExceeded, phase: phase, resource: .init(deadlineMilliseconds: deadlineMilliseconds, elapsedMilliseconds: milliseconds))
         }
         if chain().contains(where: { $0.closed }) { throw health.observe(.readScopeClosed, phase: phase) }
+        guard health.control == .admitted || health.control == .running else { throw health.observe(.readScopeClosed, phase: phase) }
+        health.control = .running
     }
     private func reject(_ health: inout BudgetHealth, metric: ContentBudgetMetric, limit: UInt64, attempted: UInt64?, overflow: Bool) -> ContentFailure {
         health.observe(overflow ? .counterOverflow : .limitExceeded, phase: phase,
@@ -125,15 +155,20 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
         }
     }
     package func checkCancellation() throws { try domain.health.withLock { try check(&$0) } }
+    // Deterministic clock observation seam on the actual checkpoint path.
+    package func checkpoint(at now: ContinuousClock.Instant) throws { try domain.health.withLock { try check(&$0, at: now) } }
     package func scoped(_ caps: [ContentBudgetMetric: UInt64]) throws -> any ContentBudgetContext { try child(caps) }
-    package func child(_ caps: [ContentBudgetMetric: UInt64]) throws -> _ContentBudgetLedger {
+    package func child(_ caps: [ContentBudgetMetric: UInt64], deadlineMilliseconds: UInt64? = nil) throws -> _ContentBudgetLedger {
         try domain.health.withLock { health in
             try check(&health)
             var effective = node.caps
+            if let deadlineMilliseconds, deadlineMilliseconds == 0 || deadlineMilliseconds > UInt64(Int64.max) {
+                throw health.observe(.invalidOperationalPolicy, phase: phase)
+            }
             for metric in ContentBudgetMetric.allCases {
                 if let requested = caps[metric] { effective[metric] = min(requested, effective[metric]!) }
             }
-            return _ContentBudgetLedger(parent: self, caps: effective)
+            return _ContentBudgetLedger(parent: self, caps: effective, deadlineMilliseconds: deadlineMilliseconds)
         }
     }
     package func beginAllowance(_ caps: [ContentBudgetMetric: UInt64]) throws -> ContentBudgetAllowance {
@@ -159,10 +194,33 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
         domain.health.withLock { health in
             ContentBudgetSnapshot(spent: node.spent, pending: node.pending, live: node.live, peaks: node.peaks,
                                   primary: health.primary, secondary: health.secondary, droppedSecondaryCount: health.dropped,
-                                  secondaryOverflow: health.overflow, closed: node.closed)
+                                  secondaryOverflow: health.overflow, closed: node.closed, controlState: health.control,
+                                  caps: node.caps, deadlineMilliseconds: deadlineMilliseconds)
         }
     }
     package func close() { domain.health.withLock { _ in node.closed = true } }
+    #if DEBUG
+    internal func _challengeSequenceExhaustion() {
+        domain.health.withLock { health in health.nextSequence = UInt64.max - 1 }
+    }
+    #endif
+    package func beginCleanup(at now: ContinuousClock.Instant = .now) throws -> _ContentCleanupBudget {
+        guard let cleanupPolicy else { throw ContentFailure(code: .accountingFailure, phase: .cleanup) }
+        return try domain.health.withLock { health in
+            guard health.control != .cleaning && health.control != .quiescent && health.control != .quarantined else {
+                throw health.observe(.accountingFailure, phase: .cleanup)
+            }
+            health.control = .cleaning
+            return _ContentCleanupBudget(main: self, admitted: _ContentBudgetLedger(cleanupPolicy: cleanupPolicy, start: now))
+        }
+    }
+    fileprivate func finishCleanup(_ state: ContentOperationDisposition.Cleanup, pendingNative: Bool) {
+        domain.health.withLock { health in
+            guard health.control == .cleaning else { return }
+            if state != .completed { _ = health.observe(state == .timedOut ? .deadlineExceeded : .cleanupFailed, phase: .cleanup) }
+            health.control = pendingNative ? .quarantined : .quiescent
+        }
+    }
     @discardableResult package func observe(_ code: ContentFailureCode, phase: ContentOperationPhase? = nil,
                                             signal: ContentFailure.Signal? = nil, resource: ContentFailure.Resource? = nil) -> ContentFailure {
         domain.health.withLock { $0.observe(code, phase: phase ?? self.phase, resource: resource, signal: signal) }
@@ -190,7 +248,7 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
             }
         }
     }
-    fileprivate func startParse(_ allowance: ContentBudgetAllowance) throws {
+    fileprivate func startParse(_ allowance: ContentBudgetAllowance, invocation: ParseInvocation) throws {
         try domain.health.withLock { health in
             guard allowance.state == .pending else { throw health.observe(.accountingFailure, phase: phase) }
             try check(&health)
@@ -199,13 +257,18 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
                 throw health.observe(.accountingFailure, phase: phase)
             }
             allowance.state = .running
+            allowance.invocation = invocation
         }
     }
-    fileprivate func finishParse(_ allowance: ContentBudgetAllowance, statistics: JSONOperationStatistics) throws {
+    fileprivate func finishParse(_ allowance: ContentBudgetAllowance, invocation: ParseInvocation,
+                                  statistics: JSONOperationStatistics, challenge: _ContentParseChallenge) throws {
         try domain.health.withLock { health in
             guard allowance.state == .running else { throw health.observe(.accountingFailure, phase: phase) }
             let actual: [ContentBudgetMetric: UInt64] = [.workUnits: statistics[.workUnits], .numericWorkUnits: statistics[.numericWorkUnits]]
-            var valid = statistics.accountingVersion == 1 && statistics.domain == .parsing
+            let boundInvocation = challenge == .foreignInvocation ? ParseInvocation(options: invocation.options) : invocation
+            let version = challenge == .wrongVersion ? UInt32.max : statistics.accountingVersion
+            var valid = version == 1 && statistics.domain == .parsing && challenge != .wrongDomain &&
+                        allowance.invocation === boundInvocation && challenge != .overReport
             for (metric, amount) in actual {
                 if let cap = allowance.caps[metric], amount > cap { valid = false }
             }
@@ -215,6 +278,48 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
             }
             commit(allowance, measured: actual); allowance.state = .settled
             try check(&health)
+        }
+    }
+}
+
+/// A restricted, pre-authorized teardown port. It intentionally cannot be passed
+/// as a ContentBudgetContext to a provider/transform/sealer/exporter. Executing
+/// owners still enforce their own handle closure and native quarantine protocol.
+package final class _ContentCleanupBudget: Sendable {
+    private let main: _ContentBudgetLedger
+    private let admitted: _ContentBudgetLedger
+    private let completed = Mutex<ContentOperationDisposition.Cleanup?>(nil)
+    fileprivate init(main: _ContentBudgetLedger, admitted: _ContentBudgetLedger) { self.main = main; self.admitted = admitted }
+    private func perform<Result>(_ body: () throws -> Result) throws -> Result {
+        guard completed.withLock({ $0 == nil }) else { throw ContentFailure(code: .readScopeClosed, phase: .cleanup) }
+        do { return try body() }
+        catch let failure as ContentFailure {
+            main.observe(failure.code, phase: .cleanup, resource: failure.resource); throw failure
+        }
+    }
+    package func charge(_ metric: ContentBudgetMetric, amount: UInt64) throws {
+        try perform {
+            guard [.workUnits, .operations, .evidenceBytes, .diagnosticBytes, .reportItems].contains(metric) else {
+                throw admitted.observe(.authorityRevoked, phase: .cleanup)
+            }
+            try admitted.charge(metric, amount: amount)
+        }
+    }
+    package func reserve(bytes: UInt64) throws -> ContentBudgetLease { try perform { try admitted.reserve(.retainedBytes, amount: bytes) } }
+    package func checkpoint(at now: ContinuousClock.Instant = .now) throws { try perform { try admitted.checkpoint(at: now) } }
+    package func snapshot() -> ContentBudgetSnapshot { admitted.snapshot() }
+    /// The executing owner supplies its observed native completion fact. This
+    /// state projection does not execute or prove any native close operation.
+    @discardableResult package func finish(_ requested: ContentOperationDisposition.Cleanup,
+                                           pendingNative: Bool) -> ContentOperationDisposition.Cleanup {
+        completed.withLock { state in
+            if let state { return state }
+            let result: ContentOperationDisposition.Cleanup
+            if pendingNative { result = .timedOut }
+            else if requested == .completed && admitted.snapshot().primary == nil { result = .completed }
+            else { result = admitted.snapshot().primary?.code == .deadlineExceeded ? .timedOut : .failed }
+            state = result; admitted.close(); main.finishCleanup(result, pendingNative: pendingNative)
+            return result
         }
     }
 }
@@ -235,6 +340,7 @@ public final class ContentBudgetAllowance: Sendable {
     fileprivate let ledger: _ContentBudgetLedger
     fileprivate let caps: [ContentBudgetMetric: UInt64]
     fileprivate nonisolated(unsafe) var state: State = .pending // BudgetDomain lock only.
+    fileprivate nonisolated(unsafe) var invocation: ParseInvocation? // Same domain lock.
     fileprivate init(ledger: _ContentBudgetLedger, caps: [ContentBudgetMetric: UInt64]) { self.ledger = ledger; self.caps = caps }
     public func consumeRemaining() { ledger.consume(self) }
     public func close() { consumeRemaining() }
@@ -243,20 +349,33 @@ public final class ContentBudgetAllowance: Sendable {
     /// scc-json-parse-report-v1. The invocation creates its own report; no report input exists.
     /// The returned result keeps the full conservative reservation, never the reported peak.
     package func parseJSON(_ bytes: [UInt8], limits requested: JSONLimits) throws -> (value: JSON, retention: ContentBudgetLease) {
-        do { try ledger.startParse(self) }
-        catch { consumeRemaining(); throw error }
+        try parseJSON(bytes, limits: requested, challenge: .none)
+    }
+    #if DEBUG
+    // Fault injection on the actual success-report validation path. Every test
+    // still invokes the real parser; challenges only invalidate its binding.
+    // There is no test or public API that settles invented successful numbers.
+    internal func _challengeParse(_ bytes: [UInt8], limits: JSONLimits, challenge: _ContentParseChallenge) throws -> (value: JSON, retention: ContentBudgetLease) {
+        try parseJSON(bytes, limits: limits, challenge: challenge)
+    }
+    #endif
+    private func parseJSON(_ bytes: [UInt8], limits requested: JSONLimits, challenge: _ContentParseChallenge) throws -> (value: JSON, retention: ContentBudgetLease) {
         var limits = requested
-        limits[.workUnits] = min(limits[.workUnits], caps[.workUnits]!)
+        limits[.workUnits] = min(limits[.workUnits], caps[.workUnits, default: 0])
         if let numeric = caps[.numericWorkUnits] { limits[.numericWorkUnits] = min(limits[.numericWorkUnits], numeric) }
         limits[.cancellationQuantum] = min(limits[.cancellationQuantum], 1024)
+        let invocation = ParseInvocation(options: limits)
+        do { try ledger.startParse(self, invocation: invocation) }
+        catch { consumeRemaining(); throw error }
         let retention: ContentBudgetLease
         do { retention = try ledger.reserve(.retainedBytes, amount: limits[.retainedBytes]) }
         catch { consumeRemaining(); throw error }
         do {
             try ledger.checkCancellation()
             // No ledger lock crosses the actual sibling call.
-            let report = try JSONParser(options: .init(limits: limits)).parseWithReport(bytes)
-            try ledger.finishParse(self, statistics: report.statistics)
+            let report = try JSONParser(options: .init(limits: invocation.options)).parseWithReport(bytes)
+            try ledger.finishParse(self, invocation: invocation, statistics: report.statistics, challenge: challenge)
+            if challenge == .duplicate { try ledger.finishParse(self, invocation: invocation, statistics: report.statistics, challenge: .none) }
             return (report.result, retention)
         } catch {
             consumeRemaining(); retention.release()

@@ -172,7 +172,7 @@ public struct ContentViewItem: Sendable {
     public let reference: ContentViewEntryReference
     public let entry: ContentEntry
     package init(viewOrdinal: UInt64, reference: ContentViewEntryReference, entry: ContentEntry) throws {
-        guard reference.locator == entry.locator, reference.stableTarget?.entryID == entry.stableID else {
+        guard reference.locator == entry.locator, reference.stableTarget.map({ $0.entryID == entry.stableID }) ?? true else {
             throw ContentFailure(code: .artifactIntegrityFailure, phase: .reading)
         }
         self.viewOrdinal = viewOrdinal; self.reference = reference; self.entry = entry

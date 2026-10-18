@@ -57,5 +57,21 @@ func checkBudgetPort(_ context: any ContentBudgetContext) throws {
         guard ContentBudgetMetric.retainedBytes.kind == .live, ContentBudgetMetric.workUnits.kind == .cumulative,
               ContentBudgetMetric.valueDepth.kind == .capacity else { throw ConsumerFailure.assertion }
         print("EXT_CORE_005 metric kinds")
+        guard supportedCoreOwnerTypes.count == 95 else { throw ConsumerFailure.assertion }
+        print("EXT_CORE_006 all 95 public owner names compiled; accepted handle behavior deferred")
+        let limits = ContentExposureLimits.defaults
+        guard limits.caps.count == ContentExposureLimits.Metric.allCases.count,
+              try limits.tightened([.bindings: 1000]).caps[.bindings] == 64 else { throw ConsumerFailure.assertion }
+        let column = try ContentTabularColumn(header: "exact", path: .init(segments: [.property("a.b")]), kind: .string, missing: .literalText("M"), null: .literalText("N"))
+        let policy = try ContentTabularExportPolicy(columns: [column], formula: .rejectRiskyText, maximumColumns: 1, maximumFieldUTF8Bytes: 8)
+        guard policy.columns.count == 1, policy.columns[0].path.segments == [.property("a.b")] else { throw ConsumerFailure.assertion }
+        print("EXT_CORE_007 finite exposure and explicit tabular declaration runtime")
+        let revision = Array(repeating: UInt8(1), count: 32)
+        do {
+            _ = try ContentCapabilityEvidence(profile: "p", revision: revision, level: .runtimeQualified, target: "mac", buildRevision: Array(repeating: 1,count: 20), pinSetDigest: revision, checkEvidenceDigest: nil)
+            throw ConsumerFailure.assertion
+        } catch let failure as ContentFailure { guard failure.code == .invalidProfileConfiguration else { throw ConsumerFailure.assertion } }
+        guard try ContentOperationalPolicy.defaults(for: .read).tightened(deadlineMilliseconds: 5).deadlineMilliseconds == 5 else { throw ConsumerFailure.assertion }
+        print("EXT_CORE_008 evidence completeness and policy tightening runtime")
     }
 }

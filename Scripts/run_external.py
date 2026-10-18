@@ -20,24 +20,35 @@ def main():
   try:
    result=bounded_run(['swift','run',name],staged,a.output)
    if a.consumer=='core' and result['exitCode']==0 and result['captureFailure'] is None:
-    reached=['EXT_CORE_00'+str(i) for i in range(1,6)]
+    reached=['EXT_CORE_00'+str(i) for i in range(1,9)]
     positive=(a.output/'stdout.log').read_text()
     result['requiredAssertions']=reached
     result['assertionsReached']=all(x in positive for x in reached)
     negatives=[]
+    expectations=json.loads((staged/'negative-expectations.json').read_text())
     for source in sorted((staged/'Negative').glob('*.swift')):
      probe=staged/'Sources'/name/'Probe.swift'
      probe.write_bytes(source.read_bytes())
      capture=a.output/('negative-'+source.stem);capture.mkdir(mode=0o700)
      observation=bounded_run(['swift','build'],staged,capture)
      diagnostic=(capture/'stdout.log').read_text()+(capture/'stderr.log').read_text()
-     expected=observation['exitCode']!=0 and observation['captureFailure'] is None and bool(re.search(r"inaccessible|has no member 'settle'|cannot assign",diagnostic))
-     observation.update(assertion='EXT_NEG_'+source.stem,expectedCompileRejectionReached=expected)
+     spec=expectations[source.stem]
+     # Require the actual Probe source diagnostic, exact intended member and
+     # reason. An SDK/import/unrelated compiler failure cannot satisfy a probe.
+     errors=[line for line in diagnostic.splitlines() if re.search(r'Probe.swift:\d+:\d+: error:',line)]
+     intended=[line for line in errors if spec['reason'] in line and spec['member'] in line and
+               (spec['reason']=='cannot assign' or spec['reason']=='inaccessible' or spec['type'] in line)]
+     expected=observation['exitCode']!=0 and observation['captureFailure'] is None and bool(intended) and len(intended)==len(errors)
+     observation.update(assertion='EXT_NEG_'+source.stem,expectedCompileRejectionReached=expected,expectation=spec,intendedDiagnostics=intended)
      (capture/'observation.json').write_text(json.dumps(observation,indent=2)+'\n')
      negatives.append(observation)
      probe.unlink()
     result['negativeProbes']=negatives
-    result['negativeAssertionsReached']=len(negatives)==10 and all(x['expectedCompileRejectionReached'] for x in negatives)
+    control=a.output/'positive-after-negatives';control.mkdir(mode=0o700)
+    control_result=bounded_run(['swift','build'],staged,control)
+    (control/'observation.json').write_text(json.dumps(control_result,indent=2)+'\n')
+    result['positiveControl']=control_result
+    result['negativeAssertionsReached']=len(negatives)==len(expectations) and all(x['expectedCompileRejectionReached'] for x in negatives) and control_result['exitCode']==0 and control_result['captureFailure'] is None
     if not result['assertionsReached'] or not result['negativeAssertionsReached']:result['exitCode']=1
   finally:
    if old is None:os.environ.pop('SCC_ROOT_CHECKOUT',None)
@@ -46,7 +57,7 @@ def main():
    else:os.environ['SCC_ADAPTER_CHECKOUT']=old_adapter
   lock=staged/'Package.resolved'
   if lock.exists():shutil.copy2(lock,a.output/'Package.resolved')
-  result.update({'format':'scc-external-observation-v1','consumer':name,'rootRevision':rev.stdout.strip(),'qualification':False,'scope':'actual public consumer and, for Core, ten rejected access-control probes; semantic/provenance review remains'})
+  result.update({'format':'scc-external-observation-v1','consumer':name,'rootRevision':rev.stdout.strip(),'qualification':False,'scope':'actual public consumer; Core signature compilation, marked runtime assertions, exact negative probes and positive control remain separately reviewable'})
   (a.output/'observation.json').write_text(json.dumps(result,indent=2)+'\n')
   return 0 if result['exitCode']==0 and result['captureFailure'] is None else 1
 if __name__=='__main__':

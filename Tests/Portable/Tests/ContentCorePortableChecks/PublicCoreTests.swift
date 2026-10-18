@@ -64,4 +64,36 @@ final class PublicCoreTests: XCTestCase {
         XCTAssertTrue(evidence.level == .sourceInspected); XCTAssertTrue(evidence.checkEvidenceDigest == nil)
         XCTAssertThrowsError(try ContentCapabilityRequirement(profile: "p", revision: [], target: "t", required: true, guarantee: .hardRSS)) { XCTAssertTrue($0 is ContentFailure) }
     }
+    func testPUB_010_tighteningNeverRaisesParentPolicy() throws {
+        let policy = try ContentOperationalPolicy.defaults(for: .read).tightened(caps: [.records: 2],deadlineMilliseconds: 10,cancellationQuantum: 3)
+        let retry = try policy.tightened(caps: [.records: 100],deadlineMilliseconds: 100,cancellationQuantum: 1024)
+        XCTAssertEqual(retry.caps[.records],2); XCTAssertEqual(retry.deadlineMilliseconds,10); XCTAssertEqual(retry.cancellationQuantum,3)
+        XCTAssertEqual(retry.root,.read)
+    }
+    func testPUB_011_exposureLimitsAreCompleteFiniteAndTightened() throws {
+        let policy = ContentExposureLimits.defaults
+        XCTAssertEqual(policy.caps.count,ContentExposureLimits.Metric.allCases.count)
+        XCTAssertEqual(try policy.tightened([.bindings: 0]).caps[.bindings],0)
+        XCTAssertEqual(try policy.tightened([.bindings: 1000]).caps[.bindings],64)
+        XCTAssertThrowsError(try ContentExposureLimits(caps: [:]))
+    }
+    func testPUB_012_tabularAbsenceAndExactHeaders() throws {
+        let a = try ContentTabularColumn(header: "é",path: .init(segments: [.property("literal.dot")]),kind: .scalar,missing: .literalText("M"),null: .literalText("N"))
+        let b = try ContentTabularColumn(header: JSONKey("e\u{301}"),path: .init(),kind: .string,missing: .reject,null: .reject)
+        XCTAssertEqual(try ContentTabularExportPolicy(columns: [a,b],formula: .preserveText,maximumColumns: 2,maximumFieldUTF8Bytes: 16).columns.count,2)
+        XCTAssertThrowsError(try ContentTabularExportPolicy(columns: [a,a],formula: .preserveText,maximumColumns: 2,maximumFieldUTF8Bytes: 16))
+        XCTAssertThrowsError(try ContentTabularColumn(header: "x",path: .init(),kind: .string,missing: .literalText(""),null: .literalText("")))
+    }
+    func testPUB_013_tabularHeaderFormulaAndControlAdmission() throws {
+        for text in [" =x","\t@x","\u{0}","\u{7f}"] {
+            let column = try ContentTabularColumn(header: JSONKey(text),path: .init(),kind: .string,missing: .reject,null: .reject)
+            XCTAssertThrowsError(try ContentTabularExportPolicy(columns: [column],formula: .rejectRiskyText,maximumColumns: 1,maximumFieldUTF8Bytes: 16))
+        }
+        XCTAssertEqual(ContentExportFormat.allCases.count,6)
+        XCTAssertEqual(ContentExportFormat.ndjsonRecordsV1.rawValue,"ndjson-records-v1")
+    }
+    func testPUB_014_runtimeEvidenceNeedsActualCheckReference() {
+        XCTAssertThrowsError(try ContentCapabilityEvidence(profile: "p",revision: Array(repeating: 1,count: 32),level: .runtimeQualified,
+            target: "mac",buildRevision: Array(repeating: 1,count: 20),pinSetDigest: Array(repeating: 1,count: 32),checkEvidenceDigest: nil))
+    }
 }

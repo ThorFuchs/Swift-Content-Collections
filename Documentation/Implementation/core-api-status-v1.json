@@ -1,672 +1,2580 @@
 {
   "profile": "scc-core-api-progress-v1",
-  "declarationsPresent": 64,
-  "pendingDeclarations": 31,
+  "declarationsPresent": 95,
+  "pendingDeclarations": 0,
   "types": [
     {
       "type": "ContentCollectionID",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Identity.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_002",
+        "CORE_004",
+        "CORE_006",
+        "CORE_011"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": true,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "ordinary finite host declaration"
     },
     {
       "type": "ContentEntryID",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Identity.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_002",
+        "CORE_004",
+        "CORE_006",
+        "CORE_011"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": true,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "ordinary finite host declaration"
     },
     {
       "type": "ContentViewID",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Identity.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_002",
+        "CORE_004",
+        "CORE_006",
+        "CORE_011"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": true,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "ordinary finite host declaration"
     },
     {
       "type": "ContentGenerationID",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Identity.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_002",
+        "CORE_004",
+        "CORE_006",
+        "CORE_011"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentRevisionID",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Identity.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_002",
+        "CORE_004",
+        "CORE_006",
+        "CORE_011"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentRootMode",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Identity.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_002",
+        "CORE_004",
+        "CORE_006",
+        "CORE_011"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "closed vocabulary/pure port"
     },
     {
       "type": "ContentPresence",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Identity.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_002",
+        "CORE_004",
+        "CORE_006",
+        "CORE_011"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": true,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "closed vocabulary/pure port"
     },
     {
       "type": "ContentPathSegment",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Identity.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_002",
+        "CORE_004",
+        "CORE_006",
+        "CORE_011"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": true,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "closed vocabulary/pure port"
     },
     {
       "type": "ContentValuePath",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Identity.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_002",
+        "CORE_004",
+        "CORE_006",
+        "CORE_011"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": true,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "ordinary finite host declaration"
     },
     {
       "type": "ContentEvidencePath",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Identity.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_002",
+        "CORE_004",
+        "CORE_006",
+        "CORE_011"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": true,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "ordinary finite host declaration"
     },
     {
       "type": "ContentEntryLocator",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Identity.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_002",
+        "CORE_004",
+        "CORE_006",
+        "CORE_011"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "ordinary finite host declaration"
     },
     {
       "type": "ContentValueAddress",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Identity.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_002",
+        "CORE_004",
+        "CORE_006",
+        "CORE_011"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "ordinary finite host declaration"
     },
     {
       "type": "ContentDescriptorID",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Identity.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_002",
+        "CORE_004",
+        "CORE_006",
+        "CORE_011"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentSchemaAuthority",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Descriptors.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_004",
+        "CORE_009"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "closed vocabulary/pure port"
     },
     {
       "type": "ContentCollection",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Descriptors.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_004",
+        "CORE_009"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentEntry",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Values.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_001",
+        "CORE_003",
+        "CORE_004",
+        "CORE_007",
+        "CORE_008",
+        "CORE_009"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentField",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Values.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_001",
+        "CORE_003",
+        "CORE_004",
+        "CORE_007",
+        "CORE_008",
+        "CORE_009"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentValue",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Values.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_001",
+        "CORE_003",
+        "CORE_004",
+        "CORE_007",
+        "CORE_008",
+        "CORE_009"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentValueKind",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Values.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_001",
+        "CORE_003",
+        "CORE_004",
+        "CORE_007",
+        "CORE_008",
+        "CORE_009"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "closed vocabulary/pure port"
     },
     {
       "type": "ContentDescriptor",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Descriptors.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_004",
+        "CORE_009"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentConstraintKnowledge",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Descriptors.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_004",
+        "CORE_009"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "closed vocabulary/pure port"
     },
     {
       "type": "ContentSemanticFacets",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Products.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [],
+      "privatelyTested": false,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentReference",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Products.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [],
+      "privatelyTested": false,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentView",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Products.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [],
+      "privatelyTested": false,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentRepresentation",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Products.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [],
+      "privatelyTested": false,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentRepresentationAvailability",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Products.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [],
+      "privatelyTested": false,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "closed vocabulary/pure port"
     },
     {
       "type": "PreparedContentRepresentation",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/ResidentProducts.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_001"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentResourceReference",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Products.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [],
+      "privatelyTested": false,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentBody",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/ResidentProducts.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_001"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentRecordPage",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/Pages.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_002"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentCatalogPage",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/Pages.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_002"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentBudgetContext",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/BudgetContracts.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "BUD_016",
+        "CC01_012",
+        "CC01_017"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "implementationScope": "closed vocabulary/pure port"
     },
     {
       "type": "ContentBudgetMetric",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/BudgetContracts.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "BUD_016",
+        "CC01_012",
+        "CC01_017"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": true,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "implementationScope": "closed vocabulary/pure port"
     },
     {
       "type": "ContentBudgetLease",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/BudgetLedger.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "BUD_001",
+        "BUD_002",
+        "BUD_003",
+        "BUD_005",
+        "BUD_006",
+        "BUD_010",
+        "BUD_011",
+        "CC01_008",
+        "CC01_009",
+        "CC01_010",
+        "CC01_011"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentBudgetFailure",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Failures.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "BUD_012",
+        "BUD_013",
+        "CC01_013",
+        "CC01_014",
+        "CC01_015",
+        "CC01_016"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentSchemaIdentity",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Descriptors.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_004",
+        "CORE_009"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentDescriptorOrigin",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Descriptors.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_004",
+        "CORE_009"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentResourceID",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Identity.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_002",
+        "CORE_004",
+        "CORE_006",
+        "CORE_011"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": true,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "ordinary finite host declaration"
     },
     {
       "type": "ContentResourceRevision",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Identity.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_002",
+        "CORE_004",
+        "CORE_006",
+        "CORE_011"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentResource",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/ResidentProducts.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_001"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "PreparedContentResource",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/ResidentProducts.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_001"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "PreparedContentBody",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/ResidentProducts.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_001"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentTemporalFacet",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Products.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [],
+      "privatelyTested": false,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentURLFacet",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Products.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [],
+      "privatelyTested": false,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentBodyAssociation",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Products.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [],
+      "privatelyTested": false,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentResourceAssociation",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Products.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [],
+      "privatelyTested": false,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentRepresentationName",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Identity.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_002",
+        "CORE_004",
+        "CORE_006",
+        "CORE_011"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": true,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "ordinary finite host declaration"
     },
     {
       "type": "ContentRepresentationContext",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Products.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [],
+      "privatelyTested": false,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "closed vocabulary/pure port"
     },
     {
       "type": "ContentQualificationReceipt",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Products.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [],
+      "privatelyTested": false,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentReferenceTarget",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Products.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [],
+      "privatelyTested": false,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "ordinary finite host declaration"
     },
     {
       "type": "ContentReferenceResolution",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Products.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [],
+      "privatelyTested": false,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "closed vocabulary/pure port"
     },
     {
       "type": "ContentViewLifetime",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Products.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [],
+      "privatelyTested": false,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "closed vocabulary/pure port"
     },
     {
       "type": "ContentViewDuplicatePolicy",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Products.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [],
+      "privatelyTested": false,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "closed vocabulary/pure port"
     },
     {
       "type": "ContentViewEntryReference",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Products.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [],
+      "privatelyTested": false,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentViewItem",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Values.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [],
+      "privatelyTested": false,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentViewPage",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/Pages.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_002"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentStoreID",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Identity.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_002",
+        "CORE_004",
+        "CORE_006",
+        "CORE_011"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentBuildID",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Identity.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_002",
+        "CORE_004",
+        "CORE_006",
+        "CORE_011"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentGenerationScopeID",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Identity.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_002",
+        "CORE_004",
+        "CORE_006",
+        "CORE_011"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": true,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "ordinary finite host declaration"
     },
     {
       "type": "ContentActivationRequestID",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Identity.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_002",
+        "CORE_004",
+        "CORE_006",
+        "CORE_011"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentBlobID",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Identity.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CORE_002",
+        "CORE_004",
+        "CORE_006",
+        "CORE_011"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentArtifactKind",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/GenerationMetadata.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_003"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "closed vocabulary/pure port"
     },
     {
       "type": "ContentArtifactRecord",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/GenerationMetadata.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_003"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentGenerationManifest",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/GenerationMetadata.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_003"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentDurabilityProfile",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/GenerationMetadata.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_003"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentSealVerification",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/GenerationMetadata.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_003"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "SealedContentGeneration",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/GenerationMetadata.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_003"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentActiveState",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/GenerationMetadata.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_003"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentActivationReceipt",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/GenerationMetadata.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_003"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentPageContinuation",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/Pages.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_002"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentExposureLimits",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/Exposure.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_004"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": true,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T08",
+        "T14",
+        "T19",
+        "T20"
+      ],
+      "implementationScope": "ordinary finite host declaration"
     },
     {
       "type": "ContentDescriptorVisibility",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/Exposure.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_004"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T08",
+        "T14",
+        "T19",
+        "T20"
+      ],
+      "implementationScope": "closed vocabulary/pure port"
     },
     {
       "type": "PreparedContentExposure",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/Exposure.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_004"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T08",
+        "T14",
+        "T19",
+        "T20"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "PreparedContentBinding",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/Exposure.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_004"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T08",
+        "T14",
+        "T19",
+        "T20"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentExposurePageInfo",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/Exposure.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_004"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T08",
+        "T14",
+        "T19",
+        "T20"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentExposureReport",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/Exposure.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_004"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T08",
+        "T14",
+        "T19",
+        "T20"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentPublicationMap",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/Publication.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_005"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T08",
+        "T14",
+        "T19",
+        "T20"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentPublicationResource",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/Publication.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_005"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T08",
+        "T14",
+        "T19",
+        "T20"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentPublicationPolicy",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/Publication.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_005"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T08",
+        "T14",
+        "T19",
+        "T20"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentExportFormat",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/Export.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_006"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": true,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T18",
+        "T20"
+      ],
+      "implementationScope": "closed vocabulary/pure port"
     },
     {
       "type": "ContentTabularColumn",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/Export.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_006"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": true,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T18",
+        "T20"
+      ],
+      "implementationScope": "ordinary finite host declaration"
     },
     {
       "type": "ContentTabularExportPolicy",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/Export.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_006"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": true,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T18",
+        "T20"
+      ],
+      "implementationScope": "ordinary finite host declaration"
     },
     {
       "type": "ContentExportReport",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/Export.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_006"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T18",
+        "T20"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "PreparedContentExport",
       "owner": "ContentCollectionsCore",
-      "source": null,
-      "state": "notImplemented",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "source": "Sources/ContentCollectionsCore/Export.swift",
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": true,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_006"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T18",
+        "T20"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentFailure",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Failures.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "BUD_012",
+        "BUD_013",
+        "CC01_013",
+        "CC01_014",
+        "CC01_015",
+        "CC01_016"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": true,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentFailureCode",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Failures.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "BUD_012",
+        "BUD_013",
+        "CC01_013",
+        "CC01_014",
+        "CC01_015",
+        "CC01_016"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": true,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "implementationScope": "closed vocabulary/pure port"
     },
     {
       "type": "ContentFailureCategory",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Failures.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "BUD_012",
+        "BUD_013",
+        "CC01_013",
+        "CC01_014",
+        "CC01_015",
+        "CC01_016"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": true,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "implementationScope": "closed vocabulary/pure port"
     },
     {
       "type": "ContentOperationPhase",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Failures.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "BUD_012",
+        "BUD_013",
+        "CC01_013",
+        "CC01_014",
+        "CC01_015",
+        "CC01_016"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": true,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "implementationScope": "closed vocabulary/pure port"
     },
     {
       "type": "ContentOperationDisposition",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Failures.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "BUD_012",
+        "BUD_013",
+        "CC01_013",
+        "CC01_014",
+        "CC01_015",
+        "CC01_016"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentDiagnostic",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Failures.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "BUD_012",
+        "BUD_013",
+        "CC01_013",
+        "CC01_014",
+        "CC01_015",
+        "CC01_016"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentBudgetAllowance",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/BudgetLedger.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "BUD_001",
+        "BUD_002",
+        "BUD_003",
+        "BUD_005",
+        "BUD_006",
+        "BUD_010",
+        "BUD_011",
+        "CC01_008",
+        "CC01_009",
+        "CC01_010",
+        "CC01_011"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentBudgetSnapshot",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/BudgetContracts.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "BUD_016",
+        "CC01_012",
+        "CC01_017"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": false,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "implementationScope": "restricted read carrier/common ledger; documented local invariants only"
     },
     {
       "type": "ContentOperationalPolicy",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/BudgetContracts.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "BUD_016",
+        "CC01_012",
+        "CC01_017"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": true,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "implementationScope": "ordinary finite host declaration"
     },
     {
       "type": "ContentCapabilityRequirement",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Capabilities.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_012"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": true,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "implementationScope": "ordinary finite host declaration"
     },
     {
       "type": "ContentCapabilityEvidence",
       "owner": "ContentCollectionsCore",
       "source": "Sources/ContentCollectionsCore/Capabilities.swift",
-      "state": "declarationPresentQualificationPending",
-      "qualification": "pending owner-specific assertions; no complete task-family acceptance"
+      "state": "localImplementationPresentOwnerQualificationDeferred",
+      "qualification": "Final check records and scoped assertion crosswalk govern acceptance; no accepted generation, source, codec, native, CLI or rich-host qualification.",
+      "wasPendingAtW01": false,
+      "implemented": true,
+      "applicableAssertions": [
+        "CC01_012"
+      ],
+      "privatelyTested": true,
+      "privateEvidence": "cc01-private-dirty-02: actual 48 tests; final committed rerun required",
+      "publiclyCompiled": false,
+      "publiclyExercised": false,
+      "publicRuntimeApplicable": true,
+      "qualifiedInScope": false,
+      "publicEvidence": "CC01 clean staged external check pending at this source-status snapshot",
+      "remainingOwnerTasks": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "implementationScope": "ordinary finite host declaration"
     }
-  ]
+  ],
+  "priorPendingNames": [
+    "PreparedContentRepresentation",
+    "ContentBody",
+    "ContentRecordPage",
+    "ContentCatalogPage",
+    "ContentResource",
+    "PreparedContentResource",
+    "PreparedContentBody",
+    "ContentViewPage",
+    "ContentArtifactKind",
+    "ContentArtifactRecord",
+    "ContentGenerationManifest",
+    "ContentDurabilityProfile",
+    "ContentSealVerification",
+    "SealedContentGeneration",
+    "ContentActiveState",
+    "ContentActivationReceipt",
+    "ContentPageContinuation",
+    "ContentExposureLimits",
+    "ContentDescriptorVisibility",
+    "PreparedContentExposure",
+    "PreparedContentBinding",
+    "ContentExposurePageInfo",
+    "ContentExposureReport",
+    "ContentPublicationMap",
+    "ContentPublicationResource",
+    "ContentPublicationPolicy",
+    "ContentExportFormat",
+    "ContentTabularColumn",
+    "ContentTabularExportPolicy",
+    "ContentExportReport",
+    "PreparedContentExport"
+  ],
+  "scope": "CC01 source and definition reconciliation, execution columns separately evidenced; no broad task acceptance"
 }

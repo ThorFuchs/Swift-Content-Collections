@@ -1,0 +1,1641 @@
+{
+  "profile": "scc-core-construction-authority-v1",
+  "rows": [
+    {
+      "type": "ContentCollectionID",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentEntryID",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentViewID",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentGenerationID",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/generation.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentRevisionID",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentRootMode",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentPresence",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentPathSegment",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentValuePath",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentEvidencePath",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentEntryLocator",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentValueAddress",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentDescriptorID",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentSchemaAuthority",
+      "source": "Sources/ContentCollectionsCore/Descriptors.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentCollection",
+      "source": "Sources/ContentCollectionsCore/Descriptors.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentEntry",
+      "source": "Sources/ContentCollectionsCore/Values.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentField",
+      "source": "Sources/ContentCollectionsCore/Values.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentValue",
+      "source": "Sources/ContentCollectionsCore/Values.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/value.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentValueKind",
+      "source": "Sources/ContentCollectionsCore/Values.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentDescriptor",
+      "source": "Sources/ContentCollectionsCore/Descriptors.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/descriptor.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentConstraintKnowledge",
+      "source": "Sources/ContentCollectionsCore/Descriptors.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentSemanticFacets",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentReference",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/reference.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentView",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentRepresentation",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentRepresentationAvailability",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "PreparedContentRepresentation",
+      "source": "Sources/ContentCollectionsCore/ResidentProducts.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/PreparedContentRepresentation.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentResourceReference",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentBody",
+      "source": "Sources/ContentCollectionsCore/ResidentProducts.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentBody.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentRecordPage",
+      "source": "Sources/ContentCollectionsCore/Pages.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentRecordPage.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentCatalogPage",
+      "source": "Sources/ContentCollectionsCore/Pages.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentCatalogPage.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentBudgetContext",
+      "source": "Sources/ContentCollectionsCore/BudgetContracts.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "public protocol, trusted host implementation",
+      "issuer": "ledger admission/actual adapter",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentBudgetMetric",
+      "source": "Sources/ContentCollectionsCore/BudgetContracts.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentBudgetLease",
+      "source": "Sources/ContentCollectionsCore/BudgetLedger.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "ledger admission/actual adapter",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/lease.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentBudgetFailure",
+      "source": "Sources/ContentCollectionsCore/Failures.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentSchemaIdentity",
+      "source": "Sources/ContentCollectionsCore/Descriptors.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentDescriptorOrigin",
+      "source": "Sources/ContentCollectionsCore/Descriptors.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentResourceID",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentResourceRevision",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentResource",
+      "source": "Sources/ContentCollectionsCore/ResidentProducts.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentResource.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "PreparedContentResource",
+      "source": "Sources/ContentCollectionsCore/ResidentProducts.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/PreparedContentResource.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "PreparedContentBody",
+      "source": "Sources/ContentCollectionsCore/ResidentProducts.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/PreparedContentBody.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentTemporalFacet",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentURLFacet",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentBodyAssociation",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentResourceAssociation",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentRepresentationName",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentRepresentationContext",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentQualificationReceipt",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/receipt.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentReferenceTarget",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentReferenceResolution",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentViewLifetime",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentViewDuplicatePolicy",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentViewEntryReference",
+      "source": "Sources/ContentCollectionsCore/Products.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentViewItem",
+      "source": "Sources/ContentCollectionsCore/Values.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentViewPage",
+      "source": "Sources/ContentCollectionsCore/Pages.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentViewPage.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentStoreID",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentBuildID",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentGenerationScopeID",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentActivationRequestID",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentBlobID",
+      "source": "Sources/ContentCollectionsCore/Identity.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentArtifactKind",
+      "source": "Sources/ContentCollectionsCore/GenerationMetadata.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentArtifactRecord",
+      "source": "Sources/ContentCollectionsCore/GenerationMetadata.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentArtifactRecord.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentGenerationManifest",
+      "source": "Sources/ContentCollectionsCore/GenerationMetadata.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentGenerationManifest.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentDurabilityProfile",
+      "source": "Sources/ContentCollectionsCore/GenerationMetadata.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentDurabilityProfile.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentSealVerification",
+      "source": "Sources/ContentCollectionsCore/GenerationMetadata.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentSealVerification.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "SealedContentGeneration",
+      "source": "Sources/ContentCollectionsCore/GenerationMetadata.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/SealedContentGeneration.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentActiveState",
+      "source": "Sources/ContentCollectionsCore/GenerationMetadata.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentActiveState.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentActivationReceipt",
+      "source": "Sources/ContentCollectionsCore/GenerationMetadata.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentActivationReceipt.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentPageContinuation",
+      "source": "Sources/ContentCollectionsCore/Pages.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentPageContinuation.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T06",
+        "T08"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentExposureLimits",
+      "source": "Sources/ContentCollectionsCore/Exposure.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T08",
+        "T14",
+        "T19",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentDescriptorVisibility",
+      "source": "Sources/ContentCollectionsCore/Exposure.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T08",
+        "T14",
+        "T19",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "PreparedContentExposure",
+      "source": "Sources/ContentCollectionsCore/Exposure.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/PreparedContentExposure.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T08",
+        "T14",
+        "T19",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "PreparedContentBinding",
+      "source": "Sources/ContentCollectionsCore/Exposure.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/PreparedContentBinding.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T08",
+        "T14",
+        "T19",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentExposurePageInfo",
+      "source": "Sources/ContentCollectionsCore/Exposure.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentExposurePageInfo.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T08",
+        "T14",
+        "T19",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentExposureReport",
+      "source": "Sources/ContentCollectionsCore/Exposure.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentExposureReport.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T08",
+        "T14",
+        "T19",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentPublicationMap",
+      "source": "Sources/ContentCollectionsCore/Publication.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentPublicationMap.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T08",
+        "T14",
+        "T19",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentPublicationResource",
+      "source": "Sources/ContentCollectionsCore/Publication.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentPublicationResource.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T08",
+        "T14",
+        "T19",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentPublicationPolicy",
+      "source": "Sources/ContentCollectionsCore/Publication.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentPublicationPolicy.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T08",
+        "T14",
+        "T19",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentExportFormat",
+      "source": "Sources/ContentCollectionsCore/Export.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T18",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentTabularColumn",
+      "source": "Sources/ContentCollectionsCore/Export.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T18",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentTabularExportPolicy",
+      "source": "Sources/ContentCollectionsCore/Export.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T18",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentExportReport",
+      "source": "Sources/ContentCollectionsCore/Export.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/ContentExportReport.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T18",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "PreparedContentExport",
+      "source": "Sources/ContentCollectionsCore/Export.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/PreparedContentExport.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T18",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentFailure",
+      "source": "Sources/ContentCollectionsCore/Failures.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentFailureCode",
+      "source": "Sources/ContentCollectionsCore/Failures.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentFailureCategory",
+      "source": "Sources/ContentCollectionsCore/Failures.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentOperationPhase",
+      "source": "Sources/ContentCollectionsCore/Failures.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentOperationDisposition",
+      "source": "Sources/ContentCollectionsCore/Failures.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentDiagnostic",
+      "source": "Sources/ContentCollectionsCore/Failures.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "owning producer or verified decoder; see remaining tasks",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentBudgetAllowance",
+      "source": "Sources/ContentCollectionsCore/BudgetLedger.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "ledger admission/actual adapter",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/allowance.swift",
+        "Examples/PublicCoreConsumer/Negative/invocation.swift",
+        "Examples/PublicCoreConsumer/Negative/forged-report.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentBudgetSnapshot",
+      "source": "Sources/ContentCollectionsCore/BudgetContracts.swift",
+      "inputDomain": "owning gateway verified complete inputs; public reports remain unqualified data",
+      "access": "package/fileprivate issuer constructor; no public factory",
+      "issuer": "ledger admission/actual adapter",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [
+        "Examples/PublicCoreConsumer/Negative/snapshot.swift"
+      ],
+      "deferredOwnerGateways": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentOperationalPolicy",
+      "source": "Sources/ContentCollectionsCore/BudgetContracts.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentCapabilityRequirement",
+      "source": "Sources/ContentCollectionsCore/Capabilities.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    },
+    {
+      "type": "ContentCapabilityEvidence",
+      "source": "Sources/ContentCollectionsCore/Capabilities.swift",
+      "inputDomain": "ordinary trusted host values",
+      "access": "public declaration",
+      "issuer": "host configuration only; not authority",
+      "bindingAndReplay": "generation/address/profile identities checked as documented; immutable copies are observations; grants are never inferred",
+      "lifetime": "resident carriers share actual region leases and generation lifetime hooks; production pin owner deferred",
+      "negativeFixtures": [],
+      "deferredOwnerGateways": [
+        "T05",
+        "T08",
+        "T14",
+        "T18",
+        "T20"
+      ],
+      "productionAcceptedValueReadbackQualified": false
+    }
+  ]
+}

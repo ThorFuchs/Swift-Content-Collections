@@ -89,13 +89,13 @@
       "id": "T01",
       "state": "inProgress",
       "records": [],
-      "reason": "W00 resolver/tuple observed; scoped Core implementation and test work exists. Final clean-source records are returned under Evidence/runs; T01/T02 remain incomplete."
+      "reason": "CC01 implements all 95 Core declarations and common operational primitives; production owning gateways/integration and final exact-source qualification remain separate. See CC01-NOTES.md and return evidence."
     },
     {
       "id": "T02",
       "state": "inProgress",
       "records": [],
-      "reason": "W00 resolver/tuple observed; scoped Core implementation and test work exists. Final clean-source records are returned under Evidence/runs; T01/T02 remain incomplete."
+      "reason": "CC01 implements all 95 Core declarations and common operational primitives; production owning gateways/integration and final exact-source qualification remain separate. See CC01-NOTES.md and return evidence."
     },
     {
       "id": "T03",
@@ -198,5 +198,6 @@
       "records": []
     }
   ],
-  "currentTranche": "Documentation/Implementation/W01-NOTES.md"
+  "currentTranche": "Documentation/Implementation/W01-NOTES.md",
+  "latestTranche": "CC01: scoped Core only, return for review before next wave"
 }
