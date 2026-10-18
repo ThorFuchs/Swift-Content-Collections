@@ -1,0 +1,1 @@
+Run swift test --package-path Tests/Portable after T01/T02. This independent package depends on the root Core product only, avoiding root test-target native closure. Use actual public behavior and meaningful concurrent/lifetime boundary checks; no @testable access to root modules. Root unit suites remain additional full-package checks.

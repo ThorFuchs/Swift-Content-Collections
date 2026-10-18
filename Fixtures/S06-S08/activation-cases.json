@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "A-first-bootstrap",
+      "trigger": "two seals expect same empty token",
+      "expected": "one_commit_one_activationConflict"
+    },
+    {
+      "id": "A-stale",
+      "trigger": "expected token differs from current epoch",
+      "expected": "activationConflict_no_pin_change"
+    },
+    {
+      "id": "A-aba",
+      "trigger": "current generation ID repeats but selectionEpoch changed",
+      "expected": "activationConflict"
+    },
+    {
+      "id": "A-authority",
+      "trigger": "generation ID equal but authorityRevision differs",
+      "expected": "activationConflict"
+    },
+    {
+      "id": "A-epoch-overflow",
+      "trigger": "selectionEpoch is UInt64.max",
+      "expected": "activationEpochExhausted_no_wrap"
+    },
+    {
+      "id": "A-same-request",
+      "trigger": "same request retried after commit",
+      "expected": "original_receipt_no_new_commit"
+    },
+    {
+      "id": "A-later-current",
+      "trigger": "G1 request retried after G2 activates",
+      "expected": "historical_G1_receipt_G2_stays_current"
+    },
+    {
+      "id": "A-key-reused",
+      "trigger": "same request ID with different seal/token",
+      "expected": "invalidActivationRequest"
+    },
+    {
+      "id": "A-lost-ack",
+      "trigger": "commit occurred but response lost",
+      "expected": "activationOutcomeUnknown_then_query_committed"
+    },
+    {
+      "id": "A-cancel-after-commit",
+      "trigger": "task cancellation after durable commit",
+      "expected": "committed_or_unknown_never_false_noncommit"
+    },
+    {
+      "id": "A-absent-status",
+      "trigger": "journal lookup absent without exclusion proof",
+      "expected": "unknown_not_definitelyNotCommitted"
+    },
+    {
+      "id": "A-rebase",
+      "trigger": "stale seal given a newer expected token",
+      "expected": "invalidActivationRequest_new_build_required"
+    },
+    {
+      "id": "A-tombstone",
+      "trigger": "collection removed then reintroduced as bootstrap",
+      "expected": "authorityTransitionInvalid"
+    },
+    {
+      "id": "A-sealed-read",
+      "trigger": "retained never-active seal opened explicitly",
+      "expected": "allowed_verified_noncurrent_read"
+    }
+  ]
+}

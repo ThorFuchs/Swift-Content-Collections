@@ -1,0 +1,184 @@
+{
+  "profile": "scc-media-fixture-inputs-v1",
+  "authoring": "new S15 synthetic2x2 inputs encoded locally;not source decoder qualification",
+  "PillowVersion": "12.3.0",
+  "encoderLibraryVersions": {
+    "jpg": "6.2",
+    "webp": "1.6.0",
+    "avif": "1.4.2",
+    "zlib": "1.3"
+  },
+  "generatorSHA256": "232ce000b421b3ed5666911bff76a033ebebdabd67104377810362bf4eb94d1d",
+  "formatOptions": {
+    "png": {
+      "compress_level": 9,
+      "optimize": false
+    },
+    "jpg": {
+      "quality": 90,
+      "subsampling": 0,
+      "optimize": false,
+      "progressive": false
+    },
+    "gif": {
+      "optimize": false
+    },
+    "webp": {
+      "lossless": true,
+      "quality": 100,
+      "method": 6
+    },
+    "avif": {
+      "quality": 90,
+      "speed": 0,
+      "max_threads": 1
+    }
+  },
+  "files": [
+    {
+      "file": "static-2x2.png",
+      "bytes": 79,
+      "sha256": "810e04e2923baa68000b74a185d16beef282de500de4b80d05d4555ba13f4eaa",
+      "requestedMedia": "image/png",
+      "expected": "accept only after actual full native decode/frame/framing/allocation/profile predicates;2x2,one static frame",
+      "decoderExecution": "planned_not_executed"
+    },
+    {
+      "file": "static-2x2-trailing.png",
+      "bytes": 80,
+      "sha256": "8e7153f8f27c9e2f059c392b6f06e10f07363b897f692ac2ae60732a500f568f",
+      "requestedMedia": "image/png",
+      "expected": "reject malformed/incomplete terminal framing;no useful-prefix success",
+      "decoderExecution": "planned_not_executed"
+    },
+    {
+      "file": "static-2x2-truncated.png",
+      "bytes": 76,
+      "sha256": "602642283a61b0a126b1e0d39a76c16c26e7928226204913c3476fed379db218",
+      "requestedMedia": "image/png",
+      "expected": "reject malformed/incomplete terminal framing;no useful-prefix success",
+      "decoderExecution": "planned_not_executed"
+    },
+    {
+      "file": "static-2x2.jpg",
+      "bytes": 661,
+      "sha256": "d8374b695682ae9e0fa322ab161f35be0460bfbf602a8d81c0ca84772cc03df8",
+      "requestedMedia": "image/jpeg",
+      "expected": "accept only after actual full native decode/frame/framing/allocation/profile predicates;2x2,one static frame",
+      "decoderExecution": "planned_not_executed"
+    },
+    {
+      "file": "static-2x2-trailing.jpg",
+      "bytes": 662,
+      "sha256": "55ea789561791061a5a83fd2b022545eca28dd4b5a08e6bc69157bd429e82217",
+      "requestedMedia": "image/jpeg",
+      "expected": "reject malformed/incomplete terminal framing;no useful-prefix success",
+      "decoderExecution": "planned_not_executed"
+    },
+    {
+      "file": "static-2x2-truncated.jpg",
+      "bytes": 658,
+      "sha256": "041288a9a2c3fc3c9f638a2cfa2007923fb499aa2c1413c7629bc18521a01b7f",
+      "requestedMedia": "image/jpeg",
+      "expected": "reject malformed/incomplete terminal framing;no useful-prefix success",
+      "decoderExecution": "planned_not_executed"
+    },
+    {
+      "file": "static-2x2.gif",
+      "bytes": 45,
+      "sha256": "73473584d8e73dfcbcd5aa29bfbd84ba21a9ba8f9ff9d646acddaf4aac1264f9",
+      "requestedMedia": "image/gif",
+      "expected": "accept only after actual full native decode/frame/framing/allocation/profile predicates;2x2,one static frame",
+      "decoderExecution": "planned_not_executed"
+    },
+    {
+      "file": "static-2x2-trailing.gif",
+      "bytes": 46,
+      "sha256": "a71bc7b77e2fb82d99bf1b108de02480b34605f763f13de3b60b27bb27a81d49",
+      "requestedMedia": "image/gif",
+      "expected": "reject malformed/incomplete terminal framing;no useful-prefix success",
+      "decoderExecution": "planned_not_executed"
+    },
+    {
+      "file": "static-2x2-truncated.gif",
+      "bytes": 42,
+      "sha256": "f6aa853636a51b00a123b588cf4d7d55b0b0b8930c7f08d57181600d58ff43af",
+      "requestedMedia": "image/gif",
+      "expected": "reject malformed/incomplete terminal framing;no useful-prefix success",
+      "decoderExecution": "planned_not_executed"
+    },
+    {
+      "file": "static-2x2.webp",
+      "bytes": 36,
+      "sha256": "305272d20c5e2db46afaf5001a82942ab0e09e2160178b3565818d04a8f5d7a3",
+      "requestedMedia": "image/webp",
+      "expected": "accept only after actual full native decode/frame/framing/allocation/profile predicates;2x2,one static frame",
+      "decoderExecution": "planned_not_executed"
+    },
+    {
+      "file": "static-2x2-trailing.webp",
+      "bytes": 37,
+      "sha256": "3721a4dd8a1aec2a27836c27efdf3fc3bffc956330b6de8baee2d4428a4a6a95",
+      "requestedMedia": "image/webp",
+      "expected": "reject malformed/incomplete terminal framing;no useful-prefix success",
+      "decoderExecution": "planned_not_executed"
+    },
+    {
+      "file": "static-2x2-truncated.webp",
+      "bytes": 33,
+      "sha256": "f42e5f0e17eca772cbdd85361ade1ccefbacc9d9890f6876ea1d5f5824c18bdc",
+      "requestedMedia": "image/webp",
+      "expected": "reject malformed/incomplete terminal framing;no useful-prefix success",
+      "decoderExecution": "planned_not_executed"
+    },
+    {
+      "file": "static-2x2.avif",
+      "bytes": 320,
+      "sha256": "8c9d306f830facc9731f4a5f64128f1a2681af990b42d99ed08c94620d542080",
+      "requestedMedia": "image/avif",
+      "expected": "accept only after actual full native decode/frame/framing/allocation/profile predicates;2x2,one static frame",
+      "decoderExecution": "planned_not_executed"
+    },
+    {
+      "file": "static-2x2-trailing.avif",
+      "bytes": 321,
+      "sha256": "5a23082e4905db4207f6bdb84cac4fd8ac21e92d12c4ca3f8330e2d7e67d1d20",
+      "requestedMedia": "image/avif",
+      "expected": "reject malformed/incomplete terminal framing;no useful-prefix success",
+      "decoderExecution": "planned_not_executed"
+    },
+    {
+      "file": "static-2x2-truncated.avif",
+      "bytes": 317,
+      "sha256": "8cc446e0c1eb4928144b9343a1001a9f2bf21947a6957f33890a759cc7239772",
+      "requestedMedia": "image/avif",
+      "expected": "reject malformed/incomplete terminal framing;no useful-prefix success",
+      "decoderExecution": "planned_not_executed"
+    },
+    {
+      "file": "animated-2frames.gif",
+      "bytes": 111,
+      "sha256": "d660a178627ee78300b110355218523c438c412d9a0357e40b77f2a881bf99d3",
+      "requestedMedia": "image/gif",
+      "expected": "reject static-image profile:animation/two frames;never first-frame success",
+      "decoderExecution": "planned_not_executed"
+    },
+    {
+      "file": "animated-2frames.webp",
+      "bytes": 134,
+      "sha256": "5ce618d55d8894a1aeefb2ce74b6ec0f13f3f29efbe9655bbe6722462af4b24b",
+      "requestedMedia": "image/webp",
+      "expected": "reject static-image profile:animation/two frames;never first-frame success",
+      "decoderExecution": "planned_not_executed"
+    },
+    {
+      "file": "oversize-IHDR.png",
+      "bytes": 79,
+      "sha256": "5a81ab9aecbf7d18d99a5310e1f5414d319c9c9af09d8e06bd1c61049d4aabb0",
+      "requestedMedia": "image/png",
+      "expected": "reject width4097>4096 before output allocation;valid IHDR CRC does not waive dimensions",
+      "decoderExecution": "planned_not_executed"
+    }
+  ],
+  "runtimeDependency": "Pillow is fixture-authoring only;native implementation tests consume committed bytes,not Pillow decode results"
+}

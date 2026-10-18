@@ -1,0 +1,13 @@
+flowchart LR
+  H["Host Application"] --> F["ContentCollectionsSources"]
+  H --> C["ContentCollectionsCompiler"]
+  F --> C
+  C --> Core["ContentCollections semantic core"]
+  C --> J["Swift-JSON: JSON / JSONSchema / JSONTransform"]
+  Core --> J
+  F --> Formats["ContentCollectionsFormats"]
+  LiquidAdapter["ContentCollectionsLiquid (optional)"] --> Core
+  LiquidAdapter --> L["Swift-Liquid System Values (optional)"]
+  H --> LiquidAdapter
+  classDef opt stroke-dasharray: 4 4
+  class LiquidAdapter,L opt

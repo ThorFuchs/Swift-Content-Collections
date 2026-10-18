@@ -1,0 +1,29 @@
+{
+  "documentKind": "illustrative-completed-source-envelope",
+  "sourceID": "articles-local",
+  "attemptID": "illustrative-attempt-001",
+  "provider": {
+    "id": "builtin.local-file",
+    "version": "example-1",
+    "requestedLocator": "articles.json",
+    "resolvedLocator": "redacted:authorized-file"
+  },
+  "decoder": {
+    "id": "builtin.json-strict",
+    "version": "example-1",
+    "syntaxFinalization": "complete"
+  },
+  "extractor": {
+    "id": "builtin.json-array-elements",
+    "version": "example-1",
+    "extractionFinalization": "complete"
+  },
+  "observed": {
+    "byteCount": 120,
+    "recordCount": 2,
+    "providerFinalization": "complete"
+  },
+  "revisionEvidence": {"kind": "unknown", "reason": "example has no real measured revision"},
+  "consistencyEvidence": {"kind": "singleRead", "crossSourceSnapshot": false},
+  "integrity": {"kind": "notProvided"}
+}

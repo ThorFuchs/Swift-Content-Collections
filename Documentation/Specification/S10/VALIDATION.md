@@ -1,0 +1,5 @@
+# Validation boundary
+
+Packet QA: all JSON files parse with exact decimal handling and duplicate-key detection; every requirement links to a specification document and a planned scenario; expected cases reference known profiles/requirements; all profiles have expected cases; XML expected outputs satisfy the closed schema subset and semantic root/name/order invariants; all prior API owners and root products are preserved; private graph is acyclic and Core's edge/dependency set stays unchanged; Git snapshots match recorded Git blob IDs; the embedded prior ZIP matches its SHA-256; Markdown local links exist; SHA256SUMS covers every other file; final ZIP CRC and extracted bytes match the directory.
+
+No Swift build, SwiftPM manifest resolution, native parser execution, XML/HTML security certification or new architecture runtime proof was performed. Parsing expected JSON or checking XML expected fixture shapes is static artifact QA. qualification scenarios remain planned_not_executed. See validation-result.json for the observed checker result and counts.

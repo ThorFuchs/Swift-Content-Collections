@@ -1,0 +1,9 @@
+# S13 validation scope and result
+
+Executed here: static contract/reference integrity, requirement and planned-check coverage, schema local-reference/closed-object structure, fixture/sample references, expected-byte transcription/hashes, cumulative API-owner preservation, unchanged root graph/acyclicity, inherited defaults and S12 archive integrity, 13 exact Git blob checks, CLI/exit/profile inventories and final checksum inventory. The Swift-JSON main ref was rechecked and remained 1a0306d076a08c8c43281f91412a11cd744ff3f6.
+
+The packet contains 60 requirements and 60 planned qualification scenarios, 150 expected behavior cases (including 20 expected schema-envelope samples), 8 output-byte vectors, 11 schemas, 40 supplementary semantic admission rules, 11 CLI commands and 228 cumulative API targets (213 retained unchanged plus 15 intended declarations). Root products/targets remain 16/26. Expected schema-valid/invalid outcomes are fixture expectations, not executed conformance results.
+
+No standards schema validator, Swift build/test, native CLI/export operation, source acquisition, SQLite/native output publication, activation fault test, performance measurement or architecture runtime proof ran here. Narrow SCCV/SCCD field-order vectors illustrate the already specified framing; they are not complete admitted plans or native codec qualification. Current public source inspection cannot transfer old native passes to a new pin.
+
+Run `python3 verify_packet.py` from any working directory. It uses Python standard library only and verifies SHA256SUMS.txt when present. validation-result.json records the static result. SHA256SUMS.txt covers every other packet file. Full repository implementation readiness remains false: actual public JSONTransform codecs and the S14–S16/native/sibling gates remain explicit.

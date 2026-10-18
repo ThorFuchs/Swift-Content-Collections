@@ -1,0 +1,17 @@
+flowchart TD
+  G["Host grant + complete materialization plan"] --> P["Compatible projection groups + selector union"]
+  P --> S["One exclusive SourceSession"]
+  S --> D["One qualified decoder/extractor"]
+  D --> R["Finite coordinator + branch-aware routing"]
+  R --> V1["siteSettings view: /site"]
+  R --> V2["authors view: /authors"]
+  R --> V3["articles view: /articles"]
+  V1 --> T1["JSONTransform → document"]
+  V2 --> T2["JSONTransform → records"]
+  V3 --> T3["JSONTransform → records"]
+  T1 --> C["Candidate + schema/semantic checks"]
+  T2 --> C
+  T3 --> C
+  S -.-> E["Source completion triad"]
+  E --> C
+  C --> F["One atomic generation seal"]

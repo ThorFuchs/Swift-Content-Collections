@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "expected_behaviors_not_executed",
+  "cases": [
+    {
+      "id": "C-transaction-pin-race",
+      "trigger": "retire vs explicit open",
+      "expected": "pin_wins_or_generationUnavailable"
+    },
+    {
+      "id": "C-transaction-freeze",
+      "trigger": "freeze succeeds then stage cleanup crashes",
+      "expected": "seal_roots_protect_bytes"
+    },
+    {
+      "id": "C-transaction-same-key",
+      "trigger": "identical pending request concurrent",
+      "expected": "one_executor_pending"
+    },
+    {
+      "id": "C-transaction-changed-key",
+      "trigger": "same request ID altered args",
+      "expected": "invalidActivationRequest"
+    },
+    {
+      "id": "C-transaction-cas",
+      "trigger": "current epoch differs",
+      "expected": "activationConflict_no_authority_change"
+    },
+    {
+      "id": "C-transaction-ack",
+      "trigger": "commit succeeds acknowledgement lost",
+      "expected": "committed_or_unknown_then_original_receipt"
+    },
+    {
+      "id": "C-transaction-historical",
+      "trigger": "retry after later activation and old payload GC",
+      "expected": "original_receipt_no_reactivation"
+    },
+    {
+      "id": "C-transaction-status",
+      "trigger": "another live owner pending",
+      "expected": "pending_or_unknown_not_guessed_noncommit"
+    },
+    {
+      "id": "C-transaction-scope",
+      "trigger": "ensure existing namespace after bootstrap",
+      "expected": "no_authority_reset"
+    },
+    {
+      "id": "C-transaction-epoch",
+      "trigger": "UInt64 max epoch",
+      "expected": "activationEpochExhausted"
+    }
+  ]
+}

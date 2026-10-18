@@ -1,0 +1,12 @@
+{
+  "format": "swift-content-cli-authority-v1",
+  "partition": "r1-8888888888888888888888888888888888888888888888888888888888888888",
+  "store": {
+    "absolutePath": "/explicit/demo/content.sqlite",
+    "access": "read",
+    "profile": "native-sqlite-v1"
+  },
+  "grants": [],
+  "credentialSlots": [],
+  "queryRegistryRevision": null
+}

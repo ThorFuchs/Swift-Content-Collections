@@ -1,0 +1,22 @@
+{
+  "profile": "scc-check-record-semantics-v1",
+  "rules": [
+    "passed requires actual exit0,nonnull code/lock/fixture/build identities,nonempty complete evidence and matched expected assertions",
+    "native passed checks require actual nativeInventoryDigest",
+    "blocked/notRun require nonempty exact blocker/reason; they establish no conformance",
+    "notApplicable requires explicit lane/profile exclusion and no hiding a required feature",
+    "actual command exists,nonempty discovered tests and reached required hooks/assertions",
+    "all bundle artifact paths relative,segments neither empty nor dot/dotdot,no backslash/NUL/symlink/external escape",
+    "actual artifact length/hash equals declared and bundle inventory is complete",
+    "pin/revision/version/target/compiler/native config/fixture identities match claimed check scope",
+    "code/stage/fixture IDs resolve to stable inherited or S15 register entries",
+    "sourceInspected evidence cannot satisfy runtime/build claim",
+    "unknown durable mutation facts preserved in failed check observations",
+    "raw private logs and authorized redaction manifest preserved without erasing failures",
+    "actual resolver closure established; candidate record alone never a resolved lock",
+    "actual Native.lock generation and all vendored source/config/notice closure verified",
+    "required full atlas cases remain blocked when actual S04 program codec unavailable",
+    "performance observations only after required correctness witnesses;baselinePending without actual baseline",
+    "total artifact/record/argv/return inventory limits in evidence-limits-v1.json enforced atomically without dropping required evidence or converting oversize into passed"
+  ]
+}

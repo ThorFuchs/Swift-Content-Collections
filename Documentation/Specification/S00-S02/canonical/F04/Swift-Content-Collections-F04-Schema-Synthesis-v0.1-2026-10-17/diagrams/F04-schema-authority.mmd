@@ -1,0 +1,15 @@
+flowchart TD
+    A[Complete materialized target JSON] --> S{Target schema authority}
+    S -->|Authored| B[Compile supplied target schema]
+    S -->|Declared| D[Generate schema from declarations]
+    S -->|First inferred| I[Observe all target values]
+    S -->|Frozen inferred| F[Resolve pinned frozen schema]
+    I --> P[Produce structural schema + evidence gaps]
+    P --> C[Compile synthesized schema]
+    C --> V[Integrity-validate initial target]
+    D --> V2[Compile and independently validate]
+    B --> V2
+    F --> V2
+    V --> Q[Semantic qualification]
+    V2 --> Q
+    Q --> G[Atomic generation and schema freeze/activation - F05]

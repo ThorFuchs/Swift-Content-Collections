@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "samples": [
+    {
+      "file": "fixtures/schema-samples/minimal-plan.json",
+      "schema": "contracts/authored-plan-v1.schema.json",
+      "expectedSchemaValid": true,
+      "requirement": "S13-R001",
+      "execution": "expected_not_executed"
+    },
+    {
+      "file": "fixtures/schema-samples/markdown-plan.json",
+      "schema": "contracts/authored-plan-v1.schema.json",
+      "expectedSchemaValid": true,
+      "requirement": "S13-R009",
+      "execution": "expected_not_executed"
+    },
+    {
+      "file": "fixtures/schema-samples/unknown-root-field.json",
+      "schema": "contracts/authored-plan-v1.schema.json",
+      "expectedSchemaValid": false,
+      "requirement": "S13-R002",
+      "execution": "expected_not_executed"
+    },
+    {
+      "file": "fixtures/schema-samples/unknown-version.json",
+      "schema": "contracts/authored-plan-v1.schema.json",
+      "expectedSchemaValid": false,
+      "requirement": "S13-R003",
+      "execution": "expected_not_executed"
+    },
+    {
+      "file": "fixtures/schema-samples/guessed-root-mode.json",
+      "schema": "contracts/authored-plan-v1.schema.json",
+      "expectedSchemaValid": false,
+      "requirement": "S13-R012",
+      "execution": "expected_not_executed"
+    },
+    {
+      "file": "fixtures/schema-samples/unknown-path-segment.json",
+      "schema": "contracts/authored-plan-v1.schema.json",
+      "expectedSchemaValid": false,
+      "requirement": "S13-R009",
+      "execution": "expected_not_executed"
+    },
+    {
+      "file": "fixtures/schema-samples/semantically-bad-route-envelope.json",
+      "schema": "contracts/authored-plan-v1.schema.json",
+      "expectedSchemaValid": true,
+      "requirement": "S13-R015",
+      "execution": "expected_not_executed"
+    },
+    {
+      "file": "fixtures/schema-samples/exact-content-keys.json",
+      "schema": "contracts/authored-plan-v1.schema.json",
+      "expectedSchemaValid": true,
+      "requirement": "S13-R004",
+      "execution": "expected_not_executed"
+    },
+    {
+      "file": "fixtures/schema-samples/read-authority.json",
+      "schema": "contracts/cli-authority-v1.schema.json",
+      "expectedSchemaValid": true,
+      "requirement": "S13-R040",
+      "execution": "expected_not_executed"
+    },
+    {
+      "file": "fixtures/schema-samples/missing-authority-scopes.json",
+      "schema": "contracts/cli-authority-v1.schema.json",
+      "expectedSchemaValid": false,
+      "requirement": "S13-R040",
+      "execution": "expected_not_executed"
+    },
+    {
+      "file": "fixtures/schema-samples/export-csv.json",
+      "schema": "contracts/export-request-v1.schema.json",
+      "expectedSchemaValid": true,
+      "requirement": "S13-R047",
+      "execution": "expected_not_executed"
+    },
+    {
+      "file": "fixtures/schema-samples/export-page.json",
+      "schema": "contracts/export-request-v1.schema.json",
+      "expectedSchemaValid": true,
+      "requirement": "S13-R045",
+      "execution": "expected_not_executed"
+    },
+    {
+      "file": "fixtures/schema-samples/cross-field-bad-page-export.json",
+      "schema": "contracts/export-request-v1.schema.json",
+      "expectedSchemaValid": true,
+      "requirement": "S13-R045",
+      "execution": "expected_not_executed"
+    },
+    {
+      "file": "fixtures/schema-samples/extra-path-field.json",
+      "schema": "contracts/export-request-v1.schema.json",
+      "expectedSchemaValid": false,
+      "requirement": "S13-R047",
+      "execution": "expected_not_executed"
+    },
+    {
+      "file": "fixtures/schema-samples/activation-request.json",
+      "schema": "contracts/activation-request-v1.schema.json",
+      "expectedSchemaValid": true,
+      "requirement": "S13-R034",
+      "execution": "expected_not_executed"
+    },
+    {
+      "file": "fixtures/schema-samples/force-activation.json",
+      "schema": "contracts/activation-request-v1.schema.json",
+      "expectedSchemaValid": false,
+      "requirement": "S13-R034",
+      "execution": "expected_not_executed"
+    },
+    {
+      "file": "fixtures/schema-samples/registry-envelope.json",
+      "schema": "contracts/host-registry-v1.schema.json",
+      "expectedSchemaValid": true,
+      "requirement": "S13-R007",
+      "execution": "expected_not_executed"
+    },
+    {
+      "file": "fixtures/schema-samples/unadmitted-config-envelope.json",
+      "schema": "contracts/host-registry-v1.schema.json",
+      "expectedSchemaValid": true,
+      "requirement": "S13-R007",
+      "execution": "expected_not_executed"
+    },
+    {
+      "file": "fixtures/schema-samples/inspect-request.json",
+      "schema": "contracts/inspect-request-v1.schema.json",
+      "expectedSchemaValid": true,
+      "requirement": "S13-R039",
+      "execution": "expected_not_executed"
+    },
+    {
+      "file": "fixtures/schema-samples/verify-request.json",
+      "schema": "contracts/verify-request-v1.schema.json",
+      "expectedSchemaValid": true,
+      "requirement": "S13-R039",
+      "execution": "expected_not_executed"
+    }
+  ],
+  "nativeValidationExecuted": false
+}

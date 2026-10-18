@@ -1,0 +1,13 @@
+{
+  "format": "swift-content-inspect-v1",
+  "scope": "demo",
+  "generation": "active",
+  "selection": {
+    "kind": "activeState"
+  },
+  "limits": {
+    "maximumBytes": 8388608,
+    "maximumRows": 1000,
+    "maximumWorkUnits": 10000000
+  }
+}

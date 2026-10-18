@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "html_text_v1_escaping": [
+    {
+      "id": "E-amp",
+      "input": "A & B",
+      "expected": "A &amp; B"
+    },
+    {
+      "id": "E-entity_text",
+      "input": "A &amp; B",
+      "expected": "A &amp;amp; B"
+    },
+    {
+      "id": "E-markup",
+      "input": "<b>O'Reilly</b>",
+      "expected": "&lt;b&gt;O&#39;Reilly&lt;/b&gt;"
+    },
+    {
+      "id": "E-quotes",
+      "input": "\"x\"",
+      "expected": "&quot;x&quot;"
+    },
+    {
+      "id": "E-unicode_newlines",
+      "input": "é é\r\nline",
+      "expected": "é é\r\nline"
+    },
+    {
+      "id": "E-empty",
+      "input": "",
+      "expected": ""
+    }
+  ],
+  "availability_and_policy": [
+    {
+      "id": "R-required_rejection",
+      "request": "required",
+      "trigger": "qualification_data_rejection",
+      "expected": "candidate_fails"
+    },
+    {
+      "id": "R-optional_default",
+      "request": "optional_failCandidate",
+      "trigger": "qualification_data_rejection",
+      "expected": "candidate_fails"
+    },
+    {
+      "id": "R-optional_explicit",
+      "request": "optional_recordFailure",
+      "trigger": "permitted_data_rejection",
+      "expected": "optionalFailure"
+    },
+    {
+      "id": "R-optional_cancel",
+      "request": "optional_recordFailure",
+      "trigger": "cancelled",
+      "expected": "candidate_fails"
+    },
+    {
+      "id": "R-optional_missing_backend",
+      "request": "optional_recordFailure",
+      "trigger": "missing_registered_backend",
+      "expected": "configuration_error"
+    },
+    {
+      "id": "R-unknown_name",
+      "request": "lookup",
+      "trigger": "unknown_name",
+      "expected": "unknownRepresentation"
+    },
+    {
+      "id": "R-same_bytes_new_policy",
+      "request": "reuse",
+      "trigger": "qualifier_revision_changed",
+      "expected": "requalify"
+    },
+    {
+      "id": "R-lazy_conversion",
+      "request": "read",
+      "trigger": "notRequested",
+      "expected": "representationUnavailable_no_conversion"
+    },
+    {
+      "id": "R-cross_generation",
+      "request": "read",
+      "trigger": "resource_from_other_generation",
+      "expected": "generationMismatch"
+    },
+    {
+      "id": "R-unresolved_image",
+      "request": "fragment-v1",
+      "trigger": "unregistered_relative_image",
+      "expected": "reject_no_fetch"
+    },
+    {
+      "id": "R-javascript_link",
+      "request": "fragment-v1",
+      "trigger": "parsed_javascript_scheme",
+      "expected": "reject"
+    },
+    {
+      "id": "R-foreign_namespace",
+      "request": "fragment-v1",
+      "trigger": "svg_element",
+      "expected": "reject"
+    },
+    {
+      "id": "R-wrong_context",
+      "request": "fragment-v1",
+      "trigger": "attribute_insertion",
+      "expected": "unsupported_context"
+    },
+    {
+      "id": "R-optional_integrity",
+      "request": "optional_recordFailure",
+      "trigger": "artifact_integrity_failure",
+      "expected": "candidate_fails"
+    },
+    {
+      "id": "R-no_backend",
+      "request": "fragment-v1",
+      "trigger": "unqualified_parser",
+      "expected": "unsupportedRepresentationProfile"
+    }
+  ]
+}

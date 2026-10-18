@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "requirements": [
+    {
+      "id": "S13-R001",
+      "requirement": "Native and manifest authoring converge at one typed admission gateway",
+      "document": "specification/S13-AUTHORING.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R002",
+      "requirement": "Strict UTF8 exact JSON parser and unknown-field behavior",
+      "document": "specification/S13-AUTHORING.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R003",
+      "requirement": "Known authored versions only; no implicit alternate format",
+      "document": "specification/S13-AUTHORING.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R004",
+      "requirement": "Exact ID/key identity and namespace uniqueness",
+      "document": "specification/S13-AUTHORING.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R005",
+      "requirement": "Expand declared defaults without erasing explicit null",
+      "document": "specification/S13-AUTHORING.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R006",
+      "requirement": "Own complete JSON/byte resources and strict canonical transport",
+      "document": "specification/S13-AUTHORING.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R007",
+      "requirement": "Revisioned registered native code has a known complete configuration codec",
+      "document": "specification/S13-AUTHORING.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R008",
+      "requirement": "Source requests do not create authority or implicit discovery",
+      "document": "specification/S13-AUTHORING.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R009",
+      "requirement": "Explicit decoder/extractor route/cardinality/root compatibility",
+      "document": "specification/S13-AUTHORING.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R010",
+      "requirement": "Primitive identity and record collection add no general evaluator",
+      "document": "specification/S13-AUTHORING.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R011",
+      "requirement": "Generic transform/join/inheritance/membership uses actual public sibling codec",
+      "document": "specification/S13-AUTHORING.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R012",
+      "requirement": "Schema authority/root/semantic sidecar policies preserve earlier contracts",
+      "document": "specification/S13-AUTHORING.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R013",
+      "requirement": "Keep structural check, admission and source execution distinct",
+      "document": "specification/S13-ADMISSION-AND-LOWERING.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R014",
+      "requirement": "Read bounded control snapshots without opening sources during admission",
+      "document": "specification/S13-ADMISSION-AND-LOWERING.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R015",
+      "requirement": "Resolve every reference to one correct exact kind/revision",
+      "document": "specification/S13-ADMISSION-AND-LOWERING.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R016",
+      "requirement": "Check all declared resources and complete registration closure",
+      "document": "specification/S13-ADMISSION-AND-LOWERING.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R017",
+      "requirement": "Build complete acyclic stage graph with deterministic semantic order",
+      "document": "specification/S13-ADMISSION-AND-LOWERING.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R018",
+      "requirement": "Preserve runtime authority/credential isolation from plan data",
+      "document": "specification/S13-ADMISSION-AND-LOWERING.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R019",
+      "requirement": "Validate source/host binding/HTTP/SQLite/directory requirements",
+      "document": "specification/S13-ADMISSION-AND-LOWERING.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R020",
+      "requirement": "Resolve exposure/publication/representation dependencies before execution",
+      "document": "specification/S13-ADMISSION-AND-LOWERING.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R021",
+      "requirement": "Native durable registrations cannot hide unserializable callbacks",
+      "document": "specification/S13-ADMISSION-AND-LOWERING.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R022",
+      "requirement": "Return no AdmittedContentPlan after late admission failure/cancel",
+      "document": "specification/S13-ADMISSION-AND-LOWERING.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R023",
+      "requirement": "Encode the eleven fixed closed logical sections",
+      "document": "specification/S13-CANONICAL-PLAN.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R024",
+      "requirement": "Sort metadata by exact UTF8 while preserving JSON content order",
+      "document": "specification/S13-CANONICAL-PLAN.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R025",
+      "requirement": "Use actual normalized exact number encoding and explicit byte wrapper",
+      "document": "specification/S13-CANONICAL-PLAN.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R026",
+      "requirement": "Include complete resolved defaults/configuration/implementation preimages",
+      "document": "specification/S13-CANONICAL-PLAN.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R027",
+      "requirement": "Exclude runtime/future/physical identities without ignoring source dependencies",
+      "document": "specification/S13-CANONICAL-PLAN.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R028",
+      "requirement": "Retain S08 plan domain and separate section/registration identity domains",
+      "document": "specification/S13-CANONICAL-PLAN.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R029",
+      "requirement": "Bind S09 plan/policy rows and reconstruct whole canonical root",
+      "document": "specification/S13-CANONICAL-PLAN.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R030",
+      "requirement": "Refuse unknown required codecs and version reinterpretation",
+      "document": "specification/S13-CANONICAL-PLAN.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R031",
+      "requirement": "Finite exact command grammar and explicit control paths",
+      "document": "specification/S13-CLI.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R032",
+      "requirement": "Installed versus qualified capabilities and native binding gates",
+      "document": "specification/S13-CLI.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R033",
+      "requirement": "Prepare inactive and validate without eligible seal/frozen pin mutation",
+      "document": "specification/S13-CLI.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R034",
+      "requirement": "Activation uses exact full CAS request and status idempotency",
+      "document": "specification/S13-CLI.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R035",
+      "requirement": "Create operation identity record before prepare source/store work",
+      "document": "specification/S13-CLI.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R036",
+      "requirement": "Preserve committed or unknown state after report/cancel failure",
+      "document": "specification/S13-CLI.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R037",
+      "requirement": "Separate stdout payload from bounded redacted diagnostics",
+      "document": "specification/S13-CLI.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R038",
+      "requirement": "Stable exit classes preserve unknown-commit precedence",
+      "document": "specification/S13-CLI.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R039",
+      "requirement": "Verify only scoped internal closure with no source refresh",
+      "document": "specification/S13-CLI.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R040",
+      "requirement": "CLI access roles and exact scope authorization remain explicit",
+      "document": "specification/S13-CLI.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R041",
+      "requirement": "Exact selected JSON root without descriptor/body wrappers",
+      "document": "specification/S13-JSON-EXPORT.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R042",
+      "requirement": "Full records/view export closes entire population and preserves order",
+      "document": "specification/S13-JSON-EXPORT.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R043",
+      "requirement": "Use public exact JSON writer and number normalization",
+      "document": "specification/S13-JSON-EXPORT.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R044",
+      "requirement": "Explicit NDJSON record framing and empty behavior",
+      "document": "specification/S13-JSON-EXPORT.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R045",
+      "requirement": "Separate page envelope from complete exports",
+      "document": "specification/S13-JSON-EXPORT.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R046",
+      "requirement": "Bound cumulative read/writer/output retention/work and fail late atomically",
+      "document": "specification/S13-JSON-EXPORT.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R047",
+      "requirement": "Declare ordered unique columns and concrete paths",
+      "document": "specification/S13-TABULAR-EXPORT.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R048",
+      "requirement": "Enforce cell kinds and explicit JSON-cell conversion",
+      "document": "specification/S13-TABULAR-EXPORT.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R049",
+      "requirement": "Keep missing/null/empty independent with collision rejection",
+      "document": "specification/S13-TABULAR-EXPORT.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R050",
+      "requirement": "Emit deterministic always-quoted UTF8 CRLF CSV/TSV",
+      "document": "specification/S13-TABULAR-EXPORT.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R051",
+      "requirement": "Select explicit narrow formula policy without canonical mutation",
+      "document": "specification/S13-TABULAR-EXPORT.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R052",
+      "requirement": "Reject forbidden controls and late tabular failures without file publication",
+      "document": "specification/S13-TABULAR-EXPORT.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R053",
+      "requirement": "Display exact SCCC bytes as canonical unpadded base64url",
+      "document": "specification/S13-PAGES-AND-OUTPUT.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R054",
+      "requirement": "Enforce token generation/profile/authority and progress semantics",
+      "document": "specification/S13-PAGES-AND-OUTPUT.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R055",
+      "requirement": "Stage finite buffered bytes; stdout transport failure remains failure",
+      "document": "specification/S13-PAGES-AND-OUTPUT.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R056",
+      "requirement": "Publish file atomically without replacement or symlink race",
+      "document": "specification/S13-PAGES-AND-OUTPUT.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R057",
+      "requirement": "Retain actual visible/durability state after publication failure",
+      "document": "specification/S13-PAGES-AND-OUTPUT.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R058",
+      "requirement": "Machine result status never overstates admission/seal/currentness",
+      "document": "specification/S13-PAGES-AND-OUTPUT.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R059",
+      "requirement": "Preserve API owners/root graph and keep export independent of Compiler",
+      "document": "specification/S13-APIS-AND-PACKAGES.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    },
+    {
+      "id": "S13-R060",
+      "requirement": "Keep current source/native/scaffold/dependency qualification boundaries visible",
+      "document": "specification/S13-APIS-AND-PACKAGES.md",
+      "status": "specified_implementation_or_required_sibling_qualification_pending"
+    }
+  ]
+}

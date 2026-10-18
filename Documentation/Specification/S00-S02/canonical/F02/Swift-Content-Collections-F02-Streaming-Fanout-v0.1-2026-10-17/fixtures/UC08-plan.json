@@ -1,0 +1,25 @@
+{
+  "source": "library.json",
+  "projectionProfile": "json-strict-v1",
+  "coverage": "whole-source",
+  "branches": [
+    {
+      "collection": "siteSettings",
+      "selector": "/site",
+      "root": "document",
+      "identity": null
+    },
+    {
+      "collection": "authors",
+      "selector": "/authors",
+      "root": "records",
+      "identity": "id"
+    },
+    {
+      "collection": "articles",
+      "selector": "/articles",
+      "root": "records",
+      "identity": "id"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "inspected_date": "2026-10-18",
+  "baseline": {
+    "file": "evidence/Swift-Content-Collections-S10-Specification-v0.1-2026-10-18.zip",
+    "sha256": "a7df9c1631c89d4d79af4001831dd4e8165188ff4beb249fbc5a9e35940ab7d5"
+  },
+  "github": [
+    {
+      "file": "evidence/github/apple--swift-nio/Sources/NIOPosix/Bootstrap.swift",
+      "repository": "apple/swift-nio",
+      "path": "Sources/NIOPosix/Bootstrap.swift",
+      "commit": "eabcc14f9dcb2bdba7efecdcc343e7bb5f29fce1",
+      "git_blob": "67411127b3c8c635abf67960bd885f2f0ba140a4",
+      "url": "https://github.com/apple/swift-nio/blob/eabcc14f9dcb2bdba7efecdcc343e7bb5f29fce1/Sources/NIOPosix/Bootstrap.swift",
+      "purpose": "API/license source inspection; internal NIO resolver and package-only JSON exactBinary are boundary evidence, not imported APIs"
+    },
+    {
+      "file": "evidence/github/apple--swift-nio/Sources/NIOCore/SocketAddresses.swift",
+      "repository": "apple/swift-nio",
+      "path": "Sources/NIOCore/SocketAddresses.swift",
+      "commit": "eabcc14f9dcb2bdba7efecdcc343e7bb5f29fce1",
+      "git_blob": "b1769347ad3cb96a0c2a3a7d169c7dff1974aa3e",
+      "url": "https://github.com/apple/swift-nio/blob/eabcc14f9dcb2bdba7efecdcc343e7bb5f29fce1/Sources/NIOCore/SocketAddresses.swift",
+      "purpose": "API/license source inspection; internal NIO resolver and package-only JSON exactBinary are boundary evidence, not imported APIs"
+    },
+    {
+      "file": "evidence/github/apple--swift-nio/Sources/NIOHTTP1/HTTPDecoder.swift",
+      "repository": "apple/swift-nio",
+      "path": "Sources/NIOHTTP1/HTTPDecoder.swift",
+      "commit": "eabcc14f9dcb2bdba7efecdcc343e7bb5f29fce1",
+      "git_blob": "888bf9df879cff3034d6d1637b0a1c2beaa5a1d7",
+      "url": "https://github.com/apple/swift-nio/blob/eabcc14f9dcb2bdba7efecdcc343e7bb5f29fce1/Sources/NIOHTTP1/HTTPDecoder.swift",
+      "purpose": "API/license source inspection; internal NIO resolver and package-only JSON exactBinary are boundary evidence, not imported APIs"
+    },
+    {
+      "file": "evidence/github/apple--swift-nio/Sources/NIOHTTP1/HTTPPipelineSetup.swift",
+      "repository": "apple/swift-nio",
+      "path": "Sources/NIOHTTP1/HTTPPipelineSetup.swift",
+      "commit": "eabcc14f9dcb2bdba7efecdcc343e7bb5f29fce1",
+      "git_blob": "dc1d613eb27d0f33f4767163e8c8b987f85a6c09",
+      "url": "https://github.com/apple/swift-nio/blob/eabcc14f9dcb2bdba7efecdcc343e7bb5f29fce1/Sources/NIOHTTP1/HTTPPipelineSetup.swift",
+      "purpose": "API/license source inspection; internal NIO resolver and package-only JSON exactBinary are boundary evidence, not imported APIs"
+    },
+    {
+      "file": "evidence/github/apple--swift-nio/LICENSE.txt",
+      "repository": "apple/swift-nio",
+      "path": "LICENSE.txt",
+      "commit": "eabcc14f9dcb2bdba7efecdcc343e7bb5f29fce1",
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "url": "https://github.com/apple/swift-nio/blob/eabcc14f9dcb2bdba7efecdcc343e7bb5f29fce1/LICENSE.txt",
+      "purpose": "API/license source inspection; internal NIO resolver and package-only JSON exactBinary are boundary evidence, not imported APIs"
+    },
+    {
+      "file": "evidence/github/apple--swift-nio-ssl/Sources/NIOSSL/NIOSSLClientHandler.swift",
+      "repository": "apple/swift-nio-ssl",
+      "path": "Sources/NIOSSL/NIOSSLClientHandler.swift",
+      "commit": "15e0b9e495786807272dd4891fa4bac76aa43034",
+      "git_blob": "f4d0a363d60d8a9f92d63b990c750e126ebb6c0d",
+      "url": "https://github.com/apple/swift-nio-ssl/blob/15e0b9e495786807272dd4891fa4bac76aa43034/Sources/NIOSSL/NIOSSLClientHandler.swift",
+      "purpose": "API/license source inspection; internal NIO resolver and package-only JSON exactBinary are boundary evidence, not imported APIs"
+    },
+    {
+      "file": "evidence/github/apple--swift-nio-ssl/Sources/NIOSSL/TLSConfiguration.swift",
+      "repository": "apple/swift-nio-ssl",
+      "path": "Sources/NIOSSL/TLSConfiguration.swift",
+      "commit": "15e0b9e495786807272dd4891fa4bac76aa43034",
+      "git_blob": "298391c75fcbc6ce955629b120237d96515dd039",
+      "url": "https://github.com/apple/swift-nio-ssl/blob/15e0b9e495786807272dd4891fa4bac76aa43034/Sources/NIOSSL/TLSConfiguration.swift",
+      "purpose": "API/license source inspection; internal NIO resolver and package-only JSON exactBinary are boundary evidence, not imported APIs"
+    },
+    {
+      "file": "evidence/github/apple--swift-nio-ssl/LICENSE.txt",
+      "repository": "apple/swift-nio-ssl",
+      "path": "LICENSE.txt",
+      "commit": "15e0b9e495786807272dd4891fa4bac76aa43034",
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "url": "https://github.com/apple/swift-nio-ssl/blob/15e0b9e495786807272dd4891fa4bac76aa43034/LICENSE.txt",
+      "purpose": "API/license source inspection; internal NIO resolver and package-only JSON exactBinary are boundary evidence, not imported APIs"
+    },
+    {
+      "file": "evidence/github/apple--swift-nio/Sources/NIOPosix/GetaddrinfoResolver.swift",
+      "repository": "apple/swift-nio",
+      "path": "Sources/NIOPosix/GetaddrinfoResolver.swift",
+      "commit": "eabcc14f9dcb2bdba7efecdcc343e7bb5f29fce1",
+      "git_blob": "3993bc2af1e6ffd91bd6cdde899b5bebdf5c3126",
+      "url": "https://github.com/apple/swift-nio/blob/eabcc14f9dcb2bdba7efecdcc343e7bb5f29fce1/Sources/NIOPosix/GetaddrinfoResolver.swift",
+      "purpose": "API/license source inspection; internal NIO resolver and package-only JSON exactBinary are boundary evidence, not imported APIs"
+    },
+    {
+      "file": "evidence/github/apple--swift-nio/Sources/NIOPosix/Resolver.swift",
+      "repository": "apple/swift-nio",
+      "path": "Sources/NIOPosix/Resolver.swift",
+      "commit": "eabcc14f9dcb2bdba7efecdcc343e7bb5f29fce1",
+      "git_blob": "a7cb0207f5c812716c67fdc0827758b6887890c6",
+      "url": "https://github.com/apple/swift-nio/blob/eabcc14f9dcb2bdba7efecdcc343e7bb5f29fce1/Sources/NIOPosix/Resolver.swift",
+      "purpose": "API/license source inspection; internal NIO resolver and package-only JSON exactBinary are boundary evidence, not imported APIs"
+    },
+    {
+      "file": "evidence/github/apple--swift-nio/Package.swift",
+      "repository": "apple/swift-nio",
+      "path": "Package.swift",
+      "commit": "eabcc14f9dcb2bdba7efecdcc343e7bb5f29fce1",
+      "git_blob": "18af92a13f6fc7d81b832f6a070f9a0d527804fc",
+      "url": "https://github.com/apple/swift-nio/blob/eabcc14f9dcb2bdba7efecdcc343e7bb5f29fce1/Package.swift",
+      "purpose": "API/license source inspection; internal NIO resolver and package-only JSON exactBinary are boundary evidence, not imported APIs"
+    },
+    {
+      "file": "evidence/github/apple--swift-nio-ssl/Package.swift",
+      "repository": "apple/swift-nio-ssl",
+      "path": "Package.swift",
+      "commit": "15e0b9e495786807272dd4891fa4bac76aa43034",
+      "git_blob": "cc7abe3a4998f86145c278b4fc904c8d687d0723",
+      "url": "https://github.com/apple/swift-nio-ssl/blob/15e0b9e495786807272dd4891fa4bac76aa43034/Package.swift",
+      "purpose": "API/license source inspection; internal NIO resolver and package-only JSON exactBinary are boundary evidence, not imported APIs"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Number/JSONNumberConversions.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSON/Number/JSONNumberConversions.swift",
+      "commit": "f975ac1c5a18af9b422db0994cbc551fd37eee2f",
+      "git_blob": "46e6a3eceaa34dd48589dd03406e5670f10e5e39",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/f975ac1c5a18af9b422db0994cbc551fd37eee2f/Sources/JSON/Number/JSONNumberConversions.swift",
+      "purpose": "API/license source inspection; internal NIO resolver and package-only JSON exactBinary are boundary evidence, not imported APIs"
+    },
+    {
+      "file": "evidence/github/sqlite--sqlite/src/sqlite.h.in",
+      "repository": "sqlite/sqlite",
+      "path": "src/sqlite.h.in",
+      "commit": "43a48f77585a88940c727f33682151418f544059",
+      "git_blob": "38432a75b0c842b9e03e9fb4d939e1067f274950",
+      "url": "https://github.com/sqlite/sqlite/blob/43a48f77585a88940c727f33682151418f544059/src/sqlite.h.in",
+      "purpose": "API/license source inspection; internal NIO resolver and package-only JSON exactBinary are boundary evidence, not imported APIs"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Number/JSONNumber.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSON/Number/JSONNumber.swift",
+      "commit": "f975ac1c5a18af9b422db0994cbc551fd37eee2f",
+      "git_blob": "64c5763b6c88f05f2effa0669dbf1af1de90683b",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/f975ac1c5a18af9b422db0994cbc551fd37eee2f/Sources/JSON/Number/JSONNumber.swift",
+      "purpose": "public exact Int64 constructor access verification"
+    }
+  ],
+  "primary_links": [
+    "https://man7.org/linux/man-pages/man2/openat2.2.html",
+    "https://man7.org/linux/man-pages/man2/openat.2.html",
+    "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/open.2.html",
+    "https://www.iana.org/assignments/iana-ipv4-special-registry",
+    "https://www.iana.org/assignments/iana-ipv6-special-registry",
+    "https://www.rfc-editor.org/rfc/rfc9110.html",
+    "https://www.rfc-editor.org/rfc/rfc9112.html",
+    "https://www.rfc-editor.org/rfc/rfc8288.html",
+    "https://www.sqlite.org/c3ref/stmt_readonly.html",
+    "https://www.sqlite.org/c3ref/set_authorizer.html",
+    "https://www.sqlite.org/c3ref/deserialize.html",
+    "https://www.sqlite.org/c3ref/txn_state.html",
+    "https://www.sqlite.org/c3ref/progress_handler.html",
+    "https://www.sqlite.org/c3ref/interrupt.html",
+    "https://www.sqlite.org/c3ref/c_dbconfig_defensive.html",
+    "https://www.sqlite.org/security.html",
+    "https://www.sqlite.org/wal.html"
+  ],
+  "limitations": [
+    "immutable inspection snapshots are not shipping pins",
+    "source/standard review is not Swift/OS/provider runtime qualification",
+    "fixtures are expected cases, not observed parser or network results"
+  ]
+}

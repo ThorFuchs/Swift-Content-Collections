@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "C-S11-001",
+      "name": "authorization-denial",
+      "events": [
+        "manifest has URL/file locator",
+        "authorizer denies"
+      ],
+      "expected": "zero provider/native opens",
+      "requirements": [
+        "S11-R002"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "C-S11-002",
+      "name": "late-callback",
+      "events": [
+        "next in flight",
+        "abort invalidates token",
+        "native callback returns"
+      ],
+      "expected": "no record/EOF/envelope issuance",
+      "requirements": [
+        "S11-R048"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "C-S11-003",
+      "name": "DNS-slot-quarantine",
+      "events": [
+        "four native resolutions stuck",
+        "all logical time out",
+        "new work arrives"
+      ],
+      "expected": "four slots remain held; bounded queue/rejection, no replacement-thread growth",
+      "requirements": [
+        "S11-R048"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "C-S11-004",
+      "name": "DNS-late-answer",
+      "events": [
+        "resolver timeout",
+        "late answer allowed IP"
+      ],
+      "expected": "no connect from revoked token",
+      "requirements": [
+        "S11-R021",
+        "S11-R048"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "C-S11-005",
+      "name": "FD-lifetime",
+      "events": [
+        "pread active",
+        "abort deadline expires",
+        "FD numeric slot could be reused"
+      ],
+      "expected": "quarantine FD/context until syscall returns; no reuse",
+      "requirements": [
+        "S11-R010",
+        "S11-R048"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "C-S11-006",
+      "name": "no-producer-retention",
+      "events": [
+        "slow consumer",
+        "many HTTP body callbacks in one native read"
+      ],
+      "expected": "FIFO budget enforced before append; stop demand or fail",
+      "requirements": [
+        "S11-R024",
+        "S11-R047"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "C-S11-007",
+      "name": "first-failure",
+      "events": [
+        "decoder syntax error",
+        "then socket close error"
+      ],
+      "expected": "syntax primary; close failure bounded secondary",
+      "requirements": [
+        "S11-R050"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "C-S11-008",
+      "name": "child-retry",
+      "events": [
+        "earlier child completed",
+        "next child opening 503",
+        "retry before that child issuance"
+      ],
+      "expected": "new child attempt, prior child remains independent; parent policy still checked",
+      "requirements": [
+        "S11-R007",
+        "S11-R033"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "C-S11-009",
+      "name": "query-progress",
+      "events": [
+        "prepare/step starts",
+        "first 1000-instruction block charged",
+        "next block unavailable"
+      ],
+      "expected": "interrupt with latched budget cause; charge full last block",
+      "requirements": [
+        "S11-R042",
+        "S11-R047"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "C-S11-010",
+      "name": "query-interrupt",
+      "events": [
+        "connection operation A canceled",
+        "callback arrives after A ends"
+      ],
+      "expected": "no interruption of unrelated connection/operation",
+      "requirements": [
+        "S11-R042"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "C-S11-011",
+      "name": "side-effect-isolation",
+      "events": [
+        "host also links another SQLite/Yams/NIO consumer"
+      ],
+      "expected": "private engine symbols/configuration and public API boundaries remain correct",
+      "requirements": [
+        "S11-R036",
+        "S11-R049"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "C-S11-012",
+      "name": "facts-no-rank",
+      "events": [
+        "file digest",
+        "page ETag",
+        "SQLite snapshot"
+      ],
+      "expected": "no synthesized common snapshot or freshness rank",
+      "requirements": [
+        "S11-R046"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "C-S11-013",
+      "name": "secret-redaction",
+      "events": [
+        "SQL/URL/header contains secret test marker",
+        "native error/diagnostic/replay key generated"
+      ],
+      "expected": "secret marker absent from persisted public outputs",
+      "requirements": [
+        "S11-R005"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "C-S11-014",
+      "name": "required-cleanup",
+      "events": [
+        "provider EOF",
+        "native required close times out"
+      ],
+      "expected": "no successful source envelope",
+      "requirements": [
+        "S11-R048"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "C-S11-015",
+      "name": "static-QA-only",
+      "events": [
+        "all packet checks pass"
+      ],
+      "expected": "all provider scenarios remain planned_not_executed",
+      "requirements": [
+        "S11-R050"
+      ],
+      "status": "expected_not_executed"
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "requirements": [
+    {
+      "id": "S14-R001",
+      "requirement": "Keep first observed cause",
+      "document": "specification/S14-ERRORS-AND-DISPOSITIONS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R002",
+      "requirement": "Classify typed sibling errors in actual input context",
+      "document": "specification/S14-ERRORS-AND-DISPOSITIONS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R003",
+      "requirement": "Keep schema invalidity separate from operational failure",
+      "document": "specification/S14-ERRORS-AND-DISPOSITIONS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R004",
+      "requirement": "Optional suppression uses exact eligible data mapping",
+      "document": "specification/S14-ERRORS-AND-DISPOSITIONS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R005",
+      "requirement": "Retain independent commit and candidate facts",
+      "document": "specification/S14-ERRORS-AND-DISPOSITIONS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R006",
+      "requirement": "Resolve unknown durable outcomes through exact evidence",
+      "document": "specification/S14-ERRORS-AND-DISPOSITIONS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R007",
+      "requirement": "Represent actual publication visibility and delivery",
+      "document": "specification/S14-ERRORS-AND-DISPOSITIONS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R008",
+      "requirement": "Select CLI exit without changing historical primary",
+      "document": "specification/S14-ERRORS-AND-DISPOSITIONS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R009",
+      "requirement": "Charge all ancestors atomically",
+      "document": "specification/S14-BUDGET-LEDGER.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R010",
+      "requirement": "Check counter arithmetic and capacities",
+      "document": "specification/S14-BUDGET-LEDGER.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R011",
+      "requirement": "Keep cumulative charges nonrefundable",
+      "document": "specification/S14-BUDGET-LEDGER.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R012",
+      "requirement": "Retain region leases across handle copies and scope close",
+      "document": "specification/S14-BUDGET-LEDGER.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R013",
+      "requirement": "Reserve finite ancestor escrow before opaque calls",
+      "document": "specification/S14-BUDGET-LEDGER.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R014",
+      "requirement": "Settle successful trusted reports exactly once",
+      "document": "specification/S14-BUDGET-LEDGER.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R015",
+      "requirement": "Consume unreported or failed call allowance conservatively",
+      "document": "specification/S14-BUDGET-LEDGER.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R016",
+      "requirement": "Separate live overlap and occurrence work",
+      "document": "specification/S14-BUDGET-LEDGER.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R017",
+      "requirement": "Use actual supported public composition scope",
+      "document": "specification/S14-SIBLING-ACCOUNTING.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R018",
+      "requirement": "Map aggregate JSON work without double-counting",
+      "document": "specification/S14-SIBLING-ACCOUNTING.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R019",
+      "requirement": "Treat capacity-only zeros as non-authoritative capacity evidence",
+      "document": "specification/S14-SIBLING-ACCOUNTING.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R020",
+      "requirement": "Validate report version/domain/invocation",
+      "document": "specification/S14-SIBLING-ACCOUNTING.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R021",
+      "requirement": "Preserve conservative S12 numeric-call policy",
+      "document": "specification/S14-SIBLING-ACCOUNTING.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R022",
+      "requirement": "Map structured resource overflow and cancellation distinctly",
+      "document": "specification/S14-SIBLING-ACCOUNTING.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R023",
+      "requirement": "Admit finite Liquid boundaries without parsing messages",
+      "document": "specification/S14-SIBLING-ACCOUNTING.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R024",
+      "requirement": "Keep opaque/native and transform gates honest",
+      "document": "specification/S14-SIBLING-ACCOUNTING.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R025",
+      "requirement": "Apply aggregate and unchanged local ceilings together",
+      "document": "specification/S14-DEFAULTS-AND-STORAGE.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R026",
+      "requirement": "Preserve finite semantic scheduling and service quotas",
+      "document": "specification/S14-DEFAULTS-AND-STORAGE.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R027",
+      "requirement": "Apply additional persistence bounds without identity changes",
+      "document": "specification/S14-DEFAULTS-AND-STORAGE.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R028",
+      "requirement": "Keep SQLite record and transaction constraints coherent",
+      "document": "specification/S14-DEFAULTS-AND-STORAGE.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R029",
+      "requirement": "Use finite fail-fast busy handling and safe retries",
+      "document": "specification/S14-DEFAULTS-AND-STORAGE.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R030",
+      "requirement": "Enforce persistent journal and history quotas",
+      "document": "specification/S14-DEFAULTS-AND-STORAGE.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R031",
+      "requirement": "Distinguish logical store caps from physical quota guarantees",
+      "document": "specification/S14-DEFAULTS-AND-STORAGE.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R032",
+      "requirement": "Keep service and operation retention finite",
+      "document": "specification/S14-DEFAULTS-AND-STORAGE.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R033",
+      "requirement": "Check owned loops at actual bounded checkpoints",
+      "document": "specification/S14-CANCELLATION-AND-CLEANUP.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R034",
+      "requirement": "Use inherited monotonic deadlines without renewal",
+      "document": "specification/S14-CANCELLATION-AND-CLEANUP.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R035",
+      "requirement": "Keep cancellation distinct from absence/exhaustion",
+      "document": "specification/S14-CANCELLATION-AND-CLEANUP.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R036",
+      "requirement": "Quarantine actual blocked native ownership",
+      "document": "specification/S14-CANCELLATION-AND-CLEANUP.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R037",
+      "requirement": "Respect activation commit linearization",
+      "document": "specification/S14-CANCELLATION-AND-CLEANUP.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R038",
+      "requirement": "Respect file publication critical point",
+      "document": "specification/S14-CANCELLATION-AND-CLEANUP.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R039",
+      "requirement": "Restrict and bound cleanup work",
+      "document": "specification/S14-CANCELLATION-AND-CLEANUP.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R040",
+      "requirement": "Avoid async destructor and lease-release escapes",
+      "document": "specification/S14-CANCELLATION-AND-CLEANUP.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R041",
+      "requirement": "Define determinism by exact semantic inputs",
+      "document": "specification/S14-DETERMINISM.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R042",
+      "requirement": "Preserve exact keys and deliberate metadata ordering",
+      "document": "specification/S14-DETERMINISM.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R043",
+      "requirement": "Preserve declared source and complete query ordering",
+      "document": "specification/S14-DETERMINISM.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R044",
+      "requirement": "Preserve stage/rule/membership semantics",
+      "document": "specification/S14-DETERMINISM.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R045",
+      "requirement": "Require explicit semantic clock/environment inputs",
+      "document": "specification/S14-DETERMINISM.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R046",
+      "requirement": "Bind cache identity closure and lifetime",
+      "document": "specification/S14-DETERMINISM.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R047",
+      "requirement": "Keep operational evidence out of content identities",
+      "document": "specification/S14-DETERMINISM.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R048",
+      "requirement": "Require complete output on bounded failure",
+      "document": "specification/S14-DETERMINISM.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R049",
+      "requirement": "Construct safe fields without arbitrary descriptions",
+      "document": "specification/S14-DIAGNOSTICS-AND-TRUST.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R050",
+      "requirement": "Exclude secrets in all raw data shapes",
+      "document": "specification/S14-DIAGNOSTICS-AND-TRUST.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R051",
+      "requirement": "Reject hashing and key-redaction as privacy authority",
+      "document": "specification/S14-DIAGNOSTICS-AND-TRUST.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R052",
+      "requirement": "Bound truncation and logging failure behavior",
+      "document": "specification/S14-DIAGNOSTICS-AND-TRUST.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R053",
+      "requirement": "Separate private evidence and publication channels",
+      "document": "specification/S14-DIAGNOSTICS-AND-TRUST.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R054",
+      "requirement": "Do not mint trust from serialized observations",
+      "document": "specification/S14-DIAGNOSTICS-AND-TRUST.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R055",
+      "requirement": "Preserve operation-specific grants and source isolation",
+      "document": "specification/S14-DIAGNOSTICS-AND-TRUST.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R056",
+      "requirement": "Keep template/media/placement qualifications explicit",
+      "document": "specification/S14-DIAGNOSTICS-AND-TRUST.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R057",
+      "requirement": "Reject unknown required profile and codec versions",
+      "document": "specification/S14-COMPATIBILITY-AND-APIS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R058",
+      "requirement": "Version default expansion and requested policy identities",
+      "document": "specification/S14-COMPATIBILITY-AND-APIS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R059",
+      "requirement": "Keep storage migration explicit and unsupported V1",
+      "document": "specification/S14-COMPATIBILITY-AND-APIS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R060",
+      "requirement": "Distinguish source inspection from runtime qualification",
+      "document": "specification/S14-COMPATIBILITY-AND-APIS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R061",
+      "requirement": "Bind evidence to exact provenance/build/target/check scope",
+      "document": "specification/S14-COMPATIBILITY-AND-APIS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R062",
+      "requirement": "Preserve module and existing ownership boundaries",
+      "document": "specification/S14-COMPATIBILITY-AND-APIS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R063",
+      "requirement": "Retain actual sibling/native integration gates",
+      "document": "specification/S14-COMPATIBILITY-AND-APIS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S14-R064",
+      "requirement": "Carry implementation obligations into S15/S16",
+      "document": "specification/S14-COMPATIBILITY-AND-APIS.md",
+      "status": "specified_implementation_qualification_pending"
+    }
+  ]
+}

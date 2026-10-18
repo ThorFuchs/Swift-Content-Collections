@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "release_pins_qualified": false,
+  "backends": [
+    {
+      "id": "SwiftNIO",
+      "repository": "apple/swift-nio",
+      "inspected_commit": "eabcc14f9dcb2bdba7efecdcc343e7bb5f29fce1",
+      "public_products": [
+        "NIOCore",
+        "NIOPosix",
+        "NIOHTTP1"
+      ],
+      "license": "Apache-2.0 plus dependency notices",
+      "role": "numeric TCP connect, HTTP/1.1 codec and bounded event-loop bridge"
+    },
+    {
+      "id": "NIOSSL",
+      "repository": "apple/swift-nio-ssl",
+      "inspected_commit": "15e0b9e495786807272dd4891fa4bac76aa43034",
+      "public_products": [
+        "NIOSSL"
+      ],
+      "license": "Apache-2.0 plus BoringSSL/component notices",
+      "role": "full certificate/hostname validation with explicit trust roots"
+    },
+    {
+      "id": "SQLite",
+      "repository": "sqlite/sqlite",
+      "inspected_commit": "43a48f77585a88940c727f33682151418f544059",
+      "public_products": [],
+      "license": "SQLite public-domain dedication; selected distribution inventory S15",
+      "role": "private symbol-isolated shared CSQLite engine; API snapshot is sqlite.h.in, not an amalgamation/build pin"
+    },
+    {
+      "id": "Swift-JSON",
+      "repository": "ThorFuchs/Swift-JSON",
+      "inspected_commit": "f975ac1c5a18af9b422db0994cbc551fd37eee2f",
+      "public_products": [
+        "JSON"
+      ],
+      "license": "Apache-2.0",
+      "role": "public numeric bridge; exactBinary remains package-only"
+    }
+  ],
+  "inherited_selected_backends": [
+    "S10 WebURL",
+    "S09 public Crypto.SHA256 via factored private support"
+  ],
+  "native_OS": "private POSIX shim and bounded libc resolver; per-platform qualification S15",
+  "shipping_gate": "maintained exact source/dependency revisions, compile config/transitive licenses and external consumers; current inspected heads are reproducible evidence only"
+}

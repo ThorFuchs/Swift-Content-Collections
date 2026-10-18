@@ -1,0 +1,46 @@
+{
+  "case": "UC-08",
+  "generationModelID": "680550e00ee6893976d160d86c50d1897b6bcf66bafc400907beb6c9a6acfff2",
+  "modelManifest": {
+    "branchIDs": [
+      "articles",
+      "authors",
+      "settings"
+    ],
+    "build": "UC-08",
+    "fingerprint": "plan-v1",
+    "plan": "UC-08-illustrative",
+    "policy": "GenerationPolicy(require_coordinated_snapshot=False, coordinator_witness=None, coordinator_witness_verified=False, require_all_target_assets=True, allow_weak_bootstrap=True, require_freshness_attestation=False)",
+    "provenanceProof": "e873bb88b8870544811b42b5379d8593d02cb898fc6283e3f02e99f125cce2b3",
+    "qualificationProof": "14d3c29d2e4079391029f11e4ad2c62900d6a834c66f2c33c449575b37488c16",
+    "schemaMap": {
+      "articles": "1dcec2fdaaa208a81214c876b6a8eec328bd72fbd37633748ccefcef88a445ae",
+      "authors": "011466d8ad2f896d179a66f0f2f95159aa5b18fefdc45b81cef1d9c5013ba9b7",
+      "settings": "7521537ba581d6ddc1d0933c07655540560e54dba4d727772cd1bfb559e5d714"
+    },
+    "schemaOrigins": {
+      "articles": "bootstrap",
+      "authors": "bootstrap",
+      "settings": "bootstrap"
+    },
+    "sourceIDs": [
+      "example-source"
+    ],
+    "sourceScopes": {
+      "example-source": {
+        "coverage": "selected",
+        "revisionEvidenceFingerprint": null,
+        "selectionFingerprint": "404fe28ebd1b96d09d0b37f78806c8b82bcb1604c4423c7722a1b52d90e9b5ea",
+        "verifiedUnits": 1
+      }
+    },
+    "targetRoots": {
+      "articles": "3856949a2668f05fe135603209e1cfe8f7df631902609e512471c3a505586fbe",
+      "authors": "67ed2b6bf7c7f3cabc4076648cd8a9e282093d2f1e1bfea83f445677bb208124",
+      "settings": "19b9efa16f8c35c2615d4dff79d315a27b24da2c5c7caca187e4f422aa3ac301"
+    },
+    "version": 1
+  },
+  "targetFixture": "fixtures/e2e/UC-08-target.json",
+  "warning": "SYNTHETIC SOURCE RECEIPT and MODEL seal; not evidence of real source acquisition or Swift implementation"
+}

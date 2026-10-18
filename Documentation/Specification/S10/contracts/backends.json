@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "inspection_date": "2026-10-18",
+  "release_pins_qualified": false,
+  "backends": [
+    {
+      "id": "Swift-JSON",
+      "repository": "ThorFuchs/Swift-JSON",
+      "inspected_commit": "f975ac1c5a18af9b422db0994cbc551fd37eee2f",
+      "license_observation": "Apache-2.0",
+      "integration": "public SwiftPM JSON/JSONStreaming",
+      "private_boundary": "Core/Formats",
+      "release_gate": "S15 exact maintained revision/build/security/license inventory and profile qualification"
+    },
+    {
+      "id": "LibYAML",
+      "repository": "yaml/libyaml",
+      "inspected_commit": "90a56d4500aa1a1798514c5cb55c3ad4cb095f94",
+      "license_observation": "MIT",
+      "integration": "vendored C event API",
+      "private_boundary": "CContentYAML",
+      "release_gate": "S15 exact maintained revision/build/security/license inventory and profile qualification"
+    },
+    {
+      "id": "toml++",
+      "repository": "marzer/tomlplusplus",
+      "inspected_commit": "1e8829b793b66ad17011732a146b8077d379b011",
+      "license_observation": "MIT",
+      "integration": "vendored C++17 + C ABI",
+      "private_boundary": "CContentTOML",
+      "release_gate": "S15 exact maintained revision/build/security/license inventory and profile qualification"
+    },
+    {
+      "id": "Expat",
+      "repository": "libexpat/libexpat",
+      "inspected_commit": "628f49ba13f789b2f94e678367c8d5da474c12bc",
+      "license_observation": "MIT",
+      "integration": "vendored C SAX",
+      "private_boundary": "CContentXML",
+      "release_gate": "S15 exact maintained revision/build/security/license inventory and profile qualification"
+    },
+    {
+      "id": "cmark-gfm",
+      "repository": "github/cmark-gfm",
+      "inspected_commit": "27d942c8b0a62d192f616e5bf3578f4b6a89e180",
+      "license_observation": "BSD-2-Clause plus included component notices; preserve full COPYING",
+      "integration": "vendored core C AST only",
+      "private_boundary": "CContentMarkdown",
+      "release_gate": "S15 exact maintained revision/build/security/license inventory and profile qualification"
+    },
+    {
+      "id": "Lexbor",
+      "repository": "lexbor/lexbor",
+      "inspected_commit": "f4cbbcd91359a0ec9499e3ce7e263de629482d61",
+      "license_observation": "Apache-2.0; preserve LICENSE/NOTICE and included component notices",
+      "integration": "vendored HTML/DOM/core dependency closure, no CSS/network renderer",
+      "private_boundary": "CContentHTML",
+      "release_gate": "S15 exact maintained revision/build/security/license inventory and profile qualification"
+    },
+    {
+      "id": "WebURL",
+      "repository": "karwa/swift-url",
+      "inspected_commit": "9306a962396a50d7d88e924afcd7ec67226763db",
+      "license_observation": "Apache-2.0; Unicode data notices also required",
+      "integration": "public WebURL SwiftPM product, private import",
+      "private_boundary": "_ContentURLSupport",
+      "release_gate": "S15 exact maintained revision/build/security/license inventory and profile qualification"
+    }
+  ]
+}

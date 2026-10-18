@@ -1,0 +1,677 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "S15-C001",
+      "requirement": "S15-R001",
+      "input": "422 inherited scenarios indexed",
+      "expected": "unchanged text/IDs, no runtime pass implied",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C002",
+      "requirement": "S15-R001",
+      "input": "one Python packet checker passes",
+      "expected": "no Swift/native conformance promotion",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C003",
+      "requirement": "S15-R002",
+      "input": "consumer outside root/sibling sources uses declared public product",
+      "expected": "compile/run only public APIs at exact lock",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C004",
+      "requirement": "S15-R002",
+      "input": "consumer imports package-only meter",
+      "expected": "build gate fails; do not add privileged access",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C005",
+      "requirement": "S15-R003",
+      "input": "record code/pins/native/SDK/OS/fixture/commands",
+      "expected": "scoped evidence can qualify only that tuple",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C006",
+      "requirement": "S15-R003",
+      "input": "reused result from another native config",
+      "expected": "cannot satisfy required current lane",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C007",
+      "requirement": "S15-R004",
+      "input": "build rejects before eligible seal",
+      "expected": "assert actual candidate and predecessor facts",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C008",
+      "requirement": "S15-R004",
+      "input": "commit occurs then response lost",
+      "expected": "unknown/committed facts independent of primary failure",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C009",
+      "requirement": "S15-R005",
+      "input": "all applicable IDs linked to evidence check IDs",
+      "expected": "traceable coverage map required",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C010",
+      "requirement": "S15-R005",
+      "input": "bulk claim all unit tests pass without mapping",
+      "expected": "insufficient acceptance evidence",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C011",
+      "requirement": "S15-R006",
+      "input": "source blob hashes match",
+      "expected": "source-inspection evidence only",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C012",
+      "requirement": "S15-R006",
+      "input": "self-authored evidence JSON says runtimeQualified",
+      "expected": "trusted provenance/actual artifacts still required",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C013",
+      "requirement": "S15-R007",
+      "input": "candidate revision/version set recorded",
+      "expected": "actual resolver/Native.lock still pending",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C014",
+      "requirement": "S15-R007",
+      "input": "candidate file renamed Package.resolved",
+      "expected": "reject lock promotion",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C015",
+      "requirement": "S15-R008",
+      "input": "NIO2.104.0 with NIOSSL from2.98.0",
+      "expected": "declared version constraint satisfied; runtime still unqualified",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C016",
+      "requirement": "S15-R008",
+      "input": "Certificates requires Crypto3.12.3..<6 and candidate6.0.0",
+      "expected": "constraint conflict blocks candidate acceptance",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C017",
+      "requirement": "S15-R009",
+      "input": "SWIFTCI_USE_LOCAL_DEPS unset; approved source mapping recorded",
+      "expected": "actual remote closure can be verified",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C018",
+      "requirement": "S15-R009",
+      "input": "build fetches an unrecorded moving branch",
+      "expected": "provenance/reproducibility gate fails",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C019",
+      "requirement": "S15-R010",
+      "input": "JSONTransform absent in selected JSON manifest",
+      "expected": "required S04 work blocked, no fake import/evaluator",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C020",
+      "requirement": "S15-R010",
+      "input": "Vapor old exact Liquid pin overridden to new main",
+      "expected": "no compatibility claim without coordinated migration/consumer",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C021",
+      "requirement": "S15-R011",
+      "input": "add CContentMedia only under Compiler",
+      "expected": "16 root products,27 targets,239 public owners",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C022",
+      "requirement": "S15-R011",
+      "input": "Storage imports Compiler media decoder",
+      "expected": "graph/owner gate fails",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C023",
+      "requirement": "S15-R012",
+      "input": "pinned source plus deterministic generation hashes and notices",
+      "expected": "actual Native.lock and link inventory qualify build provenance",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C024",
+      "requirement": "S15-R012",
+      "input": "only inspected headers copied as engine implementation",
+      "expected": "incomplete source/build closure",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C025",
+      "requirement": "S15-R013",
+      "input": "macOS27arm64 or Linuxnative lane fully runs required checks",
+      "expected": "only that recorded tuple may be advertised",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C026",
+      "requirement": "S15-R013",
+      "input": "Core cross-compile passes on WASI",
+      "expected": "no native store/HTTP/CLI qualification inferred",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C027",
+      "requirement": "S15-R014",
+      "input": "root depends selected JSON macOS27/iOS27",
+      "expected": "do not lower root floor alone",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C028",
+      "requirement": "S15-R014",
+      "input": "macOS27Intel support assumed from x86_64 syntax",
+      "expected": "discovery-only until actual compatible SDK/runner evidence",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C029",
+      "requirement": "S15-R015",
+      "input": "wasm32 Core consumer compiles/runs supported tests",
+      "expected": "Core-only evidence, no browser/native provider claim",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C030",
+      "requirement": "S15-R015",
+      "input": "S12 exact-native 64-bit Int projection reused on wasm32",
+      "expected": "unsupported capability, no numeric reinterpretation",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C031",
+      "requirement": "S15-R016",
+      "input": "container includes fixed userland image and actual host kernel/fs",
+      "expected": "confinement/durability scoped to actual tuple",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C032",
+      "requirement": "S15-R016",
+      "input": "image digest presented as openat2/fsync evidence",
+      "expected": "insufficient native qualification",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C033",
+      "requirement": "S15-R017",
+      "input": "actual check reaches assertions with exit0 and artifacts",
+      "expected": "may be passed when full obligations match",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C034",
+      "requirement": "S15-R017",
+      "input": "empty filter or no runner exits0",
+      "expected": "blocked/notRun, never passed",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C035",
+      "requirement": "S15-R018",
+      "input": "separate Liquid/Vapor consumer has distinct exact lock",
+      "expected": "its scope recorded independently",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C036",
+      "requirement": "S15-R018",
+      "input": "old Vapor tests claimed as new root integration pass",
+      "expected": "rejected evidence transfer",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C037",
+      "requirement": "S15-R019",
+      "input": "full link symbol inventory verifies private prefixes",
+      "expected": "no duplicate/system-engine binding or native public type leak",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C038",
+      "requirement": "S15-R019",
+      "input": "hidden visibility but unprefixed static collision symbols",
+      "expected": "namespace gate fails",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C039",
+      "requirement": "S15-R020",
+      "input": "YAML depth initialized once128; TOML C++17 exact span/from_chars config",
+      "expected": "actual S10 cases run under each native C++ library",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C040",
+      "requirement": "S15-R020",
+      "input": "per-job global YAML setter or locale fallback",
+      "expected": "backend/profile refusal",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C041",
+      "requirement": "S15-R021",
+      "input": "DTD stop, no external I/O, dual HTML error observers and two-pass strict fragment",
+      "expected": "required real native corpus, no repaired-trust shortcut",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C042",
+      "requirement": "S15-R021",
+      "input": "header-only/source-inspection check substituted",
+      "expected": "not runtime qualified",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C043",
+      "requirement": "S15-R022",
+      "input": "VERSION and manifest.uuid + generation tool/source hashes recorded",
+      "expected": "actual amalgamation hash after generation",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C044",
+      "requirement": "S15-R022",
+      "input": "sqlite.h.in advertised as generated sqlite3.c",
+      "expected": "provenance gate fails",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C045",
+      "requirement": "S15-R023",
+      "input": "actual compile options/API/namespace/runtime profile checked",
+      "expected": "same selected engine and short transactions",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C046",
+      "requirement": "S15-R023",
+      "input": "host SQLite source + private Store engine",
+      "expected": "unsupported mixed native composition",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C047",
+      "requirement": "S15-R024",
+      "input": "actual opaque allocation closure and worker lifetime qualified",
+      "expected": "conservative logical bounds, no hard RSS/preemption promise",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C048",
+      "requirement": "S15-R024",
+      "input": "unobserved native helper threads or failed allocator recovery",
+      "expected": "affected capability blocked",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C049",
+      "requirement": "S15-R025",
+      "input": "one complete static PNG/JPEG/GIF/WebP/AVIF in bounds",
+      "expected": "restricted Compiler receipt bound to raw bytes/profile/build",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C050",
+      "requirement": "S15-R025",
+      "input": "MIME/extension only or header-only probe",
+      "expected": "no accepted image receipt",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C051",
+      "requirement": "S15-R026",
+      "input": "animation flag/second frame/trailing bytes or truncated entropy payload",
+      "expected": "reject; never first-frame/partial success",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C052",
+      "requirement": "S15-R026",
+      "input": "valid static one-frame image full decode and terminal framing",
+      "expected": "may accept only after all required predicates",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C053",
+      "requirement": "S15-R027",
+      "input": "4096x1024 pixels,8MiB input and all other bounds fit",
+      "expected": "equality at4Mpixels allowed",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C054",
+      "requirement": "S15-R027",
+      "input": "4096x4096 or excessive metadata/native region",
+      "expected": "resource/capability failure; no resizing fallback",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C055",
+      "requirement": "S15-R028",
+      "input": "libavif dav1d only,maxThreads1; bounded owned memory input",
+      "expected": "actual settings and full closure evidenced",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C056",
+      "requirement": "S15-R028",
+      "input": "system codec/plugin/automatic CPU thread default",
+      "expected": "qualification fails",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C057",
+      "requirement": "S15-R029",
+      "input": "accepted bytes -> map -> dependent representations -> seal",
+      "expected": "no postseal media policy change",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C058",
+      "requirement": "S15-R029",
+      "input": "forged copied receipt for other blob/context",
+      "expected": "integrity/qualification rejection",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C059",
+      "requirement": "S15-R030",
+      "input": "native decode times out with live worker/input",
+      "expected": "retain quarantine leases; no image success",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C060",
+      "requirement": "S15-R030",
+      "input": "no proven native allocation bound for required derived AVIF path",
+      "expected": "explicit capability failure, no weakened receipt",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C061",
+      "requirement": "S15-R031",
+      "input": "hook marker proves before/after actual boundary",
+      "expected": "assert injected failure and resulting facts",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C062",
+      "requirement": "S15-R031",
+      "input": "sleep then kill without reached marker",
+      "expected": "insufficient intended-boundary evidence",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C063",
+      "requirement": "S15-R032",
+      "input": "two concurrent admissions and one settlement under shared root",
+      "expected": "atomic capacity and single settlement; retained actual owners",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C064",
+      "requirement": "S15-R032",
+      "input": "fresh root created after child failure",
+      "expected": "terminal-operation escape rejected",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C065",
+      "requirement": "S15-R033",
+      "input": "pool/queue full with blocked DNS/pread/codec calls",
+      "expected": "fixed resources retained; no replacement multiplication",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C066",
+      "requirement": "S15-R033",
+      "input": "late result connects or emits record",
+      "expected": "native containment gate fails",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C067",
+      "requirement": "S15-R034",
+      "input": "kill after commit before acknowledgement, reopen same request",
+      "expected": "journal refines actual outcome; no second activation",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C068",
+      "requirement": "S15-R034",
+      "input": "TTL reaps live prepared pin or active generation",
+      "expected": "storage qualification fails",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C069",
+      "requirement": "S15-R035",
+      "input": "malformed late tail/peer/framing/rename/no-replace race",
+      "expected": "actual typed failure and truthful output/store facts",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C070",
+      "requirement": "S15-R035",
+      "input": "checked useful prefix treated as complete input",
+      "expected": "source-to-seal gate fails",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C071",
+      "requirement": "S15-R036",
+      "input": "canary secrets in all native diagnostic channels, sink fails",
+      "expected": "closed safe output only; finite nonrecursive truncation",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C072",
+      "requirement": "S15-R036",
+      "input": "arbitrary native description/hash appears",
+      "expected": "privacy qualification fails",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C073",
+      "requirement": "S15-R037",
+      "input": "same workload/output/evidence witnesses pass before/after timing",
+      "expected": "observations eligible for comparison",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C074",
+      "requirement": "S15-R037",
+      "input": "faster partial/empty/invalid result",
+      "expected": "exclude/reject observation, no speed claim",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C075",
+      "requirement": "S15-R038",
+      "input": "seed+generator revision+produced source digests and admitted limits",
+      "expected": "reproducible measured workload",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C076",
+      "requirement": "S15-R038",
+      "input": "seed only or silent row-count reduction",
+      "expected": "benchmark provenance gate fails",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C077",
+      "requirement": "S15-R039",
+      "input": "fresh process/store and warm reuse have explicit boundaries",
+      "expected": "phase labels and actual cache/delivery costs retained",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C078",
+      "requirement": "S15-R039",
+      "input": "warm helper timing labeled full source-to-seal",
+      "expected": "comparison rejected",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C079",
+      "requirement": "S15-R040",
+      "input": "five processes,two warmups,seven measurements each",
+      "expected": "35 raw grouped observations and failures retained",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C080",
+      "requirement": "S15-R040",
+      "input": "single best sample used as baseline",
+      "expected": "insufficient measured evidence",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C081",
+      "requirement": "S15-R041",
+      "input": "unavailable RSS=null; JSON work aggregate once; bytes scoped",
+      "expected": "honest resource observation",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C082",
+      "requirement": "S15-R041",
+      "input": "subwork double-added or unavailable metric=0",
+      "expected": "counter/output methodology fails",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C083",
+      "requirement": "S15-R042",
+      "input": "first accepted run after correctness establishes scoped baseline",
+      "expected": "baselinePending until real evidence",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C084",
+      "requirement": "S15-R042",
+      "input": "synthetic throughput or missing threshold auto-passes",
+      "expected": "no performance qualification/public claim",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C085",
+      "requirement": "S15-R043",
+      "input": "command argv and working-role have actual script/product/test",
+      "expected": "execute only when implementation exists",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C086",
+      "requirement": "S15-R043",
+      "input": "nonexistent command declared green",
+      "expected": "blocked/failure; no synthetic runner output",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C087",
+      "requirement": "S15-R044",
+      "input": "passed record has complete actual artifacts/provenance/assertions",
+      "expected": "can enter scoped trusted review",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C088",
+      "requirement": "S15-R044",
+      "input": "passed shape with null exit/evidence or wrong hashes",
+      "expected": "semantic rejection",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C089",
+      "requirement": "S15-R045",
+      "input": "known regular files with hash/length, no traversal/symlink",
+      "expected": "verifiable review bundle",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C090",
+      "requirement": "S15-R045",
+      "input": "../escape or external path/modified artifact",
+      "expected": "reject evidence record",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C091",
+      "requirement": "S15-R046",
+      "input": "new codec/native/compiler revision touches old check scope",
+      "expected": "rerun affected checks and full integration composition",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C092",
+      "requirement": "S15-R046",
+      "input": "old runtime pass copied to new tuple",
+      "expected": "no promotion",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C093",
+      "requirement": "S15-R047",
+      "input": "branch/commit/locks/coverage/checks/faults/metrics/blockers all present",
+      "expected": "review can reproduce actual state",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C094",
+      "requirement": "S15-R047",
+      "input": "failed logs removed while pass label remains",
+      "expected": "return rejected",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C095",
+      "requirement": "S15-R048",
+      "input": "S15 contracts/pins candidates specified; S16 tree still absent",
+      "expected": "conditional handoff next; no unrestricted ready flag",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S15-C096",
+      "requirement": "S15-R048",
+      "input": "S04/rich host gate hidden as optional completed work",
+      "expected": "full repository readiness remains false",
+      "execution": "expected_not_executed"
+    }
+  ]
+}

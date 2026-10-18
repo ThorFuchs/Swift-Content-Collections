@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "inspected_date": "2026-10-18",
+  "baseline": {
+    "file": "evidence/Swift-Content-Collections-S12-Specification-v0.1-2026-10-18.zip",
+    "sha256": "a36f3e06717e430e9b58274e58b3bc5caf65ef58ed4026bcd3cab6eaf3bb9041"
+  },
+  "github": [
+    {"file":"evidence/github/ThorFuchs--Swift-JSON/Sources/JSONSchema/Compilation/CompiledJSONSchema.swift","repository":"ThorFuchs/Swift-JSON","path":"Sources/JSONSchema/Compilation/CompiledJSONSchema.swift","commit":"1a0306d076a08c8c43281f91412a11cd744ff3f6","git_blob":"7b1419dd8cdf21acfa202a800dcfdf5558f59814","url":"https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSONSchema/Compilation/CompiledJSONSchema.swift","purpose":"Actual public validation with explicit per-call options and read-only schema-node view"},
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Package.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Package.swift",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "git_blob": "dcdd32cf43ccab1af86d99f4b3297de0bb77c6e6",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Package.swift",
+      "purpose": "Current public parse/write/schema admission APIs; internal/package declarations remain evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Codec/JSONWritingOptions.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSON/Codec/JSONWritingOptions.swift",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "git_blob": "fe043c366b50e21257a232ac4c1b722f734a53bc",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSON/Codec/JSONWritingOptions.swift",
+      "purpose": "Current public parse/write/schema admission APIs; internal/package declarations remain evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Codec/JSONWriter.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSON/Codec/JSONWriter.swift",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "git_blob": "7ae458c387478328ad1ad7dea40be7735d8d9fa0",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSON/Codec/JSONWriter.swift",
+      "purpose": "Current public parse/write/schema admission APIs; internal/package declarations remain evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Codec/JSONParsingOptions.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSON/Codec/JSONParsingOptions.swift",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "git_blob": "50e9b0477f7778094e4f5378d72885d0334c4772",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSON/Codec/JSONParsingOptions.swift",
+      "purpose": "Current public parse/write/schema admission APIs; internal/package declarations remain evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Value/JSONEntryPoints.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSON/Value/JSONEntryPoints.swift",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "git_blob": "a482b3d1a322eec595e0ff5a8d1ff15a4db234e4",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSON/Value/JSONEntryPoints.swift",
+      "purpose": "Current public parse/write/schema admission APIs; internal/package declarations remain evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Number/JSONNumberConversions.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSON/Number/JSONNumberConversions.swift",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "git_blob": "46e6a3eceaa34dd48589dd03406e5670f10e5e39",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSON/Number/JSONNumberConversions.swift",
+      "purpose": "Current public parse/write/schema admission APIs; internal/package declarations remain evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Errors/JSONFailure.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSON/Errors/JSONFailure.swift",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "git_blob": "5602afd8a65909a95ba62491708dd42503014f96",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSON/Errors/JSONFailure.swift",
+      "purpose": "Current public parse/write/schema admission APIs; internal/package declarations remain evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaCompiler.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSONSchema/Compilation/JSONSchemaCompiler.swift",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "git_blob": "b9487d83eb368d78cdfb96ce83b049da18316126",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSONSchema/Compilation/JSONSchemaCompiler.swift",
+      "purpose": "Current public parse/write/schema admission APIs; internal/package declarations remain evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSONSchema/Document/JSONSchemaRegistry.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSONSchema/Document/JSONSchemaRegistry.swift",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "git_blob": "675730a8f823f816001737c21997373a288d30a3",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSONSchema/Document/JSONSchemaRegistry.swift",
+      "purpose": "Current public parse/write/schema admission APIs; internal/package declarations remain evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSONSchema/Limits/JSONSchemaOptions.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSONSchema/Limits/JSONSchemaOptions.swift",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "git_blob": "01dee00b8bdabe9727b6b0ed585b009ab6c0382a",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSONSchema/Limits/JSONSchemaOptions.swift",
+      "purpose": "Current public parse/write/schema admission APIs; internal/package declarations remain evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSONSchema/Output/JSONValidationResult.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSONSchema/Output/JSONValidationResult.swift",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "git_blob": "043ace850d377719f03ef15427ce0d4cc6ff1d6d",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSONSchema/Output/JSONValidationResult.swift",
+      "purpose": "Current public parse/write/schema admission APIs; internal/package declarations remain evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/LICENSE",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "LICENSE",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/LICENSE",
+      "purpose": "Current public parse/write/schema admission APIs; internal/package declarations remain evidence only"
+    }
+  ],
+  "standards": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc4180",
+      "scope": "CRLF records, quoted fields and doubled quotes; UTF-8 and controls are explicit SCC profile choices"
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc4648",
+      "scope": "canonical base64url continuation display with no padding as explicitly required by SCC CLI profile"
+    }
+  ]
+}

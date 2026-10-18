@@ -1,0 +1,426 @@
+{
+  "schema_version": 1,
+  "new_runtime_proofs": 0,
+  "scenarios": [
+    {
+      "id": "Q-S10-001",
+      "requirements": [
+        "S10-R001"
+      ],
+      "trigger": "unknown profile, mismatched MIME, failed JSON parse",
+      "expected": "reject configuration/parse; never switch parser",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-002",
+      "requirements": [
+        "S10-R002"
+      ],
+      "trigger": "large exact number and composed/decomposed keys through every adapter",
+      "expected": "preserve exact value/key identity and no second carrier",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-003",
+      "requirements": [
+        "S10-R003"
+      ],
+      "trigger": "invalid UTF-8, BOM, native newline/escape rules",
+      "expected": "strict rejection or exact named syntax projection; retain capture",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-004",
+      "requirements": [
+        "S10-R004"
+      ],
+      "trigger": "many small rows/values exhaust one job allowance",
+      "expected": "fail cumulatively; no quota reset per record",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-005",
+      "requirements": [
+        "S10-R005"
+      ],
+      "trigger": "concurrent public next, second iterator, abort during upstream await",
+      "expected": "reject competing calls; no leaked grant, task, late event or deadlock",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-006",
+      "requirements": [
+        "S10-R006"
+      ],
+      "trigger": "early nil or late trailing bytes/error after provisional output",
+      "expected": "no eligible source envelope before all terminal checks",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-007",
+      "requirements": [
+        "S10-R007"
+      ],
+      "trigger": "external consumer compiles JSONValueSequence with exact decimal/object cases",
+      "expected": "no private imports or value coercion",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-008",
+      "requirements": [
+        "S10-R008"
+      ],
+      "trigger": "valid element followed by truncated array/trailing data",
+      "expected": "whole attempt fails; no partial accepted population",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-009",
+      "requirements": [
+        "S10-R009"
+      ],
+      "trigger": "blank/malformed record and valid final unterminated record",
+      "expected": "reject bad line, accept valid final record and complete EOF",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-010",
+      "requirements": [
+        "S10-R010"
+      ],
+      "trigger": "every split inside CRLF, quote escape and multibyte scalar",
+      "expected": "same exact rows; reject malformed terminal state",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-011",
+      "requirements": [
+        "S10-R011"
+      ],
+      "trigger": "absent policy, empty/duplicate headers, canonical-equivalent distinct keys",
+      "expected": "no guessing/collapse; stable exact header order",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-012",
+      "requirements": [
+        "S10-R012"
+      ],
+      "trigger": "short/long row, trailing delimiter, numeric-looking cells",
+      "expected": "width rejection or exact strings; never null padding",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-013",
+      "requirements": [
+        "S10-R013"
+      ],
+      "trigger": "empty, CRLF, bare CR, trailing one/two LF",
+      "expected": "exact configured strings/counts without invented wrapper",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-014",
+      "requirements": [
+        "S10-R014"
+      ],
+      "trigger": "JSON decimal, quoted boolean, 00123/on/date/.inf",
+      "expected": "only named JSON-oriented resolution; no Double/date inference",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-015",
+      "requirements": [
+        "S10-R015"
+      ],
+      "trigger": "unused anchor, alias loop, custom/binary/merge tag",
+      "expected": "reject before expansion or I/O",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-016",
+      "requirements": [
+        "S10-R016"
+      ],
+      "trigger": "typed/collection key, duplicate escaped key, composed/decomposed keys",
+      "expected": "reject invalid/duplicate; preserve distinct exact strings",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-017",
+      "requirements": [
+        "S10-R017"
+      ],
+      "trigger": "empty stream, explicit empty document, extra document",
+      "expected": "configured counts/null semantics and verified stream end",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-018",
+      "requirements": [
+        "S10-R018"
+      ],
+      "trigger": "long decimal 0.10000000000000001, bases, plus/underscores, inf/nan",
+      "expected": "exact decimal source mapping; reject unsupported kind/range",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-019",
+      "requirements": [
+        "S10-R019"
+      ],
+      "trigger": "non-ASCII/combining key, CRLF, comments, multiline/EOF endpoints",
+      "expected": "recover exact token; mismatch fails integrity",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-020",
+      "requirements": [
+        "S10-R020"
+      ],
+      "trigger": "implicit/dotted/inline tables, native time with excess precision",
+      "expected": "UTF-8 sorted table keys, temporal original strings/hints, no truncation",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-021",
+      "requirements": [
+        "S10-R021"
+      ],
+      "trigger": "namespaces, equal-local-name attributes, text/CDATA across chunks",
+      "expected": "one deterministic schema-conforming JSON projection",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-022",
+      "requirements": [
+        "S10-R022"
+      ],
+      "trigger": "split DOCTYPE, external URL/file, internal entity declarations",
+      "expected": "pre-subset stop; zero additional I/O, no admitted partial tree",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-023",
+      "requirements": [
+        "S10-R023"
+      ],
+      "trigger": "CRLF, references, wrong encoding/version, callback after stop",
+      "expected": "named XML semantics only; no late output or false source span",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-024",
+      "requirements": [
+        "S10-R024"
+      ],
+      "trigger": "first-line delimiters, wrong/missing close, scalar front matter",
+      "expected": "one object metadata or rejection; no delimiter guessing",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-025",
+      "requirements": [
+        "S10-R025"
+      ],
+      "trigger": "body key in front matter and CRLF/blank-line body",
+      "expected": "authored key unchanged and exact separate body candidate",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-026",
+      "requirements": [
+        "S10-R026"
+      ],
+      "trigger": "NUL, raw HTML, unknown node, extension-looking spelling",
+      "expected": "reject NUL/unknown; core dialect only, no directives/I/O",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-027",
+      "requirements": [
+        "S10-R027"
+      ],
+      "trigger": "link/image labels, nested blocks, code literal newlines",
+      "expected": "deterministic plain proposal under explicit renderer rules",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-028",
+      "requirements": [
+        "S10-R028"
+      ],
+      "trigger": "raw HTML, code info, ordered start, unsafe links/images",
+      "expected": "escape HTML, omit unsupported metadata, separately qualify URLs",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-029",
+      "requirements": [
+        "S10-R029"
+      ],
+      "trigger": "duplicate attributes, input controls, malformed nesting/EOF",
+      "expected": "no error/forbidden syntax silently disappears",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-030",
+      "requirements": [
+        "S10-R030"
+      ],
+      "trigger": "foreign/template/PI/comment/doctype/style/event/custom syntax",
+      "expected": "reject any unlisted item under strict S07 policy",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-031",
+      "requirements": [
+        "S10-R031"
+      ],
+      "trigger": "entity/quote normalization, text nodes, mapped images, repair drift",
+      "expected": "only equivalent zero-error accepted tree admitted",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-032",
+      "requirements": [
+        "S10-R032"
+      ],
+      "trigger": "Unicode host, default port, parser upgrades",
+      "expected": "public WebURL, exact input+serialization and revision retained",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-033",
+      "requirements": [
+        "S10-R033"
+      ],
+      "trigger": "credentials, controls, protocol-relative, encoded traversal/delimiters",
+      "expected": "reject unsafe forms; no ambient base or fetch",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-034",
+      "requirements": [
+        "S10-R034"
+      ],
+      "trigger": "content-resource alias, remote URL, missing/cross-generation mapping",
+      "expected": "only declared rechecked mapping qualifies and is a dependency",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-035",
+      "requirements": [
+        "S10-R035"
+      ],
+      "trigger": "leap date, offsets ±14:00, -00:00, leap seconds, long fraction",
+      "expected": "closed Gregorian grammar; exact accepted components or rejection",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-036",
+      "requirements": [
+        "S10-R036"
+      ],
+      "trigger": "optional malformed data versus limit/cancel/backend mismatch",
+      "expected": "only authored data-failure category can be recorded; others abort",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-037",
+      "requirements": [
+        "S10-R037"
+      ],
+      "trigger": "external Core and each adapter consumer; forbidden public C/C++ names",
+      "expected": "16 root products, acyclic graph, no native/renderer Core dependency",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-038",
+      "requirements": [
+        "S10-R038"
+      ],
+      "trigger": "revision/configuration change or vendored file without notice",
+      "expected": "new implementation identity, full pin/source/notice inventory and rerun",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-039",
+      "requirements": [
+        "S10-R039"
+      ],
+      "trigger": "host requires hard deadline; allocation failure/cancel in native call",
+      "expected": "reject unsupported capability; correct latch/cleanup without false promise",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-040",
+      "requirements": [
+        "S10-R040"
+      ],
+      "trigger": "multiline CSV/XML normalization and JSON value sequences",
+      "expected": "source index/byte span only where observed; no invented token spans",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-041",
+      "requirements": [
+        "S10-R041"
+      ],
+      "trigger": "changed base/config/capture/native mapping and counts",
+      "expected": "new evidence/revision/dependencies; raw source never mints accepted receipt",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S10-042",
+      "requirements": [
+        "S10-R042"
+      ],
+      "trigger": "packet fixtures pass without any Swift/native execution",
+      "expected": "report static QA only; no runtime-qualified or repo-ready claim",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    }
+  ]
+}

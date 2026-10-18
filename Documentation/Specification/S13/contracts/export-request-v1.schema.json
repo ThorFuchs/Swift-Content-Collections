@@ -1,0 +1,397 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:swift-content:export-request:v1",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "swift-content-export-v1"
+    },
+    "generation": {
+      "oneOf": [
+        {
+          "const": "active"
+        },
+        {
+          "type": "string",
+          "pattern": "^g1-[0-9a-f]{32}$"
+        }
+      ]
+    },
+    "selection": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "value"
+            },
+            "collection": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "path": {
+              "$ref": "#/$defs/path"
+            }
+          },
+          "required": [
+            "kind",
+            "collection",
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "records"
+            },
+            "collection": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "kind",
+            "collection"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "view"
+            },
+            "view": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "kind",
+            "view"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "recordPage"
+            },
+            "collection": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 18446744073709551615
+            },
+            "continuation": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "collection",
+            "count",
+            "continuation"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "viewPage"
+            },
+            "view": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 18446744073709551615
+            },
+            "continuation": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "view",
+            "count",
+            "continuation"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "encoding": {
+      "enum": [
+        "json-value-v1",
+        "json-records-v1",
+        "ndjson-records-v1",
+        "json-page-v1",
+        "csv-v1",
+        "tsv-v1"
+      ]
+    },
+    "presentation": {
+      "enum": [
+        "compact",
+        "pretty2"
+      ]
+    },
+    "tabular": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "columns": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "path": {
+                    "$ref": "#/$defs/path"
+                  },
+                  "kind": {
+                    "enum": [
+                      "string",
+                      "number",
+                      "boolean",
+                      "scalar",
+                      "jsonCell"
+                    ]
+                  },
+                  "missing": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "const": "reject"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "const": "literal"
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "null": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "const": "reject"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "const": "literal"
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "path",
+                  "kind",
+                  "missing",
+                  "null"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 256
+            },
+            "formulaPolicy": {
+              "enum": [
+                "rejectRiskyText",
+                "preserveText"
+              ]
+            },
+            "sentinelCollision": {
+              "const": "reject"
+            }
+          },
+          "required": [
+            "columns",
+            "formulaPolicy",
+            "sentinelCollision"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "maximumRows": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "maximumOutputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 18446744073709551615
+        },
+        "maximumResidentBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 18446744073709551615
+        },
+        "maximumWorkUnits": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 18446744073709551615
+        },
+        "maximumOperations": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 18446744073709551615
+        }
+      },
+      "required": [
+        "maximumRows",
+        "maximumOutputBytes",
+        "maximumResidentBytes",
+        "maximumWorkUnits",
+        "maximumOperations"
+      ],
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    }
+  },
+  "required": [
+    "format",
+    "generation",
+    "selection",
+    "encoding",
+    "presentation",
+    "tabular",
+    "limits",
+    "scope"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "path": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/pathSegment"
+      },
+      "minItems": 0,
+      "maxItems": 64
+    },
+    "pathSegment": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "const": "property"
+            },
+            "key": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "tag",
+            "key"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "const": "index"
+            },
+            "index": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            }
+          },
+          "required": [
+            "tag",
+            "index"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

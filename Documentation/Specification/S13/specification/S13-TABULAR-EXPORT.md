@@ -1,0 +1,25 @@
+# S13 Declared CSV and TSV presentation
+
+## Columns and scalar conversion
+
+CSV/TSV export accepts a complete ordered records collection or complete view, plus a nonempty ordered column declaration. Each column names a unique nonempty exact header and one concrete relative ContentValuePath. There is no union-of-observed-fields inference, dotted-path string parser, wildcard, flattening, auto-generated header or implicit JSONPath. Paths may select nested values through explicit property/index segments; a wrong-kind traversal throws, while a genuinely absent member/index follows the column's missing policy. The root of each row must be a complete object.
+
+Column kind string requires exact JSON string, number requires exact JSONNumber, boolean requires Boolean, scalar permits those three, and jsonCell explicitly serializes any present nonnull JSON value with the compact public normalized insertion-order JSON writer. Canonical null always follows the declared null policy before value conversion. Objects/arrays fail other kinds rather than becoming description text. String cells preserve scalars/newlines, numbers use public numericText(.normalized), and booleans use exact lowercase true/false. Native locales, decimal grouping, date inference and Liquid filters are absent.
+
+Missing and null each explicitly choose reject or a literal text marker. There is no default blank coercion. The two literal markers, when both selected, must be exact-distinct. Before output, any converted present value equal to either configured marker fails tabularSentinelCollision; markers do not silently alias real strings/numbers/JSON text. Empty strings stay real empty cells; choosing empty as a marker consequently rejects a present empty value. This gives an explicit distinction at presentation time, but CSV still does not preserve original JSON types: string `1` and number 1 can share text. A consumer requiring complete typed round-trip should use JSON. No lossless tabular/schema inference claim follows.
+
+## Wire profile
+
+Both output UTF-8 without BOM, include exactly one quoted header row even for zero records, quote every field using U+0022 and double any embedded U+0022. CSV uses comma; TSV uses U+0009. Rows end in CRLF including the last row. No trailing delimiter is emitted. Embedded tab, CR and LF remain field data inside quotes. NUL and C0 controls other than TAB/CR/LF, plus DEL, are rejected by this initial presentation profile rather than silently stripped or converted. Header names and literal markers pass the same control/fomula checks as text cells. The encoding never trims or normalizes whitespace/Unicode.
+
+CSV quoting/CRLF follows RFC4180's described conventions; UTF-8/control policy and always-quoted output are explicit SCC choices. TSV uses the same repository-defined quoted dialect with TAB separator and does not claim compatibility with every TSV producer/consumer. S10's broader accepted line-ending input profile is not changed by this deterministic export choice. A row has exactly the declared column count; missing/null policies cannot add/drop cells. Empty population exports only the header plus CRLF.
+
+## Spreadsheet formula policy
+
+Every request selects rejectRiskyText or preserveText. In rejectRiskyText, a text-like cell (string/jsonCell/header/literal marker) is rejected if its first scalar after zero or more ASCII spaces, TAB, CR or LF is one of `=`, `+`, `-`, `@`. Empty/all-whitespace cells pass this narrow recognizer. No Unicode whitespace normalization or hidden stripping is performed. This is an explicit finite host policy, not universal spreadsheet safety. True numeric/Boolean cells are generated from admitted typed values and bypass that text recognizer; any numeric precision/type inference in a receiving spreadsheet remains the receiver's behavior.
+
+preserveText writes exact admitted cell text after wire-control checks and records the selected policy in the export report. It is suitable only when the host deliberately accepts downstream interpretation. Quoting does not neutralize spreadsheet formulas. The exporter does not prefix apostrophes, rewrite leading characters or claim a mutated string is canonical content. Reports contain bounded counts/references and the selected policy, never complete rejected private cell values. Every cell still passes byte/field/row/output/retention/work limits before the final output can be published.
+
+## Completion
+
+Initial output is fully staged in a finite PreparedContentExport before delivery. Read all required pages under one pinned scope and close terminal membership; a late row kind/sentinel/formula/control/integrity failure discards the staged result, leaving any destination file unchanged. A row beyond the requested maximum makes a full export fail. No earlier rows are a successful partial table. An implementation may later add an explicitly partial streaming profile, but it cannot replace this complete buffered profile or fabricate a successful trailer after failure.

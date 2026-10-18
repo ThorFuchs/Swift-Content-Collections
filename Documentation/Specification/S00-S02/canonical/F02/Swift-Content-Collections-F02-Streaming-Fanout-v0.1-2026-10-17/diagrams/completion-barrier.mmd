@@ -1,0 +1,11 @@
+flowchart TD
+  P["Provider completion"] --> E["Source envelope"]
+  D["Decoder completion"] --> E
+  X["Extractor completion"] --> E
+  E --> G["Generation qualification barrier"]
+  R["Fan-out dispatch receipt"] --> G
+  T1["Target 1 transform + schema + semantic receipt"] --> G
+  T2["Target 2 transform + schema + semantic receipt"] --> G
+  T3["Target 3 transform + schema + semantic receipt"] --> G
+  G -->|all pass| S["Seal candidate + activate atomically"]
+  G -->|any fail| A["Abort candidate; preserve previous active generation"]

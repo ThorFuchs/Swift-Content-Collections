@@ -1,0 +1,19 @@
+{
+  "posts": [
+    {
+      "id": "shape",
+      "title": "Shape of Time",
+      "authorId": "ada",
+      "tags": [
+        "research"
+      ],
+      "date": "2026-10-16"
+    }
+  ],
+  "authors": [
+    {
+      "id": "ada",
+      "name": "Ada"
+    }
+  ]
+}

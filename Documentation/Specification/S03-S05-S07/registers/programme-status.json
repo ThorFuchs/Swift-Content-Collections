@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-18",
+  "scope_capabilities": 15,
+  "full_repository_implementation_ready": false,
+  "chapters": [
+    {
+      "id": "S00",
+      "status": "specified_for_this_milestone"
+    },
+    {
+      "id": "S01",
+      "status": "specified_for_this_milestone"
+    },
+    {
+      "id": "S02",
+      "status": "specified_for_this_milestone"
+    },
+    {
+      "id": "S03",
+      "status": "specified_for_this_milestone_implementation_qualification_pending"
+    },
+    {
+      "id": "S04",
+      "status": "pending_detailed_specification"
+    },
+    {
+      "id": "S05",
+      "status": "specified_for_this_milestone_implementation_qualification_pending"
+    },
+    {
+      "id": "S06",
+      "status": "pending_detailed_specification"
+    },
+    {
+      "id": "S07",
+      "status": "dependency_independent_contracts_specified_integration_pending"
+    },
+    {
+      "id": "S08",
+      "status": "pending_detailed_specification"
+    },
+    {
+      "id": "S09",
+      "status": "pending_detailed_specification"
+    },
+    {
+      "id": "S10",
+      "status": "pending_detailed_specification"
+    },
+    {
+      "id": "S11",
+      "status": "pending_detailed_specification"
+    },
+    {
+      "id": "S12",
+      "status": "pending_detailed_specification"
+    },
+    {
+      "id": "S13",
+      "status": "pending_detailed_specification"
+    },
+    {
+      "id": "S14",
+      "status": "pending_detailed_specification"
+    },
+    {
+      "id": "S15",
+      "status": "pending_detailed_specification"
+    },
+    {
+      "id": "S16",
+      "status": "pending_detailed_specification"
+    }
+  ],
+  "milestone_limits": {
+    "S00": "reconciled logical baseline; full source preservation",
+    "S01": "semantic read contracts; remaining facet/physical details assigned",
+    "S02": "topology/ownership; actual backend/pins assigned S10/S11/S15",
+    "S03": "observable contracts/API targets; native backend and Swift actor qualification pending",
+    "S05": "authority/inference/descriptor contracts; public sibling consumer qualification and activation implementation pending",
+    "S07": "body/facet/resource/representation policy contracts; backends/physical encoding/Liquid integration pending"
+  },
+  "dependency_gates": {
+    "JSONTransform": "pending public sibling contract",
+    "LiquidSystemValues": "actual public contract before integration",
+    "ArtifactEncoding": "S08 pending",
+    "FormatAndHTTPBackends": "S10/S11 pending",
+    "SchemaAnnotations": "public route inspected; complete/dynamic annotation consumer qualification pending",
+    "FragmentQualification": "S10 parser/serializer/URL backend and strict profile qualification pending",
+    "CumulativeBudgetBridge": "S14 finite defaults/accounting integration pending"
+  },
+  "next_tranche": [
+    "S06",
+    "S08",
+    "then S09; S04 when public JSONTransform contract is available"
+  ],
+  "new_runtime_proofs": 0
+}

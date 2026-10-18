@@ -1,0 +1,62 @@
+{
+  "type": "document",
+  "children": [
+    {
+      "type": "element",
+      "name": {
+        "uri": "",
+        "local": "article",
+        "prefix": ""
+      },
+      "namespaces": [],
+      "attributes": [
+        {
+          "name": {
+            "uri": "",
+            "local": "id",
+            "prefix": ""
+          },
+          "value": "a1"
+        }
+      ],
+      "children": [
+        {
+          "type": "element",
+          "name": {
+            "uri": "",
+            "local": "p",
+            "prefix": ""
+          },
+          "namespaces": [],
+          "attributes": [],
+          "children": [
+            {
+              "type": "text",
+              "text": "A "
+            },
+            {
+              "type": "element",
+              "name": {
+                "uri": "",
+                "local": "em",
+                "prefix": ""
+              },
+              "namespaces": [],
+              "attributes": [],
+              "children": [
+                {
+                  "type": "text",
+                  "text": "bold"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": " point."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

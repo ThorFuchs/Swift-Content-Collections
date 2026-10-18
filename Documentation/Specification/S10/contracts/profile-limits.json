@@ -1,0 +1,54 @@
+{
+  "all": {
+    "source_bytes": 67108864,
+    "records": 100000,
+    "depth": 128,
+    "scalar_utf8_bytes": 1048576,
+    "diagnostic_utf8_bytes": 65536,
+    "retained_events": 1,
+    "hard_wall_time_guarantee": false,
+    "hard_RSS_guarantee": false
+  },
+  "json": {
+    "one_value_accounted_bytes": 8388608,
+    "number_token_bytes": 4096,
+    "input_chunk_bytes": 65536
+  },
+  "tabular": {
+    "columns": 1024,
+    "field_bytes": 1048576,
+    "row_bytes": 4194304,
+    "input_chunk_bytes": 65536
+  },
+  "native_document": {
+    "input_bytes": 1048576,
+    "output_bytes": 8388608,
+    "nodes_or_callbacks": 100000,
+    "depth": 128,
+    "feed_chunk_bytes": 65536
+  },
+  "xml": {
+    "source_bytes": 16777216,
+    "projection_bytes": 8388608,
+    "attributes_per_element": 256,
+    "namespace_declarations_per_element": 256,
+    "nodes_or_callbacks": 100000,
+    "depth": 128,
+    "feed_chunk_bytes": 65536
+  },
+  "representation": {
+    "input_bytes": 1048576,
+    "output_bytes": 8388608,
+    "tree_nodes": 100000,
+    "attributes_per_element": 16,
+    "depth": 128,
+    "parse_passes": 2
+  },
+  "policy": "inclusive ceilings, min with positive host/source/job limits; cumulative job accounting additional; no native hard RSS/time promise",
+  "URL": {
+    "input_utf8_bytes": 8192
+  },
+  "temporal": {
+    "input_scalars": 64
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "profile": "scc-sibling-reconciliation-v1",
+  "JSON": {
+    "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+    "tools": "6.4",
+    "AppleFloors": {
+      "macOS": "27.0",
+      "iOS": "27.0"
+    },
+    "publicTransformProduct": false,
+    "requiredTransformState": "blocked_until_actual_public_delivery_and_S04_mapping"
+  },
+  "Liquid": {
+    "previousInspection": "1c37b11f1487453772aaae9e6be0cfd75ab2af01",
+    "candidateInspection": "80fc06cfe3ab4bda764c088df489b14d3a7882a7",
+    "publicClosedSystemSurface": false,
+    "stringKeyedTemplateMapsStillPublic": true,
+    "accountingAndProjectionMustRequalify": true
+  },
+  "LiquidVapor": {
+    "sourceNowAccessible": true,
+    "commit": "2bdfb66df1884d36050aedf62b06209983d43436",
+    "actualPublicRoutes": [
+      "LiquidVaporRenderer.render<E: Encodable>",
+      "LiquidVaporRenderer.renderLiquid(context: LiquidObject)",
+      "LiquidVaporTemplates"
+    ],
+    "manifestLiquidPin": "fb81cf4ff01f1bf098ceb5fff65638b1271294e0",
+    "manifestVaporPin": "88754c79b3bb298e2ff2765b092691aae8c757b1",
+    "compatibleWithNewLiquidCandidateEstablished": false,
+    "migrationRequired": "coordinated exact-registry/rich-system and host budget/lifetime consumer; no root override of sibling pin"
+  },
+  "rootImportsLiquidOrVapor": false,
+  "historicalEvidence": "S12 remote-unavailable observation remains historical; S15 supersedes only current accessibility and exact inspected interfaces"
+}

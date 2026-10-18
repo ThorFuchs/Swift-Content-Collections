@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "baseline": "unchanged recursive S13 ZIP",
+  "obligations": [
+    {
+      "chapter": "S01",
+      "obligation": "Exact values/presence/kind and nonempty error distinctions",
+      "document": "specification/S14-ERRORS-AND-DISPOSITIONS.md",
+      "disposition": "preserved"
+    },
+    {
+      "chapter": "S02",
+      "obligation": "Pure Core and directed package owners",
+      "document": "specification/S14-COMPATIBILITY-AND-APIS.md",
+      "disposition": "preserved_239_API_types_16_products_26_targets"
+    },
+    {
+      "chapter": "S03",
+      "obligation": "Synchronous atomic ancestor ledger and real region leases",
+      "document": "specification/S14-BUDGET-LEDGER.md",
+      "disposition": "refined_finite_defaults_allowance_escrow"
+    },
+    {
+      "chapter": "S03",
+      "obligation": "First primary error, no error-to-EOF and complete source closure",
+      "document": "specification/S14-ERRORS-AND-DISPOSITIONS.md",
+      "disposition": "preserved"
+    },
+    {
+      "chapter": "S03",
+      "obligation": "Bounded explicit cleanup and no async destructor",
+      "document": "specification/S14-CANCELLATION-AND-CLEANUP.md",
+      "disposition": "refined_cleanup_budget_quarantine"
+    },
+    {
+      "chapter": "S04",
+      "obligation": "Actual public JSONTransform package, named inputs, ordinal channels",
+      "document": "specification/S14-SIBLING-ACCOUNTING.md",
+      "disposition": "required_sibling_gate_retained"
+    },
+    {
+      "chapter": "S05",
+      "obligation": "Validation false distinct from operational errors",
+      "document": "specification/S14-ERRORS-AND-DISPOSITIONS.md",
+      "disposition": "preserved_native_annotation_gate_retained"
+    },
+    {
+      "chapter": "S06",
+      "obligation": "Declared view order/dependency closure and exact membership",
+      "document": "specification/S14-DETERMINISM.md",
+      "disposition": "preserved_S04_membership_gate_retained"
+    },
+    {
+      "chapter": "S07",
+      "obligation": "Optional data rejection only; restricted qualification constructors",
+      "document": "specification/S14-DIAGNOSTICS-AND-TRUST.md",
+      "disposition": "preserved"
+    },
+    {
+      "chapter": "S08",
+      "obligation": "Unknown activation outcome and first-cause/committed facts",
+      "document": "specification/S14-ERRORS-AND-DISPOSITIONS.md",
+      "disposition": "refined_common_disposition_exit_precedence"
+    },
+    {
+      "chapter": "S08",
+      "obligation": "Identity layers and no hidden ambient semantic inputs",
+      "document": "specification/S14-DETERMINISM.md",
+      "disposition": "preserved"
+    },
+    {
+      "chapter": "S09",
+      "obligation": "Finite store busy, connection, batch and lifetime capacities",
+      "document": "specification/S14-DEFAULTS-AND-STORAGE.md",
+      "disposition": "specified_runtime_qualification_pending"
+    },
+    {
+      "chapter": "S09",
+      "obligation": "8192 table keys, 65536 records, SQL length >=262144",
+      "document": "specification/S14-DEFAULTS-AND-STORAGE.md",
+      "disposition": "preserved_additional_logical_key_path_bounds"
+    },
+    {
+      "chapter": "S09",
+      "obligation": "Pins/GC/quiescence and no-expiry request journal",
+      "document": "specification/S14-DEFAULTS-AND-STORAGE.md",
+      "disposition": "preserved_finite_quota_added"
+    },
+    {
+      "chapter": "S10",
+      "obligation": "Unchanged finite local format and opaque native cancellation bounds",
+      "document": "specification/S14-SIBLING-ACCOUNTING.md",
+      "disposition": "preserved_runtime_qualification_pending"
+    },
+    {
+      "chapter": "S11",
+      "obligation": "Mistaken Last primary sentence versus earlier first-latch rule",
+      "document": "ERRATA-AND-PRECEDENCE.md",
+      "disposition": "explicitly_amended_first_observed_cause"
+    },
+    {
+      "chapter": "S11",
+      "obligation": "DNS/pread quarantine retains worker/FD/inputs/leases",
+      "document": "specification/S14-CANCELLATION-AND-CLEANUP.md",
+      "disposition": "preserved"
+    },
+    {
+      "chapter": "S11",
+      "obligation": "Source metadata/private evidence/default redaction",
+      "document": "specification/S14-DIAGNOSTICS-AND-TRUST.md",
+      "disposition": "refined_closed_safe_diagnostic_fields"
+    },
+    {
+      "chapter": "S12",
+      "obligation": "Finite occurrence/resident/request budgets and numeric8192 allowance",
+      "document": "specification/S14-SIBLING-ACCOUNTING.md",
+      "disposition": "preserved_aggregate_report_mapping_clarified"
+    },
+    {
+      "chapter": "S12",
+      "obligation": "Rich Liquid/public media/Vapor actual API and native qualification",
+      "document": "specification/S14-COMPATIBILITY-AND-APIS.md",
+      "disposition": "required_gates_retained"
+    },
+    {
+      "chapter": "S13",
+      "obligation": "Typed lowering/config bytes and resolved defaults revisions",
+      "document": "specification/S14-DETERMINISM.md",
+      "disposition": "preserved_new_requested_policy_revision_only"
+    },
+    {
+      "chapter": "S13",
+      "obligation": "CLI result/diagnostic required fields and no false rollback",
+      "document": "specification/S14-ERRORS-AND-DISPOSITIONS.md",
+      "disposition": "common_payload_completed"
+    },
+    {
+      "chapter": "S13",
+      "obligation": "Exports full buffered and no-replace publication boundaries",
+      "document": "specification/S14-CANCELLATION-AND-CLEANUP.md",
+      "disposition": "preserved"
+    },
+    {
+      "chapter": "S13",
+      "obligation": "Accidental leading plus characters in two reading documents",
+      "document": "ERRATA-AND-PRECEDENCE.md",
+      "disposition": "editorial_reading_copies_only_evidence_unchanged"
+    }
+  ]
+}

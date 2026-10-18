@@ -1,0 +1,5 @@
+# S14 static validation scope
+
+Run `python3 verify_packet.py` from this directory or by its absolute path. The standard-library checker verifies exact inherited archive/source bytes, JSON duplicate-key rejection, requirement/qualification/fixture references, cumulative API owners, unchanged acyclic root graph, explicit local-default preservation, complete finite shared metric rosters, store/native minimum constraints, error/schema closure, public JSON metric roster, safe expected diagnostic fields, arithmetic/exit-vector expectations and editorial reading-copy deltas. SHA256SUMS.txt covers final packet files except itself. validation-result.json records static results.
+
+The checker does not implement a general schema validator, native framework, shared budget runtime or CLI. Three schemas receive structural/reference checks only. Expected behavior/privacy cases remain unexecuted. Arithmetic and exit vector assertions establish internal consistency of the written examples, not the correctness of a future Swift implementation. No Swift/native/Liquid/SQLite/network/OS/crash runtime tests were run for this specification milestone.

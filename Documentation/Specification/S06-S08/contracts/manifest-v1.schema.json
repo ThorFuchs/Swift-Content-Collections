@@ -1,0 +1,455 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:swift-content-collections:manifest:1",
+  "title": "SCC logical manifest V1 (SCCV-1 encoded)",
+  "description": "Structural field contract only; semantic closure, hashes, authority and receipts require controlled admission.",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "scc-manifest-v1"
+    },
+    "storeID": {
+      "type": "string",
+      "pattern": "^s1-(?!0{32}$)[0-9a-f]{32}$"
+    },
+    "scopeID": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generationID": {
+      "type": "string",
+      "pattern": "^g1-(?!0{32}$)[0-9a-f]{32}$"
+    },
+    "buildID": {
+      "type": "string",
+      "pattern": "^b1-(?!0{32}$)[0-9a-f]{32}$"
+    },
+    "planRevision": {
+      "type": "string",
+      "pattern": "^r1-[0-9a-f]{64}$"
+    },
+    "planArtifact": {
+      "type": "string",
+      "pattern": "^r1-[0-9a-f]{64}$"
+    },
+    "expectedActive": {
+      "$ref": "#/$defs/activeState"
+    },
+    "engineProfiles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/profile"
+      },
+      "minItems": 1
+    },
+    "durabilityProfile": {
+      "$ref": "#/$defs/durability"
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/target"
+      }
+    },
+    "removedCollections": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/view"
+      }
+    },
+    "productCatalog": {
+      "type": "string",
+      "pattern": "^r1-[0-9a-f]{64}$"
+    },
+    "sourceEvidence": {
+      "type": "string",
+      "pattern": "^r1-[0-9a-f]{64}$"
+    },
+    "stageEvidence": {
+      "type": "string",
+      "pattern": "^r1-[0-9a-f]{64}$"
+    },
+    "dependencyLedger": {
+      "type": "string",
+      "pattern": "^r1-[0-9a-f]{64}$"
+    },
+    "authorityTransition": {
+      "type": "string",
+      "pattern": "^r1-[0-9a-f]{64}$"
+    },
+    "acceptancePolicy": {
+      "type": "string",
+      "pattern": "^r1-[0-9a-f]{64}$"
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/artifact"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "format",
+    "storeID",
+    "scopeID",
+    "generationID",
+    "buildID",
+    "planRevision",
+    "planArtifact",
+    "expectedActive",
+    "engineProfiles",
+    "durabilityProfile",
+    "targets",
+    "removedCollections",
+    "views",
+    "productCatalog",
+    "sourceEvidence",
+    "stageEvidence",
+    "dependencyLedger",
+    "authorityTransition",
+    "acceptancePolicy",
+    "artifacts"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "activeState": {
+      "type": "object",
+      "properties": {
+        "storeID": {
+          "type": "string",
+          "pattern": "^s1-(?!0{32}$)[0-9a-f]{32}$"
+        },
+        "scopeID": {
+          "type": "string",
+          "minLength": 1
+        },
+        "selectionEpoch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "generationID": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^g1-(?!0{32}$)[0-9a-f]{32}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "authorityRevision": {
+          "type": "string",
+          "pattern": "^r1-[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "storeID",
+        "scopeID",
+        "selectionEpoch",
+        "generationID",
+        "authorityRevision"
+      ],
+      "additionalProperties": false
+    },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "implementation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "configurationRevision": {
+          "type": "string",
+          "pattern": "^r1-[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "name",
+        "implementation",
+        "revision",
+        "configurationRevision"
+      ],
+      "additionalProperties": false
+    },
+    "durability": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "processResident",
+            "qualifiedPersistent"
+          ]
+        },
+        "backendProfileRevision": {
+          "type": "string",
+          "pattern": "^r1-[0-9a-f]{64}$"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "backendProfileRevision",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "artifactDependency": {
+      "type": "object",
+      "properties": {
+        "ordinal": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "revisionID": {
+          "type": "string",
+          "pattern": "^r1-[0-9a-f]{64}$"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "ordinal",
+        "revisionID",
+        "role"
+      ],
+      "additionalProperties": false
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "revisionID": {
+          "type": "string",
+          "pattern": "^r1-[0-9a-f]{64}$"
+        },
+        "blobID": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "context": {
+          "type": "object"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artifactDependency"
+          }
+        },
+        "format": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "exactRoot",
+            "schemaBundle",
+            "semanticMetadata",
+            "identityIndex",
+            "referenceTable",
+            "viewMembers",
+            "body",
+            "resource",
+            "representation",
+            "dependencyLedger",
+            "evidence",
+            "plan",
+            "policy",
+            "authorityState",
+            "productCatalog"
+          ]
+        }
+      },
+      "required": [
+        "revisionID",
+        "blobID",
+        "byteLength",
+        "context",
+        "dependencies",
+        "format",
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "collectionID": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definitionRevision": {
+          "type": "string",
+          "pattern": "^r1-[0-9a-f]{64}$"
+        },
+        "rootMode": {
+          "enum": [
+            "document",
+            "records"
+          ]
+        },
+        "recordCount": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rootArtifact": {
+          "type": "string",
+          "pattern": "^r1-[0-9a-f]{64}$"
+        },
+        "schemaArtifact": {
+          "type": "string",
+          "pattern": "^r1-[0-9a-f]{64}$"
+        },
+        "authorityArtifact": {
+          "type": "string",
+          "pattern": "^r1-[0-9a-f]{64}$"
+        },
+        "semanticArtifact": {
+          "type": "string",
+          "pattern": "^r1-[0-9a-f]{64}$"
+        },
+        "identityIndex": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^r1-[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "collectionID",
+        "definitionRevision",
+        "rootMode",
+        "recordCount",
+        "rootArtifact",
+        "schemaArtifact",
+        "authorityArtifact",
+        "semanticArtifact",
+        "identityIndex"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "rootMode": {
+                "const": "document"
+              }
+            },
+            "required": [
+              "rootMode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "recordCount": {
+                "type": "null"
+              },
+              "identityIndex": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "recordCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 18446744073709551615
+              }
+            }
+          }
+        }
+      ]
+    },
+    "view": {
+      "type": "object",
+      "properties": {
+        "viewID": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definitionRevision": {
+          "type": "string",
+          "pattern": "^r1-[0-9a-f]{64}$"
+        },
+        "lifetimeMode": {
+          "enum": [
+            "stableMembers",
+            "generationLocal"
+          ]
+        },
+        "duplicatePolicy": {
+          "enum": [
+            "reject",
+            "preserveOccurrences"
+          ]
+        },
+        "memberCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "membersArtifact": {
+          "type": "string",
+          "pattern": "^r1-[0-9a-f]{64}$"
+        },
+        "dependencyArtifact": {
+          "type": "string",
+          "pattern": "^r1-[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "viewID",
+        "definitionRevision",
+        "lifetimeMode",
+        "duplicatePolicy",
+        "memberCount",
+        "membersArtifact",
+        "dependencyArtifact"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

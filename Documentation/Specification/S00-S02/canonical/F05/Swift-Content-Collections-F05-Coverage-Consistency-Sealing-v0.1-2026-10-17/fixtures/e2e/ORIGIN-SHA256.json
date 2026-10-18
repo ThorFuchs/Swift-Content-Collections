@@ -1,0 +1,19 @@
+{
+  "files": {
+    "ROOT-MODES.json": "35036ffe2bbfbd2a1952ed6ca7aed2c71d810dd0de44cf20d67f68d309ad9ccc",
+    "UC-01-target.json": "41eacf150125073f2d04590a9130c1940928b9306ee9e02894a4f196aa5057cc",
+    "UC-02-target.json": "2864b4d8ea3d4d79a10fd47aa4dbbb4840578351b6ebd4afcb77b6b1955fc687",
+    "UC-03-target.json": "532a788a370cc1eae5fcc28f806f3bf792513a17a645a47372c9bfcc3e8963f6",
+    "UC-04-target.json": "0b492808002acc66906aae5a871859eecb22064cc8d545c533a01acee7fd322c",
+    "UC-05-target.json": "91430e1e7622b2b1dff3ceafc29730d9c9f988dad7b9a284015121c6caa75847",
+    "UC-06-target.json": "cfc2ef19f84e286480dcfba3378e2d7df327aae0ac19ccfe3a72be066d8b8b55",
+    "UC-07-target.json": "2642df7be2ac4a07b10df8d7e3e6588a4f90c70db621b0b2209192a6b98c5844",
+    "UC-08-target.json": "83a34db116f5ab91df026c6dcaf79cf945ac2f21e4d4350c0c9a7b6731a73917",
+    "UC-09-target.json": "8ac0e8fd485db3493d7e0a3e2f0a4936bdadd76511a792ad7094b2b431211a9d",
+    "UC-10-target.json": "747e801ae9be7de33f33eb08c1cd3e5cfc9808c3550e414209d312063f21dae0",
+    "UC-11-target.json": "ac4800537636eb4ce81e51a05c953f8bf7161c36f2a7521fc2413c63249f3396",
+    "UC-12-target.json": "303f87086ca2adab3a835280f9265b0c1b8d5e67d7fa48cf0e8355be821e24a7",
+    "UC-13-target.json": "1f516d80c5da056ef6e6778b9a3b8a0a4731b385a8463be2aefce6e4b5532756"
+  },
+  "source": "F04 prior materialized outputs, originally UC-01..UC-13 E2E stress test"
+}

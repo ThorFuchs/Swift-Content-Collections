@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:swift-content:cli-authority:v1",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "swift-content-cli-authority-v1"
+    },
+    "partition": {
+      "type": "string",
+      "pattern": "^r1-[0-9a-f]{64}$"
+    },
+    "store": {
+      "type": "object",
+      "properties": {
+        "absolutePath": {
+          "type": "string"
+        },
+        "access": {
+          "enum": [
+            "read",
+            "prepare",
+            "activate",
+            "initialize"
+          ]
+        },
+        "profile": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "minItems": 1,
+          "maxItems": 256
+        }
+      },
+      "required": [
+        "absolutePath",
+        "access",
+        "profile",
+        "scopes"
+      ],
+      "additionalProperties": false
+    },
+    "grants": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "kind": {
+                "const": "filesystemRoot"
+              },
+              "absolutePath": {
+                "type": "string"
+              },
+              "confinement": {
+                "enum": [
+                  "rootLineage",
+                  "linuxBeneathNoMount"
+                ]
+              },
+              "access": {
+                "enum": [
+                  "readSource",
+                  "writeOutput"
+                ]
+              },
+              "allowHardlinks": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "absolutePath",
+              "confinement",
+              "access",
+              "allowHardlinks"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "kind": {
+                "const": "https"
+              },
+              "origins": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "maxItems": 64
+              },
+              "allowedCIDRs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "maxItems": 256
+              },
+              "networkPolicy": {
+                "$ref": "#/$defs/registeredRef"
+              },
+              "credentialBindings": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "minItems": 0,
+                "maxItems": 64
+              },
+              "trustRootsBinding": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "origins",
+              "allowedCIDRs",
+              "networkPolicy",
+              "credentialBindings",
+              "trustRootsBinding"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "kind": {
+                "const": "nativeBinding"
+              },
+              "registration": {
+                "$ref": "#/$defs/registeredRef"
+              },
+              "binding": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "registration",
+              "binding"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 4096
+    },
+    "credentialSlots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "environmentVariable": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maximumBytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 18446744073709551615
+          }
+        },
+        "required": [
+          "id",
+          "environmentVariable",
+          "maximumBytes"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 64
+    },
+    "queryRegistryRevision": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^r1-[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "format",
+    "partition",
+    "store",
+    "grants",
+    "credentialSlots",
+    "queryRegistryRevision"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "registeredRef": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^r1-[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

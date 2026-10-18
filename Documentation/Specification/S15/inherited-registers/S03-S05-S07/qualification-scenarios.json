@@ -1,0 +1,534 @@
+{
+  "schema_version": 1,
+  "new_runtime_proofs": 0,
+  "scenarios": [
+    {
+      "id": "Q-S03-001",
+      "requirements": [
+        "S03-R001"
+      ],
+      "trigger": "unknown or incompatible decoder registration",
+      "expected": "opening fails before provider open is called",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsAcquisition"
+    },
+    {
+      "id": "Q-S03-002",
+      "requirements": [
+        "S03-R002"
+      ],
+      "trigger": "manifest locator escapes a granted root or redirect scope",
+      "expected": "provider denies access; parser cannot reopen it",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsAcquisition"
+    },
+    {
+      "id": "Q-S03-003",
+      "requirements": [
+        "S03-R003"
+      ],
+      "trigger": "adapter fabricates success report or wrong attempt ID",
+      "expected": "coordinator rejects; no envelope",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsAcquisition"
+    },
+    {
+      "id": "Q-S03-004",
+      "requirements": [
+        "S03-R004"
+      ],
+      "trigger": "byte and direct-value routes complete independently",
+      "expected": "each requires its nonoptional route-specific receipt",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsAcquisition"
+    },
+    {
+      "id": "Q-S03-005",
+      "requirements": [
+        "S03-R005"
+      ],
+      "trigger": "first selected record valid; final row malformed",
+      "expected": "attempt fails after useful output; candidate cannot seal",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsAcquisition"
+    },
+    {
+      "id": "Q-S03-006",
+      "requirements": [
+        "S03-R006"
+      ],
+      "trigger": "two next calls suspended at a provider await",
+      "expected": "one owns demand; other receives concurrentSourceOperation",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsAcquisition"
+    },
+    {
+      "id": "Q-S03-007",
+      "requirements": [
+        "S03-R007"
+      ],
+      "trigger": "abort races with late provider callback",
+      "expected": "no post-abort record or envelope escapes; cleanup once",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsAcquisition"
+    },
+    {
+      "id": "Q-S03-008",
+      "requirements": [
+        "S03-R008"
+      ],
+      "trigger": "finish before actual exhaustion and finish twice",
+      "expected": "first reports sourceNotExhausted; repeated successful finish is rejected",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsAcquisition"
+    },
+    {
+      "id": "Q-S03-009",
+      "requirements": [
+        "S03-R009"
+      ],
+      "trigger": "event expands to many records; pump stalls or retains a suffix",
+      "expected": "bounded one-output demand; retained bytes charged; stalled adapter fails",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsAcquisition"
+    },
+    {
+      "id": "Q-S03-010",
+      "requirements": [
+        "S03-R010"
+      ],
+      "trigger": "CSV empty/absent/null-like text plus exact Unicode keys",
+      "expected": "distinct exact payloads and honest logical locators",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsAcquisition"
+    },
+    {
+      "id": "Q-S03-011",
+      "requirements": [
+        "S03-R011"
+      ],
+      "trigger": "origin contains credential and SQL type hint",
+      "expected": "credential never reaches named input; hint never asserts schema authority",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsAcquisition"
+    },
+    {
+      "id": "Q-S03-012",
+      "requirements": [
+        "S03-R012"
+      ],
+      "trigger": "individual ETags supplied for common-snapshot requirement",
+      "expected": "consistency predicate fails while coverage may be complete",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsAcquisition"
+    },
+    {
+      "id": "Q-S03-013",
+      "requirements": [
+        "S03-R013"
+      ],
+      "trigger": "two branches consume one source at different speeds",
+      "expected": "one physical owner; bounded backpressure/staging; independent counts",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsAcquisition"
+    },
+    {
+      "id": "Q-S03-014",
+      "requirements": [
+        "S03-R014"
+      ],
+      "trigger": "retry resumes from suffix without immutable revision proof",
+      "expected": "reject replay; never splice attempts",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsAcquisition"
+    },
+    {
+      "id": "Q-S03-015",
+      "requirements": [
+        "S03-R015"
+      ],
+      "trigger": "many small valid records exhaust parent job quota",
+      "expected": "failure despite each per-record cap being satisfied; leases release correctly",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsAcquisition"
+    },
+    {
+      "id": "Q-S03-016",
+      "requirements": [
+        "S03-R016"
+      ],
+      "trigger": "syntax failure followed by close failure and timeout",
+      "expected": "syntax remains primary; bounded secondary cleanup report",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsAcquisition"
+    },
+    {
+      "id": "Q-S05-001",
+      "requirements": [
+        "S05-R001"
+      ],
+      "trigger": "authored/frozen authority fails or pin cannot load",
+      "expected": "no fallback; old active authority/content preserved",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsSchema"
+    },
+    {
+      "id": "Q-S05-002",
+      "requirements": [
+        "S05-R002"
+      ],
+      "trigger": "same JSON array selected as document and records targets",
+      "expected": "authored topology remains distinct; records reject nonobjects",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsSchema"
+    },
+    {
+      "id": "Q-S05-003",
+      "requirements": [
+        "S05-R003"
+      ],
+      "trigger": "schema ref points to unregistered HTTP URI",
+      "expected": "no fetch; public offline compiler reports unresolved resource",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsSchema"
+    },
+    {
+      "id": "Q-S05-004",
+      "requirements": [
+        "S05-R004"
+      ],
+      "trigger": "sidecar and inline x-content requests mixed; key exists inside default",
+      "expected": "inline request rejected only at actual schema location; data key preserved",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsSchema"
+    },
+    {
+      "id": "Q-S05-005",
+      "requirements": [
+        "S05-R005"
+      ],
+      "trigger": "late materialized record invalidates provisional inference",
+      "expected": "no accepted summary/pin from incomplete attempt",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsSchema"
+    },
+    {
+      "id": "Q-S05-006",
+      "requirements": [
+        "S05-R006"
+      ],
+      "trigger": "composed/decomposed keys and precise noninteger decimal",
+      "expected": "distinct fields; exact numeric kind; record permutation leaves summary invariant",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsSchema"
+    },
+    {
+      "id": "Q-S05-007",
+      "requirements": [
+        "S05-R007"
+      ],
+      "trigger": "repeated identical values/fields in structural-v1",
+      "expected": "no enum/const/required/closedness/format invented",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsSchema"
+    },
+    {
+      "id": "Q-S05-008",
+      "requirements": [
+        "S05-R008"
+      ],
+      "trigger": "zero records, empty document array, sparse and heterogeneous data",
+      "expected": "honest distinct schemas/evidence and weaknesses",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsSchema"
+    },
+    {
+      "id": "Q-S05-009",
+      "requirements": [
+        "S05-R009"
+      ],
+      "trigger": "observed-required-v1 with nested objects mixed with null",
+      "expected": "denominator counts only object occurrences; observational origin retained",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsSchema"
+    },
+    {
+      "id": "Q-S05-010",
+      "requirements": [
+        "S05-R010"
+      ],
+      "trigger": "requiredObservedPaths absent or item evidence empty",
+      "expected": "explicit acceptance failure without silently adding schema constraints",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsSchema"
+    },
+    {
+      "id": "Q-S05-011",
+      "requirements": [
+        "S05-R011"
+      ],
+      "trigger": "failure/crash/CAS conflict between seal and activation",
+      "expected": "content and proposed pin never diverge; former active state retained",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsSchema"
+    },
+    {
+      "id": "Q-S05-012",
+      "requirements": [
+        "S05-R012"
+      ],
+      "trigger": "new scalar type under frozen schema; explicit evolution",
+      "expected": "refresh rejects; evolution validates full candidate before CAS",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsSchema"
+    },
+    {
+      "id": "Q-S05-013",
+      "requirements": [
+        "S05-R013"
+      ],
+      "trigger": "anyOf/allOf/oneOf/if and dynamic references with title annotations",
+      "expected": "only successful applicability, complete collection; compare public sibling locations",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsSchema"
+    },
+    {
+      "id": "Q-S05-014",
+      "requirements": [
+        "S05-R014"
+      ],
+      "trigger": "conflicting titles and equal-precedence overrides",
+      "expected": "fail conflict; explicit empty string retained; exact fallback origins",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsSchema"
+    },
+    {
+      "id": "Q-S05-015",
+      "requirements": [
+        "S05-R015"
+      ],
+      "trigger": "nullable/required summary unsupported or diagnostics exhausted",
+      "expected": "undetermined only for supported calculus limit; operational exhaustion throws",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsSchema"
+    },
+    {
+      "id": "Q-S05-016",
+      "requirements": [
+        "S05-R016"
+      ],
+      "trigger": "delete last occurrence of field; exceed descriptor variant cap",
+      "expected": "recompute unless qualified removal algebra; never stale summary or truncated descriptors",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsSchema"
+    },
+    {
+      "id": "Q-S07-001",
+      "requirements": [
+        "S07-R001"
+      ],
+      "trigger": "Markdown frontmatter/body extracted and body associated after transform",
+      "expected": "no implicit JSON field; canonical body artifact and owner recorded",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S07-002",
+      "requirements": [
+        "S07-R002"
+      ],
+      "trigger": "relative image/path requests undeclared acquisition",
+      "expected": "reject/unresolved reference; no converter I/O",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S07-003",
+      "requirements": [
+        "S07-R003"
+      ],
+      "trigger": "two resource aliases share bytes but publication names collide",
+      "expected": "semantic identities remain distinct; collision policy rejects publication",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S07-004",
+      "requirements": [
+        "S07-R004"
+      ],
+      "trigger": "facets added to exact text and source-native time token",
+      "expected": "canonical JSON unchanged; explicit qualifying revision and source distinction",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S07-005",
+      "requirements": [
+        "S07-R005"
+      ],
+      "trigger": "converter requests missing dependency or attempts host callback",
+      "expected": "only closed prepared dependencies supplied; missing required input fails",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S07-006",
+      "requirements": [
+        "S07-R006"
+      ],
+      "trigger": "converter returns safe flag or forged qualification metadata",
+      "expected": "proposal alone cannot construct accepted representation",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S07-007",
+      "requirements": [
+        "S07-R007"
+      ],
+      "trigger": "resource membership/absence changes with same owner text",
+      "expected": "invalidate and recompute according to recorded dependencies",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S07-008",
+      "requirements": [
+        "S07-R008"
+      ],
+      "trigger": "identical output under different qualifier/context revision",
+      "expected": "do not reuse trust solely by digest",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S07-009",
+      "requirements": [
+        "S07-R009"
+      ],
+      "trigger": "required representation is inapplicable or rejected",
+      "expected": "candidate cannot seal",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S07-010",
+      "requirements": [
+        "S07-R010"
+      ],
+      "trigger": "optional permitted data rejection versus cancellation/limit/integrity",
+      "expected": "only explicit data category records optionalFailure; operational errors propagate",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S07-011",
+      "requirements": [
+        "S07-R011"
+      ],
+      "trigger": "prepare payload then close parent scope; request oversize payload",
+      "expected": "prepared handle stays valid/pinned; oversize preparation fails before exposure",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S07-012",
+      "requirements": [
+        "S07-R012"
+      ],
+      "trigger": "plain-v1 receives exact text then a numeric/object value",
+      "expected": "text preserved; unsupported kinds inapplicable, no stringify",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S07-013",
+      "requirements": [
+        "S07-R013"
+      ],
+      "trigger": "entity-looking input, markup, quotes and CRLF through html-text-v1",
+      "expected": "exact fixture outputs; one escaping pass from canonical text",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S07-014",
+      "requirements": [
+        "S07-R014"
+      ],
+      "trigger": "malformed/foreign HTML, events, encoded schemes and reparse mutation",
+      "expected": "strict parser/tree/URL policy rejects; no unqualified backend fallback",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S07-015",
+      "requirements": [
+        "S07-R015"
+      ],
+      "trigger": "leap day/local time/-00:00/relative URL without base",
+      "expected": "only declared exact grammar admitted; no ambient timezone/base or I/O",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S07-016",
+      "requirements": [
+        "S07-R016"
+      ],
+      "trigger": "unknown facet/receipt version and cross-generation body/resource",
+      "expected": "version/integrity/generation admission error; cannot mint a trusted handle",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    }
+  ]
+}

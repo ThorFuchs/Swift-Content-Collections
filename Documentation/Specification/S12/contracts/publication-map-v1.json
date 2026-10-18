@@ -1,0 +1,51 @@
+{
+  "profile": "publication-map-v1",
+  "encoding": "strict SCCV-1 metadata under S08/S09; exact sorted field keys, explicit required nullable values, unknown fields reject",
+  "artifactKind": "semanticMetadata",
+  "maximumEncodedBytes": 1048576,
+  "maximumEntries": 1000,
+  "fields": {
+    "profile": "literal publication-map-v1",
+    "generationID": "S09 generation",
+    "policyRevision": "S09 revision",
+    "baseOrigin": "exactText <=2048 UTF8 bytes, canonical admitted HTTPS origin",
+    "pathScope": "exactText <=2048 UTF8 bytes, canonical admitted path scope",
+    "accessPartitionRevision": "revision",
+    "entries": "ordered list(entry), sorted by exact resource ID UTF8 then resource revision"
+  },
+  "entry": {
+    "resourceID": "exactText <=256 UTF8 bytes",
+    "resourceRevision": "revision",
+    "resourceArtifact": "artifact",
+    "rawBlobDigest": "64 lowercase hex, verified original raw-byte identity",
+    "byteLength": "u64",
+    "mediaProfile": "closed media profile from resource-publication-v1",
+    "mediaReceiptArtifact": "nullable artifact; required for every inline non-attachment entry",
+    "routeSuffix": "exactText <=256 UTF8 bytes, exact fixed algorithm result",
+    "deliveryProfile": "literal buffered-resource-v1",
+    "disposition": "inline|attachment"
+  },
+  "contextRules": [
+    "same allocated generation for every accepted reference",
+    "resource identity + revision unique; duplicate rejects",
+    "all resourceArtifact/mediaReceiptArtifact references in manifest closure",
+    "no final seal/root revision in map payload",
+    "every route derived/compared to exact policy; scope/origin checked",
+    "route sharing only after complete delivery descriptor equality",
+    "map revision is an explicit dependency of affected representations",
+    "unknown required map profile refuses preparation"
+  ],
+  "s09Evidence": {
+    "rowProfile": "scc.evidence.v1",
+    "category": "resource",
+    "payloadProfile": "publication-map-v1",
+    "payloadArtifact": "admitted map artifact",
+    "payloadRevision": "map revision",
+    "inputs": "complete resource/media receipt and publication-policy dependency claims",
+    "outputs": "map artifact; dependent representation receipts separately cite map artifact/revision",
+    "outcome": "completed"
+  },
+  "writer": "Compiler ContentPublicationPlanner; restricted accepted construction",
+  "reader": "Storage ContentPublicationPreparer verifies accepted sealed artifact; no remap after seal",
+  "authoredCanonicalLowering": "S13 pending actual admitted-plan profile; does not defer this observable payload contract"
+}

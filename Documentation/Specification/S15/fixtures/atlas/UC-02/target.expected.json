@@ -1,0 +1,14 @@
+{
+  "products": [
+    {
+      "sku": "P-001",
+      "title": "Notebook",
+      "price": "19.95"
+    },
+    {
+      "sku": "P-002",
+      "title": "Atlas",
+      "price": "29.00"
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "profile": "scc-progress-v1",
+  "scaffoldMaterialized": true,
+  "contentImplementationPresent": false,
+  "unrestrictedFullRepositoryReady": false,
+  "runtimeQualificationExecuted": false,
+  "gates": [
+    {
+      "id": "G01",
+      "status": "notRun",
+      "records": [],
+      "reason": "Implementation and exact-tuple runtime evidence pending."
+    },
+    {
+      "id": "G02",
+      "status": "notRun",
+      "records": [],
+      "reason": "Implementation and exact-tuple runtime evidence pending."
+    },
+    {
+      "id": "G03",
+      "status": "notRun",
+      "records": [],
+      "reason": "Implementation and exact-tuple runtime evidence pending."
+    },
+    {
+      "id": "G04",
+      "status": "notRun",
+      "records": [],
+      "reason": "Implementation and exact-tuple runtime evidence pending."
+    },
+    {
+      "id": "G05",
+      "status": "notRun",
+      "records": [],
+      "reason": "Implementation and exact-tuple runtime evidence pending."
+    },
+    {
+      "id": "G06",
+      "status": "notRun",
+      "records": [],
+      "reason": "Implementation and exact-tuple runtime evidence pending."
+    },
+    {
+      "id": "G07",
+      "status": "notRun",
+      "records": [],
+      "reason": "Implementation and exact-tuple runtime evidence pending."
+    },
+    {
+      "id": "G08",
+      "status": "notRun",
+      "records": [],
+      "reason": "Implementation and exact-tuple runtime evidence pending."
+    },
+    {
+      "id": "G09",
+      "status": "notRun",
+      "records": [],
+      "reason": "Implementation and exact-tuple runtime evidence pending."
+    },
+    {
+      "id": "G10",
+      "status": "notRun",
+      "records": [],
+      "reason": "Implementation and exact-tuple runtime evidence pending."
+    },
+    {
+      "id": "G11",
+      "status": "blocked",
+      "records": [],
+      "reason": "Required upstream system/pin integration absent."
+    },
+    {
+      "id": "G12",
+      "status": "notRun",
+      "records": [],
+      "reason": "Implementation and exact-tuple runtime evidence pending."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T00",
+      "state": "notStarted",
+      "records": []
+    },
+    {
+      "id": "T01",
+      "state": "notStarted",
+      "records": []
+    },
+    {
+      "id": "T02",
+      "state": "notStarted",
+      "records": []
+    },
+    {
+      "id": "T03",
+      "state": "notStarted",
+      "records": []
+    },
+    {
+      "id": "T04",
+      "state": "notStarted",
+      "records": []
+    },
+    {
+      "id": "T05",
+      "state": "notStarted",
+      "records": []
+    },
+    {
+      "id": "T06",
+      "state": "notStarted",
+      "records": []
+    },
+    {
+      "id": "T07",
+      "state": "notStarted",
+      "records": []
+    },
+    {
+      "id": "T08",
+      "state": "notStarted",
+      "records": []
+    },
+    {
+      "id": "T09",
+      "state": "notStarted",
+      "records": []
+    },
+    {
+      "id": "T10",
+      "state": "notStarted",
+      "records": []
+    },
+    {
+      "id": "T11",
+      "state": "notStarted",
+      "records": []
+    },
+    {
+      "id": "T12",
+      "state": "notStarted",
+      "records": []
+    },
+    {
+      "id": "T13",
+      "state": "notStarted",
+      "records": []
+    },
+    {
+      "id": "T14",
+      "state": "notStarted",
+      "records": []
+    },
+    {
+      "id": "T15",
+      "state": "blocked",
+      "records": []
+    },
+    {
+      "id": "T16",
+      "state": "notStarted",
+      "records": []
+    },
+    {
+      "id": "T17",
+      "state": "notStarted",
+      "records": []
+    },
+    {
+      "id": "T18",
+      "state": "notStarted",
+      "records": []
+    },
+    {
+      "id": "T19",
+      "state": "blocked",
+      "records": []
+    },
+    {
+      "id": "T20",
+      "state": "notStarted",
+      "records": []
+    },
+    {
+      "id": "T21",
+      "state": "notStarted",
+      "records": []
+    },
+    {
+      "id": "T22",
+      "state": "blocked",
+      "records": []
+    }
+  ]
+}

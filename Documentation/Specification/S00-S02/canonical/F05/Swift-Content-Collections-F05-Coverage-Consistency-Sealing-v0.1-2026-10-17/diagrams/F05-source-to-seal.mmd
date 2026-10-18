@@ -1,0 +1,16 @@
+flowchart TD
+  S[Authorized source + scope] --> P[Native selection and exact Source JSON]
+  P --> J[Authored JSONTransform]
+  J --> R[Target document or records JSON]
+  R --> Q[Target schema authority: authored / declared / first infer / frozen]
+  Q --> M[Semantic qualification / views / representations]
+  A[Source envelopes + fan-out completion] --> G{F05 acceptance gate}
+  C[Coverage and consistency predicates] --> G
+  D[F03 dependency + absence closure] --> G
+  M --> G
+  G -->|reject| X[Keep old active generation]
+  G -->|accept| T[Seal immutable generation manifest]
+  T --> V{Compare-and-swap active pointer}
+  V -->|conflict| Z[No automatic overwrite]
+  V -->|commit| H[Pinned reader handle]
+  H --> W[Host publisher's independent release]

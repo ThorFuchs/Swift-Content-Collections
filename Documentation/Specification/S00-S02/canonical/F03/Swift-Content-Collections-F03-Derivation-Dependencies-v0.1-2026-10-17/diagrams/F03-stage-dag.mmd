@@ -1,0 +1,15 @@
+flowchart TD
+    SRC["F-01 Source JSON and origin facts"] --> FAN["F-02 branch fan-out"]
+    FAN --> RES["Scope resolution and named inputs"]
+    RES --> JT["JSONTransform: overlays and joins"]
+    JT --> ROOT["Owning JSON roots: document or records"]
+    ROOT --> SCHEMA["Compiled target schema and identity qualification"]
+    SCHEMA --> VIEWS["Reference-only derived views"]
+    SCHEMA --> REPR["Required semantic representations"]
+    VIEWS --> SEAL["F-05 generation-wide seal"]
+    REPR --> SEAL
+    SRC -.-> LED["Compiler dependency ledger"]
+    RES -.-> LED
+    JT -.-> LED
+    VIEWS -.-> LED
+    LED -.-> SEAL

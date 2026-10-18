@@ -1,0 +1,83 @@
+{
+  "profile": "cli-exit-codes-v1",
+  "codes": [
+    {
+      "code": 0,
+      "class": "completeSuccess"
+    },
+    {
+      "code": 2,
+      "class": "usage"
+    },
+    {
+      "code": 3,
+      "class": "configurationOrRequiredDependency"
+    },
+    {
+      "code": 4,
+      "class": "authorizationOrNativeCapability"
+    },
+    {
+      "code": 5,
+      "class": "sourceTargetSemanticDataRejected"
+    },
+    {
+      "code": 6,
+      "class": "resourceLimit"
+    },
+    {
+      "code": 7,
+      "class": "ioIntegrityOrKnownDispositionOutputFailure"
+    },
+    {
+      "code": 8,
+      "class": "durableOutcomeUnknown"
+    },
+    {
+      "code": 9,
+      "class": "activationConflict"
+    },
+    {
+      "code": 10,
+      "class": "cooperativeCancellation"
+    },
+    {
+      "code": 130,
+      "class": "handledSIGINTUnlessUnknownCommit"
+    },
+    {
+      "code": 143,
+      "class": "handledSIGTERMUnlessUnknownCommit"
+    }
+  ],
+  "resultFields": [
+    "format",
+    "command",
+    "status",
+    "operation",
+    "planRevision",
+    "generationID",
+    "disposition",
+    "counters",
+    "limitations"
+  ],
+  "resultNullable": [
+    "operation",
+    "planRevision",
+    "generationID"
+  ],
+  "resultFormat": "swift-content-cli-result-v1",
+  "diagnosticRequired": [
+    "format",
+    "phase",
+    "code",
+    "category",
+    "operation",
+    "disposition",
+    "messageReference"
+  ],
+  "diagnosticFormat": "swift-content-cli-diagnostic-v1",
+  "diagnostics": "stderr JSONL, bounded/redacted; S14 common envelope pending",
+  "stdout": "one result or raw export, never both",
+  "falseRollback": "forbidden; retain committed/unknown status after output/cancel failure"
+}

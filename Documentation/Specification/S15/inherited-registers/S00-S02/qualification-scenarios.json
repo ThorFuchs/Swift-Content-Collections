@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "count": 32,
+  "scenarios": [
+    {
+      "id": "Q-S01",
+      "scenario": "Scalar/null/array/object documents",
+      "required_result": "Exact value, no synthetic wrapper/ID",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S02",
+      "scenario": "Empty array in both root modes",
+      "required_result": "Distinct explicit root metadata",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S03",
+      "scenario": "Scalar item in records",
+      "required_result": "Candidate rejected",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S04",
+      "scenario": "Anonymous records",
+      "required_result": "Local ordinal works; stable lookup unavailable",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S05",
+      "scenario": "Duplicate stable IDs",
+      "required_result": "Reject; preserve old active generation",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S06",
+      "scenario": "Provenance-derived ID",
+      "required_result": "No automatic JSON injection",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S07",
+      "scenario": "Composed/decomposed names",
+      "required_result": "Exact scalar identities distinct",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S08",
+      "scenario": "Equivalent decoded escape spellings",
+      "required_result": "Same key; prohibited duplicate rejected",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S09",
+      "scenario": "Star property versus array-item pattern",
+      "required_result": "Typed identity differs",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S10",
+      "scenario": "Missing/null/empty values",
+      "required_result": "Distinct; wrong kind is error",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S11",
+      "scenario": "Large integer/exact decimal",
+      "required_result": "No Double loss",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S12",
+      "scenario": "Ordinary description/value/html/$descriptor keys",
+      "required_result": "No metadata/system collision",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S13",
+      "scenario": "Missing authored description",
+      "required_result": "Empty plus absent origin",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S14",
+      "scenario": "Applicable descriptor variants/conflict",
+      "required_result": "Preserve variant; no first-branch guess",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S15",
+      "scenario": "Default/format/readOnly annotations",
+      "required_result": "No mutation/coercion/authorization",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S16",
+      "scenario": "Unknown constraint knowledge",
+      "required_result": "No false Boolean or swallowed error",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S17",
+      "scenario": "View versus derived target",
+      "required_result": "Existing owner versus new qualification",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S18",
+      "scenario": "Anonymous ordinal reference",
+      "required_result": "No cross-generation stable claim",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S19",
+      "scenario": "Activation during pinned read",
+      "required_result": "Existing reader retains old generation",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S20",
+      "scenario": "Record/view page",
+      "required_result": "Bound/order/original ordinals preserved",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S21",
+      "scenario": "Oversized subtree",
+      "required_result": "Limit failure, no truncation/eager whole corpus",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S22",
+      "scenario": "Scope closes while values survive",
+      "required_result": "New work fails; resident handles remain valid",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S23",
+      "scenario": "Wrong-generation token/handle",
+      "required_result": "Explicit mismatch",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S24",
+      "scenario": "Missing/corrupt artifact",
+      "required_result": "Failure, no source reread/silent generation switch",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S25",
+      "scenario": "Representation availability",
+      "required_result": "Explicit status/error, no lazy conversion",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S26",
+      "scenario": "Equal HTML bytes/different context",
+      "required_result": "Distinct qualification",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S27",
+      "scenario": "Core-only external consumer",
+      "required_result": "No renderer/native-provider compile dependency",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S28",
+      "scenario": "External backend constructor access",
+      "required_result": "Verified gateway works; unchecked handles unavailable",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S29",
+      "scenario": "Source/HTTP/SQLite composition",
+      "required_result": "No Liquid dependency or second JSON grammar",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S30",
+      "scenario": "Actual root resolution",
+      "required_result": "Matches documented optional dependency cost",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S31",
+      "scenario": "Liquid sibling install",
+      "required_result": "Real independently consumable package",
+      "status": "planned_implementation_check"
+    },
+    {
+      "id": "Q-S32",
+      "scenario": "JSONTransform unavailable",
+      "required_result": "Named gate, no private evaluator substitute",
+      "status": "planned_implementation_check"
+    }
+  ]
+}

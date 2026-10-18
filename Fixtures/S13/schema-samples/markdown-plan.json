@@ -1,0 +1,118 @@
+{
+  "format": "swift-content-plan-v1",
+  "scope": "demo",
+  "resources": [
+    {
+      "id": "schema",
+      "kind": "json",
+      "value": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "posts-input",
+      "provider": {
+        "profile": "directory-root-lineage-v1",
+        "grant": "posts-root",
+        "selection": {
+          "kind": "suffixTree",
+          "recursive": true,
+          "suffixes": [
+            ".md"
+          ],
+          "includeAllRegularFiles": false,
+          "includeHidden": false,
+          "excludedComponents": [
+            "drafts"
+          ],
+          "excludedSubtrees": [],
+          "maximumDepth": 8
+        }
+      },
+      "decoder": "markdown",
+      "extractor": {
+        "kind": "decodedUnits"
+      },
+      "consistency": {
+        "id": "observed-selected-scope-v1",
+        "revision": "r1-5555555555555555555555555555555555555555555555555555555555555555"
+      },
+      "limits": {
+        "id": "source-provider-defaults-v1",
+        "revision": "r1-6666666666666666666666666666666666666666666666666666666666666666"
+      }
+    }
+  ],
+  "collections": [
+    {
+      "id": "posts",
+      "rootMode": "records",
+      "schema": {
+        "kind": "authored",
+        "schemaResource": "schema",
+        "registry": [],
+        "evaluation": {
+          "id": "draft2020-complete-v1",
+          "revision": "r1-7777777777777777777777777777777777777777777777777777777777777777"
+        }
+      },
+      "identity": {
+        "kind": "none"
+      },
+      "semantics": null
+    }
+  ],
+  "materializations": [
+    {
+      "id": "posts-stage",
+      "target": "posts",
+      "inputs": [
+        {
+          "name": "primary",
+          "producer": {
+            "kind": "source",
+            "id": "posts-input"
+          },
+          "originInputName": null
+        }
+      ],
+      "frame": "perSourceRecord",
+      "program": {
+        "kind": "collectObjectRecords"
+      },
+      "emptyInput": "emptyRecords"
+    }
+  ],
+  "policies": {
+    "generation": {
+      "id": "generation-complete-v1",
+      "revision": "r1-1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "activation": {
+      "id": "cas-v1",
+      "revision": "r1-2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    "retention": {
+      "id": "explicit-protected-v1",
+      "revision": "r1-3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    "budgets": {
+      "id": "build-budgets-s13-v1",
+      "revision": "r1-4444444444444444444444444444444444444444444444444444444444444444"
+    }
+  },
+  "decoders": [
+    {
+      "id": "markdown",
+      "profile": "markdown-source-v1",
+      "options": {
+        "frontMatter": "yaml"
+      }
+    }
+  ]
+}

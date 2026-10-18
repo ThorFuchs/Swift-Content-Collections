@@ -1,0 +1,83 @@
+{
+  "profile": "resource-route-v1",
+  "routeSuffix": "g/<canonical-generation-id>/r/<64-lowercase-raw-blob-digest>.<extension>",
+  "base": "explicit pinned HTTPS origin/path scope; no ambient request base",
+  "authorization": "explicit access partition before lookup; URL is not capability",
+  "media": [
+    {
+      "media": "image/png",
+      "extension": "png",
+      "disposition": "inline",
+      "requires": "qualified actual-byte PNG receipt"
+    },
+    {
+      "media": "image/jpeg",
+      "extension": "jpg",
+      "disposition": "inline",
+      "requires": "qualified actual-byte JPEG receipt"
+    },
+    {
+      "media": "image/gif",
+      "extension": "gif",
+      "disposition": "inline",
+      "requires": "qualified actual-byte GIF receipt"
+    },
+    {
+      "media": "image/webp",
+      "extension": "webp",
+      "disposition": "inline",
+      "requires": "qualified actual-byte WebP receipt"
+    },
+    {
+      "media": "image/avif",
+      "extension": "avif",
+      "disposition": "inline",
+      "requires": "qualified actual-byte AVIF receipt"
+    },
+    {
+      "media": "text/plain; charset=utf-8",
+      "extension": "txt",
+      "disposition": "inline",
+      "requires": "strict UTF-8 text receipt; nosniff"
+    },
+    {
+      "media": "application/octet-stream",
+      "extension": "bin",
+      "disposition": "attachment; filename=\"download.bin\"",
+      "requires": "explicit attachment policy; no image alias use"
+    }
+  ],
+  "inlineImageGate": "INLINE-MEDIA: native parser/decoder and receipt qualification not selected by S12",
+  "routeDeduplication": "only identical generation/blob/length/media/disposition/accessPartition/deliveryProfile descriptors; keep logical IDs distinct",
+  "methods": [
+    "GET",
+    "HEAD"
+  ],
+  "responseProfile": "fully verify/prepare buffered bytes before successful headers",
+  "headers": {
+    "Content-Length": "exact admitted byte length",
+    "Content-Type": "fixed admitted media",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Disposition": "fixed profile",
+    "ETag": "\"scc-<raw-blob-digest>-<extension>-<i|a>-v1\"",
+    "Cache-Control": "private, no-store by default; explicitly public protected publication may select public immutable"
+  },
+  "range": "unsupported; permitted response full 200, never unverified partial",
+  "conditional304": "unsupported in initial host",
+  "contentEncoding": "identity",
+  "futureRequests": "protect published generation under S09 retained history/publication policy before HTML delivery; in-flight pin is insufficient",
+  "retiredGeneration": "publicationUnavailable; never substitute active generation",
+  "streaming": "separate opt-in profile with terminal-integrity limitations; not initial buffered profile",
+  "planningOrder": [
+    "allocate candidate generation ID",
+    "admit resources and media receipts",
+    "plan immutable publication map",
+    "qualify dependent representations",
+    "seal map/evidence/representation closure",
+    "Storage verify/load sealed map",
+    "host protect publication lifetime",
+    "serve"
+  ],
+  "ETagHeaderValue": "\"scc-<raw-blob-digest>-<extension>-<i|a>-v1\"",
+  "ETagProfile": "i for inline, a for attachment; current fixed extension/media mapping is injective, identity bytes only; future delivery profile needs new tag version"
+}

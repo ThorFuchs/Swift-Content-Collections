@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:swift-content:authors:1",
+  "title": "Author",
+  "description": "A qualified content author entry.",
+  "type": "object",
+  "required": ["id", "name"],
+  "properties": {
+    "id": { "type": "string", "description": "Stable author identifier" },
+    "name": { "type": "string", "description": "Public author name" }
+  }
+}

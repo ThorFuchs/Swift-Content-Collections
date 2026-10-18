@@ -1,0 +1,33 @@
+{
+  "profile": "scc-determinism-v1",
+  "stable": [
+    "exact JSON value semantics",
+    "SCCV/SCCD/SCCT/SCCC encoding under exact profile",
+    "typed canonical admitted plan given same resolved configuration",
+    "declared source/input/rule order",
+    "ready-stage kind/owner/id/index tuple",
+    "schema/program/qualifier/query dependency closure"
+  ],
+  "operational": [
+    "attempt and generation allocation identifiers per S08",
+    "activation epoch and request identity",
+    "native timing and monotonic deadlines",
+    "diagnostic race observation sequence",
+    "temporary paths and native grant handles",
+    "cache hits and observed resource usage"
+  ],
+  "forbiddenHiddenInputs": [
+    "locale",
+    "timezone",
+    "cwd",
+    "home",
+    "unbound environment",
+    "Dictionary iteration",
+    "randomized hash order",
+    "task completion order",
+    "unbound current time"
+  ],
+  "semanticReferenceTime": "explicit declared exact dependency when used",
+  "semanticLanes": 1,
+  "cache": "complete qualified identity closure; required authority/evidence/issuance/delivery rechecked"
+}

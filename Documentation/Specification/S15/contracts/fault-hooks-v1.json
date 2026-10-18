@@ -1,0 +1,294 @@
+{
+  "profile": "scc-fault-hooks-v1",
+  "hooks": [
+    {
+      "id": "F01",
+      "point": "ledger.beforeAtomicAdmission",
+      "kind": "unitRace",
+      "trigger": "simultaneous sibling allowance requests",
+      "expected": "all ancestors admit atomically or reject without partial usage",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F02",
+      "point": "ledger.beforeMeasuredSettlement",
+      "kind": "unitRace",
+      "trigger": "report reused/wrong version/call binding",
+      "expected": "single settlement; full conservative unknown allowance; terminal accounting failure",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F03",
+      "point": "handle.beforeLastRelease",
+      "kind": "unitRace",
+      "trigger": "copy/scope close/release overlap",
+      "expected": "actual owned region retains lease until final owner",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F04",
+      "point": "readScope.closeWithPendingPrepare",
+      "kind": "unitRace",
+      "trigger": "close during actual preparation",
+      "expected": "no new issuance; already returned handles retain pins/leases",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F05",
+      "point": "source.afterRecordBeforeEOF",
+      "kind": "nativeFailure",
+      "trigger": "late invalid source bytes",
+      "expected": "no complete source envelope/eligible seal",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F06",
+      "point": "source.beforeFinalizers",
+      "kind": "nativeFailure",
+      "trigger": "provider/decoder/extractor finalization error",
+      "expected": "first cause retained; no prefix success",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F07",
+      "point": "filesystem.beforeFinalOpen",
+      "kind": "nativeRace",
+      "trigger": "swap symlink/hardlink/type/mount",
+      "expected": "actual confinement/type predicates enforced",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F08",
+      "point": "directory.afterInitialInventory",
+      "kind": "nativeRace",
+      "trigger": "insert/delete/rename selected member",
+      "expected": "complete-inventory policy detects mismatch",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F09",
+      "point": "DNS.afterRevokedResult",
+      "kind": "nativeRace",
+      "trigger": "late resolver return after timeout",
+      "expected": "no connect; worker/input ownership retained until return",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F10",
+      "point": "TLS.beforeCredentialWrite",
+      "kind": "nativeFailure",
+      "trigger": "wrong peer/hostname/trust/ALPN",
+      "expected": "no credential delivery; explicit failure",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F11",
+      "point": "HTTP.afterPagePrefix",
+      "kind": "nativeFailure",
+      "trigger": "late framing/trailer/revision failure",
+      "expected": "all required source set rejects despite useful records",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F12",
+      "point": "SQLiteSource.afterPreparedMetadata",
+      "kind": "nativeFailure",
+      "trigger": "unexpected cell kind/NUL/slot/cell-size condition",
+      "expected": "exact mapping/length-aware binding; no coercion",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F13",
+      "point": "media.afterHeaderBeforePixels",
+      "kind": "nativeFailure",
+      "trigger": "truncated entropy payload/animation/late frame",
+      "expected": "no header-only receipt",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F14",
+      "point": "media.nativeAllocationFailure",
+      "kind": "nativeFailure",
+      "trigger": "real controlled allocation failure",
+      "expected": "no abort/foreign longjmp/leak/recovered image success",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F15",
+      "point": "artifact.afterPayloadBeforeIndex",
+      "kind": "processCrash",
+      "trigger": "terminate real writer",
+      "expected": "no partially eligible artifact closure",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F16",
+      "point": "seal.afterClosureBeforePersist",
+      "kind": "processCrash",
+      "trigger": "terminate real sealer",
+      "expected": "truthful candidate state; no fabricated eligible seal",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F17",
+      "point": "activation.beforeTransaction",
+      "kind": "nativeRace",
+      "trigger": "cancellation observed",
+      "expected": "no activation issuance; exact known disposition",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F18",
+      "point": "activation.beforeCAS",
+      "kind": "nativeRace",
+      "trigger": "another process changes active/authority state",
+      "expected": "conflict preserves sealedInactive and actual predecessor",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F19",
+      "point": "activation.beforeJournalInsert",
+      "kind": "processCrash",
+      "trigger": "terminate real transaction",
+      "expected": "SQLite recovery determines no partial CAS/journal",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F20",
+      "point": "activation.beforeCOMMIT",
+      "kind": "processCrash",
+      "trigger": "terminate or I/O failure",
+      "expected": "atomic transaction outcome only from native recovery/evidence",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F21",
+      "point": "activation.afterCOMMITBeforeAck",
+      "kind": "processCrash",
+      "trigger": "lost acknowledgement",
+      "expected": "same exact request resolves journal; no new activation",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F22",
+      "point": "file.afterPublishBeforeDirectorySync",
+      "kind": "nativeFailure",
+      "trigger": "parent sync failure",
+      "expected": "visible output retained; durability unknown,exit7",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F23",
+      "point": "readPin.afterInsertBeforeReturn",
+      "kind": "processCrash",
+      "trigger": "terminate reader",
+      "expected": "S09 actual activity/pin recovery rules; no unsafe GC",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F24",
+      "point": "GC.afterProtectedRoots",
+      "kind": "nativeRace",
+      "trigger": "another actor retains/releases live handle",
+      "expected": "exclusive quiescence and true live roots protected",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F25",
+      "point": "store.busyBeforeTransaction",
+      "kind": "nativeFailure",
+      "trigger": "real lock contention",
+      "expected": "default no wait/retry; known no mutation",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F26",
+      "point": "store.logicalOrPhysicalFull",
+      "kind": "nativeFailure",
+      "trigger": "journal quota/SQLITE_FULL/short write",
+      "expected": "typed failure; no quota pruning or false rollback",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F27",
+      "point": "diagnostic.writeFailure",
+      "kind": "nativeFailure",
+      "trigger": "stderr EPIPE plus secret-bearing cleanup error",
+      "expected": "bounded nonrecursive safe diagnostics; primary/disposition retained",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F28",
+      "point": "export.stdoutPrefixWrite",
+      "kind": "nativeFailure",
+      "trigger": "EPIPE after real prefix",
+      "expected": "output partial; exit7; no success",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F29",
+      "point": "nativeCall.cancelWhileBlocked",
+      "kind": "nativeRace",
+      "trigger": "deadline/signal with no internal preemption",
+      "expected": "fixed worker/FD/input/leases quarantined until actual completion",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F30",
+      "point": "signal.beforeMutationAndAfterCommit",
+      "kind": "nativeRace",
+      "trigger": "handled SIGINT/SIGTERM at actual boundaries",
+      "expected": "first-cause signal rules; unknown durable outcome dominates exit",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F31",
+      "point": "nativeService.queueFull",
+      "kind": "nativeRace",
+      "trigger": "four occupied/four queued then more requests",
+      "expected": "no thread/task multiplication; reject extra demand",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    },
+    {
+      "id": "F32",
+      "point": "HTTP.replay304Binding",
+      "kind": "nativeFailure",
+      "trigger": "304 with wrong cached source/profile/grant/request association",
+      "expected": "no unqualified cached replay or zero-evidence completion",
+      "status": "planned_not_executed",
+      "mustRecordReachedMarker": true
+    }
+  ],
+  "rule": "hooks exercise actual owned path; missed hook/empty assertion cannot pass; unit models do not satisfy native/processCrash lanes"
+}

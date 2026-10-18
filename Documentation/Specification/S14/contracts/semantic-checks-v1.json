@@ -1,0 +1,31 @@
+{
+  "profile": "scc-operational-semantic-checks-v1",
+  "checks": [
+    "diagnostic code/category permitted registered pairing",
+    "messageReference equals fixed reference for code",
+    "sequence positive checked monotone within actual operation",
+    "resource.metric/domain known by qualified adapter",
+    "overflow true implies attemptedUsage null; nonoverflow detail has actual attempted usage if known",
+    "disposition transitions justified by actual owner evidence",
+    "unknown native errors mapped upstreamFailure without description",
+    "policy complete exact metric roster",
+    "policy caps/deadline <= requested/profile/ancestor/native minimum",
+    "all addressable capacities fit actual Int/native width",
+    "required local positive constraints validated",
+    "effective policy creates no new authority",
+    "report binding/version/domain/invocation verified before settlement",
+    "settlement once per opaque allowance",
+    "work aggregate does not sum subsystem counters again",
+    "live reservation retained independently of reported peak",
+    "sourceInspected evidence cannot satisfy built/runtimeQualified",
+    "runtime evidence digest required for runtimeQualified",
+    "evidence target/build/pin/check scope matches requirement",
+    "capability record provenance checked by trusted host",
+    "unknown required version/code/codec rejected",
+    "optional data suppression exact admitted eligible mapping only",
+    "first failure preserved independently of outcome updates",
+    "observed commit/publish facts never inferred from cancellation",
+    "built and runtimeQualified evidence require nonnull actual check evidence digest and trusted provenance",
+    "activationOutcomeUnknown code requires actual activation=unknown observation; error code itself is not journal evidence"
+  ]
+}

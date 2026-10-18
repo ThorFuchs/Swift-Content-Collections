@@ -1,0 +1,48 @@
+{
+  "description": "Explicit logical root authority carried from UC-01–UC-13; never inferred by inspecting source/target JSON value kind.",
+  "rootModes": {
+    "UC-01": {
+      "members": "records"
+    },
+    "UC-02": {
+      "products": "records"
+    },
+    "UC-03": {
+      "authors": "records"
+    },
+    "UC-04": {
+      "settings": "document"
+    },
+    "UC-05": {
+      "posts": "records"
+    },
+    "UC-06": {
+      "documents": "records"
+    },
+    "UC-07": {
+      "authors": "records",
+      "posts": "records"
+    },
+    "UC-08": {
+      "articles": "records",
+      "authors": "records",
+      "settings": "document"
+    },
+    "UC-09": {
+      "articles": "records",
+      "authors": "records"
+    },
+    "UC-10": {
+      "catalog": "document"
+    },
+    "UC-11": {
+      "remoteProducts": "records"
+    },
+    "UC-12": {
+      "emptyMembers": "records"
+    },
+    "UC-13": {
+      "xmlArticle": "document"
+    }
+  }
+}

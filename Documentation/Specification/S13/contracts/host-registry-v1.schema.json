@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:swift-content:host-registry:v1",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "swift-content-host-registry-v1"
+    },
+    "registrations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^r1-[0-9a-f]{64}$"
+          },
+          "kind": {
+            "enum": [
+              "provider",
+              "producer",
+              "consistency",
+              "limits",
+              "generation",
+              "activation",
+              "retention",
+              "schemaEvaluation",
+              "schemaDeclaration",
+              "inferenceAcceptance",
+              "converter",
+              "qualifier",
+              "facet",
+              "resourcePolicy",
+              "exposureHost",
+              "transformContract",
+              "membershipContract",
+              "httpPolicy",
+              "sqlitePolicy"
+            ]
+          },
+          "implementation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "implementationRevision": {
+            "type": "string",
+            "pattern": "^r1-[0-9a-f]{64}$"
+          },
+          "configurationProfile": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "configuration": true,
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^r1-[0-9a-f]{64}$"
+            },
+            "minItems": 0,
+            "maxItems": 4096
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "kind",
+          "implementation",
+          "implementationRevision",
+          "configurationProfile",
+          "configuration",
+          "dependencies"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 4096
+    },
+    "queries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^r1-[0-9a-f]{64}$"
+          },
+          "sql": {
+            "type": "string"
+          },
+          "parameterNames": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 128
+          },
+          "mapping": {
+            "type": "object",
+            "properties": {
+              "real": {
+                "enum": [
+                  "reject",
+                  "roundtrip-decimal-v1",
+                  "binary64-string-v1"
+                ]
+              },
+              "blob": {
+                "enum": [
+                  "reject",
+                  "base64-string-v1"
+                ]
+              }
+            },
+            "required": [
+              "real",
+              "blob"
+            ],
+            "additionalProperties": false
+          },
+          "order": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "atMostOne"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "strictTuple"
+                  },
+                  "terms": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "column": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 256
+                        },
+                        "kind": {
+                          "enum": [
+                            "int64",
+                            "utf8Text"
+                          ]
+                        },
+                        "direction": {
+                          "enum": [
+                            "ascending",
+                            "descending"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "column",
+                        "kind",
+                        "direction"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 1,
+                    "maxItems": 32
+                  }
+                },
+                "required": [
+                  "kind",
+                  "terms"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "defensiveProfile": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "revision": {
+                "type": "string",
+                "pattern": "^r1-[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "id",
+              "revision"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "sql",
+          "parameterNames",
+          "mapping",
+          "order",
+          "defensiveProfile"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 256
+    }
+  },
+  "required": [
+    "format",
+    "registrations",
+    "queries"
+  ],
+  "additionalProperties": false
+}

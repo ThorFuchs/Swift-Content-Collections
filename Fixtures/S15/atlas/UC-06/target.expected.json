@@ -1,0 +1,16 @@
+{
+  "documents": [
+    {
+      "title": "Start",
+      "body": "# Start",
+      "section": "guide",
+      "navWeight": 1
+    },
+    {
+      "title": "API",
+      "body": "# API",
+      "section": "reference",
+      "navWeight": 2
+    }
+  ]
+}

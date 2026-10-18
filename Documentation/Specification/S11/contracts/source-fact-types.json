@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "profile": "source-facts-v1",
+  "wire": "strict SCCV-1 metadata object; metadata property names sorted UTF-8; no arbitrary fields",
+  "common_fields": {
+    "kind": "one registered fact kind",
+    "version": "literal integer 1",
+    "issuerProfileRevision": "profileRevision",
+    "sourceScope": "sourceScope",
+    "buildID": "buildID",
+    "attemptID": "attemptID",
+    "dependencyRevisions": "list(dependencyClaim)",
+    "payload": "exact closed kind-specific payload below"
+  },
+  "types": {
+    "u64": "exact metadata integer 0...18446744073709551615",
+    "i64": "exact metadata integer -9223372036854775808...9223372036854775807",
+    "bool": "true or false",
+    "exactText": "bounded exact decoded scalar string, no normalization",
+    "revision": "S08 r1- + 64 lowercase hexadecimal digest digits",
+    "blobID": "S08 sha256: + 64 lowercase hexadecimal digest digits",
+    "buildID": "S08 b1- + 32 lowercase hexadecimal digits, nonzero",
+    "attemptID": "nonempty exact opaque S03 attempt identity, never a native handle",
+    "profileRevision": "revision identifying actual registered implementation/profile/options; no mutable name alone",
+    "sourceScope": {
+      "sourceID": "exactText",
+      "unit": "nullable(unitCoordinate)"
+    },
+    "unitCoordinate": {
+      "parentAttemptID": "attemptID",
+      "ordinal": "u64"
+    },
+    "dependencyClaim": {
+      "tag": "enum(positive,absence,membership,plan,schema,policy,authority)",
+      "scope": "exactText",
+      "subject": "exactText",
+      "revision": "revision",
+      "profile": "exactText",
+      "granularity": "exactText"
+    },
+    "counter": {
+      "metric": "exactText",
+      "used": "u64",
+      "limit": "u64"
+    },
+    "interval": {
+      "startUnixSeconds": "i64",
+      "startNanoseconds": "nanoseconds",
+      "endUnixSeconds": "i64",
+      "endNanoseconds": "nanoseconds",
+      "monotonicElapsedNanoseconds": "u64",
+      "wallClockTrust": "enum(hostObservationOnly)"
+    },
+    "nanoseconds": "integer 0...999999999",
+    "timestamp": {
+      "unixSeconds": "i64",
+      "nanoseconds": "nanoseconds"
+    },
+    "fileObjectObservation": {
+      "device": "u64",
+      "inode": "u64",
+      "kind": "enum(regular)",
+      "linkCount": "u64"
+    },
+    "fileEndpoint": {
+      "size": "u64",
+      "mtime": "nullable(timestamp)",
+      "ctime": "nullable(timestamp)"
+    },
+    "HTTPStatus": "integer 100...599",
+    "port": "integer 1...65535",
+    "unitListReference": {
+      "profile": "enum(ordered-source-units-v1)",
+      "revision": "revision",
+      "unitCount": "u64"
+    },
+    "childEnvelopeDescriptor": {
+      "unitOrdinal": "u64",
+      "logicalKeyRevision": "revision",
+      "childSourceID": "exactText",
+      "childAttemptID": "attemptID",
+      "childEnvelopeRevision": "revision",
+      "childCaptureRevision": "nullable(revision)",
+      "emittedRecords": "u64"
+    }
+  },
+  "payloads": {
+    "captureDigest": {
+      "coordinateSpace": "enum(suppliedBytes,fileObservedBytes,HTTPRepresentationBytes,SQLiteImageBytes)",
+      "blobID": "blobID",
+      "byteLength": "u64",
+      "captureRevision": "revision"
+    },
+    "suppliedValue": {
+      "mappingProfile": "profileRevision",
+      "valueRevision": "revision",
+      "ordinal": "u64"
+    },
+    "fileEndpoints": {
+      "resolutionProfile": "profileRevision",
+      "objectObservation": "fileObjectObservation",
+      "before": "fileEndpoint",
+      "after": "fileEndpoint",
+      "changed": "bool",
+      "interval": "interval"
+    },
+    "directoryMembership": {
+      "selectionRevision": "revision",
+      "inventoryRevision": "revision",
+      "finalInventoryRevision": "revision",
+      "unitCount": "u64",
+      "omissionPolicyRevision": "revision",
+      "interval": "interval"
+    },
+    "networkPeer": {
+      "requestIdentityRevision": "revision",
+      "peerAddressRevision": "revision",
+      "port": "port",
+      "resolutionPolicyRevision": "profileRevision",
+      "authorizationPartition": "revision",
+      "interval": "interval"
+    },
+    "TLSValidation": {
+      "DNSHostnameRevision": "revision",
+      "trustPolicyRevision": "profileRevision",
+      "implementationRevision": "profileRevision",
+      "verification": "enum(fullHostnameAndChain)",
+      "negotiatedProtocol": "enum(http/1.1,noneHTTP1Selected)"
+    },
+    "HTTPMessage": {
+      "requestIdentityRevision": "revision",
+      "status": "HTTPStatus",
+      "framing": "enum(contentLength,chunked,noBody)",
+      "coding": "enum(identity)",
+      "byteCounts": "list(counter)",
+      "messageEndObserved": "bool",
+      "interval": "interval"
+    },
+    "HTTPValidator": {
+      "requestIdentityRevision": "revision",
+      "etag": "exactText",
+      "weak": "bool",
+      "responseScope": "revision"
+    },
+    "HTTPRevalidation": {
+      "currentRequestRevision": "revision",
+      "priorCaptureRevision": "revision",
+      "validatorRevision": "revision",
+      "partitionRevision": "revision",
+      "notModifiedAssertion": "bool"
+    },
+    "pagination": {
+      "pagePolicyRevision": "profileRevision",
+      "orderedUnitsRevision": "revision",
+      "terminalReason": "enum(noNextLink)",
+      "pageCount": "u64",
+      "coverageScope": "revision"
+    },
+    "serviceVersionAssertion": {
+      "serviceContractRevision": "profileRevision",
+      "scope": "revision",
+      "tokenRevision": "revision",
+      "orderedUnits": "unitListReference"
+    },
+    "SQLiteReadSnapshot": {
+      "accessProfile": "profileRevision",
+      "databaseInstanceObservation": "revision",
+      "transactionObservationID": "exactText",
+      "establishedBeforeQuery": "bool",
+      "transactionEnded": "bool",
+      "queryRevision": "revision",
+      "mappingRevision": "profileRevision",
+      "orderingRevision": "profileRevision",
+      "interval": "interval"
+    },
+    "namespaceLease": {
+      "issuerRevision": "profileRevision",
+      "scopeRevision": "revision",
+      "leaseObservationID": "exactText",
+      "heldThroughClose": "bool"
+    },
+    "sourceSet": {
+      "parentAttempt": "attemptID",
+      "inventoryRevision": "revision",
+      "orderedChildEnvelopeRevisions": "unitListReference",
+      "aggregateCounts": "list(counter)",
+      "terminalReason": "enum(allChildrenAndParentCompleted)"
+    }
+  },
+  "semantics": [
+    "every declared field required; absent optional observations represented by explicit nullable(T)",
+    "kind selects exactly one payload field map; no field fallback",
+    "times are untrusted host wall observations plus monotonic elapsed; backward wall jumps do not establish negative monotonic time",
+    "peer/hostname revisions commit to checked native observations without persisting raw private locators by default",
+    "facts required for successful receipt must assert established/completed checks true; false facts cannot satisfy corresponding consistency predicates",
+    "ETag weak flag must agree with validated syntax; never an integrity hash",
+    "source-fact packet <=65536 encoded bytes; large ordered inventories are separate admitted referenced artifacts"
+  ],
+  "ordered_unit_list": {
+    "profile": "ordered-source-units-v1",
+    "wire": "SCCV-1 ordered array of closed childEnvelopeDescriptor objects; ascending contiguous unitOrdinal starting at zero; max parent unit count and 8MiB evidence cap",
+    "acceptance": "every child envelope and capture reference belongs to exact set plan/build/attempt lineage and is in artifact closure"
+  },
+  "storage_binding": {
+    "row_profile": "S09 scc.evidence.v1",
+    "category": "source",
+    "payloadProfile": "source-facts-v1",
+    "payloadArtifact": "admitted evidence artifact containing the known strict source fact packet; large unit lists independently referenced",
+    "unknown_required_profiles": "fail admission/read, never opaque success",
+    "canonical_admitted_plan_definition_refs": "S13 lowering integration gate"
+  }
+}

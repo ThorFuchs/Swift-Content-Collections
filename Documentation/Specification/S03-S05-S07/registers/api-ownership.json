@@ -1,0 +1,640 @@
+{
+  "schema_version": 1,
+  "types": [
+    {
+      "type": "ContentCollectionID",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentEntryID",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentViewID",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentGenerationID",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentRevisionID",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentRootMode",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentPresence",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentPathSegment",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentValuePath",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentEvidencePath",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentEntryLocator",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentValueAddress",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentDescriptorID",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentSchemaAuthority",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentCollection",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentEntry",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentField",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentValue",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentValueKind",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentDescriptor",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentConstraintKnowledge",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentSemanticFacets",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentReference",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentView",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentRepresentation",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentRepresentationAvailability",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "PreparedContentRepresentation",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentResourceReference",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentBody",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentRecordPage",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentCatalogPage",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": true,
+      "status": "semantic_contract_specified"
+    },
+    {
+      "type": "ContentReader",
+      "owner": "ContentCollectionsStorage",
+      "facade_alias": true,
+      "status": "read_contract_specified_details_S09_S13"
+    },
+    {
+      "type": "ContentReadScope",
+      "owner": "ContentCollectionsStorage",
+      "facade_alias": true,
+      "status": "read_contract_specified_details_S09_S13"
+    },
+    {
+      "type": "ContentGenerationSelection",
+      "owner": "ContentCollectionsStorage",
+      "facade_alias": true,
+      "status": "read_contract_specified_details_S09_S13"
+    },
+    {
+      "type": "ContentReadLimits",
+      "owner": "ContentCollectionsStorage",
+      "facade_alias": true,
+      "status": "read_contract_specified_details_S09_S13"
+    },
+    {
+      "type": "ContentSchemaDefinition",
+      "owner": "ContentCollectionsSchema",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentSchemaPolicy",
+      "owner": "ContentCollectionsSchema",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentInferenceReport",
+      "owner": "ContentCollectionsSchema",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentSourceSpecification",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentSourceSession",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentSourceEnvelope",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentSourceProvider",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentFormatDecoder",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentRecordExtractor",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentCollectionDefinition",
+      "owner": "ContentCollectionsCompiler",
+      "facade_alias": false,
+      "status": "ownership_fixed_signature_in_assigned_chapter"
+    },
+    {
+      "type": "ContentCompilationPlan",
+      "owner": "ContentCollectionsCompiler",
+      "facade_alias": false,
+      "status": "ownership_fixed_signature_in_assigned_chapter"
+    },
+    {
+      "type": "ContentBuildCoordinator",
+      "owner": "ContentCollectionsCompiler",
+      "facade_alias": false,
+      "status": "ownership_fixed_signature_in_assigned_chapter"
+    },
+    {
+      "type": "ContentBuildResult",
+      "owner": "ContentCollectionsCompiler",
+      "facade_alias": false,
+      "status": "ownership_fixed_signature_in_assigned_chapter"
+    },
+    {
+      "type": "ContentGenerationStore",
+      "owner": "ContentCollectionsStorage",
+      "facade_alias": false,
+      "status": "ownership_fixed_signature_in_assigned_chapter"
+    },
+    {
+      "type": "ContentStoreBackend",
+      "owner": "ContentCollectionsStorage",
+      "facade_alias": false,
+      "status": "ownership_fixed_signature_in_assigned_chapter"
+    },
+    {
+      "type": "ContentBudgetContext",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentBudgetMetric",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentBudgetLease",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentBudgetFailure",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentSchemaIdentity",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentDescriptorOrigin",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentResourceID",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentResourceRevision",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentResource",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "PreparedContentResource",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "PreparedContentBody",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentTemporalFacet",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentURLFacet",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentBodyAssociation",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentResourceAssociation",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentRepresentationName",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentRepresentationContext",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentQualificationReceipt",
+      "owner": "ContentCollectionsCore",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentAcquisition",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentSourceID",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentSourceAttemptID",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentSourceHeader",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentSourceRecord",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentSourceRecordLocator",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentSourceRegistry",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentSourceAuthorizer",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentSourceGrant",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentProviderCursor",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentProviderUnit",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentStructuredSourceValue",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentByteChunk",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentProviderReport",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentDecoderReport",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentStructuredInputReport",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentExtractorReport",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentCompletionRoute",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentCleanupReport",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentSourceCoverage",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentSourceConsistencyEvidence",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentSourceBody",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentSourceResourceReference",
+      "owner": "ContentCollectionsAcquisition",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentSchemaDeclaration",
+      "owner": "ContentCollectionsSchema",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentSemanticPlan",
+      "owner": "ContentCollectionsSchema",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentSchemaCompiler",
+      "owner": "ContentCollectionsSchema",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentCompiledSchema",
+      "owner": "ContentCollectionsSchema",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentSchemaEvaluation",
+      "owner": "ContentCollectionsSchema",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentInferenceProfile",
+      "owner": "ContentCollectionsSchema",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentInferenceAccumulator",
+      "owner": "ContentCollectionsSchema",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentRepresentationRequest",
+      "owner": "ContentCollectionsCompiler",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentRepresentationRegistry",
+      "owner": "ContentCollectionsCompiler",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentRepresentationConverter",
+      "owner": "ContentCollectionsCompiler",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentRepresentationQualifier",
+      "owner": "ContentCollectionsCompiler",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentRepresentationProposal",
+      "owner": "ContentCollectionsCompiler",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    },
+    {
+      "type": "ContentRepresentationQualificationReport",
+      "owner": "ContentCollectionsCompiler",
+      "facade_alias": false,
+      "status": "contract_specified_implementation_pending"
+    }
+  ],
+  "constructors": "qualified handles use controlled verified gateways",
+  "facade_reexports": "explicit aliases and forwards",
+  "date": "2026-10-18",
+  "baseline_types": 50,
+  "owner_changes": [],
+  "refinements": [
+    {
+      "type": "ContentBudgetContext",
+      "reason": "pure Core interface; active ledger remains above Core"
+    }
+  ]
+}

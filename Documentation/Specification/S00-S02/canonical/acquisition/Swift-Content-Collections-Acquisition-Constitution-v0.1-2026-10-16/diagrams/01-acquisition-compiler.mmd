@@ -1,0 +1,12 @@
+flowchart TD
+  Host["Host source grants + finite build plan"] --> Provider["Source Providers: memory / filesystem / HTTPS / DB"]
+  Provider --> Envelope["Source Envelopes: bytes or records + revision evidence"]
+  Envelope --> Decoder["Explicit Format Decoder: JSON / CSV / YAML / TOML / Markdown"]
+  Decoder --> Extractor["Record Extractor: row / document / pointer / body"]
+  Extractor --> Candidate["Unqualified ContentSourceRecord + hints + provenance"]
+  Candidate --> Normalize["Swift-JSON: exact normalization + JSONTransform"]
+  Normalize --> Schema["Content Schema authority: authored / declared / inferred + frozen"]
+  Schema --> Validate["JSON Schema validation + semantic qualification"]
+  Validate --> Derive["Content Entries + references + derived views + representations"]
+  Derive --> Seal["Atomic sealed Content Generation"]
+  Seal --> HostBind["Host binding -> Swift API / Liquid / Vapor / Export"]

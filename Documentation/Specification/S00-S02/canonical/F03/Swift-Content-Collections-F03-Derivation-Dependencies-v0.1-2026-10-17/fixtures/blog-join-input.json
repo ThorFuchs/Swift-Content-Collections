@@ -1,0 +1,8 @@
+{
+  "authors":[{"id":"ada","name":"Ada"},{"id":"ben","name":"Ben"}],
+  "posts":[
+    {"id":"p1","title":"Time","authorId":"ada","date":"2026-10-16","published":true,"tags":["research"]},
+    {"id":"p2","title":"Models","authorId":"ada","date":"2026-10-17","published":true,"tags":["research"]},
+    {"id":"p3","title":"Guide","authorId":"ben","date":"2026-10-17","published":false,"tags":["docs"]}
+  ]
+}

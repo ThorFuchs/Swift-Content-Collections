@@ -1,0 +1,71 @@
+{
+  "profiles": [
+    {
+      "id": "ordinary-values-v1",
+      "availableAtInspectedPin": true,
+      "capability": "primary projected values only",
+      "systemDescriptors": false,
+      "qualifiedRepresentationSlots": false,
+      "fallback": null
+    },
+    {
+      "id": "closed-system-v1",
+      "availableAtInspectedPin": false,
+      "gate": "LIQUID-SYSTEM",
+      "requiredForFullScope": true,
+      "systemPropertiesRequired": [
+        "$value",
+        "$descriptor",
+        "$plain",
+        "$htmlText",
+        "$html"
+      ],
+      "extensionPropertiesDeferred": [
+        "$markdown"
+      ],
+      "fallback": null
+    }
+  ],
+  "numericPolicies": [
+    {
+      "id": "exact-native-v1",
+      "default": true,
+      "first": "JSONNumber.integer(as: Int.self, limits:)",
+      "then": "JSONNumber.doubleValue(policy: .exact, limits:)",
+      "inexact": "numericProjectionUnavailable",
+      "otherErrors": "propagate"
+    },
+    {
+      "id": "decimal-text-v1",
+      "default": false,
+      "allNumbers": "JSONNumber.numericText(style: .normalized, limits:) -> LiquidValue.string",
+      "typeChange": "explicit number to string"
+    },
+    {
+      "id": "finite-rounded-v1",
+      "default": false,
+      "first": "exact Int",
+      "then": "JSONNumber.doubleValue(policy: .rounded, limits:)",
+      "observation": "one bounded roundedPolicy record per number-case conversion",
+      "nonfinite": "reject"
+    }
+  ],
+  "rootIdentifier": "[A-Za-z_][A-Za-z0-9_]*",
+  "rootNameMaxUTF8Bytes": 128,
+  "reservedRoots": [
+    "forloop",
+    "tablerowloop",
+    "loop",
+    "include",
+    "render",
+    "empty",
+    "blank",
+    "nil",
+    "null",
+    "true",
+    "false"
+  ],
+  "ordinaryKeyConstruction": "ordered LiquidObject.Entry array; no String-keyed Dictionary for content members",
+  "nativeIntLane": "64-bit qualification required; source boundary exactness does not qualify downstream arithmetic",
+  "unavailableRichProfile": "unsupportedLiquidSystemContract before preparation"
+}

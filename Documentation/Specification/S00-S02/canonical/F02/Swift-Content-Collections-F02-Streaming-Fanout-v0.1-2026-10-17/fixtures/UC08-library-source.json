@@ -1,0 +1,23 @@
+{
+  "site": {
+    "title": "Research Library",
+    "locale": "en"
+  },
+  "authors": [
+    {
+      "id": "ada",
+      "name": "Ada"
+    },
+    {
+      "id": "ben",
+      "name": "Ben"
+    }
+  ],
+  "articles": [
+    {
+      "id": "time",
+      "title": "The Shape of Time",
+      "authorId": "ada"
+    }
+  ]
+}

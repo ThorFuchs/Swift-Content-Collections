@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "checks": [
+    "JSON documents parse",
+    "48 requirements have 48 planned qualification scenarios",
+    "Baseline archive is byte-identical and CRC-valid",
+    "104 unique API reservations; all 50 baseline owners retained; graph acyclic",
+    "Pinned source text matches all 5 Git blob IDs",
+    "Source-state register is internally well-formed",
+    "All local Markdown file links resolve",
+    "63 literal/expected-outcome fixtures are well-formed; 6 text-escape examples agree",
+    "Readiness and proof limitations are explicit",
+    "SHA256 manifest covers every packet file except itself"
+  ],
+  "errors": [],
+  "executed_runtime_proofs": 0,
+  "not_executed": [
+    "Swift compilation",
+    "production schema inference/validation",
+    "actor race tests",
+    "HTML/URL backend qualification",
+    "storage recovery/activation"
+  ]
+}

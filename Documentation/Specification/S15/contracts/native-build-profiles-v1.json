@@ -1,0 +1,52 @@
+{
+  "profile": "scc-native-build-profiles-v1",
+  "requiredSettings": {
+    "CSQLite": [
+      "SQLITE_THREADSAFE=1",
+      "SQLITE_DQS=0",
+      "SQLITE_OMIT_LOAD_EXTENSION",
+      "SQLITE_OMIT_SHARED_CACHE",
+      "SQLITE_ENABLE_API_ARMOR",
+      "SQLITE_DEFAULT_FOREIGN_KEYS=1",
+      "SQLITE_DEFAULT_MEMSTATUS=0",
+      "SQLITE_MAX_MMAP_SIZE=0"
+    ],
+    "CContentYAML": [
+      "private process-global nest depth initialized exactly once128",
+      "per-operation depth and complete event limits"
+    ],
+    "CContentTOML": [
+      "C++17",
+      "TOML_UNRELEASED_FEATURES=0",
+      "TOML_MAX_NESTED_VALUES=128",
+      "TOML_FLOAT_CHARCONV=1",
+      "catch all native exceptions inside C ABI"
+    ],
+    "CContentXML": [
+      "namespace triplets",
+      "stop DOCTYPE before subset",
+      "parameter entities NEVER",
+      "no external entity parser/opener"
+    ],
+    "CContentMarkdown": [
+      "selected core AST only; no unrequested GFM extensions"
+    ],
+    "CContentHTML": [
+      "complete selected HTML/DOM/core closure; both error streams and tokenizer observer"
+    ],
+    "CContentMedia": [
+      "pinned decoder-only portable source units",
+      "Wuffs generated BASE/GIF closure",
+      "libavif dav1d only",
+      "no moving build-time codec download",
+      "native thread/allocator closure qualification required"
+    ]
+  },
+  "sourceCandidates": "dependency-candidates-v1.json",
+  "generatedHashes": "pending_actual_generation_then_Native.lock",
+  "namespace": "all externally visible vendored symbols private/prefixed; actual full link inventory",
+  "archiveGuarantees": {
+    "generatedArtifactsQualified": false,
+    "sourceInspectionIsBuild": false
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "result": "passed",
+  "validationKind": "static_packet_consistency_only",
+  "requirements": 42,
+  "plannedQualifications": 42,
+  "expectedCases": 102,
+  "cumulativeAPITypes": 213,
+  "newAPITargets": 20,
+  "rootProducts": 16,
+  "rootTargets": 26,
+  "sourceSnapshots": 34,
+  "requiredRichLiquidProfile": "blocked_missing_public_contract",
+  "VaporSource": "unavailable_at_expected_remote",
+  "SwiftBuildOrRuntimeExecuted": false,
+  "newRuntimeProofs": 0
+}

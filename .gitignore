@@ -1,0 +1,7 @@
+.build/
+.swiftpm/
+.DS_Store
+Evidence/runs/
+.build-logs/
+__pycache__/
+*.pyc

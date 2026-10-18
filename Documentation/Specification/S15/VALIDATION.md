@@ -1,0 +1,5 @@
+# S15 static verification scope
+
+Run `python3 verify_packet.py`. It checks exact S14/archive chain and inherited registers, source Git blob hashes,API/module delta,candidate manifest identities and observed version minima,requirements/scenario/case links,atlas target/source/profile hashes,media fixture provenance/hashes and finite limits,gate/lane/workload/command/schema consistency,READY states and complete SHA256 inventory. It parses known metadata/expected JSON and checks structural schema references/controlled objects,without implementing a standards schema validator.
+
+No Content repository Swift build/test,selected native decoder/provider/store runtime,fault injection,standards schema conformance or benchmark measurement was executed. Pillow 12.3.0 encoded the18 small committed binary test inputs; that is fixture creation only. Expected atlas/media/behavior outputs remain unexecuted. Candidate pins are source-inspected and internally cross-referenced,not a generated resolver/build lock or a qualified release. This distinction is preserved in validation-result.json.

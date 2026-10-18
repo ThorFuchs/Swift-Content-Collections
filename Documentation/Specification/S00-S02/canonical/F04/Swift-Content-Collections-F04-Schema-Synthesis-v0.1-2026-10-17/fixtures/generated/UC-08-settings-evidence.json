@@ -1,0 +1,50 @@
+{
+  "constraints": "conservative structural assertions",
+  "gaps": [],
+  "noIndependentSemanticValidation": true,
+  "nodeObservations": 2,
+  "nodes": [
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "fields": {
+        "title": {
+          "absent": 0,
+          "observedNull": false,
+          "present": 1
+        }
+      },
+      "objectCount": 1,
+      "observations": 1,
+      "pathSegments": [],
+      "pointer": "",
+      "types": [
+        "object"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "objectCount": 0,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "key": "title",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/title",
+      "types": [
+        "string"
+      ]
+    }
+  ],
+  "observationsComplete": true,
+  "policy": "structural-v1",
+  "propertyNamesObserved": 1,
+  "recordCount": null,
+  "rootMode": "document",
+  "strategy": "inferred-bootstrap"
+}

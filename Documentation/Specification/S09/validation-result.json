@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "checks": [
+    "All JSON documents parse without binary-float conversion",
+    "40 requirements have 40 explicitly unexecuted qualification scenarios",
+    "Previous S06/S08 packet is byte-identical and CRC-valid",
+    "151 API reservations retain 135 prior owners; 16-product graph unchanged; private Crypto delta declared",
+    "Every one of 24 S08 requirements has an S09 mechanism crosswalk",
+    "Pinned package-access source evidence matches its Git blob ID",
+    "Envelope illustrative fields, 14 row profiles and 22 backend command cases align (no schema engine executed)",
+    "Empty DDL parses: 20 tables, 4 immutable-update triggers, foreign keys; checker SQLite 3.53.1",
+    "67 expected-behavior/literal cases align; 9 wire and 2 continuation literal hashes agree",
+    "All local Markdown links and intended API-name reservations resolve",
+    "Programme keeps full readiness false and native/integration qualification pending",
+    "SHA256 manifest covers every packet file except itself"
+  ],
+  "errors": [],
+  "executed_architecture_proofs": 0,
+  "executed_static_SQL_check": {
+    "database": ":memory:",
+    "sqlite_checker_version": "3.53.1",
+    "user_data_rows": 0
+  },
+  "not_executed": [
+    "Swift/external-consumer compilation",
+    "production SCCV/SCCK/SCCP/SCCT codecs",
+    "JSON Schema engine/metaschema validation",
+    "native read/pin/activation behavior",
+    "OS-lock and process/crash/power-loss tests",
+    "native garbage collection/recovery"
+  ]
+}

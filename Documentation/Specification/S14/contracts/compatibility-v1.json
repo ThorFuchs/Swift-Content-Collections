@@ -1,0 +1,79 @@
+{
+  "profile": "scc-compatibility-v1",
+  "surfaces": [
+    {
+      "surface": "authoring",
+      "requiredUnknown": "reject",
+      "rule": "strict known envelope + complete typed codecs",
+      "qualification": "S15 actual public consumer and native/runtime lane as applicable"
+    },
+    {
+      "surface": "canonicalPlan",
+      "requiredUnknown": "reject",
+      "rule": "S13 exact default/config/profile revisions",
+      "qualification": "S15 actual public consumer and native/runtime lane as applicable"
+    },
+    {
+      "surface": "artifactFrames",
+      "requiredUnknown": "reject",
+      "rule": "known framing and complete required semantic codecs",
+      "qualification": "S15 actual public consumer and native/runtime lane as applicable"
+    },
+    {
+      "surface": "storage",
+      "requiredUnknown": "reject",
+      "rule": "exact store schema/native build profile; no migration V1",
+      "qualification": "S15 actual public consumer and native/runtime lane as applicable"
+    },
+    {
+      "surface": "sourceAndFormat",
+      "requiredUnknown": "reject",
+      "rule": "exact registered revision and complete acceptance envelope",
+      "qualification": "S15 actual public consumer and native/runtime lane as applicable"
+    },
+    {
+      "surface": "schemaAnnotations",
+      "requiredUnknown": "reject",
+      "rule": "actual complete public annotation consumer route",
+      "qualification": "S15 actual public consumer and native/runtime lane as applicable"
+    },
+    {
+      "surface": "representation",
+      "requiredUnknown": "reject",
+      "rule": "exact qualifier/output/context binding",
+      "qualification": "S15 actual public consumer and native/runtime lane as applicable"
+    },
+    {
+      "surface": "publication",
+      "requiredUnknown": "reject",
+      "rule": "explicit qualified media/map/dependency binding",
+      "qualification": "S15 actual public consumer and native/runtime lane as applicable"
+    },
+    {
+      "surface": "LiquidSystem",
+      "requiredUnknown": "reject",
+      "rule": "actual required public system extension, no ordinary object substitute",
+      "qualification": "S15 actual public consumer and native/runtime lane as applicable"
+    },
+    {
+      "surface": "CLI",
+      "requiredUnknown": "reject",
+      "rule": "known command/result/diagnostic version and exact grammar",
+      "qualification": "S15 actual public consumer and native/runtime lane as applicable"
+    },
+    {
+      "surface": "capabilityEvidence",
+      "requiredUnknown": "reject",
+      "rule": "trusted provenance plus exact build/target/check scope",
+      "qualification": "S15 actual public consumer and native/runtime lane as applicable"
+    }
+  ],
+  "levels": [
+    "sourceInspected",
+    "built",
+    "runtimeQualified"
+  ],
+  "levelOrder": "later level requires actual additional scoped evidence, never inferred from declaration",
+  "migration": "unsupported in initial V1",
+  "opaqueOptional": "only where S07/S09 explicitly allow bounded opaque metadata; no executable/safe/activation authority"
+}

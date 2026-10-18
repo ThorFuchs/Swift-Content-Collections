@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "vectors": [
+    {
+      "id": "exact-number",
+      "profile": "json-value-v1",
+      "file": "fixtures/byte-vectors/exact-number.expected",
+      "utf8": "9007199254740993\n",
+      "hex": "393030373139393235343734303939330a",
+      "sha256": "8262bb9547876bca86bbeb88f04ad9c4b3cbcac056cfdfbd30ede24496ef47b4",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "normalized-fraction",
+      "profile": "json-value-v1",
+      "file": "fixtures/byte-vectors/normalized-fraction.expected",
+      "utf8": "1e-2\n",
+      "hex": "31652d320a",
+      "sha256": "1c123cf18f763ec151bac24b7639ccdde6becdb0bba2455da88fd897b0d9f457",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "empty-record-array",
+      "profile": "json-records-v1",
+      "file": "fixtures/byte-vectors/empty-record-array.expected",
+      "utf8": "[]\n",
+      "hex": "5b5d0a",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "empty-ndjson",
+      "profile": "ndjson-records-v1",
+      "file": "fixtures/byte-vectors/empty-ndjson.expected",
+      "utf8": "",
+      "hex": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "escaped-ndjson",
+      "profile": "ndjson-records-v1",
+      "file": "fixtures/byte-vectors/escaped-ndjson.expected",
+      "utf8": "{\"text\":\"a\\nb\"}\n",
+      "hex": "7b2274657874223a22615c6e62227d0a",
+      "sha256": "65a96320352a50a1c698caa577bcbfedd6033850cdb6c9c16ad23ee5bfb5177f",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "quoted-csv",
+      "profile": "csv-v1",
+      "file": "fixtures/byte-vectors/quoted-csv.expected",
+      "utf8": "\"ID\",\"Amount\",\"Note\"\r\n\"00123\",\"1e-2\",\"Hi,\n\"\"Fox\"\"\"\r\n",
+      "hex": "224944222c22416d6f756e74222c224e6f7465220d0a223030313233222c2231652d32222c2248692c0a2222466f782222220d0a",
+      "sha256": "ae023320673968daee63d3537b9f2fab75eedb7e5d138dd96e5541bae1bdf098",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "header-only-csv",
+      "profile": "csv-v1",
+      "file": "fixtures/byte-vectors/header-only-csv.expected",
+      "utf8": "\"ID\",\"Title\"\r\n",
+      "hex": "224944222c225469746c65220d0a",
+      "sha256": "4a0dd68675905a3ca7a0650dc9bf55b4fbe5c48e88716f73bbe6a7bf8c2054dc",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "quoted-tsv",
+      "profile": "tsv-v1",
+      "file": "fixtures/byte-vectors/quoted-tsv.expected",
+      "utf8": "\"A\"\t\"B\"\r\n\"a\tb\"\t\"x\"\"y\"\r\n",
+      "hex": "224122092242220d0a2261096222092278222279220d0a",
+      "sha256": "3ee69792d985f751f971750557201df6d9a87cff83307f51532e96cc106da8b5",
+      "execution": "expected_not_executed"
+    }
+  ]
+}

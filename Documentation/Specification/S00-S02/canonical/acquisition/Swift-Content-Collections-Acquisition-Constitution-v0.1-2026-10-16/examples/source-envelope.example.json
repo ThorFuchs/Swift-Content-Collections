@@ -1,0 +1,19 @@
+{
+  "illustrative": true,
+  "sourceID": "articles-csv",
+  "provider": { "id": "filesystem.readonly", "version": "v1" },
+  "requestedLocator": "./articles.csv",
+  "observedRevision": {
+    "kind": "contentDigest",
+    "algorithm": "SHA-256",
+    "value": "<digest-computed-by-future-provider>"
+  },
+  "sourceConsistency": "observedComplete",
+  "contentType": "text/csv",
+  "charset": "UTF-8",
+  "decoder": { "id": "csv.rfc4180-strict", "version": "v1" },
+  "extractor": { "id": "tableRows", "version": "v1" },
+  "completion": "completedAfterEOF",
+  "counts": { "observedBytes": "<actual-future-count>", "observedRecords": "<actual-future-count>" },
+  "authorizationScope": "<redacted-host-authority-ID>"
+}

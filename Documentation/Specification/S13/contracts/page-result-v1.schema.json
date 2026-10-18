@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:swift-content:page-result:v1",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "const": "json-page-v1"
+    },
+    "generationID": {
+      "type": "string",
+      "pattern": "^g1-[0-9a-f]{32}$"
+    },
+    "selectionKind": {
+      "enum": [
+        "records",
+        "view"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "items": {
+      "type": "array",
+      "items": true,
+      "minItems": 0,
+      "maxItems": 10000
+    },
+    "positions": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 18446744073709551615
+      },
+      "minItems": 0,
+      "maxItems": 10000
+    },
+    "continuation": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "complete": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "profile",
+    "generationID",
+    "selectionKind",
+    "name",
+    "items",
+    "positions",
+    "continuation",
+    "complete"
+  ],
+  "additionalProperties": false
+}

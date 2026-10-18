@@ -1,0 +1,2267 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "S13-C001",
+      "requirement": "S13-R001",
+      "group": "authoring",
+      "profile": "S13-v1",
+      "input": {
+        "native": "same definitions/defaults as manifest"
+      },
+      "expected": {
+        "canonicalPlanBytes": "equal"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C002",
+      "requirement": "S13-R001",
+      "group": "authoring",
+      "profile": "S13-v1",
+      "input": {
+        "manifest": "names a Swift source function"
+      },
+      "expected": {
+        "error": "unknownPlanField",
+        "executeCode": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C003",
+      "requirement": "S13-R002",
+      "group": "authoring",
+      "profile": "S13-v1",
+      "input": {
+        "rawObject": "{\"format\":\"a\",\"format\":\"b\"}"
+      },
+      "expected": {
+        "error": "duplicateKey before schema validation"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C004",
+      "requirement": "S13-R002",
+      "group": "authoring",
+      "profile": "S13-v1",
+      "input": {
+        "encoding": "malformed UTF8"
+      },
+      "expected": {
+        "error": "strict parse failure",
+        "replacementDecode": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C005",
+      "requirement": "S13-R003",
+      "group": "authoring",
+      "profile": "S13-v1",
+      "input": {
+        "format": "swift-content-plan-v99"
+      },
+      "expected": {
+        "error": "unsupportedPlanVersion"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C006",
+      "requirement": "S13-R003",
+      "group": "authoring",
+      "profile": "S13-v1",
+      "input": {
+        "input": "YAML text on JSON plan option"
+      },
+      "expected": {
+        "error": "strict parse failure",
+        "autoFallback": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C007",
+      "requirement": "S13-R004",
+      "group": "names",
+      "profile": "S13-v1",
+      "input": {
+        "resourceIDs": [
+          "é",
+          "é"
+        ]
+      },
+      "expected": {
+        "distinct": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C008",
+      "requirement": "S13-R004",
+      "group": "names",
+      "profile": "S13-v1",
+      "input": {
+        "resourceIDs": [
+          "same",
+          "same"
+        ]
+      },
+      "expected": {
+        "error": "duplicatePlanName"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C009",
+      "requirement": "S13-R005",
+      "group": "defaults",
+      "profile": "S13-v1",
+      "input": {
+        "optionalViews": "absent"
+      },
+      "expected": {
+        "loweredViews": []
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C010",
+      "requirement": "S13-R005",
+      "group": "defaults",
+      "profile": "S13-v1",
+      "input": {
+        "decoder": "explicit null on structured source"
+      },
+      "expected": {
+        "meaning": "direct route",
+        "treatedAsAbsent": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C011",
+      "requirement": "S13-R006",
+      "group": "resources",
+      "profile": "S13-v1",
+      "input": {
+        "bytesBase64": "TQ=="
+      },
+      "expected": {
+        "bytesHex": "4d",
+        "canonical": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C012",
+      "requirement": "S13-R006",
+      "group": "resources",
+      "profile": "S13-v1",
+      "input": {
+        "bytesBase64": "TR=="
+      },
+      "expected": {
+        "error": "invalidProfileConfiguration",
+        "reason": "noncanonical unused bits"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C013",
+      "requirement": "S13-R007",
+      "group": "registry",
+      "profile": "S13-v1",
+      "input": {
+        "entry": "known id, changed configuration, old revision"
+      },
+      "expected": {
+        "error": "configuration revision mismatch"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C014",
+      "requirement": "S13-R007",
+      "group": "registry",
+      "profile": "S13-v1",
+      "input": {
+        "entry": "unknown compiled implementation"
+      },
+      "expected": {
+        "error": "invalidProfileConfiguration",
+        "loadDynamicLibrary": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C015",
+      "requirement": "S13-R008",
+      "group": "authority",
+      "profile": "S13-v1",
+      "input": {
+        "manifestGrantName": "arbitrary-root",
+        "hostGrant": null
+      },
+      "expected": {
+        "error": "sourcePermissionDenied",
+        "ambientRead": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C016",
+      "requirement": "S13-R008",
+      "group": "authority",
+      "profile": "S13-v1",
+      "input": {
+        "plan": "no file selection",
+        "cwd": "contains sources"
+      },
+      "expected": {
+        "cwdScan": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C017",
+      "requirement": "S13-R009",
+      "group": "routes",
+      "profile": "S13-v1",
+      "input": {
+        "provider": "memory-json-v1",
+        "decoder": "json-document"
+      },
+      "expected": {
+        "error": "incompatibleAdapterProfile"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C018",
+      "requirement": "S13-R009",
+      "group": "routes",
+      "profile": "S13-v1",
+      "input": {
+        "provider": "memory-bytes-v1",
+        "decoder": null
+      },
+      "expected": {
+        "error": "incompatibleAdapterProfile"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C019",
+      "requirement": "S13-R010",
+      "group": "primitive",
+      "profile": "S13-v1",
+      "input": {
+        "program": "identityDocument",
+        "selectedValues": []
+      },
+      "expected": {
+        "error": "cardinality failure"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C020",
+      "requirement": "S13-R010",
+      "group": "primitive",
+      "profile": "S13-v1",
+      "input": {
+        "program": "collectObjectRecords",
+        "selectedValues": [
+          {},
+          false
+        ]
+      },
+      "expected": {
+        "error": "wrongValueKind",
+        "partialSeal": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C021",
+      "requirement": "S13-R011",
+      "group": "dependency",
+      "profile": "S13-v1",
+      "input": {
+        "program": "registeredTransform",
+        "publicProduct": "absent"
+      },
+      "expected": {
+        "error": "dependencyUnavailable",
+        "admittedPlan": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C022",
+      "requirement": "S13-R011",
+      "group": "dependency",
+      "profile": "S13-v1",
+      "input": {
+        "derivation": "join",
+        "program": "identityDocument"
+      },
+      "expected": {
+        "error": "invalidAuthoredPlan",
+        "privateJoinFallback": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C023",
+      "requirement": "S13-R012",
+      "group": "schema",
+      "profile": "S13-v1",
+      "input": {
+        "rootMode": "document",
+        "value": [
+          1,
+          2
+        ],
+        "schema": "array"
+      },
+      "expected": {
+        "mode": "document",
+        "inventedID": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C024",
+      "requirement": "S13-R012",
+      "group": "schema",
+      "profile": "S13-v1",
+      "input": {
+        "authority": "frozenInferred",
+        "pinLookup": "missing"
+      },
+      "expected": {
+        "error": "missing frozen authority",
+        "bootstrapFallback": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C025",
+      "requirement": "S13-R013",
+      "group": "admission",
+      "profile": "S13-v1",
+      "input": {
+        "command": "plan check",
+        "transformProduct": "absent",
+        "structuralSchema": "valid"
+      },
+      "expected": {
+        "status": "structurallyValidUnadmitted",
+        "planRevision": null
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C026",
+      "requirement": "S13-R013",
+      "group": "admission",
+      "profile": "S13-v1",
+      "input": {
+        "command": "plan admit",
+        "requiredCodec": "unknown"
+      },
+      "expected": {
+        "error": "dependencyUnavailable",
+        "planRevision": null
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C027",
+      "requirement": "S13-R014",
+      "group": "admission",
+      "profile": "S13-v1",
+      "input": {
+        "command": "plan admit",
+        "sources": [
+          "file",
+          "https",
+          "sqlite"
+        ]
+      },
+      "expected": {
+        "sourceOpens": 0,
+        "DNSRequests": 0,
+        "sourceDatabaseOpens": 0
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C028",
+      "requirement": "S13-R014",
+      "group": "admission",
+      "profile": "S13-v1",
+      "input": {
+        "schemaRef": "https://unregistered.test/schema"
+      },
+      "expected": {
+        "networkFetch": false,
+        "error": "unresolved offline schema resource"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C029",
+      "requirement": "S13-R015",
+      "group": "references",
+      "profile": "S13-v1",
+      "input": {
+        "sourceResource": "id of byte resource",
+        "provider": "memory-json-v1"
+      },
+      "expected": {
+        "error": "planReferenceKindMismatch"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C030",
+      "requirement": "S13-R015",
+      "group": "references",
+      "profile": "S13-v1",
+      "input": {
+        "targetProducer": "undeclared target name"
+      },
+      "expected": {
+        "error": "unresolvedPlanReference"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C031",
+      "requirement": "S13-R016",
+      "group": "closure",
+      "profile": "S13-v1",
+      "input": {
+        "declaredUnusedByteResource": "invalid base64"
+      },
+      "expected": {
+        "error": "invalidProfileConfiguration"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C032",
+      "requirement": "S13-R016",
+      "group": "closure",
+      "profile": "S13-v1",
+      "input": {
+        "unreferencedRegistryEntry": "added outside referenced closure"
+      },
+      "expected": {
+        "planRevisionChanges": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C033",
+      "requirement": "S13-R017",
+      "group": "DAG",
+      "profile": "S13-v1",
+      "input": {
+        "targetA": "depends on B",
+        "targetB": "depends on A"
+      },
+      "expected": {
+        "error": "planDependencyCycle"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C034",
+      "requirement": "S13-R017",
+      "group": "DAG",
+      "profile": "S13-v1",
+      "input": {
+        "independentReadyStages": [
+          "z",
+          "a"
+        ],
+        "completionTiming": "variable"
+      },
+      "expected": {
+        "scheduleTiebreak": [
+          "a",
+          "z"
+        ],
+        "semanticInputOrderUnchanged": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C035",
+      "requirement": "S13-R018",
+      "group": "authority",
+      "profile": "S13-v1",
+      "input": {
+        "differentFDs": true,
+        "sameRequiredGrantDescriptor": true
+      },
+      "expected": {
+        "planRevisionMayMatch": true,
+        "executionAuthorityStillRequired": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C036",
+      "requirement": "S13-R018",
+      "group": "authority",
+      "profile": "S13-v1",
+      "input": {
+        "credential": "SECRET",
+        "planPreimage": "requested"
+      },
+      "expected": {
+        "credentialIncluded": false,
+        "reuseAcrossPartitions": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C037",
+      "requirement": "S13-R019",
+      "group": "native-binding",
+      "profile": "S13-v1",
+      "input": {
+        "SQLitePath": "exists",
+        "namespaceLeaseBridge": false
+      },
+      "expected": {
+        "error": "unsupportedNativeBinding",
+        "openAsOrdinaryFile": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C038",
+      "requirement": "S13-R019",
+      "group": "directory",
+      "profile": "S13-v1",
+      "input": {
+        "suffixes": [],
+        "includeAllRegularFiles": false
+      },
+      "expected": {
+        "error": "invalidProfileConfiguration"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C039",
+      "requirement": "S13-R020",
+      "group": "dependencies",
+      "profile": "S13-v1",
+      "input": {
+        "fragmentUses": "publication map",
+        "mapStage": "after fragment"
+      },
+      "expected": {
+        "error": "planDependencyCycle or invalid required order"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C040",
+      "requirement": "S13-R020",
+      "group": "exposure",
+      "profile": "S13-v1",
+      "input": {
+        "request": "native exposure only",
+        "LiquidSystemAPI": "absent"
+      },
+      "expected": {
+        "nativePlanBlockedByLiquid": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C041",
+      "requirement": "S13-R021",
+      "group": "native-code",
+      "profile": "S13-v1",
+      "input": {
+        "factory": "captured native closure",
+        "canonicalCodec": null
+      },
+      "expected": {
+        "error": "planNotSerializable",
+        "durableSeal": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C042",
+      "requirement": "S13-R021",
+      "group": "native-code",
+      "profile": "S13-v1",
+      "input": {
+        "factory": "known registered",
+        "completeConfigurationCodec": "qualified"
+      },
+      "expected": {
+        "eligibleForAdmission": "subject to all other gates"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C043",
+      "requirement": "S13-R022",
+      "group": "admission",
+      "profile": "S13-v1",
+      "input": {
+        "earlierSections": "resolved",
+        "lastSection": "unknown codec"
+      },
+      "expected": {
+        "acceptedPlan": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C044",
+      "requirement": "S13-R022",
+      "group": "admission",
+      "profile": "S13-v1",
+      "input": {
+        "cancellation": "before admitted result issuance"
+      },
+      "expected": {
+        "error": "cancelled",
+        "acceptedPlan": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C045",
+      "requirement": "S13-R023",
+      "group": "canonical",
+      "profile": "S13-v1",
+      "input": {
+        "sections": "one required section missing"
+      },
+      "expected": {
+        "error": "artifactEncodingInvalid"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C046",
+      "requirement": "S13-R023",
+      "group": "canonical",
+      "profile": "S13-v1",
+      "input": {
+        "physicalSectionRows": "SCCT byte-sorted",
+        "logicalRootSections": "fixed 11 order"
+      },
+      "expected": {
+        "reconstruction": "unique fixed logical order"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C047",
+      "requirement": "S13-R024",
+      "group": "canonical",
+      "profile": "S13-v1",
+      "input": {
+        "metadataKeys": [
+          "z",
+          "a"
+        ],
+        "contentObjectKeys": [
+          "z",
+          "a"
+        ]
+      },
+      "expected": {
+        "metadataOrder": [
+          "a",
+          "z"
+        ],
+        "contentOrder": [
+          "z",
+          "a"
+        ]
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C048",
+      "requirement": "S13-R024",
+      "group": "canonical",
+      "profile": "S13-v1",
+      "input": {
+        "sameJSONObjectPairs": true,
+        "differentContentInsertionOrder": true
+      },
+      "expected": {
+        "equalJSONMayHold": true,
+        "planBytesMayDiffer": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C049",
+      "requirement": "S13-R025",
+      "group": "canonical",
+      "profile": "S13-v1",
+      "input": {
+        "numberToken": "0.0100"
+      },
+      "expected": {
+        "SCCVNumberText": "1e-2"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C050",
+      "requirement": "S13-R025",
+      "group": "canonical",
+      "profile": "S13-v1",
+      "input": {
+        "resourceBytesHex": "4d"
+      },
+      "expected": {
+        "byteWrapperEncoding": "base64-rfc4648-padded",
+        "data": "TQ==",
+        "SCCVRawByteTagExists": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C051",
+      "requirement": "S13-R026",
+      "group": "canonical",
+      "profile": "S13-v1",
+      "input": {
+        "sameAuthoredManifest": true,
+        "changedReferencedDefault": true
+      },
+      "expected": {
+        "planRevisionChanges": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C052",
+      "requirement": "S13-R026",
+      "group": "canonical",
+      "profile": "S13-v1",
+      "input": {
+        "sameNativeTypeName": true,
+        "changedImplementationRevision": true
+      },
+      "expected": {
+        "planRevisionChanges": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C053",
+      "requirement": "S13-R027",
+      "group": "canonical",
+      "profile": "S13-v1",
+      "input": {
+        "sameLogicalPlan": true,
+        "newBuildAndGenerationIDs": true
+      },
+      "expected": {
+        "planRevisionChanges": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C054",
+      "requirement": "S13-R027",
+      "group": "canonical",
+      "profile": "S13-v1",
+      "input": {
+        "samePlan": true,
+        "newSourceBytes": true
+      },
+      "expected": {
+        "sourceDependencyChanges": true,
+        "contentReuseFromPlanOnly": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C055",
+      "requirement": "S13-R028",
+      "group": "identity",
+      "profile": "S13-v1",
+      "input": {
+        "hashInput": "pretty printed authored manifest"
+      },
+      "expected": {
+        "validPlanIdentityPreimage": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C056",
+      "requirement": "S13-R028",
+      "group": "identity",
+      "profile": "S13-v1",
+      "input": {
+        "samePayloadBytes": true,
+        "domains": [
+          "scc.plan.v1",
+          "scc.plan-section.v1"
+        ]
+      },
+      "expected": {
+        "interchangeableRevisions": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C057",
+      "requirement": "S13-R029",
+      "group": "storage",
+      "profile": "S13-v1",
+      "input": {
+        "sectionRevision": "valid",
+        "wholePlanRevision": "mismatched"
+      },
+      "expected": {
+        "error": "artifactIntegrityFailure"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C058",
+      "requirement": "S13-R029",
+      "group": "storage",
+      "profile": "S13-v1",
+      "input": {
+        "policySection": "exposure added to four-case enum"
+      },
+      "expected": {
+        "error": "artifactEncodingInvalid",
+        "location": "registrations/corresponding plan section instead"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C059",
+      "requirement": "S13-R030",
+      "group": "versions",
+      "profile": "S13-v1",
+      "input": {
+        "requiredSectionProfile": "unknown"
+      },
+      "expected": {
+        "error": "unsupported required codec"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C060",
+      "requirement": "S13-R030",
+      "group": "versions",
+      "profile": "S13-v1",
+      "input": {
+        "defaultChangedWithoutRevision": true
+      },
+      "expected": {
+        "accepted": false,
+        "silentMigration": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C061",
+      "requirement": "S13-R031",
+      "group": "CLI",
+      "profile": "S13-v1",
+      "input": {
+        "argv": [
+          "prepare",
+          "--plan",
+          "a",
+          "--plan",
+          "b"
+        ]
+      },
+      "expected": {
+        "exit": 2,
+        "sourceOpens": 0
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C062",
+      "requirement": "S13-R031",
+      "group": "CLI",
+      "profile": "S13-v1",
+      "input": {
+        "argv": [
+          "plan",
+          "check",
+          "--plan",
+          "relative.json"
+        ]
+      },
+      "expected": {
+        "exit": 2,
+        "reason": "explicit absolute control path required"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C063",
+      "requirement": "S13-R032",
+      "group": "CLI",
+      "profile": "S13-v1",
+      "input": {
+        "capability": "installed",
+        "nativeQualification": "not executed"
+      },
+      "expected": {
+        "inventoryStatus": "installed-unqualified",
+        "qualifiedClaim": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C064",
+      "requirement": "S13-R032",
+      "group": "CLI",
+      "profile": "S13-v1",
+      "input": {
+        "requestedHostRows": "no bridge installed"
+      },
+      "expected": {
+        "exit": 4,
+        "sourceOpens": 0
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C065",
+      "requirement": "S13-R033",
+      "group": "CLI",
+      "profile": "S13-v1",
+      "input": {
+        "command": "prepare",
+        "candidate": "accepted"
+      },
+      "expected": {
+        "status": "sealedInactive",
+        "activeChanged": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C066",
+      "requirement": "S13-R033",
+      "group": "CLI",
+      "profile": "S13-v1",
+      "input": {
+        "command": "validate",
+        "bootstrap": "successful"
+      },
+      "expected": {
+        "status": "validationCompletedWithoutSeal",
+        "frozenPinChanged": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C067",
+      "requirement": "S13-R034",
+      "group": "activation",
+      "profile": "S13-v1",
+      "input": {
+        "requestID": "same",
+        "requestFields": "changed on retry"
+      },
+      "expected": {
+        "error": "invalidActivationRequest"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C068",
+      "requirement": "S13-R034",
+      "group": "activation",
+      "profile": "S13-v1",
+      "input": {
+        "commit": "ack lost",
+        "retry": "same original request"
+      },
+      "expected": {
+        "status": "resolve original disposition",
+        "reactivateAfterLaterWinner": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C069",
+      "requirement": "S13-R035",
+      "group": "CLI",
+      "profile": "S13-v1",
+      "input": {
+        "operationFile": "cannot sync"
+      },
+      "expected": {
+        "sourceOpens": 0,
+        "storeMutation": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C070",
+      "requirement": "S13-R035",
+      "group": "CLI",
+      "profile": "S13-v1",
+      "input": {
+        "seal": "committed",
+        "finalReport": "EPIPE"
+      },
+      "expected": {
+        "generationLookup": "use persisted operation identity",
+        "sealAborted": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C071",
+      "requirement": "S13-R036",
+      "group": "outcome",
+      "profile": "S13-v1",
+      "input": {
+        "activation": "known committed",
+        "report": "disk full"
+      },
+      "expected": {
+        "exit": 7,
+        "disposition": "committed"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C072",
+      "requirement": "S13-R036",
+      "group": "outcome",
+      "profile": "S13-v1",
+      "input": {
+        "activation": "unknown",
+        "signal": "SIGINT"
+      },
+      "expected": {
+        "exit": 8,
+        "disposition": "unknown",
+        "falseRollback": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C073",
+      "requirement": "S13-R037",
+      "group": "streams",
+      "profile": "S13-v1",
+      "input": {
+        "command": "export csv",
+        "diagnostic": "progress"
+      },
+      "expected": {
+        "stdout": "CSV only",
+        "diagnosticDestination": "stderr"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C074",
+      "requirement": "S13-R037",
+      "group": "redaction",
+      "profile": "S13-v1",
+      "input": {
+        "inputCredential": "SECRET",
+        "error": "authorization failed"
+      },
+      "expected": {
+        "rawCredentialInDiagnostics": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C075",
+      "requirement": "S13-R038",
+      "group": "exits",
+      "profile": "S13-v1",
+      "input": {
+        "result": "schema target invalid"
+      },
+      "expected": {
+        "exit": 5
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C076",
+      "requirement": "S13-R038",
+      "group": "exits",
+      "profile": "S13-v1",
+      "input": {
+        "result": "admission unknown required codec"
+      },
+      "expected": {
+        "exit": 3
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C077",
+      "requirement": "S13-R039",
+      "group": "verify",
+      "profile": "S13-v1",
+      "input": {
+        "selection": "artifact revision only"
+      },
+      "expected": {
+        "claim": "that artifact integrity/profile only",
+        "completeGenerationClaim": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C078",
+      "requirement": "S13-R039",
+      "group": "verify",
+      "profile": "S13-v1",
+      "input": {
+        "command": "verify completeClosure"
+      },
+      "expected": {
+        "newSourceAcquisition": false,
+        "externalTruthClaim": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C079",
+      "requirement": "S13-R040",
+      "group": "authority",
+      "profile": "S13-v1",
+      "input": {
+        "storeAccess": "read",
+        "command": "activate"
+      },
+      "expected": {
+        "exit": 4,
+        "mutation": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C080",
+      "requirement": "S13-R040",
+      "group": "authority",
+      "profile": "S13-v1",
+      "input": {
+        "allowedScopes": [
+          "A"
+        ],
+        "requestScope": "B"
+      },
+      "expected": {
+        "exit": 4,
+        "readOrMutation": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C081",
+      "requirement": "S13-R041",
+      "group": "JSON",
+      "profile": "S13-v1",
+      "input": {
+        "selectedValue": null
+      },
+      "expected": {
+        "outputUTF8": "null\n",
+        "wrapper": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C082",
+      "requirement": "S13-R041",
+      "group": "JSON",
+      "profile": "S13-v1",
+      "input": {
+        "content": {
+          "descriptor": "literal"
+        },
+        "semanticDescriptorExists": true
+      },
+      "expected": {
+        "outputUTF8": "{\"descriptor\":\"literal\"}\n",
+        "metadataInjection": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C083",
+      "requirement": "S13-R042",
+      "group": "JSON",
+      "profile": "S13-v1",
+      "input": {
+        "viewOwners": [
+          "A/7",
+          "B/2",
+          "A/7"
+        ],
+        "duplicates": "preserveOccurrences"
+      },
+      "expected": {
+        "order": [
+          "A/7",
+          "B/2",
+          "A/7"
+        ],
+        "inventedOwningCollection": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C084",
+      "requirement": "S13-R042",
+      "group": "JSON",
+      "profile": "S13-v1",
+      "input": {
+        "fullPopulation": 3,
+        "maximumRows": 2
+      },
+      "expected": {
+        "error": "exportIncompletePopulation",
+        "acceptedPrefix": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C085",
+      "requirement": "S13-R043",
+      "group": "JSON",
+      "profile": "S13-v1",
+      "input": {
+        "numberToken": "9007199254740993"
+      },
+      "expected": {
+        "outputUTF8": "9007199254740993\n",
+        "DoubleConversion": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C086",
+      "requirement": "S13-R043",
+      "group": "JSON",
+      "profile": "S13-v1",
+      "input": {
+        "numberToken": "0.0100"
+      },
+      "expected": {
+        "outputUTF8": "1e-2\n",
+        "sourceLexemeRecovery": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C087",
+      "requirement": "S13-R044",
+      "group": "NDJSON",
+      "profile": "S13-v1",
+      "input": {
+        "records": []
+      },
+      "expected": {
+        "outputUTF8": ""
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C088",
+      "requirement": "S13-R044",
+      "group": "NDJSON",
+      "profile": "S13-v1",
+      "input": {
+        "records": [
+          {
+            "text": "a\nb"
+          }
+        ]
+      },
+      "expected": {
+        "outputUTF8": "{\"text\":\"a\\nb\"}\n"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C089",
+      "requirement": "S13-R045",
+      "group": "pages",
+      "profile": "S13-v1",
+      "input": {
+        "selection": "recordPage",
+        "encoding": "json-records-v1"
+      },
+      "expected": {
+        "error": "invalidProfileConfiguration"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C090",
+      "requirement": "S13-R045",
+      "group": "pages",
+      "profile": "S13-v1",
+      "input": {
+        "pageItems": 2,
+        "positions": [
+          7,
+          8
+        ],
+        "continuation": "nonnull"
+      },
+      "expected": {
+        "profile": "json-page-v1",
+        "complete": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C091",
+      "requirement": "S13-R046",
+      "group": "limits",
+      "profile": "S13-v1",
+      "input": {
+        "writerCalls": 100001,
+        "maximumOperations": 100000
+      },
+      "expected": {
+        "error": "export limit",
+        "ledgerResetPerCall": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C092",
+      "requirement": "S13-R046",
+      "group": "lateFailure",
+      "profile": "S13-v1",
+      "input": {
+        "firstRows": "valid",
+        "lastRow": "corrupt",
+        "outputFile": "not yet published"
+      },
+      "expected": {
+        "acceptedOutput": false,
+        "destinationChanged": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C093",
+      "requirement": "S13-R047",
+      "group": "tabular",
+      "profile": "S13-v1",
+      "input": {
+        "headers": [
+          "é",
+          "é"
+        ],
+        "paths": "explicit"
+      },
+      "expected": {
+        "distinctHeaders": 2
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C094",
+      "requirement": "S13-R047",
+      "group": "tabular",
+      "profile": "S13-v1",
+      "input": {
+        "columns": "infer from first row"
+      },
+      "expected": {
+        "error": "invalidProfileConfiguration"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C095",
+      "requirement": "S13-R048",
+      "group": "tabular",
+      "profile": "S13-v1",
+      "input": {
+        "columnKind": "number",
+        "value": "1.00 string"
+      },
+      "expected": {
+        "error": "exportTypeMismatch"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C096",
+      "requirement": "S13-R048",
+      "group": "tabular",
+      "profile": "S13-v1",
+      "input": {
+        "columnKind": "jsonCell",
+        "value": {
+          "n": "x"
+        }
+      },
+      "expected": {
+        "cellText": "{\"n\":\"x\"}",
+        "canonicalContentChanged": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C097",
+      "requirement": "S13-R049",
+      "group": "tabular",
+      "profile": "S13-v1",
+      "input": {
+        "missingMarker": "\\M",
+        "nullMarker": "\\N",
+        "presentString": "\\M"
+      },
+      "expected": {
+        "error": "tabularSentinelCollision"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C098",
+      "requirement": "S13-R049",
+      "group": "tabular",
+      "profile": "S13-v1",
+      "input": {
+        "missing": "reject",
+        "null": "literal null",
+        "presentEmptyString": ""
+      },
+      "expected": {
+        "emptyCell": "present empty string",
+        "treatedAsMissing": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C099",
+      "requirement": "S13-R050",
+      "group": "CSV",
+      "profile": "S13-v1",
+      "input": {
+        "cells": [
+          "a,b",
+          "x\"y",
+          "line1\nline2"
+        ]
+      },
+      "expected": {
+        "rowUTF8": "\"a,b\",\"x\"\"y\",\"line1\nline2\"\r\n"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C100",
+      "requirement": "S13-R050",
+      "group": "TSV",
+      "profile": "S13-v1",
+      "input": {
+        "cells": [
+          "a\tb",
+          "c"
+        ]
+      },
+      "expected": {
+        "rowUTF8": "\"a\tb\"\t\"c\"\r\n"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C101",
+      "requirement": "S13-R051",
+      "group": "formula",
+      "profile": "S13-v1",
+      "input": {
+        "policy": "rejectRiskyText",
+        "string": " \t=1+1"
+      },
+      "expected": {
+        "error": "tabularFormulaRejected"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C102",
+      "requirement": "S13-R051",
+      "group": "formula",
+      "profile": "S13-v1",
+      "input": {
+        "policy": "rejectRiskyText",
+        "typedNumberToken": "-1"
+      },
+      "expected": {
+        "cellText": "-1",
+        "rejectedByTextRecognizer": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C103",
+      "requirement": "S13-R052",
+      "group": "controls",
+      "profile": "S13-v1",
+      "input": {
+        "cell": "a\u0000b"
+      },
+      "expected": {
+        "error": "tabularControlRejected",
+        "stripNUL": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C104",
+      "requirement": "S13-R052",
+      "group": "lateFailure",
+      "profile": "S13-v1",
+      "input": {
+        "lastCell": "risky formula",
+        "output": "staged file"
+      },
+      "expected": {
+        "error": "tabularFormulaRejected",
+        "publishedPrefix": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C105",
+      "requirement": "S13-R053",
+      "group": "tokenDisplay",
+      "profile": "S13-v1",
+      "input": {
+        "bytesHex": "ff"
+      },
+      "expected": {
+        "base64url": "_w",
+        "padding": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C106",
+      "requirement": "S13-R053",
+      "group": "tokenDisplay",
+      "profile": "S13-v1",
+      "input": {
+        "spelling": "_x"
+      },
+      "expected": {
+        "error": "continuationInvalid",
+        "reason": "nonzero unused bits; spelling is not canonical"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C107",
+      "requirement": "S13-R054",
+      "group": "token",
+      "profile": "S13-v1",
+      "input": {
+        "generation": "G1",
+        "scopeGeneration": "G2"
+      },
+      "expected": {
+        "error": "generationMismatch"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C108",
+      "requirement": "S13-R054",
+      "group": "pageProgress",
+      "profile": "S13-v1",
+      "input": {
+        "items": [],
+        "continuation": "same nonnull token"
+      },
+      "expected": {
+        "error": "invalid nonprogressing page",
+        "accepted": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C109",
+      "requirement": "S13-R055",
+      "group": "stdout",
+      "profile": "S13-v1",
+      "input": {
+        "allBytesPrepared": true,
+        "write": "EPIPE after prefix"
+      },
+      "expected": {
+        "exit": 7,
+        "transportAtomic": false,
+        "successfulExport": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C110",
+      "requirement": "S13-R055",
+      "group": "buffered",
+      "profile": "S13-v1",
+      "input": {
+        "resource": "exceeds resident cap"
+      },
+      "expected": {
+        "error": "limit failure",
+        "automaticUnboundedSpill": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C111",
+      "requirement": "S13-R056",
+      "group": "fileOutput",
+      "profile": "S13-v1",
+      "input": {
+        "destination": "existing symlink"
+      },
+      "expected": {
+        "error": "outputAlreadyExists",
+        "overwrite": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C112",
+      "requirement": "S13-R056",
+      "group": "fileOutput",
+      "profile": "S13-v1",
+      "input": {
+        "noReplacePrimitive": "unsupported"
+      },
+      "expected": {
+        "error": "outputCapabilityUnavailable",
+        "copyFallback": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C113",
+      "requirement": "S13-R057",
+      "group": "fileOutput",
+      "profile": "S13-v1",
+      "input": {
+        "atomicPublish": "succeeded",
+        "directorySync": "failed"
+      },
+      "expected": {
+        "visible": "published",
+        "durability": "uncertain",
+        "claimAbsent": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C114",
+      "requirement": "S13-R057",
+      "group": "fileOutput",
+      "profile": "S13-v1",
+      "input": {
+        "cancel": "before publication"
+      },
+      "expected": {
+        "destinationPublished": false,
+        "ownedTempCleanup": "attempt bounded cleanup"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C115",
+      "requirement": "S13-R058",
+      "group": "result",
+      "profile": "S13-v1",
+      "input": {
+        "command": "plan check",
+        "structure": "valid"
+      },
+      "expected": {
+        "status": "structurallyValidUnadmitted",
+        "planRevision": null
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C116",
+      "requirement": "S13-R058",
+      "group": "result",
+      "profile": "S13-v1",
+      "input": {
+        "command": "prepare",
+        "seal": "complete"
+      },
+      "expected": {
+        "status": "sealedInactive",
+        "claimCurrent": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C117",
+      "requirement": "S13-R059",
+      "group": "packages",
+      "profile": "S13-v1",
+      "input": {
+        "consumer": "Core+Storage exporter"
+      },
+      "expected": {
+        "CompilerDependency": false,
+        "LiquidDependency": false,
+        "rootProducts": 16,
+        "rootTargets": 26
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C118",
+      "requirement": "S13-R059",
+      "group": "construction",
+      "profile": "S13-v1",
+      "input": {
+        "caller": "arbitrary JSON valid=true",
+        "target": "AdmittedContentPlan"
+      },
+      "expected": {
+        "uncheckedPublicConstructor": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C119",
+      "requirement": "S13-R060",
+      "group": "programme",
+      "profile": "S13-v1",
+      "input": {
+        "contracts": "specified",
+        "nativeExecutions": 0
+      },
+      "expected": {
+        "fullRepositoryReady": false,
+        "runtimeQualified": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C120",
+      "requirement": "S13-R060",
+      "group": "sources",
+      "profile": "S13-v1",
+      "input": {
+        "JSONPin": "1a0306d",
+        "oldNativeReceipt": "f975ac1"
+      },
+      "expected": {
+        "automaticQualificationTransfer": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C121",
+      "requirement": "S13-R001",
+      "group": "schemaEnvelope",
+      "profile": "schema-expected-only",
+      "input": {
+        "sampleFile": "fixtures/schema-samples/minimal-plan.json",
+        "schema": "contracts/authored-plan-v1.schema.json"
+      },
+      "expected": {
+        "schemaValid": true,
+        "semanticAdmissionStillRequired": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C122",
+      "requirement": "S13-R009",
+      "group": "schemaEnvelope",
+      "profile": "schema-expected-only",
+      "input": {
+        "sampleFile": "fixtures/schema-samples/markdown-plan.json",
+        "schema": "contracts/authored-plan-v1.schema.json"
+      },
+      "expected": {
+        "schemaValid": true,
+        "semanticAdmissionStillRequired": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C123",
+      "requirement": "S13-R002",
+      "group": "schemaEnvelope",
+      "profile": "schema-expected-only",
+      "input": {
+        "sampleFile": "fixtures/schema-samples/unknown-root-field.json",
+        "schema": "contracts/authored-plan-v1.schema.json"
+      },
+      "expected": {
+        "schemaValid": false,
+        "semanticAdmissionStillRequired": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C124",
+      "requirement": "S13-R003",
+      "group": "schemaEnvelope",
+      "profile": "schema-expected-only",
+      "input": {
+        "sampleFile": "fixtures/schema-samples/unknown-version.json",
+        "schema": "contracts/authored-plan-v1.schema.json"
+      },
+      "expected": {
+        "schemaValid": false,
+        "semanticAdmissionStillRequired": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C125",
+      "requirement": "S13-R012",
+      "group": "schemaEnvelope",
+      "profile": "schema-expected-only",
+      "input": {
+        "sampleFile": "fixtures/schema-samples/guessed-root-mode.json",
+        "schema": "contracts/authored-plan-v1.schema.json"
+      },
+      "expected": {
+        "schemaValid": false,
+        "semanticAdmissionStillRequired": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C126",
+      "requirement": "S13-R009",
+      "group": "schemaEnvelope",
+      "profile": "schema-expected-only",
+      "input": {
+        "sampleFile": "fixtures/schema-samples/unknown-path-segment.json",
+        "schema": "contracts/authored-plan-v1.schema.json"
+      },
+      "expected": {
+        "schemaValid": false,
+        "semanticAdmissionStillRequired": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C127",
+      "requirement": "S13-R015",
+      "group": "schemaEnvelope",
+      "profile": "schema-expected-only",
+      "input": {
+        "sampleFile": "fixtures/schema-samples/semantically-bad-route-envelope.json",
+        "schema": "contracts/authored-plan-v1.schema.json"
+      },
+      "expected": {
+        "schemaValid": true,
+        "semanticAdmissionStillRequired": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C128",
+      "requirement": "S13-R004",
+      "group": "schemaEnvelope",
+      "profile": "schema-expected-only",
+      "input": {
+        "sampleFile": "fixtures/schema-samples/exact-content-keys.json",
+        "schema": "contracts/authored-plan-v1.schema.json"
+      },
+      "expected": {
+        "schemaValid": true,
+        "semanticAdmissionStillRequired": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C129",
+      "requirement": "S13-R040",
+      "group": "schemaEnvelope",
+      "profile": "schema-expected-only",
+      "input": {
+        "sampleFile": "fixtures/schema-samples/read-authority.json",
+        "schema": "contracts/cli-authority-v1.schema.json"
+      },
+      "expected": {
+        "schemaValid": true,
+        "semanticAdmissionStillRequired": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C130",
+      "requirement": "S13-R040",
+      "group": "schemaEnvelope",
+      "profile": "schema-expected-only",
+      "input": {
+        "sampleFile": "fixtures/schema-samples/missing-authority-scopes.json",
+        "schema": "contracts/cli-authority-v1.schema.json"
+      },
+      "expected": {
+        "schemaValid": false,
+        "semanticAdmissionStillRequired": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C131",
+      "requirement": "S13-R047",
+      "group": "schemaEnvelope",
+      "profile": "schema-expected-only",
+      "input": {
+        "sampleFile": "fixtures/schema-samples/export-csv.json",
+        "schema": "contracts/export-request-v1.schema.json"
+      },
+      "expected": {
+        "schemaValid": true,
+        "semanticAdmissionStillRequired": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C132",
+      "requirement": "S13-R045",
+      "group": "schemaEnvelope",
+      "profile": "schema-expected-only",
+      "input": {
+        "sampleFile": "fixtures/schema-samples/export-page.json",
+        "schema": "contracts/export-request-v1.schema.json"
+      },
+      "expected": {
+        "schemaValid": true,
+        "semanticAdmissionStillRequired": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C133",
+      "requirement": "S13-R045",
+      "group": "schemaEnvelope",
+      "profile": "schema-expected-only",
+      "input": {
+        "sampleFile": "fixtures/schema-samples/cross-field-bad-page-export.json",
+        "schema": "contracts/export-request-v1.schema.json"
+      },
+      "expected": {
+        "schemaValid": true,
+        "semanticAdmissionStillRequired": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C134",
+      "requirement": "S13-R047",
+      "group": "schemaEnvelope",
+      "profile": "schema-expected-only",
+      "input": {
+        "sampleFile": "fixtures/schema-samples/extra-path-field.json",
+        "schema": "contracts/export-request-v1.schema.json"
+      },
+      "expected": {
+        "schemaValid": false,
+        "semanticAdmissionStillRequired": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C135",
+      "requirement": "S13-R034",
+      "group": "schemaEnvelope",
+      "profile": "schema-expected-only",
+      "input": {
+        "sampleFile": "fixtures/schema-samples/activation-request.json",
+        "schema": "contracts/activation-request-v1.schema.json"
+      },
+      "expected": {
+        "schemaValid": true,
+        "semanticAdmissionStillRequired": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C136",
+      "requirement": "S13-R034",
+      "group": "schemaEnvelope",
+      "profile": "schema-expected-only",
+      "input": {
+        "sampleFile": "fixtures/schema-samples/force-activation.json",
+        "schema": "contracts/activation-request-v1.schema.json"
+      },
+      "expected": {
+        "schemaValid": false,
+        "semanticAdmissionStillRequired": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C137",
+      "requirement": "S13-R007",
+      "group": "schemaEnvelope",
+      "profile": "schema-expected-only",
+      "input": {
+        "sampleFile": "fixtures/schema-samples/registry-envelope.json",
+        "schema": "contracts/host-registry-v1.schema.json"
+      },
+      "expected": {
+        "schemaValid": true,
+        "semanticAdmissionStillRequired": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C138",
+      "requirement": "S13-R007",
+      "group": "schemaEnvelope",
+      "profile": "schema-expected-only",
+      "input": {
+        "sampleFile": "fixtures/schema-samples/unadmitted-config-envelope.json",
+        "schema": "contracts/host-registry-v1.schema.json"
+      },
+      "expected": {
+        "schemaValid": true,
+        "semanticAdmissionStillRequired": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C139",
+      "requirement": "S13-R039",
+      "group": "schemaEnvelope",
+      "profile": "schema-expected-only",
+      "input": {
+        "sampleFile": "fixtures/schema-samples/inspect-request.json",
+        "schema": "contracts/inspect-request-v1.schema.json"
+      },
+      "expected": {
+        "schemaValid": true,
+        "semanticAdmissionStillRequired": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C140",
+      "requirement": "S13-R039",
+      "group": "schemaEnvelope",
+      "profile": "schema-expected-only",
+      "input": {
+        "sampleFile": "fixtures/schema-samples/verify-request.json",
+        "schema": "contracts/verify-request-v1.schema.json"
+      },
+      "expected": {
+        "schemaValid": true,
+        "semanticAdmissionStillRequired": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C141",
+      "requirement": "S13-R020",
+      "group": "resourceBinding",
+      "profile": "resource-and-query-bindings-v1",
+      "input": {
+        "candidateAlias": "https://ungranted.test/image.png",
+        "ownedCandidate": false
+      },
+      "expected": {
+        "error": "missing resource candidate",
+        "networkFetch": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C142",
+      "requirement": "S13-R020",
+      "group": "resourceBinding",
+      "profile": "resource-and-query-bindings-v1",
+      "input": {
+        "source": "completed",
+        "candidateAlias": "cover",
+        "matches": 2
+      },
+      "expected": {
+        "error": "ambiguous resource alias",
+        "chooseFirst": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C143",
+      "requirement": "S13-R020",
+      "group": "resourceBinding",
+      "profile": "resource-and-query-bindings-v1",
+      "input": {
+        "source": "completed",
+        "candidateAlias": "cover",
+        "matches": 0,
+        "missing": "omit"
+      },
+      "expected": {
+        "binding": "ordinary proven absence",
+        "absenceDependency": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C144",
+      "requirement": "S13-R020",
+      "group": "resourceBinding",
+      "profile": "resource-and-query-bindings-v1",
+      "input": {
+        "candidate": "present",
+        "mediaQualification": "failed",
+        "missing": "omit"
+      },
+      "expected": {
+        "error": "resource qualification failure",
+        "optionalMissingSuppressesFailure": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C145",
+      "requirement": "S13-R019",
+      "group": "queryParameters",
+      "profile": "resource-and-query-bindings-v1",
+      "input": {
+        "bindings": [
+          0.1
+        ]
+      },
+      "expected": {
+        "error": "invalidProfileConfiguration",
+        "implicitDoubleConversion": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C146",
+      "requirement": "S13-R019",
+      "group": "queryParameters",
+      "profile": "resource-and-query-bindings-v1",
+      "input": {
+        "binding": {
+          "kind": "int64",
+          "valueText": "9223372036854775808"
+        }
+      },
+      "expected": {
+        "error": "exact int64 range failure",
+        "sqliteStep": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C147",
+      "requirement": "S13-R019",
+      "group": "queryParameters",
+      "profile": "resource-and-query-bindings-v1",
+      "input": {
+        "binding": {
+          "kind": "text",
+          "value": "a\u0000b"
+        }
+      },
+      "expected": {
+        "UTF8ByteLength": 3,
+        "zeroTerminatedTruncation": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C148",
+      "requirement": "S13-R019",
+      "group": "queryParameters",
+      "profile": "resource-and-query-bindings-v1",
+      "input": {
+        "binding": {
+          "kind": "binary64",
+          "bits": "7ff0000000000000"
+        }
+      },
+      "expected": {
+        "error": "nonfinite parameter rejected",
+        "sqliteStep": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C149",
+      "requirement": "S13-R019",
+      "group": "queryParameters",
+      "profile": "resource-and-query-bindings-v1",
+      "input": {
+        "binding": {
+          "kind": "blob",
+          "base64": "TR=="
+        }
+      },
+      "expected": {
+        "error": "noncanonical base64 bits",
+        "sqliteStep": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S13-C150",
+      "requirement": "S13-R019",
+      "group": "queryParameters",
+      "profile": "resource-and-query-bindings-v1",
+      "input": {
+        "registeredSlots": [
+          null,
+          ":id"
+        ],
+        "actualPreparedSlots": [
+          null
+        ]
+      },
+      "expected": {
+        "error": "query parameter registration mismatch",
+        "sqliteStep": false
+      },
+      "execution": "expected_not_executed"
+    }
+  ]
+}

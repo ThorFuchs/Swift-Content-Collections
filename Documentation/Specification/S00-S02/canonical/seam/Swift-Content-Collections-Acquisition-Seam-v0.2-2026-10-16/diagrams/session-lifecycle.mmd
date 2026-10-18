@@ -1,0 +1,22 @@
+stateDiagram-v2
+  [*] --> Authorized
+  Authorized --> Open
+  Open --> Reading
+  Reading --> Reading: bounded next
+  Reading --> Draining: output selected early
+  Reading --> ProviderEOF: source exhausted
+  Draining --> ProviderEOF: required tail decoded
+  ProviderEOF --> DecoderFinal
+  DecoderFinal --> ExtractorFinal
+  ExtractorFinal --> Complete: checks match
+  Open --> Failed
+  Reading --> Failed
+  Draining --> Failed: late tail
+  ProviderEOF --> Failed: transfer check
+  DecoderFinal --> Failed: extractor check
+  Open --> Cancelled
+  Reading --> Cancelled
+  Draining --> Cancelled
+  Complete --> [*]
+  Failed --> [*]
+  Cancelled --> [*]

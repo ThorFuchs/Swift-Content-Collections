@@ -1,0 +1,210 @@
+{
+  "type": "object",
+  "properties": {
+    "profile": {
+      "const": "scc-operational-v1"
+    },
+    "root": {
+      "type": "string",
+      "enum": [
+        "admit",
+        "build",
+        "read",
+        "hostRequest",
+        "export",
+        "maintenance",
+        "cleanup"
+      ]
+    },
+    "caps": {
+      "type": "object",
+      "properties": {
+        "workUnits": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "numericWorkUnits": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "operations": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "sourceBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "networkIngressBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "httpWireBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "records": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "deliveredBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "artifactBytesWritten": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "controlBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "evidenceBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "diagnosticBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "outputBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "visitedEntries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "sources": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "stages": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "pages": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "reportItems": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "redirects": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "retainedBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "stagingBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "nativeWorkers": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "queuedOperations": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "storeConnections": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "openReadScopes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        },
+        "preparedHandles": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551614
+        }
+      },
+      "required": [
+        "workUnits",
+        "numericWorkUnits",
+        "operations",
+        "sourceBytes",
+        "networkIngressBytes",
+        "httpWireBytes",
+        "records",
+        "deliveredBytes",
+        "artifactBytesWritten",
+        "controlBytes",
+        "evidenceBytes",
+        "diagnosticBytes",
+        "outputBytes",
+        "visitedEntries",
+        "sources",
+        "stages",
+        "pages",
+        "reportItems",
+        "attempts",
+        "redirects",
+        "retainedBytes",
+        "stagingBytes",
+        "nativeWorkers",
+        "queuedOperations",
+        "storeConnections",
+        "openReadScopes",
+        "preparedHandles"
+      ],
+      "additionalProperties": false
+    },
+    "deadlineMilliseconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 300000
+    },
+    "localProfileRevision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "profile",
+    "root",
+    "caps",
+    "deadlineMilliseconds",
+    "localProfileRevision"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:swift-content:effective-operational-policy-v1",
+  "description": "Effective host operation snapshot. Semantic check: no cap/deadline above root/requested/ancestor/native minimum. Exact JSON numbers required; no binary64 transport."
+}

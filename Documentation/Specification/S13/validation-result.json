@@ -1,0 +1,21 @@
+{
+  "result": "passed",
+  "validationKind": "static_packet_integrity_and_reference_checks",
+  "requirements": 60,
+  "plannedQualifications": 60,
+  "expectedBehaviorCases": 150,
+  "schemaSamplesExpectedOnly": 20,
+  "byteVectors": 8,
+  "envelopeAndCanonicalNodeSchemas": 11,
+  "semanticAdmissionRules": 40,
+  "currentGitSourceSnapshots": 13,
+  "cumulativeAPITypes": 228,
+  "newAPITargets": 15,
+  "rootProducts": 16,
+  "rootTargets": 26,
+  "CLICommands": 11,
+  "standardsValidatorExecuted": false,
+  "SwiftOrNativeRuntimeExecuted": false,
+  "newArchitectureRuntimeProofs": 0,
+  "fullRepositoryImplementationReady": false
+}

@@ -1,0 +1,5 @@
+# S15 machine contract map
+
+dependency-candidates-v1.json pins source candidates;declared-version-constraints-v1.json and sibling-reconciliation-v1.json record inspected relationships,not actual resolution. Native/media build files define the selected private profile and finite bounds. platform-lanes,fault-hooks,benchmark-workloads,command-plan and acceptance-gates define required work/evidence scope. Two Draft2020-12 schemas describe check and benchmark observation envelopes; semantic/provenance checks remain required. READY/capability and cumulative/inherited registers prevent missing work from disappearing behind successful formatting.
+
+The controlled observation schemas are closed. An authored target schema in the atlas is ordinary test content and may intentionally allow extra properties,as S05 permits. Invalid source/invalid evidence fixtures are deliberately not examples of successful admission. No JSON report,shape/hash or copied source observation is host authority or self-authenticating runtime evidence.

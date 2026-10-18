@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "inspected_date": "2026-10-18",
+  "baseline": {
+    "file": "evidence/Swift-Content-Collections-S11-Specification-v0.1-2026-10-18.zip",
+    "sha256": "eecaa2a9135857796e17e2067ffeed6ee811c71342cdf3f32838fd299717fb05"
+  },
+  "github": [
+    {"file":"evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Limits/JSONLimits.swift","repository":"ThorFuchs/Swift-JSON","path":"Sources/JSON/Limits/JSONLimits.swift","commit":"0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b","git_blob":"476535779853f29167ab1389b03c283a786f8700","url":"https://github.com/ThorFuchs/Swift-JSON/blob/0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b/Sources/JSON/Limits/JSONLimits.swift","purpose":"Public finite per-call cap configuration for conservative outer budget debits"},
+    {
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/Package.swift",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "Package.swift",
+      "commit": "1c37b11f1487453772aaae9e6be0cfd75ab2af01",
+      "git_blob": "bce5e605e47681976a7d66aeb141898bc3dd6562",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/1c37b11f1487453772aaae9e6be0cfd75ab2af01/Package.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/Sources/Liquid/LiquidValue.swift",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "Sources/Liquid/LiquidValue.swift",
+      "commit": "1c37b11f1487453772aaae9e6be0cfd75ab2af01",
+      "git_blob": "34381f6bffa39b735418e304175e944fa0389b8e",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/1c37b11f1487453772aaae9e6be0cfd75ab2af01/Sources/Liquid/LiquidValue.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/Sources/Liquid/LiquidEngine.swift",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "Sources/Liquid/LiquidEngine.swift",
+      "commit": "1c37b11f1487453772aaae9e6be0cfd75ab2af01",
+      "git_blob": "f4d1ccc3913e8dc78d8da304af1db6487787956a",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/1c37b11f1487453772aaae9e6be0cfd75ab2af01/Sources/Liquid/LiquidEngine.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/Sources/Liquid/LiquidJSON.swift",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "Sources/Liquid/LiquidJSON.swift",
+      "commit": "1c37b11f1487453772aaae9e6be0cfd75ab2af01",
+      "git_blob": "a138b6a77dd6252ea0c431c643c81a032b69bbe3",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/1c37b11f1487453772aaae9e6be0cfd75ab2af01/Sources/Liquid/LiquidJSON.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/Sources/Liquid/LiquidFilter.swift",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "Sources/Liquid/LiquidFilter.swift",
+      "commit": "1c37b11f1487453772aaae9e6be0cfd75ab2af01",
+      "git_blob": "5d4af92b6b34edbdd0a0043c2bb8dd7e694589e3",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/1c37b11f1487453772aaae9e6be0cfd75ab2af01/Sources/Liquid/LiquidFilter.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/README.md",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "README.md",
+      "commit": "1c37b11f1487453772aaae9e6be0cfd75ab2af01",
+      "git_blob": "eb8cf6a70a21cd4b4eab4d0295d6ab33364eceea",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/1c37b11f1487453772aaae9e6be0cfd75ab2af01/README.md",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/Sources/Liquid/LiquidLimits.swift",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "Sources/Liquid/LiquidLimits.swift",
+      "commit": "1c37b11f1487453772aaae9e6be0cfd75ab2af01",
+      "git_blob": "c5c73a68324bec53b7337cffa532f8df4a98e847",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/1c37b11f1487453772aaae9e6be0cfd75ab2af01/Sources/Liquid/LiquidLimits.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/Sources/Liquid/LiquidTemplateInspection.swift",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "Sources/Liquid/LiquidTemplateInspection.swift",
+      "commit": "1c37b11f1487453772aaae9e6be0cfd75ab2af01",
+      "git_blob": "88c3e4ee5f4287c2b032f794a2fbe24dec1258ae",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/1c37b11f1487453772aaae9e6be0cfd75ab2af01/Sources/Liquid/LiquidTemplateInspection.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/Sources/Liquid/LiquidDependencyInspection.swift",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "Sources/Liquid/LiquidDependencyInspection.swift",
+      "commit": "1c37b11f1487453772aaae9e6be0cfd75ab2af01",
+      "git_blob": "fb53572a84eb5cf92b65d9716651f358e86cce50",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/1c37b11f1487453772aaae9e6be0cfd75ab2af01/Sources/Liquid/LiquidDependencyInspection.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/Sources/Liquid/LiquidSyntaxMode.swift",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "Sources/Liquid/LiquidSyntaxMode.swift",
+      "commit": "1c37b11f1487453772aaae9e6be0cfd75ab2af01",
+      "git_blob": "cb834602a7e6087dac172be197b0156ae6f4ef60",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/1c37b11f1487453772aaae9e6be0cfd75ab2af01/Sources/Liquid/LiquidSyntaxMode.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/Sources/Liquid/LiquidError.swift",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "Sources/Liquid/LiquidError.swift",
+      "commit": "1c37b11f1487453772aaae9e6be0cfd75ab2af01",
+      "git_blob": "d0af449267258de9cde43f0f1d1579a5e96736e0",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/1c37b11f1487453772aaae9e6be0cfd75ab2af01/Sources/Liquid/LiquidError.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/Sources/Liquid/Support/HTMLEscape.swift",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "Sources/Liquid/Support/HTMLEscape.swift",
+      "commit": "1c37b11f1487453772aaae9e6be0cfd75ab2af01",
+      "git_blob": "bb6ba256c802bfba4ef8ea765a8538ae778c46b1",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/1c37b11f1487453772aaae9e6be0cfd75ab2af01/Sources/Liquid/Support/HTMLEscape.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/Sources/Liquid/Rendering/Renderer%2BNodeRendering.swift",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "Sources/Liquid/Rendering/Renderer%2BNodeRendering.swift",
+      "commit": "1c37b11f1487453772aaae9e6be0cfd75ab2af01",
+      "git_blob": "d84b380d4d46066462b5d9f66601b18a51bd8f86",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/1c37b11f1487453772aaae9e6be0cfd75ab2af01/Sources/Liquid/Rendering/Renderer%2BNodeRendering.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/Sources/Liquid/LiquidTemplate.swift",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "Sources/Liquid/LiquidTemplate.swift",
+      "commit": "1c37b11f1487453772aaae9e6be0cfd75ab2af01",
+      "git_blob": "0cd759e0f09463eb46151bc906cfd35317ac54f1",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/1c37b11f1487453772aaae9e6be0cfd75ab2af01/Sources/Liquid/LiquidTemplate.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/LICENSE",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "LICENSE",
+      "commit": "1c37b11f1487453772aaae9e6be0cfd75ab2af01",
+      "git_blob": "454a8c5fb58d8ef92a6969ff70ab86db61ec0600",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/1c37b11f1487453772aaae9e6be0cfd75ab2af01/LICENSE",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Package.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Package.swift",
+      "commit": "0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b",
+      "git_blob": "dcdd32cf43ccab1af86d99f4b3297de0bb77c6e6",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b/Package.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Number/JSONNumber.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSON/Number/JSONNumber.swift",
+      "commit": "0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b",
+      "git_blob": "64c5763b6c88f05f2effa0669dbf1af1de90683b",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b/Sources/JSON/Number/JSONNumber.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Number/JSONNumberConversions.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSON/Number/JSONNumberConversions.swift",
+      "commit": "0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b",
+      "git_blob": "46e6a3eceaa34dd48589dd03406e5670f10e5e39",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b/Sources/JSON/Number/JSONNumberConversions.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Reading/JSONReadCursor.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSON/Reading/JSONReadCursor.swift",
+      "commit": "0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b",
+      "git_blob": "b494f2f83a8fa6aa5107ada5c0d6050361bf0f77",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b/Sources/JSON/Reading/JSONReadCursor.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Reading/JSONReadScope.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSON/Reading/JSONReadScope.swift",
+      "commit": "0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b",
+      "git_blob": "68f85583a73b1d30ebfe8b5b7d7bcaa757cda846",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b/Sources/JSON/Reading/JSONReadScope.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Value/JSON.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSON/Value/JSON.swift",
+      "commit": "0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b",
+      "git_blob": "5205ffd74ab63dac889bb557b0f55a6e2bb6245e",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b/Sources/JSON/Value/JSON.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Value/JSONObject.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSON/Value/JSONObject.swift",
+      "commit": "0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b",
+      "git_blob": "818ba93f23f4fa86b5078a426a49db8f47a9843a",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b/Sources/JSON/Value/JSONObject.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Value/JSONKey.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSON/Value/JSONKey.swift",
+      "commit": "0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b",
+      "git_blob": "9cd9dc066a3c52809d04ad136b002b322406a2b9",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b/Sources/JSON/Value/JSONKey.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSONInspection/Documentation.docc/StructuralProjections.md",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSONInspection/Documentation.docc/StructuralProjections.md",
+      "commit": "0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b",
+      "git_blob": "091dc612c6dc1fe69bfe040242d46bfa5c08bfa6",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b/Sources/JSONInspection/Documentation.docc/StructuralProjections.md",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSONInspection/JSONStructuralSnapshot.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSONInspection/JSONStructuralSnapshot.swift",
+      "commit": "0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b",
+      "git_blob": "52ba154d0dc99aeb6ec8a00c9c4e3adcd1e50225",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b/Sources/JSONInspection/JSONStructuralSnapshot.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Documentation/Architecture/StructuralIntelligence/Integration.md",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Documentation/Architecture/StructuralIntelligence/Integration.md",
+      "commit": "0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b",
+      "git_blob": "8b7d9336454233467b0bd0f843f80dd3a1152e30",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b/Documentation/Architecture/StructuralIntelligence/Integration.md",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/LICENSE",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "LICENSE",
+      "commit": "0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b",
+      "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b/LICENSE",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSONInspection/Projections/JSONTreeProjection.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSONInspection/Projections/JSONTreeProjection.swift",
+      "commit": "0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b",
+      "git_blob": "ed207c3583c6c11061f1d0d93ae71119482b253f",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b/Sources/JSONInspection/Projections/JSONTreeProjection.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSONInspection/Projections/JSONSparseTableProjection.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSONInspection/Projections/JSONSparseTableProjection.swift",
+      "commit": "0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b",
+      "git_blob": "2ac127d85f469220629aabc90f0c4108060fcc24",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b/Sources/JSONInspection/Projections/JSONSparseTableProjection.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Limits/JSONCompositionScope.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSON/Limits/JSONCompositionScope.swift",
+      "commit": "0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b",
+      "git_blob": "3ebf9b379a39553fd38188ed06585ae1008bd92a",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b/Sources/JSON/Limits/JSONCompositionScope.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Document/JSONDocument.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSON/Document/JSONDocument.swift",
+      "commit": "0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b",
+      "git_blob": "43d77074d73e48453c0f531d05c98315f48919c5",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/0cb8ca40eb3c3bcf479006c2dcd88672f0a9b83b/Sources/JSON/Document/JSONDocument.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/Sources/Liquid/Syntax/Lexer.swift",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "Sources/Liquid/Syntax/Lexer.swift",
+      "commit": "1c37b11f1487453772aaae9e6be0cfd75ab2af01",
+      "git_blob": "d543a721becedcd855fc603389116e8bbbab6562",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/1c37b11f1487453772aaae9e6be0cfd75ab2af01/Sources/Liquid/Syntax/Lexer.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/Sources/Liquid/Rendering/Renderer%2BExpressions.swift",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "Sources/Liquid/Rendering/Renderer%2BExpressions.swift",
+      "commit": "1c37b11f1487453772aaae9e6be0cfd75ab2af01",
+      "git_blob": "2ccdfa70a9a7fea87aef9541984b3bf3d3944a03",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/1c37b11f1487453772aaae9e6be0cfd75ab2af01/Sources/Liquid/Rendering/Renderer%2BExpressions.swift",
+      "purpose": "S12 current public interface and boundary source inspection; internal implementation files are evidence only"
+    }
+  ]
+}

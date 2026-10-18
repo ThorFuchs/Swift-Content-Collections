@@ -1,0 +1,7 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$defs": {"price": {"type":"number", "exclusiveMinimum":0}},
+  "type":"object",
+  "properties": {"products": {"type":"array", "items":{"type":"object", "properties":{"price":{"$ref":"#/$defs/price"}}, "required":["price"]}}},
+  "required":["products"]
+}

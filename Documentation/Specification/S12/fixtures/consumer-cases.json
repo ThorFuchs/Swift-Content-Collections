@@ -1,0 +1,1576 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "S12-C001",
+      "requirement": "S12-R001",
+      "group": "native",
+      "profile": "native-read",
+      "input": {
+        "open": "active G1",
+        "activate": "G2",
+        "read": "same scope"
+      },
+      "expected": {
+        "generation": "G1",
+        "mixed": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C002",
+      "requirement": "S12-R001",
+      "group": "native",
+      "profile": "native-read",
+      "input": {
+        "explicit": "corrupt G1",
+        "active": "healthy G2"
+      },
+      "expected": {
+        "error": "artifactIntegrityFailure",
+        "fallback": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C003",
+      "requirement": "S12-R002",
+      "group": "native",
+      "profile": "exposure",
+      "input": {
+        "getter": "representation not prepared",
+        "converterAvailable": true
+      },
+      "expected": {
+        "error": "representationUnavailable",
+        "conversionCalls": 0
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C004",
+      "requirement": "S12-R002",
+      "group": "native",
+      "profile": "exposure",
+      "input": {
+        "renderContext": "PreparedContentExposure"
+      },
+      "expected": {
+        "scopeOrSourceCallbacks": 0
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C005",
+      "requirement": "S12-R003",
+      "group": "lifetime",
+      "profile": "native-read",
+      "input": {
+        "prepare": "resident subtree",
+        "then": "scope.close"
+      },
+      "expected": {
+        "getters": "usable",
+        "lease": "retained to final child release"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C006",
+      "requirement": "S12-R003",
+      "group": "lifetime",
+      "profile": "native-read",
+      "input": {
+        "retain": "serialized continuation only"
+      },
+      "expected": {
+        "livePin": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C007",
+      "requirement": "S12-R004",
+      "group": "exposure",
+      "profile": "exposure",
+      "input": {
+        "bindings": [
+          "page",
+          "page"
+        ]
+      },
+      "expected": {
+        "error": "invalidExposurePlan",
+        "overwrites": 0
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C008",
+      "requirement": "S12-R004",
+      "group": "exposure",
+      "profile": "exposure",
+      "input": {
+        "selector": "$.posts[*]"
+      },
+      "expected": {
+        "error": "invalidExposurePlan",
+        "queryEvaluation": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C009",
+      "requirement": "S12-R004",
+      "group": "exposure",
+      "profile": "exposure",
+      "input": {
+        "bindings": [
+          "é",
+          "é"
+        ],
+        "consumer": "native"
+      },
+      "expected": {
+        "exactDistinct": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C010",
+      "requirement": "S12-R005",
+      "group": "exposure",
+      "profile": "exposure",
+      "input": {
+        "selection": "missing",
+        "policy": "required"
+      },
+      "expected": {
+        "error": "exposureSelectionMissing"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C011",
+      "requirement": "S12-R005",
+      "group": "exposure",
+      "profile": "exposure",
+      "input": {
+        "selection": "missing",
+        "policy": "omitIfMissing"
+      },
+      "expected": {
+        "binding": "omitted",
+        "report": "absence"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C012",
+      "requirement": "S12-R005",
+      "group": "exposure",
+      "profile": "exposure",
+      "input": {
+        "selection": "present null",
+        "policy": "omitIfMissing"
+      },
+      "expected": {
+        "binding": "present",
+        "value": null
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C013",
+      "requirement": "S12-R005",
+      "group": "exposure",
+      "profile": "exposure",
+      "input": {
+        "selected": [
+          "",
+          [],
+          {}
+        ]
+      },
+      "expected": {
+        "bindings": "three present values",
+        "coercion": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C014",
+      "requirement": "S12-R006",
+      "group": "paging",
+      "profile": "completeRecords",
+      "input": {
+        "actualRows": 3,
+        "cap": 2
+      },
+      "expected": {
+        "error": "exposureIncompleteMembership",
+        "acceptedPartial": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C015",
+      "requirement": "S12-R006",
+      "group": "paging",
+      "profile": "recordPage",
+      "input": {
+        "actualRows": 3,
+        "pageCount": 2
+      },
+      "expected": {
+        "rows": 2,
+        "isPage": true,
+        "hasMore": true,
+        "extraExposed": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C016",
+      "requirement": "S12-R006",
+      "group": "paging",
+      "profile": "completeRecords",
+      "input": {
+        "actualRows": 0,
+        "cap": 0
+      },
+      "expected": {
+        "rows": [],
+        "complete": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C017",
+      "requirement": "S12-R006",
+      "group": "paging",
+      "profile": "recordPage",
+      "input": {
+        "continuationGeneration": "G1",
+        "scopeGeneration": "G2"
+      },
+      "expected": {
+        "error": "generationMismatch"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C018",
+      "requirement": "S12-R007",
+      "group": "exposure",
+      "profile": "viewPage",
+      "input": {
+        "members": [
+          {
+            "owner": "A/7"
+          },
+          {
+            "owner": "B/2"
+          }
+        ]
+      },
+      "expected": {
+        "order": [
+          "A/7",
+          "B/2"
+        ],
+        "newOwningCollection": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C019",
+      "requirement": "S12-R007",
+      "group": "exposure",
+      "profile": "value",
+      "input": {
+        "selectedObject": {
+          "public": "x",
+          "secret": "y"
+        }
+      },
+      "expected": {
+        "value": {
+          "public": "x",
+          "secret": "y"
+        },
+        "warning": "host must select narrower subtree or authored public target"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C020",
+      "requirement": "S12-R008",
+      "group": "metadata",
+      "profile": "public-descriptor-v1",
+      "input": {
+        "allowed": [
+          "title",
+          "nullable"
+        ],
+        "source": {
+          "title": "Name",
+          "nullable": "undetermined",
+          "sourceQuery": "secret"
+        }
+      },
+      "expected": {
+        "descriptor": {
+          "title": "Name"
+        },
+        "nullableStatus": "undetermined recorded",
+        "sourceQueryExposed": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C021",
+      "requirement": "S12-R008",
+      "group": "metadata",
+      "profile": "none",
+      "input": {
+        "descriptorExists": true
+      },
+      "expected": {
+        "descriptor": "not exposed"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C022",
+      "requirement": "S12-R009",
+      "group": "representation",
+      "profile": "exposure",
+      "input": {
+        "status": "optionalFailure",
+        "exposurePolicy": "omitWhenUnavailable"
+      },
+      "expected": {
+        "payload": "omitted",
+        "recordedStatus": "optionalFailure",
+        "emptySuccess": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C023",
+      "requirement": "S12-R009",
+      "group": "representation",
+      "profile": "exposure",
+      "input": {
+        "name": "unknown",
+        "exposurePolicy": "omitWhenUnavailable"
+      },
+      "expected": {
+        "error": "unknownRepresentation"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C024",
+      "requirement": "S12-R009",
+      "group": "representation",
+      "profile": "exposure",
+      "input": {
+        "status": "qualified",
+        "payload": "corrupt",
+        "exposurePolicy": "omitWhenUnavailable"
+      },
+      "expected": {
+        "error": "artifactIntegrityFailure"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C025",
+      "requirement": "S12-R010",
+      "group": "limits",
+      "profile": "exposure-limits-v1",
+      "input": {
+        "sameSubtreeAliases": 100,
+        "oneSubtreeNodes": 1001,
+        "nodeCap": 100000
+      },
+      "expected": {
+        "error": "exposureLimitExceeded",
+        "aliasDiscount": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C026",
+      "requirement": "S12-R010",
+      "group": "limits",
+      "profile": "exposure-limits-v1",
+      "input": {
+        "storeOperationCount": 20001,
+        "limit": 20000
+      },
+      "expected": {
+        "error": "exposureLimitExceeded"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C027",
+      "requirement": "S12-R010",
+      "group": "limits",
+      "profile": "exposure-limits-v1",
+      "input": {
+        "nextReservation": "UInt64 overflow"
+      },
+      "expected": {
+        "error": "exposureLimitExceeded",
+        "allocationBeforeCheck": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C028",
+      "requirement": "S12-R011",
+      "group": "lifetime",
+      "profile": "exposure",
+      "input": {
+        "cancellation": "after last await before issue"
+      },
+      "expected": {
+        "error": "cancelled",
+        "acceptedResult": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C029",
+      "requirement": "S12-R011",
+      "group": "lifetime",
+      "profile": "exposure",
+      "input": {
+        "binding1": "prepared",
+        "binding2": "late integrity failure"
+      },
+      "expected": {
+        "error": "artifactIntegrityFailure",
+        "acceptedResult": false,
+        "partialLeases": "released when unretained"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C030",
+      "requirement": "S12-R012",
+      "group": "values",
+      "profile": "ordinary-values-v1",
+      "input": {
+        "objectEntries": [
+          [
+            "é",
+            1
+          ],
+          [
+            "é",
+            2
+          ],
+          [
+            "$descriptor",
+            3
+          ],
+          [
+            "descriptor",
+            4
+          ]
+        ]
+      },
+      "expected": {
+        "exactKeyCount": 4,
+        "insertionOrderPreserved": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C031",
+      "requirement": "S12-R012",
+      "group": "values",
+      "profile": "ordinary-values-v1",
+      "input": {
+        "input": "exact JSON subtree",
+        "candidateBridge": "LiquidValue(json:)"
+      },
+      "expected": {
+        "bridge": "forbidden",
+        "route": "direct case mapping"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C032",
+      "requirement": "S12-R012",
+      "group": "values",
+      "profile": "liquid-host-v1",
+      "input": {
+        "rootName": "9title"
+      },
+      "expected": {
+        "error": "invalidExposurePlan"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C033",
+      "requirement": "S12-R012",
+      "group": "values",
+      "profile": "liquid-host-v1",
+      "input": {
+        "rootName": "forloop"
+      },
+      "expected": {
+        "error": "invalidExposurePlan"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C034",
+      "requirement": "S12-R013",
+      "group": "numeric",
+      "profile": "exact-native-v1",
+      "input": {
+        "numberToken": "9007199254740993",
+        "IntBits": 64
+      },
+      "expected": {
+        "case": "integer",
+        "valueText": "9007199254740993",
+        "exact": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C035",
+      "requirement": "S12-R013",
+      "group": "numeric",
+      "profile": "exact-native-v1",
+      "input": {
+        "numberToken": "0.5"
+      },
+      "expected": {
+        "case": "number",
+        "binary64Bits": "3fe0000000000000",
+        "exact": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C036",
+      "requirement": "S12-R013",
+      "group": "numeric",
+      "profile": "exact-native-v1",
+      "input": {
+        "numberToken": "0.1"
+      },
+      "expected": {
+        "error": "numericProjectionUnavailable"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C037",
+      "requirement": "S12-R013",
+      "group": "numeric",
+      "profile": "exact-native-v1",
+      "input": {
+        "numberToken": "18446744073709551616",
+        "IntBits": 64
+      },
+      "expected": {
+        "case": "number",
+        "binary64Bits": "43f0000000000000",
+        "exact": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C038",
+      "requirement": "S12-R013",
+      "group": "numeric",
+      "profile": "exact-native-v1",
+      "input": {
+        "numberToken": "1e9999"
+      },
+      "expected": {
+        "error": "numericProjectionUnavailable"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C039",
+      "requirement": "S12-R013",
+      "group": "numeric",
+      "profile": "exact-native-v1",
+      "input": {
+        "integerConversionError": "resource limit"
+      },
+      "expected": {
+        "error": "propagate typed resource error",
+        "tryDouble": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C040",
+      "requirement": "S12-R014",
+      "group": "numeric",
+      "profile": "decimal-text-v1",
+      "input": {
+        "numberTokens": [
+          "0.1",
+          "0.0100",
+          "1000",
+          "-0"
+        ]
+      },
+      "expected": {
+        "cases": [
+          "string",
+          "string",
+          "string",
+          "string"
+        ],
+        "texts": [
+          "1e-1",
+          "1e-2",
+          "1e3",
+          "0"
+        ]
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C041",
+      "requirement": "S12-R014",
+      "group": "numeric",
+      "profile": "finite-rounded-v1",
+      "input": {
+        "numberToken": "0.1"
+      },
+      "expected": {
+        "case": "number",
+        "binary64Bits": "3fb999999999999a",
+        "fidelity": "roundedPolicy"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C042",
+      "requirement": "S12-R014",
+      "group": "numeric",
+      "profile": "finite-rounded-v1",
+      "input": {
+        "numberToken": "1e9999"
+      },
+      "expected": {
+        "error": "numericProjectionUnavailable"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C043",
+      "requirement": "S12-R014",
+      "group": "numeric",
+      "profile": "finite-rounded-v1",
+      "input": {
+        "numberCaseConversions": 2,
+        "reportCapacity": 1
+      },
+      "expected": {
+        "error": "exposureLimitExceeded",
+        "silentDroppedObservation": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C044",
+      "requirement": "S12-R015",
+      "group": "numeric",
+      "profile": "exact-native-v1",
+      "input": {
+        "initialNumber": "9007199254740993",
+        "laterFilter": "plus"
+      },
+      "expected": {
+        "boundaryExact": true,
+        "downstreamExactDecimalClaim": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C045",
+      "requirement": "S12-R016",
+      "group": "sibling",
+      "profile": "closed-system-v1",
+      "input": {
+        "LiquidPin": "1c37b11"
+      },
+      "expected": {
+        "error": "unsupportedLiquidSystemContract",
+        "ordinaryFallback": false,
+        "storePreparations": 0
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C046",
+      "requirement": "S12-R016",
+      "group": "sibling",
+      "profile": "ordinary-values-v1",
+      "input": {
+        "suppliedSideMetadata": "qualified html representation"
+      },
+      "expected": {
+        "error": "unsupportedLiquidProjection",
+        "magicKeyFlattening": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C047",
+      "requirement": "S12-R017",
+      "group": "structure",
+      "profile": "JSONTreeProjection",
+      "input": {
+        "snapshotOrdinal": 7,
+        "differentSnapshotSameRange": true
+      },
+      "expected": {
+        "durableIdentity": false,
+        "foreignIntegerDetection": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C048",
+      "requirement": "S12-R017",
+      "group": "structure",
+      "profile": "JSONSparseTableProjection",
+      "input": {
+        "array": [
+          {},
+          {},
+          false
+        ],
+        "prefixObjectEvidenceRows": 2
+      },
+      "expected": {
+        "error": "JSONProjectionFailure.nonObjectRow at index 2",
+        "completeTable": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C049",
+      "requirement": "S12-R017",
+      "group": "structure",
+      "profile": "JSONInspection lookup",
+      "input": {
+        "lookups": 3
+      },
+      "expected": {
+        "wholeSourceAdmissions": 3,
+        "sharedBuildRemainder": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C050",
+      "requirement": "S12-R018",
+      "group": "system",
+      "profile": "closed-system-v1",
+      "input": {
+        "upstream": "ordinary enum only",
+        "adapterAttempt": "local Drop callback"
+      },
+      "expected": {
+        "error": "unsupportedLiquidSystemContract",
+        "productionCompletion": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C051",
+      "requirement": "S12-R019",
+      "group": "system",
+      "profile": "future extended profile",
+      "input": {
+        "expression": "article[\"$descriptor\"]",
+        "ordinaryValue": "literal key value"
+      },
+      "expected": {
+        "result": "ordinary literal key value",
+        "systemAccess": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C052",
+      "requirement": "S12-R019",
+      "group": "system",
+      "profile": "future extended profile",
+      "input": {
+        "expression": "article.descriptor"
+      },
+      "expected": {
+        "systemAccess": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C053",
+      "requirement": "S12-R019",
+      "group": "system",
+      "profile": "standard profile",
+      "input": {
+        "expression": "article.title.$htmlText"
+      },
+      "expected": {
+        "result": "rejected by standard syntax",
+        "extensionEnabled": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C054",
+      "requirement": "S12-R019",
+      "group": "system",
+      "profile": "future extended profile",
+      "input": {
+        "expression": "article.$unknown"
+      },
+      "expected": {
+        "result": "unknown system syntax/configuration error"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C055",
+      "requirement": "S12-R020",
+      "group": "system",
+      "profile": "future extended profile",
+      "input": {
+        "operation": "assign f = field"
+      },
+      "expected": {
+        "decoration": "preserved"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C056",
+      "requirement": "S12-R020",
+      "group": "system",
+      "profile": "future extended profile",
+      "input": {
+        "operation": "assign f = field | upcase"
+      },
+      "expected": {
+        "decoration": "lost",
+        "result": "ordinary computed string"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C057",
+      "requirement": "S12-R020",
+      "group": "system",
+      "profile": "future extended profile",
+      "input": {
+        "operation": "capture f; output field; endcapture"
+      },
+      "expected": {
+        "decoration": "lost",
+        "result": "ordinary captured text"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C058",
+      "requirement": "S12-R020",
+      "group": "system",
+      "profile": "future extended profile",
+      "input": {
+        "operation": "render partial with explicit field binding"
+      },
+      "expected": {
+        "decoration": "preserved",
+        "scope": "isolated partial"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C059",
+      "requirement": "S12-R021",
+      "group": "system",
+      "profile": "future extended profile",
+      "input": {
+        "representation": "notRequested",
+        "templateAccess": "$html"
+      },
+      "expected": {
+        "error": "systemRepresentationUnavailable",
+        "conversionCalls": 0,
+        "emptySuccess": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C060",
+      "requirement": "S12-R022",
+      "group": "system",
+      "profile": "future extended profile",
+      "input": {
+        "descriptorAliases": 100001,
+        "cap": 100000
+      },
+      "expected": {
+        "result": "limit failure",
+        "freeAliasAdmission": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C061",
+      "requirement": "S12-R023",
+      "group": "templates",
+      "profile": "trusted-template-host-v1",
+      "input": {
+        "attestedRoot": "revision A",
+        "actualRoot": "revision B"
+      },
+      "expected": {
+        "error": "untrustedTemplateBundle"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C062",
+      "requirement": "S12-R024",
+      "group": "templates",
+      "profile": "current inspection",
+      "input": {
+        "variableRoots": [
+          "page",
+          "local"
+        ],
+        "expectation": "complete field allowlist"
+      },
+      "expected": {
+        "expectationSupported": false,
+        "requires": "explicit exposure plan"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C063",
+      "requirement": "S12-R024",
+      "group": "templates",
+      "profile": "current inspection",
+      "input": {
+        "expectation": "HTML output-site proof"
+      },
+      "expected": {
+        "expectationSupported": false,
+        "requires": "trusted reviewed placement attestation"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C064",
+      "requirement": "S12-R025",
+      "group": "templates",
+      "profile": "trusted-template-host-v1",
+      "input": {
+        "dynamicPartials": true
+      },
+      "expected": {
+        "error": "invalidTemplateBundle"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C065",
+      "requirement": "S12-R025",
+      "group": "templates",
+      "profile": "trusted-template-host-v1",
+      "input": {
+        "missingLiteral": "card"
+      },
+      "expected": {
+        "error": "invalidTemplateBundle"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C066",
+      "requirement": "S12-R025",
+      "group": "templates",
+      "profile": "trusted-template-host-v1",
+      "input": {
+        "cycle": [
+          "a",
+          "b",
+          "a"
+        ]
+      },
+      "expected": {
+        "error": "invalidTemplateBundle"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C067",
+      "requirement": "S12-R025",
+      "group": "templates",
+      "profile": "trusted-template-host-v1",
+      "input": {
+        "customFilter": "fetchContent"
+      },
+      "expected": {
+        "error": "invalidTemplateBundle",
+        "callbackCalls": 0
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C068",
+      "requirement": "S12-R026",
+      "group": "templates",
+      "profile": "ascii-template-bundle-v1",
+      "input": {
+        "keys": [
+          "card",
+          "card.liquid"
+        ]
+      },
+      "expected": {
+        "error": "invalidTemplateBundle",
+        "reason": "suffix collision"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C069",
+      "requirement": "S12-R026",
+      "group": "templates",
+      "profile": "ascii-template-bundle-v1",
+      "input": {
+        "keys": [
+          "é"
+        ]
+      },
+      "expected": {
+        "error": "invalidTemplateBundle",
+        "reason": "non-ASCII restricted profile"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C070",
+      "requirement": "S12-R026",
+      "group": "templates",
+      "profile": "ascii-template-bundle-v1",
+      "input": {
+        "literal": "card",
+        "keys": [
+          "card.liquid"
+        ]
+      },
+      "expected": {
+        "resolvedKey": "card.liquid",
+        "filesystemIO": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C071",
+      "requirement": "S12-R026",
+      "group": "templates",
+      "profile": "ascii-template-bundle-v1",
+      "input": {
+        "literal": "../card"
+      },
+      "expected": {
+        "error": "invalidTemplateBundle"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C072",
+      "requirement": "S12-R027",
+      "group": "output",
+      "profile": "html-text-v1",
+      "input": {
+        "sourceText": "A &amp; B",
+        "placement": "reviewed HTML text node"
+      },
+      "expected": {
+        "qualifiedPayload": "A &amp;amp; B",
+        "emittedPayload": "A &amp;amp; B",
+        "additionalEscape": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C073",
+      "requirement": "S12-R027",
+      "group": "output",
+      "profile": "html-text-v1",
+      "input": {
+        "sourceText": "<b>O'Reilly</b>"
+      },
+      "expected": {
+        "qualifiedPayload": "&lt;b&gt;O&#39;Reilly&lt;/b&gt;",
+        "emittedPayload": "&lt;b&gt;O&#39;Reilly&lt;/b&gt;"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C074",
+      "requirement": "S12-R027",
+      "group": "output",
+      "profile": "fragment-v1",
+      "input": {
+        "qualifiedPayload": "<p>A &amp; B</p>",
+        "placement": "reviewed DIV-flow-compatible element content"
+      },
+      "expected": {
+        "emittedPayload": "<p>A &amp; B</p>"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C075",
+      "requirement": "S12-R028",
+      "group": "output",
+      "profile": "fragment-v1",
+      "input": {
+        "qualifiedPayload": "<p>x</p>",
+        "placement": "HTML attribute"
+      },
+      "expected": {
+        "error": "unsupportedOutputPlacement"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C076",
+      "requirement": "S12-R028",
+      "group": "output",
+      "profile": "html-text-v1",
+      "input": {
+        "placement": "JavaScript string"
+      },
+      "expected": {
+        "error": "unsupportedOutputPlacement"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C077",
+      "requirement": "S12-R028",
+      "group": "output",
+      "profile": "closed-system-v1",
+      "input": {
+        "templateTrust": "untrusted user source"
+      },
+      "expected": {
+        "error": "untrustedTemplateBundle"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C078",
+      "requirement": "S12-R029",
+      "group": "render",
+      "profile": "trusted-template-host-v1",
+      "input": {
+        "referenceTime": null
+      },
+      "expected": {
+        "error": "invalidTemplateBundle",
+        "ambientClock": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C079",
+      "requirement": "S12-R029",
+      "group": "render",
+      "profile": "buffered-render",
+      "input": {
+        "render": "late limit failure",
+        "alreadyRenderedPrefix": "hello"
+      },
+      "expected": {
+        "bodySentBeforeCompletion": false,
+        "successfulResponse": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C080",
+      "requirement": "S12-R030",
+      "group": "render",
+      "profile": "response-cache",
+      "input": {
+        "sameGeneration": true,
+        "changed": "publicationMapRevision"
+      },
+      "expected": {
+        "cacheHit": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C081",
+      "requirement": "S12-R030",
+      "group": "render",
+      "profile": "response-cache",
+      "input": {
+        "sameTemplateName": true,
+        "changed": "resolved partial source revision"
+      },
+      "expected": {
+        "cacheHit": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C082",
+      "requirement": "S12-R031",
+      "group": "resources",
+      "profile": "resource-route-v1",
+      "input": {
+        "sameRawDigest": true,
+        "sameMedia": false,
+        "sameRoute": true
+      },
+      "expected": {
+        "error": "publicationCollision"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C083",
+      "requirement": "S12-R031",
+      "group": "resources",
+      "profile": "resource-route-v1",
+      "input": {
+        "sameRawDigest": true,
+        "sameDeliveryDescriptor": true,
+        "logicalResources": [
+          "A",
+          "B"
+        ]
+      },
+      "expected": {
+        "mayShareRoute": true,
+        "logicalResourcesRemainDistinct": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C084",
+      "requirement": "S12-R031",
+      "group": "resources",
+      "profile": "resource-route-v1",
+      "input": {
+        "requestHostHeader": "attacker.example",
+        "publicationOrigin": "https://example.test"
+      },
+      "expected": {
+        "base": "https://example.test",
+        "requestHostIgnored": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C085",
+      "requirement": "S12-R032",
+      "group": "resources",
+      "profile": "publication-map-v1",
+      "input": {
+        "candidateGeneration": "allocated G1",
+        "resources": "admitted",
+        "fragmentState": "not yet qualified"
+      },
+      "expected": {
+        "order": [
+          "plan map",
+          "qualify fragment with map revision",
+          "seal map and representation",
+          "verify/load sealed map"
+        ],
+        "circularDependency": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C086",
+      "requirement": "S12-R033",
+      "group": "resources",
+      "profile": "resource-route-v1",
+      "input": {
+        "filename": "image.png",
+        "declaredMedia": "image/png",
+        "qualifiedByteReceipt": false
+      },
+      "expected": {
+        "error": "unsupportedPublicationMedia",
+        "inlineImage": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C087",
+      "requirement": "S12-R033",
+      "group": "resources",
+      "profile": "resource-route-v1",
+      "input": {
+        "media": "image/svg+xml"
+      },
+      "expected": {
+        "error": "unsupportedPublicationMedia"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C088",
+      "requirement": "S12-R033",
+      "group": "resources",
+      "profile": "resource-route-v1",
+      "input": {
+        "media": "application/octet-stream",
+        "policy": "explicit attachment"
+      },
+      "expected": {
+        "Content-Disposition": "attachment; filename=\"download.bin\"",
+        "imgAliasAllowed": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C089",
+      "requirement": "S12-R034",
+      "group": "resources",
+      "profile": "buffered-resource-v1",
+      "input": {
+        "method": "HEAD",
+        "resource": "verified length 23"
+      },
+      "expected": {
+        "Content-Length": "23",
+        "bodyBytes": 0,
+        "authorizationAndIntegrityRequired": true
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C090",
+      "requirement": "S12-R034",
+      "group": "resources",
+      "profile": "buffered-resource-v1",
+      "input": {
+        "method": "GET",
+        "bytes": "corrupt"
+      },
+      "expected": {
+        "successfulHeadersSent": false,
+        "error": "artifactIntegrityFailure"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C091",
+      "requirement": "S12-R034",
+      "group": "resources",
+      "profile": "buffered-resource-v1",
+      "input": {
+        "route": "valid digest",
+        "authorized": false
+      },
+      "expected": {
+        "result": "authorization failure",
+        "digestIsAuthorization": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C092",
+      "requirement": "S12-R035",
+      "group": "lifetime",
+      "profile": "publication-retention",
+      "input": {
+        "htmlDelivered": true,
+        "requestLeaseReleased": true,
+        "futureAssetRequests": true
+      },
+      "expected": {
+        "requires": "protected retained generation publication record",
+        "shortPinSufficient": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C093",
+      "requirement": "S12-R035",
+      "group": "lifetime",
+      "profile": "resource-delivery",
+      "input": {
+        "scope": "closed",
+        "response": "still delivering prepared bytes"
+      },
+      "expected": {
+        "lease": "retained through response completion/cancel"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C094",
+      "requirement": "S12-R036",
+      "group": "resources",
+      "profile": "buffered-resource-v1",
+      "input": {
+        "routeGeneration": "retired G1",
+        "active": "G2"
+      },
+      "expected": {
+        "error": "publicationUnavailable",
+        "fallbackToG2": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C095",
+      "requirement": "S12-R036",
+      "group": "resources",
+      "profile": "buffered-resource-v1",
+      "input": {
+        "request": "Range bytes=0-1"
+      },
+      "expected": {
+        "permittedResponse": "full verified 200",
+        "improvised206": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C096",
+      "requirement": "S12-R036",
+      "group": "resources",
+      "profile": "buffered-resource-v1",
+      "input": {
+        "profile": "terminal-verification stream"
+      },
+      "expected": {
+        "initialBufferedProfileCompatible": false,
+        "requires": "separate opt-in delivery contract"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C097",
+      "requirement": "S12-R037",
+      "group": "sibling",
+      "profile": "Vapor host",
+      "input": {
+        "source": "expected remote 404",
+        "localCheckpoint": "exists elsewhere"
+      },
+      "expected": {
+        "currentPublicAPIQualified": false,
+        "gate": "HOST-VAPOR"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C098",
+      "requirement": "S12-R038",
+      "group": "packages",
+      "profile": "root-package",
+      "input": {
+        "consumerProducts": [
+          "ContentCollectionsCore",
+          "ContentCollectionsStorage"
+        ]
+      },
+      "expected": {
+        "mandatoryLiquidDependency": false,
+        "mandatoryVaporDependency": false,
+        "rootProducts": 16,
+        "rootTargets": 26
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C099",
+      "requirement": "S12-R039",
+      "group": "construction",
+      "profile": "accepted exposure",
+      "input": {
+        "attempt": "arbitrary string initialized as qualified html"
+      },
+      "expected": {
+        "accepted": false,
+        "requires": "restricted Compiler/Storage qualified gateway"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C100",
+      "requirement": "S12-R040",
+      "group": "sources",
+      "profile": "pin-refresh",
+      "input": {
+        "newJSONMain": "0cb8ca4",
+        "priorJSONQualificationPin": "f975ac1"
+      },
+      "expected": {
+        "automaticRequalification": false,
+        "requires": "new external consumers"
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C101",
+      "requirement": "S12-R041",
+      "group": "errors",
+      "profile": "ordinary-values-v1",
+      "input": {
+        "conversionError": "CancellationError"
+      },
+      "expected": {
+        "result": "cancellation propagates",
+        "missingOrNull": false
+      },
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S12-C102",
+      "requirement": "S12-R042",
+      "group": "programme",
+      "profile": "full-scope",
+      "input": {
+        "LiquidSystemAPI": "absent",
+        "JSONTransformProduct": "absent",
+        "VaporAPI": "unavailable"
+      },
+      "expected": {
+        "fullRepositoryImplementationReady": false,
+        "scaffoldPretendsBuildable": false
+      },
+      "execution": "expected_not_executed"
+    }
+  ]
+}

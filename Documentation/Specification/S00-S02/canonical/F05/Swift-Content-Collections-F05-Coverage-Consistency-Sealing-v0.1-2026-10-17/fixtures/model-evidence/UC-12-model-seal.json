@@ -1,0 +1,38 @@
+{
+  "case": "UC-12",
+  "generationModelID": "c3dd09c3b5fc65c8b71c2a69bed3d80385b0d0333abd4ffa93b7844364c22430",
+  "modelManifest": {
+    "branchIDs": [
+      "emptyMembers"
+    ],
+    "build": "UC-12",
+    "fingerprint": "plan-v1",
+    "plan": "UC-12-illustrative",
+    "policy": "GenerationPolicy(require_coordinated_snapshot=False, coordinator_witness=None, coordinator_witness_verified=False, require_all_target_assets=True, allow_weak_bootstrap=True, require_freshness_attestation=False)",
+    "provenanceProof": "aaacfcf256b437bdd8ac1557025ae7426c10ffcf5cd08c14f94b735e93abd3a0",
+    "qualificationProof": "9f8a8862f29cc0e4db44a1ecd87bcb4aa709e7f40a27b66873b34a3d2438dfbe",
+    "schemaMap": {
+      "emptyMembers": "f3fc35e5677d44a970d2e17ba0f82a27dd0653fd72647219a00415ee8a4f1a7b"
+    },
+    "schemaOrigins": {
+      "emptyMembers": "bootstrap"
+    },
+    "sourceIDs": [
+      "example-source"
+    ],
+    "sourceScopes": {
+      "example-source": {
+        "coverage": "selected",
+        "revisionEvidenceFingerprint": null,
+        "selectionFingerprint": "404fe28ebd1b96d09d0b37f78806c8b82bcb1604c4423c7722a1b52d90e9b5ea",
+        "verifiedUnits": 1
+      }
+    },
+    "targetRoots": {
+      "emptyMembers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "version": 1
+  },
+  "targetFixture": "fixtures/e2e/UC-12-target.json",
+  "warning": "SYNTHETIC SOURCE RECEIPT and MODEL seal; not evidence of real source acquisition or Swift implementation"
+}

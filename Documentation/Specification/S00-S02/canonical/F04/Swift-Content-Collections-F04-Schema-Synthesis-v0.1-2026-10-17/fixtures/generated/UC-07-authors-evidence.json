@@ -1,0 +1,82 @@
+{
+  "constraints": "conservative structural assertions",
+  "gaps": [],
+  "noIndependentSemanticValidation": true,
+  "nodeObservations": 3,
+  "nodes": [
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "fields": {
+        "id": {
+          "absent": 0,
+          "observedNull": false,
+          "present": 1
+        },
+        "name": {
+          "absent": 0,
+          "observedNull": false,
+          "present": 1
+        }
+      },
+      "objectCount": 1,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "kind": "arrayItems"
+        }
+      ],
+      "pointer": "/*",
+      "types": [
+        "object"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "objectCount": 0,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "id",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/*/id",
+      "types": [
+        "string"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "objectCount": 0,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "name",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/*/name",
+      "types": [
+        "string"
+      ]
+    }
+  ],
+  "observationsComplete": true,
+  "policy": "structural-v1",
+  "propertyNamesObserved": 2,
+  "recordCount": 1,
+  "rootMode": "records",
+  "strategy": "inferred-bootstrap"
+}

@@ -1,0 +1,10 @@
+{
+  "format": "swift-content-capability-evidence-v1",
+  "profile": "scc-json-accounting-source-inspection-v1",
+  "revision": "2222222222222222222222222222222222222222222222222222222222222222",
+  "level": "sourceInspected",
+  "target": "source-inspection-only-no-target-runtime-claim",
+  "buildRevision": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+  "pinSetDigest": "3333333333333333333333333333333333333333333333333333333333333333",
+  "checkEvidenceDigest": null
+}

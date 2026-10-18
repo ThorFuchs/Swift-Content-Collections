@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "unrestrictedFullRepositoryReady": false,
+  "conditionalS16ScaffoldCanProceed": true,
+  "gates": [
+    {
+      "id": "READY-01",
+      "state": "specified",
+      "basis": "15 CAP owners and concrete S16 implementation/check tasks mapped"
+    },
+    {
+      "id": "READY-02",
+      "state": "specified",
+      "basis": "unchanged inherited packet/rules and explicit first-cause/other precedence refinements"
+    },
+    {
+      "id": "READY-03",
+      "state": "specified",
+      "basis": "239 public API rows retained;16 products/27 targets with private media delta"
+    },
+    {
+      "id": "READY-04",
+      "state": "conditional",
+      "basis": "all available contracts specified;actual S04 public program codec remains required upstream gate"
+    },
+    {
+      "id": "READY-05",
+      "state": "conditional",
+      "basis": "exact root candidates;actual resolver/qualification pending;Liquid/Vapor/S04 gates isolated"
+    },
+    {
+      "id": "READY-06",
+      "state": "specified_execution_pending",
+      "basis": "S09 physical store/native protocol and S15 fault/build profiles fixed"
+    },
+    {
+      "id": "READY-07",
+      "state": "specified_execution_pending",
+      "basis": "all13 original atlas target bytes retained;new explicit source/evidence/counterexample fixtures and projection crosswalks"
+    },
+    {
+      "id": "READY-08",
+      "state": "specified_execution_pending",
+      "basis": "Swift6.4/Apple floors,native/portable lanes,finite budgets and benchmark method explicit"
+    },
+    {
+      "id": "READY-09",
+      "state": "specified_with_native_qualification_gates",
+      "basis": "codec/build/profile directions selected;unsupported native bounds cannot be hidden as success"
+    },
+    {
+      "id": "READY-10",
+      "state": "pending_S16",
+      "basis": "actual repository tree/AGENTS/CI/kickoff/waves/return materialization still next"
+    }
+  ],
+  "requiredBlockers": [
+    "actual public JSONTransform/S04",
+    "actual rich Liquid system surface and coordinated Vapor migration",
+    "actual native/media/authority/output/platform/runtime qualification",
+    "actual resolved/native locks and toolchain/build evidence",
+    "S16 scaffold materialization"
+  ]
+}

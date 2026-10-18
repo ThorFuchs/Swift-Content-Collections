@@ -1,0 +1,15 @@
+stateDiagram-v2
+  [*] --> Planned
+  Planned --> Acquiring
+  Acquiring --> Materializing: scope receipts provisional
+  Materializing --> Qualifying
+  Qualifying --> Prepared
+  Prepared --> Sealed: global acceptance gate success
+  Sealed --> Active: storage CAS commit
+  Active --> Superseded: later activation
+  Acquiring --> Aborted: failure/cancel
+  Materializing --> Aborted: failure/cancel
+  Qualifying --> Aborted: failure/cancel
+  Prepared --> Aborted: failure/cancel
+  Sealed --> Unactivated: stale predecessor / expiry
+  Superseded --> Retired: no live readers and retention elapsed

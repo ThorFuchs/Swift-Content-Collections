@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "inherited_rule": "BASE-D02",
+      "retained_source_line": "| D02 | Content Collections owns meaningful compilation | Acquisition plan, normalize, map, join, validate, derive, seal | C, G |",
+      "disposition": "retained; S13 concrete authoring, admitted bytes, CLI authority/dispositions and exact output; no duplicate evaluator or renderer dependency"
+    },
+    {
+      "inherited_rule": "BASE-D03",
+      "retained_source_line": "| D03 | Swift-JSON remains exact carrier/algorithm foundation | No duplicate parser, numeric semantics, schema engine | C, D |",
+      "disposition": "retained; S13 concrete authoring, admitted bytes, CLI authority/dispositions and exact output; no duplicate evaluator or renderer dependency"
+    },
+    {
+      "inherited_rule": "BASE-D05",
+      "retained_source_line": "| D05 | Every collection has a compiled schema | Authored optional; compiled validation never optional | E |",
+      "disposition": "retained; S13 concrete authoring, admitted bytes, CLI authority/dispositions and exact output; no duplicate evaluator or renderer dependency"
+    },
+    {
+      "inherited_rule": "BASE-D06",
+      "retained_source_line": "| D06 | Generated schema does not silently evolve | Freeze inference; explicit version/migration | E |",
+      "disposition": "retained; S13 concrete authoring, admitted bytes, CLI authority/dispositions and exact output; no duplicate evaluator or renderer dependency"
+    },
+    {
+      "inherited_rule": "BASE-D13",
+      "retained_source_line": "| D13 | Host binds finite environment | Explicit `site`, `page`, `content`; no ambient Request/credentials | I |",
+      "disposition": "retained; S13 concrete authoring, admitted bytes, CLI authority/dispositions and exact output; no duplicate evaluator or renderer dependency"
+    },
+    {
+      "inherited_rule": "BASE-D14",
+      "retained_source_line": "| D14 | Liquid cannot load/query/transform collection sources | No content-acquisition or JSONPath extensions in templates | H, I |",
+      "disposition": "retained; S13 concrete authoring, admitted bytes, CLI authority/dispositions and exact output; no duplicate evaluator or renderer dependency"
+    },
+    {
+      "inherited_rule": "BASE-D20",
+      "retained_source_line": "| D20 | Liquid/Vapor/CLI/output adapters are optional | Core does not import a rendering engine or network stack | C, I, J |",
+      "disposition": "retained; S13 concrete authoring, admitted bytes, CLI authority/dispositions and exact output; no duplicate evaluator or renderer dependency"
+    },
+    {
+      "inherited_rule": "AC-004",
+      "retained_source_line": "**AC-004 — No renderer-initiated work.** Liquid, its `.$` system-property access, renderer filters and presentation hosts MUST NOT initiate new acquisition, decoding, schema inference, or required content transformations. All required representations are prepared before publication.",
+      "disposition": "retained; S13 concrete authoring, admitted bytes, CLI authority/dispositions and exact output; no duplicate evaluator or renderer dependency"
+    },
+    {
+      "inherited_rule": "AC-005",
+      "retained_source_line": "**AC-005 — Repository authority.** General JSON-to-JSON parsing, patching, navigation and query/transformation semantics belong to **Swift-JSON**. Swift Content Collections MUST NOT duplicate its exact number engine, general query VM or Draft 2020-12 validation implementation. The proposed public `JSONTransform` product is a dependency once qualified; no CLI-private symbols are dependency interfaces.",
+      "disposition": "retained; S13 concrete authoring, admitted bytes, CLI authority/dispositions and exact output; no duplicate evaluator or renderer dependency"
+    },
+    {
+      "inherited_rule": "AC-050",
+      "retained_source_line": "**AC-050 — JSON bridge is a boundary.** Canonical Content Entry JSON export excludes noncanonical descriptors/representation artifacts unless explicitly requested by a separate format. After any value-changing JSON transformation, importing into Content Collections creates a new candidate requiring schema and semantic requalification.",
+      "disposition": "retained; S13 concrete authoring, admitted bytes, CLI authority/dispositions and exact output; no duplicate evaluator or renderer dependency"
+    },
+    {
+      "inherited_rule": "AC-061",
+      "retained_source_line": "**AC-061 — Distinct budget domains.** Limits SHOULD cover source bytes, compressed/uncompressed bytes, records, depth, parser work, string/number lengths, schema hint volume, concurrent sessions, HTTP redirects/pages, retained memory accounting, diagnostics and output artifacts. Logical reservation does not claim a hard RSS or remote CPU bound.",
+      "disposition": "retained; S13 concrete authoring, admitted bytes, CLI authority/dispositions and exact output; no duplicate evaluator or renderer dependency"
+    },
+    {
+      "inherited_rule": "AC-074",
+      "retained_source_line": "**AC-074 — Preserve schema/rich-content boundaries.** `contentMediaType` and `contentEncoding` annotations alone do not validate Base64, HTML or payload validity; Content Schema-qualified conversion and sanitizer policies are separate from acquisition. `.$html` later retrieves a prepared representation, never performs one.",
+      "disposition": "retained; S13 concrete authoring, admitted bytes, CLI authority/dispositions and exact output; no duplicate evaluator or renderer dependency"
+    },
+    {
+      "inherited_rule": "AC-075",
+      "retained_source_line": "**AC-075 — Separation from Liquid.** A `ContentCollectionsLiquid` adapter MAY later expose sealed fields, `.$descriptor` and prepared `.$plain`/`.$html` using Swift-Liquid's closed System Values & Views. The acquisition layer MUST NOT import or depend on Swift-Liquid or Vapor.",
+      "disposition": "retained; S13 concrete authoring, admitted bytes, CLI authority/dispositions and exact output; no duplicate evaluator or renderer dependency"
+    },
+    {
+      "inherited_rule": "AC-076",
+      "retained_source_line": "**AC-076 — Modular but not fragmented.** One Swift-Content-Collections repository MAY provide independent SwiftPM products (semantic core, compiler, formats, source providers and optional Liquid adapter). Multiple products do not imply multiple JSON semantics or repositories.",
+      "disposition": "retained; S13 concrete authoring, admitted bytes, CLI authority/dispositions and exact output; no duplicate evaluator or renderer dependency"
+    },
+    {
+      "inherited_rule": "SCC-F03-018",
+      "retained_source_line": "18. **SCC-F03-018 — Representation policy ownership.** Prepared titles/bodies/HTML are explicit versioned inputs or outputs with correct stage order. Publisher-specific routing/template execution remains outside Content Collections.",
+      "disposition": "retained; S13 concrete authoring, admitted bytes, CLI authority/dispositions and exact output; no duplicate evaluator or renderer dependency"
+    },
+    {
+      "inherited_rule": "SCC-F05-022",
+      "retained_source_line": "**SCC-F05-022 — Immutable artifact closure.** A seal MUST cite available immutable target roots, schema resources, indexes, representations, descriptors and assets whose encoding and digest verification are qualified.",
+      "disposition": "retained; S13 concrete authoring, admitted bytes, CLI authority/dispositions and exact output; no duplicate evaluator or renderer dependency"
+    }
+  ]
+}

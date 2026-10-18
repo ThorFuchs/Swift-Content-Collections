@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-18",
+  "scope_capabilities": 15,
+  "full_repository_implementation_ready": false,
+  "chapters": [
+    {
+      "id": "S00",
+      "status": "specified_for_this_milestone"
+    },
+    {
+      "id": "S01",
+      "status": "specified_for_this_milestone"
+    },
+    {
+      "id": "S02",
+      "status": "specified_for_this_milestone"
+    },
+    {
+      "id": "S03",
+      "status": "pending_detailed_specification"
+    },
+    {
+      "id": "S04",
+      "status": "pending_detailed_specification"
+    },
+    {
+      "id": "S05",
+      "status": "pending_detailed_specification"
+    },
+    {
+      "id": "S06",
+      "status": "pending_detailed_specification"
+    },
+    {
+      "id": "S07",
+      "status": "pending_detailed_specification"
+    },
+    {
+      "id": "S08",
+      "status": "pending_detailed_specification"
+    },
+    {
+      "id": "S09",
+      "status": "pending_detailed_specification"
+    },
+    {
+      "id": "S10",
+      "status": "pending_detailed_specification"
+    },
+    {
+      "id": "S11",
+      "status": "pending_detailed_specification"
+    },
+    {
+      "id": "S12",
+      "status": "pending_detailed_specification"
+    },
+    {
+      "id": "S13",
+      "status": "pending_detailed_specification"
+    },
+    {
+      "id": "S14",
+      "status": "pending_detailed_specification"
+    },
+    {
+      "id": "S15",
+      "status": "pending_detailed_specification"
+    },
+    {
+      "id": "S16",
+      "status": "pending_detailed_specification"
+    }
+  ],
+  "milestone_limits": {
+    "S00": "reconciled logical baseline; full source preservation",
+    "S01": "semantic read contracts; remaining facet/physical details assigned",
+    "S02": "topology/ownership; actual backend/pins assigned S10/S11/S15"
+  },
+  "dependency_gates": {
+    "JSONTransform": "pending public sibling contract",
+    "LiquidSystemValues": "actual public contract before integration",
+    "ArtifactEncoding": "S08 pending",
+    "FormatAndHTTPBackends": "S10/S11 pending"
+  },
+  "next_tranche": [
+    "S03",
+    "S05",
+    "S07 dependency-independent contracts"
+  ],
+  "new_runtime_proofs": 0
+}

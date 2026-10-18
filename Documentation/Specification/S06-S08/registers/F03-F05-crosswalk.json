@@ -1,0 +1,549 @@
+{
+  "schema_version": 1,
+  "baseline_inherited_rules": 218,
+  "crosswalk": [
+    {
+      "source_rule": "SCC-F03-001",
+      "family": "F03",
+      "baseline_source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S06-DEPENDENCIES-AND-APIS.md"
+      ],
+      "remaining_detail": "S04 actual transform integration",
+      "note": "Content boundary retained; actual transform/inheritance/join lowering assigned to S04"
+    },
+    {
+      "source_rule": "SCC-F03-002",
+      "family": "F03",
+      "baseline_source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S06-DEPENDENCIES-AND-APIS.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Refined here with inherited detailed obligation retained"
+    },
+    {
+      "source_rule": "SCC-F03-003",
+      "family": "F03",
+      "baseline_source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S06-VIEWS.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Refined here with inherited detailed obligation retained"
+    },
+    {
+      "source_rule": "SCC-F03-004",
+      "family": "F03",
+      "baseline_source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S06-DEPENDENCIES-AND-APIS.md"
+      ],
+      "remaining_detail": "S04 actual transform integration",
+      "note": "Content boundary retained; actual transform/inheritance/join lowering assigned to S04"
+    },
+    {
+      "source_rule": "SCC-F03-005",
+      "family": "F03",
+      "baseline_source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S06-DEPENDENCIES-AND-APIS.md"
+      ],
+      "remaining_detail": "S04 actual transform integration",
+      "note": "Content boundary retained; actual transform/inheritance/join lowering assigned to S04"
+    },
+    {
+      "source_rule": "SCC-F03-006",
+      "family": "F03",
+      "baseline_source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S06-DEPENDENCIES-AND-APIS.md"
+      ],
+      "remaining_detail": "S04 actual transform integration",
+      "note": "Content boundary retained; actual transform/inheritance/join lowering assigned to S04"
+    },
+    {
+      "source_rule": "SCC-F03-007",
+      "family": "F03",
+      "baseline_source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S06-VIEWS.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Refined here with inherited detailed obligation retained"
+    },
+    {
+      "source_rule": "SCC-F03-008",
+      "family": "F03",
+      "baseline_source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S06-VIEWS.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Refined here with inherited detailed obligation retained"
+    },
+    {
+      "source_rule": "SCC-F03-009",
+      "family": "F03",
+      "baseline_source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S06-VIEWS.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Refined here with inherited detailed obligation retained"
+    },
+    {
+      "source_rule": "SCC-F03-010",
+      "family": "F03",
+      "baseline_source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S06-DEPENDENCIES-AND-APIS.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Refined here with inherited detailed obligation retained"
+    },
+    {
+      "source_rule": "SCC-F03-011",
+      "family": "F03",
+      "baseline_source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S06-DEPENDENCIES-AND-APIS.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Refined here with inherited detailed obligation retained"
+    },
+    {
+      "source_rule": "SCC-F03-012",
+      "family": "F03",
+      "baseline_source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S06-DEPENDENCIES-AND-APIS.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Refined here with inherited detailed obligation retained"
+    },
+    {
+      "source_rule": "SCC-F03-013",
+      "family": "F03",
+      "baseline_source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S06-DEPENDENCIES-AND-APIS.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Refined here with inherited detailed obligation retained"
+    },
+    {
+      "source_rule": "SCC-F03-014",
+      "family": "F03",
+      "baseline_source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S06-VIEWS.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Refined here with inherited detailed obligation retained"
+    },
+    {
+      "source_rule": "SCC-F03-015",
+      "family": "F03",
+      "baseline_source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S06-DEPENDENCIES-AND-APIS.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Refined here with inherited detailed obligation retained"
+    },
+    {
+      "source_rule": "SCC-F03-016",
+      "family": "F03",
+      "baseline_source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-CANDIDATE-AND-SEAL.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Refined here with inherited detailed obligation retained"
+    },
+    {
+      "source_rule": "SCC-F03-017",
+      "family": "F03",
+      "baseline_source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-CANDIDATE-AND-SEAL.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Refined here with inherited detailed obligation retained"
+    },
+    {
+      "source_rule": "SCC-F03-018",
+      "family": "F03",
+      "baseline_source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S06-VIEWS.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Refined here with inherited detailed obligation retained"
+    },
+    {
+      "source_rule": "SCC-F05-001",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-CANDIDATE-AND-SEAL.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-002",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-CANDIDATE-AND-SEAL.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-003",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-CANDIDATE-AND-SEAL.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-004",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-CANDIDATE-AND-SEAL.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-005",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-CANDIDATE-AND-SEAL.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-006",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-CANDIDATE-AND-SEAL.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-007",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-CANDIDATE-AND-SEAL.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-008",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-CANDIDATE-AND-SEAL.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-009",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-CANDIDATE-AND-SEAL.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-010",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-CANDIDATE-AND-SEAL.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-011",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-CANDIDATE-AND-SEAL.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-012",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-CANDIDATE-AND-SEAL.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-013",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-CANDIDATE-AND-SEAL.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-014",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-CANDIDATE-AND-SEAL.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-015",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-CANDIDATE-AND-SEAL.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-016",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-CANDIDATE-AND-SEAL.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-017",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-ACTIVATION.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-018",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-ACTIVATION.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-019",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-CANDIDATE-AND-SEAL.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-020",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-CANDIDATE-AND-SEAL.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-021",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-CANDIDATE-AND-SEAL.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-022",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-MANIFEST.md",
+        "specification/S08-ENCODING-AND-IDENTITY.md"
+      ],
+      "remaining_detail": "S09 physical persistence/qualification",
+      "note": "Logical contract retained/refined; physical storage/platform proof remains S09/implementation"
+    },
+    {
+      "source_rule": "SCC-F05-023",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-ACTIVATION.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-024",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-ACTIVATION.md"
+      ],
+      "remaining_detail": "S09 physical persistence/qualification",
+      "note": "Logical contract retained/refined; physical storage/platform proof remains S09/implementation"
+    },
+    {
+      "source_rule": "SCC-F05-025",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-ACTIVATION.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-026",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-READERS-RECOVERY-AND-APIS.md"
+      ],
+      "remaining_detail": "S09 physical persistence/qualification",
+      "note": "Logical contract retained/refined; physical storage/platform proof remains S09/implementation"
+    },
+    {
+      "source_rule": "SCC-F05-027",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-ACTIVATION.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-028",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-READERS-RECOVERY-AND-APIS.md"
+      ],
+      "remaining_detail": "S09 physical persistence/qualification",
+      "note": "Logical contract retained/refined; physical storage/platform proof remains S09/implementation"
+    },
+    {
+      "source_rule": "SCC-F05-029",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-READERS-RECOVERY-AND-APIS.md"
+      ],
+      "remaining_detail": "S09 physical persistence/qualification",
+      "note": "Logical contract retained/refined; physical storage/platform proof remains S09/implementation"
+    },
+    {
+      "source_rule": "SCC-F05-030",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-ACTIVATION.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-031",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-MANIFEST.md",
+        "specification/S08-ENCODING-AND-IDENTITY.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-032",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-MANIFEST.md",
+        "specification/S08-ENCODING-AND-IDENTITY.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-033",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-ACTIVATION.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-034",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-CANDIDATE-AND-SEAL.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-035",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-CANDIDATE-AND-SEAL.md"
+      ],
+      "remaining_detail": "implementation qualification",
+      "note": "Retained with existing S03/S05/S07 detail and this S08 gate"
+    },
+    {
+      "source_rule": "SCC-F05-036",
+      "family": "F05",
+      "baseline_source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "current_documents": [
+        "specification/S08-READERS-RECOVERY-AND-APIS.md"
+      ],
+      "remaining_detail": "S09 physical persistence/qualification",
+      "note": "Logical contract retained/refined; physical storage/platform proof remains S09/implementation"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "profile": "scc-expected-accounting-vectors-v1",
+  "execution": "expected_not_executed_in_Swift",
+  "vectors": [
+    {
+      "id": "B01",
+      "action": "admitAllowance",
+      "spent": 60,
+      "pending": 20,
+      "cap": 100,
+      "requested": 20,
+      "expected": {
+        "accepted": true,
+        "spent": 60,
+        "pending": 40
+      }
+    },
+    {
+      "id": "B02",
+      "action": "admitAllowance",
+      "spent": 60,
+      "pending": 20,
+      "cap": 100,
+      "requested": 21,
+      "expected": {
+        "accepted": false,
+        "spent": 60,
+        "pending": 20
+      }
+    },
+    {
+      "id": "B03",
+      "action": "settleMeasured",
+      "spent": 10,
+      "pending": 40,
+      "allowance": 40,
+      "actual": 13,
+      "expected": {
+        "spent": 23,
+        "pending": 0,
+        "unusedEscrow": 27
+      }
+    },
+    {
+      "id": "B04",
+      "action": "consumeUnreported",
+      "spent": 10,
+      "pending": 40,
+      "allowance": 40,
+      "expected": {
+        "spent": 50,
+        "pending": 0
+      }
+    },
+    {
+      "id": "B05",
+      "action": "JSONAggregate",
+      "workUnits": 100,
+      "numericWorkUnits": 30,
+      "evaluationWorkUnits": 40,
+      "expectedOuterWork": 100
+    },
+    {
+      "id": "B06",
+      "action": "JSONStreamDelta",
+      "previousTotalWork": 100,
+      "totalWork": 140,
+      "workUnits": 20,
+      "expectedOuterWork": 40
+    },
+    {
+      "id": "B07",
+      "action": "legacyNumericAttempts",
+      "attempts": 2,
+      "perCallWork": 4096,
+      "perCallNumeric": 4096,
+      "expectedOuterWork": 16384
+    },
+    {
+      "id": "B08",
+      "action": "sameRegionTwoHandles",
+      "regionBytes": 1024,
+      "handles": 2,
+      "expectedLiveBytes": 1024,
+      "afterOneRelease": 1024,
+      "afterLastRelease": 0
+    }
+  ]
+}

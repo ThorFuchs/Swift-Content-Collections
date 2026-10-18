@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "status": "expected_behaviors_not_executed",
+  "cases": [
+    {
+      "id": "C-byte-tree-empty",
+      "trigger": "zero raw bytes",
+      "expected": "one_empty_leaf"
+    },
+    {
+      "id": "C-byte-tree-boundary",
+      "trigger": "65536 raw bytes",
+      "expected": "one_full_leaf"
+    },
+    {
+      "id": "C-byte-tree-plus-one",
+      "trigger": "65537 raw bytes",
+      "expected": "two_leaves_one_branch"
+    },
+    {
+      "id": "C-byte-tree-gap",
+      "trigger": "child range skips byte",
+      "expected": "physicalObjectInvalid"
+    },
+    {
+      "id": "C-byte-tree-short-nonfinal",
+      "trigger": "first leaf short before another",
+      "expected": "physicalObjectInvalid"
+    },
+    {
+      "id": "C-byte-tree-hash",
+      "trigger": "frame digest differs",
+      "expected": "artifactIntegrityFailure"
+    },
+    {
+      "id": "C-byte-tree-raw-pair",
+      "trigger": "tree and declared whole raw digest disagree",
+      "expected": "reject_finalization"
+    },
+    {
+      "id": "C-byte-tree-overflow",
+      "trigger": "offset plus length overflows U64",
+      "expected": "physicalObjectInvalid"
+    }
+  ]
+}

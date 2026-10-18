@@ -1,0 +1,27 @@
+{
+  "profile": "resource-and-query-bindings-v1",
+  "resourceBinding": "exact source ID + candidate alias + qualifier/limits revisions + reject/omit ordinary-absence policy",
+  "resourceSourceContract": "registered source pipeline declares owned source-resource candidate channel; every required provider/decoder-or-direct/extractor envelope closes before resource admission; alias selects one exact candidate or proven ordinary absence",
+  "resourceIdentity": "logical resource binding id, actual admitted revision/media/integrity; no byte digest as permission; multiple candidate match rejects",
+  "resourceAlias": "never a URL/path fetch request; a source profile lacking required owned resource candidates fails incompatibleAdapterProfile at admission",
+  "publicationReferences": "publication.resourceBindings resolve this typed binding namespace, not inline plan resource snapshots; only qualified accepted resources enter candidate map",
+  "semanticResourceAssociations": "explicit typed selector/role/name/binding; no canonical JSON injection; missing/rejection/error rules preserve S07/S12",
+  "nativeCLIAvailability": "native candidate/byte/namespace bridge and inline-media qualification remain actual capability gates; no automatic image read from Markdown links",
+  "queryParametersProfile": "swift-content-query-parameters-v1",
+  "queryParametersSchema": "query-parameters-v1.schema.json",
+  "parameterOrder": "1-based SQLite bind slot order, array index+1; exact prepared bind_parameter_count and bind_parameter_name must match registered parameterNames",
+  "parameterKinds": {
+    "null": "sqlite NULL",
+    "int64": "public exact JSONNumber.integer(as:Int64.self), no rounded fallback",
+    "text": "strict UTF8, explicit byte length including NUL",
+    "blob": "strict canonical padded standard base64, finite expansion",
+    "binary64": "16 lowercase IEEE754 bits, must be finite; caller explicitly selected floating representation; no JSON decimal coercion"
+  },
+  "parameterRules": [
+    "no implicit bool binding; author explicit int64 0/1 when intended",
+    "slot count <=128 and cell expansion <=S11 cell limits",
+    "unknown kind, type mismatch or nonfinite bits reject before stepping",
+    "bound value changes included in ordinary parameter resource plan preimage, secrets are unsupported in serialized parameter resources; a separately qualified native bridge is required and is not implied by this CLI profile",
+    "manifest cannot register arbitrary SQL; query resolves explicit trusted registry and defensiveProfile descriptor"
+  ]
+}

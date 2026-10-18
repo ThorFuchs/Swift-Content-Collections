@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "states": [
+    "opening",
+    "ready",
+    "reading",
+    "exhausted",
+    "finishing",
+    "finished",
+    "failed",
+    "aborting",
+    "aborted"
+  ],
+  "transitions": [
+    {
+      "from": "opening",
+      "event": "open_ok",
+      "to": "ready",
+      "result": "header"
+    },
+    {
+      "from": "opening",
+      "event": "open_error",
+      "to": "failed",
+      "result": "error"
+    },
+    {
+      "from": "ready",
+      "event": "next",
+      "to": "reading",
+      "result": "exclusive"
+    },
+    {
+      "from": "reading",
+      "event": "record",
+      "to": "ready",
+      "result": "record"
+    },
+    {
+      "from": "reading",
+      "event": "complete_scope",
+      "to": "exhausted",
+      "result": "nil"
+    },
+    {
+      "from": "exhausted",
+      "event": "next",
+      "to": "exhausted",
+      "result": "nil"
+    },
+    {
+      "from": "exhausted",
+      "event": "finish",
+      "to": "finishing",
+      "result": "exclusive"
+    },
+    {
+      "from": "finishing",
+      "event": "reports_valid",
+      "to": "finished",
+      "result": "envelope"
+    },
+    {
+      "from": "finishing",
+      "event": "reports_invalid",
+      "to": "failed",
+      "result": "error"
+    },
+    {
+      "from": "ready",
+      "event": "finish",
+      "to": "ready",
+      "result": "sourceNotExhausted"
+    },
+    {
+      "from": "reading",
+      "event": "next_or_finish",
+      "to": "reading",
+      "result": "concurrentSourceOperation"
+    },
+    {
+      "from": "finishing",
+      "event": "next_or_finish",
+      "to": "finishing",
+      "result": "concurrentSourceOperation"
+    },
+    {
+      "from": "finished",
+      "event": "next_or_finish",
+      "to": "finished",
+      "result": "sourceSessionFinished"
+    },
+    {
+      "from": "failed",
+      "event": "next_or_finish",
+      "to": "failed",
+      "result": "retained_primary"
+    },
+    {
+      "from": "aborted",
+      "event": "next_or_finish",
+      "to": "aborted",
+      "result": "sourceSessionAborted"
+    },
+    {
+      "from": "opening",
+      "event": "abort_or_cancel",
+      "to": "aborting",
+      "result": "invalidate_token_and_cancel"
+    },
+    {
+      "from": "ready",
+      "event": "abort_or_cancel",
+      "to": "aborting",
+      "result": "invalidate_token_and_cancel"
+    },
+    {
+      "from": "reading",
+      "event": "abort_or_cancel",
+      "to": "aborting",
+      "result": "invalidate_token_and_cancel"
+    },
+    {
+      "from": "exhausted",
+      "event": "abort_or_cancel",
+      "to": "aborting",
+      "result": "invalidate_token_and_cancel"
+    },
+    {
+      "from": "finishing",
+      "event": "abort_or_cancel",
+      "to": "aborting",
+      "result": "invalidate_token_and_cancel"
+    },
+    {
+      "from": "reading",
+      "event": "stage_error",
+      "to": "failed",
+      "result": "latch_primary_and_cleanup"
+    },
+    {
+      "from": "ready",
+      "event": "stage_error",
+      "to": "failed",
+      "result": "latch_primary_and_cleanup"
+    },
+    {
+      "from": "aborting",
+      "event": "cleanup_done",
+      "to": "aborted",
+      "result": "cleanup_report"
+    },
+    {
+      "from": "finished",
+      "event": "abort",
+      "to": "finished",
+      "result": "cached_cleanup_report"
+    },
+    {
+      "from": "failed",
+      "event": "abort",
+      "to": "failed",
+      "result": "cached_cleanup_report"
+    },
+    {
+      "from": "aborted",
+      "event": "abort",
+      "to": "aborted",
+      "result": "cached_cleanup_report"
+    }
+  ],
+  "finish_gate": [
+    "provider_exhausted_finalized",
+    "decoder_or_direct_complete",
+    "extractor_complete",
+    "coverage_satisfied",
+    "consistency_satisfied",
+    "no_latched_failure_or_cancel"
+  ]
+}

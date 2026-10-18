@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "states": [
+    "planned",
+    "running",
+    "closing",
+    "prepared",
+    "sealing",
+    "sealed",
+    "failed",
+    "cancelled"
+  ],
+  "transitions": [
+    {
+      "from": "planned",
+      "event": "start",
+      "to": "running"
+    },
+    {
+      "from": "running",
+      "event": "close_inputs",
+      "to": "closing"
+    },
+    {
+      "from": "closing",
+      "event": "all_required_stages_settled",
+      "to": "prepared"
+    },
+    {
+      "from": "prepared",
+      "event": "seal",
+      "to": "sealing"
+    },
+    {
+      "from": "sealing",
+      "event": "gate_and_availability_pass",
+      "to": "sealed"
+    },
+    {
+      "from": "planned",
+      "event": "failure",
+      "to": "failed"
+    },
+    {
+      "from": "planned",
+      "event": "cancel_before_seal_issue",
+      "to": "cancelled"
+    },
+    {
+      "from": "running",
+      "event": "failure",
+      "to": "failed"
+    },
+    {
+      "from": "running",
+      "event": "cancel_before_seal_issue",
+      "to": "cancelled"
+    },
+    {
+      "from": "closing",
+      "event": "failure",
+      "to": "failed"
+    },
+    {
+      "from": "closing",
+      "event": "cancel_before_seal_issue",
+      "to": "cancelled"
+    },
+    {
+      "from": "prepared",
+      "event": "failure",
+      "to": "failed"
+    },
+    {
+      "from": "prepared",
+      "event": "cancel_before_seal_issue",
+      "to": "cancelled"
+    },
+    {
+      "from": "sealing",
+      "event": "failure",
+      "to": "failed"
+    },
+    {
+      "from": "sealing",
+      "event": "cancel_before_seal_issue",
+      "to": "cancelled"
+    }
+  ],
+  "sealed_is_immutable": true,
+  "activation_is_separate": true,
+  "active_selection_fields": [
+    "storeID",
+    "scopeID",
+    "selectionEpoch",
+    "generationID",
+    "authorityRevision"
+  ]
+}

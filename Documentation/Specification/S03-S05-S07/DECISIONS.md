@@ -1,0 +1,24 @@
+# Decisions and baseline reconciliation
+
+The S00–S02 architecture and its 218 inherited rules continue to apply. These decisions turn earlier conceptual shapes into implementation targets. A source rule describing observable semantics takes precedence over an old exploratory signature. No new runtime proof was run for this milestone.
+
+| ID | Decision | Reason and consequence |
+|---|---|---|
+| D-S03-01 | Public ContentSourceSession is an actor with explicit in-flight exclusion. | It fits runtime registries and gives one uniform surface. Actor isolation alone does not prevent reentrant next/finish; busy and cancellation transitions are mandatory. An internal move-only implementation remains an optimization. |
+| D-S03-02 | Public source records carry exact JSON plus separate source facts, bodies and resource candidates. | Earlier source-structure variants remain narrow adapter internals. Unsupported native cells must be explicitly mapped or rejected before this handoff; no universal recursive DataValue is introduced. |
+| D-S03-03 | Providers/decoders/extractors return reports; the acquisition coordinator issues completion evidence. | An adapter-supplied success flag is not source-completion authority. Native extension code remains trusted host code. |
+| D-S03-04 | Pure synchronous budget/lease interfaces live in Core; the mutable job ledger is owned by the coordinator above Core. | This refines the S02 ownership table without adding a product or dependency. It prevents separately reset per-record limits from pretending to be cumulative job limits. |
+| D-S03-05 | Decoder and extractor pumps use typed associated events, bounded progress and explicit EOF/drain. | The earlier feed-to-array sketch was illustrative. Registrations erase a compatible typed pipeline internally; no universal public syntax tree or unbounded output array is required. |
+| D-S05-01 | V1 semantic declarations use a separately versioned ContentSemanticPlan. | Standard JSON Schema remains unchanged. Earlier x-content sketches are not an executable extension vocabulary. The Content loader rejects an inline x-content request in its supported schema profile and directs the author to the sidecar; a future vocabulary requires a new qualified profile. |
+| D-S05-02 | Effective title/description use complete successful-branch annotations, with explicit conflict resolution. | The pinned public JSONValidationResult and JSONEvaluationAnnotation provide a real integration surface. Raw node inspection is not an effective-schema resolver. Missing dynamic identity or applicability evidence must produce a capability error or explicit undetermined constraint knowledge. |
+| D-S05-03 | structural-v1 is the default inference profile; observed-required-v1 is an explicit alternative. | First-run synthesis describes all admitted materialized content. It does not invent business intent, default values, closedness or semantic formats. |
+| D-S05-04 | Frozen schema authority begins with successful activation. | A failed candidate cannot freeze a schema for later runs. Content, authority pins and active selection must co-commit under S08/S09. |
+| D-S07-01 | Conversion proposes output; qualification admits it; the compiler issues the accepted representation. | Data cannot assert trust. A registered native qualifier is trusted code, and its revision is part of identity. |
+| D-S07-02 | html-text-v1 has a fixed escape algorithm; fragment-v1 has a strict parsed-tree acceptance policy. | Fragment qualification requires a qualified parser/serializer backend. It must fail unavailable until that backend is selected and tested, rather than treating Markdown output or a regex as qualified HTML. |
+| D-S07-03 | Default resource preparation is bounded and fully resident. | An eventual verified streaming resource API may be added in S09 with its own integrity semantics. It cannot silently weaken the current complete-preparation guarantee. |
+
+## Deliberately open
+
+These are integration tasks, not permission requests or reasons to postpone independent specification: JSONTransform's actual public syntax; format and HTML parser backends/pins/licences; HTTP transport and redirect policy; physical descriptor/representation encoding; transaction/recovery details; Liquid SystemValue projection; named CLI/manifest syntax; finite numeric defaults and platform qualification.
+
+The prior seam annex recommended proving a generic move-only reader before freezing transport syntax. This milestone instead selects the ordinary actor facade and leaves its narrow Swift concurrency qualification to implementation, following the user's instruction to defer proofs within the high-confidence corridor. Observable single-owner and terminal semantics remain unchanged. A failed qualification must reopen this decision explicitly, not weaken those semantics.

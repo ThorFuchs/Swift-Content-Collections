@@ -1,0 +1,183 @@
+{
+  "profile": "inherited-defaults-snapshot-v1",
+  "sources": "unchanged S10/S11/S12 values; a revisioned S14 unification must preserve or explicitly amend them",
+  "defaults": {
+    "formats": {
+      "all": {
+        "source_bytes": 67108864,
+        "records": 100000,
+        "depth": 128,
+        "scalar_utf8_bytes": 1048576,
+        "diagnostic_utf8_bytes": 65536,
+        "retained_events": 1,
+        "hard_wall_time_guarantee": false,
+        "hard_RSS_guarantee": false
+      },
+      "json": {
+        "one_value_accounted_bytes": 8388608,
+        "number_token_bytes": 4096,
+        "input_chunk_bytes": 65536
+      },
+      "tabular": {
+        "columns": 1024,
+        "field_bytes": 1048576,
+        "row_bytes": 4194304,
+        "input_chunk_bytes": 65536
+      },
+      "native_document": {
+        "input_bytes": 1048576,
+        "output_bytes": 8388608,
+        "nodes_or_callbacks": 100000,
+        "depth": 128,
+        "feed_chunk_bytes": 65536
+      },
+      "xml": {
+        "source_bytes": 16777216,
+        "projection_bytes": 8388608,
+        "attributes_per_element": 256,
+        "namespace_declarations_per_element": 256,
+        "nodes_or_callbacks": 100000,
+        "depth": 128,
+        "feed_chunk_bytes": 65536
+      },
+      "representation": {
+        "input_bytes": 1048576,
+        "output_bytes": 8388608,
+        "tree_nodes": 100000,
+        "attributes_per_element": 16,
+        "depth": 128,
+        "parse_passes": 2
+      },
+      "policy": "inclusive ceilings, min with positive host/source/job limits; cumulative job accounting additional; no native hard RSS/time promise",
+      "URL": {
+        "input_utf8_bytes": 8192
+      },
+      "temporal": {
+        "input_scalars": 64
+      }
+    },
+    "providers": {
+      "schema_version": 1,
+      "semantics": "positive finite inclusive ceilings, min with host/S03/S10 job/source/stage limits; parent totals never reset per child/retry",
+      "common": {
+        "chunk_bytes": 65536,
+        "total_source_bytes": 67108864,
+        "total_records": 100000,
+        "resident_row_bytes": 8388608,
+        "evidence_bytes": 8388608,
+        "diagnostic_bytes": 65536,
+        "open_attempts": 3,
+        "native_workers_per_service": 4,
+        "queued_native_operations": 4,
+        "cleanup_milliseconds": 2000
+      },
+      "filesystem": {
+        "visited_entries": 65536,
+        "selected_files": 4096,
+        "directory_depth": 64,
+        "relative_path_bytes": 4096,
+        "component_bytes": 255,
+        "race_open_attempts": 3,
+        "EINTR_retries_per_call": 16
+      },
+      "HTTP": {
+        "URL_bytes": 8192,
+        "resolved_addresses": 32,
+        "connection_addresses_per_resolution": 8,
+        "redirects_per_request": 5,
+        "redirects_per_set": 32,
+        "pages": 256,
+        "header_fields": 128,
+        "header_field_bytes": 8192,
+        "header_list_bytes": 65536,
+        "informational_responses": 4,
+        "pending_body_bytes": 262144,
+        "receive_batch_bytes": 65536,
+        "TLS_handshake_ingress_bytes": 1048576,
+        "network_ingress_bytes": 71303168,
+        "HTTP_response_bytes": 68157440,
+        "body_bytes": 67108864,
+        "resolver_deadline_milliseconds": 5000,
+        "connect_deadline_milliseconds": 5000,
+        "TLS_deadline_milliseconds": 10000,
+        "headers_deadline_milliseconds": 10000,
+        "body_idle_milliseconds": 10000,
+        "request_deadline_milliseconds": 60000,
+        "set_deadline_milliseconds": 300000,
+        "retry_delay_milliseconds": 10000,
+        "link_values": 128,
+        "pre_head_plaintext_bytes": 131072
+      },
+      "SQLite": {
+        "image_bytes": 67108864,
+        "SQL_bytes": 65536,
+        "columns": 256,
+        "column_name_bytes": 512,
+        "parameters": 128,
+        "cell_bytes": 1048576,
+        "expression_depth": 32,
+        "compound_selects": 8,
+        "VDBE_program_ops": 1000000,
+        "VDBE_work": 10000000,
+        "progress_granule": 1000,
+        "callback_diagnostic_bytes": 4096,
+        "mapped_scalar_bytes": 1048576
+      },
+      "guarantees": {
+        "hard_native_RSS": false,
+        "preemptive_libc_kernel_cancellation": false,
+        "remote_CPU_accounting": false,
+        "exact_framework_retention_and_cumulative_counters": true
+      }
+    },
+    "exposure": {
+      "profile": "exposure-limits-v1",
+      "inclusive": true,
+      "overflow": "failBeforeGrowth",
+      "limits": {
+        "bindings": 64,
+        "bindingNameUTF8Bytes": 128,
+        "preparedNodes": 100000,
+        "maximumDepth": 64,
+        "recordsPerBinding": 1000,
+        "totalRecords": 10000,
+        "canonicalTextAndKeyUTF8Bytes": 8388608,
+        "numberTokenUTF8Bytes": 1048576,
+        "descriptorFields": 10000,
+        "descriptorTextUTF8Bytes": 1048576,
+        "representationPayloadUTF8Bytes": 8388608,
+        "representationSlots": 10000,
+        "resourceMapEntries": 1000,
+        "resourceMapUTF8Bytes": 1048576,
+        "perBufferedResourceBytes": 8388608,
+        "totalBufferedResourceBytes": 33554432,
+        "reportEntries": 10000,
+        "logicalRetainedBytes": 67108864,
+        "workUnits": 10000000,
+        "storeOperations": 20000,
+        "siblingOperations": 20000
+      },
+      "zeroCapacity": "valid for optional product domains; any attempted positive charge fails; required bindings must be nonempty",
+      "accounting": "one outer ledger per exposure; repeated reachable occurrences charged; sibling per-call meters remain independent; no RSS claim",
+      "logicalWeights": {
+        "bindingBase": 128,
+        "nodeOccurrence": 64,
+        "descriptorField": 64,
+        "representationSlot": 128,
+        "resourceMapEntry": 256,
+        "reportEntry": 128,
+        "pageMetadata": 128,
+        "pathSegment": 32,
+        "ownedUTF8Byte": 1
+      },
+      "projection": "new explicit finite ledger of same profile; charged again for projected occurrences/text/keys and retained source exposure; no unsafe free alias admission",
+      "checkpoints": "before operation, after await, each node/entry, after native conversion and before result issuance",
+      "numericPublicCallCaps": {
+        "workUnits": 4096,
+        "numericWorkUnits": 4096,
+        "conservativeOuterDebit": 8192,
+        "unreportedCalls": "pre-debit full ceiling, retain on error; do not fake remaining shared meter"
+      }
+    }
+  }
+}

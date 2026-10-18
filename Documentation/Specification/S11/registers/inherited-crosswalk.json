@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "inherited_rule": "AC-001",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-002",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-006",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-007",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-009",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-010",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-014",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-015",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-016",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-017",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-018",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-019",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-020",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-022",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-024",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-025",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-026",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-028",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-036",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-041",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-061",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-062",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-064",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-066",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-067",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-069",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-070",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-071",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-072",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-073",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-077",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    },
+    {
+      "inherited_rule": "AC-078",
+      "disposition": "retained; concrete provider profile/authority/evidence/lifetime rules in S11"
+    }
+  ],
+  "scope_source": "prior scope programme chapter 03 required roster; archives/GraphQL were extension seams, not removed required implementations",
+  "explicit_amendments": [
+    "D-S11-02 composite coordinator",
+    "D-S11-12 private CSQLite distribution",
+    "D-S11-15 private digest factoring"
+  ]
+}

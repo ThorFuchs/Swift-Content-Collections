@@ -1,0 +1,234 @@
+{
+  "profile": "scc-sibling-accounting-v1",
+  "JSON": {
+    "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+    "accountingVersion": 1,
+    "metricMapping": [
+      {
+        "metric": "inputBytes",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "maxDepth",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "nodes",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "objectMembers",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "arrayItems",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "stringBytes",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "aggregateTextBytes",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "keyBytes",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "numberDigits",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "numberTokenBytes",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "absoluteExponent",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "retainedBytes",
+        "bridge": "logical_retention_observation_not_current_output_lease"
+      },
+      {
+        "metric": "workUnits",
+        "bridge": "normal_call_aggregate_authority"
+      },
+      {
+        "metric": "numericWorkUnits",
+        "bridge": "subwork_already_in_aggregate_do_not_add"
+      },
+      {
+        "metric": "outputBytes",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "sourceMapEntries",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "issues",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "diagnosticBytes",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "cancellationQuantum",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "schemaDocuments",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "schemaBytes",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "schemaNodes",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "referenceEdges",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "compileWorkUnits",
+        "bridge": "subwork_already_in_aggregate_do_not_add"
+      },
+      {
+        "metric": "compiledPlanBytes",
+        "bridge": "logical_retention_observation_not_current_output_lease"
+      },
+      {
+        "metric": "evaluationWorkUnits",
+        "bridge": "subwork_already_in_aggregate_do_not_add"
+      },
+      {
+        "metric": "evaluationFrames",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "annotationEntries",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "annotationBytes",
+        "bridge": "logical_retention_observation_not_current_output_lease"
+      },
+      {
+        "metric": "regexPatternBytes",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "aggregateRegexPatternBytes",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "regexProgramInstructions",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "regexCompileWorkUnits",
+        "bridge": "subwork_already_in_aggregate_do_not_add"
+      },
+      {
+        "metric": "regexSearchWorkUnits",
+        "bridge": "subwork_already_in_aggregate_do_not_add"
+      },
+      {
+        "metric": "aggregateRegexWorkUnits",
+        "bridge": "subwork_already_in_aggregate_do_not_add"
+      },
+      {
+        "metric": "regexRetainedBytes",
+        "bridge": "logical_retention_observation_not_current_output_lease"
+      },
+      {
+        "metric": "regexCaptureGroups",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "chunkBytes",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "pendingEvents",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "pendingValues",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "totalInputBytes",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "totalRecords",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "totalWorkUnits",
+        "bridge": "qualified_stream_lifetime_authority_delta_only"
+      },
+      {
+        "metric": "operations",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "pointerBytes",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "pointerTokens",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "patchWorkUnits",
+        "bridge": "subwork_already_in_aggregate_do_not_add"
+      },
+      {
+        "metric": "totalScannedNodes",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      },
+      {
+        "metric": "maxReusableBufferBytes",
+        "bridge": "local_capacity_or_native_counter_not_authoritative_outer_total"
+      }
+    ],
+    "successfulReport": "trusted call-bound adapter only",
+    "capacityOnlyMayReportZero": true,
+    "failureConsumesFullAllowance": true,
+    "publicCompositionScope": "supported composition operation family only; no arbitrary schema/numeric/inspection borrowing hook",
+    "packageTypesNotCallable": [
+      "JSONOperationContext",
+      "JSONWorkMeter"
+    ],
+    "livePeakIsCurrentOutputFootprint": false,
+    "publicSchemaReportRoutes": [
+      "JSONSchemaCompiler.compileWithReport",
+      "JSONSchemaValidator.validateWithReport"
+    ],
+    "schemaOptions": "limits supplied per invocation; collectAnnotations and complete diagnostics selected as required by S05, not inferred from compiled plan"
+  },
+  "numericLegacy": {
+    "perCallNativeWorkLimit": 4096,
+    "perCallNativeNumericWorkLimit": 4096,
+    "outerConservativeWorkDebit": 8192,
+    "successAlsoFullDebit": true,
+    "profileOrigin": "S12"
+  },
+  "Liquid": {
+    "commit": "1c37b11f1487453772aaae9e6be0cfd75ab2af01",
+    "errorAssociatedStrings": "discard from default diagnostics",
+    "successMetrics": "qualified native counters only; durations observational",
+    "failureMetricsAssumed": false,
+    "outerWorkDebit": 20000000
+  },
+  "JSONTransform": "required public contract gate; API not invented"
+}

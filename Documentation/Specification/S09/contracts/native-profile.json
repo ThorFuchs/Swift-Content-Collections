@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "profile": "sqlite-local-rollback-v1",
+  "status": "specified_native_qualification_pending",
+  "database_files": {
+    "authority_databases": 1,
+    "authoritative_external_blobs": false,
+    "activity_lock_file": "stable_private_inode_nonce_bound"
+  },
+  "creation_pragmas": {
+    "application_id": "0x53434339",
+    "user_version": 1,
+    "page_size": 4096,
+    "encoding": "UTF-8",
+    "auto_vacuum": "NONE"
+  },
+  "connection_pragmas": {
+    "journal_mode": "DELETE",
+    "synchronous": "EXTRA",
+    "foreign_keys": true,
+    "locking_mode": "NORMAL",
+    "read_uncommitted": false,
+    "mmap_size": 0,
+    "trusted_schema": false,
+    "ignore_check_constraints": false,
+    "busy_timeout": 0
+  },
+  "platform_requirements": {
+    "macOS": {
+      "fullfsync": true,
+      "qualified_local_VFS": true,
+      "flock": true
+    },
+    "Linux": {
+      "qualified_local_VFS": true,
+      "flock": true
+    }
+  },
+  "resource_policy": {
+    "finite_busy_handler": "S14",
+    "finite_connection_and_batch_limits": "S14",
+    "strict_physical_space": "requires_qualified_host_quota",
+    "cache_preference_is_hard_cap": false,
+    "journal_size_preference_is_hard_cap": false
+  },
+  "format_limits": {
+    "byte_leaf_bytes": 65536,
+    "byte_fanout": 256,
+    "maximum_object_frame_bytes": 65600,
+    "maximum_table_page_bytes": 65536,
+    "maximum_table_key_bytes": 8192,
+    "maximum_inline_coordination_record_bytes": 65536,
+    "minimum_SQLITE_LIMIT_LENGTH": 262144
+  },
+  "GC": "exclusive_quiescent_only",
+  "request_binding_expiry": "none_v1_finite_admission_quota",
+  "source_code_pins": "S15",
+  "SHA256_backend": "private apple/swift-crypto product Crypto",
+  "integer_tags": {
+    "objects": {
+      "1": "SCCK byte node",
+      "2": "SCCP table page"
+    },
+    "generations": {
+      "0": "allocated",
+      "1": "preparing",
+      "2": "sealed",
+      "3": "retiring",
+      "4": "collected_tombstone"
+    },
+    "preparations": {
+      "0": "open",
+      "1": "closed",
+      "2": "frozen",
+      "3": "abandoned"
+    },
+    "requests": {
+      "0": "pending",
+      "1": "committed",
+      "2": "rejected"
+    },
+    "gc_marks": {
+      "1": "artifact",
+      "2": "blob_layout",
+      "3": "physical_object"
+    },
+    "maintenance": {
+      "1": "mark",
+      "2": "detach",
+      "3": "layouts",
+      "4": "edges",
+      "5": "objects",
+      "6": "verify"
+    }
+  }
+}

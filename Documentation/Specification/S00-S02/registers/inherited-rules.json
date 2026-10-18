@@ -1,0 +1,2210 @@
+{
+  "schema_version": 1,
+  "count": 218,
+  "family_counts": {
+    "foundation": 22,
+    "acquisition": 80,
+    "seam": 14,
+    "F01": 14,
+    "F02": 12,
+    "F03": 18,
+    "F04": 22,
+    "F05": 36
+  },
+  "rules": [
+    {
+      "id": "BASE-D01",
+      "original_id": "D01",
+      "family": "foundation",
+      "source": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/DECISION-REGISTER.md",
+      "retained_source_line": "| D01 | Product is `Swift Content Collections` | General content not just JSON or websites | B |",
+      "consolidated_invariant": "BL-01",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "BASE-D02",
+      "original_id": "D02",
+      "family": "foundation",
+      "source": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/DECISION-REGISTER.md",
+      "retained_source_line": "| D02 | Content Collections owns meaningful compilation | Acquisition plan, normalize, map, join, validate, derive, seal | C, G |",
+      "consolidated_invariant": "BL-03",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "BASE-D03",
+      "original_id": "D03",
+      "family": "foundation",
+      "source": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/DECISION-REGISTER.md",
+      "retained_source_line": "| D03 | Swift-JSON remains exact carrier/algorithm foundation | No duplicate parser, numeric semantics, schema engine | C, D |",
+      "consolidated_invariant": "BL-03",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "BASE-D04",
+      "original_id": "D04",
+      "family": "foundation",
+      "source": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/DECISION-REGISTER.md",
+      "retained_source_line": "| D04 | Public content has dedicated semantic value model | Distinguish typed dates/URLs/bodies and descriptors from bare JSON | D |",
+      "consolidated_invariant": "BL-03",
+      "clarifications": [
+        "CHANGE-02"
+      ],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "BASE-D05",
+      "original_id": "D05",
+      "family": "foundation",
+      "source": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/DECISION-REGISTER.md",
+      "retained_source_line": "| D05 | Every collection has a compiled schema | Authored optional; compiled validation never optional | E |",
+      "consolidated_invariant": "BL-18",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "BASE-D06",
+      "original_id": "D06",
+      "family": "foundation",
+      "source": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/DECISION-REGISTER.md",
+      "retained_source_line": "| D06 | Generated schema does not silently evolve | Freeze inference; explicit version/migration | E |",
+      "consolidated_invariant": "BL-21",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "BASE-D07",
+      "original_id": "D07",
+      "family": "foundation",
+      "source": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/DECISION-REGISTER.md",
+      "retained_source_line": "| D07 | Descriptors exposed on all entries and fields | `title`, `description`, constraints, provenance without manual schema lookup | E |",
+      "consolidated_invariant": "BL-22",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "BASE-D08",
+      "original_id": "D08",
+      "family": "foundation",
+      "source": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/DECISION-REGISTER.md",
+      "retained_source_line": "| D08 | Shared descriptor table per generation | No O(entries \u00d7 schema-description-size) duplication | E |",
+      "consolidated_invariant": "BL-22",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "BASE-D09",
+      "original_id": "D09",
+      "family": "foundation",
+      "source": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/DECISION-REGISTER.md",
+      "retained_source_line": "| D09 | Effective descriptors respect actual branch evaluation | Do not equate raw declaration with effective annotation | E |",
+      "consolidated_invariant": "BL-22",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "BASE-D10",
+      "original_id": "D10",
+      "family": "foundation",
+      "source": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/DECISION-REGISTER.md",
+      "retained_source_line": "| D10 | Prequalified representations, not dynamic Liquid transformations | `.html`, `.plain`, `.htmlText` are prepared before render | F |",
+      "consolidated_invariant": "BL-25",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "BASE-D11",
+      "original_id": "D11",
+      "family": "foundation",
+      "source": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/DECISION-REGISTER.md",
+      "retained_source_line": "| D11 | Output safety is contextual | HTML fragment \u2260 safe URL/attribute/JS/CSS; sanitizers explicit | F, K |",
+      "consolidated_invariant": "BL-25",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "BASE-D12",
+      "original_id": "D12",
+      "family": "foundation",
+      "source": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/DECISION-REGISTER.md",
+      "retained_source_line": "| D12 | Sealed generation is atomic/immutable | Failed next candidate cannot partially replace published state | G |",
+      "consolidated_invariant": "BL-30",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "BASE-D13",
+      "original_id": "D13",
+      "family": "foundation",
+      "source": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/DECISION-REGISTER.md",
+      "retained_source_line": "| D13 | Host binds finite environment | Explicit `site`, `page`, `content`; no ambient Request/credentials | I |",
+      "consolidated_invariant": "BL-36",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "BASE-D14",
+      "original_id": "D14",
+      "family": "foundation",
+      "source": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/DECISION-REGISTER.md",
+      "retained_source_line": "| D14 | Liquid cannot load/query/transform collection sources | No content-acquisition or JSONPath extensions in templates | H, I |",
+      "consolidated_invariant": "BL-36",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "BASE-D15",
+      "original_id": "D15",
+      "family": "foundation",
+      "source": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/DECISION-REGISTER.md",
+      "retained_source_line": "| D15 | Swift-Liquid gains closed System Values & Views | `ValueView`/`ObjectView`, no arbitrary public Drop callbacks | H |",
+      "consolidated_invariant": "BL-36",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "BASE-D16",
+      "original_id": "D16",
+      "family": "foundation",
+      "source": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/DECISION-REGISTER.md",
+      "retained_source_line": "| D16 | Swift-Liquid owns system properties via `.$` | Avoids reserving ordinary content property names | H |",
+      "consolidated_invariant": "BL-36",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "BASE-D17",
+      "original_id": "D17",
+      "family": "foundation",
+      "source": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/DECISION-REGISTER.md",
+      "retained_source_line": "| D17 | `field` renders primary, `field.$descriptor` reads metadata | Author-friendly direct value use and explicit metadata lookup | H |",
+      "consolidated_invariant": "BL-36",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "BASE-D18",
+      "original_id": "D18",
+      "family": "foundation",
+      "source": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/DECISION-REGISTER.md",
+      "retained_source_line": "| D18 | System values are general to Swift-Liquid | Collections adapter uses them, does not define new language syntax | C, H |",
+      "consolidated_invariant": "BL-36",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "BASE-D19",
+      "original_id": "D19",
+      "family": "foundation",
+      "source": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/DECISION-REGISTER.md",
+      "retained_source_line": "| D19 | Shopify-core existing behavior is conserved | Standard-only syntax mode remains possible, extension separate corpus | H |",
+      "consolidated_invariant": "BL-40",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "BASE-D20",
+      "original_id": "D20",
+      "family": "foundation",
+      "source": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/DECISION-REGISTER.md",
+      "retained_source_line": "| D20 | Liquid/Vapor/CLI/output adapters are optional | Core does not import a rendering engine or network stack | C, I, J |",
+      "consolidated_invariant": "BL-38",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "BASE-D21",
+      "original_id": "D21",
+      "family": "foundation",
+      "source": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/DECISION-REGISTER.md",
+      "retained_source_line": "| D21 | Resource work and data provenance are explicit | Bounded derivation, inspectable errors, deterministic plan semantics | K |",
+      "consolidated_invariant": "BL-33",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "BASE-D22",
+      "original_id": "D22",
+      "family": "foundation",
+      "source": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/DECISION-REGISTER.md",
+      "retained_source_line": "| D22 | Peer group locked: Astro, Hugo, Jekyll, MkDocs, Zensical | Reference architectures, not compatibility target list | B |",
+      "consolidated_invariant": "BL-01",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-001",
+      "original_id": "AC-001",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-001 \u2014 Host authority.** The host MUST provide explicit, scoped authority for every non-memory source before acquisition begins. A manifest declares requested sources, but is not itself an authority grant. ",
+      "consolidated_invariant": "BL-05",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-002",
+      "original_id": "AC-002",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-002 \u2014 No ambient privileges.** Providers MUST NOT silently inherit unconstrained filesystem, network, database, process or credential privileges merely because an adapter is registered.",
+      "consolidated_invariant": "BL-05",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-003",
+      "original_id": "AC-003",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-003 \u2014 Single responsibility.** Providers obtain source data; decoders interpret a declared format; extractors choose candidate source records; normalizers perform structural operations; the Content compiler assigns semantics and validates them.",
+      "consolidated_invariant": "BL-04",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-004",
+      "original_id": "AC-004",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-004 \u2014 No renderer-initiated work.** Liquid, its `.$` system-property access, renderer filters and presentation hosts MUST NOT initiate new acquisition, decoding, schema inference, or required content transformations. All required representations are prepared before publication.",
+      "consolidated_invariant": "BL-36",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-005",
+      "original_id": "AC-005",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-005 \u2014 Repository authority.** General JSON-to-JSON parsing, patching, navigation and query/transformation semantics belong to **Swift-JSON**. Swift Content Collections MUST NOT duplicate its exact number engine, general query VM or Draft 2020-12 validation implementation. The proposed public `JSONTransform` product is a dependency once qualified; no CLI-private symbols are dependency interfaces.",
+      "consolidated_invariant": "BL-03",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-006",
+      "original_id": "AC-006",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-006 \u2014 No universal adapter monolith.** Source provider, format decoder and record extractor MUST be independently identifiable and composable where meaningful. An adapter named `CSVHTTPImporter` may exist as a convenience, but must delegate to the same HTTP transport and CSV grammar implementations.",
+      "consolidated_invariant": "BL-04",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-007",
+      "original_id": "AC-007",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-007 \u2014 Format-specific exceptions.** Database and in-memory providers MAY produce already structured records rather than a byte stream. They MUST still satisfy the same source-reference, provenance, completeness and normalization contracts.",
+      "consolidated_invariant": "BL-04",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-008",
+      "original_id": "AC-008",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-008 \u2014 One publication authority.** Only Content Generation sealing/activation may publish Content Entries. An adapter returning data is not publication.",
+      "consolidated_invariant": "BL-30",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-009",
+      "original_id": "AC-009",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-009 \u2014 Explicit source declaration.** Every source MUST have a stable host-assigned `SourceID`, a provider selector, a locator, a decoder or direct-record profile, an extractor plan, and a declared source policy. Relative locators MUST resolve against an authorized host base\u2014not process working-directory accidents.",
+      "consolidated_invariant": "BL-05",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-010",
+      "original_id": "AC-010",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-010 \u2014 Immutable grants.** Source grants MUST bind permitted operations and confinement (for example approved root directories or HTTPS destinations), not simply boolean `canRead` flags. Grants MUST be unforgeable in the intended trust model and unavailable to templates.",
+      "consolidated_invariant": "BL-05",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-011",
+      "original_id": "AC-011",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-011 \u2014 Explicit adapter registration.** Providers, decoders and extractors MUST have versioned identifiers and declared capabilities. Ambiguous or duplicate registration MUST be rejected rather than resolved by last-registration-wins order.",
+      "consolidated_invariant": "BL-05",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-012",
+      "original_id": "AC-012",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-012 \u2014 Deterministic dispatch.** Selection MUST be explicit by default. A convenience resolver MAY derive a decoder from filename extension or declared Content-Type only when candidate mapping is unambiguous and policy-authorized; its resolution MUST be recorded. A suspicious or contradictory MIME type does not override an explicit approved format.",
+      "consolidated_invariant": "BL-05",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-013",
+      "original_id": "AC-013",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-013 \u2014 No implicit JSON fallback.** A missing file extension, unknown MIME type, failed parser, or `http(s)` scheme MUST NOT automatically select JSON or a more permissive dialect. JSONC/JSON5 require separately named profile and decoder.",
+      "consolidated_invariant": "BL-05",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-014",
+      "original_id": "AC-014",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-014 \u2014 Credentials separated.** Credentials MUST come from a host-owned scoped secret provider; they MUST NOT be embedded in serialized source manifests, provenance, error text, cache keys exposed to users, or Content Entries.",
+      "consolidated_invariant": "BL-05",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-015",
+      "original_id": "AC-015",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-015 \u2014 Side-effect boundary.** Initial built-in providers MUST be read-only. Database writes, schema alteration, hooks, arbitrary scripting and remote mutations are out of acquisition scope.",
+      "consolidated_invariant": "BL-05",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-016",
+      "original_id": "AC-016",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-016 \u2014 Explicit portability.** Semantic core MUST NOT require platform-specific APIs. Filesystem, HTTP, SQLite, native binary or Apple metadata decoders are separately qualified and optional. A package declaration is not proof of execution on Linux/WASI/mobile.",
+      "consolidated_invariant": "BL-38",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-017",
+      "original_id": "AC-017",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-017 \u2014 Source session.** Every nontrivial acquisition MUST create a bounded, invocation-owned session recording source identity, provider identity/version, requested and resolved locator, authorization profile, and acquisition start/completion status.",
+      "consolidated_invariant": "BL-09",
+      "clarifications": [
+        "CHANGE-05"
+      ],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-018",
+      "original_id": "AC-018",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-018 \u2014 Payload forms.** A provider MUST return either a bounded byte stream, a bounded structured-record stream, or a previously admitted in-memory value. A provider MAY additionally supply resources or schema hints as clearly typed side channels.",
+      "consolidated_invariant": "BL-09",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-019",
+      "original_id": "AC-019",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-019 \u2014 No early success.** A provider's success MUST mean all required bytes/records have completed and that any required transport, checksum, trailing-data and end-of-stream checks have succeeded. Producing a useful prefix is not completed acquisition.",
+      "consolidated_invariant": "BL-09",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-020",
+      "original_id": "AC-020",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-020 \u2014 Source revision evidence.** The envelope MUST describe the available revision evidence: strong immutable snapshot, content digest, provider revision/token, weak timestamp/ETag, or unknown. No weak indicator may masquerade as a cross-source atomic snapshot.",
+      "consolidated_invariant": "BL-26",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-021",
+      "original_id": "AC-021",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-021 \u2014 Observable count.** Observed (not merely declared) byte count, record count, completed stream status and retained-budget accounting MUST be reportable. Declared `Content-Length` is a hint, not sufficient proof of body size or completeness.",
+      "consolidated_invariant": "BL-33",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-022",
+      "original_id": "AC-022",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-022 \u2014 Provenance per record.** A produced source record MUST retain a locator within the acquired source (e.g. JSON pointer, CSV row, Markdown file/body range, database primary key) and the source revision reference when available.",
+      "consolidated_invariant": "BL-07",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-023",
+      "original_id": "AC-023",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-023 \u2014 Identity layers.** `SourceID`, `SourceRecordLocator`, and `ContentEntryID` are independent concepts. Source-record position is not automatically the content entry's durable identity; collection identity policy belongs to the Content compiler.",
+      "consolidated_invariant": "BL-07",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-024",
+      "original_id": "AC-024",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-024 \u2014 Deterministic enumeration.** Multi-file and paginated providers MUST expose deterministic ordering for equivalent observed source snapshots. Directory ordering MUST NOT depend on filesystem enumeration order. Hashing and collision policy must preserve exact names, including Unicode-scalar distinctions where relevant.",
+      "consolidated_invariant": "BL-35",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-025",
+      "original_id": "AC-025",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-025 \u2014 Source snapshot honesty.** Providers that cannot establish a consistent snapshot MUST declare the limitation. Multi-provider builds MUST NOT claim globally consistent input simply because the output generation itself is immutable.",
+      "consolidated_invariant": "BL-28",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-026",
+      "original_id": "AC-026",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-026 \u2014 Source changes mid-read.** Detection and handling of file/network/database changes during acquisition MUST be explicit: restart a bounded session, report uncertain revision, or fail according to policy. Silent mixing of incompatible source revisions is forbidden under a snapshot-required profile.",
+      "consolidated_invariant": "BL-28",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-027",
+      "original_id": "AC-027",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-027 \u2014 Specified format profile.** Every decoder MUST declare format/version/dialect/feature coverage, encoding policy, resource budgets and known unsupported constructs. A restricted parser MUST NOT advertise full language conformance.",
+      "consolidated_invariant": "BL-04",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-028",
+      "original_id": "AC-028",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-028 \u2014 No I/O in decoding.** Decoders MUST consume admitted bytes/records and MUST NOT open files, resolve network URLs, fetch included resources or use ambient shell commands. YAML tags or XML entities cannot bypass this rule.",
+      "consolidated_invariant": "BL-04",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-029",
+      "original_id": "AC-029",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-029 \u2014 Strict syntax and full completion.** Malformed syntax, duplicate prohibited members/keys, invalid character encoding, ambiguous structure, and trailing data MUST produce typed failures. Silent repair is forbidden unless a separately named, explicitly requested normalization dialect defines it.",
+      "consolidated_invariant": "BL-04",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-030",
+      "original_id": "AC-030",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-030 \u2014 Preserve source distinctions.** The decoding and extraction path MUST distinguish: field absent, explicitly null, empty string, empty collection, whitespace-only string, decoder error, and unsupported source-native type, until explicit normalization decides otherwise.",
+      "consolidated_invariant": "BL-08",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-031",
+      "original_id": "AC-031",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-031 \u2014 Preserve lexical identity.** Scalar texts and keys MUST NOT be Unicode-normalized, case-folded, numerically rounded, trimmed or locale-coerced without explicit policy. A source text `00123` stays text when decoded as CSV.",
+      "consolidated_invariant": "BL-08",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-032",
+      "original_id": "AC-032",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-032 \u2014 Narrow source-native representation.** Some source formats have constructs outside JSON (TOML local date, nonfinite values, binary blobs, XML mixed content). A decoder MAY retain such constructs in a narrow ephemeral source-format projection or typed source field until normalization; this MUST NOT grow into an independently authoritative general-purpose `DataValue` library.",
+      "consolidated_invariant": "BL-08",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-033",
+      "original_id": "AC-033",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-033 \u2014 No silent lossy conversion.** Unsupported native values MUST be rejected, retained as explicit source-native tokens for a later declared conversion, or projected by a documented qualified policy. Silent `Double` approximation, textification, and missing-to-null coercion are forbidden.",
+      "consolidated_invariant": "BL-08",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-034",
+      "original_id": "AC-034",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-034 \u2014 Bounded complex syntax.** YAML aliases/anchors, XML nesting, CSV multiline quoted fields, TOML nested tables, base64/binary payloads and archive decompression MUST carry finite size, nesting, expansion, work and cancellation limits. The limits apply *before* dangerous allocation when possible.",
+      "consolidated_invariant": "BL-33",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-035",
+      "original_id": "AC-035",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-035 \u2014 Decoder source evidence.** Decoder diagnostics SHOULD report source byte offsets, line/column, path/row and appropriate source excerpts, redacted and budgeted. If a source format cannot provide exact spans, it MUST declare the weaker location quality.",
+      "consolidated_invariant": "BL-34",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-036",
+      "original_id": "AC-036",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-036 \u2014 No parser-driven schema authority.** Decoder-generated structure and inferred type hints are observations only. A decoder MUST NOT silently decide Content Schema requiredness, default values, global identity or public field descriptions.",
+      "consolidated_invariant": "BL-18",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-037",
+      "original_id": "AC-037",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-037 \u2014 Explicit extractor.** Every source adapter MUST select a record-extraction policy: root as one record, array elements, JSON Pointer selection, table rows, Markdown documents, database result rows, or a declared custom extractor.",
+      "consolidated_invariant": "BL-04",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-038",
+      "original_id": "AC-038",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-038 \u2014 Distinct body/resources.** Rich document source MUST preserve authored body, extracted front matter, and referenced resources as separately identifiable elements. A parser MUST NOT automatically inline attachments or sanitize/convert Markdown at this stage.",
+      "consolidated_invariant": "BL-25",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-039",
+      "original_id": "AC-039",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-039 \u2014 Ambiguity fails.** Header presence, JSON array-vs-object extraction, missing path, duplicate selected keys, CSV row-width mismatch, and front-matter boundary ambiguity MUST follow explicit policies, not silent first-available guesses.",
+      "consolidated_invariant": "BL-24",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-040",
+      "original_id": "AC-040",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-040 \u2014 Source record is unqualified.** Extracted records MUST be typed as **candidate/unqualified source records**, never directly as `ContentEntry`. An extractor cannot certify Content Schema success.",
+      "consolidated_invariant": "BL-24",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-041",
+      "original_id": "AC-041",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-041 \u2014 Source hints are evidence.** Provider SQL column metadata, GraphQL response schema, CSV headers or format-level types MAY be collected as source hints with origin and confidence/coverage. Hints MUST NOT bypass canonical Content Schema compilation.",
+      "consolidated_invariant": "BL-06",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-042",
+      "original_id": "AC-042",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-042 \u2014 Stable extraction trace.** Each candidate SHOULD retain the planned operation identity, record ordinal/locator, and source-to-field mapping provenance, sufficient to locate errors back in the input.",
+      "consolidated_invariant": "BL-07",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-043",
+      "original_id": "AC-043",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-043 \u2014 One exact JSON carrier.** Normalized structural candidates MUST be representable by native exact `JSON` values from Swift-JSON, without a second general-purpose JSON AST.",
+      "consolidated_invariant": "BL-13",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-044",
+      "original_id": "AC-044",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-044 \u2014 Explicit conversion.** Mapping and coercion from source-native types to JSON MUST be declared (including dates, binary, null tokens, Booleans, decimal policies and text encodings). Decoder defaults may preserve source strings; normalization must not pretend a content type was source-proven when inferred heuristically.",
+      "consolidated_invariant": "BL-13",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-045",
+      "original_id": "AC-045",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-045 \u2014 JSONTransform reuse.** Filtering, mapping, grouping, sorting, structural joins, arithmetic, path operations and generic JSON-to-JSON transformations MUST use Swift-JSON's public `JSONTransform` once qualified; no parallel interpreter in Content Collections. Prior to that qualification, implement only small explicitly scoped transformations using existing public Swift-JSON operations.",
+      "consolidated_invariant": "BL-13",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-046",
+      "original_id": "AC-046",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-046 \u2014 No transformation I/O.** JSONTransform receives caller-supplied JSON values/cursors and returns JSON results. It MUST NOT itself acquire source content or resolve content relationships.",
+      "consolidated_invariant": "BL-04",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-047",
+      "original_id": "AC-047",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-047 \u2014 No premature semantic IDs.** Content identity and relationship resolution are compiler stages performed after structural normalization. The extractor may carry provisional record locators as evidence but cannot declare them authoritative entries.",
+      "consolidated_invariant": "BL-07",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-048",
+      "original_id": "AC-048",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-048 \u2014 Materialization policy.** Preparation MAY stream when possible and materialize when required (joins, schema inference, sorts, relations), but MUST have bounded total-record/retained-resource policies and MUST NOT quietly promote a potentially unbounded provider into an unbounded in-memory collection.",
+      "consolidated_invariant": "BL-24",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-049",
+      "original_id": "AC-049",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-049 \u2014 Failed transforms stay failed.** Wrong-kind, invalid conversion, quota/cancellation and unhandled language failures MUST remain typed failures. No invalid JSON value may be silently treated as `null`, `false` or an empty record to force publication.",
+      "consolidated_invariant": "BL-24",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-050",
+      "original_id": "AC-050",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-050 \u2014 JSON bridge is a boundary.** Canonical Content Entry JSON export excludes noncanonical descriptors/representation artifacts unless explicitly requested by a separate format. After any value-changing JSON transformation, importing into Content Collections creates a new candidate requiring schema and semantic requalification.",
+      "consolidated_invariant": "BL-03",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-051",
+      "original_id": "AC-051",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-051 \u2014 Mandatory compiled schema.** Every published collection MUST have a particular compiled Draft 2020-12 JSON Schema for its normalized structural fields and a separate, qualified Content Schema semantic contract.",
+      "consolidated_invariant": "BL-18",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-052",
+      "original_id": "AC-052",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-052 \u2014 One schema authority.** Content Schema compiler alone selects authored schemas, generates from field declarations or infers from normalized candidate observations; it is also the authority for versioning, freezing and migration. Providers and decoders supply evidence only.",
+      "consolidated_invariant": "BL-18",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-053",
+      "original_id": "AC-053",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-053 \u2014 Inference after normalization.** Synthetic schemas are inferred from *admitted normalized candidates*, not raw CSV text or the first observed database row. Inference MUST reconcile all relevant observations under a finite, declared coverage/sampling policy.",
+      "consolidated_invariant": "BL-20",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-054",
+      "original_id": "AC-054",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-054 \u2014 Conservative inference.** Unknown nonnull type, mixed observed types, empty arrays and all-null fields MUST remain explicit uncertainties; optional vs required presence follows a published policy. Business meaning, safe HTML status, email/date assertions and editorial descriptions MUST NOT be fabricated from examples.",
+      "consolidated_invariant": "BL-20",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-055",
+      "original_id": "AC-055",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-055 \u2014 Freeze the schema.** An inferred or generated schema MUST become an explicit versioned/frozen contract before publication. Subsequent refreshes validate against it. Schema widening or drift requires an explicit schema-evolution operation; it is not an automatic workaround for invalid input.",
+      "consolidated_invariant": "BL-21",
+      "clarifications": [
+        "CHANGE-04"
+      ],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-056",
+      "original_id": "AC-056",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-056 \u2014 Weak schema honesty.** Empty/ambiguous data MAY produce a clearly labeled weak schema when a profile explicitly allows it; the existence of a compiled permissive schema does not prove meaningful domain integrity. Production profiles MAY require declared fields, identities or strength thresholds.",
+      "consolidated_invariant": "BL-20",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-057",
+      "original_id": "AC-057",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-057 \u2014 Full semantic qualification.** Successful Draft 2020-12 validation alone is insufficient. Stable identities, duplicate checks, required references, semantic value conversion, prepared representations, visibility and policy guarantees MUST also pass before sealing.",
+      "consolidated_invariant": "BL-24",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-058",
+      "original_id": "AC-058",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-058 \u2014 Effective descriptors.** Content Entry/Field descriptors MUST derive from effective compiled schema annotations and branch-qualified variants; raw static declarations alone are insufficient with `allOf`, `anyOf`, `oneOf`, `$ref` or dynamic scope. Descriptors SHOULD share immutable interned storage per generation.",
+      "consolidated_invariant": "BL-22",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-059",
+      "original_id": "AC-059",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-059 \u2014 No implicit defaults.** JSON Schema's `default` remains an annotation. Inserting defaults is a separately declared normalization action and must be reported in value provenance.",
+      "consolidated_invariant": "BL-23",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-060",
+      "original_id": "AC-060",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-060 \u2014 One build scope.** Acquisition and compilation MUST operate within one explicitly bounded candidate build scope. Per-source budgets and a total job budget MUST both apply where supported.",
+      "consolidated_invariant": "BL-33",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-061",
+      "original_id": "AC-061",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-061 \u2014 Distinct budget domains.** Limits SHOULD cover source bytes, compressed/uncompressed bytes, records, depth, parser work, string/number lengths, schema hint volume, concurrent sessions, HTTP redirects/pages, retained memory accounting, diagnostics and output artifacts. Logical reservation does not claim a hard RSS or remote CPU bound.",
+      "consolidated_invariant": "BL-33",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-062",
+      "original_id": "AC-062",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-062 \u2014 Work before allocation.** Native operations MUST fail before violating limits when the resource can be predicted. Work totals are monotonic; terminal failure cannot be cleared by resetting counters or retrying within a supposedly fresh invocation without policy.",
+      "consolidated_invariant": "BL-33",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-063",
+      "original_id": "AC-063",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-063 \u2014 Cancellation.** Each layer MUST propagate cancellation as a distinct operational terminal outcome, release owned resources and avoid installing partial generations. Source completion is not inferred from a cancelled iterator.",
+      "consolidated_invariant": "BL-10",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-064",
+      "original_id": "AC-064",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-064 \u2014 Retry safety.** Retries MUST be explicitly bounded and authorized only for idempotent/consistent operations. Each retry is accounted; partial outputs cannot be silently concatenated with a different source revision.",
+      "consolidated_invariant": "BL-12",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-065",
+      "original_id": "AC-065",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-065 \u2014 No default best-effort publishing.** A malformed source record or failed decoder/transform/qualification MUST block candidate publication by default. Optional quarantine/skipping requires an authored completeness policy, bounded diagnostics and explicit excluded-record counts; no silent drops.",
+      "consolidated_invariant": "BL-32",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-066",
+      "original_id": "AC-066",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-066 \u2014 No hidden cache authority.** Caches may accelerate reads but must partition by source locator, authorization identity, provider/decoder/extractor versions, source revision, transformation/profile identity and relevant options. Cached bytes are untrusted until applicable integrity/admission checks; cache hits do not automatically prove source freshness.",
+      "consolidated_invariant": "BL-17",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-067",
+      "original_id": "AC-067",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-067 \u2014 Deterministic generation.** Given the same admitted source snapshots, exact byte/value policies, adapter/compiler versions, transformation plans, schemas and configuration, compilation SHOULD be reproducible. Nondeterministic time, random IDs, unordered map iteration, locale and network state MUST NOT silently influence semantic content.",
+      "consolidated_invariant": "BL-35",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-068",
+      "original_id": "AC-068",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-068 \u2014 All-or-nothing activation.** Failed C0\u2013C10 MUST leave the last successfully activated generation intact. A candidate generation becomes visible atomically and only after final qualification and required source completion. No consumer mixes entries from different generations without an explicit host transaction.",
+      "consolidated_invariant": "BL-30",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-069",
+      "original_id": "AC-069",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-069 \u2014 Evidence-rich report.** Every attempt MUST be able to report which sources were requested/acquired/failed/skipped, revision strength, decoder versions, transformation/schema identities, counts, warnings, elapsed resource metrics where available, and precise terminal disposition. Secret values and potentially sensitive payloads are redacted.",
+      "consolidated_invariant": "BL-34",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-070",
+      "original_id": "AC-070",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-070 \u2014 Filesystem confinement.** Local providers MUST constrain path resolution against granted roots and control symlinks, traversal, nonregular files, path races, duplicate selection and archive-extracted paths. A lexical string prefix alone is not sufficient confinement.",
+      "consolidated_invariant": "BL-05",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-071",
+      "original_id": "AC-071",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-071 \u2014 Network confinement.** HTTP providers MUST enforce destination policy for initial URLs, redirects, DNS results, actual peer connections, retries and credential forwarding. Explicitly unauthorized private/loopback/link-local destinations MUST be denied; unsupported enforcement profiles must fail rather than claim protection.",
+      "consolidated_invariant": "BL-05",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-072",
+      "original_id": "AC-072",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-072 \u2014 Safe database acquisition.** SQL adapters MUST use bounded prepared queries and read-only database capability. A text prefix check for `SELECT` is not an adequate read-only security policy; `sqlite3_stmt_readonly` is helpful but insufficient by itself to exclude indirect function/extension side effects.",
+      "consolidated_invariant": "BL-05",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-073",
+      "original_id": "AC-073",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-073 \u2014 No code execution by data.** Source content, YAML tags, XML DTDs, Markdown directives, database metadata and downloaded files MUST NOT load plugins, execute arbitrary code, read extra files, or fetch resources unless the host has separately granted that exact operation in a distinct provider.",
+      "consolidated_invariant": "BL-05",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-074",
+      "original_id": "AC-074",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-074 \u2014 Preserve schema/rich-content boundaries.** `contentMediaType` and `contentEncoding` annotations alone do not validate Base64, HTML or payload validity; Content Schema-qualified conversion and sanitizer policies are separate from acquisition. `.$html` later retrieves a prepared representation, never performs one.",
+      "consolidated_invariant": "BL-25",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-075",
+      "original_id": "AC-075",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-075 \u2014 Separation from Liquid.** A `ContentCollectionsLiquid` adapter MAY later expose sealed fields, `.$descriptor` and prepared `.$plain`/`.$html` using Swift-Liquid's closed System Values & Views. The acquisition layer MUST NOT import or depend on Swift-Liquid or Vapor.",
+      "consolidated_invariant": "BL-36",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-076",
+      "original_id": "AC-076",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-076 \u2014 Modular but not fragmented.** One Swift-Content-Collections repository MAY provide independent SwiftPM products (semantic core, compiler, formats, source providers and optional Liquid adapter). Multiple products do not imply multiple JSON semantics or repositories.",
+      "consolidated_invariant": "BL-38",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-077",
+      "original_id": "AC-077",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-077 \u2014 Contract-first testing.** Each provider, decoder and extractor MUST qualify the same interface invariants plus its own adversarial corpus, with actual source/host-specific evidence. A registered adapter without implementation or tests is not a supported capability.",
+      "consolidated_invariant": "BL-38",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-078",
+      "original_id": "AC-078",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-078 \u2014 Portable core.** `ContentCollections` and schema/semantic compilation SHOULD remain portable across Apple and Linux, with WASI core scope decided by evidence. Network, database and filesystem providers are independently qualified on their available targets.",
+      "consolidated_invariant": "BL-38",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-079",
+      "original_id": "AC-079",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-079 \u2014 Public API after probes.** All API sketches in the annexes are provisional. Public names should be frozen only after source-envelope/stream ownership, ephemeral native-value handling, schema synthesis, and source isolation have passed focused compilable prototypes.",
+      "consolidated_invariant": "BL-40",
+      "clarifications": [
+        "CHANGE-07"
+      ],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AC-080",
+      "original_id": "AC-080",
+      "family": "acquisition",
+      "source": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "retained_source_line": "**AC-080 \u2014 Supersession and verification.** Deviating from these rules requires an explicit new architecture decision and evidence. Neither the legacy Rhoe implementations nor this document constitute a performance, portability, security or release qualification claim.",
+      "consolidated_invariant": "BL-40",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AS-D01",
+      "original_id": "AS-D01",
+      "family": "seam",
+      "source": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/06-DECISION-REGISTER.md",
+      "retained_source_line": "| AS-D01 | `ContentSourceEnvelope` is completed immutable evidence, never the open stream | AC-017\u2013022, Annex A | Proposed |",
+      "consolidated_invariant": "BL-09",
+      "clarifications": [
+        "CHANGE-05"
+      ],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AS-D02",
+      "original_id": "AS-D02",
+      "family": "seam",
+      "source": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/06-DECISION-REGISTER.md",
+      "retained_source_line": "| AS-D02 | `ContentSourceHeader` contains only provisional metadata and cannot prove completion | AC-017\u2013020 | Proposed |",
+      "consolidated_invariant": "BL-09",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AS-D03",
+      "original_id": "AS-D03",
+      "family": "seam",
+      "source": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/06-DECISION-REGISTER.md",
+      "retained_source_line": "| AS-D03 | Acquisition success requires provider, decoder/direct-record and extractor completion plus host consistency policy | AC-019/027\u2013042/063\u2013069 | Proposed |",
+      "consolidated_invariant": "BL-09",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AS-D04",
+      "original_id": "AS-D04",
+      "family": "seam",
+      "source": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/06-DECISION-REGISTER.md",
+      "retained_source_line": "| AS-D04 | Source session is single-owner, single-use and has explicit consuming success/abort semantics | AC-017/060\u2013069 | Preferred |",
+      "consolidated_invariant": "BL-09",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AS-D05",
+      "original_id": "AS-D05",
+      "family": "seam",
+      "source": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/06-DECISION-REGISTER.md",
+      "retained_source_line": "| AS-D05 | Pull with bounded lossless backpressure is the default; unconstrained or dropping streams are not admissible | AC-018/021/060\u2013062 | Proposed |",
+      "consolidated_invariant": "BL-12",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AS-D06",
+      "original_id": "AS-D06",
+      "family": "seam",
+      "source": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/06-DECISION-REGISTER.md",
+      "retained_source_line": "| AS-D06 | Early output completion does not imply completed input; required remaining input is decoded and extracted before success | AC-019/029/063 | Proposed |",
+      "consolidated_invariant": "BL-10",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AS-D07",
+      "original_id": "AS-D07",
+      "family": "seam",
+      "source": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/06-DECISION-REGISTER.md",
+      "retained_source_line": "| AS-D07 | After decisive failure/cancellation, abort/cleanup rather than success-drain | AC-049/063\u2013069 | Proposed |",
+      "consolidated_invariant": "BL-10",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AS-D08",
+      "original_id": "AS-D08",
+      "family": "seam",
+      "source": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/06-DECISION-REGISTER.md",
+      "retained_source_line": "| AS-D08 | Full source attempt identifiers and independent decoder/extractor receipts prevent stale/forged completion mixing | AC-020\u2013023/063 | Proposed |",
+      "consolidated_invariant": "BL-27",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AS-D09",
+      "original_id": "AS-D09",
+      "family": "seam",
+      "source": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/06-DECISION-REGISTER.md",
+      "retained_source_line": "| AS-D09 | Temporary source records retain exact JSON or narrow format-native cells; no parallel universal `DataValue` | AC-030\u2013033/043 | Reaffirmed |",
+      "consolidated_invariant": "BL-08",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AS-D10",
+      "original_id": "AS-D10",
+      "family": "seam",
+      "source": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/06-DECISION-REGISTER.md",
+      "retained_source_line": "| AS-D10 | Schema hints are source evidence; no provider/decoder may create the authoritative Content Schema | AC-036/041/051\u2013059 | Reaffirmed |",
+      "consolidated_invariant": "BL-18",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AS-D11",
+      "original_id": "AS-D11",
+      "family": "seam",
+      "source": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/06-DECISION-REGISTER.md",
+      "retained_source_line": "| AS-D11 | Source integrity, source consistency, and immutable output generation are distinct guarantees | AC-020/025\u2013026/060\u2013069 | Reaffirmed |",
+      "consolidated_invariant": "BL-26",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AS-D12",
+      "original_id": "AS-D12",
+      "family": "seam",
+      "source": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/06-DECISION-REGISTER.md",
+      "retained_source_line": "| AS-D12 | Typed error ownership and bounded cleanup accompany every terminal path | AC-049/060\u2013069 | Proposed |",
+      "consolidated_invariant": "BL-34",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AS-D13",
+      "original_id": "AS-D13",
+      "family": "seam",
+      "source": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/06-DECISION-REGISTER.md",
+      "retained_source_line": "| AS-D13 | Format-specific adapters can supply direct records, but cannot bypass completion/authority | AC-007/018/037 | Reaffirmed |",
+      "consolidated_invariant": "BL-09",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "AS-D14",
+      "original_id": "AS-D14",
+      "family": "seam",
+      "source": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/06-DECISION-REGISTER.md",
+      "retained_source_line": "| AS-D14 | The v0.1 suite can start with in-memory/file + JSON/NDJSON/CSV, independently qualifying other sources | AC-016/076\u2013079 | Proposed |",
+      "consolidated_invariant": "BL-38",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F01-D01",
+      "original_id": "F01-D01",
+      "family": "F01",
+      "source": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/05-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F01-D01 | Source JSON remains strictly the format profile's admitted exact JSON projection | Recommended |",
+      "consolidated_invariant": "BL-06",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F01-D02",
+      "original_id": "F01-D02",
+      "family": "F01",
+      "source": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/05-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F01-D02 | Independent source facts are evidence, not content | Recommended |",
+      "consolidated_invariant": "BL-06",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F01-D03",
+      "original_id": "F01-D03",
+      "family": "F01",
+      "source": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/05-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F01-D03 | Explicit, allowlisted source-fact binding as *separate* JSONTransform input | Recommended |",
+      "consolidated_invariant": "BL-13",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F01-D04",
+      "original_id": "F01-D04",
+      "family": "F01",
+      "source": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/05-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F01-D04 | No implicit metadata injection or reserved keys inside the original Source JSON | Recommended |",
+      "consolidated_invariant": "BL-06",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F01-D05",
+      "original_id": "F01-D05",
+      "family": "F01",
+      "source": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/05-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F01-D05 | Optional provenance-derived ContentEntryID is separate from target JSON root | Recommended |",
+      "consolidated_invariant": "BL-07",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F01-D06",
+      "original_id": "F01-D06",
+      "family": "F01",
+      "source": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/05-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F01-D06 | Every source-fact binding requires developer request AND host authorization | Recommended |",
+      "consolidated_invariant": "BL-05",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F01-D07",
+      "original_id": "F01-D07",
+      "family": "F01",
+      "source": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/05-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F01-D07 | Missing facts fail; no invented values or false source completion | Recommended |",
+      "consolidated_invariant": "BL-27",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F01-D08",
+      "original_id": "F01-D08",
+      "family": "F01",
+      "source": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/05-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F01-D08 | File-relative logical path profile is versioned, root-constrained and has documented stability | Recommended |",
+      "consolidated_invariant": "BL-07",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F01-D09",
+      "original_id": "F01-D09",
+      "family": "F01",
+      "source": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/05-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F01-D09 | Row ordinals/JSON offsets are locators, not automatically durable IDs | Recommended |",
+      "consolidated_invariant": "BL-07",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F01-D10",
+      "original_id": "F01-D10",
+      "family": "F01",
+      "source": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/05-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F01-D10 | Compiler records fact dependencies for refresh correctness | Recommended |",
+      "consolidated_invariant": "BL-17",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F01-D11",
+      "original_id": "F01-D11",
+      "family": "F01",
+      "source": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/05-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F01-D11 | Source keys already present in JSON are transformed by generic JSONTransform, not reclassified as provenance | Recommended |",
+      "consolidated_invariant": "BL-13",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F01-D12",
+      "original_id": "F01-D12",
+      "family": "F01",
+      "source": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/05-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F01-D12 | Composite wrapper (if used) is ephemeral and semantically equivalent to named transform bindings | Recommended |",
+      "consolidated_invariant": "BL-13",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F01-D13",
+      "original_id": "F01-D13",
+      "family": "F01",
+      "source": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/05-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F01-D13 | Identity collisions and fact authorization failure are terminal candidate failures | Recommended |",
+      "consolidated_invariant": "BL-24",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F01-D14",
+      "original_id": "F01-D14",
+      "family": "F01",
+      "source": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/05-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F01-D14 | Keep F-02/03/04/05 distinct; F-01 does not solve fan-out/joins/inference/consistency | Recommended |",
+      "consolidated_invariant": "BL-26",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F02-D01",
+      "original_id": "F02-D01",
+      "family": "F02",
+      "source": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/07-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F02-D01 | Coordinator owns one session per qualified attempt, rather than branch-owned cursors | Proposed |",
+      "consolidated_invariant": "BL-09",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F02-D02",
+      "original_id": "F02-D02",
+      "family": "F02",
+      "source": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/07-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F02-D02 | Compile all branch selectors before the session starts; union selectors privately | Proposed |",
+      "consolidated_invariant": "BL-11",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F02-D03",
+      "original_id": "F02-D03",
+      "family": "F02",
+      "source": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/07-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F02-D03 | Each branch receives its own semantically selected Source JSON view, never the raw union | Proposed |",
+      "consolidated_invariant": "BL-11",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F02-D04",
+      "original_id": "F02-D04",
+      "family": "F02",
+      "source": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/07-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F02-D04 | Share a decoder only across compatible format profiles, grants and verification scopes | Proposed |",
+      "consolidated_invariant": "BL-11",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F02-D05",
+      "original_id": "F02-D05",
+      "family": "F02",
+      "source": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/07-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F02-D05 | Preserve original source-unit locators alongside compacted view coordinates | Proposed |",
+      "consolidated_invariant": "BL-07",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F02-D06",
+      "original_id": "F02-D06",
+      "family": "F02",
+      "source": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/07-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F02-D06 | Deterministic cooperative dispatch with backpressure is the default | Proposed |",
+      "consolidated_invariant": "BL-12",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F02-D07",
+      "original_id": "F02-D07",
+      "family": "F02",
+      "source": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/07-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F02-D07 | Bounded, verified staging is permitted; unlimited broadcasts are prohibited | Proposed |",
+      "consolidated_invariant": "BL-12",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F02-D08",
+      "original_id": "F02-D08",
+      "family": "F02",
+      "source": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/07-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F02-D08 | Revision-qualified reread is an explicit fallback, not the default | Proposed |",
+      "consolidated_invariant": "BL-12",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F02-D09",
+      "original_id": "F02-D09",
+      "family": "F02",
+      "source": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/07-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F02-D09 | Provider/decoder/extractor receipt is shared, branch transform/qualification receipts are distinct | Proposed |",
+      "consolidated_invariant": "BL-27",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F02-D10",
+      "original_id": "F02-D10",
+      "family": "F02",
+      "source": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/07-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F02-D10 | Any branch failure invalidates the candidate generation by default | Proposed |",
+      "consolidated_invariant": "BL-32",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F02-D11",
+      "original_id": "F02-D11",
+      "family": "F02",
+      "source": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/07-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F02-D11 | Conditional source compatibility determines fan-out grouping; same path alone is insufficient | Proposed |",
+      "consolidated_invariant": "BL-11",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "F02-D12",
+      "original_id": "F02-D12",
+      "family": "F02",
+      "source": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/07-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "| F02-D12 | Schema synthesis/validation, derived views and semantic relationships remain downstream | Proposed |",
+      "consolidated_invariant": "BL-24",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F03-001",
+      "original_id": "SCC-F03-001",
+      "family": "F03",
+      "source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "1. **SCC-F03-001 \u2014 One derivation language.** General structural transforms, joins, merges, selection, grouping and sorting are delegated to the qualified Swift-JSON `JSONTransform` API. Content Collections does not create a competing evaluator.",
+      "consolidated_invariant": "BL-13",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F03-002",
+      "original_id": "SCC-F03-002",
+      "family": "F03",
+      "source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "2. **SCC-F03-002 \u2014 Declared stage DAG.** All potential source, target, view and representation producers are statically declared and planned before opening sources. Compiler evaluation dependency cycles are rejected.",
+      "consolidated_invariant": "BL-14",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F03-003",
+      "original_id": "SCC-F03-003",
+      "family": "F03",
+      "source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "3. **SCC-F03-003 \u2014 No new collection topology.** Owning content roots remain `document` or `records`. The dependency DAG and content references do not introduce a general-purpose graph collection.",
+      "consolidated_invariant": "BL-02",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F03-004",
+      "original_id": "SCC-F03-004",
+      "family": "F03",
+      "source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "4. **SCC-F03-004 \u2014 Scope resolution is not mapping.** The compiler may resolve an ordered set of source JSON metadata layers using explicitly authorized F-01 origin facts; content merging is executed by JSONTransform.",
+      "consolidated_invariant": "BL-15",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F03-005",
+      "original_id": "SCC-F03-005",
+      "family": "F03",
+      "source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "5. **SCC-F03-005 \u2014 Explicit inheritance policy.** Scope matching, precedence, object/array behavior, equal-priority conflict and missing/null/deletion semantics must be declared or fixed by a versioned, documented profile.",
+      "consolidated_invariant": "BL-15",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F03-006",
+      "original_id": "SCC-F03-006",
+      "family": "F03",
+      "source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "6. **SCC-F03-006 \u2014 Exact join contract.** Cross-source joins use exact JSON key semantics by default, declared cardinality, unmatched policy, deterministic order and finite budgets. No implicit type coercion or last-write-wins.",
+      "consolidated_invariant": "BL-15",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F03-007",
+      "original_id": "SCC-F03-007",
+      "family": "F03",
+      "source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "7. **SCC-F03-007 \u2014 Output conformance after derivation.** Every new owning JSON target must receive its own compiled target schema. A derived record does not inherit validity by virtue of valid inputs.",
+      "consolidated_invariant": "BL-18",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F03-008",
+      "original_id": "SCC-F03-008",
+      "family": "F03",
+      "source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "8. **SCC-F03-008 \u2014 Strict views.** A sealed derived reference-only view contains ordered references to already-qualified identified entries, not copies or newly materialized records.",
+      "consolidated_invariant": "BL-16",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F03-009",
+      "original_id": "SCC-F03-009",
+      "family": "F03",
+      "source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "9. **SCC-F03-009 \u2014 Anonymous record limitation.** Durable cross-generation reference views require stable identities; positional references, if offered, are strictly generation-scoped.",
+      "consolidated_invariant": "BL-07",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F03-010",
+      "original_id": "SCC-F03-010",
+      "family": "F03",
+      "source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "10. **SCC-F03-010 \u2014 Negative dependencies.** Ledger records potential keyspace membership and absent input dependencies, not just values that contributed positively.",
+      "consolidated_invariant": "BL-17",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F03-011",
+      "original_id": "SCC-F03-011",
+      "family": "F03",
+      "source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "11. **SCC-F03-011 \u2014 Sound incremental fallback.** Unknown or dynamic read-sets require conservative whole-producer/collection invalidation; fine-grained reuse is allowed only with proof.",
+      "consolidated_invariant": "BL-17",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F03-012",
+      "original_id": "SCC-F03-012",
+      "family": "F03",
+      "source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "12. **SCC-F03-012 \u2014 Reproducible stage identity.** Transform/schema/profile/policy version and necessary source-coverage evidence participate in a stage's effective fingerprint; authorization boundaries cannot be bypassed through cache reuse.",
+      "consolidated_invariant": "BL-35",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F03-013",
+      "original_id": "SCC-F03-013",
+      "family": "F03",
+      "source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "13. **SCC-F03-013 \u2014 Barrier honesty.** Local operations may stream; global sort, join, index, inferred-schema and complete membership barriers require explicit finite staging/coordination where necessary.",
+      "consolidated_invariant": "BL-12",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F03-014",
+      "original_id": "SCC-F03-014",
+      "family": "F03",
+      "source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "14. **SCC-F03-014 \u2014 Determinism.** Materialization and derived views have declared output order/tie policy; ambiguous equal-priority metadata and duplicate join keys fail under the default strict profile.",
+      "consolidated_invariant": "BL-15",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F03-015",
+      "original_id": "SCC-F03-015",
+      "family": "F03",
+      "source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "15. **SCC-F03-015 \u2014 Evidence fidelity.** Output provenance identifies contributing sources/records and planned dependencies at supported granularity; field-level lineage is not claimed without runtime evidence.",
+      "consolidated_invariant": "BL-06",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F03-016",
+      "original_id": "SCC-F03-016",
+      "family": "F03",
+      "source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "16. **SCC-F03-016 \u2014 One generation barrier.** Failure of any required derivation/qualification leaves the previous active generation unchanged. Independent publication scopes must be separately authored.",
+      "consolidated_invariant": "BL-32",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F03-017",
+      "original_id": "SCC-F03-017",
+      "family": "F03",
+      "source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "17. **SCC-F03-017 \u2014 Source consistency is not inferred.** Successful join, cached outputs and completed derivation never upgrade F-05 upstream snapshot/verification claims.",
+      "consolidated_invariant": "BL-28",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F03-018",
+      "original_id": "SCC-F03-018",
+      "family": "F03",
+      "source": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "18. **SCC-F03-018 \u2014 Representation policy ownership.** Prepared titles/bodies/HTML are explicit versioned inputs or outputs with correct stage order. Publisher-specific routing/template execution remains outside Content Collections.",
+      "consolidated_invariant": "BL-25",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F04-001",
+      "original_id": "SCC-F04-001",
+      "family": "F04",
+      "source": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/09-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "1. **SCC-F04-001 \u2014 One mandatory authoritative target schema.** Each owning document/records Content Collection must carry exactly one compiled Draft 2020-12 target schema, independently of original source format.",
+      "consolidated_invariant": "BL-18",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F04-002",
+      "original_id": "SCC-F04-002",
+      "family": "F04",
+      "source": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/09-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "2. **SCC-F04-002 \u2014 Root topology is authored.** `document` or `records` is declared before materialization and is never inferred from file extension or source JSON root type.",
+      "consolidated_invariant": "BL-02",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F04-003",
+      "original_id": "SCC-F04-003",
+      "family": "F04",
+      "source": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/09-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "3. **SCC-F04-003 \u2014 Four schema authorities.** Authored, declaration-generated, first-run inferred, and frozen inferred schemas have distinguishable source and guarantees.",
+      "consolidated_invariant": "BL-19",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F04-004",
+      "original_id": "SCC-F04-004",
+      "family": "F04",
+      "source": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/09-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "4. **SCC-F04-004 \u2014 Source/target contract separation.** Source schema metadata may guide explicit transformations but does not automatically become the target schema.",
+      "consolidated_invariant": "BL-18",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F04-005",
+      "original_id": "SCC-F04-005",
+      "family": "F04",
+      "source": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/09-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "5. **SCC-F04-005 \u2014 No authored-validation fallback.** A failed authored/declared/frozen schema validation cannot silently invoke inference to accept the data.",
+      "consolidated_invariant": "BL-21",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F04-006",
+      "original_id": "SCC-F04-006",
+      "family": "F04",
+      "source": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/09-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "6. **SCC-F04-006 \u2014 Complete target prerequisite.** No inferred schema may finalize from partial, failed or cancelled materialization. Source and target declared-scope completion are distinct F05 claims.",
+      "consolidated_invariant": "BL-20",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F04-007",
+      "original_id": "SCC-F04-007",
+      "family": "F04",
+      "source": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/09-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "7. **SCC-F04-007 \u2014 Constructive first inference.** Bootstrap synthesis constructs a descriptive schema and integrity-checks it against the completed target; this is not evidence of independent content correctness.",
+      "consolidated_invariant": "BL-20",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F04-008",
+      "original_id": "SCC-F04-008",
+      "family": "F04",
+      "source": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/09-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "8. **SCC-F04-008 \u2014 Empty records truthfulness.** An empty `records` root implies an array of objects from authored mode and zero field-type evidence, not guessed fields.",
+      "consolidated_invariant": "BL-20",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F04-009",
+      "original_id": "SCC-F04-009",
+      "family": "F04",
+      "source": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/09-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "9. **SCC-F04-009 \u2014 Empty/nested uncertainty disclosure.** A missing observation or empty nested array must produce a valid but appropriately weak schema and an explicit evidence gap.",
+      "consolidated_invariant": "BL-20",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F04-010",
+      "original_id": "SCC-F04-010",
+      "family": "F04",
+      "source": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/09-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "10. **SCC-F04-010 \u2014 Missing/null/empty distinction.** Absence, present null and present empty values remain distinct in inference summaries and output assertions.",
+      "consolidated_invariant": "BL-08",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F04-011",
+      "original_id": "SCC-F04-011",
+      "family": "F04",
+      "source": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/09-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "11. **SCC-F04-011 \u2014 Exact numerical semantics.** Numeric inference uses exact Swift-JSON mathematical values, including mathematical integrality; no Double rounding or fixed-width coercion.",
+      "consolidated_invariant": "BL-08",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F04-012",
+      "original_id": "SCC-F04-012",
+      "family": "F04",
+      "source": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/09-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "12. **SCC-F04-012 \u2014 Conservative structural default.** No speculative requiredness, closedness, enums, patterns, limits, formats, uniqueItems or business semantics are inferred by default.",
+      "consolidated_invariant": "BL-20",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F04-013",
+      "original_id": "SCC-F04-013",
+      "family": "F04",
+      "source": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/09-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "13. **SCC-F04-013 \u2014 Opt-in observed assertions.** Promoting observed common fields to `required` or other supported assertions requires a declared versioned policy with evidence of its observational origin.",
+      "consolidated_invariant": "BL-20",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F04-014",
+      "original_id": "SCC-F04-014",
+      "family": "F04",
+      "source": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/09-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "14. **SCC-F04-014 \u2014 Explicit variant semantics.** Do not invent `oneOf` discriminants or branch annotations from heterogeneous records by default. Authored/declared variants are allowed.",
+      "consolidated_invariant": "BL-20",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F04-015",
+      "original_id": "SCC-F04-015",
+      "family": "F04",
+      "source": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/09-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "15. **SCC-F04-015 \u2014 Schema/evidence separation.** The emitted ordinary JSON Schema is the validation contract; inference reports include observation coverage and authority/strength gaps outside the schema instance data.",
+      "consolidated_invariant": "BL-20",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F04-016",
+      "original_id": "SCC-F04-016",
+      "family": "F04",
+      "source": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/09-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "16. **SCC-F04-016 \u2014 Deterministic finite synthesis.** Summary construction, field sorting, schema bytes and compiler work have finite quotas; overflow fails rather than discarding observations.",
+      "consolidated_invariant": "BL-33",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F04-017",
+      "original_id": "SCC-F04-017",
+      "family": "F04",
+      "source": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/09-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "17. **SCC-F04-017 \u2014 Atomic first freeze.** Bootstrap schema and candidate content activation are coupled under the same immutable generation; failure preserves previous active state.",
+      "consolidated_invariant": "BL-21",
+      "clarifications": [
+        "CHANGE-04"
+      ],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F04-018",
+      "original_id": "SCC-F04-018",
+      "family": "F04",
+      "source": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/09-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "18. **SCC-F04-018 \u2014 No silent widening of frozen schemas.** Refresh uses pinned schema authority. Evolution requires explicit proposal and version transition; incompatible candidates fail.",
+      "consolidated_invariant": "BL-21",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F04-019",
+      "original_id": "SCC-F04-019",
+      "family": "F04",
+      "source": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/09-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "19. **SCC-F04-019 \u2014 Applicable descriptor distinction.** Immediate raw declarations are not effective instance descriptors. Resolve only applicable successful annotations and explicit conflict policy.",
+      "consolidated_invariant": "BL-22",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F04-020",
+      "original_id": "SCC-F04-020",
+      "family": "F04",
+      "source": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/09-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "20. **SCC-F04-020 \u2014 Schema annotations do not mutate content.** `default`, `format` annotation, titles and descriptions are not normalization/conversion/HTML instructions.",
+      "consolidated_invariant": "BL-23",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F04-021",
+      "original_id": "SCC-F04-021",
+      "family": "F04",
+      "source": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/09-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "21. **SCC-F04-021 \u2014 Dependency/reuse soundness.** Schema revision/profile/target selection/transform inputs participate in F03 invalidation; deletion correctness and negative dependencies require safe recompute or proven exact deltas.",
+      "consolidated_invariant": "BL-17",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F04-022",
+      "original_id": "SCC-F04-022",
+      "family": "F04",
+      "source": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/09-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "22. **SCC-F04-022 \u2014 Coverage and content semantics remain separate.** Schema qualification cannot upgrade acquisition completeness, cross-source consistency, identity/reference validation or final F05 sealing claims.",
+      "consolidated_invariant": "BL-26",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-001",
+      "original_id": "SCC-F05-001",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-001 \u2014 Four evidence planes.** Coverage, consistency, qualification and activation MUST be independently represented and tested. No one plane MAY silently upgrade another.",
+      "consolidated_invariant": "BL-26",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-002",
+      "original_id": "SCC-F05-002",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-002 \u2014 Authored atomic scope.** Each build MUST declare its complete atomic generation scope, all required sources/branches and target root modes before acquiring source data.",
+      "consolidated_invariant": "BL-27",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-003",
+      "original_id": "SCC-F05-003",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-003 \u2014 Source selector commitment.** The accepted source scope, projection profile, selector version and format policies MUST be bound to the build plan and source evidence.",
+      "consolidated_invariant": "BL-06",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-004",
+      "original_id": "SCC-F05-004",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-004 \u2014 Whole-source truthfulness.** Whole-source verification MUST require full declared universe enumeration/framing/EOF checks and all appropriate terminal provider, decoder and extractor completions.",
+      "consolidated_invariant": "BL-26",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-005",
+      "original_id": "SCC-F05-005",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-005 \u2014 Selected-scope truthfulness.** Selected-scope verification MAY be accepted only when explicitly permitted and reported as selected scope. It MUST NOT imply unexamined data are valid.",
+      "consolidated_invariant": "BL-26",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-006",
+      "original_id": "SCC-F05-006",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-006 \u2014 Fan-out delivery closure.** All F02 required branches MUST receive exactly their declared views; source selector union MUST NOT change branch-specific projected JSON semantics.",
+      "consolidated_invariant": "BL-11",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-007",
+      "original_id": "SCC-F05-007",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-007 \u2014 Triple source completion.** Provider, decoder and extractor completion evidence MUST be separate; a target-transform end event MUST NOT substitute for source completion.",
+      "consolidated_invariant": "BL-09",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-008",
+      "original_id": "SCC-F05-008",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-008 \u2014 Integrity semantics.** An observed digest MUST NOT be represented as a verified expected digest or authentication; transport completion, digest verification, source revision and source snapshot MUST be separate.",
+      "consolidated_invariant": "BL-28",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-009",
+      "original_id": "SCC-F05-009",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-009 \u2014 No snapshot fabrication.** Matching ETags, response statuses, filenames, timestamps or observed hashes MUST NOT be promoted into coordinated cross-source snapshots without a qualified witness.",
+      "consolidated_invariant": "BL-28",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-010",
+      "original_id": "SCC-F05-010",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-010 \u2014 Consistency as evidence predicates.** The seal MUST retain the actual consistency evidence vector; consumer policy MUST evaluate independent requirements, not infer a total strength score.",
+      "consolidated_invariant": "BL-26",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-011",
+      "original_id": "SCC-F05-011",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-011 \u2014 Trustworthy coordination.** Strict coordinated-snapshot requirements MUST be satisfied by verified, scoped, trusted coordination evidence, not a matching human-authored label.",
+      "consolidated_invariant": "BL-28",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-012",
+      "original_id": "SCC-F05-012",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-012 \u2014 Freshness separation.** Source freshness/currentness MUST NOT be conflated with acquisition completeness, revision equality or generation immutability.",
+      "consolidated_invariant": "BL-26",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-013",
+      "original_id": "SCC-F05-013",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-013 \u2014 Plan/build receipt binding.** Every completion/qualification receipt MUST match the same build, plan and relevant stage/input-version identities. Untrusted callers MUST NOT be allowed to forge passing receipts.",
+      "consolidated_invariant": "BL-27",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-014",
+      "original_id": "SCC-F05-014",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-014 \u2014 All materializations settle.** Exactly all required target roots MUST complete under their authored `document` or `records` modes before the generation can seal.",
+      "consolidated_invariant": "BL-24",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-015",
+      "original_id": "SCC-F05-015",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-015 \u2014 Target-schema exclusivity.** Each owning root MUST have one compiled target schema; no source schema MUST be implicitly adopted as a competing target authority.",
+      "consolidated_invariant": "BL-18",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-016",
+      "original_id": "SCC-F05-016",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-016 \u2014 Bootstrap honesty.** F04 initial inferred-schema conformance MUST be identified as synthesis integrity, with an inference weakness report and explicit minimum-strength policy.",
+      "consolidated_invariant": "BL-20",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-017",
+      "original_id": "SCC-F05-017",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-017 \u2014 Atomic schema freeze.** A newly accepted bootstrap schema MUST freeze and become authoritative only with activation of the same generation; concurrent bootstraps require CAS/rebase handling.",
+      "consolidated_invariant": "BL-21",
+      "clarifications": [
+        "CHANGE-04"
+      ],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-018",
+      "original_id": "SCC-F05-018",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-018 \u2014 Frozen authority on refresh.** A later refresh MUST use its selected prior frozen schema or explicitly authorized evolution; implicit re-inference to avoid a failed validation is forbidden.",
+      "consolidated_invariant": "BL-21",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-019",
+      "original_id": "SCC-F05-019",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-019 \u2014 Semantic qualification.** Identity uniqueness, declared reference checks, required views, metadata inheritance, and qualified representations MUST pass independently of target JSON Schema.",
+      "consolidated_invariant": "BL-24",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-020",
+      "original_id": "SCC-F05-020",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-020 \u2014 Dependency closure.** The gate MUST validate positive, absent and membership dependencies or conservatively invalidate/recompute any stage whose narrower dependency correctness cannot be shown.",
+      "consolidated_invariant": "BL-17",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-021",
+      "original_id": "SCC-F05-021",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-021 \u2014 Finite resource honesty.** All acquisition, fan-out, transform, join, inference, schema, staging, retries and seal work MUST obey explicit finite applicable budgets; excess is failure, not silent truncation.",
+      "consolidated_invariant": "BL-33",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-022",
+      "original_id": "SCC-F05-022",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-022 \u2014 Immutable artifact closure.** A seal MUST cite available immutable target roots, schema resources, indexes, representations, descriptors and assets whose encoding and digest verification are qualified.",
+      "consolidated_invariant": "BL-29",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-023",
+      "original_id": "SCC-F05-023",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-023 \u2014 Seal before activation.** Sealing MUST establish an immutable completed candidate independently of choosing it as active. An unactivated seal MUST NOT be visible as current content.",
+      "consolidated_invariant": "BL-29",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-024",
+      "original_id": "SCC-F05-024",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-024 \u2014 Atomic generation selection.** Activation MUST be one version-checked atomic commit of generation authority and schema pins, not per-collection partial promotion.",
+      "consolidated_invariant": "BL-30",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-025",
+      "original_id": "SCC-F05-025",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-025 \u2014 CAS conflict discipline.** Activation from a stale predecessor MUST fail or undergo explicit requalification; no automatic last-writer-wins override.",
+      "consolidated_invariant": "BL-30",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-026",
+      "original_id": "SCC-F05-026",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-026 \u2014 Pinned reader generation.** A consumer MUST pin one generation across all collection/descriptor/view/resource references in its declared read scope.",
+      "consolidated_invariant": "BL-31",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-027",
+      "original_id": "SCC-F05-027",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-027 \u2014 Fail-closed rollback.** Failure/cancellation before activation MUST preserve the previous active generation and schema authority; cleanup/diagnostics MUST NOT publish partial results.",
+      "consolidated_invariant": "BL-32",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-028",
+      "original_id": "SCC-F05-028",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-028 \u2014 Crash-qualified storage.** Each supported storage backend MUST prove activation atomicity, recovery and availability of referenced immutable artifacts under its stated crash/durability assumptions.",
+      "consolidated_invariant": "BL-38",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-029",
+      "original_id": "SCC-F05-029",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-029 \u2014 Safe retention.** Superseded generations and blobs MUST be retained while any qualified reader pin, lease or retention rule requires them; garbage collection MUST NOT invalidate live handles.",
+      "consolidated_invariant": "BL-31",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-030",
+      "original_id": "SCC-F05-030",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-030 \u2014 Publication boundary.** Content Generation activation MUST NOT be represented as atomic website/files/CDN publication. A host publisher requires its own release contract.",
+      "consolidated_invariant": "BL-37",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-031",
+      "original_id": "SCC-F05-031",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-031 \u2014 Reproducible evidence.** The seal MUST record content encoding/hash algorithm identity, compiler/adapter/transform/schema versions, nonsecret plan scope and exact relevant policy versions.",
+      "consolidated_invariant": "BL-35",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-032",
+      "original_id": "SCC-F05-032",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-032 \u2014 Audit confidentiality.** Public manifests/logs MUST NOT expose source credentials, signed URLs, private absolute paths, sensitive revision tokens or unredacted source content by default.",
+      "consolidated_invariant": "BL-05",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-033",
+      "original_id": "SCC-F05-033",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-033 \u2014 Distinct error outcomes.** Invalid data, insufficient consistency, incomplete scope, seal-integrity error, activation conflict and publication error MUST remain distinguishable.",
+      "consolidated_invariant": "BL-34",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-034",
+      "original_id": "SCC-F05-034",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-034 \u2014 No silent source-schema gate.** Whole/selected source framing validation is mandatory per declared coverage; an upstream domain JSON Schema conformance check remains optional unless explicitly authored.",
+      "consolidated_invariant": "BL-18",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-035",
+      "original_id": "SCC-F05-035",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-035 \u2014 Replay equivalence.** Multi-pass source reads, cached snapshots or F02 staging MUST carry checkable equality/coverage evidence and may not silently mix mutable input revisions.",
+      "consolidated_invariant": "BL-12",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    },
+    {
+      "id": "SCC-F05-036",
+      "original_id": "SCC-F05-036",
+      "family": "F05",
+      "source": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "retained_source_line": "**SCC-F05-036 \u2014 No unsupported portability promise.** Platform-specific filesystem durability, SQLite WAL, secure temporary storage, and network consistency claims MUST be explicitly qualified per target and host capability.",
+      "consolidated_invariant": "BL-38",
+      "clarifications": [],
+      "status": "retained_full_source_obligation"
+    }
+  ]
+}

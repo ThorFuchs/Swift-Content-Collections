@@ -1,0 +1,49 @@
+{
+  "profile": "exposure-limits-v1",
+  "inclusive": true,
+  "overflow": "failBeforeGrowth",
+  "limits": {
+    "bindings": 64,
+    "bindingNameUTF8Bytes": 128,
+    "preparedNodes": 100000,
+    "maximumDepth": 64,
+    "recordsPerBinding": 1000,
+    "totalRecords": 10000,
+    "canonicalTextAndKeyUTF8Bytes": 8388608,
+    "numberTokenUTF8Bytes": 1048576,
+    "descriptorFields": 10000,
+    "descriptorTextUTF8Bytes": 1048576,
+    "representationPayloadUTF8Bytes": 8388608,
+    "representationSlots": 10000,
+    "resourceMapEntries": 1000,
+    "resourceMapUTF8Bytes": 1048576,
+    "perBufferedResourceBytes": 8388608,
+    "totalBufferedResourceBytes": 33554432,
+    "reportEntries": 10000,
+    "logicalRetainedBytes": 67108864,
+    "workUnits": 10000000,
+    "storeOperations": 20000,
+    "siblingOperations": 20000
+  },
+  "zeroCapacity": "valid for optional product domains; any attempted positive charge fails; required bindings must be nonempty",
+  "accounting": "one outer ledger per exposure; repeated reachable occurrences charged; sibling per-call meters remain independent; no RSS claim",
+  "logicalWeights": {
+    "bindingBase": 128,
+    "nodeOccurrence": 64,
+    "descriptorField": 64,
+    "representationSlot": 128,
+    "resourceMapEntry": 256,
+    "reportEntry": 128,
+    "pageMetadata": 128,
+    "pathSegment": 32,
+    "ownedUTF8Byte": 1
+  },
+  "projection": "new explicit finite ledger of same profile; charged again for projected occurrences/text/keys and retained source exposure; no unsafe free alias admission",
+  "checkpoints": "before operation, after await, each node/entry, after native conversion and before result issuance",
+  "numericPublicCallCaps": {
+    "workUnits": 4096,
+    "numericWorkUnits": 4096,
+    "conservativeOuterDebit": 8192,
+    "unreportedCalls": "pre-debit full ceiling, retain on error; do not fake remaining shared meter"
+  }
+}

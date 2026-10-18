@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "requirements": [
+    {
+      "id": "S06-R001",
+      "chapter": "S06",
+      "requirement": "Identity policy is authored over final records, never guessed",
+      "document": "specification/S06-IDENTITY-AND-REFERENCES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S06-R002",
+      "chapter": "S06",
+      "requirement": "Stable IDs are exact nonempty strings unique within a collection",
+      "document": "specification/S06-IDENTITY-AND-REFERENCES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S06-R003",
+      "chapter": "S06",
+      "requirement": "Optional identity permits only missing input to be anonymous",
+      "document": "specification/S06-IDENTITY-AND-REFERENCES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S06-R004",
+      "chapter": "S06",
+      "requirement": "Source-origin identity is explicitly authorized and separate metadata",
+      "document": "specification/S06-IDENTITY-AND-REFERENCES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S06-R005",
+      "chapter": "S06",
+      "requirement": "Stable reference rules target admitted same-scope records collections",
+      "document": "specification/S06-IDENTITY-AND-REFERENCES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S06-R006",
+      "chapter": "S06",
+      "requirement": "Reference presence, explicit null and target absence remain distinct from errors",
+      "document": "specification/S06-IDENTITY-AND-REFERENCES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S06-R007",
+      "chapter": "S06",
+      "requirement": "Resolution waits for complete identity indexes and required edges block seal",
+      "document": "specification/S06-IDENTITY-AND-REFERENCES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S06-R008",
+      "chapter": "S06",
+      "requirement": "Domain cycles do not trigger recursive expansion or permit stage cycles",
+      "document": "specification/S06-IDENTITY-AND-REFERENCES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S06-R009",
+      "chapter": "S06",
+      "requirement": "Following a reference requires explicit pinned bounded preparation",
+      "document": "specification/S06-IDENTITY-AND-REFERENCES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S06-R010",
+      "chapter": "S06",
+      "requirement": "Optional unresolved edges carry absence/keyspace dependencies",
+      "document": "specification/S06-DEPENDENCIES-AND-APIS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S06-R011",
+      "chapter": "S06",
+      "requirement": "Views reference unchanged qualified owners; changed JSON is a new target",
+      "document": "specification/S06-VIEWS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S06-R012",
+      "chapter": "S06",
+      "requirement": "Stable and generation-local view lifetimes cannot be confused",
+      "document": "specification/S06-VIEWS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S06-R013",
+      "chapter": "S06",
+      "requirement": "View tokens/ordinals are validated against declared owners and population",
+      "document": "specification/S06-VIEWS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S06-R014",
+      "chapter": "S06",
+      "requirement": "View order and ties are deterministic under the one transform authority",
+      "document": "specification/S06-VIEWS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S06-R015",
+      "chapter": "S06",
+      "requirement": "Duplicate policy and view occurrence position are explicit",
+      "document": "specification/S06-VIEWS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S06-R016",
+      "chapter": "S06",
+      "requirement": "Views preserve original descriptors/provenance/products without reinterpretation",
+      "document": "specification/S06-VIEWS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S06-R017",
+      "chapter": "S06",
+      "requirement": "View dependencies include complete population and future matches",
+      "document": "specification/S06-VIEWS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S06-R018",
+      "chapter": "S06",
+      "requirement": "Reuse needs sound current dependency/evidence and conservative fallback",
+      "document": "specification/S06-DEPENDENCIES-AND-APIS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S06-R019",
+      "chapter": "S06",
+      "requirement": "View pages are bounded complete entries with generation-bound continuations",
+      "document": "specification/S06-VIEWS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S06-R020",
+      "chapter": "S06",
+      "requirement": "All declared views and prerequisites participate in the acyclic generation gate",
+      "document": "specification/S06-DEPENDENCIES-AND-APIS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S08-R001",
+      "chapter": "S08",
+      "requirement": "Plan captures complete scope and authority state before acquisition",
+      "document": "specification/S08-CANDIDATE-AND-SEAL.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S08-R002",
+      "chapter": "S08",
+      "requirement": "Allocation identity avoids circular manifest/artifact digests",
+      "document": "specification/S08-ENCODING-AND-IDENTITY.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S08-R003",
+      "chapter": "S08",
+      "requirement": "Candidate mutation, sealing and selection history have separate states",
+      "document": "specification/S08-CANDIDATE-AND-SEAL.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S08-R004",
+      "chapter": "S08",
+      "requirement": "Typed receipt set binds issuer/build/plan/stage/input/output, not boolean summaries",
+      "document": "specification/S08-CANDIDATE-AND-SEAL.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S08-R005",
+      "chapter": "S08",
+      "requirement": "Coverage, consistency and freshness remain independent truthful evidence",
+      "document": "specification/S08-CANDIDATE-AND-SEAL.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S08-R006",
+      "chapter": "S08",
+      "requirement": "Every owning root/schema/semantic/required product settles before seal",
+      "document": "specification/S08-CANDIDATE-AND-SEAL.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S08-R007",
+      "chapter": "S08",
+      "requirement": "Artifact closure is immutable integrity-checked and available under admitted profile",
+      "document": "specification/S08-CANDIDATE-AND-SEAL.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S08-R008",
+      "chapter": "S08",
+      "requirement": "A complete seal is distinct from active selection and cannot be amended",
+      "document": "specification/S08-CANDIDATE-AND-SEAL.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S08-R009",
+      "chapter": "S08",
+      "requirement": "SCCV preserves exact scalar identity and content member/array order",
+      "document": "specification/S08-ENCODING-AND-IDENTITY.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S08-R010",
+      "chapter": "S08",
+      "requirement": "Exact number wire uses bounded public sibling normalization, not source-spelling identity",
+      "document": "specification/S08-ENCODING-AND-IDENTITY.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S08-R011",
+      "chapter": "S08",
+      "requirement": "Blob and typed revision hashes have explicit domains/framing and no trust elevation",
+      "document": "specification/S08-ENCODING-AND-IDENTITY.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S08-R012",
+      "chapter": "S08",
+      "requirement": "Versioned manifest has strict complete catalogs, authorities and evidence fields",
+      "document": "specification/S08-MANIFEST.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S08-R013",
+      "chapter": "S08",
+      "requirement": "Artifact inventory closes over a finite verified DAG without self-hash recursion",
+      "document": "specification/S08-MANIFEST.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S08-R014",
+      "chapter": "S08",
+      "requirement": "CAS checks store/scope/epoch/generation/authority token and never wraps epoch",
+      "document": "specification/S08-ACTIVATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S08-R015",
+      "chapter": "S08",
+      "requirement": "Activation atomically commits selection, schema state and request receipt",
+      "document": "specification/S08-ACTIVATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S08-R016",
+      "chapter": "S08",
+      "requirement": "Bootstrap/evolution/removal tombstones cannot bypass selected schema authority",
+      "document": "specification/S08-ACTIVATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S08-R017",
+      "chapter": "S08",
+      "requirement": "Idempotency binds immutable request and returns original historical receipt",
+      "document": "specification/S08-ACTIVATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S08-R018",
+      "chapter": "S08",
+      "requirement": "Unknown commit/cancellation disposition is resolved rather than assumed rollback",
+      "document": "specification/S08-ACTIVATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S08-R019",
+      "chapter": "S08",
+      "requirement": "Conflict preserves seal/history and requires explicit new-build requalification",
+      "document": "specification/S08-ACTIVATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S08-R020",
+      "chapter": "S08",
+      "requirement": "Readers capture one leased generation; inactive seal reads are explicit",
+      "document": "specification/S08-READERS-RECOVERY-AND-APIS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S08-R021",
+      "chapter": "S08",
+      "requirement": "GC preserves all pins/handles/history/in-flight closure obligations",
+      "document": "specification/S08-READERS-RECOVERY-AND-APIS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S08-R022",
+      "chapter": "S08",
+      "requirement": "Recovery yields complete old/new state or explicit integrity failure, no silent fallback",
+      "document": "specification/S08-READERS-RECOVERY-AND-APIS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S08-R023",
+      "chapter": "S08",
+      "requirement": "Volatile and qualified persistent profiles state honest platform guarantees",
+      "document": "specification/S08-READERS-RECOVERY-AND-APIS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S08-R024",
+      "chapter": "S08",
+      "requirement": "Publisher activation and confidential audit data remain separate boundaries",
+      "document": "specification/S08-ACTIVATION.md",
+      "status": "specified_implementation_qualification_pending"
+    }
+  ]
+}

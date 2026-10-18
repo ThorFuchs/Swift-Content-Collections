@@ -1,0 +1,180 @@
+{
+  "profile": "scc-command-plan-v1",
+  "commands": [
+    {
+      "id": "resolve",
+      "workingDirectoryRole": "root",
+      "argv": [
+        "env",
+        "-u",
+        "SWIFTCI_USE_LOCAL_DEPS",
+        "swift",
+        "package",
+        "resolve"
+      ],
+      "family": "build",
+      "state": "materialize_in_S16_then_execute_during_implementation",
+      "successRequires": "actual expected tests/steps discovered and reached,zero exit,assertions and complete evidence; empty filter/skip/unavailable is not pass"
+    },
+    {
+      "id": "core-build",
+      "workingDirectoryRole": "root",
+      "argv": [
+        "swift",
+        "build",
+        "--target",
+        "ContentCollectionsCore"
+      ],
+      "family": "build",
+      "state": "materialize_in_S16_then_execute_during_implementation",
+      "successRequires": "actual expected tests/steps discovered and reached,zero exit,assertions and complete evidence; empty filter/skip/unavailable is not pass"
+    },
+    {
+      "id": "debug-build",
+      "workingDirectoryRole": "root",
+      "argv": [
+        "swift",
+        "build"
+      ],
+      "family": "build",
+      "state": "materialize_in_S16_then_execute_during_implementation",
+      "successRequires": "actual expected tests/steps discovered and reached,zero exit,assertions and complete evidence; empty filter/skip/unavailable is not pass"
+    },
+    {
+      "id": "optimized-build",
+      "workingDirectoryRole": "root",
+      "argv": [
+        "swift",
+        "build",
+        "-c",
+        "release"
+      ],
+      "family": "build",
+      "state": "materialize_in_S16_then_execute_during_implementation",
+      "successRequires": "actual expected tests/steps discovered and reached,zero exit,assertions and complete evidence; empty filter/skip/unavailable is not pass"
+    },
+    {
+      "id": "budget-contracts",
+      "workingDirectoryRole": "root",
+      "argv": [
+        "swift",
+        "test",
+        "--filter",
+        "ContentBudgetContractTests"
+      ],
+      "family": "budgetsPrivacy",
+      "state": "materialize_in_S16_then_execute_during_implementation",
+      "successRequires": "actual expected tests/steps discovered and reached,zero exit,assertions and complete evidence; empty filter/skip/unavailable is not pass"
+    },
+    {
+      "id": "artifact-codecs",
+      "workingDirectoryRole": "root",
+      "argv": [
+        "swift",
+        "test",
+        "--filter",
+        "ContentArtifactCodecTests"
+      ],
+      "family": "codecs",
+      "state": "materialize_in_S16_then_execute_during_implementation",
+      "successRequires": "actual expected tests/steps discovered and reached,zero exit,assertions and complete evidence; empty filter/skip/unavailable is not pass"
+    },
+    {
+      "id": "atlas",
+      "workingDirectoryRole": "root",
+      "argv": [
+        "swift",
+        "test",
+        "--filter",
+        "SourceToSealAtlasTests"
+      ],
+      "family": "atlas",
+      "state": "materialize_in_S16_then_execute_during_implementation",
+      "successRequires": "actual expected tests/steps discovered and reached,zero exit,assertions and complete evidence; empty filter/skip/unavailable is not pass"
+    },
+    {
+      "id": "native-media",
+      "workingDirectoryRole": "root",
+      "argv": [
+        "swift",
+        "test",
+        "--filter",
+        "ContentMediaQualificationTests"
+      ],
+      "family": "media",
+      "state": "materialize_in_S16_then_execute_during_implementation",
+      "successRequires": "actual expected tests/steps discovered and reached,zero exit,assertions and complete evidence; empty filter/skip/unavailable is not pass"
+    },
+    {
+      "id": "external-core",
+      "workingDirectoryRole": "externalCore",
+      "argv": [
+        "swift",
+        "run",
+        "PublicCoreConsumer"
+      ],
+      "family": "externalCore",
+      "state": "materialize_in_S16_then_execute_during_implementation",
+      "successRequires": "actual expected tests/steps discovered and reached,zero exit,assertions and complete evidence; empty filter/skip/unavailable is not pass"
+    },
+    {
+      "id": "external-reader",
+      "workingDirectoryRole": "externalReader",
+      "argv": [
+        "swift",
+        "run",
+        "PublicReaderConsumer"
+      ],
+      "family": "externalReader",
+      "state": "materialize_in_S16_then_execute_during_implementation",
+      "successRequires": "actual expected tests/steps discovered and reached,zero exit,assertions and complete evidence; empty filter/skip/unavailable is not pass"
+    },
+    {
+      "id": "native-faults",
+      "workingDirectoryRole": "root",
+      "argv": [
+        "python3",
+        "Scripts/Qualification/run_faults.py",
+        "--lane",
+        "<exact-native-lane>"
+      ],
+      "family": "nativeFaults",
+      "state": "materialize_in_S16_then_execute_during_implementation",
+      "successRequires": "actual expected tests/steps discovered and reached,zero exit,assertions and complete evidence; empty filter/skip/unavailable is not pass"
+    },
+    {
+      "id": "CLI-contracts",
+      "workingDirectoryRole": "root",
+      "argv": [
+        "python3",
+        "Scripts/Qualification/run_cli.py",
+        "--lane",
+        "<exact-native-lane>"
+      ],
+      "family": "CLI",
+      "state": "materialize_in_S16_then_execute_during_implementation",
+      "successRequires": "actual expected tests/steps discovered and reached,zero exit,assertions and complete evidence; empty filter/skip/unavailable is not pass"
+    },
+    {
+      "id": "benchmarks",
+      "workingDirectoryRole": "separateBenchmarkPackage",
+      "argv": [
+        "swift",
+        "run",
+        "-c",
+        "release",
+        "ContentCollectionsBenchmarks",
+        "--manifest",
+        "workloads-v1.json",
+        "--output",
+        "<fresh-owned-run-directory>"
+      ],
+      "family": "benchmarks",
+      "state": "materialize_in_S16_then_execute_during_implementation",
+      "successRequires": "actual expected tests/steps discovered and reached,zero exit,assertions and complete evidence; empty filter/skip/unavailable is not pass"
+    }
+  ],
+  "crossCompilation": "actual Swift SDK/destination options recorded by qualified runner,not guessed shell flags",
+  "benchmarkPackage": "separate package,not a new root public product",
+  "externalConsumers": "outside root/sibling source trees; explicit clean root checkout source reference permitted before publication; no sibling local override"
+}

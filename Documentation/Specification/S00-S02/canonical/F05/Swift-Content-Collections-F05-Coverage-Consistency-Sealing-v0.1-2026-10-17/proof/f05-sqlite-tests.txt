@@ -1,0 +1,14 @@
+test_competing_stale_pointer_is_denied (test_sqlite_activation_oracle.SQLiteActivationTests.test_competing_stale_pointer_is_denied) ... ok
+test_failed_activation_has_no_new_generation (test_sqlite_activation_oracle.SQLiteActivationTests.test_failed_activation_has_no_new_generation) ... ok
+test_new_reader_cannot_see_partial_manifest_update (test_sqlite_activation_oracle.SQLiteActivationTests.test_new_reader_cannot_see_partial_manifest_update) ... ok
+test_postcommit_crash_preserves_new_generation_and_schema (test_sqlite_activation_oracle.SQLiteActivationTests.test_postcommit_crash_preserves_new_generation_and_schema) ... ok
+test_precommit_crash_rolls_back_everything (test_sqlite_activation_oracle.SQLiteActivationTests.test_precommit_crash_rolls_back_everything) ... ok
+test_rollback_does_not_destroy_previous_manifest (test_sqlite_activation_oracle.SQLiteActivationTests.test_rollback_does_not_destroy_previous_manifest) ... ok
+test_separate_schema_and_content_in_single_transaction (test_sqlite_activation_oracle.SQLiteActivationTests.test_separate_schema_and_content_in_single_transaction) ... ok
+test_single_transaction_stages_schema_and_generation (test_sqlite_activation_oracle.SQLiteActivationTests.test_single_transaction_stages_schema_and_generation) ... ok
+test_wal_reader_sees_pinned_old_snapshot (test_sqlite_activation_oracle.SQLiteActivationTests.test_wal_reader_sees_pinned_old_snapshot) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.106s
+
+OK

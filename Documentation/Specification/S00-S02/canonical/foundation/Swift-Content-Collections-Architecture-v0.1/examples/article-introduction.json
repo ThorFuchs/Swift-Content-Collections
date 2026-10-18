@@ -1,0 +1,7 @@
+{
+  "id": "introduction",
+  "title": "Swift & Vapor",
+  "author_id": "ada",
+  "published": true,
+  "body": "Hello **world**. This is our content layer."
+}

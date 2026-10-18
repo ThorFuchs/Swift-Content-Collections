@@ -1,0 +1,4 @@
+{% comment %}Explicitly passed System Values survive isolated render bindings.{% endcomment %}
+<a href="{{ article.url | escape }}">
+  {{ article.title | escape }}
+</a>

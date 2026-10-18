@@ -1,0 +1,32 @@
+{
+  "profile": "public-descriptor-v1",
+  "default": "none",
+  "allowedFields": [
+    "title",
+    "description",
+    "type",
+    "format",
+    "required",
+    "nullable",
+    "deprecated"
+  ],
+  "unknownKnowledge": "omit with status in report",
+  "forbidden": [
+    "raw schema",
+    "origin document",
+    "credentials",
+    "source URL/path/query",
+    "raw diagnostics",
+    "unfiltered annotations"
+  ],
+  "fieldPolicies": {
+    "title": "effective S05 title string",
+    "description": "effective S05 description string",
+    "type": "ordered declared JSON type names when known",
+    "format": "known exact effective format string",
+    "required": "known bool for owner applicability",
+    "nullable": "known bool; undetermined omitted",
+    "deprecated": "known bool; undetermined omitted"
+  },
+  "changesCanonicalVisibility": false
+}

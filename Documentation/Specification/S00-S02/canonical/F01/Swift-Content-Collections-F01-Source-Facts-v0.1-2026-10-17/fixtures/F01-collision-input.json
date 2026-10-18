@@ -1,0 +1,10 @@
+{
+  "data": {
+    "origin": "AUTHORED_SOURCE_FIELD",
+    "title": "User-controlled JSON property"
+  },
+  "origin": {
+    "logicalRelativePath": "posts/research.md",
+    "fileStem": "research"
+  }
+}

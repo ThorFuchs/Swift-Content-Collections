@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "requirements": [
+    {
+      "id": "S15-R001",
+      "requirement": "Keep inherited obligations and evidence levels distinct",
+      "document": "specification/S15-QUALIFICATION-PROGRAMME.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R002",
+      "requirement": "Require actual external public consumers",
+      "document": "specification/S15-QUALIFICATION-PROGRAMME.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R003",
+      "requirement": "Bind checks to exact build and target tuples",
+      "document": "specification/S15-QUALIFICATION-PROGRAMME.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R004",
+      "requirement": "Preserve source-to-seal global state assertions",
+      "document": "specification/S15-QUALIFICATION-PROGRAMME.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R005",
+      "requirement": "Map every required inherited check or explicit blocker",
+      "document": "specification/S15-QUALIFICATION-PROGRAMME.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R006",
+      "requirement": "Keep static validation separate from runtime and authenticity",
+      "document": "specification/S15-QUALIFICATION-PROGRAMME.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R007",
+      "requirement": "Freeze exact candidate identities without fabricating locks",
+      "document": "specification/S15-DEPENDENCIES-AND-BUILDS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R008",
+      "requirement": "Reconcile declared transitive constraints",
+      "document": "specification/S15-DEPENDENCIES-AND-BUILDS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R009",
+      "requirement": "Exclude hidden dependency overrides and moving downloads",
+      "document": "specification/S15-DEPENDENCIES-AND-BUILDS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R010",
+      "requirement": "Keep unavailable public products and host pin conflicts blocked",
+      "document": "specification/S15-DEPENDENCIES-AND-BUILDS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R011",
+      "requirement": "Preserve public ownership with explicit private media graph delta",
+      "document": "specification/S15-DEPENDENCIES-AND-BUILDS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R012",
+      "requirement": "Generate and verify full native source/config/license closure",
+      "document": "specification/S15-DEPENDENCIES-AND-BUILDS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R013",
+      "requirement": "Qualify exact native architecture and OS profiles",
+      "document": "specification/S15-PLATFORM-LANES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R014",
+      "requirement": "Keep Apple floors and SDK scope explicit",
+      "document": "specification/S15-PLATFORM-LANES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R015",
+      "requirement": "Keep WASI and 32-bit addressability truthful",
+      "document": "specification/S15-PLATFORM-LANES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R016",
+      "requirement": "Require native host/kernel/filesystem records",
+      "document": "specification/S15-PLATFORM-LANES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R017",
+      "requirement": "Treat skipped/empty/unrun required lanes as blockers",
+      "document": "specification/S15-PLATFORM-LANES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R018",
+      "requirement": "Keep separate integrations out of root support claims",
+      "document": "specification/S15-PLATFORM-LANES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R019",
+      "requirement": "Bind all native symbols/configuration privately",
+      "document": "specification/S15-NATIVE-BUILD-PROFILES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R020",
+      "requirement": "Preserve YAML and TOML per-profile native semantics",
+      "document": "specification/S15-NATIVE-BUILD-PROFILES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R021",
+      "requirement": "Preserve Expat/Markdown/HTML native acceptance boundaries",
+      "document": "specification/S15-NATIVE-BUILD-PROFILES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R022",
+      "requirement": "Generate SQLite from exact Git/Fossil source identity",
+      "document": "specification/S15-NATIVE-BUILD-PROFILES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R023",
+      "requirement": "Share one required SQLite build across Source and Store",
+      "document": "specification/S15-NATIVE-BUILD-PROFILES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R024",
+      "requirement": "Keep native allocation/thread and sanitizer evidence scoped",
+      "document": "specification/S15-NATIVE-BUILD-PROFILES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R025",
+      "requirement": "Qualify actual bytes under static image profile",
+      "document": "specification/S15-MEDIA-QUALIFICATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R026",
+      "requirement": "Enforce complete frame/container/end validation",
+      "document": "specification/S15-MEDIA-QUALIFICATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R027",
+      "requirement": "Bound dimensions output metadata and native ownership",
+      "document": "specification/S15-MEDIA-QUALIFICATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R028",
+      "requirement": "Freeze actual codec/dependency source and runtime settings",
+      "document": "specification/S15-MEDIA-QUALIFICATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R029",
+      "requirement": "Bind receipts to actual resource/profile and publication order",
+      "document": "specification/S15-MEDIA-QUALIFICATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R030",
+      "requirement": "Preserve cancellation and unsupported-native paths",
+      "document": "specification/S15-MEDIA-QUALIFICATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R031",
+      "requirement": "Rendezvous at reached owned fault checkpoints",
+      "document": "specification/S15-FAULTS-AND-LIFETIMES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R032",
+      "requirement": "Exercise real ancestor escrow/lease and first-cause races",
+      "document": "specification/S15-FAULTS-AND-LIFETIMES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R033",
+      "requirement": "Exercise real blocked workers and late output revocation",
+      "document": "specification/S15-FAULTS-AND-LIFETIMES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R034",
+      "requirement": "Exercise real SQLite CAS journal recovery and GC",
+      "document": "specification/S15-FAULTS-AND-LIFETIMES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R035",
+      "requirement": "Exercise native source/HTTP and output boundaries",
+      "document": "specification/S15-FAULTS-AND-LIFETIMES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R036",
+      "requirement": "Exercise bounded privacy and failed logging paths",
+      "document": "specification/S15-FAULTS-AND-LIFETIMES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R037",
+      "requirement": "Gate measurements on exact correctness witnesses",
+      "document": "specification/S15-BENCHMARKS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R038",
+      "requirement": "Freeze deterministic generated inputs and timing boundaries",
+      "document": "specification/S15-BENCHMARKS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R039",
+      "requirement": "Separate cold warm end-to-end and helper measurements",
+      "document": "specification/S15-BENCHMARKS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R040",
+      "requirement": "Retain finite repeated native observations and failures",
+      "document": "specification/S15-BENCHMARKS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R041",
+      "requirement": "Distinguish logical counts RSS and byte layers",
+      "document": "specification/S15-BENCHMARKS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R042",
+      "requirement": "Keep baseline and future regression policy evidence-backed",
+      "document": "specification/S15-BENCHMARKS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R043",
+      "requirement": "Materialize real commands and scripts in S16",
+      "document": "specification/S15-ACCEPTANCE-AND-RETURN.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R044",
+      "requirement": "Validate check records semantically as well as structurally",
+      "document": "specification/S15-ACCEPTANCE-AND-RETURN.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R045",
+      "requirement": "Require safe exact bundle-relative evidence references",
+      "document": "specification/S15-ACCEPTANCE-AND-RETURN.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R046",
+      "requirement": "Invalidate affected capability evidence on build/pin change",
+      "document": "specification/S15-ACCEPTANCE-AND-RETURN.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R047",
+      "requirement": "Return actual implemented and blocked scope with original evidence",
+      "document": "specification/S15-ACCEPTANCE-AND-RETURN.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S15-R048",
+      "requirement": "Carry READY gates and full scaffold boundary honestly",
+      "document": "specification/S15-ACCEPTANCE-AND-RETURN.md",
+      "status": "specified_implementation_qualification_pending"
+    }
+  ]
+}

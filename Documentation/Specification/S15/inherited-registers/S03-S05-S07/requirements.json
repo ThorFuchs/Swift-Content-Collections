@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "requirements": [
+    {
+      "id": "S03-R001",
+      "chapter": "S03",
+      "requirement": "Admit explicit versioned compatible profiles before I/O",
+      "document": "specification/S03-API-AND-STATES.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S03-R002",
+      "chapter": "S03",
+      "requirement": "Only providers receive attempt-scoped host grants",
+      "document": "specification/S03-AUTHORITY-AND-BUDGETS.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S03-R003",
+      "chapter": "S03",
+      "requirement": "Header is provisional; coordinator alone issues completed envelope",
+      "document": "specification/S03-API-AND-STATES.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S03-R004",
+      "chapter": "S03",
+      "requirement": "Require provider, decoder-or-direct and extractor completion",
+      "document": "specification/S03-API-AND-STATES.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S03-R005",
+      "chapter": "S03",
+      "requirement": "Validate required source tails despite early output selection",
+      "document": "specification/S03-ACQUISITION.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S03-R006",
+      "chapter": "S03",
+      "requirement": "Public actor session rejects concurrent next/finish across awaits",
+      "document": "specification/S03-API-AND-STATES.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S03-R007",
+      "chapter": "S03",
+      "requirement": "Cancellation invalidates in-flight outputs and never becomes EOF",
+      "document": "specification/S03-API-AND-STATES.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S03-R008",
+      "chapter": "S03",
+      "requirement": "Finish before exhaustion cannot certify completion",
+      "document": "specification/S03-API-AND-STATES.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S03-R009",
+      "chapter": "S03",
+      "requirement": "Typed pumps bound progress, buffering and output cardinality",
+      "document": "specification/S03-API-AND-STATES.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S03-R010",
+      "chapter": "S03",
+      "requirement": "Exact JSON record handoff preserves honest locators and source-kind mapping",
+      "document": "specification/S03-ACQUISITION.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S03-R011",
+      "chapter": "S03",
+      "requirement": "Origin/hints are separate from payload and allowlisted named transform input",
+      "document": "specification/S03-ACQUISITION.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S03-R012",
+      "chapter": "S03",
+      "requirement": "Coverage and consistency are separate predicates over scoped facts",
+      "document": "specification/S03-ACQUISITION.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S03-R013",
+      "chapter": "S03",
+      "requirement": "One source owner supports bounded independent fan-out branches",
+      "document": "specification/S03-ACQUISITION.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S03-R014",
+      "chapter": "S03",
+      "requirement": "Retries never splice incomplete attempts; replay requires revision proof",
+      "document": "specification/S03-ACQUISITION.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S03-R015",
+      "chapter": "S03",
+      "requirement": "Use cumulative parent ledger and retained-region leases",
+      "document": "specification/S03-AUTHORITY-AND-BUDGETS.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S03-R016",
+      "chapter": "S03",
+      "requirement": "Preserve primary error and perform bounded explicit cleanup",
+      "document": "specification/S03-AUTHORITY-AND-BUDGETS.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S05-R001",
+      "chapter": "S05",
+      "requirement": "Select exactly one authority with no failure-to-inference fallback",
+      "document": "specification/S05-SCHEMA-LIFECYCLE.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S05-R002",
+      "chapter": "S05",
+      "requirement": "Authored root mode governs owning schema scope",
+      "document": "specification/S05-SCHEMA-LIFECYCLE.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S05-R003",
+      "chapter": "S05",
+      "requirement": "Use public sibling compilation/validation and offline registry",
+      "document": "specification/S05-SCHEMA-LIFECYCLE.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S05-R004",
+      "chapter": "S05",
+      "requirement": "Keep versioned semantic sidecar separate from standard schema",
+      "document": "specification/S05-SCHEMA-LIFECYCLE.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S05-R005",
+      "chapter": "S05",
+      "requirement": "Infer only from complete admitted postmaterialization target",
+      "document": "specification/S05-INFERENCE.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S05-R006",
+      "chapter": "S05",
+      "requirement": "Use exact typed-path/key/number structural summaries",
+      "document": "specification/S05-INFERENCE.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S05-R007",
+      "chapter": "S05",
+      "requirement": "structural-v1 infers no business/required/closedness/default constraints",
+      "document": "specification/S05-INFERENCE.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S05-R008",
+      "chapter": "S05",
+      "requirement": "Empty and heterogeneous targets remain honest evidence cases",
+      "document": "specification/S05-INFERENCE.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S05-R009",
+      "chapter": "S05",
+      "requirement": "observed-required-v1 is explicit and observational",
+      "document": "specification/S05-INFERENCE.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S05-R010",
+      "chapter": "S05",
+      "requirement": "Inference acceptance is a finite explicit evidence predicate set",
+      "document": "specification/S05-INFERENCE.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S05-R011",
+      "chapter": "S05",
+      "requirement": "Freeze content and inferred authority only with activation CAS",
+      "document": "specification/S05-SCHEMA-LIFECYCLE.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S05-R012",
+      "chapter": "S05",
+      "requirement": "Refresh validates immutable pin; evolution is explicit",
+      "document": "specification/S05-SCHEMA-LIFECYCLE.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S05-R013",
+      "chapter": "S05",
+      "requirement": "Descriptors use complete successful-branch annotations",
+      "document": "specification/S05-DESCRIPTORS.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S05-R014",
+      "chapter": "S05",
+      "requirement": "Resolve title/description conflicts explicitly with exact origins",
+      "document": "specification/S05-DESCRIPTORS.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S05-R015",
+      "chapter": "S05",
+      "requirement": "Constraint knowledge cannot hide operational/evaluation errors",
+      "document": "specification/S05-DESCRIPTORS.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S05-R016",
+      "chapter": "S05",
+      "requirement": "Bound variants/evidence and recompute removals unless qualified algebra exists",
+      "document": "specification/S05-INFERENCE.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S07-R001",
+      "chapter": "S07",
+      "requirement": "Separate body candidates and admitted canonical body associations",
+      "document": "specification/S07-BODIES-RESOURCES-FACETS.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S07-R002",
+      "chapter": "S07",
+      "requirement": "Resource references never grant I/O; required acquisitions are explicit",
+      "document": "specification/S07-BODIES-RESOURCES-FACETS.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S07-R003",
+      "chapter": "S07",
+      "requirement": "Resource semantic identity differs from bytes and publication mapping",
+      "document": "specification/S07-BODIES-RESOURCES-FACETS.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S07-R004",
+      "chapter": "S07",
+      "requirement": "Closed facets retain canonical value and explicit qualifying profile",
+      "document": "specification/S07-BODIES-RESOURCES-FACETS.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S07-R005",
+      "chapter": "S07",
+      "requirement": "Converters consume only admitted inputs and explicit prepared dependencies",
+      "document": "specification/S07-REPRESENTATIONS.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S07-R006",
+      "chapter": "S07",
+      "requirement": "Conversion proposal and qualification authority remain separate",
+      "document": "specification/S07-REPRESENTATIONS.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S07-R007",
+      "chapter": "S07",
+      "requirement": "Representation identity includes context/policy/revisions/dependencies",
+      "document": "specification/S07-REPRESENTATIONS.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S07-R008",
+      "chapter": "S07",
+      "requirement": "Equal bytes do not merge trust; policy changes require qualification",
+      "document": "specification/S07-REPRESENTATIONS.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S07-R009",
+      "chapter": "S07",
+      "requirement": "Required unavailable/failing representations block seal",
+      "document": "specification/S07-REPRESENTATIONS.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S07-R010",
+      "chapter": "S07",
+      "requirement": "Optional data rejection requires explicit policy; operational errors propagate",
+      "document": "specification/S07-REPRESENTATIONS.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S07-R011",
+      "chapter": "S07",
+      "requirement": "Getters do no I/O/conversion; preparation is explicit bounded complete load",
+      "document": "specification/S07-REPRESENTATIONS.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S07-R012",
+      "chapter": "S07",
+      "requirement": "plain-v1 preserves exact text and does not implicitly stringify",
+      "document": "specification/S07-PROFILES.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S07-R013",
+      "chapter": "S07",
+      "requirement": "html-text-v1 escapes once from canonical text without entity decoding",
+      "document": "specification/S07-PROFILES.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S07-R014",
+      "chapter": "S07",
+      "requirement": "fragment-v1 requires qualified context parser/allowlist/URL round trip",
+      "document": "specification/S07-PROFILES.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S07-R015",
+      "chapter": "S07",
+      "requirement": "Temporal/URL facets have no ambient timezone/base/fetch authority",
+      "document": "specification/S07-BODIES-RESOURCES-FACETS.md",
+      "status": "specified_implementation_pending"
+    },
+    {
+      "id": "S07-R016",
+      "chapter": "S07",
+      "requirement": "Unknown versions and cross-generation payloads cannot bypass admission",
+      "document": "specification/S07-REPRESENTATIONS.md",
+      "status": "specified_implementation_pending"
+    }
+  ]
+}

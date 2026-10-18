@@ -1,0 +1,216 @@
+{
+  "constraints": "conservative structural assertions",
+  "gaps": [],
+  "noIndependentSemanticValidation": true,
+  "nodeObservations": 8,
+  "nodes": [
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "fields": {
+        "catalogVersion": {
+          "absent": 0,
+          "observedNull": false,
+          "present": 1
+        },
+        "products": {
+          "absent": 0,
+          "observedNull": false,
+          "present": 1
+        }
+      },
+      "objectCount": 1,
+      "observations": 1,
+      "pathSegments": [],
+      "pointer": "",
+      "types": [
+        "object"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "objectCount": 0,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "key": "catalogVersion",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/catalogVersion",
+      "types": [
+        "integer"
+      ]
+    },
+    {
+      "arrayCount": 1,
+      "arrayItemObservations": 1,
+      "emptyArraysObserved": 0,
+      "objectCount": 0,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "key": "products",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/products",
+      "types": [
+        "array"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "fields": {
+        "id": {
+          "absent": 0,
+          "observedNull": false,
+          "present": 1
+        },
+        "price": {
+          "absent": 0,
+          "observedNull": false,
+          "present": 1
+        },
+        "title": {
+          "absent": 0,
+          "observedNull": false,
+          "present": 1
+        }
+      },
+      "objectCount": 1,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "key": "products",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        }
+      ],
+      "pointer": "/products/*",
+      "types": [
+        "object"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "objectCount": 0,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "key": "products",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "id",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/products/*/id",
+      "types": [
+        "string"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "objectCount": 0,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "key": "products",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "price",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/products/*/price",
+      "types": [
+        "number"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "fields": {
+        "en": {
+          "absent": 0,
+          "observedNull": false,
+          "present": 1
+        }
+      },
+      "objectCount": 1,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "key": "products",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "title",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/products/*/title",
+      "types": [
+        "object"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "objectCount": 0,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "key": "products",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "title",
+          "kind": "property"
+        },
+        {
+          "key": "en",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/products/*/title/en",
+      "types": [
+        "string"
+      ]
+    }
+  ],
+  "observationsComplete": true,
+  "policy": "structural-v1",
+  "propertyNamesObserved": 6,
+  "recordCount": null,
+  "rootMode": "document",
+  "strategy": "inferred-bootstrap"
+}

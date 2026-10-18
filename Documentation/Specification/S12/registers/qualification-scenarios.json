@@ -1,0 +1,485 @@
+{
+  "schema_version": 1,
+  "scenarios": [
+    {
+      "id": "S12-Q001",
+      "requirement": "S12-R001",
+      "goal": "Capture one generation atomically and never fall back on active change",
+      "fixtures": [
+        "S12-C001",
+        "S12-C002"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q002",
+      "requirement": "S12-R002",
+      "goal": "Prepare complete resident products; no renderer-initiated store/source work",
+      "fixtures": [
+        "S12-C003",
+        "S12-C004"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q003",
+      "requirement": "S12-R003",
+      "goal": "Retain prepared handles and leases after parent scope close",
+      "fixtures": [
+        "S12-C005",
+        "S12-C006"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q004",
+      "requirement": "S12-R004",
+      "goal": "Admit exact unique root binding names and concrete selectors",
+      "fixtures": [
+        "S12-C007",
+        "S12-C008",
+        "S12-C009"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q005",
+      "requirement": "S12-R005",
+      "goal": "Keep missing, null and empty values distinct",
+      "fixtures": [
+        "S12-C010",
+        "S12-C011",
+        "S12-C012",
+        "S12-C013"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q006",
+      "requirement": "S12-R006",
+      "goal": "Distinguish complete records/views from explicit finite pages",
+      "fixtures": [
+        "S12-C014",
+        "S12-C015",
+        "S12-C016",
+        "S12-C017"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q007",
+      "requirement": "S12-R007",
+      "goal": "Preserve canonical values and original view owners/ordinals",
+      "fixtures": [
+        "S12-C018",
+        "S12-C019"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q008",
+      "requirement": "S12-R008",
+      "goal": "Allowlist descriptor fields without leaking schema/source/private metadata",
+      "fixtures": [
+        "S12-C020",
+        "S12-C021"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q009",
+      "requirement": "S12-R009",
+      "goal": "Prepare only explicit qualified representation selections with immutable availability",
+      "fixtures": [
+        "S12-C022",
+        "S12-C023",
+        "S12-C024"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q010",
+      "requirement": "S12-R010",
+      "goal": "Account one finite outer exposure ledger including aliases and failed work",
+      "fixtures": [
+        "S12-C025",
+        "S12-C026",
+        "S12-C027"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q011",
+      "requirement": "S12-R011",
+      "goal": "Reject cancellation/late failures without returning partial accepted exposure",
+      "fixtures": [
+        "S12-C028",
+        "S12-C029"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q012",
+      "requirement": "S12-R012",
+      "goal": "Map actual public LiquidValue cases directly with ordered scalar-exact object entries",
+      "fixtures": [
+        "S12-C030",
+        "S12-C031",
+        "S12-C032",
+        "S12-C033"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q013",
+      "requirement": "S12-R013",
+      "goal": "Use public exact integer/double conversion and reject unsupported default numbers",
+      "fixtures": [
+        "S12-C034",
+        "S12-C035",
+        "S12-C036",
+        "S12-C037",
+        "S12-C038",
+        "S12-C039"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q014",
+      "requirement": "S12-R014",
+      "goal": "Declare uniform all-number decimal text and finite-rounded policies explicitly",
+      "fixtures": [
+        "S12-C040",
+        "S12-C041",
+        "S12-C042",
+        "S12-C043"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q015",
+      "requirement": "S12-R015",
+      "goal": "Do not confuse boundary fidelity with downstream Liquid arithmetic semantics",
+      "fixtures": [
+        "S12-C044"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q016",
+      "requirement": "S12-R016",
+      "goal": "Use separate ordinary and required closed-system profiles with no automatic fallback",
+      "fixtures": [
+        "S12-C045",
+        "S12-C046"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q017",
+      "requirement": "S12-R017",
+      "goal": "Conserve latest optional public JSON structural ownership and local ordinal limits",
+      "fixtures": [
+        "S12-C047",
+        "S12-C048",
+        "S12-C049"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q018",
+      "requirement": "S12-R018",
+      "goal": "Require real upstream closed constructors/environment and extended namespace APIs",
+      "fixtures": [
+        "S12-C050"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q019",
+      "requirement": "S12-R019",
+      "goal": "Preserve ordinary keys and standard syntax rejection of dot-dollar",
+      "fixtures": [
+        "S12-C051",
+        "S12-C052",
+        "S12-C053",
+        "S12-C054"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q020",
+      "requirement": "S12-R020",
+      "goal": "Qualify primary behavior and decoration preservation/loss through actual operations",
+      "fixtures": [
+        "S12-C055",
+        "S12-C056",
+        "S12-C057",
+        "S12-C058"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q021",
+      "requirement": "S12-R021",
+      "goal": "Throw on unavailable system products; never lazy-convert or recover empty success",
+      "fixtures": [
+        "S12-C059"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q022",
+      "requirement": "S12-R022",
+      "goal": "Require finite system admission and property-work accounting",
+      "fixtures": [
+        "S12-C060"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q023",
+      "requirement": "S12-R023",
+      "goal": "Bind trusted template review to exact immutable root and partial sources",
+      "fixtures": [
+        "S12-C061"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q024",
+      "requirement": "S12-R024",
+      "goal": "Use actual public inspector as dependency evidence, never exposure/context proof",
+      "fixtures": [
+        "S12-C062",
+        "S12-C063"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q025",
+      "requirement": "S12-R025",
+      "goal": "Reject dynamic/missing/cyclic partials and custom host callbacks in initial profile",
+      "fixtures": [
+        "S12-C064",
+        "S12-C065",
+        "S12-C066",
+        "S12-C067"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q026",
+      "requirement": "S12-R026",
+      "goal": "Restrict current partial inventory and qualify actual suffix resolution",
+      "fixtures": [
+        "S12-C068",
+        "S12-C069",
+        "S12-C070",
+        "S12-C071"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q027",
+      "requirement": "S12-R027",
+      "goal": "Emit qualified HTML text and fragments exactly once at compatible reviewed sites",
+      "fixtures": [
+        "S12-C072",
+        "S12-C073",
+        "S12-C074"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q028",
+      "requirement": "S12-R028",
+      "goal": "Reject unsupported output contexts and untrusted rich-template mode",
+      "fixtures": [
+        "S12-C075",
+        "S12-C076",
+        "S12-C077"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q029",
+      "requirement": "S12-R029",
+      "goal": "Use deterministic time, strict filters and throwing bounded buffered render",
+      "fixtures": [
+        "S12-C078",
+        "S12-C079"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q030",
+      "requirement": "S12-R030",
+      "goal": "Key response caches on all content/template/renderer/policy dependencies",
+      "fixtures": [
+        "S12-C080",
+        "S12-C081"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q031",
+      "requirement": "S12-R031",
+      "goal": "Map explicit accepted resources to generation-qualified immutable delivery descriptors",
+      "fixtures": [
+        "S12-C082",
+        "S12-C083",
+        "S12-C084"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q032",
+      "requirement": "S12-R032",
+      "goal": "Plan resource publication dependencies before fragment qualification and sealing",
+      "fixtures": [
+        "S12-C085"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q033",
+      "requirement": "S12-R033",
+      "goal": "Require actual-byte media qualification before inline image publication",
+      "fixtures": [
+        "S12-C086",
+        "S12-C087",
+        "S12-C088"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q034",
+      "requirement": "S12-R034",
+      "goal": "Authorize routes and fully verify buffered GET/HEAD bytes before success headers",
+      "fixtures": [
+        "S12-C089",
+        "S12-C090",
+        "S12-C091"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q035",
+      "requirement": "S12-R035",
+      "goal": "Protect publications for future resource requests and retain in-flight leases",
+      "fixtures": [
+        "S12-C092",
+        "S12-C093"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q036",
+      "requirement": "S12-R036",
+      "goal": "Keep unsupported streaming/range/conditional features distinct and fail retired routes",
+      "fixtures": [
+        "S12-C094",
+        "S12-C095",
+        "S12-C096"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q037",
+      "requirement": "S12-R037",
+      "goal": "Ground Vapor composition in actual accessible public source before compiled claims",
+      "fixtures": [
+        "S12-C097"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q038",
+      "requirement": "S12-R038",
+      "goal": "Retain root graph and separate Liquid adapter distribution/import boundaries",
+      "fixtures": [
+        "S12-C098"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q039",
+      "requirement": "S12-R039",
+      "goal": "Restrict accepted handle constructors and keep request policies bounded",
+      "fixtures": [
+        "S12-C099"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q040",
+      "requirement": "S12-R040",
+      "goal": "Reconcile one qualified current sibling pin without laundering historical evidence",
+      "fixtures": [
+        "S12-C100"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q041",
+      "requirement": "S12-R041",
+      "goal": "Preserve typed cancellation/integrity/generation and projection failure causes",
+      "fixtures": [
+        "S12-C101"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    },
+    {
+      "id": "S12-Q042",
+      "requirement": "S12-R042",
+      "goal": "Keep pending JSONTransform/host/scaffold gates visible and readiness false",
+      "fixtures": [
+        "S12-C102"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public external consumer or native lifecycle/fault execution; required sibling profile gates remain explicit"
+    }
+  ]
+}

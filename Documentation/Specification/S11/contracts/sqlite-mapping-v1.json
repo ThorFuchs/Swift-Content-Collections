@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "sqlite-native-cells-v1",
+  "native_types": {
+    "NULL": {
+      "default": "present JSON null"
+    },
+    "INTEGER": {
+      "default": "Int64 → public JSONNumber(integer:)"
+    },
+    "TEXT": {
+      "default": "length-aware strict UTF-8 → JSON string"
+    },
+    "REAL": {
+      "default": "reject",
+      "options": {
+        "roundtrip-decimal-v1": "public JSONNumber.fromFiniteDouble; finite only, adopts Swift round-trip text",
+        "binary64-text-v1": "observed Double bits → binary64: + 16 lowercase hex digits as JSON string"
+      }
+    },
+    "BLOB": {
+      "default": "reject",
+      "options": {
+        "base64-text-v1": "RFC4648 standard alphabet, padding, no LF; empty bytes → empty JSON string"
+      }
+    }
+  },
+  "ordering": {
+    "ordered-key-v1": "nonnull declared INTEGER/TEXT tuple, fixed directions, strict monotonic and unique; no source repair",
+    "at-most-one-row-v1": "zero/one row and observed SQLITE_DONE; second row fails"
+  },
+  "preservation": [
+    "column ordinal order",
+    "present null distinct from absent",
+    "exact decoded UTF-8 keys and strings including NUL",
+    "native-kind/mapping hints are separate evidence",
+    "no general JSON number/transform engine"
+  ]
+}

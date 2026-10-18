@@ -1,0 +1,23 @@
+{
+  "profile": "continuation-display-v1",
+  "nativeBytes": "unchanged S09 SCCC-1",
+  "alphabet": "RFC4648 base64url",
+  "padding": false,
+  "canonical": "decode exact bytes + validate frame/checksum/bindings + re-encode equal",
+  "maximumWireBytes": 65536,
+  "maximumTextBytes": 87382,
+  "reject": [
+    "empty",
+    "whitespace",
+    "+",
+    "/",
+    "=",
+    "nonzero unused pad bits",
+    "length modulo4 is1",
+    "unknown/trailing SCCC data",
+    "wrong store/generation/definition/order/read profile"
+  ],
+  "authority": false,
+  "livePin": false,
+  "end": "null"
+}

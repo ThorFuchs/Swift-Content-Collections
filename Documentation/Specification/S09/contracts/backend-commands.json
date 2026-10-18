@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "replies": "unqualified data; controlled gateways issue accepted Core handles",
+  "commands": [
+    {
+      "case": "ensureScope",
+      "requires_atomic_backend_transition": true,
+      "inputs": [
+        "host-authorized scopeID"
+      ],
+      "reply": [
+        "initial or existing scope token"
+      ]
+    },
+    {
+      "case": "captureActive",
+      "requires_atomic_backend_transition": true,
+      "inputs": [
+        "scopeID"
+      ],
+      "reply": [
+        "consistent token and authority binding"
+      ]
+    },
+    {
+      "case": "beginActivity",
+      "requires_atomic_backend_transition": false,
+      "inputs": [
+        "sessionID",
+        "profile",
+        "budget"
+      ],
+      "reply": [
+        "activity ownership"
+      ]
+    },
+    {
+      "case": "endActivity",
+      "requires_atomic_backend_transition": false,
+      "inputs": [
+        "sessionID",
+        "settled operations"
+      ],
+      "reply": [
+        "close disposition"
+      ]
+    },
+    {
+      "case": "captureActiveAndPin",
+      "requires_atomic_backend_transition": true,
+      "inputs": [
+        "scopeID",
+        "pinID",
+        "sessionID"
+      ],
+      "reply": [
+        "active token",
+        "seal locator",
+        "pin binding"
+      ]
+    },
+    {
+      "case": "pinExplicit",
+      "requires_atomic_backend_transition": true,
+      "inputs": [
+        "generationID",
+        "pinID",
+        "sessionID"
+      ],
+      "reply": [
+        "seal locator",
+        "pin binding",
+        "selection disposition"
+      ]
+    },
+    {
+      "case": "readObjects",
+      "requires_atomic_backend_transition": true,
+      "inputs": [
+        "bounded object IDs",
+        "expected kinds"
+      ],
+      "reply": [
+        "complete bounded frames"
+      ]
+    },
+    {
+      "case": "readCoordination",
+      "requires_atomic_backend_transition": true,
+      "inputs": [
+        "bounded exact keys",
+        "selection"
+      ],
+      "reply": [
+        "complete bounded rows"
+      ]
+    },
+    {
+      "case": "beginPreparation",
+      "requires_atomic_backend_transition": true,
+      "inputs": [
+        "preparation/build/generation IDs",
+        "expected context",
+        "sessionID"
+      ],
+      "reply": [
+        "preparation status"
+      ]
+    },
+    {
+      "case": "putObjects",
+      "requires_atomic_backend_transition": true,
+      "inputs": [
+        "preparationID",
+        "bounded frames/edges"
+      ],
+      "reply": [
+        "checked insertion/hold status"
+      ]
+    },
+    {
+      "case": "finishBlob",
+      "requires_atomic_backend_transition": true,
+      "inputs": [
+        "preparationID",
+        "raw digest/tree/length proof"
+      ],
+      "reply": [
+        "layout status"
+      ]
+    },
+    {
+      "case": "associateArtifact",
+      "requires_atomic_backend_transition": true,
+      "inputs": [
+        "preparationID",
+        "descriptor/payload/dependencies"
+      ],
+      "reply": [
+        "artifact status"
+      ]
+    },
+    {
+      "case": "freezeGeneration",
+      "requires_atomic_backend_transition": true,
+      "inputs": [
+        "closed stage",
+        "gate token",
+        "manifest/catalog/root-set/envelope"
+      ],
+      "reply": [
+        "seal record data"
+      ]
+    },
+    {
+      "case": "registerActivation",
+      "requires_atomic_backend_transition": true,
+      "inputs": [
+        "request binding",
+        "sessionID"
+      ],
+      "reply": [
+        "pending/committed/rejected disposition"
+      ]
+    },
+    {
+      "case": "commitActivation",
+      "requires_atomic_backend_transition": true,
+      "inputs": [
+        "owned pending request",
+        "expected token",
+        "authority root",
+        "policy"
+      ],
+      "reply": [
+        "receipt or known conflict/unknown outcome"
+      ]
+    },
+    {
+      "case": "activationStatus",
+      "requires_atomic_backend_transition": true,
+      "inputs": [
+        "requestID"
+      ],
+      "reply": [
+        "committed/definitelyNotCommitted/pending/unknown data"
+      ]
+    },
+    {
+      "case": "releasePin",
+      "requires_atomic_backend_transition": true,
+      "inputs": [
+        "pinID",
+        "owner session"
+      ],
+      "reply": [
+        "release disposition"
+      ]
+    },
+    {
+      "case": "releasePreparation",
+      "requires_atomic_backend_transition": true,
+      "inputs": [
+        "preparationID",
+        "owner session"
+      ],
+      "reply": [
+        "stage disposition"
+      ]
+    },
+    {
+      "case": "retireGeneration",
+      "requires_atomic_backend_transition": true,
+      "inputs": [
+        "generationID",
+        "retention preconditions"
+      ],
+      "reply": [
+        "retirement or protected status"
+      ]
+    },
+    {
+      "case": "beginMaintenance",
+      "requires_atomic_backend_transition": false,
+      "inputs": [
+        "exclusive fence",
+        "budget"
+      ],
+      "reply": [
+        "epoch owner"
+      ]
+    },
+    {
+      "case": "maintenanceStep",
+      "requires_atomic_backend_transition": true,
+      "inputs": [
+        "exclusive epoch",
+        "phase",
+        "budget"
+      ],
+      "reply": [
+        "phase progress/incomplete/finished"
+      ]
+    },
+    {
+      "case": "endMaintenance",
+      "requires_atomic_backend_transition": false,
+      "inputs": [
+        "exclusive epoch",
+        "settled guard"
+      ],
+      "reply": [
+        "release or maintenanceRequired"
+      ]
+    }
+  ]
+}

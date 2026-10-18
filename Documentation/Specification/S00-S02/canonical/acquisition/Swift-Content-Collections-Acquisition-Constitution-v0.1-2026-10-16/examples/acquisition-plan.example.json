@@ -1,0 +1,42 @@
+{
+  "illustrative": true,
+  "architectureVersion": "ACQ-0.1",
+  "compilerPlanID": "editorial-bootstrap",
+  "sources": [
+    {
+      "sourceID": "authors-json",
+      "provider": "filesystem.readonly-v1",
+      "locator": "./authors.json",
+      "decoder": "json.strict-v1",
+      "extractor": { "kind": "jsonArrayElements", "pointer": "" }
+    },
+    {
+      "sourceID": "articles-csv",
+      "provider": "filesystem.readonly-v1",
+      "locator": "./articles.csv",
+      "decoder": "csv.rfc4180-strict-v1",
+      "extractor": { "kind": "tableRows", "headerPolicy": "firstRowRequired", "rowWidthPolicy": "fail" },
+      "normalization": {
+        "allOriginalCellsAreStrings": true,
+        "mappings": [
+          { "from": "article_id", "to": "id", "operation": "identity" },
+          { "from": "heading", "to": "title", "operation": "identity" },
+          { "from": "author_id", "to": "authorId", "operation": "identity" },
+          { "from": "published", "to": "published", "operation": "boolean", "accepted": ["true", "false"] }
+        ]
+      }
+    },
+    {
+      "sourceID": "article-markdown",
+      "provider": "filesystem.directory-readonly-v1",
+      "locator": "./content",
+      "decoder": "markdown.frontmatter-v1",
+      "extractor": { "kind": "oneRecordPerFile", "frontMatter": "yaml-1.2-qualified" }
+    }
+  ],
+  "schemaStrategies": {
+    "authors": { "kind": "generatedFromDeclarations", "schemaRef": "authors-declarations" },
+    "articles": { "kind": "inferredBootstrap", "identityField": "id", "freezeAfterQualification": true }
+  },
+  "publication": { "activation": "atomicAfterCompleteQualification", "partialSourcePolicy": "failClosed" }
+}

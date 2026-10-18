@@ -1,0 +1,3835 @@
+{
+  "schema_version": 1,
+  "status": "expected_not_executed",
+  "cases": [
+    {
+      "id": "F-S11-001",
+      "profile": "memory-json-v1",
+      "name": "exact supplied value",
+      "source_fixture": {
+        "value_json": "null"
+      },
+      "outcome": "accept",
+      "expected": {
+        "value_json": "null",
+        "count": 1
+      },
+      "requirements": [
+        "S11-R003"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-002",
+      "profile": "memory-json-v1",
+      "name": "exact supplied value",
+      "source_fixture": {
+        "values_json": []
+      },
+      "outcome": "accept",
+      "expected": {
+        "count": 0
+      },
+      "requirements": [
+        "S11-R003"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-003",
+      "profile": "memory-json-v1",
+      "name": "exact supplied value",
+      "source_fixture": {
+        "value_json": "9007199254740993"
+      },
+      "outcome": "accept",
+      "expected": {
+        "value_json": "9007199254740993"
+      },
+      "requirements": [
+        "S11-R003"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-004",
+      "profile": "memory-json-v1",
+      "name": "exact supplied value",
+      "source_fixture": {
+        "value_json": "{\"é\":1,\"é\":2}"
+      },
+      "outcome": "accept",
+      "expected": {
+        "exact_keys": [
+          "é",
+          "é"
+        ]
+      },
+      "requirements": [
+        "S11-R003"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-005",
+      "profile": "memory-json-v1",
+      "name": "exact supplied value",
+      "source_fixture": {
+        "value_json": "{\"b\":1,\"a\":2}"
+      },
+      "outcome": "accept",
+      "expected": {
+        "key_order": [
+          "b",
+          "a"
+        ]
+      },
+      "requirements": [
+        "S11-R003"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-006",
+      "profile": "memory-json-v1",
+      "name": "unowned lazy carrier",
+      "source_fixture": {
+        "host_value": "lazy mutable Any-backed proxy"
+      },
+      "outcome": "reject",
+      "expected": "reject incompatible ownership/carrier",
+      "requirements": [
+        "S11-R003"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-007",
+      "profile": "memory-bytes-v1",
+      "name": "empty bytes",
+      "source_fixture": {
+        "bytes_hex": ""
+      },
+      "outcome": "accept",
+      "expected": {
+        "chunks": [],
+        "actual_EOF_required": true
+      },
+      "requirements": [
+        "S11-R003"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-008",
+      "profile": "memory-bytes-v1",
+      "name": "chunk demand",
+      "source_fixture": {
+        "bytes_hex": "6162636465",
+        "maximumUnitBytes": 2
+      },
+      "outcome": "accept",
+      "expected": {
+        "chunks_hex": [
+          "6162",
+          "6364",
+          "65"
+        ],
+        "EOF_after_all_chunks": true
+      },
+      "requirements": [
+        "S11-R003",
+        "S11-R047"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-009",
+      "profile": "memory-bytes-v1",
+      "name": "mutation while borrowed",
+      "source_fixture": {
+        "buffer": "mutable borrowed region"
+      },
+      "outcome": "reject",
+      "expected": "copy/reserve first or reject; no mutable accepted alias",
+      "requirements": [
+        "S11-R003"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-010",
+      "profile": "host-rows-v1",
+      "name": "explicit complete rows",
+      "source_fixture": {
+        "rows_json": [
+          "{\"x\":1}"
+        ],
+        "producer_finish": "completed"
+      },
+      "outcome": "accept",
+      "expected": {
+        "records": 1,
+        "direct_report_required": true
+      },
+      "requirements": [
+        "S11-R004"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-011",
+      "profile": "host-rows-v1",
+      "name": "nil without report",
+      "source_fixture": {
+        "rows_json": [],
+        "producer_finish": "missing"
+      },
+      "outcome": "reject",
+      "expected": "incompleteSourceInput",
+      "requirements": [
+        "S11-R004"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-012",
+      "profile": "host-rows-v1",
+      "name": "late producer error",
+      "source_fixture": {
+        "rows_json": [
+          "{\"x\":1}"
+        ],
+        "producer_finish": "error"
+      },
+      "outcome": "reject",
+      "expected": "attempt fails after provisional record",
+      "requirements": [
+        "S11-R004",
+        "S11-R008"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-013",
+      "profile": "directory-root-lineage-v1",
+      "name": "independent JSON unit framing",
+      "source_fixture": {
+        "files": [
+          {
+            "path": "a.json",
+            "utf8": "1"
+          },
+          {
+            "path": "b.json",
+            "utf8": "2"
+          }
+        ],
+        "decoder": "json-document-v1"
+      },
+      "outcome": "accept",
+      "expected": {
+        "unit_value_json": [
+          "1",
+          "2"
+        ],
+        "never_concatenated_to": "12"
+      },
+      "requirements": [
+        "S11-R006",
+        "S11-R007"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-014",
+      "profile": "https-link-next-v1",
+      "name": "NDJSON page boundaries",
+      "source_fixture": {
+        "pages": [
+          {
+            "body_utf8": "{\"a\":1}",
+            "Link": "</p2>; rel=next"
+          },
+          {
+            "body_utf8": "{\"a\":2}",
+            "Link": null
+          }
+        ],
+        "decoder": "ndjson-v1"
+      },
+      "outcome": "accept",
+      "expected": {
+        "records": 2,
+        "child_envelopes": 2
+      },
+      "requirements": [
+        "S11-R006",
+        "S11-R031"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-015",
+      "profile": "directory-root-lineage-v1",
+      "name": "bad final child",
+      "source_fixture": {
+        "files": [
+          {
+            "path": "a.json",
+            "utf8": "1"
+          },
+          {
+            "path": "b.json",
+            "utf8": "{"
+          }
+        ]
+      },
+      "outcome": "reject",
+      "expected": "no set envelope despite first valid child",
+      "requirements": [
+        "S11-R008"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-016",
+      "profile": "directory-root-lineage-v1",
+      "name": "unlisted child receipt",
+      "source_fixture": {
+        "declared_units": [
+          "a"
+        ],
+        "returned_child_unit": "b"
+      },
+      "outcome": "reject",
+      "expected": "invalidSourceReport",
+      "requirements": [
+        "S11-R007"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-017",
+      "profile": "directory-root-lineage-v1",
+      "name": "one active child",
+      "source_fixture": {
+        "units": [
+          "a",
+          "b"
+        ],
+        "consumer_stalled_on": "a"
+      },
+      "outcome": "accept",
+      "expected": {
+        "b_open_count_before_a_terminal": 0
+      },
+      "requirements": [
+        "S11-R009"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-018",
+      "profile": "file-handle-v1",
+      "name": "independent read offset",
+      "source_fixture": {
+        "host_fd_position": 99,
+        "file_bytes_hex": "616263"
+      },
+      "outcome": "accept",
+      "expected": {
+        "observed_hex": "616263",
+        "logical_offsets": [
+          0,
+          3
+        ]
+      },
+      "requirements": [
+        "S11-R010"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-019",
+      "profile": "file-handle-v1",
+      "name": "nonregular capability",
+      "source_fixture": {
+        "fstat_kind": "FIFO"
+      },
+      "outcome": "reject",
+      "expected": "reject before data read",
+      "requirements": [
+        "S11-R010"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-020",
+      "profile": "file-handle-v1",
+      "name": "explicit hardlink file grant",
+      "source_fixture": {
+        "kind": "regular",
+        "link_count": 2,
+        "host_grants_exact_object": true
+      },
+      "outcome": "accept",
+      "expected": {
+        "allowed_with_linkage_limitation": true
+      },
+      "requirements": [
+        "S11-R010",
+        "S11-R013"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-021",
+      "profile": "file-root-lineage-v1",
+      "name": "invalid relative path",
+      "source_fixture": {
+        "path": "/outside"
+      },
+      "outcome": "reject",
+      "expected": "invalid source path",
+      "requirements": [
+        "S11-R013"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-022",
+      "profile": "file-root-lineage-v1",
+      "name": "invalid relative path",
+      "source_fixture": {
+        "path": "../outside"
+      },
+      "outcome": "reject",
+      "expected": "invalid source path",
+      "requirements": [
+        "S11-R013"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-023",
+      "profile": "file-root-lineage-v1",
+      "name": "invalid relative path",
+      "source_fixture": {
+        "path": "a/../x"
+      },
+      "outcome": "reject",
+      "expected": "invalid source path",
+      "requirements": [
+        "S11-R013"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-024",
+      "profile": "file-root-lineage-v1",
+      "name": "invalid relative path",
+      "source_fixture": {
+        "path": "a//b"
+      },
+      "outcome": "reject",
+      "expected": "invalid source path",
+      "requirements": [
+        "S11-R013"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-025",
+      "profile": "file-root-lineage-v1",
+      "name": "invalid relative path",
+      "source_fixture": {
+        "path": "a\u0000b"
+      },
+      "outcome": "reject",
+      "expected": "invalid source path",
+      "requirements": [
+        "S11-R013"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-026",
+      "profile": "file-root-lineage-v1",
+      "name": "symlink component",
+      "source_fixture": {
+        "path": "a/b",
+        "a_kind": "symlink"
+      },
+      "outcome": "reject",
+      "expected": "confinement violation",
+      "requirements": [
+        "S11-R011",
+        "S11-R012"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-027",
+      "profile": "file-root-lineage-v1",
+      "name": "selected hardlink",
+      "source_fixture": {
+        "path": "a",
+        "kind": "regular",
+        "link_count": 2
+      },
+      "outcome": "reject",
+      "expected": "alias/link policy rejection",
+      "requirements": [
+        "S11-R013"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-028",
+      "profile": "file-root-lineage-v1",
+      "name": "FIFO substitution",
+      "source_fixture": {
+        "before_kind": "regular",
+        "open_result_kind": "FIFO"
+      },
+      "outcome": "reject",
+      "expected": "nonblocking open then reject; zero data reads",
+      "requirements": [
+        "S11-R010",
+        "S11-R013"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-029",
+      "profile": "file-root-lineage-v1",
+      "name": "growth exceeds cap",
+      "source_fixture": {
+        "st_size_before": 2,
+        "read_chunks": [
+          "ab",
+          "cd"
+        ],
+        "source_cap": 3
+      },
+      "outcome": "reject",
+      "expected": "sourceLimitExceeded; no early size EOF",
+      "requirements": [
+        "S11-R014",
+        "S11-R047"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-030",
+      "profile": "file-root-lineage-v1",
+      "name": "mtime changes",
+      "source_fixture": {
+        "fstat_before": {
+          "size": 2,
+          "mtime": 1
+        },
+        "fstat_after": {
+          "size": 2,
+          "mtime": 2
+        }
+      },
+      "outcome": "reject",
+      "expected": "sourceConsistencyUnsatisfied",
+      "requirements": [
+        "S11-R014"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-031",
+      "profile": "file-root-lineage-v1",
+      "name": "partial reads and EINTR",
+      "source_fixture": {
+        "syscall_results": [
+          "EINTR",
+          "a",
+          "bc",
+          "EOF"
+        ],
+        "retry_cap": 16
+      },
+      "outcome": "accept",
+      "expected": {
+        "observed_utf8": "abc",
+        "EOF_required": true
+      },
+      "requirements": [
+        "S11-R014"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-032",
+      "profile": "file-root-beneath-v1",
+      "name": "invalid relative path",
+      "source_fixture": {
+        "path": "/outside"
+      },
+      "outcome": "reject",
+      "expected": "invalid source path",
+      "requirements": [
+        "S11-R013"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-033",
+      "profile": "file-root-beneath-v1",
+      "name": "invalid relative path",
+      "source_fixture": {
+        "path": "../outside"
+      },
+      "outcome": "reject",
+      "expected": "invalid source path",
+      "requirements": [
+        "S11-R013"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-034",
+      "profile": "file-root-beneath-v1",
+      "name": "invalid relative path",
+      "source_fixture": {
+        "path": "a/../x"
+      },
+      "outcome": "reject",
+      "expected": "invalid source path",
+      "requirements": [
+        "S11-R013"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-035",
+      "profile": "file-root-beneath-v1",
+      "name": "invalid relative path",
+      "source_fixture": {
+        "path": "a//b"
+      },
+      "outcome": "reject",
+      "expected": "invalid source path",
+      "requirements": [
+        "S11-R013"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-036",
+      "profile": "file-root-beneath-v1",
+      "name": "invalid relative path",
+      "source_fixture": {
+        "path": "a\u0000b"
+      },
+      "outcome": "reject",
+      "expected": "invalid source path",
+      "requirements": [
+        "S11-R013"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-037",
+      "profile": "file-root-beneath-v1",
+      "name": "symlink component",
+      "source_fixture": {
+        "path": "a/b",
+        "a_kind": "symlink"
+      },
+      "outcome": "reject",
+      "expected": "confinement violation",
+      "requirements": [
+        "S11-R011",
+        "S11-R012"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-038",
+      "profile": "file-root-beneath-v1",
+      "name": "selected hardlink",
+      "source_fixture": {
+        "path": "a",
+        "kind": "regular",
+        "link_count": 2
+      },
+      "outcome": "reject",
+      "expected": "alias/link policy rejection",
+      "requirements": [
+        "S11-R013"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-039",
+      "profile": "file-root-beneath-v1",
+      "name": "FIFO substitution",
+      "source_fixture": {
+        "before_kind": "regular",
+        "open_result_kind": "FIFO"
+      },
+      "outcome": "reject",
+      "expected": "nonblocking open then reject; zero data reads",
+      "requirements": [
+        "S11-R010",
+        "S11-R013"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-040",
+      "profile": "file-root-beneath-v1",
+      "name": "growth exceeds cap",
+      "source_fixture": {
+        "st_size_before": 2,
+        "read_chunks": [
+          "ab",
+          "cd"
+        ],
+        "source_cap": 3
+      },
+      "outcome": "reject",
+      "expected": "sourceLimitExceeded; no early size EOF",
+      "requirements": [
+        "S11-R014",
+        "S11-R047"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-041",
+      "profile": "file-root-beneath-v1",
+      "name": "mtime changes",
+      "source_fixture": {
+        "fstat_before": {
+          "size": 2,
+          "mtime": 1
+        },
+        "fstat_after": {
+          "size": 2,
+          "mtime": 2
+        }
+      },
+      "outcome": "reject",
+      "expected": "sourceConsistencyUnsatisfied",
+      "requirements": [
+        "S11-R014"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-042",
+      "profile": "file-root-beneath-v1",
+      "name": "partial reads and EINTR",
+      "source_fixture": {
+        "syscall_results": [
+          "EINTR",
+          "a",
+          "bc",
+          "EOF"
+        ],
+        "retry_cap": 16
+      },
+      "outcome": "accept",
+      "expected": {
+        "observed_utf8": "abc",
+        "EOF_required": true
+      },
+      "requirements": [
+        "S11-R014"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-043",
+      "profile": "file-root-lineage-v1",
+      "name": "opened directory renamed",
+      "source_fixture": {
+        "opened_descendant": "root/a",
+        "then_rename_to": "outside/a",
+        "grant": "descriptorLineage"
+      },
+      "outcome": "accept",
+      "expected": {
+        "existing_descendant_capability_retained": true,
+        "current_path_beneath_claim": false
+      },
+      "requirements": [
+        "S11-R011"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-044",
+      "profile": "file-root-lineage-v1",
+      "name": "stronger confinement requested",
+      "source_fixture": {
+        "requires": "kernelBeneathNoMounts"
+      },
+      "outcome": "reject",
+      "expected": "unsupportedSourceCapability",
+      "requirements": [
+        "S11-R011"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-045",
+      "profile": "file-root-beneath-v1",
+      "name": "unsupported openat2",
+      "source_fixture": {
+        "kernel_result": "ENOSYS"
+      },
+      "outcome": "reject",
+      "expected": "unsupportedSourceCapability; no openat fallback",
+      "requirements": [
+        "S11-R012"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-046",
+      "profile": "file-root-beneath-v1",
+      "name": "mount crossing",
+      "source_fixture": {
+        "target_component": "bindMount",
+        "resolve_NO_XDEV": true
+      },
+      "outcome": "reject",
+      "expected": "confinement violation",
+      "requirements": [
+        "S11-R012"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-047",
+      "profile": "file-root-beneath-v1",
+      "name": "race exceeds open cap",
+      "source_fixture": {
+        "kernel_results": [
+          "EAGAIN",
+          "EAGAIN",
+          "EAGAIN",
+          "EAGAIN"
+        ],
+        "attempt_cap": 3
+      },
+      "outcome": "reject",
+      "expected": "bounded open failure with all flags retained",
+      "requirements": [
+        "S11-R012"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-048",
+      "profile": "file-root-lineage-v1",
+      "name": "invalid UTF8 selected name",
+      "source_fixture": {
+        "name_hex": "c328"
+      },
+      "outcome": "reject",
+      "expected": "invalid source name, no replacement",
+      "requirements": [
+        "S11-R013"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-049",
+      "profile": "file-root-lineage-v1",
+      "name": "snapshot required from mere observations",
+      "source_fixture": {
+        "metadata_endpoints_equal": true,
+        "requires": "atomicUpstreamFileSnapshot"
+      },
+      "outcome": "reject",
+      "expected": "sourceConsistencyUnsatisfied/unsupported capability",
+      "requirements": [
+        "S11-R015"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-050",
+      "profile": "directory-root-lineage-v1",
+      "name": "UTF8 deterministic inventory",
+      "source_fixture": {
+        "readdir_paths": [
+          "z.md",
+          "é.md",
+          "é.md",
+          "a.md"
+        ]
+      },
+      "outcome": "accept",
+      "expected": {
+        "ordered_paths": [
+          "a.md",
+          "é.md",
+          "z.md",
+          "é.md"
+        ]
+      },
+      "requirements": [
+        "S11-R013",
+        "S11-R016"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-051",
+      "profile": "directory-root-lineage-v1",
+      "name": "explicit empty inventory",
+      "source_fixture": {
+        "initial_selected": [],
+        "final_selected": [],
+        "both_scans": "completed"
+      },
+      "outcome": "accept",
+      "expected": {
+        "units": 0,
+        "set_completed": true
+      },
+      "requirements": [
+        "S11-R017"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-052",
+      "profile": "directory-root-lineage-v1",
+      "name": "matching unreadable file",
+      "source_fixture": {
+        "selected": [
+          "a.md",
+          "b.md"
+        ],
+        "b_open": "EACCES"
+      },
+      "outcome": "reject",
+      "expected": "whole set failure; no silent omission",
+      "requirements": [
+        "S11-R017"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-053",
+      "profile": "directory-root-lineage-v1",
+      "name": "added member",
+      "source_fixture": {
+        "initial_selected": [
+          "a.md"
+        ],
+        "final_selected": [
+          "a.md",
+          "b.md"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "membership inconsistency",
+      "requirements": [
+        "S11-R009",
+        "S11-R017"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-054",
+      "profile": "directory-root-lineage-v1",
+      "name": "duplicate inode aliases",
+      "source_fixture": {
+        "selected": [
+          {
+            "path": "a",
+            "dev": 1,
+            "ino": 2
+          },
+          {
+            "path": "b",
+            "dev": 1,
+            "ino": 2
+          }
+        ]
+      },
+      "outcome": "reject",
+      "expected": "alias policy rejection",
+      "requirements": [
+        "S11-R013"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-055",
+      "profile": "directory-root-beneath-v1",
+      "name": "UTF8 deterministic inventory",
+      "source_fixture": {
+        "readdir_paths": [
+          "z.md",
+          "é.md",
+          "é.md",
+          "a.md"
+        ]
+      },
+      "outcome": "accept",
+      "expected": {
+        "ordered_paths": [
+          "a.md",
+          "é.md",
+          "z.md",
+          "é.md"
+        ]
+      },
+      "requirements": [
+        "S11-R013",
+        "S11-R016"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-056",
+      "profile": "directory-root-beneath-v1",
+      "name": "explicit empty inventory",
+      "source_fixture": {
+        "initial_selected": [],
+        "final_selected": [],
+        "both_scans": "completed"
+      },
+      "outcome": "accept",
+      "expected": {
+        "units": 0,
+        "set_completed": true
+      },
+      "requirements": [
+        "S11-R017"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-057",
+      "profile": "directory-root-beneath-v1",
+      "name": "matching unreadable file",
+      "source_fixture": {
+        "selected": [
+          "a.md",
+          "b.md"
+        ],
+        "b_open": "EACCES"
+      },
+      "outcome": "reject",
+      "expected": "whole set failure; no silent omission",
+      "requirements": [
+        "S11-R017"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-058",
+      "profile": "directory-root-beneath-v1",
+      "name": "added member",
+      "source_fixture": {
+        "initial_selected": [
+          "a.md"
+        ],
+        "final_selected": [
+          "a.md",
+          "b.md"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "membership inconsistency",
+      "requirements": [
+        "S11-R009",
+        "S11-R017"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-059",
+      "profile": "directory-root-beneath-v1",
+      "name": "duplicate inode aliases",
+      "source_fixture": {
+        "selected": [
+          {
+            "path": "a",
+            "dev": 1,
+            "ino": 2
+          },
+          {
+            "path": "b",
+            "dev": 1,
+            "ino": 2
+          }
+        ]
+      },
+      "outcome": "reject",
+      "expected": "alias policy rejection",
+      "requirements": [
+        "S11-R013"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-060",
+      "profile": "directory-root-lineage-v1",
+      "name": "explicit subtree exclusion",
+      "source_fixture": {
+        "entries": [
+          "a.md",
+          "node_modules"
+        ],
+        "exclude_subtrees": [
+          "node_modules"
+        ],
+        "suffixes": [
+          ".md"
+        ]
+      },
+      "outcome": "accept",
+      "expected": {
+        "selected": [
+          "a.md"
+        ],
+        "pruned": [
+          "node_modules"
+        ],
+        "visited_entries_charged": 2
+      },
+      "requirements": [
+        "S11-R016"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-061",
+      "profile": "directory-root-lineage-v1",
+      "name": "no implicit cwd",
+      "source_fixture": {
+        "root_grant": null,
+        "manifest_path": "."
+      },
+      "outcome": "reject",
+      "expected": "sourcePermissionDenied",
+      "requirements": [
+        "S11-R002"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-062",
+      "profile": "directory-root-lineage-v1",
+      "name": "late scan permission error",
+      "source_fixture": {
+        "initial_selected": [],
+        "final_scan": "EACCES"
+      },
+      "outcome": "reject",
+      "expected": "failure rather than completed empty set",
+      "requirements": [
+        "S11-R017"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-063",
+      "profile": "https-response-v1",
+      "name": "ordinary granted unicast",
+      "source_fixture": {
+        "resolved": [
+          "8.8.8.8"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ],
+        "TLS": "valid hostname/root"
+      },
+      "outcome": "accept",
+      "expected": {
+        "connect_exact_address": "8.8.8.8"
+      },
+      "requirements": [
+        "S11-R020",
+        "S11-R021",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-064",
+      "profile": "https-response-v1",
+      "name": "ordinary granted unicast",
+      "source_fixture": {
+        "resolved": [
+          "1.1.1.1"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ],
+        "TLS": "valid hostname/root"
+      },
+      "outcome": "accept",
+      "expected": {
+        "connect_exact_address": "1.1.1.1"
+      },
+      "requirements": [
+        "S11-R020",
+        "S11-R021",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-065",
+      "profile": "https-response-v1",
+      "name": "ordinary granted unicast",
+      "source_fixture": {
+        "resolved": [
+          "2606:4700:4700::1111"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ],
+        "TLS": "valid hostname/root"
+      },
+      "outcome": "accept",
+      "expected": {
+        "connect_exact_address": "2606:4700:4700::1111"
+      },
+      "requirements": [
+        "S11-R020",
+        "S11-R021",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-066",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "0.0.0.0"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-067",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "10.0.0.1"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-068",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "100.64.1.1"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-069",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "127.0.0.1"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-070",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "169.254.169.254"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-071",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "172.16.1.1"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-072",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "192.0.0.9"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-073",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "192.168.1.1"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-074",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "192.0.2.1"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-075",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "198.18.0.1"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-076",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "198.51.100.1"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-077",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "203.0.113.1"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-078",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "224.0.0.1"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-079",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "240.1.1.1"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-080",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "::"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-081",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "::1"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-082",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "::ffff:127.0.0.1"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-083",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "64:ff9b::7f00:1"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-084",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "2001::1"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-085",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "2001:db8::1"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-086",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "2002:7f00:1::1"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-087",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "3fff::1"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-088",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "fc00::1"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-089",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "fe80::1"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-090",
+      "profile": "https-response-v1",
+      "name": "default special address denied",
+      "source_fixture": {
+        "resolved": [
+          "ff02::1"
+        ],
+        "grant_CIDRs": [
+          "0.0.0.0/0",
+          "::/0"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "network policy rejection before connect",
+      "requirements": [
+        "S11-R020",
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-091",
+      "profile": "https-response-v1",
+      "name": "mapped public address",
+      "source_fixture": {
+        "resolved": [
+          "::ffff:8.8.8.8"
+        ],
+        "grant_CIDRs": [
+          "8.8.8.8/32"
+        ]
+      },
+      "outcome": "accept",
+      "expected": {
+        "normalized_connect_address": "8.8.8.8"
+      },
+      "requirements": [
+        "S11-R020"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-092",
+      "profile": "https-response-v1",
+      "name": "mixed DNS set",
+      "source_fixture": {
+        "resolved": [
+          "8.8.8.8",
+          "127.0.0.1"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "entire resolution denied; no public-only cherry pick",
+      "requirements": [
+        "S11-R020"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-093",
+      "profile": "https-response-v1",
+      "name": "explicit loopback test permit",
+      "source_fixture": {
+        "resolved": [
+          "127.0.0.1"
+        ],
+        "grant_CIDRs": [
+          "127.0.0.1/32"
+        ],
+        "separate_nonpublic_permit": [
+          "127.0.0.1/32"
+        ],
+        "TLS": "provider.test with explicit test trust root"
+      },
+      "outcome": "accept",
+      "expected": {
+        "allowed_with_explicit_exception": true
+      },
+      "requirements": [
+        "S11-R022",
+        "S11-R023"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-094",
+      "profile": "https-response-v1",
+      "name": "multicast remains denied",
+      "source_fixture": {
+        "resolved": [
+          "224.0.0.1"
+        ],
+        "separate_nonpublic_permit": [
+          "224.0.0.1/32"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "never-connect address form",
+      "requirements": [
+        "S11-R022"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-095",
+      "profile": "https-response-v1",
+      "name": "numeric peer mismatch",
+      "source_fixture": {
+        "selected": "8.8.8.8:443",
+        "actual_peer": "127.0.0.1:443"
+      },
+      "outcome": "reject",
+      "expected": "close before request or secret bytes",
+      "requirements": [
+        "S11-R021"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-096",
+      "profile": "https-response-v1",
+      "name": "DNS rebinding cannot affect connect",
+      "source_fixture": {
+        "resolver_first": [
+          "8.8.8.8"
+        ],
+        "later_ambient_DNS": [
+          "127.0.0.1"
+        ]
+      },
+      "outcome": "accept",
+      "expected": {
+        "connect_calls": [
+          {
+            "numeric_address": "8.8.8.8"
+          }
+        ],
+        "second_hostname_resolution_count": 0
+      },
+      "requirements": [
+        "S11-R021"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-097",
+      "profile": "https-response-v1",
+      "name": "too many answers",
+      "source_fixture": {
+        "resolved_count": 33,
+        "cap": 32
+      },
+      "outcome": "reject",
+      "expected": "sourceLimitExceeded before connect",
+      "requirements": [
+        "S11-R020"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-098",
+      "profile": "https-response-v1",
+      "name": "invalid/narrow unsupported source URL",
+      "source_fixture": {
+        "URL": "http://api.example/x"
+      },
+      "outcome": "reject",
+      "expected": "URL/capability policy rejection",
+      "requirements": [
+        "S11-R018",
+        "S11-R019"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-099",
+      "profile": "https-response-v1",
+      "name": "invalid/narrow unsupported source URL",
+      "source_fixture": {
+        "URL": "https://127.0.0.1/x"
+      },
+      "outcome": "reject",
+      "expected": "URL/capability policy rejection",
+      "requirements": [
+        "S11-R018",
+        "S11-R019"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-100",
+      "profile": "https-response-v1",
+      "name": "invalid/narrow unsupported source URL",
+      "source_fixture": {
+        "URL": "https://u:p@api.example/x"
+      },
+      "outcome": "reject",
+      "expected": "URL/capability policy rejection",
+      "requirements": [
+        "S11-R018",
+        "S11-R019"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-101",
+      "profile": "https-response-v1",
+      "name": "invalid/narrow unsupported source URL",
+      "source_fixture": {
+        "URL": "https://api.example/x#fragment"
+      },
+      "outcome": "reject",
+      "expected": "URL/capability policy rejection",
+      "requirements": [
+        "S11-R018",
+        "S11-R019"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-102",
+      "profile": "https-response-v1",
+      "name": "invalid/narrow unsupported source URL",
+      "source_fixture": {
+        "URL": "https://api.example./x"
+      },
+      "outcome": "reject",
+      "expected": "URL/capability policy rejection",
+      "requirements": [
+        "S11-R018",
+        "S11-R019"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-103",
+      "profile": "https-response-v1",
+      "name": "invalid/narrow unsupported source URL",
+      "source_fixture": {
+        "URL": "https://api.example/a%2fb"
+      },
+      "outcome": "reject",
+      "expected": "URL/capability policy rejection",
+      "requirements": [
+        "S11-R018",
+        "S11-R019"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-104",
+      "profile": "https-response-v1",
+      "name": "invalid/narrow unsupported source URL",
+      "source_fixture": {
+        "URL": "https://api.example/%252e/x"
+      },
+      "outcome": "reject",
+      "expected": "URL/capability policy rejection",
+      "requirements": [
+        "S11-R018",
+        "S11-R019"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-105",
+      "profile": "https-response-v1",
+      "name": "TLS/config mismatch",
+      "source_fixture": {
+        "URL": "https://api.example/x",
+        "TLS": "wrong hostname"
+      },
+      "outcome": "reject",
+      "expected": "reject before credentials/request",
+      "requirements": [
+        "S11-R023"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-106",
+      "profile": "https-response-v1",
+      "name": "TLS/config mismatch",
+      "source_fixture": {
+        "URL": "https://api.example/x",
+        "TLS": "untrusted certificate"
+      },
+      "outcome": "reject",
+      "expected": "reject before credentials/request",
+      "requirements": [
+        "S11-R023"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-107",
+      "profile": "https-response-v1",
+      "name": "TLS/config mismatch",
+      "source_fixture": {
+        "URL": "https://api.example/x",
+        "TLS": "ALPN h2"
+      },
+      "outcome": "reject",
+      "expected": "reject before credentials/request",
+      "requirements": [
+        "S11-R023"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-108",
+      "profile": "https-response-v1",
+      "name": "TLS/config mismatch",
+      "source_fixture": {
+        "URL": "https://api.example/x",
+        "TLS": "verification disabled"
+      },
+      "outcome": "reject",
+      "expected": "reject before credentials/request",
+      "requirements": [
+        "S11-R023"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-109",
+      "profile": "https-response-v1",
+      "name": "TLS/config mismatch",
+      "source_fixture": {
+        "URL": "https://api.example/x",
+        "TLS": "ambient trust file requested"
+      },
+      "outcome": "reject",
+      "expected": "reject before credentials/request",
+      "requirements": [
+        "S11-R023"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-110",
+      "profile": "https-response-v1",
+      "name": "body FIFO exceeded",
+      "source_fixture": {
+        "pendingBodyBytes": 262144,
+        "next_batch_bytes": 1
+      },
+      "outcome": "reject",
+      "expected": "limit/close before append",
+      "requirements": [
+        "S11-R024"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-111",
+      "profile": "https-response-v1",
+      "name": "no speculative body delivery",
+      "source_fixture": {
+        "public_next_calls": 0,
+        "final_head_received": true
+      },
+      "outcome": "accept",
+      "expected": {
+        "body_queue_bounded": true,
+        "new_body_read_demands": 0
+      },
+      "requirements": [
+        "S11-R024"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-112",
+      "profile": "https-response-v1",
+      "name": "fixed-length message",
+      "source_fixture": {
+        "HTTP_utf8": "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n{}",
+        "decoder": "json-document-v1"
+      },
+      "outcome": "accept",
+      "expected": {
+        "payload_hex": "7b7d",
+        "message_end_required": true
+      },
+      "requirements": [
+        "S11-R026",
+        "S11-R027",
+        "S11-R028"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-113",
+      "profile": "https-response-v1",
+      "name": "chunked body",
+      "source_fixture": {
+        "HTTP_utf8": "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n2\r\n{}\r\n0\r\n\r\n"
+      },
+      "outcome": "accept",
+      "expected": {
+        "payload_hex": "7b7d",
+        "empty_trailers": true
+      },
+      "requirements": [
+        "S11-R027"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-114",
+      "profile": "https-response-v1",
+      "name": "duplicate CL",
+      "source_fixture": {
+        "headers": [
+          "Content-Length: 2",
+          "Content-Length: 2"
+        ],
+        "body_utf8": "{}"
+      },
+      "outcome": "reject",
+      "expected": "HTTP protocol/capability rejection; no eligible payload EOF",
+      "requirements": [
+        "S11-R027"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-115",
+      "profile": "https-response-v1",
+      "name": "CL+TE",
+      "source_fixture": {
+        "headers": [
+          "Content-Length: 2",
+          "Transfer-Encoding: chunked"
+        ],
+        "body_utf8": ""
+      },
+      "outcome": "reject",
+      "expected": "HTTP protocol/capability rejection; no eligible payload EOF",
+      "requirements": [
+        "S11-R027"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-116",
+      "profile": "https-response-v1",
+      "name": "incomplete body",
+      "source_fixture": {
+        "headers": [
+          "Content-Length: 3"
+        ],
+        "body_utf8": "{}"
+      },
+      "outcome": "reject",
+      "expected": "HTTP protocol/capability rejection; no eligible payload EOF",
+      "requirements": [
+        "S11-R027"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-117",
+      "profile": "https-response-v1",
+      "name": "incomplete chunk",
+      "source_fixture": {
+        "headers": [
+          "Transfer-Encoding: chunked"
+        ],
+        "body_utf8": "2\r\n{"
+      },
+      "outcome": "reject",
+      "expected": "HTTP protocol/capability rejection; no eligible payload EOF",
+      "requirements": [
+        "S11-R027"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-118",
+      "profile": "https-response-v1",
+      "name": "unsupported coding",
+      "source_fixture": {
+        "headers": [
+          "Content-Encoding: gzip",
+          "Content-Length: 2"
+        ],
+        "body_utf8": "{}"
+      },
+      "outcome": "reject",
+      "expected": "HTTP protocol/capability rejection; no eligible payload EOF",
+      "requirements": [
+        "S11-R027"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-119",
+      "profile": "https-response-v1",
+      "name": "close-delimited unsupported",
+      "source_fixture": {
+        "headers": [],
+        "body_utf8": "{}"
+      },
+      "outcome": "reject",
+      "expected": "HTTP protocol/capability rejection; no eligible payload EOF",
+      "requirements": [
+        "S11-R027"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-120",
+      "profile": "https-response-v1",
+      "name": "trailer rejected",
+      "source_fixture": {
+        "headers": [
+          "Transfer-Encoding: chunked"
+        ],
+        "body_utf8": "0\r\nX-Foo: x\r\n\r\n"
+      },
+      "outcome": "reject",
+      "expected": "HTTP protocol/capability rejection; no eligible payload EOF",
+      "requirements": [
+        "S11-R027"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-121",
+      "profile": "https-response-v1",
+      "name": "unapproved status",
+      "source_fixture": {
+        "status": 201
+      },
+      "outcome": "reject",
+      "expected": "status/protocol rejection",
+      "requirements": [
+        "S11-R026"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-122",
+      "profile": "https-response-v1",
+      "name": "unapproved status",
+      "source_fixture": {
+        "status": 206
+      },
+      "outcome": "reject",
+      "expected": "status/protocol rejection",
+      "requirements": [
+        "S11-R026"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-123",
+      "profile": "https-response-v1",
+      "name": "unapproved status",
+      "source_fixture": {
+        "status": 401
+      },
+      "outcome": "reject",
+      "expected": "status/protocol rejection",
+      "requirements": [
+        "S11-R026"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-124",
+      "profile": "https-response-v1",
+      "name": "unapproved status",
+      "source_fixture": {
+        "status": 404
+      },
+      "outcome": "reject",
+      "expected": "status/protocol rejection",
+      "requirements": [
+        "S11-R026"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-125",
+      "profile": "https-response-v1",
+      "name": "unapproved status",
+      "source_fixture": {
+        "status": 500
+      },
+      "outcome": "reject",
+      "expected": "status/protocol rejection",
+      "requirements": [
+        "S11-R026"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-126",
+      "profile": "https-response-v1",
+      "name": "unapproved status",
+      "source_fixture": {
+        "status": 101
+      },
+      "outcome": "reject",
+      "expected": "status/protocol rejection",
+      "requirements": [
+        "S11-R026"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-127",
+      "profile": "https-response-v1",
+      "name": "explicit empty status",
+      "source_fixture": {
+        "status": 204,
+        "allow_204": true,
+        "body_hex": "",
+        "decoder": "ndjson-v1"
+      },
+      "outcome": "accept",
+      "expected": {
+        "records": 0,
+        "HTTP_no_body_checks_required": true
+      },
+      "requirements": [
+        "S11-R026",
+        "S11-R028"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-128",
+      "profile": "https-response-v1",
+      "name": "implicit 204 not allowed",
+      "source_fixture": {
+        "status": 204,
+        "allow_204": false
+      },
+      "outcome": "reject",
+      "expected": "status rejection",
+      "requirements": [
+        "S11-R026"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-129",
+      "profile": "https-response-v1",
+      "name": "excess informational heads",
+      "source_fixture": {
+        "statuses": [
+          103,
+          103,
+          103,
+          103,
+          103,
+          200
+        ],
+        "cap": 4
+      },
+      "outcome": "reject",
+      "expected": "sourceLimitExceeded",
+      "requirements": [
+        "S11-R026"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-130",
+      "profile": "https-response-v1",
+      "name": "request-controlled header collision",
+      "source_fixture": {
+        "static_headers": [
+          [
+            "host",
+            "evil.example"
+          ]
+        ]
+      },
+      "outcome": "reject",
+      "expected": "configuration error before connect",
+      "requirements": [
+        "S11-R025"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-131",
+      "profile": "https-response-v1",
+      "name": "framed message does not wait indefinitely for peer close",
+      "source_fixture": {
+        "Content-Length": 2,
+        "body": "{}",
+        "message_end": true,
+        "remote_keeps_socket_open": true
+      },
+      "outcome": "accept",
+      "expected": {
+        "bounded_local_close_required": true,
+        "scope": "one message"
+      },
+      "requirements": [
+        "S11-R028"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-132",
+      "profile": "https-response-v1",
+      "name": "late content parse failure",
+      "source_fixture": {
+        "Content-Length": 3,
+        "body": "{}x",
+        "message_end": true,
+        "decoder": "json-document-v1"
+      },
+      "outcome": "reject",
+      "expected": "decoder trailingData; no source envelope",
+      "requirements": [
+        "S11-R008",
+        "S11-R028"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-133",
+      "profile": "https-response-v1",
+      "name": "unsolicited response before close",
+      "source_fixture": {
+        "delivered_parts": [
+          "200 head",
+          "body",
+          "end",
+          "second 200 head"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "protocol failure",
+      "requirements": [
+        "S11-R028"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-134",
+      "profile": "https-response-v1",
+      "name": "same-origin redirect rechecks DNS",
+      "source_fixture": {
+        "hops": [
+          "https://api.example/a",
+          "https://api.example/b"
+        ],
+        "Location": "/b"
+      },
+      "outcome": "accept",
+      "expected": {
+        "resolutions": 2,
+        "fresh_connections": 2,
+        "authority_checks": 2
+      },
+      "requirements": [
+        "S11-R029"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-135",
+      "profile": "https-response-v1",
+      "name": "cross-origin default denied",
+      "source_fixture": {
+        "from": "https://api.example/a",
+        "Location": "https://other.example/b",
+        "cross_origin_grant": false
+      },
+      "outcome": "reject",
+      "expected": "sourcePermissionDenied",
+      "requirements": [
+        "S11-R029"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-136",
+      "profile": "https-response-v1",
+      "name": "explicit cross-origin grant drops secret",
+      "source_fixture": {
+        "from": "https://api.example/a",
+        "Location": "https://other.example/b",
+        "cross_origin_grant": true,
+        "old_secret_header": "Authorization"
+      },
+      "outcome": "accept",
+      "expected": {
+        "forward_old_secret": false,
+        "new_secret_resolution": "destination-specific permit only"
+      },
+      "requirements": [
+        "S11-R005",
+        "S11-R029"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-137",
+      "profile": "https-response-v1",
+      "name": "redirect cycle",
+      "source_fixture": {
+        "hops": [
+          "https://api.example/a",
+          "https://api.example/b",
+          "https://api.example/a"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "redirectCycle",
+      "requirements": [
+        "S11-R029"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-138",
+      "profile": "https-response-v1",
+      "name": "duplicate Location",
+      "source_fixture": {
+        "Location": [
+          "/b",
+          "/c"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "ambiguousRedirect",
+      "requirements": [
+        "S11-R029"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-139",
+      "profile": "https-link-next-v1",
+      "name": "bounded Link recognizer",
+      "source_fixture": {
+        "Link": "</p2>; rel=next"
+      },
+      "outcome": "accept",
+      "expected": {
+        "next": "/p2"
+      },
+      "requirements": [
+        "S11-R030"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-140",
+      "profile": "https-link-next-v1",
+      "name": "bounded Link recognizer",
+      "source_fixture": {
+        "Link": "</p2>; rel=\"prev NEXT\""
+      },
+      "outcome": "accept",
+      "expected": {
+        "next": "/p2"
+      },
+      "requirements": [
+        "S11-R030"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-141",
+      "profile": "https-link-next-v1",
+      "name": "bounded Link recognizer",
+      "source_fixture": {
+        "Link": "</prev>; rel=prev, </p2>; title=\"a,b\"; rel=\"next\""
+      },
+      "outcome": "accept",
+      "expected": {
+        "next": "/p2"
+      },
+      "requirements": [
+        "S11-R030"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-142",
+      "profile": "https-link-next-v1",
+      "name": "ambiguous/unsupported Link subset",
+      "source_fixture": {
+        "Link": "</a>; rel=next, </b>; rel=next"
+      },
+      "outcome": "reject",
+      "expected": "page policy rejection",
+      "requirements": [
+        "S11-R030"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-143",
+      "profile": "https-link-next-v1",
+      "name": "ambiguous/unsupported Link subset",
+      "source_fixture": {
+        "Link": "</a>; rel=next; rel=prev"
+      },
+      "outcome": "reject",
+      "expected": "page policy rejection",
+      "requirements": [
+        "S11-R030"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-144",
+      "profile": "https-link-next-v1",
+      "name": "ambiguous/unsupported Link subset",
+      "source_fixture": {
+        "Link": "</a>; anchor=\"/other\"; rel=next"
+      },
+      "outcome": "reject",
+      "expected": "page policy rejection",
+      "requirements": [
+        "S11-R030"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-145",
+      "profile": "https-link-next-v1",
+      "name": "ambiguous/unsupported Link subset",
+      "source_fixture": {
+        "Link": "/a; rel=next"
+      },
+      "outcome": "reject",
+      "expected": "page policy rejection",
+      "requirements": [
+        "S11-R030"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-146",
+      "profile": "https-link-next-v1",
+      "name": "ambiguous/unsupported Link subset",
+      "source_fixture": {
+        "Link": "</a>; rel=\"https://example/rel\""
+      },
+      "outcome": "reject",
+      "expected": "page policy rejection",
+      "requirements": [
+        "S11-R030"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-147",
+      "profile": "https-link-next-v1",
+      "name": "ambiguous/unsupported Link subset",
+      "source_fixture": {
+        "Link": "</a>; title=\"unterminated"
+      },
+      "outcome": "reject",
+      "expected": "page policy rejection",
+      "requirements": [
+        "S11-R030"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-148",
+      "profile": "https-link-next-v1",
+      "name": "terminal at exact cap",
+      "source_fixture": {
+        "maxPages": 2,
+        "pages": [
+          {
+            "next": "/p2"
+          },
+          {
+            "next": null
+          }
+        ]
+      },
+      "outcome": "accept",
+      "expected": {
+        "complete_pages": 2
+      },
+      "requirements": [
+        "S11-R031"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-149",
+      "profile": "https-link-next-v1",
+      "name": "unfinished at cap",
+      "source_fixture": {
+        "maxPages": 2,
+        "pages": [
+          {
+            "next": "/p2"
+          },
+          {
+            "next": "/p3"
+          }
+        ]
+      },
+      "outcome": "reject",
+      "expected": "sourceLimitExceeded; no prefix success",
+      "requirements": [
+        "S11-R031"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-150",
+      "profile": "https-link-next-v1",
+      "name": "page cycle",
+      "source_fixture": {
+        "page_targets": [
+          "/a",
+          "/b",
+          "/a"
+        ]
+      },
+      "outcome": "reject",
+      "expected": "pageCycle",
+      "requirements": [
+        "S11-R031"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-151",
+      "profile": "https-link-next-v1",
+      "name": "late page fails",
+      "source_fixture": {
+        "pages": [
+          {
+            "decoded_records": 1
+          },
+          {
+            "decoder_error": "malformed final item"
+          }
+        ]
+      },
+      "outcome": "reject",
+      "expected": "whole source-set/candidate fails",
+      "requirements": [
+        "S11-R008",
+        "S11-R031"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-152",
+      "profile": "https-link-next-v1",
+      "name": "equal ETag not common snapshot",
+      "source_fixture": {
+        "pages": [
+          {
+            "etag": "\"v1\""
+          },
+          {
+            "etag": "\"v1\""
+          }
+        ]
+      },
+      "outcome": "accept",
+      "expected": {
+        "common_atomic_snapshot_proven": false,
+        "facts": "per-page assertions"
+      },
+      "requirements": [
+        "S11-R032"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-153",
+      "profile": "https-link-next-v1",
+      "name": "no value deduplication",
+      "source_fixture": {
+        "page_records_json": [
+          [
+            "{\"x\":1}"
+          ],
+          [
+            "{\"x\":1}"
+          ]
+        ]
+      },
+      "outcome": "accept",
+      "expected": {
+        "record_count": 2
+      },
+      "requirements": [
+        "S11-R031"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-154",
+      "profile": "https-response-v1",
+      "name": "retry before issuance",
+      "source_fixture": {
+        "open_statuses": [
+          503,
+          200
+        ],
+        "max_open_attempts": 3,
+        "public_issuance_before_retry": false
+      },
+      "outcome": "accept",
+      "expected": {
+        "attempts": 2,
+        "fresh_attempt_IDs": true,
+        "failed_work_charged": true
+      },
+      "requirements": [
+        "S11-R033"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-155",
+      "profile": "https-response-v1",
+      "name": "no automatic late replay",
+      "source_fixture": {
+        "public_record_issued": true,
+        "late_error": "connection closed early"
+      },
+      "outcome": "reject",
+      "expected": "attempt failed; new whole observation required",
+      "requirements": [
+        "S11-R033"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-156",
+      "profile": "https-response-v1",
+      "name": "server retry delay too large",
+      "source_fixture": {
+        "status": 429,
+        "Retry-After": "120",
+        "admitted_delay_seconds": 10
+      },
+      "outcome": "reject",
+      "expected": "stop retry, do not shorten 120 to 10",
+      "requirements": [
+        "S11-R034"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-157",
+      "profile": "https-response-v1",
+      "name": "unsupported Retry-After date",
+      "source_fixture": {
+        "status": 503,
+        "Retry-After": "Wed, 21 Oct 2026 07:28:00 GMT"
+      },
+      "outcome": "reject",
+      "expected": "automatic retry unavailable",
+      "requirements": [
+        "S11-R034"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-158",
+      "profile": "conditional-replay-v1",
+      "name": "bound 304 replay",
+      "source_fixture": {
+        "status": 304,
+        "cached_body_hex": "7b7d",
+        "capture_integrity": "verified",
+        "partition": "same",
+        "profiles": "same",
+        "Vary": "matched",
+        "validator": "\"v1\""
+      },
+      "outcome": "accept",
+      "expected": {
+        "replayed_payload_hex": "7b7d",
+        "current_fact": "serverNotModifiedAssertion"
+      },
+      "requirements": [
+        "S11-R035"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-159",
+      "profile": "conditional-replay-v1",
+      "name": "weak validator stays weak",
+      "source_fixture": {
+        "status": 304,
+        "validator": "W/\"v1\"",
+        "valid_bound_cache": true
+      },
+      "outcome": "accept",
+      "expected": {
+        "byte_identity_to_current_origin_proven": false
+      },
+      "requirements": [
+        "S11-R035",
+        "S11-R046"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-160",
+      "profile": "conditional-replay-v1",
+      "name": "invalid replay context",
+      "source_fixture": {
+        "status": 304,
+        "wrong": "missing body"
+      },
+      "outcome": "reject",
+      "expected": "replay/configuration failure; not empty success",
+      "requirements": [
+        "S11-R035"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-161",
+      "profile": "conditional-replay-v1",
+      "name": "invalid replay context",
+      "source_fixture": {
+        "status": 304,
+        "wrong": "digest mismatch"
+      },
+      "outcome": "reject",
+      "expected": "replay/configuration failure; not empty success",
+      "requirements": [
+        "S11-R035"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-162",
+      "profile": "conditional-replay-v1",
+      "name": "invalid replay context",
+      "source_fixture": {
+        "status": 304,
+        "wrong": "authorization partition changed"
+      },
+      "outcome": "reject",
+      "expected": "replay/configuration failure; not empty success",
+      "requirements": [
+        "S11-R035"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-163",
+      "profile": "conditional-replay-v1",
+      "name": "invalid replay context",
+      "source_fixture": {
+        "status": 304,
+        "wrong": "Vary:*"
+      },
+      "outcome": "reject",
+      "expected": "replay/configuration failure; not empty success",
+      "requirements": [
+        "S11-R035"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-164",
+      "profile": "conditional-replay-v1",
+      "name": "invalid replay context",
+      "source_fixture": {
+        "status": 304,
+        "wrong": "profile revision changed"
+      },
+      "outcome": "reject",
+      "expected": "replay/configuration failure; not empty success",
+      "requirements": [
+        "S11-R035"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-165",
+      "profile": "conditional-replay-v1",
+      "name": "invalid replay context",
+      "source_fixture": {
+        "status": 304,
+        "wrong": "304 carries body"
+      },
+      "outcome": "reject",
+      "expected": "replay/configuration failure; not empty success",
+      "requirements": [
+        "S11-R035"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-166",
+      "profile": "conditional-replay-v1",
+      "name": "invalid replay context",
+      "source_fixture": {
+        "status": 304,
+        "wrong": "Link-walk replay requested"
+      },
+      "outcome": "reject",
+      "expected": "replay/configuration failure; not empty success",
+      "requirements": [
+        "S11-R035"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-167",
+      "profile": "sqlite-image-v1",
+      "name": "SELECT NULL AS x",
+      "source_fixture": {
+        "access": "immutable standalone image",
+        "ordering": "at-most-one-row-v1",
+        "schema_SQL": [],
+        "parameters": [],
+        "query_SQL": "SELECT NULL AS x",
+        "column_mapping": {
+          "REAL": "reject",
+          "BLOB": "reject"
+        }
+      },
+      "outcome": "accept",
+      "expected": {
+        "row_json": "{\"x\":null}"
+      },
+      "requirements": [
+        "S11-R043",
+        "S11-R044"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-168",
+      "profile": "sqlite-image-v1",
+      "name": "SELECT 9007199254740993 AS x",
+      "source_fixture": {
+        "access": "immutable standalone image",
+        "ordering": "at-most-one-row-v1",
+        "schema_SQL": [],
+        "parameters": [],
+        "query_SQL": "SELECT 9007199254740993 AS x",
+        "column_mapping": {
+          "REAL": "reject",
+          "BLOB": "reject"
+        }
+      },
+      "outcome": "accept",
+      "expected": {
+        "row_json": "{\"x\":9007199254740993}"
+      },
+      "requirements": [
+        "S11-R043",
+        "S11-R044"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-169",
+      "profile": "sqlite-image-v1",
+      "name": "SELECT -9223372036854775808 AS x",
+      "source_fixture": {
+        "access": "immutable standalone image",
+        "ordering": "at-most-one-row-v1",
+        "schema_SQL": [],
+        "parameters": [],
+        "query_SQL": "SELECT -9223372036854775808 AS x",
+        "column_mapping": {
+          "REAL": "reject",
+          "BLOB": "reject"
+        }
+      },
+      "outcome": "accept",
+      "expected": {
+        "row_json": "{\"x\":-9223372036854775808}"
+      },
+      "requirements": [
+        "S11-R043",
+        "S11-R044"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-170",
+      "profile": "sqlite-image-v1",
+      "name": "SELECT '00123' AS x",
+      "source_fixture": {
+        "access": "immutable standalone image",
+        "ordering": "at-most-one-row-v1",
+        "schema_SQL": [],
+        "parameters": [],
+        "query_SQL": "SELECT '00123' AS x",
+        "column_mapping": {
+          "REAL": "reject",
+          "BLOB": "reject"
+        }
+      },
+      "outcome": "accept",
+      "expected": {
+        "row_json": "{\"x\":\"00123\"}"
+      },
+      "requirements": [
+        "S11-R043",
+        "S11-R044"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-171",
+      "profile": "sqlite-image-v1",
+      "name": "SELECT CAST(X'610062' AS TEXT) AS x",
+      "source_fixture": {
+        "access": "immutable standalone image",
+        "ordering": "at-most-one-row-v1",
+        "schema_SQL": [],
+        "parameters": [],
+        "query_SQL": "SELECT CAST(X'610062' AS TEXT) AS x",
+        "column_mapping": {
+          "REAL": "reject",
+          "BLOB": "reject"
+        }
+      },
+      "outcome": "accept",
+      "expected": {
+        "row_json": "{\"x\":\"a\\u0000b\"}"
+      },
+      "requirements": [
+        "S11-R043",
+        "S11-R044"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-172",
+      "profile": "sqlite-image-v1",
+      "name": "SELECT 1.5 AS x",
+      "source_fixture": {
+        "access": "immutable standalone image",
+        "ordering": "at-most-one-row-v1",
+        "schema_SQL": [],
+        "parameters": [],
+        "query_SQL": "SELECT 1.5 AS x",
+        "column_mapping": {
+          "REAL": "reject",
+          "BLOB": "reject"
+        }
+      },
+      "outcome": "reject",
+      "expected": "unsupportedSourceKind REAL",
+      "requirements": [
+        "S11-R043",
+        "S11-R044"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-173",
+      "profile": "sqlite-image-v1",
+      "name": "SELECT 0.10000000000000001 AS x",
+      "source_fixture": {
+        "access": "immutable standalone image",
+        "ordering": "at-most-one-row-v1",
+        "schema_SQL": [],
+        "parameters": [],
+        "query_SQL": "SELECT 0.10000000000000001 AS x",
+        "column_mapping": {
+          "REAL": "roundtrip-decimal-v1"
+        }
+      },
+      "outcome": "accept",
+      "expected": {
+        "row_json": "{\"x\":0.1}",
+        "fidelity": "explicit round-trip decimal"
+      },
+      "requirements": [
+        "S11-R044"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-174",
+      "profile": "sqlite-image-v1",
+      "name": "SELECT 1.5 AS x",
+      "source_fixture": {
+        "access": "immutable standalone image",
+        "ordering": "at-most-one-row-v1",
+        "schema_SQL": [],
+        "parameters": [],
+        "query_SQL": "SELECT 1.5 AS x",
+        "column_mapping": {
+          "REAL": "binary64-text-v1"
+        }
+      },
+      "outcome": "accept",
+      "expected": {
+        "row_json": "{\"x\":\"binary64:3ff8000000000000\"}"
+      },
+      "requirements": [
+        "S11-R044"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-175",
+      "profile": "sqlite-image-v1",
+      "name": "SELECT 1e999 AS x",
+      "source_fixture": {
+        "access": "immutable standalone image",
+        "ordering": "at-most-one-row-v1",
+        "schema_SQL": [],
+        "parameters": [],
+        "query_SQL": "SELECT 1e999 AS x",
+        "column_mapping": {
+          "REAL": "roundtrip-decimal-v1"
+        }
+      },
+      "outcome": "reject",
+      "expected": "nonfinite REAL rejected",
+      "requirements": [
+        "S11-R044"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-176",
+      "profile": "sqlite-image-v1",
+      "name": "SELECT X'ff00' AS x",
+      "source_fixture": {
+        "access": "immutable standalone image",
+        "ordering": "at-most-one-row-v1",
+        "schema_SQL": [],
+        "parameters": [],
+        "query_SQL": "SELECT X'ff00' AS x",
+        "column_mapping": {
+          "REAL": "reject",
+          "BLOB": "reject"
+        }
+      },
+      "outcome": "reject",
+      "expected": "unsupportedSourceKind BLOB",
+      "requirements": [
+        "S11-R043",
+        "S11-R044"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-177",
+      "profile": "sqlite-image-v1",
+      "name": "SELECT X'ff00' AS x",
+      "source_fixture": {
+        "access": "immutable standalone image",
+        "ordering": "at-most-one-row-v1",
+        "schema_SQL": [],
+        "parameters": [],
+        "query_SQL": "SELECT X'ff00' AS x",
+        "column_mapping": {
+          "BLOB": "base64-text-v1"
+        }
+      },
+      "outcome": "accept",
+      "expected": {
+        "row_json": "{\"x\":\"/wA=\"}"
+      },
+      "requirements": [
+        "S11-R043",
+        "S11-R044"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-178",
+      "profile": "sqlite-image-v1",
+      "name": "SELECT X'' AS x",
+      "source_fixture": {
+        "access": "immutable standalone image",
+        "ordering": "at-most-one-row-v1",
+        "schema_SQL": [],
+        "parameters": [],
+        "query_SQL": "SELECT X'' AS x",
+        "column_mapping": {
+          "BLOB": "base64-text-v1"
+        }
+      },
+      "outcome": "accept",
+      "expected": {
+        "row_json": "{\"x\":\"\"}"
+      },
+      "requirements": [
+        "S11-R043",
+        "S11-R044"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-179",
+      "profile": "sqlite-image-v1",
+      "name": "SELECT CAST(X'c328' AS TEXT) AS x",
+      "source_fixture": {
+        "access": "immutable standalone image",
+        "ordering": "at-most-one-row-v1",
+        "schema_SQL": [],
+        "parameters": [],
+        "query_SQL": "SELECT CAST(X'c328' AS TEXT) AS x",
+        "column_mapping": {
+          "REAL": "reject",
+          "BLOB": "reject"
+        }
+      },
+      "outcome": "reject",
+      "expected": "invalidUTF8 TEXT",
+      "requirements": [
+        "S11-R043"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-180",
+      "profile": "sqlite-image-v1",
+      "name": "SELECT 1 AS a, 2 AS a WHERE 0",
+      "source_fixture": {
+        "access": "immutable standalone image",
+        "ordering": "at-most-one-row-v1",
+        "schema_SQL": [],
+        "parameters": [],
+        "query_SQL": "SELECT 1 AS a, 2 AS a WHERE 0",
+        "column_mapping": {
+          "REAL": "reject",
+          "BLOB": "reject"
+        }
+      },
+      "outcome": "reject",
+      "expected": "duplicate output names even with zero rows",
+      "requirements": [
+        "S11-R043"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-181",
+      "profile": "sqlite-image-v1",
+      "name": "SELECT 1 AS \"é\", 2 AS \"é\"",
+      "source_fixture": {
+        "access": "immutable standalone image",
+        "ordering": "at-most-one-row-v1",
+        "schema_SQL": [],
+        "parameters": [],
+        "query_SQL": "SELECT 1 AS \"é\", 2 AS \"é\"",
+        "column_mapping": {
+          "REAL": "reject",
+          "BLOB": "reject"
+        }
+      },
+      "outcome": "accept",
+      "expected": {
+        "row_json": "{\"é\":1,\"é\":2}"
+      },
+      "requirements": [
+        "S11-R043"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-182",
+      "profile": "sqlite-image-v1",
+      "name": "SELECT ?1 AS x",
+      "source_fixture": {
+        "access": "immutable standalone image",
+        "ordering": "at-most-one-row-v1",
+        "schema_SQL": [],
+        "parameters": [
+          {
+            "index": 1,
+            "type": "TEXT",
+            "utf8": "bound"
+          }
+        ],
+        "query_SQL": "SELECT ?1 AS x",
+        "column_mapping": {
+          "REAL": "reject",
+          "BLOB": "reject"
+        }
+      },
+      "outcome": "accept",
+      "expected": {
+        "row_json": "{\"x\":\"bound\"}"
+      },
+      "requirements": [
+        "S11-R040"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-183",
+      "profile": "sqlite-image-v1",
+      "name": "SELECT ?1 AS x",
+      "source_fixture": {
+        "access": "immutable standalone image",
+        "ordering": "at-most-one-row-v1",
+        "schema_SQL": [],
+        "parameters": [],
+        "query_SQL": "SELECT ?1 AS x",
+        "column_mapping": {
+          "REAL": "reject",
+          "BLOB": "reject"
+        }
+      },
+      "outcome": "reject",
+      "expected": "missing parameter",
+      "requirements": [
+        "S11-R040"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-184",
+      "profile": "sqlite-image-v1",
+      "name": "ATTACH DATABASE '/outside' AS x",
+      "source_fixture": {
+        "access": "immutable standalone image",
+        "ordering": "at-most-one-row-v1",
+        "schema_SQL": [],
+        "parameters": [],
+        "query_SQL": "ATTACH DATABASE '/outside' AS x",
+        "column_mapping": {
+          "REAL": "reject",
+          "BLOB": "reject"
+        }
+      },
+      "outcome": "reject",
+      "expected": "query policy/prepare rejection before side effect",
+      "requirements": [
+        "S11-R040",
+        "S11-R041"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-185",
+      "profile": "sqlite-image-v1",
+      "name": "PRAGMA user_version",
+      "source_fixture": {
+        "access": "immutable standalone image",
+        "ordering": "at-most-one-row-v1",
+        "schema_SQL": [],
+        "parameters": [],
+        "query_SQL": "PRAGMA user_version",
+        "column_mapping": {
+          "REAL": "reject",
+          "BLOB": "reject"
+        }
+      },
+      "outcome": "reject",
+      "expected": "query policy/prepare rejection before side effect",
+      "requirements": [
+        "S11-R040",
+        "S11-R041"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-186",
+      "profile": "sqlite-image-v1",
+      "name": "SELECT load_extension('evil')",
+      "source_fixture": {
+        "access": "immutable standalone image",
+        "ordering": "at-most-one-row-v1",
+        "schema_SQL": [],
+        "parameters": [],
+        "query_SQL": "SELECT load_extension('evil')",
+        "column_mapping": {
+          "REAL": "reject",
+          "BLOB": "reject"
+        }
+      },
+      "outcome": "reject",
+      "expected": "query policy/prepare rejection before side effect",
+      "requirements": [
+        "S11-R040",
+        "S11-R041"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-187",
+      "profile": "sqlite-image-v1",
+      "name": "SELECT readfile('/secret')",
+      "source_fixture": {
+        "access": "immutable standalone image",
+        "ordering": "at-most-one-row-v1",
+        "schema_SQL": [],
+        "parameters": [],
+        "query_SQL": "SELECT readfile('/secret')",
+        "column_mapping": {
+          "REAL": "reject",
+          "BLOB": "reject"
+        }
+      },
+      "outcome": "reject",
+      "expected": "query policy/prepare rejection before side effect",
+      "requirements": [
+        "S11-R040",
+        "S11-R041"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-188",
+      "profile": "sqlite-image-v1",
+      "name": "SELECT 1; DELETE FROM x",
+      "source_fixture": {
+        "access": "immutable standalone image",
+        "ordering": "at-most-one-row-v1",
+        "schema_SQL": [],
+        "parameters": [],
+        "query_SQL": "SELECT 1; DELETE FROM x",
+        "column_mapping": {
+          "REAL": "reject",
+          "BLOB": "reject"
+        }
+      },
+      "outcome": "reject",
+      "expected": "query policy/prepare rejection before side effect",
+      "requirements": [
+        "S11-R040",
+        "S11-R041"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-189",
+      "profile": "sqlite-image-v1",
+      "name": "WITH RECURSIVE x(a) AS (SELECT 1 UNION ALL SELECT a+1 FROM x) SELECT a FROM x",
+      "source_fixture": {
+        "access": "immutable standalone image",
+        "ordering": "at-most-one-row-v1",
+        "schema_SQL": [],
+        "parameters": [],
+        "query_SQL": "WITH RECURSIVE x(a) AS (SELECT 1 UNION ALL SELECT a+1 FROM x) SELECT a FROM x",
+        "column_mapping": {
+          "REAL": "reject",
+          "BLOB": "reject"
+        }
+      },
+      "outcome": "reject",
+      "expected": "query policy/prepare rejection before side effect",
+      "requirements": [
+        "S11-R040",
+        "S11-R041"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-190",
+      "profile": "sqlite-image-v1",
+      "name": "WAL-format image",
+      "source_fixture": {
+        "header_read_version": 2,
+        "header_write_version": 2
+      },
+      "outcome": "reject",
+      "expected": "reject without patching header or ignoring WAL",
+      "requirements": [
+        "S11-R037"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-191",
+      "profile": "sqlite-image-v1",
+      "name": "missing image ownership",
+      "source_fixture": {
+        "image": "mutable borrowed buffer"
+      },
+      "outcome": "reject",
+      "expected": "copy/reserve or reject",
+      "requirements": [
+        "S11-R037"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-192",
+      "profile": "sqlite-path-transaction-v1",
+      "name": "no namespace lease",
+      "source_fixture": {
+        "path": "/db/source.sqlite",
+        "namespace_lease": null
+      },
+      "outcome": "reject",
+      "expected": "sourcePermissionDenied before SQLite open",
+      "requirements": [
+        "S11-R038"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-193",
+      "profile": "sqlite-path-transaction-v1",
+      "name": "missing required WAL coordination",
+      "source_fixture": {
+        "namespace_lease": "valid",
+        "journal_mode": "WAL",
+        "sidecars": "inaccessible"
+      },
+      "outcome": "reject",
+      "expected": "read/open failure; never immutable=1 fallback",
+      "requirements": [
+        "S11-R038"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-194",
+      "profile": "sqlite-path-transaction-v1",
+      "name": "snapshot establishes before query",
+      "source_fixture": {
+        "steps": [
+          "BEGIN",
+          "fixed main.sqlite_schema read",
+          "txn_state READ",
+          "query rows",
+          "DONE",
+          "finalize",
+          "end read",
+          "close"
+        ],
+        "namespace_lease": "held"
+      },
+      "outcome": "accept",
+      "expected": {
+        "database_local_snapshot": true,
+        "common_with_HTTP": false
+      },
+      "requirements": [
+        "S11-R039"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-195",
+      "profile": "sqlite-path-transaction-v1",
+      "name": "BEGIN not enough",
+      "source_fixture": {
+        "steps": [
+          "BEGIN"
+        ],
+        "txn_state": "NONE",
+        "attempt_claim": "read snapshot"
+      },
+      "outcome": "reject",
+      "expected": "invalidSourceReport",
+      "requirements": [
+        "S11-R039"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-196",
+      "profile": "sqlite-path-transaction-v1",
+      "name": "late busy/interrupt",
+      "source_fixture": {
+        "rows_issued": 1,
+        "next_step": "BUSY or INTERRUPT"
+      },
+      "outcome": "reject",
+      "expected": "whole source observation failure",
+      "requirements": [
+        "S11-R039",
+        "S11-R042"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-197",
+      "profile": "sqlite-image-v1",
+      "name": "invalid declared ascending Int64 keys",
+      "source_fixture": {
+        "native_order_keys": [
+          1,
+          1
+        ],
+        "ordering": "ordered-key-v1",
+        "kind": "INTEGER"
+      },
+      "outcome": "reject",
+      "expected": "duplicate tuple",
+      "requirements": [
+        "S11-R045"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-198",
+      "profile": "sqlite-image-v1",
+      "name": "invalid declared ascending Int64 keys",
+      "source_fixture": {
+        "native_order_keys": [
+          2,
+          1
+        ],
+        "ordering": "ordered-key-v1",
+        "kind": "INTEGER"
+      },
+      "outcome": "reject",
+      "expected": "nonmonotonic tuple",
+      "requirements": [
+        "S11-R045"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-199",
+      "profile": "sqlite-image-v1",
+      "name": "invalid declared ascending Int64 keys",
+      "source_fixture": {
+        "native_order_keys": [
+          1,
+          null
+        ],
+        "ordering": "ordered-key-v1",
+        "kind": "INTEGER"
+      },
+      "outcome": "reject",
+      "expected": "null order key",
+      "requirements": [
+        "S11-R045"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-200",
+      "profile": "sqlite-image-v1",
+      "name": "invalid declared ascending Int64 keys",
+      "source_fixture": {
+        "native_order_keys": [
+          1,
+          "2"
+        ],
+        "ordering": "ordered-key-v1",
+        "kind": "INTEGER"
+      },
+      "outcome": "reject",
+      "expected": "wrong native key kind",
+      "requirements": [
+        "S11-R045"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-201",
+      "profile": "sqlite-image-v1",
+      "name": "valid descending keys",
+      "source_fixture": {
+        "native_order_keys": [
+          3,
+          2,
+          1
+        ],
+        "ordering": "ordered-key-v1",
+        "direction": "descending",
+        "kind": "INTEGER"
+      },
+      "outcome": "accept",
+      "expected": {
+        "source_order": [
+          3,
+          2,
+          1
+        ],
+        "automatic_content_ID": false
+      },
+      "requirements": [
+        "S11-R045"
+      ],
+      "status": "expected_not_executed"
+    },
+    {
+      "id": "F-S11-202",
+      "profile": "sqlite-image-v1",
+      "name": "second singleton row",
+      "source_fixture": {
+        "row_count": 2,
+        "ordering": "at-most-one-row-v1"
+      },
+      "outcome": "reject",
+      "expected": "cardinality failure after second step",
+      "requirements": [
+        "S11-R045"
+      ],
+      "status": "expected_not_executed"
+    }
+  ],
+  "default_fixture_context": {
+    "HTTP": "registered api.example HTTPS GET template, explicit valid test trust snapshot and resolver, path scope /, public-unicast policy intersected with 0/0 and ::/0 grants; no nonpublic exception unless stated. Fixtures never contact these IPs.",
+    "filesystem": "host-granted local regular/root capabilities and declared profile, with synthetic mutations executed by native tests",
+    "SQLite": "host-registered query definition plus declared source policy; SQL recipes build actual inputs during implementation, not in packet QA"
+  }
+}

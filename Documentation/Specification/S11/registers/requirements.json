@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "requirements": [
+    {
+      "id": "S11-R001",
+      "requirement": "Complete included roster with explicit extension exclusions",
+      "document": "specification/S11-ROSTER-AND-AUTHORITY.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R002",
+      "requirement": "Scoped immutable non-memory grants and no ambient authority",
+      "document": "specification/S11-ROSTER-AND-AUTHORITY.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R003",
+      "requirement": "Supplied JSON and bytes have complete owned exact snapshots",
+      "document": "specification/S11-ROSTER-AND-AUTHORITY.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R004",
+      "requirement": "Trusted row producer must finalize and own exact values",
+      "document": "specification/S11-ROSTER-AND-AUTHORITY.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R005",
+      "requirement": "Secrets and native messages are bounded and redacted",
+      "document": "specification/S11-ROSTER-AND-AUTHORITY.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R006",
+      "requirement": "Composite units have independent decoding and envelopes",
+      "document": "specification/S11-UNIT-COORDINATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R007",
+      "requirement": "Set scope, unit lineage and aggregate limits are explicit",
+      "document": "specification/S11-UNIT-COORDINATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R008",
+      "requirement": "Whole set fails on a required child or terminal error",
+      "document": "specification/S11-UNIT-COORDINATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R009",
+      "requirement": "One active child and closed membership dependencies",
+      "document": "specification/S11-UNIT-COORDINATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R010",
+      "requirement": "File handles retain regular-object capability and independent offset",
+      "document": "specification/S11-FILESYSTEM.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R011",
+      "requirement": "Portable root confinement states descriptor-lineage semantics",
+      "document": "specification/S11-FILESYSTEM.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R012",
+      "requirement": "Linux stronger open uses every required openat2 constraint",
+      "document": "specification/S11-FILESYSTEM.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R013",
+      "requirement": "Exact path/name and duplicate object policies are enforced",
+      "document": "specification/S11-FILESYSTEM.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R014",
+      "requirement": "Actual file EOF, counters and endpoint checks are required",
+      "document": "specification/S11-FILESYSTEM.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R015",
+      "requirement": "Observed digest/endpoints never invent file snapshot isolation",
+      "document": "specification/S11-FILESYSTEM.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R016",
+      "requirement": "Directory selection and order are deterministic and explicit",
+      "document": "specification/S11-FILESYSTEM.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R017",
+      "requirement": "Directory final membership/error closure cannot be skipped",
+      "document": "specification/S11-FILESYSTEM.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R018",
+      "requirement": "Selected HTTPS transport uses public NIO/TLS APIs and narrow features",
+      "document": "specification/S11-HTTP-TRANSPORT.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R019",
+      "requirement": "URL/origin/path/query construction is pinned and authorized",
+      "document": "specification/S11-HTTP-TRANSPORT.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R020",
+      "requirement": "DNS is complete, bounded and normalized before policy",
+      "document": "specification/S11-HTTP-TRANSPORT.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R021",
+      "requirement": "Connection uses only checked numeric addresses and actual peer",
+      "document": "specification/S11-HTTP-TRANSPORT.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R022",
+      "requirement": "Network default policy and explicit nonpublic exceptions are distinct",
+      "document": "specification/S11-HTTP-TRANSPORT.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R023",
+      "requirement": "TLS verifies original hostname and explicit trust roots",
+      "document": "specification/S11-HTTP-TRANSPORT.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R024",
+      "requirement": "Manual demand bounds NIO body batches and opaque native work",
+      "document": "specification/S11-HTTP-TRANSPORT.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R025",
+      "requirement": "GET and request headers do not inherit ambient credentials",
+      "document": "specification/S11-HTTP-PROTOCOL.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R026",
+      "requirement": "HTTP status/media/informationals are explicit and bounded",
+      "document": "specification/S11-HTTP-PROTOCOL.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R027",
+      "requirement": "HTTP framing/coding/trailer acceptance is narrow and complete",
+      "document": "specification/S11-HTTP-PROTOCOL.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R028",
+      "requirement": "One message completion differs from TCP-stream lifetime",
+      "document": "specification/S11-HTTP-PROTOCOL.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R029",
+      "requirement": "Every redirect is reauthorized without credential forwarding",
+      "document": "specification/S11-HTTP-PROTOCOL.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R030",
+      "requirement": "Link-next grammar is bounded and unambiguous",
+      "document": "specification/S11-HTTP-PROTOCOL.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R031",
+      "requirement": "Page termination and cap distinguish complete from prefix coverage",
+      "document": "specification/S11-HTTP-PROTOCOL.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R032",
+      "requirement": "Per-page validators cannot establish global dataset snapshot",
+      "document": "specification/S11-HTTP-PROTOCOL.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R033",
+      "requirement": "Retries are fresh openings before affected child issuance",
+      "document": "specification/S11-HTTP-PROTOCOL.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R034",
+      "requirement": "Backoff respects retry budgets and server delay",
+      "document": "specification/S11-HTTP-PROTOCOL.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R035",
+      "requirement": "304 replay is bound to validated capture/partition/profile",
+      "document": "specification/S11-HTTP-PROTOCOL.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R036",
+      "requirement": "SQLite source owns an isolated known fresh engine/connection",
+      "document": "specification/S11-SQLITE-ACCESS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R037",
+      "requirement": "Image query owns immutable standalone rollback-format input",
+      "document": "specification/S11-SQLITE-ACCESS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R038",
+      "requirement": "Live path needs explicit namespace and coordination capability",
+      "document": "specification/S11-SQLITE-ACCESS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R039",
+      "requirement": "Read snapshot is established and retained through DONE/close",
+      "document": "specification/S11-SQLITE-ACCESS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R040",
+      "requirement": "Only registered one-statement bound queries are admitted",
+      "document": "specification/S11-SQLITE-ACCESS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R041",
+      "requirement": "Authorizer, readonly flag and allowed read/function set agree",
+      "document": "specification/S11-SQLITE-ACCESS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R042",
+      "requirement": "SQLite work/cancel/temp/allocator capability is explicit",
+      "document": "specification/S11-SQLITE-ACCESS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R043",
+      "requirement": "Column metadata and native type/UTF8 ownership are exact",
+      "document": "specification/S11-SQLITE-ROWS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R044",
+      "requirement": "REAL and BLOB require explicit mapping with honest fidelity",
+      "document": "specification/S11-SQLITE-ROWS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R045",
+      "requirement": "Query output has verified total order or at-most-one cardinality",
+      "document": "specification/S11-SQLITE-ROWS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R046",
+      "requirement": "Facts and receipts retain scope/issuer/revision without strength promotion",
+      "document": "specification/S11-EVIDENCE-AND-LIFETIME.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R047",
+      "requirement": "All source work and retention share cumulative finite parents",
+      "document": "specification/S11-EVIDENCE-AND-LIFETIME.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R048",
+      "requirement": "Timeout quarantines native calls without releasing live slots/FDs",
+      "document": "specification/S11-EVIDENCE-AND-LIFETIME.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R049",
+      "requirement": "Cumulative graph and private support preserve product/Core boundaries",
+      "document": "specification/S11-APIS-AND-PACKAGES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S11-R050",
+      "requirement": "Qualification and release gates are not confused with static QA",
+      "document": "specification/S11-EVIDENCE-AND-LIFETIME.md",
+      "status": "specified_implementation_qualification_pending"
+    }
+  ]
+}

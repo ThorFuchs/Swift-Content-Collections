@@ -1,0 +1,15 @@
+{
+  "constraints": "conservative structural assertions",
+  "gaps": [
+    "no-records-to-infer-field-structure"
+  ],
+  "noIndependentSemanticValidation": true,
+  "nodeObservations": 0,
+  "nodes": [],
+  "observationsComplete": true,
+  "policy": "structural-v1",
+  "propertyNamesObserved": 0,
+  "recordCount": 0,
+  "rootMode": "records",
+  "strategy": "inferred-bootstrap"
+}

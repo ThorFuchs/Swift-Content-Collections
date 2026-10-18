@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "date": "2026-10-18",
+  "validation_kind": "static_specification_packet_QA",
+  "requirements": 42,
+  "planned_unexecuted_scenarios": 42,
+  "profiles": 20,
+  "expected_unexecuted_format_cases": 180,
+  "expected_unexecuted_lifecycle_cases": 14,
+  "cumulative_API_targets": 164,
+  "root_products": 16,
+  "graph_nodes": 24,
+  "source_snapshots": 29,
+  "XML_expected_shapes_checked": 4,
+  "new_runtime_proofs": 0,
+  "Swift_or_native_adapter_tests_executed": false
+}

@@ -1,0 +1,338 @@
+{
+  "profile": "scc-atlas-work-v1",
+  "cases": [
+    {
+      "id": "UC-01",
+      "tasks": [
+        "T20"
+      ],
+      "requiresPublicS04ForCompleteCase": false,
+      "caseContract": "Fixtures/S15/source-to-seal-atlas.json",
+      "expectedTarget": "Fixtures/S15/atlas/UC-01/target.expected.json",
+      "expectedTargetSHA256": "41eacf150125073f2d04590a9130c1940928b9306ee9e02894a4f196aa5057cc",
+      "state": "notRun",
+      "gate": "implementation/native qualification",
+      "requiredAssertions": [
+        "complete required source scopes and source triads",
+        "complete branch/materialization/target schema and semantic receipts",
+        "artifact/dependency closure and exact admitted plan binding",
+        "sealedInactive only after acceptance; optional explicit activation CAS on seeded predecessor",
+        "readback/verify of actual committed selected generation if activation requested"
+      ],
+      "counterexample": {
+        "input": "fixtures/atlas/UC-01/late-invalid.csv",
+        "trigger": "truncated final quoted field after useful prefix",
+        "expected": "decoding rejects; no eligible seal or activation"
+      },
+      "records": []
+    },
+    {
+      "id": "UC-02",
+      "tasks": [
+        "T20"
+      ],
+      "requiresPublicS04ForCompleteCase": false,
+      "caseContract": "Fixtures/S15/source-to-seal-atlas.json",
+      "expectedTarget": "Fixtures/S15/atlas/UC-02/target.expected.json",
+      "expectedTargetSHA256": "2864b4d8ea3d4d79a10fd47aa4dbbb4840578351b6ebd4afcb77b6b1955fc687",
+      "state": "notRun",
+      "gate": "implementation/native qualification",
+      "requiredAssertions": [
+        "complete required source scopes and source triads",
+        "complete branch/materialization/target schema and semantic receipts",
+        "artifact/dependency closure and exact admitted plan binding",
+        "sealedInactive only after acceptance; optional explicit activation CAS on seeded predecessor",
+        "readback/verify of actual committed selected generation if activation requested"
+      ],
+      "counterexample": {
+        "input": "fixtures/atlas/UC-02/duplicate.csv",
+        "trigger": "duplicate P-001 identity",
+        "expected": "semantic identity rejection despite valid schema; active predecessor retained"
+      },
+      "records": []
+    },
+    {
+      "id": "UC-03",
+      "tasks": [
+        "T20",
+        "T15"
+      ],
+      "requiresPublicS04ForCompleteCase": true,
+      "caseContract": "Fixtures/S15/source-to-seal-atlas.json",
+      "expectedTarget": "Fixtures/S15/atlas/UC-03/target.expected.json",
+      "expectedTargetSHA256": "532a788a370cc1eae5fcc28f806f3bf792513a17a645a47372c9bfcc3e8963f6",
+      "state": "blocked",
+      "gate": "JSONTransform/S04",
+      "requiredAssertions": [
+        "complete required source scopes and source triads",
+        "complete branch/materialization/target schema and semantic receipts",
+        "artifact/dependency closure and exact admitted plan binding",
+        "sealedInactive only after acceptance; optional explicit activation CAS on seeded predecessor",
+        "readback/verify of actual committed selected generation if activation requested"
+      ],
+      "counterexample": {
+        "input": "fixtures/atlas/UC-03/authors.json",
+        "trigger": "authored mapping deliberately produces the same ID for two keys",
+        "expected": "identity collision rejected; no last-wins"
+      },
+      "records": []
+    },
+    {
+      "id": "UC-04",
+      "tasks": [
+        "T20",
+        "T15"
+      ],
+      "requiresPublicS04ForCompleteCase": true,
+      "caseContract": "Fixtures/S15/source-to-seal-atlas.json",
+      "expectedTarget": "Fixtures/S15/atlas/UC-04/target.expected.json",
+      "expectedTargetSHA256": "0b492808002acc66906aae5a871859eecb22064cc8d545c533a01acee7fd322c",
+      "state": "blocked",
+      "gate": "JSONTransform/S04",
+      "requiredAssertions": [
+        "complete required source scopes and source triads",
+        "complete branch/materialization/target schema and semantic receipts",
+        "artifact/dependency closure and exact admitted plan binding",
+        "sealedInactive only after acceptance; optional explicit activation CAS on seeded predecessor",
+        "readback/verify of actual committed selected generation if activation requested"
+      ],
+      "counterexample": {
+        "input": "fixtures/atlas/UC-04/nonfinite.toml",
+        "trigger": "nonfinite native TOML token",
+        "expected": "unsupported source kind; no reparsing/rounding/null. YAML branch may run independently of S04; complete paired TOML target-order case remains gated."
+      },
+      "records": []
+    },
+    {
+      "id": "UC-05",
+      "tasks": [
+        "T20",
+        "T15"
+      ],
+      "requiresPublicS04ForCompleteCase": true,
+      "caseContract": "Fixtures/S15/source-to-seal-atlas.json",
+      "expectedTarget": "Fixtures/S15/atlas/UC-05/target.expected.json",
+      "expectedTargetSHA256": "91430e1e7622b2b1dff3ceafc29730d9c9f988dad7b9a284015121c6caa75847",
+      "state": "blocked",
+      "gate": "JSONTransform/S04",
+      "requiredAssertions": [
+        "complete required source scopes and source triads",
+        "complete branch/materialization/target schema and semantic receipts",
+        "artifact/dependency closure and exact admitted plan binding",
+        "sealedInactive only after acceptance; optional explicit activation CAS on seeded predecessor",
+        "readback/verify of actual committed selected generation if activation requested"
+      ],
+      "counterexample": {
+        "input": "fixtures/atlas/UC-05/late-created.md",
+        "trigger": "create selected directory member after initial enumeration",
+        "expected": "required inventory consistency rejects incomplete old inventory; no stale membership seal"
+      },
+      "records": []
+    },
+    {
+      "id": "UC-06",
+      "tasks": [
+        "T20",
+        "T15"
+      ],
+      "requiresPublicS04ForCompleteCase": true,
+      "caseContract": "Fixtures/S15/source-to-seal-atlas.json",
+      "expectedTarget": "Fixtures/S15/atlas/UC-06/target.expected.json",
+      "expectedTargetSHA256": "cfc2ef19f84e286480dcfba3378e2d7df327aae0ac19ccfe3a72be066d8b8b55",
+      "state": "blocked",
+      "gate": "JSONTransform/S04",
+      "requiredAssertions": [
+        "complete required source scopes and source triads",
+        "complete branch/materialization/target schema and semantic receipts",
+        "artifact/dependency closure and exact admitted plan binding",
+        "sealedInactive only after acceptance; optional explicit activation CAS on seeded predecessor",
+        "readback/verify of actual committed selected generation if activation requested"
+      ],
+      "counterexample": {
+        "input": "fixtures/atlas/UC-06/added-closer-meta.yml",
+        "trigger": "introduce closer metadata for previously compiled dependent record",
+        "expected": "old reuse proof invalidated; recompile/update or explicit refusal; cannot seal old target as unchanged"
+      },
+      "records": []
+    },
+    {
+      "id": "UC-07",
+      "tasks": [
+        "T20",
+        "T15"
+      ],
+      "requiresPublicS04ForCompleteCase": true,
+      "caseContract": "Fixtures/S15/source-to-seal-atlas.json",
+      "expectedTarget": "Fixtures/S15/atlas/UC-07/target.expected.json",
+      "expectedTargetSHA256": "2642df7be2ac4a07b10df8d7e3e6588a4f90c70db621b0b2209192a6b98c5844",
+      "state": "blocked",
+      "gate": "JSONTransform/S04",
+      "requiredAssertions": [
+        "complete required source scopes and source triads",
+        "complete branch/materialization/target schema and semantic receipts",
+        "artifact/dependency closure and exact admitted plan binding",
+        "sealedInactive only after acceptance; optional explicit activation CAS on seeded predecessor",
+        "readback/verify of actual committed selected generation if activation requested"
+      ],
+      "counterexample": {
+        "input": "fixtures/atlas/UC-07/missing-author.json",
+        "trigger": "author source completes empty while post references ada",
+        "expected": "unresolved required reference rejects whole candidate; no posts-only activation"
+      },
+      "records": []
+    },
+    {
+      "id": "UC-08",
+      "tasks": [
+        "T20",
+        "T15"
+      ],
+      "requiresPublicS04ForCompleteCase": true,
+      "caseContract": "Fixtures/S15/source-to-seal-atlas.json",
+      "expectedTarget": "Fixtures/S15/atlas/UC-08/target.expected.json",
+      "expectedTargetSHA256": "83a34db116f5ab91df026c6dcaf79cf945ac2f21e4d4350c0c9a7b6731a73917",
+      "state": "blocked",
+      "gate": "JSONTransform/S04",
+      "requiredAssertions": [
+        "complete required source scopes and source triads",
+        "complete branch/materialization/target schema and semantic receipts",
+        "artifact/dependency closure and exact admitted plan binding",
+        "sealedInactive only after acceptance; optional explicit activation CAS on seeded predecessor",
+        "readback/verify of actual committed selected generation if activation requested"
+      ],
+      "counterexample": {
+        "input": "fixtures/atlas/UC-08/late-invalid.json",
+        "trigger": "trailing malformed data after branches have useful values",
+        "expected": "whole-source parser completion fails; no branch can certify alone"
+      },
+      "records": []
+    },
+    {
+      "id": "UC-09",
+      "tasks": [
+        "T20",
+        "T15"
+      ],
+      "requiresPublicS04ForCompleteCase": true,
+      "caseContract": "Fixtures/S15/source-to-seal-atlas.json",
+      "expectedTarget": "Fixtures/S15/atlas/UC-09/target.expected.json",
+      "expectedTargetSHA256": "8ac0e8fd485db3493d7e0a3e2f0a4936bdadd76511a792ad7094b2b431211a9d",
+      "state": "blocked",
+      "gate": "JSONTransform/S04",
+      "requiredAssertions": [
+        "complete required source scopes and source triads",
+        "complete branch/materialization/target schema and semantic receipts",
+        "artifact/dependency closure and exact admitted plan binding",
+        "sealedInactive only after acceptance; optional explicit activation CAS on seeded predecessor",
+        "readback/verify of actual committed selected generation if activation requested"
+      ],
+      "counterexample": {
+        "input": "fixtures/atlas/UC-09/articles.csv",
+        "trigger": "request coordinated snapshot across independently observed mutable sources without evidence",
+        "expected": "consistency unsatisfied even when content/schema pass; no invented cross-source snapshot"
+      },
+      "records": []
+    },
+    {
+      "id": "UC-10",
+      "tasks": [
+        "T20"
+      ],
+      "requiresPublicS04ForCompleteCase": false,
+      "caseContract": "Fixtures/S15/source-to-seal-atlas.json",
+      "expectedTarget": "Fixtures/S15/atlas/UC-10/target.expected.json",
+      "expectedTargetSHA256": "747e801ae9be7de33f33eb08c1cd3e5cfc9808c3550e414209d312063f21dae0",
+      "state": "notRun",
+      "gate": "implementation/native qualification",
+      "requiredAssertions": [
+        "complete required source scopes and source triads",
+        "complete branch/materialization/target schema and semantic receipts",
+        "artifact/dependency closure and exact admitted plan binding",
+        "sealedInactive only after acceptance; optional explicit activation CAS on seeded predecessor",
+        "readback/verify of actual committed selected generation if activation requested"
+      ],
+      "counterexample": {
+        "input": "fixtures/atlas/UC-10/invalid-price.json",
+        "trigger": "price changes from number to string",
+        "expected": "isValid=false rejects candidate; no replacement inferred authority"
+      },
+      "records": []
+    },
+    {
+      "id": "UC-11",
+      "tasks": [
+        "T20"
+      ],
+      "requiresPublicS04ForCompleteCase": false,
+      "caseContract": "Fixtures/S15/source-to-seal-atlas.json",
+      "expectedTarget": "Fixtures/S15/atlas/UC-11/target.expected.json",
+      "expectedTargetSHA256": "ac4800537636eb4ce81e51a05c953f8bf7161c36f2a7521fc2413c63249f3396",
+      "state": "notRun",
+      "gate": "implementation/native qualification",
+      "requiredAssertions": [
+        "complete required source scopes and source triads",
+        "complete branch/materialization/target schema and semantic receipts",
+        "artifact/dependency closure and exact admitted plan binding",
+        "sealedInactive only after acceptance; optional explicit activation CAS on seeded predecessor",
+        "readback/verify of actual committed selected generation if activation requested"
+      ],
+      "counterexample": {
+        "input": "fixtures/atlas/UC-11/changed-page-2.json",
+        "trigger": "page two revision changes and repeats r1",
+        "expected": "duplicate/consistency predicates fail according to observed first cause; completed responses do not imply shared snapshot"
+      },
+      "records": []
+    },
+    {
+      "id": "UC-12",
+      "tasks": [
+        "T20"
+      ],
+      "requiresPublicS04ForCompleteCase": false,
+      "caseContract": "Fixtures/S15/source-to-seal-atlas.json",
+      "expectedTarget": "Fixtures/S15/atlas/UC-12/target.expected.json",
+      "expectedTargetSHA256": "303f87086ca2adab3a835280f9265b0c1b8d5e67d7fa48cf0e8355be821e24a7",
+      "state": "notRun",
+      "gate": "implementation/native qualification",
+      "requiredAssertions": [
+        "complete required source scopes and source triads",
+        "complete branch/materialization/target schema and semantic receipts",
+        "artifact/dependency closure and exact admitted plan binding",
+        "sealedInactive only after acceptance; optional explicit activation CAS on seeded predecessor",
+        "readback/verify of actual committed selected generation if activation requested"
+      ],
+      "counterexample": {
+        "input": "fixtures/atlas/UC-12/later.csv",
+        "trigger": "new field admitted by the actual weak frozen schema",
+        "expected": "refresh is not rejected as drift solely for newField; do not silently re-infer stronger constraints"
+      },
+      "records": []
+    },
+    {
+      "id": "UC-13",
+      "tasks": [
+        "T20",
+        "T15"
+      ],
+      "requiresPublicS04ForCompleteCase": true,
+      "caseContract": "Fixtures/S15/source-to-seal-atlas.json",
+      "expectedTarget": "Fixtures/S15/atlas/UC-13/target.expected.json",
+      "expectedTargetSHA256": "1f516d80c5da056ef6e6778b9a3b8a0a4731b385a8463be2aefce6e4b5532756",
+      "state": "blocked",
+      "gate": "JSONTransform/S04",
+      "requiredAssertions": [
+        "complete required source scopes and source triads",
+        "complete branch/materialization/target schema and semantic receipts",
+        "artifact/dependency closure and exact admitted plan binding",
+        "sealedInactive only after acceptance; optional explicit activation CAS on seeded predecessor",
+        "readback/verify of actual committed selected generation if activation requested"
+      ],
+      "counterexample": {
+        "input": "fixtures/atlas/UC-13/incomplete.xml",
+        "trigger": "missing article terminal element or loss of interleaved text order",
+        "expected": "source grammar failure rejects; flattened/reordered target fails expected semantic comparison"
+      },
+      "records": []
+    }
+  ]
+}

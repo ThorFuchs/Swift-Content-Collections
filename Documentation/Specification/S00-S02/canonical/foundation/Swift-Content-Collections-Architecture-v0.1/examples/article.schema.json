@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:swift-content:articles:1",
+  "title": "Article",
+  "description": "A qualified knowledge-base article.",
+  "type": "object",
+  "required": ["id", "title", "author_id", "published", "body"],
+  "properties": {
+    "id": { "type": "string", "description": "Stable article identifier" },
+    "title": {
+      "type": "string",
+      "title": "Article title",
+      "description": "The public heading of the article.",
+      "x-content": {
+        "kind": "text",
+        "representations": {
+          "plain": { "operation": "identity" },
+          "htmlText": { "operation": "html-text-escape" }
+        }
+      }
+    },
+    "author_id": { "type": "string", "description": "Source author reference" },
+    "published": { "type": "boolean", "description": "Published content visibility flag" },
+    "body": {
+      "type": "string",
+      "contentMediaType": "text/markdown",
+      "description": "Original Markdown body.",
+      "x-content": {
+        "kind": "document",
+        "representations": {
+          "plain": { "operation": "markdown-to-text" },
+          "html": { "operation": "markdown-to-html", "qualification": "html-element-fragment-v1" }
+        }
+      }
+    }
+  }
+}

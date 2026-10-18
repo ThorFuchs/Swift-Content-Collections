@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "inspected_date": "2026-10-18",
+  "baseline": {
+    "file": "evidence/Swift-Content-Collections-S13-Specification-v0.1-2026-10-18.zip",
+    "sha256": "80ab8c4592174b6e4c140dd7ff1ed871362301718c699b9ff1793ec612197fdb"
+  },
+  "github": [
+    {
+      "repository": "ThorFuchs/Swift-JSON",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "path": "Sources/JSON/Limits/JSONLimits.swift",
+      "git_blob": "476535779853f29167ab1389b03c283a786f8700",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSON/Limits/JSONLimits.swift",
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Limits/JSONLimits.swift",
+      "visibility": "public_surface_or_license_source_inspection"
+    },
+    {
+      "repository": "ThorFuchs/Swift-JSON",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "path": "Sources/JSON/Limits/JSONCompositionScope.swift",
+      "git_blob": "3ebf9b379a39553fd38188ed06585ae1008bd92a",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSON/Limits/JSONCompositionScope.swift",
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Limits/JSONCompositionScope.swift",
+      "visibility": "public_surface_or_license_source_inspection"
+    },
+    {
+      "repository": "ThorFuchs/Swift-JSON",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "path": "Sources/JSON/Limits/JSONOperationContext.swift",
+      "git_blob": "7a16f9c2169cd10539973f036ea67acf8abd47ed",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSON/Limits/JSONOperationContext.swift",
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Limits/JSONOperationContext.swift",
+      "visibility": "internal_evidence_only_not_callable"
+    },
+    {
+      "repository": "ThorFuchs/Swift-JSON",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "path": "Sources/JSON/Diagnostics/JSONOperationStatistics.swift",
+      "git_blob": "d92ba7c0a77a2f6a24be62caa73bfb4e7d2e1e16",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSON/Diagnostics/JSONOperationStatistics.swift",
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Diagnostics/JSONOperationStatistics.swift",
+      "visibility": "public_surface_or_license_source_inspection"
+    },
+    {
+      "repository": "ThorFuchs/Swift-JSON",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "path": "Sources/JSON/Diagnostics/JSONOperationReport.swift",
+      "git_blob": "6d13a0d8d83daad7f2495bfb87b81165cfa52394",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSON/Diagnostics/JSONOperationReport.swift",
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Diagnostics/JSONOperationReport.swift",
+      "visibility": "public_surface_or_license_source_inspection"
+    },
+    {
+      "repository": "ThorFuchs/Swift-JSON",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "path": "Sources/JSON/Errors/JSONFailure.swift",
+      "git_blob": "5602afd8a65909a95ba62491708dd42503014f96",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSON/Errors/JSONFailure.swift",
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Errors/JSONFailure.swift",
+      "visibility": "public_surface_or_license_source_inspection"
+    },
+    {
+      "repository": "ThorFuchs/Swift-JSON",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "path": "Sources/JSON/Errors/JSONResourceViolation.swift",
+      "git_blob": "1c2c9ac31e9ca3a5006ec42607c7c5d907ae3314",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSON/Errors/JSONResourceViolation.swift",
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Errors/JSONResourceViolation.swift",
+      "visibility": "public_surface_or_license_source_inspection"
+    },
+    {
+      "repository": "ThorFuchs/Swift-JSON",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "path": "Sources/JSON/Diagnostics/JSONDiagnostic.swift",
+      "git_blob": "38a5acf4e30fcc84541cec3658452a2341786673",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSON/Diagnostics/JSONDiagnostic.swift",
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Diagnostics/JSONDiagnostic.swift",
+      "visibility": "public_surface_or_license_source_inspection"
+    },
+    {
+      "repository": "ThorFuchs/Swift-JSON",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "path": "Sources/JSON/Diagnostics/JSONRedaction.swift",
+      "git_blob": "129b59dc88ba35ea7cf6cd50e97b76b4592b8189",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSON/Diagnostics/JSONRedaction.swift",
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Diagnostics/JSONRedaction.swift",
+      "visibility": "public_surface_or_license_source_inspection"
+    },
+    {
+      "repository": "ThorFuchs/Swift-Liquid",
+      "commit": "1c37b11f1487453772aaae9e6be0cfd75ab2af01",
+      "path": "Sources/Liquid/LiquidLimits.swift",
+      "git_blob": "c5c73a68324bec53b7337cffa532f8df4a98e847",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/1c37b11f1487453772aaae9e6be0cfd75ab2af01/Sources/Liquid/LiquidLimits.swift",
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/Sources/Liquid/LiquidLimits.swift",
+      "visibility": "public_surface_or_license_source_inspection"
+    },
+    {
+      "repository": "ThorFuchs/Swift-Liquid",
+      "commit": "1c37b11f1487453772aaae9e6be0cfd75ab2af01",
+      "path": "Sources/Liquid/LiquidRenderMetrics.swift",
+      "git_blob": "14bbb941bdf7ceef93fe46b1994400e3532ae5d0",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/1c37b11f1487453772aaae9e6be0cfd75ab2af01/Sources/Liquid/LiquidRenderMetrics.swift",
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/Sources/Liquid/LiquidRenderMetrics.swift",
+      "visibility": "public_surface_or_license_source_inspection"
+    },
+    {
+      "repository": "ThorFuchs/Swift-Liquid",
+      "commit": "1c37b11f1487453772aaae9e6be0cfd75ab2af01",
+      "path": "Sources/Liquid/LiquidError.swift",
+      "git_blob": "d0af449267258de9cde43f0f1d1579a5e96736e0",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/1c37b11f1487453772aaae9e6be0cfd75ab2af01/Sources/Liquid/LiquidError.swift",
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/Sources/Liquid/LiquidError.swift",
+      "visibility": "public_surface_or_license_source_inspection"
+    },
+    {
+      "repository": "ThorFuchs/Swift-JSON",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "path": "Sources/JSON/Limits/JSONWorkMeter.swift",
+      "git_blob": "0f5a1f2ef69ebbcb74e56a46ea8d3021cd58e715",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSON/Limits/JSONWorkMeter.swift",
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Limits/JSONWorkMeter.swift",
+      "visibility": "internal_evidence_only_not_callable"
+    },
+    {
+      "repository": "ThorFuchs/Swift-JSON",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "path": "Sources/JSON/Errors/JSONAccessFailure.swift",
+      "git_blob": "b2ceed8f28244416f65af20f2366a86ec3942712",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSON/Errors/JSONAccessFailure.swift",
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSON/Errors/JSONAccessFailure.swift",
+      "visibility": "public_surface_or_license_source_inspection"
+    },
+    {
+      "repository": "ThorFuchs/Swift-JSON",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "path": "LICENSE",
+      "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/LICENSE",
+      "file": "evidence/github/ThorFuchs--Swift-JSON/LICENSE",
+      "visibility": "public_surface_or_license_source_inspection"
+    },
+    {
+      "repository": "ThorFuchs/Swift-Liquid",
+      "commit": "1c37b11f1487453772aaae9e6be0cfd75ab2af01",
+      "path": "LICENSE",
+      "git_blob": "454a8c5fb58d8ef92a6969ff70ab86db61ec0600",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/1c37b11f1487453772aaae9e6be0cfd75ab2af01/LICENSE",
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/LICENSE",
+      "visibility": "public_surface_or_license_source_inspection"
+    },
+    {
+      "repository": "ThorFuchs/Swift-JSON",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "path": "Sources/JSONSchema/Compilation/JSONSchemaCompiler.swift",
+      "git_blob": "b9487d83eb368d78cdfb96ce83b049da18316126",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSONSchema/Compilation/JSONSchemaCompiler.swift",
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaCompiler.swift",
+      "visibility": "public_surface_or_license_source_inspection"
+    },
+    {
+      "repository": "ThorFuchs/Swift-JSON",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "path": "Sources/JSONSchema/Evaluation/JSONSchemaValidator.swift",
+      "git_blob": "c0d5e7b36817adb95614177408042c87a1a7ad56",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSONSchema/Evaluation/JSONSchemaValidator.swift",
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSONSchema/Evaluation/JSONSchemaValidator.swift",
+      "visibility": "public_surface_or_license_source_inspection"
+    },
+    {
+      "repository": "ThorFuchs/Swift-JSON",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "path": "Sources/JSONSchema/Limits/JSONSchemaOptions.swift",
+      "git_blob": "01dee00b8bdabe9727b6b0ed585b009ab6c0382a",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSONSchema/Limits/JSONSchemaOptions.swift",
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSONSchema/Limits/JSONSchemaOptions.swift",
+      "visibility": "public_surface_or_license_source_inspection"
+    },
+    {
+      "repository": "ThorFuchs/Swift-JSON",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "path": "Sources/JSONSchema/Output/JSONValidationResult.swift",
+      "git_blob": "043ace850d377719f03ef15427ce0d4cc6ff1d6d",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSONSchema/Output/JSONValidationResult.swift",
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSONSchema/Output/JSONValidationResult.swift",
+      "visibility": "public_surface_or_license_source_inspection"
+    },
+    {
+      "repository": "ThorFuchs/Swift-JSON",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "path": "Sources/JSONSchema/Compilation/JSONSchemaCompilationFailure.swift",
+      "git_blob": "3a8d8c987b2d055a5c7175a632c3ad05443afb1f",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSONSchema/Compilation/JSONSchemaCompilationFailure.swift",
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaCompilationFailure.swift",
+      "visibility": "public_surface_or_license_source_inspection"
+    },
+    {
+      "repository": "ThorFuchs/Swift-JSON",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "path": "Sources/JSONSchema/Evaluation/JSONSchemaEvaluationFailure.swift",
+      "git_blob": "a6f90dd39a5cde52754130dd32a0717cbe441c3e",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Sources/JSONSchema/Evaluation/JSONSchemaEvaluationFailure.swift",
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSONSchema/Evaluation/JSONSchemaEvaluationFailure.swift",
+      "visibility": "public_surface_or_license_source_inspection"
+    }
+  ]
+}

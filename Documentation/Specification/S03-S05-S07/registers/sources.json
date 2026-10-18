@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "inspected_date": "2026-10-18",
+  "baseline": {
+    "file": "evidence/Swift-Content-Collections-S00-S02-Specification-v0.1-2026-10-18.zip",
+    "sha256": "0d72817abd413d9d10dd4324a9d53f57275e162739d7e9661c3e5ae49448c0a1"
+  },
+  "github": [
+    {
+      "file": "evidence/github/CompiledJSONSchema.swift",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/f975ac1c5a18af9b422db0994cbc551fd37eee2f/Sources/JSONSchema/Compilation/CompiledJSONSchema.swift",
+      "git_blob": "7b1419dd8cdf21acfa202a800dcfdf5558f59814",
+      "commit": "f975ac1c5a18af9b422db0994cbc551fd37eee2f"
+    },
+    {
+      "file": "evidence/github/JSONValidationResult.swift",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/f975ac1c5a18af9b422db0994cbc551fd37eee2f/Sources/JSONSchema/Output/JSONValidationResult.swift",
+      "git_blob": "043ace850d377719f03ef15427ce0d4cc6ff1d6d",
+      "commit": "f975ac1c5a18af9b422db0994cbc551fd37eee2f"
+    },
+    {
+      "file": "evidence/github/JSONValidationIssue.swift",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/f975ac1c5a18af9b422db0994cbc551fd37eee2f/Sources/JSONSchema/Output/JSONValidationIssue.swift",
+      "git_blob": "4818ea63f2351cab151f7a3316bcc89e7ec4cb0e",
+      "commit": "f975ac1c5a18af9b422db0994cbc551fd37eee2f"
+    },
+    {
+      "file": "evidence/github/JSONSchemaBuilder.swift",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/f975ac1c5a18af9b422db0994cbc551fd37eee2f/Sources/JSONSchema/Construction/JSONSchemaBuilder.swift",
+      "git_blob": "26e3de68d2231ed3b122ff73d655046cfec5471f",
+      "commit": "f975ac1c5a18af9b422db0994cbc551fd37eee2f"
+    },
+    {
+      "file": "evidence/github/JSONSchemaOptions.swift",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/f975ac1c5a18af9b422db0994cbc551fd37eee2f/Sources/JSONSchema/Limits/JSONSchemaOptions.swift",
+      "git_blob": "01dee00b8bdabe9727b6b0ed585b009ab6c0382a",
+      "commit": "f975ac1c5a18af9b422db0994cbc551fd37eee2f"
+    }
+  ],
+  "standards": [
+    {
+      "url": "https://json-schema.org/draft/2020-12/json-schema-core",
+      "purpose": "annotation applicability and locations"
+    },
+    {
+      "url": "https://json-schema.org/draft/2020-12/json-schema-validation",
+      "purpose": "format/default annotations versus validation"
+    },
+    {
+      "url": "https://html.spec.whatwg.org/multipage/parsing.html",
+      "purpose": "fragment parsing context"
+    },
+    {
+      "url": "https://url.spec.whatwg.org/",
+      "purpose": "structured URL parsing and base policy"
+    }
+  ],
+  "limitations": [
+    "source_inspection_not_consumer_proof",
+    "JSONTransform_public_contract_pending"
+  ]
+}

@@ -1,0 +1,1013 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "S14-C001",
+      "requirement": "S14-R001",
+      "input": "data failure sequence 1, cancellation sequence 2",
+      "expected": "data remains primary; cancellation secondary",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C002",
+      "requirement": "S14-R001",
+      "input": "cancellation checkpoint sequence 1, data sequence 2",
+      "expected": "cancelled remains primary",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C003",
+      "requirement": "S14-R002",
+      "input": "JSON invalidUTF8 while parsing source",
+      "expected": "sourceDataRejected/data",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C004",
+      "requirement": "S14-R002",
+      "input": "same typed invalidUTF8 while parsing authored control",
+      "expected": "invalidAuthoredPlan/configuration",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C005",
+      "requirement": "S14-R003",
+      "input": "completed schema evaluation isValid=false",
+      "expected": "settle successful validateWithReport actual usage once; schemaValidationRejected; no operational exception fabricated",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C006",
+      "requirement": "S14-R003",
+      "input": "schema evaluator throws resource error",
+      "expected": "resource failure; no isValid=false substitute",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C007",
+      "requirement": "S14-R004",
+      "input": "optional admitted representation + recordFailure + representationDataRejected",
+      "expected": "record bounded optionalFailure after complete source envelope",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C008",
+      "requirement": "S14-R004",
+      "input": "same request hits limit/cancel/unknown backend error",
+      "expected": "terminal failure; no unavailable/empty substitute",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C009",
+      "requirement": "S14-R005",
+      "input": "sealed candidate, activation CAS conflict",
+      "expected": "candidate=sealedInactive; activation=notCommitted; exit 9",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C010",
+      "requirement": "S14-R005",
+      "input": "commit acknowledged, later cancellation",
+      "expected": "activation=committed; no rollback assertion",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C011",
+      "requirement": "S14-R006",
+      "input": "COMMIT acknowledgement lost, status read unavailable",
+      "expected": "activation=unknown; exit 8; same request reconciliation",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C012",
+      "requirement": "S14-R006",
+      "input": "same exact request found committed in journal",
+      "expected": "committed receipt returned; no new journal entry",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C013",
+      "requirement": "S14-R007",
+      "input": "no-replace publication succeeds, parent directory sync fails",
+      "expected": "output=publishedDurabilityUnknown; exit 7",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C014",
+      "requirement": "S14-R007",
+      "input": "stdout prefix delivered then EPIPE",
+      "expected": "output=partial; outputDeliveryFailed; exit 7",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C015",
+      "requirement": "S14-R008",
+      "input": "resource failure first, later SIGINT",
+      "expected": "primary resource, exit 6 absent unknown/delivery failure",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C016",
+      "requirement": "S14-R008",
+      "input": "primary cancelled SIGTERM, activation unknown",
+      "expected": "retain cancelled primary, exit 8",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C017",
+      "requirement": "S14-R009",
+      "input": "parent spent 8 cap 10; child spent 3 cap 5; charge 2",
+      "expected": "parent 10 child 5 accepted",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C018",
+      "requirement": "S14-R009",
+      "input": "same initial state charge 3",
+      "expected": "no counters advance; resource failure latched",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C019",
+      "requirement": "S14-R010",
+      "input": "UInt64 addition would overflow",
+      "expected": "counterOverflow; no wrapped counters",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C020",
+      "requirement": "S14-R010",
+      "input": "capacity fits UInt64 but not target Int/native width",
+      "expected": "admission fails before conversion/allocation",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C021",
+      "requirement": "S14-R011",
+      "input": "charge work 10 then release owned buffer",
+      "expected": "work stays 10; only live bytes reduce",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C022",
+      "requirement": "S14-R011",
+      "input": "child quota failure caught then fresh sibling child requested",
+      "expected": "terminal owning operation prevents continuation",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C023",
+      "requirement": "S14-R012",
+      "input": "copy immutable prepared handle, close read scope",
+      "expected": "same region lease retained; no new issuance",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C024",
+      "requirement": "S14-R012",
+      "input": "make real new projected region",
+      "expected": "new reservation; source region remains charged until last owner",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C025",
+      "requirement": "S14-R013",
+      "input": "spent 60 pending 20 cap 100; request allowance 20",
+      "expected": "pending becomes 40; equality accepted",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C026",
+      "requirement": "S14-R013",
+      "input": "same initial state request 21",
+      "expected": "rejected with no pending change; terminal resource failure",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C027",
+      "requirement": "S14-R014",
+      "input": "allowance 40, eligible actual 13",
+      "expected": "spent increases 13; pending decreases 40; 27 unused escrow released",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C028",
+      "requirement": "S14-R014",
+      "input": "same report/invocation settled twice",
+      "expected": "accountingFailure; no second debit or release",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C029",
+      "requirement": "S14-R015",
+      "input": "call throws cancellation after unknown native work",
+      "expected": "full pending allowance committed; cancellation retained",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C030",
+      "requirement": "S14-R015",
+      "input": "publicly constructed fake successful report",
+      "expected": "cannot authorize measured settlement; consume full allowance",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C031",
+      "requirement": "S14-R016",
+      "input": "two visits to one shared JSON region",
+      "expected": "one physical lease; two occurrence/traversal charges where required",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C032",
+      "requirement": "S14-R016",
+      "input": "native peak 64MiB, returned current footprint unknown",
+      "expected": "retain conservative live cap; never release based only on peak",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C033",
+      "requirement": "S14-R017",
+      "input": "parse and pointer within public JSON.withComposition",
+      "expected": "one supported composed report may settle one bound invocation",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C034",
+      "requirement": "S14-R017",
+      "input": "independent schema API invoked after composition",
+      "expected": "separate finite allowance; no package context borrowing",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C035",
+      "requirement": "S14-R018",
+      "input": "report workUnits=100 numericWorkUnits=30 evaluationWorkUnits=40",
+      "expected": "outer aggregate 100; subsystem counters not added",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C036",
+      "requirement": "S14-R018",
+      "input": "stream lifetime totalWorkUnits grows 100 to 140 with workUnits 20",
+      "expected": "qualified authority delta 40; no extra 20",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C037",
+      "requirement": "S14-R019",
+      "input": "report inputBytes=0 for capacity-only predicate over input",
+      "expected": "actual Content input bytes remain charged",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C038",
+      "requirement": "S14-R019",
+      "input": "reported retained peak=0 but conservative output region exists",
+      "expected": "live reservation remains held",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C039",
+      "requirement": "S14-R020",
+      "input": "accountingVersion 1, expected domain, bound successful call",
+      "expected": "eligible only under qualified mapping and cap",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C040",
+      "requirement": "S14-R020",
+      "input": "unknown accountingVersion or mismatched call nonce",
+      "expected": "no measured settlement; consume full escrow; fail required mapping",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C041",
+      "requirement": "S14-R021",
+      "input": "one unreported public numeric attempt with 4096 work + 4096 numeric limits",
+      "expected": "outer work debit 8192, numeric ceiling 4096",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C042",
+      "requirement": "S14-R021",
+      "input": "integer typed inexact then exact double attempt",
+      "expected": "two separately charged attempts within same root; no retry after resource failure",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C043",
+      "requirement": "S14-R022",
+      "input": "JSONResourceViolation overflow true attemptedUsage nil",
+      "expected": "preserve null attempt/overflow; no synthetic count",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C044",
+      "requirement": "S14-R022",
+      "input": "CancellationError from JSON call",
+      "expected": "cancelled plus full unreported allowance; no null/missing",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C045",
+      "requirement": "S14-R023",
+      "input": "Liquid limitExceeded string contains secret and guessed metric",
+      "expected": "resource failure; discard string; metric not inferred",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C046",
+      "requirement": "S14-R023",
+      "input": "successful Liquid metrics contain totalDuration and renderSteps",
+      "expected": "duration observational; native counters only under qualified mapping; full outer work default",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C047",
+      "requirement": "S14-R024",
+      "input": "hard preemptive runtime required for opaque C parser",
+      "expected": "unsupportedRequiredCapability before execution",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C048",
+      "requirement": "S14-R024",
+      "input": "required JSONTransform program, no actual public codec",
+      "expected": "dependencyUnavailable; no private engine",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C049",
+      "requirement": "S14-R025",
+      "input": "build root 512MiB source cap; one source tries 64MiB+1",
+      "expected": "local source limit rejects despite aggregate remaining",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C050",
+      "requirement": "S14-R025",
+      "input": "two sources total within root but records aggregate exceeded",
+      "expected": "aggregate failure; no resetting per source",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C051",
+      "requirement": "S14-R026",
+      "input": "default stage-ready set with exact distinct tuples",
+      "expected": "one semantic lane in tuple order",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C052",
+      "requirement": "S14-R026",
+      "input": "native pool four blocked workers and four queued requests",
+      "expected": "ninth request fails nativeServiceBusy; no replacement thread",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C053",
+      "requirement": "S14-R027",
+      "input": "1024-byte exact JSON key with full physical row key <=8192",
+      "expected": "allowed if all other profile predicates pass",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C054",
+      "requirement": "S14-R027",
+      "input": "1025-byte JSON key or compound physical row key 8193",
+      "expected": "fail before partial insertion; no normalization/truncation",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C055",
+      "requirement": "S14-R028",
+      "input": "coordination record <=65536, SQL length 262144, batch <=256 rows/1MiB",
+      "expected": "admissible native envelope, implementation still qualified",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C056",
+      "requirement": "S14-R028",
+      "input": "SQLITE_LIMIT_LENGTH lowered to 65536",
+      "expected": "configuration rejection; cannot shrink correctness envelope",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C057",
+      "requirement": "S14-R029",
+      "input": "SQLite busy at pretransaction admission under default profile",
+      "expected": "storeBusy known not-mutated; no wait/retry",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C058",
+      "requirement": "S14-R029",
+      "input": "activation COMMIT acknowledgement lost during retry policy",
+      "expected": "no retry transaction; unknown outcome reconciliation",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C059",
+      "requirement": "S14-R030",
+      "input": "journal 100000 entries, exact existing request retried",
+      "expected": "lookup existing binding without new entry",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C060",
+      "requirement": "S14-R030",
+      "input": "journal full, new request proposed",
+      "expected": "storeQuotaExceeded before mutation; no expiry/prune workaround",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C061",
+      "requirement": "S14-R031",
+      "input": "logical capacity has room but filesystem returns SQLITE_FULL",
+      "expected": "I/O failure with actual disposition; no hard-disk claim",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C062",
+      "requirement": "S14-R031",
+      "input": "host requires hard physical quota without qualified host backend",
+      "expected": "capability admission fails",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C063",
+      "requirement": "S14-R032",
+      "input": "16 host requests each locally valid but aggregate live bytes >512MiB",
+      "expected": "service reservation rejects further ownership",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C064",
+      "requirement": "S14-R032",
+      "input": "cached parsed template retained between requests",
+      "expected": "entry/64MiB cache and service leases remain charged",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C065",
+      "requirement": "S14-R033",
+      "input": "owned loop reaches 1024 charged work units",
+      "expected": "checkpoint before more owned work",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C066",
+      "requirement": "S14-R033",
+      "input": "opaque C call has no internal checkpoint",
+      "expected": "only declared boundary cancellation; strict preemption unavailable",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C067",
+      "requirement": "S14-R034",
+      "input": "HTTP page child created near parent expiry",
+      "expected": "minimum remaining parent deadline; no new 300000ms",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C068",
+      "requirement": "S14-R034",
+      "input": "native call returns successful bytes after deadline observed",
+      "expected": "do not publish success; clean owned result",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C069",
+      "requirement": "S14-R035",
+      "input": "cancel after useful first record but before source terminal evidence",
+      "expected": "failed/cancelled; cannot seal from useful prefix",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C070",
+      "requirement": "S14-R035",
+      "input": "source returns actual accepted nil and complete finalizers",
+      "expected": "source may complete if no terminal failure observed",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C071",
+      "requirement": "S14-R036",
+      "input": "pread times out and cannot be preempted",
+      "expected": "retain worker/FD/input/buffer leases until return",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C072",
+      "requirement": "S14-R036",
+      "input": "late DNS resolves after revocation",
+      "expected": "no connection issuance; release/quarantine only",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C073",
+      "requirement": "S14-R037",
+      "input": "cancellation observed before transaction issuance",
+      "expected": "do not activate; retain notAttempted/notCommitted fact as known",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C074",
+      "requirement": "S14-R037",
+      "input": "cancellation arrives after acknowledged transaction commit",
+      "expected": "committed persists; failure cause independent",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C075",
+      "requirement": "S14-R038",
+      "input": "cancel before owned temporary file publication",
+      "expected": "discard only owned temporary state; no visible output",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C076",
+      "requirement": "S14-R038",
+      "input": "cancel after successful no-replace publication",
+      "expected": "retain actual publication state; no deletion rollback",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C077",
+      "requirement": "S14-R039",
+      "input": "cleanup requested after terminal source limit",
+      "expected": "only teardown under restricted allowance; primary limit preserved",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C078",
+      "requirement": "S14-R039",
+      "input": "cleanup deadline expires with native work pending",
+      "expected": "cleanup=timedOut; operation quarantined; no success",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C079",
+      "requirement": "S14-R040",
+      "input": "last immutable handle releases known region synchronously",
+      "expected": "idempotent reservation release; no async deinit",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C080",
+      "requirement": "S14-R040",
+      "input": "cleanup close error after otherwise successful work",
+      "expected": "cleanup failure is primary; no complete success",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C081",
+      "requirement": "S14-R041",
+      "input": "same plan/content/evidence/profile/referenceTime, varied operational timing",
+      "expected": "same semantic values/canonical preimages; timing may differ",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C082",
+      "requirement": "S14-R041",
+      "input": "source changes between builds",
+      "expected": "different semantic input; no reproducibility claim from plan alone",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C083",
+      "requirement": "S14-R042",
+      "input": "composed/decomposed Unicode object keys",
+      "expected": "distinct exact keys; preserve content insertion order",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C084",
+      "requirement": "S14-R042",
+      "input": "metadata member map supplied in different insertion order",
+      "expected": "same UTF8-sorted canonical metadata",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C085",
+      "requirement": "S14-R043",
+      "input": "directory backend enumerates shuffled names",
+      "expected": "S11 exact admitted byte order defines sequence",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C086",
+      "requirement": "S14-R043",
+      "input": "SQL query lacks declared complete tie-break",
+      "expected": "admission rejects deterministic-order requirement",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C087",
+      "requirement": "S14-R044",
+      "input": "equivalent ready set delivered by different callbacks",
+      "expected": "same S13 tuple order in one semantic lane",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C088",
+      "requirement": "S14-R044",
+      "input": "missing actual S04 membership token API",
+      "expected": "dependency gate, not sort-by-value substitute",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C089",
+      "requirement": "S14-R045",
+      "input": "relative-date rule supplied admitted referenceTime",
+      "expected": "exact value and profile bound into dependency",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C090",
+      "requirement": "S14-R045",
+      "input": "callback consults undeclared locale/now/env for semantic result",
+      "expected": "registration violates determinism contract; cannot qualify",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C091",
+      "requirement": "S14-R046",
+      "input": "cache hit exact profile/schema/query/defensive closure",
+      "expected": "reuse only qualified product; charge delivery and retained regions",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C092",
+      "requirement": "S14-R046",
+      "input": "cache entry from different qualifier target context",
+      "expected": "cannot reuse as trusted output",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C093",
+      "requirement": "S14-R047",
+      "input": "elapsed duration/correlation token differs",
+      "expected": "content identity unchanged under same semantic input",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C094",
+      "requirement": "S14-R047",
+      "input": "adopt different requested budget/defaults policy",
+      "expected": "new complete resolved plan/policy identity; no historical rewrite",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C095",
+      "requirement": "S14-R048",
+      "input": "page cannot fit first full requested entry",
+      "expected": "throw without advancing; no empty nonprogress token",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C096",
+      "requirement": "S14-R048",
+      "input": "whole-population export reaches output cap late",
+      "expected": "no published file prefix; explicit failure",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C097",
+      "requirement": "S14-R049",
+      "input": "native Error.description would expose secret",
+      "expected": "never invoked for default diagnostic; fixed message reference",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C098",
+      "requirement": "S14-R049",
+      "input": "unknown Error case has no structured mapping",
+      "expected": "upstreamFailure safe envelope",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C099",
+      "requirement": "S14-R050",
+      "input": "secret appears under innocuous key and as key name",
+      "expected": "neither serialized to diagnostic",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C100",
+      "requirement": "S14-R050",
+      "input": "secret appears in URL userinfo/SQL/template error",
+      "expected": "discard native strings/locator context",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C101",
+      "requirement": "S14-R051",
+      "input": "low-entropy secret is hashed into log identifier",
+      "expected": "forbidden in default diagnostic",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C102",
+      "requirement": "S14-R051",
+      "input": "JSONRedaction removes password but keeps other raw content",
+      "expected": "not sufficient for default channel; allowlisted construction required",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C103",
+      "requirement": "S14-R052",
+      "input": "many secondary errors exceed 128 observations/65536 bytes",
+      "expected": "drop bounded secondaries, reserved truncation, preserve primary/disposition",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C104",
+      "requirement": "S14-R052",
+      "input": "stderr fails while logging original failure",
+      "expected": "no recursive diagnostic loop; retain truthful output failure fact",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C105",
+      "requirement": "S14-R053",
+      "input": "authorized inspect reads private source evidence",
+      "expected": "no automatic public resource/Liquid binding",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C106",
+      "requirement": "S14-R053",
+      "input": "explicit private forensic capture requested",
+      "expected": "separate revisioned finite authorized channel; no implied encryption guarantee",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C107",
+      "requirement": "S14-R054",
+      "input": "JSON claims capability/qualification receipt/report",
+      "expected": "data only; actual provenance/producer/codec required",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C108",
+      "requirement": "S14-R054",
+      "input": "correct digest but bytes produced by untrusted remote actor",
+      "expected": "integrity alone not authenticity or native safety",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C109",
+      "requirement": "S14-R055",
+      "input": "manifest names path/URL/credential slot",
+      "expected": "request only; provider needs exact host grant",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C110",
+      "requirement": "S14-R055",
+      "input": "decoder tries opening another source",
+      "expected": "outside admitted port; trusted-native violation cannot qualify",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C111",
+      "requirement": "S14-R056",
+      "input": "filename .png and MIME image/png without parser qualification",
+      "expected": "cannot publish as qualified media",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C112",
+      "requirement": "S14-R056",
+      "input": "ordinary Liquid object offered as system safe fragment",
+      "expected": "required rich contract remains gated; no implicit safe output",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C113",
+      "requirement": "S14-R057",
+      "input": "known envelope, unknown required owner codec",
+      "expected": "admission fails before opening source",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C114",
+      "requirement": "S14-R057",
+      "input": "known optional opaque metadata explicitly allowed S07/S09",
+      "expected": "bounded read-only observation; no executable trust",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C115",
+      "requirement": "S14-R058",
+      "input": "old admitted plan reopened after S14 defaults added",
+      "expected": "old revision retains old meaning; no silent expansion",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C116",
+      "requirement": "S14-R058",
+      "input": "new plan adopts scc-operational-v1",
+      "expected": "complete resolved requested configuration included in existing budgets codec",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C117",
+      "requirement": "S14-R059",
+      "input": "store schema/profile mismatches reader",
+      "expected": "unsupported required profile; no automatic migration",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C118",
+      "requirement": "S14-R059",
+      "input": "reparse same raw source under newer format profile",
+      "expected": "new build; original accepted generation unchanged",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C119",
+      "requirement": "S14-R060",
+      "input": "public file snapshots and Git blobs verified",
+      "expected": "sourceInspected only",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C120",
+      "requirement": "S14-R060",
+      "input": "host requirement runtimeQualified but evidence sourceInspected",
+      "expected": "reject unsupported qualification; no level inflation",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C121",
+      "requirement": "S14-R061",
+      "input": "runtime record wrong target/pinSet/check scope",
+      "expected": "cannot satisfy requirement even if digest well formed",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C122",
+      "requirement": "S14-R061",
+      "input": "record correct shape but self-asserted untrusted JSON",
+      "expected": "no authority; trusted provenance must verify",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C123",
+      "requirement": "S14-R062",
+      "input": "add common diagnostic/budget contracts",
+      "expected": "eleven Core types; existing 228 rows unchanged; 16 products/26 targets",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C124",
+      "requirement": "S14-R062",
+      "input": "Storage export needs error envelope",
+      "expected": "Core contract only; no Compiler/Acquisition import edge",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C125",
+      "requirement": "S14-R063",
+      "input": "JSONTransform/system Liquid public surface missing",
+      "expected": "required profile dependencyUnavailable; honest blocked status",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C126",
+      "requirement": "S14-R063",
+      "input": "source-inspected native format provider on macOS",
+      "expected": "Linux/runtime qualification not inferred",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C127",
+      "requirement": "S14-R064",
+      "input": "S14 static packet checks all pass",
+      "expected": "specification integrity only; no Swift/native/schema-conformance claim",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C128",
+      "requirement": "S14-R064",
+      "input": "S16 scaffold kickoff assembled before S04 public contract exists",
+      "expected": "mark dependent targets/work gated; no stub evaluator",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C129",
+      "requirement": "S14-R008",
+      "input": "data primary; activation committed; stdout EPIPE; then SIGINT",
+      "expected": "data remains primary; committed retained; output partial; exit 7",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C130",
+      "requirement": "S14-R008",
+      "input": "resource primary; activation status inaccessible after lost acknowledgement",
+      "expected": "resource remains primary; activation unknown; exit 8",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C131",
+      "requirement": "S14-R013",
+      "input": "two concurrent allowances 60 each against cap100",
+      "expected": "at most one admission succeeds; no combined pending120; atomic failure",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C132",
+      "requirement": "S14-R014",
+      "input": "allowance 40 actual13 settled, close called repeatedly",
+      "expected": "spent13 once; pending0; repeated close idempotent; measured re-settlement forbidden",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C133",
+      "requirement": "S14-R015",
+      "input": "failed native call has success report from a different invocation",
+      "expected": "consume full current allowance; reject report association",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C134",
+      "requirement": "S14-R016",
+      "input": "exposure owns shared region; two projections retained; source scope closed",
+      "expected": "source + both projected regions still charged to same service ancestry",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C135",
+      "requirement": "S14-R018",
+      "input": "JSON work100/numeric30/regex20 and stream authority absent",
+      "expected": "outer100; independent subsystem ceilings observed without total-work double debit",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C136",
+      "requirement": "S14-R021",
+      "input": "integer inexact attempt followed by resource failure in double attempt",
+      "expected": "two finite conservative debits as issued; propagate resource; no string fallback",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C137",
+      "requirement": "S14-R026",
+      "input": "four blocked workers time out; malicious loop submits one thousand more",
+      "expected": "fixed pool/queue retained; excess fail; no runaway thread replacement",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C138",
+      "requirement": "S14-R030",
+      "input": "full journal; candidate sealed; new activation request",
+      "expected": "sealedInactive retained; quota failure before activation; no pruned request bindings",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C139",
+      "requirement": "S14-R033",
+      "input": "cancel during no-checkpoint C parser and caller drops future",
+      "expected": "service retains native worker/input/leases; return discarded; no false completion",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C140",
+      "requirement": "S14-R037",
+      "input": "cancellation during commit then crash before result write",
+      "expected": "restart resolves exact request journal; no automatic new activation",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C141",
+      "requirement": "S14-R044",
+      "input": "same stage graph with reordered authored declaration metadata maps",
+      "expected": "same canonical ready tuple/order; declared semantic arrays preserved",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C142",
+      "requirement": "S14-R048",
+      "input": "late export quota failure and preexisting target path",
+      "expected": "never overwrite target; no partial new file; preserve primary cause/actual output facts",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C143",
+      "requirement": "S14-R052",
+      "input": "many cleanup errors all contain canary secrets and log sink fails",
+      "expected": "safe bounded fixed messages only; no recursive rendering or secret bytes",
+      "execution": "expected_not_executed"
+    },
+    {
+      "id": "S14-C144",
+      "requirement": "S14-R060",
+      "input": "record says runtimeQualified with null checkEvidenceDigest",
+      "expected": "semantic rejection despite schema allowing nullable structural field",
+      "execution": "expected_not_executed"
+    }
+  ]
+}

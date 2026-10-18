@@ -1,0 +1,60 @@
+test_authored_schema_failure_not_inference (test_f04_model.AuthoredAndDescriptorSemantics.test_authored_schema_failure_not_inference) ... ok
+test_authored_variant_with_tag (test_f04_model.AuthoredAndDescriptorSemantics.test_authored_variant_with_tag) ... ok
+test_format_annotation_does_not_assert_by_default (test_f04_model.AuthoredAndDescriptorSemantics.test_format_annotation_does_not_assert_by_default) ... ok
+test_identity_validation_is_orthogonal (test_f04_model.AuthoredAndDescriptorSemantics.test_identity_validation_is_orthogonal) ... ok
+test_oneof_overlap_not_automatically_inferred (test_f04_model.AuthoredAndDescriptorSemantics.test_oneof_overlap_not_automatically_inferred) ... ok
+test_prior_frozen_schema_does_not_change_on_failed_refresh (test_f04_model.AuthoredAndDescriptorSemantics.test_prior_frozen_schema_does_not_change_on_failed_refresh) ... ok
+test_array_union_and_mixed_records (test_f04_model.CoreInferenceTests.test_array_union_and_mixed_records) ... ok
+test_boolean_not_number (test_f04_model.CoreInferenceTests.test_boolean_not_number) ... ok
+test_declarations_are_not_inferable (test_f04_model.CoreInferenceTests.test_declarations_are_not_inferable) ... ok
+test_determinism_on_object_property_order (test_f04_model.CoreInferenceTests.test_determinism_on_object_property_order) ... ok
+test_document_array_is_not_records (test_f04_model.CoreInferenceTests.test_document_array_is_not_records) ... ok
+test_document_scalar (test_f04_model.CoreInferenceTests.test_document_scalar) ... ok
+test_empty_document_object (test_f04_model.CoreInferenceTests.test_empty_document_object) ... ok
+test_empty_nested_array (test_f04_model.CoreInferenceTests.test_empty_nested_array) ... ok
+test_empty_no_source_record_sketch (test_f04_model.CoreInferenceTests.test_empty_no_source_record_sketch) ... ok
+test_exact_decimal_integer_semantics (test_f04_model.CoreInferenceTests.test_exact_decimal_integer_semantics) ... FAIL
+test_field_count_limit (test_f04_model.CoreInferenceTests.test_field_count_limit) ... ok
+test_inference_unknown_profile_fails (test_f04_model.CoreInferenceTests.test_inference_unknown_profile_fails) ... ok
+test_missing_document_fails (test_f04_model.CoreInferenceTests.test_missing_document_fails) ... ok
+test_missing_vs_null (test_f04_model.CoreInferenceTests.test_missing_vs_null) ... ERROR
+test_multiple_document_fails (test_f04_model.CoreInferenceTests.test_multiple_document_fails) ... ok
+test_nested_depth_limit (test_f04_model.CoreInferenceTests.test_nested_depth_limit) ... ok
+test_nested_heterogeneous_elements (test_f04_model.CoreInferenceTests.test_nested_heterogeneous_elements) ... ok
+test_no_auto_closed_fields_or_unique_items (test_f04_model.CoreInferenceTests.test_no_auto_closed_fields_or_unique_items) ... ok
+test_no_lexical_number_guess_from_csv (test_f04_model.CoreInferenceTests.test_no_lexical_number_guess_from_csv) ... ok
+test_node_limit (test_f04_model.CoreInferenceTests.test_node_limit) ... ok
+test_nonfinite_rejected (test_f04_model.CoreInferenceTests.test_nonfinite_rejected) ... ok
+test_open_world_risk (test_f04_model.CoreInferenceTests.test_open_world_risk) ... ok
+test_promotion_does_not_widen_frozen_schema (test_f04_model.CoreInferenceTests.test_promotion_does_not_widen_frozen_schema) ... ok
+test_promotion_explicit_change_of_policy (test_f04_model.CoreInferenceTests.test_promotion_explicit_change_of_policy) ... ok
+test_record_limit (test_f04_model.CoreInferenceTests.test_record_limit) ... ok
+test_records_empty (test_f04_model.CoreInferenceTests.test_records_empty) ... ok
+test_requiredness_opt_in (test_f04_model.CoreInferenceTests.test_requiredness_opt_in) ... ok
+test_schema_size_limit (test_f04_model.CoreInferenceTests.test_schema_size_limit) ... ok
+test_schema_synthesis_not_authored_format (test_f04_model.CoreInferenceTests.test_schema_synthesis_not_authored_format) ... ok
+test_unicode_pointer_escape (test_f04_model.CoreInferenceTests.test_unicode_pointer_escape) ... ok
+test_unsampled_property_type_is_open (test_f04_model.CoreInferenceTests.test_unsampled_property_type_is_open) ... ok
+test_all_13_sources_from_previous_gate (test_f04_model.ReplayPriorThirteenCases.test_all_13_sources_from_previous_gate) ... ok
+
+======================================================================
+ERROR: test_missing_vs_null (test_f04_model.CoreInferenceTests.test_missing_vs_null)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/proof/test_f04_model.py", line 49, in test_missing_vs_null
+    obs=next(v for v in r['nodes'] if v['pointer']=='/*')
+StopIteration
+
+======================================================================
+FAIL: test_exact_decimal_integer_semantics (test_f04_model.CoreInferenceTests.test_exact_decimal_integer_semantics)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/proof/test_f04_model.py", line 68, in test_exact_decimal_integer_semantics
+    self.assertTrue(verdict(s,target))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.050s
+
+FAILED (failures=1, errors=1)

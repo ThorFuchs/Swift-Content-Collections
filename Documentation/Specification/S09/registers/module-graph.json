@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "root_repository": "Swift-Content-Collections",
+  "nodes": {
+    "ContentCollectionsCore": [],
+    "ContentCollectionsSchema": [
+      "ContentCollectionsCore"
+    ],
+    "ContentCollectionsAcquisition": [
+      "ContentCollectionsCore"
+    ],
+    "ContentCollectionsStorage": [
+      "ContentCollectionsCore"
+    ],
+    "ContentCollectionsCompiler": [
+      "ContentCollectionsCore",
+      "ContentCollectionsSchema",
+      "ContentCollectionsAcquisition",
+      "ContentCollectionsStorage"
+    ],
+    "ContentCollections": [
+      "ContentCollectionsCore",
+      "ContentCollectionsSchema",
+      "ContentCollectionsAcquisition",
+      "ContentCollectionsStorage",
+      "ContentCollectionsCompiler"
+    ],
+    "ContentCollectionsFormats": [
+      "ContentCollectionsCore",
+      "ContentCollectionsAcquisition"
+    ],
+    "ContentCollectionsFilesystem": [
+      "ContentCollectionsCore",
+      "ContentCollectionsAcquisition"
+    ],
+    "ContentCollectionsHTTP": [
+      "ContentCollectionsCore",
+      "ContentCollectionsAcquisition"
+    ],
+    "CSQLite": [],
+    "ContentCollectionsSQLiteSource": [
+      "ContentCollectionsCore",
+      "ContentCollectionsAcquisition",
+      "CSQLite"
+    ],
+    "ContentCollectionsSQLiteStore": [
+      "ContentCollectionsCore",
+      "ContentCollectionsStorage",
+      "CSQLite"
+    ],
+    "ContentCollectionsMarkdown": [
+      "ContentCollectionsCore",
+      "ContentCollectionsAcquisition"
+    ],
+    "ContentCollectionsYAML": [
+      "ContentCollectionsCore",
+      "ContentCollectionsAcquisition"
+    ],
+    "ContentCollectionsTOML": [
+      "ContentCollectionsCore",
+      "ContentCollectionsAcquisition"
+    ],
+    "ContentCollectionsXML": [
+      "ContentCollectionsCore",
+      "ContentCollectionsAcquisition"
+    ],
+    "ContentCLI": [
+      "ContentCollections",
+      "ContentCollectionsFormats",
+      "ContentCollectionsFilesystem",
+      "ContentCollectionsHTTP",
+      "ContentCollectionsSQLiteSource",
+      "ContentCollectionsSQLiteStore",
+      "ContentCollectionsMarkdown",
+      "ContentCollectionsYAML",
+      "ContentCollectionsTOML",
+      "ContentCollectionsXML"
+    ]
+  },
+  "products": [
+    {
+      "name": "ContentCollectionsCore",
+      "target": "ContentCollectionsCore",
+      "kind": "library"
+    },
+    {
+      "name": "ContentCollectionsSchema",
+      "target": "ContentCollectionsSchema",
+      "kind": "library"
+    },
+    {
+      "name": "ContentCollectionsAcquisition",
+      "target": "ContentCollectionsAcquisition",
+      "kind": "library"
+    },
+    {
+      "name": "ContentCollectionsStorage",
+      "target": "ContentCollectionsStorage",
+      "kind": "library"
+    },
+    {
+      "name": "ContentCollectionsCompiler",
+      "target": "ContentCollectionsCompiler",
+      "kind": "library"
+    },
+    {
+      "name": "ContentCollections",
+      "target": "ContentCollections",
+      "kind": "library"
+    },
+    {
+      "name": "ContentCollectionsFormats",
+      "target": "ContentCollectionsFormats",
+      "kind": "library"
+    },
+    {
+      "name": "ContentCollectionsFilesystem",
+      "target": "ContentCollectionsFilesystem",
+      "kind": "library"
+    },
+    {
+      "name": "ContentCollectionsHTTP",
+      "target": "ContentCollectionsHTTP",
+      "kind": "library"
+    },
+    {
+      "name": "ContentCollectionsSQLiteSource",
+      "target": "ContentCollectionsSQLiteSource",
+      "kind": "library"
+    },
+    {
+      "name": "ContentCollectionsSQLiteStore",
+      "target": "ContentCollectionsSQLiteStore",
+      "kind": "library"
+    },
+    {
+      "name": "ContentCollectionsMarkdown",
+      "target": "ContentCollectionsMarkdown",
+      "kind": "library"
+    },
+    {
+      "name": "ContentCollectionsYAML",
+      "target": "ContentCollectionsYAML",
+      "kind": "library"
+    },
+    {
+      "name": "ContentCollectionsTOML",
+      "target": "ContentCollectionsTOML",
+      "kind": "library"
+    },
+    {
+      "name": "ContentCollectionsXML",
+      "target": "ContentCollectionsXML",
+      "kind": "library"
+    },
+    {
+      "name": "swift-content",
+      "target": "ContentCLI",
+      "kind": "executable"
+    }
+  ],
+  "optional_representation_edge": {
+    "from": "ContentCollectionsMarkdown",
+    "to": "ContentCollectionsCompiler",
+    "may_use_private_split_target": true
+  },
+  "forbidden_root_dependencies": [
+    "Swift-Liquid",
+    "Vapor",
+    "Swift-Liquid-Vapor"
+  ],
+  "external_products": {
+    "ContentCollectionsCore": [
+      "Swift-JSON/JSON"
+    ],
+    "ContentCollectionsSchema": [
+      "Swift-JSON/JSON",
+      "Swift-JSON/JSONSchema"
+    ],
+    "ContentCollectionsCompiler": [
+      "Swift-JSON/JSONTransform pending actual public product"
+    ],
+    "ContentCollectionsFormats": [
+      "Swift-JSON/JSON",
+      "Swift-JSON/JSONStreaming"
+    ],
+    "ContentCollectionsStorage": [
+      "apple/swift-crypto/Crypto (private implementation dependency; pin S15)"
+    ]
+  },
+  "separate_integration": {
+    "repository": "Swift-Content-Collections-Liquid",
+    "product": "ContentCollectionsLiquid",
+    "depends_on": [
+      "Swift-Content-Collections",
+      "Swift-Liquid"
+    ],
+    "created_by_this_packet": false
+  },
+  "format_backend_policy": "root resolution after S10 selection; adapter-specific compilation",
+  "S09_external_delta": {
+    "decision": "D-S09-11",
+    "root_products_unchanged": true,
+    "Core_dependency_unchanged": true,
+    "selected_backend": "Crypto.SHA256",
+    "version_pin": "S15 pending"
+  }
+}

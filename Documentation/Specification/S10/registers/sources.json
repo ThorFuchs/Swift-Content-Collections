@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "inspected_date": "2026-10-18",
+  "baseline": {
+    "file": "evidence/Swift-Content-Collections-S09-Specification-v0.1-2026-10-18.zip",
+    "sha256": "8a363c0ac69d9d56b9b5531ff57e2f010fe5b7bede6aee70d565dcc1235798df"
+  },
+  "github": [
+    {
+      "file": "evidence/github/lexbor--lexbor/source/lexbor/html/parser.h",
+      "repository": "lexbor/lexbor",
+      "path": "source/lexbor/html/parser.h",
+      "commit": "f4cbbcd91359a0ec9499e3ce7e263de629482d61",
+      "git_blob": "0f55d7911b53dc5200e264f4516e0483d7d5dd34",
+      "url": "https://github.com/lexbor/lexbor/blob/f4cbbcd91359a0ec9499e3ce7e263de629482d61/source/lexbor/html/parser.h",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/lexbor--lexbor/source/lexbor/html/tree.h",
+      "repository": "lexbor/lexbor",
+      "path": "source/lexbor/html/tree.h",
+      "commit": "f4cbbcd91359a0ec9499e3ce7e263de629482d61",
+      "git_blob": "433cbecb91b1987b200b7722d70d7561e9c7c1a4",
+      "url": "https://github.com/lexbor/lexbor/blob/f4cbbcd91359a0ec9499e3ce7e263de629482d61/source/lexbor/html/tree.h",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/lexbor--lexbor/source/lexbor/html/tokenizer.h",
+      "repository": "lexbor/lexbor",
+      "path": "source/lexbor/html/tokenizer.h",
+      "commit": "f4cbbcd91359a0ec9499e3ce7e263de629482d61",
+      "git_blob": "77bf9908dbf194ea01c744e490525c789bf0b6b1",
+      "url": "https://github.com/lexbor/lexbor/blob/f4cbbcd91359a0ec9499e3ce7e263de629482d61/source/lexbor/html/tokenizer.h",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/lexbor--lexbor/source/lexbor/html/serialize.h",
+      "repository": "lexbor/lexbor",
+      "path": "source/lexbor/html/serialize.h",
+      "commit": "f4cbbcd91359a0ec9499e3ce7e263de629482d61",
+      "git_blob": "b499b4f02e5c5af3d52dfe61b1111c31c2875ad9",
+      "url": "https://github.com/lexbor/lexbor/blob/f4cbbcd91359a0ec9499e3ce7e263de629482d61/source/lexbor/html/serialize.h",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/lexbor--lexbor/LICENSE",
+      "repository": "lexbor/lexbor",
+      "path": "LICENSE",
+      "commit": "f4cbbcd91359a0ec9499e3ce7e263de629482d61",
+      "git_blob": "8b95d81459559351937a4804e0568c1e5efc93ec",
+      "url": "https://github.com/lexbor/lexbor/blob/f4cbbcd91359a0ec9499e3ce7e263de629482d61/LICENSE",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/yaml--libyaml/include/yaml.h",
+      "repository": "yaml/libyaml",
+      "path": "include/yaml.h",
+      "commit": "90a56d4500aa1a1798514c5cb55c3ad4cb095f94",
+      "git_blob": "5d634276627e9138341bdc2a90293449ddae2575",
+      "url": "https://github.com/yaml/libyaml/blob/90a56d4500aa1a1798514c5cb55c3ad4cb095f94/include/yaml.h",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/yaml--libyaml/License",
+      "repository": "yaml/libyaml",
+      "path": "License",
+      "commit": "90a56d4500aa1a1798514c5cb55c3ad4cb095f94",
+      "git_blob": "3d82c281ee8ceb45368153139f5935bd8d39c816",
+      "url": "https://github.com/yaml/libyaml/blob/90a56d4500aa1a1798514c5cb55c3ad4cb095f94/License",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/marzer--tomlplusplus/include/toml++/impl/source_region.hpp",
+      "repository": "marzer/tomlplusplus",
+      "path": "include/toml++/impl/source_region.hpp",
+      "commit": "1e8829b793b66ad17011732a146b8077d379b011",
+      "git_blob": "aa3c22633c4de722970e5641d0858ef4b723e6fb",
+      "url": "https://github.com/marzer/tomlplusplus/blob/1e8829b793b66ad17011732a146b8077d379b011/include/toml%2B%2B/impl/source_region.hpp",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/marzer--tomlplusplus/include/toml++/impl/parser.inl",
+      "repository": "marzer/tomlplusplus",
+      "path": "include/toml++/impl/parser.inl",
+      "commit": "1e8829b793b66ad17011732a146b8077d379b011",
+      "git_blob": "7d483763e828aacfe395bfcb13a8f10ecb56fad6",
+      "url": "https://github.com/marzer/tomlplusplus/blob/1e8829b793b66ad17011732a146b8077d379b011/include/toml%2B%2B/impl/parser.inl",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/marzer--tomlplusplus/LICENSE",
+      "repository": "marzer/tomlplusplus",
+      "path": "LICENSE",
+      "commit": "1e8829b793b66ad17011732a146b8077d379b011",
+      "git_blob": "261cd6158738041e15adb526423d05075b060fcb",
+      "url": "https://github.com/marzer/tomlplusplus/blob/1e8829b793b66ad17011732a146b8077d379b011/LICENSE",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/github--cmark-gfm/src/cmark-gfm.h",
+      "repository": "github/cmark-gfm",
+      "path": "src/cmark-gfm.h",
+      "commit": "27d942c8b0a62d192f616e5bf3578f4b6a89e180",
+      "git_blob": "0544057a55ea242513a33eed64aee01d14e9efee",
+      "url": "https://github.com/github/cmark-gfm/blob/27d942c8b0a62d192f616e5bf3578f4b6a89e180/src/cmark-gfm.h",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/github--cmark-gfm/COPYING",
+      "repository": "github/cmark-gfm",
+      "path": "COPYING",
+      "commit": "27d942c8b0a62d192f616e5bf3578f4b6a89e180",
+      "git_blob": "db88a81b3ec3513cda9a4822565fbc06d958b74a",
+      "url": "https://github.com/github/cmark-gfm/blob/27d942c8b0a62d192f616e5bf3578f4b6a89e180/COPYING",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/karwa--swift-url/Package.swift",
+      "repository": "karwa/swift-url",
+      "path": "Package.swift",
+      "commit": "9306a962396a50d7d88e924afcd7ec67226763db",
+      "git_blob": "47fa099585ef4da660dec2d1df95a21e57a6dede",
+      "url": "https://github.com/karwa/swift-url/blob/9306a962396a50d7d88e924afcd7ec67226763db/Package.swift",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/karwa--swift-url/Sources/WebURL/WebURL.swift",
+      "repository": "karwa/swift-url",
+      "path": "Sources/WebURL/WebURL.swift",
+      "commit": "9306a962396a50d7d88e924afcd7ec67226763db",
+      "git_blob": "270399d47635f936de75d7efd57c4814fedb66ee",
+      "url": "https://github.com/karwa/swift-url/blob/9306a962396a50d7d88e924afcd7ec67226763db/Sources/WebURL/WebURL.swift",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/karwa--swift-url/LICENSE",
+      "repository": "karwa/swift-url",
+      "path": "LICENSE",
+      "commit": "9306a962396a50d7d88e924afcd7ec67226763db",
+      "git_blob": "2177e46be638ebde124464b3c0ee0851063951e0",
+      "url": "https://github.com/karwa/swift-url/blob/9306a962396a50d7d88e924afcd7ec67226763db/LICENSE",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/GNOME--libxml2/include/libxml/parser.h",
+      "repository": "GNOME/libxml2",
+      "path": "include/libxml/parser.h",
+      "commit": "5e568be5102b9bcec3256bb467adc0668e387540",
+      "git_blob": "e71990f74b1da84b545061945d48e749ae00a7ae",
+      "url": "https://github.com/GNOME/libxml2/blob/5e568be5102b9bcec3256bb467adc0668e387540/include/libxml/parser.h",
+      "purpose": "XML alternative comparison only; not selected"
+    },
+    {
+      "file": "evidence/github/GNOME--libxml2/Copyright",
+      "repository": "GNOME/libxml2",
+      "path": "Copyright",
+      "commit": "5e568be5102b9bcec3256bb467adc0668e387540",
+      "git_blob": "8c0b7c15dd9b66501511f5971ec9cae971997a0d",
+      "url": "https://github.com/GNOME/libxml2/blob/5e568be5102b9bcec3256bb467adc0668e387540/Copyright",
+      "purpose": "XML alternative comparison only; not selected"
+    },
+    {
+      "file": "evidence/github/libexpat--libexpat/expat/lib/expat.h",
+      "repository": "libexpat/libexpat",
+      "path": "expat/lib/expat.h",
+      "commit": "628f49ba13f789b2f94e678367c8d5da474c12bc",
+      "git_blob": "fea2fd9988c874772c28a24c384a595e2915338d",
+      "url": "https://github.com/libexpat/libexpat/blob/628f49ba13f789b2f94e678367c8d5da474c12bc/expat/lib/expat.h",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/libexpat--libexpat/expat/COPYING",
+      "repository": "libexpat/libexpat",
+      "path": "expat/COPYING",
+      "commit": "628f49ba13f789b2f94e678367c8d5da474c12bc",
+      "git_blob": "c6d184a8aae845ce7bf4d195b214d8244d457f8f",
+      "url": "https://github.com/libexpat/libexpat/blob/628f49ba13f789b2f94e678367c8d5da474c12bc/expat/COPYING",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/lexbor--lexbor/source/lexbor/html/parser.c",
+      "repository": "lexbor/lexbor",
+      "path": "source/lexbor/html/parser.c",
+      "commit": "f4cbbcd91359a0ec9499e3ce7e263de629482d61",
+      "git_blob": "c4e80dc2967570921348227aebe54c477a8722e0",
+      "url": "https://github.com/lexbor/lexbor/blob/f4cbbcd91359a0ec9499e3ce7e263de629482d61/source/lexbor/html/parser.c",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/marzer--tomlplusplus/include/toml++/impl/preprocessor.hpp",
+      "repository": "marzer/tomlplusplus",
+      "path": "include/toml++/impl/preprocessor.hpp",
+      "commit": "1e8829b793b66ad17011732a146b8077d379b011",
+      "git_blob": "8a6706f234a00085f7d64e888f1df45a1b893431",
+      "url": "https://github.com/marzer/tomlplusplus/blob/1e8829b793b66ad17011732a146b8077d379b011/include/toml%2B%2B/impl/preprocessor.hpp",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSONStreaming/JSONStreamingOptions.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSONStreaming/JSONStreamingOptions.swift",
+      "commit": "f975ac1c5a18af9b422db0994cbc551fd37eee2f",
+      "git_blob": "e05bd4bfba48ebae9aedacc13faf883862062b36",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/f975ac1c5a18af9b422db0994cbc551fd37eee2f/Sources/JSONStreaming/JSONStreamingOptions.swift",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSONStreaming/JSONEvent.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSONStreaming/JSONEvent.swift",
+      "commit": "f975ac1c5a18af9b422db0994cbc551fd37eee2f",
+      "git_blob": "aac8cfe034d619725843a14ed34f749f6162474f",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/f975ac1c5a18af9b422db0994cbc551fd37eee2f/Sources/JSONStreaming/JSONEvent.swift",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSONStreaming/JSONEventSequence.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSONStreaming/JSONEventSequence.swift",
+      "commit": "f975ac1c5a18af9b422db0994cbc551fd37eee2f",
+      "git_blob": "3bb7da05a2358fcba2039c343dc5d695aa087c5f",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/f975ac1c5a18af9b422db0994cbc551fd37eee2f/Sources/JSONStreaming/JSONEventSequence.swift",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSONStreaming/JSONTopLevelArraySequence.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSONStreaming/JSONTopLevelArraySequence.swift",
+      "commit": "f975ac1c5a18af9b422db0994cbc551fd37eee2f",
+      "git_blob": "97bf660e5813215623c87f8fad8fe406ed0d817b",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/f975ac1c5a18af9b422db0994cbc551fd37eee2f/Sources/JSONStreaming/JSONTopLevelArraySequence.swift",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSONStreaming/JSONValueSequence.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSONStreaming/JSONValueSequence.swift",
+      "commit": "f975ac1c5a18af9b422db0994cbc551fd37eee2f",
+      "git_blob": "392c98d5fee8a753171aa2f420526816965d9654",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/f975ac1c5a18af9b422db0994cbc551fd37eee2f/Sources/JSONStreaming/JSONValueSequence.swift",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSONStreaming/NDJSON/NDJSONOptions.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSONStreaming/NDJSON/NDJSONOptions.swift",
+      "commit": "f975ac1c5a18af9b422db0994cbc551fd37eee2f",
+      "git_blob": "b6a40a7ce57a82715010793b72330cadc3be94b0",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/f975ac1c5a18af9b422db0994cbc551fd37eee2f/Sources/JSONStreaming/NDJSON/NDJSONOptions.swift",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSONStreaming/NDJSON/NDJSONValueSequence.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSONStreaming/NDJSON/NDJSONValueSequence.swift",
+      "commit": "f975ac1c5a18af9b422db0994cbc551fd37eee2f",
+      "git_blob": "0cbfa75a67834ae16b96b230feea071974c0192b",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/f975ac1c5a18af9b422db0994cbc551fd37eee2f/Sources/JSONStreaming/NDJSON/NDJSONValueSequence.swift",
+      "purpose": "selected backend/API/license source inspection"
+    },
+    {
+      "file": "evidence/github/ThorFuchs--Swift-JSON/Sources/JSONStreaming/JSONTopLevelArrayEvent.swift",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSONStreaming/JSONTopLevelArrayEvent.swift",
+      "commit": "f975ac1c5a18af9b422db0994cbc551fd37eee2f",
+      "git_blob": "bc374a0844fdcec25c0b591f94bf9af46f8f68c4",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/f975ac1c5a18af9b422db0994cbc551fd37eee2f/Sources/JSONStreaming/JSONTopLevelArrayEvent.swift",
+      "purpose": "selected backend/API/license source inspection"
+    }
+  ],
+  "primary_links": [
+    "https://yaml.org/spec/1.2.2/",
+    "https://toml.io/en/v1.0.0",
+    "https://libexpat.github.io/doc/api/latest/",
+    "https://lexbor.com/modules/html/",
+    "https://html.spec.whatwg.org/multipage/parsing.html",
+    "https://url.spec.whatwg.org/"
+  ],
+  "limitations": [
+    "API and license source inspection only",
+    "heads resolved to immutable commits for evidence, not shipping release pins",
+    "expected cases and static QA are not native runtime qualification"
+  ]
+}

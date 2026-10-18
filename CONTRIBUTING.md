@@ -1,0 +1,1 @@
+Read AGENTS.md and CODEX_KICKOFF.md. Keep changes within the fixed ownership/contract graph, add meaningful tests for behavior, run relevant checks, and provide exact evidence/blockers. Preserve immutable historical packets and fixture provenance. Source inspection, bootstrap audits, runtime conformance and measured performance are separate claims.

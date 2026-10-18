@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "R-absent",
+      "trigger": "optional input absent",
+      "expected": "ContentPresence.missing"
+    },
+    {
+      "id": "R-null",
+      "trigger": "present null with null allowed",
+      "expected": "nullValue"
+    },
+    {
+      "id": "R-null-denied",
+      "trigger": "present null with null forbidden",
+      "expected": "referenceNullForbidden"
+    },
+    {
+      "id": "R-target-missing",
+      "trigger": "present valid ID absent after complete target census, optional resolution",
+      "expected": "unresolved_targetMissing"
+    },
+    {
+      "id": "R-required-missing",
+      "trigger": "present valid ID absent, required resolution",
+      "expected": "referenceTargetMissing"
+    },
+    {
+      "id": "R-index-incomplete",
+      "trigger": "target index incomplete, optional resolution",
+      "expected": "error_not_unresolved"
+    },
+    {
+      "id": "R-cycle",
+      "trigger": "A points B and B points A with complete valid indices",
+      "expected": "two_resolved_edges_no_recursive_load"
+    },
+    {
+      "id": "R-insert",
+      "trigger": "optional unresolved key later inserted",
+      "expected": "invalidate_absence_dependency"
+    },
+    {
+      "id": "R-cross-generation",
+      "trigger": "accepted reference from G0 used with G1 scope",
+      "expected": "generationMismatch"
+    }
+  ]
+}

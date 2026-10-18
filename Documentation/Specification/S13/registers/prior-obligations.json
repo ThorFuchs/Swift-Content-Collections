@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "obligations": [
+    {
+      "chapter": "S01",
+      "obligation": "read roots/pages/token presentation",
+      "specifiedIn": "specification/S13-JSON-EXPORT.md",
+      "status": "contract_concretized_native_qualification_pending"
+    },
+    {
+      "chapter": "S05",
+      "obligation": "native/manifest schema and semantic-plan parity",
+      "specifiedIn": "specification/S13-AUTHORING.md",
+      "status": "contract_concretized_native_qualification_pending"
+    },
+    {
+      "chapter": "S06",
+      "obligation": "typed references/view/derivation/profile authoring",
+      "specifiedIn": "specification/S13-ADMISSION-AND-LOWERING.md",
+      "status": "contract_concretized_native_qualification_pending"
+    },
+    {
+      "chapter": "S08",
+      "obligation": "canonical admitted plan preimage, domains and no fixed point",
+      "specifiedIn": "specification/S13-CANONICAL-PLAN.md",
+      "status": "contract_concretized_native_qualification_pending"
+    },
+    {
+      "chapter": "S09",
+      "obligation": "known plan/policy section payloads, reconstructable whole plan and SCCC display",
+      "specifiedIn": "specification/S13-CANONICAL-PLAN.md",
+      "status": "contract_concretized_native_qualification_pending"
+    },
+    {
+      "chapter": "S10",
+      "obligation": "closed format pipeline options, exact header and root profile choices",
+      "specifiedIn": "specification/S13-AUTHORING.md",
+      "status": "contract_concretized_native_qualification_pending"
+    },
+    {
+      "chapter": "S11",
+      "obligation": "source configurations/grant/query/authority/evidence definition binding",
+      "specifiedIn": "specification/S13-ADMISSION-AND-LOWERING.md",
+      "status": "contract_concretized_native_qualification_pending"
+    },
+    {
+      "chapter": "S12",
+      "obligation": "canonical exposure/publication policy declarations and pre-seal dependencies",
+      "specifiedIn": "specification/S13-CANONICAL-PLAN.md",
+      "status": "contract_concretized_native_qualification_pending"
+    },
+    {
+      "chapter": "S07",
+      "obligation": "explicit source resource candidate bindings, semantic associations and query/control payload separation",
+      "specifiedIn": "specification/S13-AUTHORING.md",
+      "status": "contract_concretized_native_qualification_pending"
+    }
+  ]
+}

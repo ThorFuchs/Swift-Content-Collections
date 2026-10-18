@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "prior_requirement": "S07-R001",
+      "S10_requirements": [
+        "S10-R024",
+        "S10-R025"
+      ],
+      "disposition": "retained_and_refined; runtime/Liquid qualification still pending"
+    },
+    {
+      "prior_requirement": "S07-R002",
+      "S10_requirements": [
+        "S10-R015",
+        "S10-R022",
+        "S10-R034"
+      ],
+      "disposition": "retained_and_refined; runtime/Liquid qualification still pending"
+    },
+    {
+      "prior_requirement": "S07-R003",
+      "S10_requirements": [
+        "S10-R034",
+        "S10-R041"
+      ],
+      "disposition": "retained_and_refined; runtime/Liquid qualification still pending"
+    },
+    {
+      "prior_requirement": "S07-R004",
+      "S10_requirements": [
+        "S10-R020",
+        "S10-R032",
+        "S10-R035"
+      ],
+      "disposition": "retained_and_refined; runtime/Liquid qualification still pending"
+    },
+    {
+      "prior_requirement": "S07-R005",
+      "S10_requirements": [
+        "S10-R026",
+        "S10-R039",
+        "S10-R041"
+      ],
+      "disposition": "retained_and_refined; runtime/Liquid qualification still pending"
+    },
+    {
+      "prior_requirement": "S07-R006",
+      "S10_requirements": [
+        "S10-R028",
+        "S10-R029",
+        "S10-R036"
+      ],
+      "disposition": "retained_and_refined; runtime/Liquid qualification still pending"
+    },
+    {
+      "prior_requirement": "S07-R007",
+      "S10_requirements": [
+        "S10-R032",
+        "S10-R034",
+        "S10-R041"
+      ],
+      "disposition": "retained_and_refined; runtime/Liquid qualification still pending"
+    },
+    {
+      "prior_requirement": "S07-R008",
+      "S10_requirements": [
+        "S10-R038",
+        "S10-R041"
+      ],
+      "disposition": "retained_and_refined; runtime/Liquid qualification still pending"
+    },
+    {
+      "prior_requirement": "S07-R009",
+      "S10_requirements": [
+        "S10-R036"
+      ],
+      "disposition": "retained_and_refined; runtime/Liquid qualification still pending"
+    },
+    {
+      "prior_requirement": "S07-R010",
+      "S10_requirements": [
+        "S10-R036",
+        "S10-R039"
+      ],
+      "disposition": "retained_and_refined; runtime/Liquid qualification still pending"
+    },
+    {
+      "prior_requirement": "S07-R011",
+      "S10_requirements": [
+        "S10-R036",
+        "S10-R041"
+      ],
+      "disposition": "retained_and_refined; runtime/Liquid qualification still pending"
+    },
+    {
+      "prior_requirement": "S07-R012",
+      "S10_requirements": [
+        "S10-R013",
+        "S10-R036"
+      ],
+      "disposition": "retained_and_refined; runtime/Liquid qualification still pending"
+    },
+    {
+      "prior_requirement": "S07-R013",
+      "S10_requirements": [
+        "S10-R036"
+      ],
+      "disposition": "retained_and_refined; runtime/Liquid qualification still pending"
+    },
+    {
+      "prior_requirement": "S07-R014",
+      "S10_requirements": [
+        "S10-R029",
+        "S10-R030",
+        "S10-R031",
+        "S10-R033",
+        "S10-R034"
+      ],
+      "disposition": "retained_and_refined; runtime/Liquid qualification still pending"
+    },
+    {
+      "prior_requirement": "S07-R015",
+      "S10_requirements": [
+        "S10-R032",
+        "S10-R033",
+        "S10-R035"
+      ],
+      "disposition": "retained_and_refined; runtime/Liquid qualification still pending"
+    },
+    {
+      "prior_requirement": "S07-R016",
+      "S10_requirements": [
+        "S10-R001",
+        "S10-R034",
+        "S10-R038"
+      ],
+      "disposition": "retained_and_refined; runtime/Liquid qualification still pending"
+    }
+  ]
+}

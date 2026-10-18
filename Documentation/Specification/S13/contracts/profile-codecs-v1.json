@@ -1,0 +1,157 @@
+{
+  "profile": "profile-codecs-v1",
+  "ownerRule": "configuration codec follows implementation owner; Compiler assembles complete plan",
+  "registrationDescriptorFields": [
+    "id",
+    "kind",
+    "implementation",
+    "implementationRevision",
+    "configurationProfile",
+    "configuration",
+    "dependencies"
+  ],
+  "inputConfiguration": "unadmitted exact JSON, known codec must reject unknown fields and produce complete typed metadata/content output",
+  "implementationSelection": "compiled trusted registry only; no dynamic code/type/plugin lookup from manifest",
+  "stockPresets": [
+    {
+      "id": "observed-selected-scope-v1",
+      "owner": "ContentCollectionsAcquisition",
+      "configuration": {
+        "coverage": "completeDeclaredSelectedScope",
+        "commonUpstreamSnapshot": false,
+        "terminalReceipts": "allRequired"
+      }
+    },
+    {
+      "id": "source-provider-defaults-v1",
+      "owner": "ContentCollectionsAcquisition",
+      "configurationSource": "exact S10 profile-limits and S11 provider-limits data in preserved evidence; full copies in defaults snapshot below"
+    },
+    {
+      "id": "generation-complete-v1",
+      "owner": "ContentCollectionsCompiler",
+      "configuration": {
+        "coverage": "allDeclaredRequiredProducts",
+        "consistency": "authoredPerSourceOrGroup",
+        "semanticQualification": "required",
+        "unknownRequiredProfile": "reject",
+        "provisionalReceipt": "reject"
+      }
+    },
+    {
+      "id": "cas-v1",
+      "owner": "ContentCollectionsStorage",
+      "configuration": {
+        "expected": "fullActiveStateAndAuthority",
+        "idempotency": "exactRequestIdentity",
+        "unknownCommit": "statusReconcile",
+        "forceOverwrite": false
+      }
+    },
+    {
+      "id": "explicit-protected-v1",
+      "owner": "ContentCollectionsStorage",
+      "configuration": {
+        "activeProtected": true,
+        "livePinsProtected": true,
+        "publishedProtected": true,
+        "onlinePhysicalGC": false,
+        "TTLReapingOfLivePins": false
+      }
+    },
+    {
+      "id": "draft2020-complete-v1",
+      "owner": "ContentCollectionsSchema",
+      "configuration": {
+        "dialect": "2020-12",
+        "offlineRegistryOnly": true,
+        "formatAssertion": false,
+        "collectAnnotations": true,
+        "diagnosticPolicy": "complete"
+      }
+    },
+    {
+      "id": "https-conservative-v1",
+      "owner": "ContentCollectionsHTTP",
+      "configuration": {
+        "method": "GET",
+        "coding": "identity",
+        "status": [
+          200
+        ],
+        "redirects": "sameOriginPath",
+        "retry": "off",
+        "paging": "only explicit link-next profile",
+        "headers": [],
+        "secrets": "explicitCredentialSlotAfterPeerAuthorization"
+      }
+    },
+    {
+      "id": "native-exposure-v1",
+      "owner": "ContentCollectionsStorage",
+      "configuration": {
+        "renderer": "none",
+        "descriptorDefault": "none",
+        "implicitPreparation": false
+      }
+    },
+    {
+      "id": "build-budgets-s13-v1",
+      "owner": "ContentCollectionsCompiler",
+      "configurationSource": "authoring-cli-export-limits-v1 plus exact S10/S11/S12 defaults snapshots; min with actual host grant and parent ledger"
+    }
+  ],
+  "otherIncludedOwnerCodecs": [
+    {
+      "families": [
+        "decoder",
+        "extractor"
+      ],
+      "configuration": "closed authored decoder/extractor variants; full S10 limits/profile revisions in admitted descriptor"
+    },
+    {
+      "families": [
+        "provider",
+        "httpPolicy",
+        "query"
+      ],
+      "configuration": "S11 closed provider options, network policy, query/parameter/order/real/blob mapping and bounded evidence facts"
+    },
+    {
+      "families": [
+        "schemaDeclaration",
+        "inferenceAcceptance",
+        "facet",
+        "converter",
+        "qualifier"
+      ],
+      "configuration": "S05/S07/S10 explicit declarations/grammar/policy/context/availability/dependency profiles"
+    },
+    {
+      "families": [
+        "resourcePolicy",
+        "exposureHost"
+      ],
+      "configuration": "S12 explicit origin/path scope/access partition/media/retention and binding/visibility/output-context/limits policies; no future generation output map"
+    },
+    {
+      "families": [
+        "transformContract",
+        "membershipContract"
+      ],
+      "configuration": "actual public S04 sibling codec required; absent at inspected pin"
+    }
+  ],
+  "typedCanonicalTree": {
+    "metadataObject": "closed owner-defined named fields, UTF8 sorted",
+    "metadataArray": "owner-defined order",
+    "contentValue": "one exact JSON with insertion order",
+    "byteValue": "explicit canonical padded base64 metadata + length/digest; SCCV has no raw-byte value tag",
+    "references": "known revision-qualified dependency descriptors; no live callback identity"
+  },
+  "queryRevision": "H(D(scc.query-registration.v1,[complete query descriptor SCCV excluding own revision, complete resolved defensiveProfile descriptor SCCV])); exact SQL/parameter/mapping/order plus known S11 private SQLite policy; no secret credential literals",
+  "declarationRevision": "complete deterministic S05 declaration and generator identity; no reflection guess",
+  "durableUnserializableNativeRegistration": "planNotSerializable",
+  "unknownCodec": "invalidProfileConfiguration before any source opening",
+  "storageCodecGateway": "one package-scoped pure Storage SCCV/SCCD implementation shared with Compiler; existing private digest support; no Compiler dependency from Storage"
+}

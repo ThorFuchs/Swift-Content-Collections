@@ -1,0 +1,1223 @@
+{
+  "schema_version": 1,
+  "archives": [
+    {
+      "family": "foundation",
+      "original_archive": "Swift-Content-Collections-Architecture-Baseline-v0.1-2026-10-16.zip",
+      "archive_sha256": "6614262f7a7ee55aad73c42a846458e6ed25be3ab2e1a1796a9641d73799241a",
+      "canonical_directory": "canonical/foundation"
+    },
+    {
+      "family": "acquisition",
+      "original_archive": "Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16.zip",
+      "archive_sha256": "7bc1bf94d2883fc4cdc5f9780422333677ef547e25c80bb0912a4206a1be39e2",
+      "canonical_directory": "canonical/acquisition"
+    },
+    {
+      "family": "seam",
+      "original_archive": "Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16.zip",
+      "archive_sha256": "a5eaace2eadf8bb82bb5c3de5ccad59c25b96078e5aeebdbc58949206907ce70",
+      "canonical_directory": "canonical/seam"
+    },
+    {
+      "family": "F01",
+      "original_archive": "Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17.zip",
+      "archive_sha256": "b649a6b79b0f3a712c258c3d630e9472e22ccfc40f52fde086efc2de11be4aff",
+      "canonical_directory": "canonical/F01"
+    },
+    {
+      "family": "F02",
+      "original_archive": "Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17.zip",
+      "archive_sha256": "b95b182d5b588c0a555ca3cb6d1229632df4c48144df7d0b7d20a2232ed9e6bc",
+      "canonical_directory": "canonical/F02"
+    },
+    {
+      "family": "F03",
+      "original_archive": "Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17.zip",
+      "archive_sha256": "3fc2cb6d69ddece3b9a7b7dff3e46a7547d9b6a62cdb7231eefd1410895f31c1",
+      "canonical_directory": "canonical/F03"
+    },
+    {
+      "family": "F04",
+      "original_archive": "Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17.zip",
+      "archive_sha256": "e7bac47906f38edadb2ecd48fc01c049625802c9e0a9c0e77b09ea8d4d4f32de",
+      "canonical_directory": "canonical/F04"
+    },
+    {
+      "family": "F05",
+      "original_archive": "Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17.zip",
+      "archive_sha256": "6d0057079fb84af99e234f706861098ef6de5c35879e3e6f542438e874fe1ee9",
+      "canonical_directory": "canonical/F05"
+    }
+  ],
+  "canonical_members": [
+    {
+      "path": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/ARCHITECTURE.md",
+      "sha256": "1bc13a8dbb20635c2b44456f9a74378f4ef8da2edaeb15e8da0f3b7b2e2c542c"
+    },
+    {
+      "path": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/DECISION-REGISTER.md",
+      "sha256": "8cf6bd73e334e87643bf4a8a9b4ebe2b746410638900a294be69b64edaa48bcf"
+    },
+    {
+      "path": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/MANIFEST.sha256",
+      "sha256": "63d5df17a296e4eecd77be78518c8c617298aa0b7ace8e56771afab20b65c033"
+    },
+    {
+      "path": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/README.md",
+      "sha256": "807d5c151fd345ac4a8ba9012045f457633eb4a2c42987aec01656892366be7f"
+    },
+    {
+      "path": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/SOURCE-BASIS.md",
+      "sha256": "24f91aa7a9fbb7d37a245a05c88deb799a242e0a3727948ae34c87e1f5785d2f"
+    },
+    {
+      "path": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/adrs/ADR-001-Host-Bound-Environments.md",
+      "sha256": "f80a2c67446f0be2f78ff242ba621bf6116cc97023128a579cbae4ee6b491b11"
+    },
+    {
+      "path": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/adrs/ADR-002-Schema-Qualified-Values.md",
+      "sha256": "b7e0a3bef508a1b93a8d25f5840c9d626b5862dad11ba20f441f2ab0194e773d"
+    },
+    {
+      "path": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/adrs/ADR-003-Liquid-System-Values.md",
+      "sha256": "1ad4f316555d4027011daaa02578b3d9063a9c00ea6431b7ed70f7e7b46552b1"
+    },
+    {
+      "path": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/adrs/ADR-004-Qualified-Representations.md",
+      "sha256": "6ccd1a0d9f51a2e1a7745b93a6fb9595519dd220764c988a61193ca919570516"
+    },
+    {
+      "path": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/adrs/ADR-005-Preparation-and-Sealing.md",
+      "sha256": "af70dae0b37f4a6d6ae0373d50e6ff0ca17d6652494335d5850dd83aff701297"
+    },
+    {
+      "path": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/examples/README.md",
+      "sha256": "4d63f69c790221f1fd8ed7adcc118989ddc63d77951637712d8bed27a02071dc"
+    },
+    {
+      "path": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/examples/article-introduction.json",
+      "sha256": "0a6a6d36d0257908c7aaec6114cd052b043f79bdea6dce604077a31c8ada78b8"
+    },
+    {
+      "path": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/examples/article.schema.json",
+      "sha256": "016548d989ce5687c5436a0388bdcb809b7971dfc4a25bbbabf79f43f749b73e"
+    },
+    {
+      "path": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/examples/author-ada.json",
+      "sha256": "6cdd0df7dd437a0da49497e8688b04d7b91ee1cc31919179847477fe36fbfea3"
+    },
+    {
+      "path": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/examples/author.schema.json",
+      "sha256": "a33520d0c4e1feff5b1bdf239c110271692f8b18647bc72217daf9bc2b14d030"
+    },
+    {
+      "path": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/examples/collection-manifest.json",
+      "sha256": "91531b1798e5b2b6e87b2d33769814ff6275d9dd723b4b51c61e672c9e019de2"
+    },
+    {
+      "path": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/examples/views/article-card.liquid",
+      "sha256": "bc36b334ae82880b94275e2054b0da3706d8bd85dda4660f6eaaf53ccea59c5b"
+    },
+    {
+      "path": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/examples/views/article-detail.liquid",
+      "sha256": "a42f9396ac4c42ba48e1eb5266cbebf1abc94b2e664b7b7ed5a5a0d9457ebe46"
+    },
+    {
+      "path": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/qualification/ACCEPTANCE-CONTRACT.md",
+      "sha256": "b719ae37827fd3bcf52279fbfde63427e3e6b5678d6c8dfc8b1e3f07ea7bf4cd"
+    },
+    {
+      "path": "canonical/foundation/Swift-Content-Collections-Architecture-v0.1/verify_package.py",
+      "sha256": "ef3275ad0d0d8831d4f41872c4a063591193e1c909af3f5548fdf23165072efb"
+    },
+    {
+      "path": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ACQUISITION-CONSTITUTION.md",
+      "sha256": "5a8df2b0185745139645b9ef975408deb4981dc8d83c4a392d1d3da3bbd06fae"
+    },
+    {
+      "path": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/ARCHITECTURE-DELTA.md",
+      "sha256": "35212e5141cb5a3e4735cf3881a4684eb73bdbb4d2ff5904de64e675d1be9886"
+    },
+    {
+      "path": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/DECISIONS-AND-OPEN-QUESTIONS.md",
+      "sha256": "dd1e4137b3db1b926d4c73f5ec497d4a17d6536b62a509493a64195461103fca"
+    },
+    {
+      "path": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/MANIFEST.sha256",
+      "sha256": "982bb9897886b97094c07eed796259c2882403cec5a99a48336fb3c2435316f0"
+    },
+    {
+      "path": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/README.md",
+      "sha256": "1b1ee75687888e896936544380943eeca21aef63f2234c29db01c55c02049d42"
+    },
+    {
+      "path": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/SOURCE-BASIS.md",
+      "sha256": "29f8c57358a0d85f3f723ee30b9a550cc648c4fc2879d885e6e3370c2490cd8e"
+    },
+    {
+      "path": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/VALIDATION-REPORT.md",
+      "sha256": "ba742c88ab49dc0961cc18f1640be2811320df1b438584a7dad97c69373f95c5"
+    },
+    {
+      "path": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/annexes/A-SOURCE-CONTRACTS.md",
+      "sha256": "24f4d63e454e68d7ac2a66478a34a554ce2ea4f36dc0eb010baf8bfe1ac3e260"
+    },
+    {
+      "path": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/annexes/B-FORMATS-AND-PROVIDERS.md",
+      "sha256": "1139b3e9a2adec012e0e98b8d17eb4efa6ce9fd913886a1a430a68b8fbada36a"
+    },
+    {
+      "path": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/annexes/C-SCHEMA-AND-NORMALIZATION.md",
+      "sha256": "21024204a1d6779ee6b5baeaa38accbe2ffe7e71132cf28aa73d13371fbf8110"
+    },
+    {
+      "path": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/annexes/D-FAILURE-PROVENANCE-AND-SECURITY.md",
+      "sha256": "52775c9e606a3c23871cd9d3529e54edf656ce0056dd3d04b3d17c12032e9807"
+    },
+    {
+      "path": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/annexes/E-QUALIFICATION-MATRIX.md",
+      "sha256": "d22150509884d3ed336c73702dbbd60538cde4fa7fcf785897fffe354e25bddc"
+    },
+    {
+      "path": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/annexes/F-LEGACY-CROSSWALK.md",
+      "sha256": "9e059e11b4db315161fe68d697486aad4b802ceac37f6223272e754abd38b4b2"
+    },
+    {
+      "path": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/diagrams/01-acquisition-compiler.mmd",
+      "sha256": "a9e9380aa4e7a7d4ac61c14580f544b0bc641276bf523dea953774d4301d0115"
+    },
+    {
+      "path": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/diagrams/02-authority-dependencies.mmd",
+      "sha256": "9c2ed07438cac02b817a80ec01daecffa2b0393144f73b9b580bd50bd4426fe7"
+    },
+    {
+      "path": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/examples/README.md",
+      "sha256": "16d79169cad6723e32d84128e60f6794f7b2f729de77d00e996aae7f343eb6a8"
+    },
+    {
+      "path": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/examples/acquisition-plan.example.json",
+      "sha256": "a5e1152ba00daaec96bf292dda9ff034e58df4949e002c7259395d21266367bb"
+    },
+    {
+      "path": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/examples/articles.csv",
+      "sha256": "f5a48eb87aa24b71178f23207029b6ae2e54b1073c023f781cfd707cb959752f"
+    },
+    {
+      "path": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/examples/authors.json",
+      "sha256": "e53f4b2be114dde4cd1362f3a3ab0cd3e33a69ade9e46e877eb6dbd001a7d1f6"
+    },
+    {
+      "path": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/examples/content/0001.md",
+      "sha256": "d3307598421f75323287dda2ec1a7e5f00122f1ffa76e7fb677dd5f4b94bbdc8"
+    },
+    {
+      "path": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/examples/expected-inference-policy.example.json",
+      "sha256": "743770337fd492e0384756bdd5a75e13e8acf396fd281c91e88044bf11c30729"
+    },
+    {
+      "path": "canonical/acquisition/Swift-Content-Collections-Acquisition-Constitution-v0.1-2026-10-16/examples/source-envelope.example.json",
+      "sha256": "8a44882d4ff17a4b33a31825c8f2e50fa72bd665fb5cbb402af9a5cdf0e17630"
+    },
+    {
+      "path": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/01-SEAM-ARCHITECTURE.md",
+      "sha256": "040e17c8564701575b3544e2df8972f2f024c04f0d5a05cd9f42c1193bea6152"
+    },
+    {
+      "path": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/02-SWIFT-API-SURFACE.md",
+      "sha256": "d340c524f9a80c585f0087dd3a300772ff60b66f62bfb7f6898fe089c593ba1c"
+    },
+    {
+      "path": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/03-DECODER-TO-RECORD-HANDOFF.md",
+      "sha256": "1734d3aa73cd5773b7709dd33c9e61691d2f6cce43ae78dae1e5a5b1999f4302"
+    },
+    {
+      "path": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/04-COMPLETION-AND-CONSISTENCY.md",
+      "sha256": "235afec135f175092e4fb16f48349ac41f737d96b1b3441c13462b7d75df18dc"
+    },
+    {
+      "path": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/05-QUALIFICATION-MATRIX.md",
+      "sha256": "1a13126b5b3e377081be9dc3e345d2f3d2f2114bd47d502d60c26cde3ab6ae13"
+    },
+    {
+      "path": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/06-DECISION-REGISTER.md",
+      "sha256": "fa2b6daf215157a1645e4292f118ec9c557c1991a8942e20e8fda08a7a1ae5b3"
+    },
+    {
+      "path": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/07-SWIFT-PROOF-RESULTS.md",
+      "sha256": "809f7f1bf4ab85519cb9fcb1f56b63766a59f64e142e6ee6dadd3541ce6347ee"
+    },
+    {
+      "path": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/08-CONSTITUTION-AMENDMENT-DRAFT.md",
+      "sha256": "0d6050e15e4d726d6834d971af18ee1dd4939f3acf7f9a5c04b1b08228769d8a"
+    },
+    {
+      "path": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/MANIFEST.sha256",
+      "sha256": "112a55167084a6baed08bf420abd8e883ffd598d8c70a402ac26c6108a8cab34"
+    },
+    {
+      "path": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/README.md",
+      "sha256": "92f3c1f3e5cfbc2cae76e0da051be01dacf1225d8a705766a31342dc156a9271"
+    },
+    {
+      "path": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/SOURCE-BASIS.md",
+      "sha256": "e22d16264d4e7e1e2cc197b6528678d8d8d5c45553a9174837c3ee3fc89db354"
+    },
+    {
+      "path": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/VALIDATION-REPORT.md",
+      "sha256": "46d3ed4e0f442a8da25ac5a94e6e93a157de874a3725c5ff90e38b822f7c8e7c"
+    },
+    {
+      "path": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/diagrams/acquisition-seam.mmd",
+      "sha256": "e8e89275cba17dedfa19912d5589d88457bca00dac491066828b92425432a6ba"
+    },
+    {
+      "path": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/diagrams/session-lifecycle.mmd",
+      "sha256": "4b888232d54decb047bf481cf13d7a6aea1aa6f85c96e5f25b5d2bab5ef941ac"
+    },
+    {
+      "path": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/examples/README.md",
+      "sha256": "30934402349d902224d20f9814f80bf68d375d51b22d32dad03e4741b85d8873"
+    },
+    {
+      "path": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/examples/completed-envelope-illustrative.json",
+      "sha256": "e39f6c9f674f5cd256152b6b5aa32ce0707137cfbec13b170d34b5f63c6d3e65"
+    },
+    {
+      "path": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/spike/GenericCursor.swift",
+      "sha256": "af3bac52f858e20703af760cde1dc8382ee28d7c9333919fb0b56cd525b24f68"
+    },
+    {
+      "path": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/spike/NegativeDoubleFinish.swift",
+      "sha256": "31e8b5e22c0e8d1a8ffc51d9828d4b544c1f8b74f543668f7ba2c51445524fbf"
+    },
+    {
+      "path": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/spike/SourceSeamProof.swift",
+      "sha256": "a04235be0ca174a9bf110931e48a85960f130c067df9a09829e571827d72f64d"
+    },
+    {
+      "path": "canonical/seam/Swift-Content-Collections-Acquisition-Seam-v0.2-2026-10-16/verify_packet.py",
+      "sha256": "2e80b0315cf9cf2d1817db9473a85a8308e8bb3ebeb9198ec2e93044b56907da"
+    },
+    {
+      "path": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/01-ARCHITECTURE-CONTRACT.md",
+      "sha256": "5c7ef7e401aff3b42bb426d82675f1ebdef05e7d01fd93acf5286f252f83d339"
+    },
+    {
+      "path": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/02-PROPOSED-API-AND-MANIFEST.md",
+      "sha256": "2d61a41b498ebaf5503e55ca2bcc938b7d728b7a666b4793d16c14690d1081b0"
+    },
+    {
+      "path": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/03-CASE-REPLAY.md",
+      "sha256": "3d31d22325b931ee2c25a7a6aa8fd62ac991548d05cb924819b1e8c1db38f275"
+    },
+    {
+      "path": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/04-QUALIFICATION-MATRIX.md",
+      "sha256": "86ec6eff3f8620bee99187403cb530474c15f2888c712f8d1e4698c5911afbc3"
+    },
+    {
+      "path": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/05-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "sha256": "a1e5d40c485a873f4829bd6b6aa281fae00ecb00bdaeded67003967c40070467"
+    },
+    {
+      "path": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/06-EVIDENCE-AND-CROSSWALK.md",
+      "sha256": "49ca98bcb0d8a72873569bce61f225b15bc65503fa39f0e954c5f36032f1eab3"
+    },
+    {
+      "path": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/MANIFEST.sha256",
+      "sha256": "31a7e0da4fdff85aaf98c4a58a27b2282d552c7de9327051d9633f597afed657"
+    },
+    {
+      "path": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/README.md",
+      "sha256": "a13cd64bb7b03a6e9b1bf7f09273bfa336d6a89f89ee40d61dd54babcebbd66d"
+    },
+    {
+      "path": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/VALIDATION-REPORT.md",
+      "sha256": "6c5624e7c41b6b744024e127678dce0a7efde0a7bed7786d6651a0175b80441b"
+    },
+    {
+      "path": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/fixtures/F01-colliding-stems.json",
+      "sha256": "3c92a97ef7617607913c985404e4b86e7a36bd17688016679574cf0a4359f3c9"
+    },
+    {
+      "path": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/fixtures/F01-collision-input.json",
+      "sha256": "b8c52935add507828d22e6b24dbbfb18389e782ceb73b97a6d4952301f911700"
+    },
+    {
+      "path": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/fixtures/F01-unavailable-origin.json",
+      "sha256": "07d56ca72210f9b92509ea7f691b4218dcdbba677fcbd5a64608d2e0eb023d66"
+    },
+    {
+      "path": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/fixtures/UC03-keyed-source.json",
+      "sha256": "915037b883700fc4a15feff8604135d43b003e94ef9e48d293dc9d24d1870d45"
+    },
+    {
+      "path": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/fixtures/UC03-target.json",
+      "sha256": "14a7e917b36f760a34e8a59c50e37e3119f0f77d9c6a77cca1476d7fd6ee4d91"
+    },
+    {
+      "path": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/fixtures/UC05-identity.json",
+      "sha256": "ac0a3bf29e93af86e13806da6b83c0d1c9ef4cc71e4b3fb102eb291f7af0c6db"
+    },
+    {
+      "path": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/fixtures/UC05-origin.json",
+      "sha256": "c1d21debaa68164ddbaeb155587b936654a5891bd525433b1e20fed80c876f61"
+    },
+    {
+      "path": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/fixtures/UC05-source.json",
+      "sha256": "735e579c88a30ab48cfe9379a4d79a9ba4c4916578e4347d38581183724b2891"
+    },
+    {
+      "path": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/fixtures/UC05-target.json",
+      "sha256": "03f7e1e8dbeea6235cb67904e79a2078a74fd9d7d609539d1c657f61c305a24a"
+    },
+    {
+      "path": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/fixtures/UC05-transform-input.json",
+      "sha256": "6bc32ab179bcc4baa129633ed29440f066b27bb4f9916540e4fd44e627f99a60"
+    },
+    {
+      "path": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/proof/verify_model.py",
+      "sha256": "f591b5c33e5e01ce0a65bd81cf5b0eedfa00d4559bc0d186a01bf9a4615f4faf"
+    },
+    {
+      "path": "canonical/F01/Swift-Content-Collections-F01-Source-Facts-v0.1-2026-10-17/proof/verify_package.py",
+      "sha256": "cd86b2a1546c2826054adf3dc501aaafc08c7811e70b3391a5b92e6ebdc81a24"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/01-ARCHITECTURE-CONTRACT.md",
+      "sha256": "2b74bd947e86535ec16552c39e8d05133c6c5c47fc6e9e8dfb80c39475af79e1"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/02-FANOUT-PLAN-AND-SELECTION.md",
+      "sha256": "6de945d0d1e1527d9c266feb3f6f3b8e59b4c833d2ae057f982594d53e15c090"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/03-SCHEDULER-BACKPRESSURE-AND-BOUNDS.md",
+      "sha256": "4493bc079d879252358d3fdc518e53e3030c3a08d2f0a3254afe7a60581fa00d"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/04-REPLAY-STAGING-AND-EVIDENCE.md",
+      "sha256": "c19ddd0b44e5bf1bf5b23fe04a92833ab493c9a7b2ea7eca0a9ad92ac592913d"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/05-USE-CASE-CROSSCHECK.md",
+      "sha256": "fc6ca94adbc90f449a50167d85a82bcdf3ff36b912008cf6cbd63cdd932bfd89"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/06-QUALIFICATION-MATRIX.md",
+      "sha256": "70ebf4e2d34de427b15491949ac7e1f4aaac8d399ccb0020d41e0f6dd8029602"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/07-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "sha256": "ee36b960f25a62113add4f69c3dafbb5856667fb12b415ddd63990c8654a3ffc"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/08-ILLUSTRATIVE-SWIFT-AND-MANIFEST.md",
+      "sha256": "4dfe4ec54fc497c9821b8729e0a2fa700ea3d617e87dd910a7299e6a9d407536"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/09-COUNTEREXAMPLES.md",
+      "sha256": "6d4754841d9ae038cc5c931a770cd66a1a985921e4d4939d934e976265fb6202"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/10-BASELINE-CROSSWALK.md",
+      "sha256": "72119effc30148b2922279e898738604256a9cb375424d3063f554df2c8d9176"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/MANIFEST.sha256",
+      "sha256": "88bc6207028b0dd370259e6e3cf6141a46e3ddfeb1a7334dbffdc0487c3db5c5"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/MODEL-RESULTS.md",
+      "sha256": "260a9cb7a06e78ec7ce1090f7a638094f9c6f8101396528fa7757a94082f9056"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/README.md",
+      "sha256": "c186742c531fc63a4fe7934b99a636a20d170dd100e3766e72d520e261dd00e5"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/VALIDATION-REPORT.md",
+      "sha256": "bb4dbac48b5e616ef28bfa7cf1a7eba24fcdbb4b962a14743338b51e5749f114"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/diagrams/completion-barrier.mmd",
+      "sha256": "9dcd0e346391e2b6e73d6cd02dd3e17c42a43ac437c7a562f809b2a9dde83dcf"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/diagrams/coordinated-routing.mmd",
+      "sha256": "e08ab6cbcb3fd0905e7a0608a37e764809dc16fda614e3d07e5f91c505db93c0"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/fixtures/CSV-window-selection.csv",
+      "sha256": "c59faa803fdfa8205a6ece95fafc1aa9fcbc8595e8b07f09e1829db7191f2f31"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/fixtures/UC08-articles-target.json",
+      "sha256": "7d47e2fa79ee022fb43c0708ea0616f38e846fe9fd3107a69e9149d54329454c"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/fixtures/UC08-authors-target.json",
+      "sha256": "14a7e917b36f760a34e8a59c50e37e3119f0f77d9c6a77cca1476d7fd6ee4d91"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/fixtures/UC08-library-source.json",
+      "sha256": "8942ce89f9f2fb1855c6c7e4d3a7064a75810aca09faeda068243690f77968e0"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/fixtures/UC08-plan.json",
+      "sha256": "e45a9e634534e60400d6ae97b52d63474fa5a9506c1b67cbb3dc844411d47a64"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/fixtures/UC08-settings-target.json",
+      "sha256": "02105261399b63cd69c02e4e5ced099f6fd2500341657c076b72af51aa2e932f"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/proof/fanout_model.py",
+      "sha256": "1061e49abbc97e629b09b04027b661e6f57c3b271807536835eb54521731a8eb"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/proof/test_csv_stream_pruning.py",
+      "sha256": "681de4c34e8166ebe924a6891cb18e85fd7d117b9883a4bbb2a0ef8d200f29ac"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/proof/test_fanout_model.py",
+      "sha256": "e2597582d94a69948cafb93d7c0cf5726fae1129a46c5b56e10c4a7411ea1ac9"
+    },
+    {
+      "path": "canonical/F02/Swift-Content-Collections-F02-Streaming-Fanout-v0.1-2026-10-17/proof/verify_package.py",
+      "sha256": "6e4d810a753c0c5bb4b64258eae8570a07dc3a305d581faead54fa6dfc1386c3"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/01-ARCHITECTURE-CONTRACT.md",
+      "sha256": "f499e479a909f99c7da0e1582f41771e6e07895c1e328e0a1079d5e356374796"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/02-COMPILATION-PLAN-AND-STAGE-DAG.md",
+      "sha256": "2b94a7e1002297aea87956b90a9c423d14acd5a38fc569a441a77717c8470a14"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/03-INHERITANCE-AND-METADATA.md",
+      "sha256": "dc9456667521ce5255fd3e5ba2d64c5ebb4dd2be46a2aa93cc04f74a3e79aede"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/04-EXACT-JOIN-CONTRACT.md",
+      "sha256": "a55b6630c5f7e0f8eb032cfe97e95e2d63581d1a26de6f7538087a8ba9e70d8e"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/05-DERIVED-VIEWS-AND-NEW-CONTENT.md",
+      "sha256": "caf9ed27dc3ac3b2ee907f9469c2295b734179afefad021881c9cf83a8b930c5"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/06-DEPENDENCY-LEDGER-AND-INCREMENTAL.md",
+      "sha256": "2ca380a84b90105da67975dc5d622d8beb6907fe7c9a7aff37d857ae57ee8f88"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/07-FAILURE-ATOMICITY-AND-FINITE-RESOURCES.md",
+      "sha256": "c2d25faf0715ff5ee7181426e9b7de602e63e37da5859e94781f3b4336e6e115"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/08-USE-CASE-CROSSCHECK.md",
+      "sha256": "f25c151e3a1e85e88434daa7ab8bc4621dc55b4b819158c0115d68b34e0a2a41"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/09-QUALIFICATION-MATRIX.md",
+      "sha256": "fcd7c71f2b19a73baf7ad98abc5a1486f1ee76cc7f7e9ee121604140446a7a39"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/10-PROPOSED-APIS-AND-MANIFEST.md",
+      "sha256": "10944282588cc2724bec322a9307482bed5c76b390c786ec5720ff35ad208096"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/11-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "sha256": "5319a775482344557f64385b11da7be496c8512eeb3d78f67e70f8167b9f8220"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/12-PEER-EVIDENCE-AND-CROSSWALK.md",
+      "sha256": "fbb088c96c06402225bda02a00a991c8085741cfc1be5a50a1fe95783a714850"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/13-COUNTEREXAMPLES.md",
+      "sha256": "1342e1b7ae976605c85fb438ec00ad41ba3500ea50edbe030029569396043c4d"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/MODEL-RESULTS.md",
+      "sha256": "cd2ca02d5ec4e0310d56c4316ceb0934fe3927e74f3ae66963db64b3ab1873c4"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/README.md",
+      "sha256": "580f1a5d94254ce0d288834dcb8d80d722ac38673072b2c3b1a11f245396c261"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/VALIDATION-REPORT.md",
+      "sha256": "466c2b7620f98a7af30e6344d754a7960db7b1fac7db8c9e6c4022560afa6a4e"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/diagrams/F03-stage-dag.mmd",
+      "sha256": "265063c588e1c746fcea1ea93c900b9812bd0d5973b4ee73ea1ea133e663a6d7"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/fixtures/articles.schema.json",
+      "sha256": "c6db0b8fb591a3b524a0b13fbeaf5e39a19f6882807ec80d72bd1ad656f2964f"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/fixtures/blog-join-input.json",
+      "sha256": "64c35877e49e4b6d323fa3c8fd6ace0b7c6d336183ee2ec7d66e2051911f9049"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/fixtures/docs-metadata-input.json",
+      "sha256": "4163755ee842cbf7f153dd059c9b6b9db70a5601eaf9d6486f994a7a74f94c06"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/fixtures/documents.schema.json",
+      "sha256": "3737a5804a94d44ef58f32a9aa09a9d97807fbd6088803f2c240eeacc7bd26d3"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/fixtures/expected-articles-target.json",
+      "sha256": "9cb1469e1c2d0cac9825699663f74e2474774c81d144ddc0ca1142bdb57f2fe7"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/fixtures/expected-docs-target.json",
+      "sha256": "f4091c7a36f047d11d6a482616cd7b115d3346b0253dbc330d81d010c729d099"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/proof/f03_model.py",
+      "sha256": "6c36c33a2ecbf0058d90064d4c4571bb943f99321d864316646e9a32653594a4"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/proof/test_f03_model.py",
+      "sha256": "ee194b94b1aeab5588983171a9d4ba61d2033b6cd5546c8ea27a0e12d36438f9"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/proof/test_target_schema_fixtures.py",
+      "sha256": "d3bdd526c9b9897f658d74ef5137e48ebd7884a001894a95873cb86f5c86b022"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/proof/unittest-results.txt",
+      "sha256": "e42fabc5c9de7591018f2914fd32039f7574648ca6ca34c709f21ba86efc6f2d"
+    },
+    {
+      "path": "canonical/F03/Swift-Content-Collections-F03-Derivation-Dependencies-v0.1-2026-10-17/MANIFEST.sha256",
+      "sha256": "174964d61e33571d6c8639625326961e50626cb83d3ab31dccc4aa050ca1eeaa"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/01-ARCHITECTURE-CONTRACT.md",
+      "sha256": "1f6cba462c0737ddba93df4bb685eeb81bd4dc3ff37b53cc34a5e8675bc11b5a"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/02-INFERENCE-ALGORITHM-AND-EVIDENCE.md",
+      "sha256": "8fa52d4eca141442155f2e8dd40289d9543a54d832628b979aae5df1ae3608c5"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/03-EMPTY-SPARSE-HETEROGENEOUS.md",
+      "sha256": "1fde8f7d91c3b50c4eed380a21ed2a08e20cb30eba0a93f6d12e33fee9112cd7"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/04-AUTHORED-DECLARED-FROZEN-LIFECYCLE.md",
+      "sha256": "2b944dd2f35648ffd24ab595ebe2dfa6a17740803b11fe63faa2da5f567cb459"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/05-APPLICABLE-DESCRIPTORS.md",
+      "sha256": "5033a88bd6c917159637a215a73b07d61c5fdfd06e58d73d7f7209e6726ca97d"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/06-STREAMING-RESOURCE-AND-DEPENDENCY.md",
+      "sha256": "43235b073525cfc178eabace9f98df84405d5c1c14fd9e4bbf872fa47570e4df"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/07-USE-CASE-CROSSCHECK.md",
+      "sha256": "8fbc5588a6bdb01707d7424de14d62b1e20fb82ea640b065d5283f2f62146f68"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/08-QUALIFICATION-MATRIX.md",
+      "sha256": "90d1cd06827210daf484f03d00245677103b82c02fce95a88d7a503f618017bb"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/09-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "sha256": "799f7c2f039d355b294e6d8d3d95c44c32e312736b98c42a7f53a21d68aff681"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/10-API-AND-MANIFEST-SKETCH.md",
+      "sha256": "a3aa4a80e923f456f4e7544b90f51956b85502a767ec6ae0c0311abe45533262"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/11-PEER-SPEC-EVIDENCE.md",
+      "sha256": "252c9347e6fbff1ab644a569e4b53f569cb2668e566e9d1947b332b6937b0a11"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/12-COUNTEREXAMPLES.md",
+      "sha256": "c07b9ee660cd0c0c87a673b538fbbcf41419c421ef59f5b96b6abba95277c55c"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/13-BASELINE-CROSSWALK.md",
+      "sha256": "cb8d55796a02557913466715c6dea15508003b976aaaa0081455c6337b5424d2"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/MANIFEST.sha256",
+      "sha256": "852b44333c2c9bac489888828cfbb4e2c3430284b5ab23cc914eb96dd5b9d9ee"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/MODEL-RESULTS.md",
+      "sha256": "bcb00582fd7a97b62481b6516e91e1fb711ad7bd09735fb343d6ae0fbb8c341f"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/README.md",
+      "sha256": "72632684b4b77384f7f5293a977bddff60df2d7546e4e0b1b723377e68c06e23"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/VALIDATION-REPORT.md",
+      "sha256": "fa728498d1b00861135c0f70cc1856bb4b07079bca6617ffee344376e0636a6d"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/diagrams/F04-schema-authority.mmd",
+      "sha256": "c44d517a453bf916b0bc8f3be43caac25175ce7fc0466de79892e03d90c65353"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/adversarial/authored-catalog-invalid.json",
+      "sha256": "2a476fdbb4f2d75ad7ee5d83bd55a07739c97259b46072faa2e0b69a1276bde4"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/adversarial/authored-catalog-valid.json",
+      "sha256": "1c524c2b9cdfb231af1fdef0a7850fe7dd521a2e3d081fd61a86951980c4af0a"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/adversarial/authored-catalog.schema.json",
+      "sha256": "006a2f6eb70dddaa81b2c08b469246d993c857c92efd0292a3e24daffc1f0558"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/adversarial/discriminated-records.schema.json",
+      "sha256": "ab9c603671f3dde6f10d3a4317eb9f638c3c86bee4bf983c19b0f66d794f9fde"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/adversarial/duplicate-keys.json",
+      "sha256": "87626060c4181e0fc4331b5ae6d5f2f113f4b8dcf84a993c106d381e24255a6a"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/e2e/ROOT-MODES.json",
+      "sha256": "35036ffe2bbfbd2a1952ed6ca7aed2c71d810dd0de44cf20d67f68d309ad9ccc"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/e2e/UC-01-target.json",
+      "sha256": "41eacf150125073f2d04590a9130c1940928b9306ee9e02894a4f196aa5057cc"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/e2e/UC-02-target.json",
+      "sha256": "2864b4d8ea3d4d79a10fd47aa4dbbb4840578351b6ebd4afcb77b6b1955fc687"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/e2e/UC-03-target.json",
+      "sha256": "532a788a370cc1eae5fcc28f806f3bf792513a17a645a47372c9bfcc3e8963f6"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/e2e/UC-04-target.json",
+      "sha256": "0b492808002acc66906aae5a871859eecb22064cc8d545c533a01acee7fd322c"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/e2e/UC-05-target.json",
+      "sha256": "91430e1e7622b2b1dff3ceafc29730d9c9f988dad7b9a284015121c6caa75847"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/e2e/UC-06-target.json",
+      "sha256": "cfc2ef19f84e286480dcfba3378e2d7df327aae0ac19ccfe3a72be066d8b8b55"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/e2e/UC-07-target.json",
+      "sha256": "2642df7be2ac4a07b10df8d7e3e6588a4f90c70db621b0b2209192a6b98c5844"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/e2e/UC-08-target.json",
+      "sha256": "83a34db116f5ab91df026c6dcaf79cf945ac2f21e4d4350c0c9a7b6731a73917"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/e2e/UC-09-target.json",
+      "sha256": "8ac0e8fd485db3493d7e0a3e2f0a4936bdadd76511a792ad7094b2b431211a9d"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/e2e/UC-10-target.json",
+      "sha256": "747e801ae9be7de33f33eb08c1cd3e5cfc9808c3550e414209d312063f21dae0"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/e2e/UC-11-target.json",
+      "sha256": "ac4800537636eb4ce81e51a05c953f8bf7161c36f2a7521fc2413c63249f3396"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/e2e/UC-12-target.json",
+      "sha256": "303f87086ca2adab3a835280f9265b0c1b8d5e67d7fa48cf0e8355be821e24a7"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/e2e/UC-13-target.json",
+      "sha256": "1f516d80c5da056ef6e6778b9a3b8a0a4731b385a8463be2aefce6e4b5532756"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-01-members-evidence.json",
+      "sha256": "eb64b12b49a53102e8600866e87e71329f264cb6a39e0ad94327199c99ea5140"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-01-members-schema.json",
+      "sha256": "99ad8b3e7e7fde57d95b71027cec70d770ad289ec55bb45338269e8005cde5cb"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-02-products-evidence.json",
+      "sha256": "db216cd552d863333654a26dd7e484660d0cbf3322dfa2f22a428c94e3bc3a72"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-02-products-schema.json",
+      "sha256": "340d50da6db5775d8df38fc3ff2a267d2d4d0409f9f1e12a02c08a4290aaaa81"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-03-authors-evidence.json",
+      "sha256": "b52c9a04bd74bd28a5fe04febf1e4b13bec3c8a6fd7699a5b65c6274d94a4ce3"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-03-authors-schema.json",
+      "sha256": "b9c00f1e47b414e557e49c4f06e45aca62bc4b5db5eac42da395b2b5c50a0b2a"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-04-settings-evidence.json",
+      "sha256": "274c272e257658d453e7ed8fdfea755b60a5124285ea9a58703ec66c263c3fd7"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-04-settings-schema.json",
+      "sha256": "a9e43d4041b795bc15a9a5cdcafd559988b7e4b10e13e14b1bc0e07bab19b9a5"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-05-posts-evidence.json",
+      "sha256": "bbb5dd952bf6029114458f102edee9cb2a091bc4ea57f8966c702b72577a5c8f"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-05-posts-schema.json",
+      "sha256": "622e987d76aaeb818071d465c6d78d40964df8fc3887f78d9d214ac86d51acca"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-06-documents-evidence.json",
+      "sha256": "246cb285a56def6ed427db83e2f39a447d9798154f1f474dd3cbd7622fe019f7"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-06-documents-schema.json",
+      "sha256": "b1405bd9ec1b7d23590f03df3341e47a058025806778e376ff4793a9add90f59"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-07-authors-evidence.json",
+      "sha256": "66333fc8660c1d0285b68d9586e22ed71f14a733388f2f09ba0e00272d519442"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-07-authors-schema.json",
+      "sha256": "b9c00f1e47b414e557e49c4f06e45aca62bc4b5db5eac42da395b2b5c50a0b2a"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-07-posts-evidence.json",
+      "sha256": "146b3174a1a39dfd5d40d25b730b179eb70a1f1844dde25a4e661ed20025b36f"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-07-posts-schema.json",
+      "sha256": "ff4bc2570a2f47f3ed7fd3bec7e416033f1f6433ae0e6e73d763bb9feb15de35"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-08-articles-evidence.json",
+      "sha256": "67f21e49845fa1df3d8186c04f1df1ae89f0e9ff84cb9396e61c205fc959f14e"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-08-articles-schema.json",
+      "sha256": "1fbf8e2ed2a4c1df6d856159e138679e185247a5398d1dfe75563dd5b7bb39b9"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-08-authors-evidence.json",
+      "sha256": "66333fc8660c1d0285b68d9586e22ed71f14a733388f2f09ba0e00272d519442"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-08-authors-schema.json",
+      "sha256": "b9c00f1e47b414e557e49c4f06e45aca62bc4b5db5eac42da395b2b5c50a0b2a"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-08-settings-evidence.json",
+      "sha256": "8ed237926c7475d682f7ec9f875e75c1b96bad22444b1b76c6f109ccf4fda8b7"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-08-settings-schema.json",
+      "sha256": "4208a60d691b8a73cb5bfaeaaeba4ff6b76b27ed85b6c9af117c9bdd9f6fca04"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-09-articles-evidence.json",
+      "sha256": "0854575ad18d689c6c7e8b8c86a449fd3235664ec27478c855f8ae0094f4df58"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-09-articles-schema.json",
+      "sha256": "4628d13f756a9b72c39d2428f3acf31e7edec64d4a468e4da1ab8fed5d1aaf12"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-09-authors-evidence.json",
+      "sha256": "66333fc8660c1d0285b68d9586e22ed71f14a733388f2f09ba0e00272d519442"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-09-authors-schema.json",
+      "sha256": "b9c00f1e47b414e557e49c4f06e45aca62bc4b5db5eac42da395b2b5c50a0b2a"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-10-catalog-evidence.json",
+      "sha256": "eaa8590fa973026a4d800cde85b777afe7a4fe6dea6d0740714850b486d12de9"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-10-catalog-schema.json",
+      "sha256": "4aec57cb1729c95b1d923d2a8cff5275e786dfd871639df8a4bf3d0addab3ece"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-11-remoteProducts-evidence.json",
+      "sha256": "21e0eaa64d44414cf4f22d28514fc45252cf3c0a0508cf81f76f5e5f00b54f97"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-11-remoteProducts-schema.json",
+      "sha256": "a3d29426602af1a6a4471dccefd201b7add935c210f47658b29c267c377030b3"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-12-emptyMembers-evidence.json",
+      "sha256": "09e9bf83a466f5d31b11543dee7c6e5d41ae9df4fc682c6bfd5d5723730d4062"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-12-emptyMembers-schema.json",
+      "sha256": "ebb05f7de96d75204d6da54f57f335460a1fb9d47c9419e01cdd9d5a97d2c306"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-13-xmlArticle-evidence.json",
+      "sha256": "e3be798428175b598ba64bc273215181b46884795d45841e733989587c4b7823"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/fixtures/generated/UC-13-xmlArticle-schema.json",
+      "sha256": "d13d16ea8a3b425afca230c20a8029ffc3f8f398adcabb06489fdde1d3d678f4"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/proof/f04_model.py",
+      "sha256": "9dab3a4c9b938109d79e4b56c362935908afeaeb9d5faf70a353ba102fb142e2"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/proof/first-test-run.txt",
+      "sha256": "3d0f7dd5b4041fd174e1f97974b43398c966f35171f481ff6cb650dbc238a2ad"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/proof/generate_fixtures.py",
+      "sha256": "1fdb0cea7ecbbae974ba4369aa84ccff19090085be4bac989af5b82ea359019b"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/proof/model-unittest-results.txt",
+      "sha256": "7809c6bec28eca7a12d99bc194132debf4e5a1a10cb147286820fc8ac4b0663c"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/proof/test_f04_model.py",
+      "sha256": "22ea36e9a1fd512f1da308066dd78865d9c841be692028c905f857c5489b2848"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/proof/unittest-results.txt",
+      "sha256": "fd5383947a48a80e62c81fd156dc1d8ef935b285aaddcd5202bf81fa246989a2"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/proof/verify_f04_packet.py",
+      "sha256": "81e4223dab7695a902d8ffdfe4c94e687ad56e98ce3c4252d552416cbab763d8"
+    },
+    {
+      "path": "canonical/F04/Swift-Content-Collections-F04-Schema-Synthesis-v0.1-2026-10-17/proof/verify_packet.py",
+      "sha256": "8508beeb1cf8deebbdcf2b841e7182b422abfb4ccd7473249fc0938feb43d406"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/01-ARCHITECTURE-CONTRACT.md",
+      "sha256": "6a8b0131be30f13ecbb5af89b454d1991cc6af3aadc578498bb2015f91950e79"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/02-SOURCE-COVERAGE-AND-COMPLETION.md",
+      "sha256": "bbb37e94280317b620fb661aaae60e15bda7945609325249c32d4a19ff178fca"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/03-SOURCE-CONSISTENCY-AND-SNAPSHOT-CLAIMS.md",
+      "sha256": "00d7f1d97e11472a56dbd888e74afc713445269c7cfb9290882801c5c80695a2"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/04-EVIDENCE-DAG-AND-ACCEPTANCE-GATE.md",
+      "sha256": "5aa2f0126064461a472052bc90e4e7c24f859875b22d171e62d22752aae17afe"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/05-SEAL-MANIFEST-AND-ATOMIC-ACTIVATION.md",
+      "sha256": "93eda2020806c9fd00d702bfe14db46d03d7e557202ecdaef94a7605f8f39cfe"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/06-READERS-RECOVERY-AND-GARBAGE-COLLECTION.md",
+      "sha256": "2cd05068a3ae790a80d6e0131c6f639445ad5b99eb63616e26142319fac99a6f"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/07-SCHEMA-QUALIFICATION-AND-ATOMIC-FREEZE.md",
+      "sha256": "979a3e9846270ceee4db30567eec97f2d3796996584e403e8d3f76aae4ecd884"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/08-FAILURE-AND-PUBLICATION-BOUNDARIES.md",
+      "sha256": "1ab3185690a5347e62f70ee20fe8ea651f86adbdfee3944f5e6f4369e3a46cf0"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/09-THIRTEEN-CASE-SOURCE-TO-SEAL-CROSSCHECK.md",
+      "sha256": "5cc3538c8f1cc17e5d330cb620eaa1997f71e4381ac9d707ab569103dca4e93b"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/10-QUALIFICATION-MATRIX.md",
+      "sha256": "54c9425ab355e39514a4360da6f1f8652b66cbb8410fba2b035006e3f02765a9"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/11-COUNTEREXAMPLES-AND-THREAT-PROBES.md",
+      "sha256": "25c5f6b2b792121b78dd400d0b97611de9132ca4959314381afb917e779204b2"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/12-PROPOSED-SWIFT-API-AND-MANIFEST.md",
+      "sha256": "9f6ca2e8359c66dc4baacd4211e808786ac9ca7cf4c0a712a9f4c3e9ea58add3"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/13-DECISIONS-AND-OPEN-QUESTIONS.md",
+      "sha256": "fe5666502234009db87bcc147cdc2edaf27e8f9e7ec13a6f6f4a667fc06dd1c9"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/14-EVIDENCE-SOURCES-AND-BASELINE-CROSSWALK.md",
+      "sha256": "ff9d5b3d5f13e6d60c91e78933fb74f5ef82c24a5e45f1fd5fb7f48c1b0f2b98"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/MANIFEST.sha256",
+      "sha256": "95ad37c9ceff4c4821576f5f88293fa6e613e4aa8e1c40034095786c54f61a80"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/MODEL-RESULTS.md",
+      "sha256": "fecb23e522b7b0eccf8c68156950d0248674ffefaec01cd1353ad13d707c12df"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/README.md",
+      "sha256": "bf9fd2ed2f826025a3b93003829d1f9b0dbaf4c38f86d77f59479fb62109317a"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/VALIDATION-REPORT.md",
+      "sha256": "4f8a6e42825649a1304e716d40276b68d6bea9fa2d3511722abeece8f6590fb7"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/diagrams/F05-activation-and-recovery.mmd",
+      "sha256": "11a63c84819e9bd25265cf71ec0249d96910134d4e94a1d88952ba2fdeaf6460"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/diagrams/F05-source-to-seal.mmd",
+      "sha256": "aa96332a2bef9647df660b5c4e8efea45863f859156ca2749513a66a3dfc5f76"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/adversarial/authored-catalog.schema.json",
+      "sha256": "006a2f6eb70dddaa81b2c08b469246d993c857c92efd0292a3e24daffc1f0558"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/e2e/ORIGIN-SHA256.json",
+      "sha256": "508c43ac7fccf502f9e12d1041deb875d6a67ea7fbba3fcb50477b96c86dc5bc"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/e2e/ROOT-MODES.json",
+      "sha256": "35036ffe2bbfbd2a1952ed6ca7aed2c71d810dd0de44cf20d67f68d309ad9ccc"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/e2e/UC-01-target.json",
+      "sha256": "41eacf150125073f2d04590a9130c1940928b9306ee9e02894a4f196aa5057cc"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/e2e/UC-02-target.json",
+      "sha256": "2864b4d8ea3d4d79a10fd47aa4dbbb4840578351b6ebd4afcb77b6b1955fc687"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/e2e/UC-03-target.json",
+      "sha256": "532a788a370cc1eae5fcc28f806f3bf792513a17a645a47372c9bfcc3e8963f6"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/e2e/UC-04-target.json",
+      "sha256": "0b492808002acc66906aae5a871859eecb22064cc8d545c533a01acee7fd322c"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/e2e/UC-05-target.json",
+      "sha256": "91430e1e7622b2b1dff3ceafc29730d9c9f988dad7b9a284015121c6caa75847"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/e2e/UC-06-target.json",
+      "sha256": "cfc2ef19f84e286480dcfba3378e2d7df327aae0ac19ccfe3a72be066d8b8b55"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/e2e/UC-07-target.json",
+      "sha256": "2642df7be2ac4a07b10df8d7e3e6588a4f90c70db621b0b2209192a6b98c5844"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/e2e/UC-08-target.json",
+      "sha256": "83a34db116f5ab91df026c6dcaf79cf945ac2f21e4d4350c0c9a7b6731a73917"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/e2e/UC-09-target.json",
+      "sha256": "8ac0e8fd485db3493d7e0a3e2f0a4936bdadd76511a792ad7094b2b431211a9d"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/e2e/UC-10-target.json",
+      "sha256": "747e801ae9be7de33f33eb08c1cd3e5cfc9808c3550e414209d312063f21dae0"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/e2e/UC-11-target.json",
+      "sha256": "ac4800537636eb4ce81e51a05c953f8bf7161c36f2a7521fc2413c63249f3396"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/e2e/UC-12-target.json",
+      "sha256": "303f87086ca2adab3a835280f9265b0c1b8d5e67d7fa48cf0e8355be821e24a7"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/e2e/UC-13-target.json",
+      "sha256": "1f516d80c5da056ef6e6778b9a3b8a0a4731b385a8463be2aefce6e4b5532756"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/f04-illustrative-schemas/UC-01-members-schema.json",
+      "sha256": "99ad8b3e7e7fde57d95b71027cec70d770ad289ec55bb45338269e8005cde5cb"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/f04-illustrative-schemas/UC-02-products-schema.json",
+      "sha256": "340d50da6db5775d8df38fc3ff2a267d2d4d0409f9f1e12a02c08a4290aaaa81"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/f04-illustrative-schemas/UC-03-authors-schema.json",
+      "sha256": "b9c00f1e47b414e557e49c4f06e45aca62bc4b5db5eac42da395b2b5c50a0b2a"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/f04-illustrative-schemas/UC-04-settings-schema.json",
+      "sha256": "a9e43d4041b795bc15a9a5cdcafd559988b7e4b10e13e14b1bc0e07bab19b9a5"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/f04-illustrative-schemas/UC-05-posts-schema.json",
+      "sha256": "622e987d76aaeb818071d465c6d78d40964df8fc3887f78d9d214ac86d51acca"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/f04-illustrative-schemas/UC-06-documents-schema.json",
+      "sha256": "b1405bd9ec1b7d23590f03df3341e47a058025806778e376ff4793a9add90f59"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/f04-illustrative-schemas/UC-07-authors-schema.json",
+      "sha256": "b9c00f1e47b414e557e49c4f06e45aca62bc4b5db5eac42da395b2b5c50a0b2a"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/f04-illustrative-schemas/UC-07-posts-schema.json",
+      "sha256": "ff4bc2570a2f47f3ed7fd3bec7e416033f1f6433ae0e6e73d763bb9feb15de35"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/f04-illustrative-schemas/UC-08-articles-schema.json",
+      "sha256": "1fbf8e2ed2a4c1df6d856159e138679e185247a5398d1dfe75563dd5b7bb39b9"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/f04-illustrative-schemas/UC-08-authors-schema.json",
+      "sha256": "b9c00f1e47b414e557e49c4f06e45aca62bc4b5db5eac42da395b2b5c50a0b2a"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/f04-illustrative-schemas/UC-08-settings-schema.json",
+      "sha256": "4208a60d691b8a73cb5bfaeaaeba4ff6b76b27ed85b6c9af117c9bdd9f6fca04"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/f04-illustrative-schemas/UC-09-articles-schema.json",
+      "sha256": "4628d13f756a9b72c39d2428f3acf31e7edec64d4a468e4da1ab8fed5d1aaf12"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/f04-illustrative-schemas/UC-09-authors-schema.json",
+      "sha256": "b9c00f1e47b414e557e49c4f06e45aca62bc4b5db5eac42da395b2b5c50a0b2a"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/f04-illustrative-schemas/UC-10-catalog-schema.json",
+      "sha256": "4aec57cb1729c95b1d923d2a8cff5275e786dfd871639df8a4bf3d0addab3ece"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/f04-illustrative-schemas/UC-11-remoteProducts-schema.json",
+      "sha256": "a3d29426602af1a6a4471dccefd201b7add935c210f47658b29c267c377030b3"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/f04-illustrative-schemas/UC-12-emptyMembers-schema.json",
+      "sha256": "ebb05f7de96d75204d6da54f57f335460a1fb9d47c9419e01cdd9d5a97d2c306"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/f04-illustrative-schemas/UC-13-xmlArticle-schema.json",
+      "sha256": "d13d16ea8a3b425afca230c20a8029ffc3f8f398adcabb06489fdde1d3d678f4"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/model-evidence/UC-01-model-seal.json",
+      "sha256": "8523f342ec425eda423edb4e2d9cfcd707c48b220a3e01c8fc41e30c330cb700"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/model-evidence/UC-02-model-seal.json",
+      "sha256": "2e0d29adf0c995b7512c69160e11bbb68ba55aff17580ae802db171d17486b85"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/model-evidence/UC-03-model-seal.json",
+      "sha256": "889d2ecdd420ec6c0841e2b36ff0bf5b7b5a5119a772e2e61faebedb2bf221ce"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/model-evidence/UC-04-model-seal.json",
+      "sha256": "a80a3df610e06818678675dbdc7a0c019f5fda2de6c966ac10b848e15c100d3e"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/model-evidence/UC-05-model-seal.json",
+      "sha256": "c0a0ac34891f13f0829b20aece94b5792e9195c84908f5bb765f052ee8396d32"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/model-evidence/UC-06-model-seal.json",
+      "sha256": "6477686ebc29361b5e227df2b8d84798f1f0951db679b41a833372da28193595"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/model-evidence/UC-07-model-seal.json",
+      "sha256": "73e9059f8d2797356e6a0dc3a6e5f43f7680e01e1cb411d611ddc28a3a5e576b"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/model-evidence/UC-08-model-seal.json",
+      "sha256": "9fbbb25b3f81487c4ae995a2a5890c54912104a865c5963aa9a4ca3ed1bf0e5c"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/model-evidence/UC-09-model-seal.json",
+      "sha256": "6a98673d0921feec957a9be2c3afc33eea0b4bd7ccff6f1b1202fd9ad6922701"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/model-evidence/UC-10-model-seal.json",
+      "sha256": "5e97b4ffe4488d8c0277632bbec9550fee0f7d9027ad05f86d40a9bc52ea3fb9"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/model-evidence/UC-11-model-seal.json",
+      "sha256": "ef72df454822987e3d638d26097c773089d754d338ea9d2ee7687c7b494326cf"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/model-evidence/UC-12-model-seal.json",
+      "sha256": "27ce4a05b7ad8095bedce898b7ff2ee0119c4a43637dbb66474b13ff891fdee0"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/fixtures/model-evidence/UC-13-model-seal.json",
+      "sha256": "6b1450718c3013c3f7c993566f8b36c3a6f51c656c1dd7004277a24fcd3cb2cb"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/proof/create_qualification_matrix.py",
+      "sha256": "2c341bb67afd5c83c09afd58cc134f302fa3af44c02babf08971bb3c9e712c3d"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/proof/f05-model-tests.txt",
+      "sha256": "530abe7ccccf797abb29c33aafa1643167a498b4157a31e9a27e70de2835671b"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/proof/f05-sqlite-tests.txt",
+      "sha256": "c9b1352476083a5b6f3b03dd0c91af738d61c1229dcef01a9214db2a23fdcf47"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/proof/f05_model.py",
+      "sha256": "4e7b989364d8a299a97698a3c1d24a56c4ea383fe8067fcb9c37d8f4b0fcfe69"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/proof/generate_model_examples.py",
+      "sha256": "b9ee13b09bf04ee510bafa856012cd1e2bd18a3b16819959ea9425bcb35dcbb6"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/proof/requirements.txt",
+      "sha256": "756cc9e506ae4ee1a6f6c0507088b5cfc0dc8ba350fb2d2d46f1ffa72033adb6"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/proof/sqlite_activation_oracle.py",
+      "sha256": "2d5c8a36020aee299f05576dd3ca3f8c09a285f9a8b33228bdc3e12d666a26c8"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/proof/test_f05_model.py",
+      "sha256": "43805f97e74f1abde2e0f10af47be5818f2e41dfde96d24b34beac113e37728b"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/proof/test_sqlite_activation_oracle.py",
+      "sha256": "f2d0ec5c2aa78bcb5f091c2dd7d8c40978078e51fad5f6efb7c3cc4a1ab3eeb9"
+    },
+    {
+      "path": "canonical/F05/Swift-Content-Collections-F05-Coverage-Consistency-Sealing-v0.1-2026-10-17/proof/verify_f05_packet.py",
+      "sha256": "8664a832e9da5be07099d9c65ad0be281f32c432a8ea615b32c0dda5ef2b0526"
+    }
+  ]
+}

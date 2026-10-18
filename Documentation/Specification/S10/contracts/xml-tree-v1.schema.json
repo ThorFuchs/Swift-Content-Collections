@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:swift-content-collections:xml-tree:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "children"
+  ],
+  "properties": {
+    "type": {
+      "const": "document"
+    },
+    "children": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/child"
+      }
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "uri",
+        "local",
+        "prefix"
+      ],
+      "properties": {
+        "uri": {
+          "type": "string"
+        },
+        "local": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prefix": {
+          "type": "string"
+        }
+      }
+    },
+    "namespace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prefix",
+        "uri"
+      ],
+      "properties": {
+        "prefix": {
+          "type": "string"
+        },
+        "uri": {
+          "type": "string"
+        }
+      }
+    },
+    "attribute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "value"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "value": {
+          "type": "string"
+        }
+      }
+    },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "const": "text"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "comment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "const": "comment"
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "pi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "target",
+        "data"
+      ],
+      "properties": {
+        "type": {
+          "const": "pi"
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "type": "string"
+        }
+      }
+    },
+    "element": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "name",
+        "namespaces",
+        "attributes",
+        "children"
+      ],
+      "properties": {
+        "type": {
+          "const": "element"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "namespaces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/namespace"
+          }
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/attribute"
+          }
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/child"
+          }
+        }
+      }
+    },
+    "child": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "$ref": "#/$defs/comment"
+        },
+        {
+          "$ref": "#/$defs/pi"
+        },
+        {
+          "$ref": "#/$defs/element"
+        }
+      ]
+    }
+  },
+  "$comment": "Additional semantic checks: exactly one root element; no top-level text; stable sort/coalescing per S10-XML."
+}

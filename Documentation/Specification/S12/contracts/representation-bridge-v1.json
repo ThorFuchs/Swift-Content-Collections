@@ -1,0 +1,46 @@
+{
+  "profile": "representation-bridge-v1",
+  "mappings": [
+    {
+      "context": "plainText",
+      "requestedSystem": "$plain",
+      "payload": "qualified complete text",
+      "placement": "ordinary text; explicit escape for HTML",
+      "output": "no HTML trust"
+    },
+    {
+      "context": "htmlText",
+      "requestedSystem": "$htmlText",
+      "payload": "qualified html-text-v1",
+      "placement": "reviewed HTML text node only",
+      "output": "exact admitted bytes once"
+    },
+    {
+      "context": "htmlFlowFragment",
+      "requestedSystem": "$html",
+      "payload": "qualified fragment-v1 DIV no-script flow",
+      "placement": "reviewed compatible HTML element-content only",
+      "output": "exact qualified serialization once"
+    }
+  ],
+  "unsupportedContexts": [
+    "attribute",
+    "URL attribute as fragment",
+    "JavaScript",
+    "CSS",
+    "script data",
+    "style data",
+    "foreign namespace",
+    "table-specific fragment context"
+  ],
+  "availability": {
+    "qualified": "prepare complete selected payload",
+    "notRequested": "throw on system access; exposure may explicitly omit",
+    "unavailable": "throw on system access; exposure may explicitly omit",
+    "optionalFailure": "throw on system access; exposure may explicitly omit",
+    "unknownName": "configuration error"
+  },
+  "qualificationConstructors": "restricted accepted Content gateway; no arbitrary string safe flag",
+  "systemPublicAPI": "pending actual Swift-Liquid pin",
+  "placementAttestation": "trusted host review of exact immutable source; no regex or content claim"
+}

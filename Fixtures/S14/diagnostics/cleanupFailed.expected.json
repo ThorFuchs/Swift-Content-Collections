@@ -1,0 +1,17 @@
+{
+  "format": "swift-content-cli-diagnostic-v1",
+  "phase": "cleanup",
+  "code": "cleanupFailed",
+  "category": "io",
+  "operation": "0123456789abcdef0123456789abcdef",
+  "disposition": {
+    "candidate": "noneCreated",
+    "activation": "notAttempted",
+    "output": "notStarted",
+    "cleanup": "completed"
+  },
+  "messageReference": "scc.error.cleanupFailed",
+  "sequence": 1,
+  "resource": null,
+  "secondaryCount": 0
+}

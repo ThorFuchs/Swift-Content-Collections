@@ -1,0 +1,100 @@
+{
+  "constraints": "conservative structural assertions",
+  "gaps": [],
+  "noIndependentSemanticValidation": true,
+  "nodeObservations": 4,
+  "nodes": [
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "fields": {
+        "publishedLocalAt": {
+          "absent": 0,
+          "observedNull": false,
+          "present": 1
+        },
+        "site": {
+          "absent": 0,
+          "observedNull": false,
+          "present": 1
+        }
+      },
+      "objectCount": 1,
+      "observations": 1,
+      "pathSegments": [],
+      "pointer": "",
+      "types": [
+        "object"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "objectCount": 0,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "key": "publishedLocalAt",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/publishedLocalAt",
+      "types": [
+        "string"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "fields": {
+        "title": {
+          "absent": 0,
+          "observedNull": false,
+          "present": 1
+        }
+      },
+      "objectCount": 1,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "key": "site",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/site",
+      "types": [
+        "object"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "objectCount": 0,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "key": "site",
+          "kind": "property"
+        },
+        {
+          "key": "title",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/site/title",
+      "types": [
+        "string"
+      ]
+    }
+  ],
+  "observationsComplete": true,
+  "policy": "structural-v1",
+  "propertyNamesObserved": 3,
+  "recordCount": null,
+  "rootMode": "document",
+  "strategy": "inferred-bootstrap"
+}

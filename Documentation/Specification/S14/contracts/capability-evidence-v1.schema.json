@@ -1,0 +1,63 @@
+{
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "swift-content-capability-evidence-v1"
+    },
+    "profile": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "level": {
+      "type": "string",
+      "enum": [
+        "sourceInspected",
+        "built",
+        "runtimeQualified"
+      ]
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "buildRevision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "pinSetDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "checkEvidenceDigest": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "format",
+    "profile",
+    "revision",
+    "level",
+    "target",
+    "buildRevision",
+    "pinSetDigest",
+    "checkEvidenceDigest"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:swift-content:capability-evidence-v1",
+  "description": "Record structure only. Trusted host verifies evidence provenance and exact check/build scope. A JSON claim is not self-authenticating."
+}

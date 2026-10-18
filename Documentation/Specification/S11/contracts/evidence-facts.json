@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "id": "source-facts-v1",
+  "encoding": "S08 SCCV-1 strict closed metadata objects in S09 evidence artifact",
+  "common_required": [
+    "kind",
+    "version",
+    "issuerProfileRevision",
+    "sourceScope",
+    "buildID",
+    "attemptID",
+    "dependencyRevisions"
+  ],
+  "facts": [
+    {
+      "kind": "captureDigest",
+      "required_payload_fields": [
+        "coordinateSpace",
+        "blobID",
+        "byteLength",
+        "captureRevision"
+      ],
+      "limitations": "exact observed bytes; not upstream snapshot",
+      "additional_payload_fields": false
+    },
+    {
+      "kind": "suppliedValue",
+      "required_payload_fields": [
+        "mappingProfile",
+        "valueRevision",
+        "ordinal"
+      ],
+      "limitations": "owned supplied value only",
+      "additional_payload_fields": false
+    },
+    {
+      "kind": "fileEndpoints",
+      "required_payload_fields": [
+        "resolutionProfile",
+        "objectObservation",
+        "before",
+        "after",
+        "changed",
+        "interval"
+      ],
+      "limitations": "metadata observation; matching endpoints not atomicity",
+      "additional_payload_fields": false
+    },
+    {
+      "kind": "directoryMembership",
+      "required_payload_fields": [
+        "selectionRevision",
+        "inventoryRevision",
+        "finalInventoryRevision",
+        "unitCount",
+        "omissionPolicyRevision",
+        "interval"
+      ],
+      "limitations": "visited/selected scope only; not atomic enumeration",
+      "additional_payload_fields": false
+    },
+    {
+      "kind": "networkPeer",
+      "required_payload_fields": [
+        "requestIdentityRevision",
+        "peerAddressRevision",
+        "port",
+        "resolutionPolicyRevision",
+        "authorizationPartition",
+        "interval"
+      ],
+      "limitations": "actual connected socket peer, not physical routing topology",
+      "additional_payload_fields": false
+    },
+    {
+      "kind": "TLSValidation",
+      "required_payload_fields": [
+        "DNSHostnameRevision",
+        "trustPolicyRevision",
+        "implementationRevision",
+        "verification",
+        "negotiatedProtocol"
+      ],
+      "limitations": "service authentication observation, not content truth/freshness",
+      "additional_payload_fields": false
+    },
+    {
+      "kind": "HTTPMessage",
+      "required_payload_fields": [
+        "requestIdentityRevision",
+        "status",
+        "framing",
+        "coding",
+        "byteCounts",
+        "messageEndObserved",
+        "interval"
+      ],
+      "limitations": "one approved message only",
+      "additional_payload_fields": false
+    },
+    {
+      "kind": "HTTPValidator",
+      "required_payload_fields": [
+        "requestIdentityRevision",
+        "etag",
+        "weak",
+        "responseScope"
+      ],
+      "limitations": "server validator, not local body hash",
+      "additional_payload_fields": false
+    },
+    {
+      "kind": "HTTPRevalidation",
+      "required_payload_fields": [
+        "currentRequestRevision",
+        "priorCaptureRevision",
+        "validatorRevision",
+        "partitionRevision",
+        "notModifiedAssertion"
+      ],
+      "limitations": "retained capture + current assertion; weakness retained",
+      "additional_payload_fields": false
+    },
+    {
+      "kind": "pagination",
+      "required_payload_fields": [
+        "pagePolicyRevision",
+        "orderedUnitsRevision",
+        "terminalReason",
+        "pageCount",
+        "coverageScope"
+      ],
+      "limitations": "server next-link protocol; no common dataset snapshot",
+      "additional_payload_fields": false
+    },
+    {
+      "kind": "serviceVersionAssertion",
+      "required_payload_fields": [
+        "serviceContractRevision",
+        "scope",
+        "tokenRevision",
+        "orderedUnits"
+      ],
+      "limitations": "only semantics of separately qualified host service contract",
+      "additional_payload_fields": false
+    },
+    {
+      "kind": "SQLiteReadSnapshot",
+      "required_payload_fields": [
+        "accessProfile",
+        "databaseInstanceObservation",
+        "transactionObservationID",
+        "establishedBeforeQuery",
+        "transactionEnded",
+        "queryRevision",
+        "mappingRevision",
+        "orderingRevision",
+        "interval"
+      ],
+      "limitations": "database-local transaction only",
+      "additional_payload_fields": false
+    },
+    {
+      "kind": "namespaceLease",
+      "required_payload_fields": [
+        "issuerRevision",
+        "scopeRevision",
+        "leaseObservationID",
+        "heldThroughClose"
+      ],
+      "limitations": "trusted host guarantee, not portable kernel proof",
+      "additional_payload_fields": false
+    },
+    {
+      "kind": "sourceSet",
+      "required_payload_fields": [
+        "parentAttempt",
+        "inventoryRevision",
+        "orderedChildEnvelopeRevisions",
+        "aggregateCounts",
+        "terminalReason"
+      ],
+      "limitations": "all required children and parent terminal checks",
+      "additional_payload_fields": false
+    }
+  ],
+  "large_fields": "unit inventories/member lists/byte payloads are separately bounded referenced artifacts",
+  "typed_fields": "IDs/revisions use registered S08/S09 encodings; times are explicit observation facts; counters use U64; public redacted views omit secret/native locator fields"
+}

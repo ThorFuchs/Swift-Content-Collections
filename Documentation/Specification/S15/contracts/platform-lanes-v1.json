@@ -1,0 +1,213 @@
+{
+  "profile": "scc-platform-lanes-v1",
+  "lanes": [
+    {
+      "id": "MAC_ARM64",
+      "target": "arm64-apple-macosx27.0",
+      "scope": "native full root candidate",
+      "requiredFamilies": [
+        "build",
+        "externalCore",
+        "externalReader",
+        "atlas",
+        "codecs",
+        "nativeFaults",
+        "media",
+        "CLI",
+        "budgetsPrivacy",
+        "benchmarks"
+      ],
+      "excludedOrBlocked": [
+        "S04 and rich host remain required blocked gates"
+      ],
+      "status": "notRun",
+      "toolchain": "Swift 6.4 language mode 6; actual compiler/SDK/sysroot identifiers required",
+      "runtimeEvidenceRequired": true,
+      "nativeExecutionRequired": true,
+      "fullPromotionBlockedBy": [
+        "actual JSONTransform/S04 and all unexecuted required checks"
+      ]
+    },
+    {
+      "id": "LINUX_X64",
+      "target": "x86_64-unknown-linux-gnu",
+      "scope": "native glibc local-filesystem full root candidate",
+      "requiredFamilies": [
+        "build",
+        "externalCore",
+        "externalReader",
+        "atlas",
+        "codecs",
+        "nativeFaults",
+        "media",
+        "CLI",
+        "budgetsPrivacy",
+        "benchmarks"
+      ],
+      "excludedOrBlocked": [
+        "musl/network-filesystem unqualified"
+      ],
+      "status": "notRun",
+      "toolchain": "Swift 6.4 language mode 6; actual compiler/SDK/sysroot identifiers required",
+      "runtimeEvidenceRequired": true,
+      "nativeExecutionRequired": true,
+      "fullPromotionBlockedBy": [
+        "actual JSONTransform/S04 and all unexecuted required checks"
+      ]
+    },
+    {
+      "id": "LINUX_ARM64",
+      "target": "aarch64-unknown-linux-gnu",
+      "scope": "native glibc local-filesystem full root candidate",
+      "requiredFamilies": [
+        "build",
+        "externalCore",
+        "externalReader",
+        "atlas",
+        "codecs",
+        "nativeFaults",
+        "media",
+        "CLI",
+        "budgetsPrivacy",
+        "benchmarks"
+      ],
+      "excludedOrBlocked": [
+        "emulation not native/performance evidence"
+      ],
+      "status": "notRun",
+      "toolchain": "Swift 6.4 language mode 6; actual compiler/SDK/sysroot identifiers required",
+      "runtimeEvidenceRequired": true,
+      "nativeExecutionRequired": true,
+      "fullPromotionBlockedBy": [
+        "actual JSONTransform/S04 and all unexecuted required checks"
+      ]
+    },
+    {
+      "id": "IOS_DEVICE",
+      "target": "arm64-apple-ios27.0",
+      "scope": "Core Schema Storage selected portable interfaces",
+      "requiredFamilies": [
+        "build",
+        "externalCore",
+        "portableBehavior"
+      ],
+      "excludedOrBlocked": [
+        "native store/confinement/HTTP/media/Compiler/CLI profile claims"
+      ],
+      "status": "notRun",
+      "toolchain": "Swift 6.4 language mode 6; actual compiler/SDK/sysroot identifiers required",
+      "runtimeEvidenceRequired": true,
+      "nativeExecutionRequired": false,
+      "fullPromotionBlockedBy": [
+        "actual compiler/SDK/runner and required scoped checks not yet executed"
+      ]
+    },
+    {
+      "id": "IOS_SIM",
+      "target": "arm64-apple-ios27.0-simulator",
+      "scope": "Core Schema Storage selected portable interfaces",
+      "requiredFamilies": [
+        "build",
+        "externalCore",
+        "portableBehavior"
+      ],
+      "excludedOrBlocked": [
+        "physical device store/protection behavior"
+      ],
+      "status": "notRun",
+      "toolchain": "Swift 6.4 language mode 6; actual compiler/SDK/sysroot identifiers required",
+      "runtimeEvidenceRequired": true,
+      "nativeExecutionRequired": false,
+      "fullPromotionBlockedBy": [
+        "actual compiler/SDK/runner and required scoped checks not yet executed"
+      ]
+    },
+    {
+      "id": "WASI_CORE",
+      "target": "wasm32-unknown-wasi",
+      "scope": "Core-only external consumer",
+      "requiredFamilies": [
+        "build",
+        "externalCore",
+        "portableBehavior"
+      ],
+      "excludedOrBlocked": [
+        "full Storage/Crypto/native filesystem/network/SQLite/media/Compiler/CLI/Liquid",
+        "browser JavaScript host",
+        "64-bit Int numeric adapter assumption"
+      ],
+      "status": "notRun",
+      "toolchain": "Swift 6.4 language mode 6; actual compiler/SDK/sysroot identifiers required",
+      "runtimeEvidenceRequired": true,
+      "nativeExecutionRequired": false,
+      "fullPromotionBlockedBy": [
+        "actual compiler/SDK/runner and required scoped checks not yet executed"
+      ]
+    },
+    {
+      "id": "MAC_INTEL_DISCOVERY",
+      "target": "x86_64 Apple target only if actual SDK supports it",
+      "scope": "discovery only",
+      "requiredFamilies": [
+        "build"
+      ],
+      "excludedOrBlocked": [
+        "support claim until exact compatible SDK/OS/runner is established"
+      ],
+      "status": "notRun",
+      "toolchain": "Swift 6.4 language mode 6; actual compiler/SDK/sysroot identifiers required",
+      "runtimeEvidenceRequired": false,
+      "nativeExecutionRequired": false,
+      "fullPromotionBlockedBy": [
+        "actual compiler/SDK/runner and required scoped checks not yet executed"
+      ]
+    },
+    {
+      "id": "LIQUID_SEPARATE",
+      "target": "qualified 64-bit native adapter target",
+      "scope": "separate ContentCollectionsLiquid consumer",
+      "requiredFamilies": [
+        "externalLiquid",
+        "budgetsPrivacy"
+      ],
+      "excludedOrBlocked": [
+        "required rich system API absent; no ordinary object substitute"
+      ],
+      "status": "blocked",
+      "toolchain": "Swift 6.4 language mode 6; actual compiler/SDK/sysroot identifiers required",
+      "runtimeEvidenceRequired": true,
+      "nativeExecutionRequired": false,
+      "fullPromotionBlockedBy": [
+        "actual public Liquid system surface and coordinated exact pin host integration"
+      ]
+    },
+    {
+      "id": "VAPOR_SEPARATE",
+      "target": "actual native host target",
+      "scope": "separate coordinated host consumer",
+      "requiredFamilies": [
+        "externalVapor",
+        "budgetsPrivacy",
+        "resourceDelivery"
+      ],
+      "excludedOrBlocked": [
+        "incompatible prior exact Liquid pin until coordinated migration"
+      ],
+      "status": "blocked",
+      "toolchain": "Swift 6.4 language mode 6; actual compiler/SDK/sysroot identifiers required",
+      "runtimeEvidenceRequired": true,
+      "nativeExecutionRequired": false,
+      "fullPromotionBlockedBy": [
+        "actual public Liquid system surface and coordinated exact pin host integration"
+      ]
+    }
+  ],
+  "statusValues": [
+    "passed",
+    "failed",
+    "blocked",
+    "notRun",
+    "notApplicable"
+  ],
+  "qualificationClaim": "intersection of actual tested operation/profile/build/target/OS/filesystem scopes only"
+}

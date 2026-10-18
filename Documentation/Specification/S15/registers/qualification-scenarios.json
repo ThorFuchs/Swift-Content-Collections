@@ -1,0 +1,533 @@
+{
+  "schema_version": 1,
+  "scenarios": [
+    {
+      "id": "S15-Q001",
+      "requirement": "S15-R001",
+      "goal": "Keep inherited obligations and evidence levels distinct",
+      "fixtures": [
+        "S15-C001",
+        "S15-C002"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q002",
+      "requirement": "S15-R002",
+      "goal": "Require actual external public consumers",
+      "fixtures": [
+        "S15-C003",
+        "S15-C004"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q003",
+      "requirement": "S15-R003",
+      "goal": "Bind checks to exact build and target tuples",
+      "fixtures": [
+        "S15-C005",
+        "S15-C006"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q004",
+      "requirement": "S15-R004",
+      "goal": "Preserve source-to-seal global state assertions",
+      "fixtures": [
+        "S15-C007",
+        "S15-C008"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q005",
+      "requirement": "S15-R005",
+      "goal": "Map every required inherited check or explicit blocker",
+      "fixtures": [
+        "S15-C009",
+        "S15-C010"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q006",
+      "requirement": "S15-R006",
+      "goal": "Keep static validation separate from runtime and authenticity",
+      "fixtures": [
+        "S15-C011",
+        "S15-C012"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q007",
+      "requirement": "S15-R007",
+      "goal": "Freeze exact candidate identities without fabricating locks",
+      "fixtures": [
+        "S15-C013",
+        "S15-C014"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q008",
+      "requirement": "S15-R008",
+      "goal": "Reconcile declared transitive constraints",
+      "fixtures": [
+        "S15-C015",
+        "S15-C016"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q009",
+      "requirement": "S15-R009",
+      "goal": "Exclude hidden dependency overrides and moving downloads",
+      "fixtures": [
+        "S15-C017",
+        "S15-C018"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q010",
+      "requirement": "S15-R010",
+      "goal": "Keep unavailable public products and host pin conflicts blocked",
+      "fixtures": [
+        "S15-C019",
+        "S15-C020"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q011",
+      "requirement": "S15-R011",
+      "goal": "Preserve public ownership with explicit private media graph delta",
+      "fixtures": [
+        "S15-C021",
+        "S15-C022"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q012",
+      "requirement": "S15-R012",
+      "goal": "Generate and verify full native source/config/license closure",
+      "fixtures": [
+        "S15-C023",
+        "S15-C024"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q013",
+      "requirement": "S15-R013",
+      "goal": "Qualify exact native architecture and OS profiles",
+      "fixtures": [
+        "S15-C025",
+        "S15-C026"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q014",
+      "requirement": "S15-R014",
+      "goal": "Keep Apple floors and SDK scope explicit",
+      "fixtures": [
+        "S15-C027",
+        "S15-C028"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q015",
+      "requirement": "S15-R015",
+      "goal": "Keep WASI and 32-bit addressability truthful",
+      "fixtures": [
+        "S15-C029",
+        "S15-C030"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q016",
+      "requirement": "S15-R016",
+      "goal": "Require native host/kernel/filesystem records",
+      "fixtures": [
+        "S15-C031",
+        "S15-C032"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q017",
+      "requirement": "S15-R017",
+      "goal": "Treat skipped/empty/unrun required lanes as blockers",
+      "fixtures": [
+        "S15-C033",
+        "S15-C034"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q018",
+      "requirement": "S15-R018",
+      "goal": "Keep separate integrations out of root support claims",
+      "fixtures": [
+        "S15-C035",
+        "S15-C036"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q019",
+      "requirement": "S15-R019",
+      "goal": "Bind all native symbols/configuration privately",
+      "fixtures": [
+        "S15-C037",
+        "S15-C038"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q020",
+      "requirement": "S15-R020",
+      "goal": "Preserve YAML and TOML per-profile native semantics",
+      "fixtures": [
+        "S15-C039",
+        "S15-C040"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q021",
+      "requirement": "S15-R021",
+      "goal": "Preserve Expat/Markdown/HTML native acceptance boundaries",
+      "fixtures": [
+        "S15-C041",
+        "S15-C042"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q022",
+      "requirement": "S15-R022",
+      "goal": "Generate SQLite from exact Git/Fossil source identity",
+      "fixtures": [
+        "S15-C043",
+        "S15-C044"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q023",
+      "requirement": "S15-R023",
+      "goal": "Share one required SQLite build across Source and Store",
+      "fixtures": [
+        "S15-C045",
+        "S15-C046"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q024",
+      "requirement": "S15-R024",
+      "goal": "Keep native allocation/thread and sanitizer evidence scoped",
+      "fixtures": [
+        "S15-C047",
+        "S15-C048"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q025",
+      "requirement": "S15-R025",
+      "goal": "Qualify actual bytes under static image profile",
+      "fixtures": [
+        "S15-C049",
+        "S15-C050"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q026",
+      "requirement": "S15-R026",
+      "goal": "Enforce complete frame/container/end validation",
+      "fixtures": [
+        "S15-C051",
+        "S15-C052"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q027",
+      "requirement": "S15-R027",
+      "goal": "Bound dimensions output metadata and native ownership",
+      "fixtures": [
+        "S15-C053",
+        "S15-C054"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q028",
+      "requirement": "S15-R028",
+      "goal": "Freeze actual codec/dependency source and runtime settings",
+      "fixtures": [
+        "S15-C055",
+        "S15-C056"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q029",
+      "requirement": "S15-R029",
+      "goal": "Bind receipts to actual resource/profile and publication order",
+      "fixtures": [
+        "S15-C057",
+        "S15-C058"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q030",
+      "requirement": "S15-R030",
+      "goal": "Preserve cancellation and unsupported-native paths",
+      "fixtures": [
+        "S15-C059",
+        "S15-C060"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q031",
+      "requirement": "S15-R031",
+      "goal": "Rendezvous at reached owned fault checkpoints",
+      "fixtures": [
+        "S15-C061",
+        "S15-C062"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q032",
+      "requirement": "S15-R032",
+      "goal": "Exercise real ancestor escrow/lease and first-cause races",
+      "fixtures": [
+        "S15-C063",
+        "S15-C064"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q033",
+      "requirement": "S15-R033",
+      "goal": "Exercise real blocked workers and late output revocation",
+      "fixtures": [
+        "S15-C065",
+        "S15-C066"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q034",
+      "requirement": "S15-R034",
+      "goal": "Exercise real SQLite CAS journal recovery and GC",
+      "fixtures": [
+        "S15-C067",
+        "S15-C068"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q035",
+      "requirement": "S15-R035",
+      "goal": "Exercise native source/HTTP and output boundaries",
+      "fixtures": [
+        "S15-C069",
+        "S15-C070"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q036",
+      "requirement": "S15-R036",
+      "goal": "Exercise bounded privacy and failed logging paths",
+      "fixtures": [
+        "S15-C071",
+        "S15-C072"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q037",
+      "requirement": "S15-R037",
+      "goal": "Gate measurements on exact correctness witnesses",
+      "fixtures": [
+        "S15-C073",
+        "S15-C074"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q038",
+      "requirement": "S15-R038",
+      "goal": "Freeze deterministic generated inputs and timing boundaries",
+      "fixtures": [
+        "S15-C075",
+        "S15-C076"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q039",
+      "requirement": "S15-R039",
+      "goal": "Separate cold warm end-to-end and helper measurements",
+      "fixtures": [
+        "S15-C077",
+        "S15-C078"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q040",
+      "requirement": "S15-R040",
+      "goal": "Retain finite repeated native observations and failures",
+      "fixtures": [
+        "S15-C079",
+        "S15-C080"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q041",
+      "requirement": "S15-R041",
+      "goal": "Distinguish logical counts RSS and byte layers",
+      "fixtures": [
+        "S15-C081",
+        "S15-C082"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q042",
+      "requirement": "S15-R042",
+      "goal": "Keep baseline and future regression policy evidence-backed",
+      "fixtures": [
+        "S15-C083",
+        "S15-C084"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q043",
+      "requirement": "S15-R043",
+      "goal": "Materialize real commands and scripts in S16",
+      "fixtures": [
+        "S15-C085",
+        "S15-C086"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q044",
+      "requirement": "S15-R044",
+      "goal": "Validate check records semantically as well as structurally",
+      "fixtures": [
+        "S15-C087",
+        "S15-C088"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q045",
+      "requirement": "S15-R045",
+      "goal": "Require safe exact bundle-relative evidence references",
+      "fixtures": [
+        "S15-C089",
+        "S15-C090"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q046",
+      "requirement": "S15-R046",
+      "goal": "Invalidate affected capability evidence on build/pin change",
+      "fixtures": [
+        "S15-C091",
+        "S15-C092"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q047",
+      "requirement": "S15-R047",
+      "goal": "Return actual implemented and blocked scope with original evidence",
+      "fixtures": [
+        "S15-C093",
+        "S15-C094"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    },
+    {
+      "id": "S15-Q048",
+      "requirement": "S15-R048",
+      "goal": "Carry READY gates and full scaffold boundary honestly",
+      "fixtures": [
+        "S15-C095",
+        "S15-C096"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual designated resolver/public Swift consumer/native fault/runtime or benchmark evidence at exact claimed tuple; static schema/hash checks alone insufficient"
+    }
+  ]
+}

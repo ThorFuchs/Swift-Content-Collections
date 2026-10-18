@@ -1,0 +1,64 @@
+{
+  "profile": "scc-cancellation-v1",
+  "states": [
+    "admitted",
+    "running",
+    "stopping",
+    "cleaning",
+    "quiescent",
+    "quarantined"
+  ],
+  "transitions": [
+    [
+      "admitted",
+      "running"
+    ],
+    [
+      "admitted",
+      "stopping"
+    ],
+    [
+      "running",
+      "stopping"
+    ],
+    [
+      "running",
+      "cleaning"
+    ],
+    [
+      "stopping",
+      "cleaning"
+    ],
+    [
+      "cleaning",
+      "quiescent"
+    ],
+    [
+      "cleaning",
+      "quarantined"
+    ],
+    [
+      "quarantined",
+      "quiescent"
+    ]
+  ],
+  "issueStates": [
+    "admitted",
+    "running"
+  ],
+  "quantumWorkUnits": 1024,
+  "cleanupMilliseconds": 2000,
+  "quarantinedRetains": [
+    "workerSlot",
+    "inputDescriptors",
+    "ownedInputs",
+    "buffers",
+    "budgetLeases",
+    "serviceOwner"
+  ],
+  "lateCompletion": "cleanup/release only; no result publication after revocation",
+  "criticalPoints": {
+    "activation": "S09 exact CAS/request journal transaction; resolve unknown by same request",
+    "file": "qualified atomic no-replace publication; visibility and durability distinct"
+  }
+}

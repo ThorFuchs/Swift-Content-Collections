@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "requirements": [
+    {
+      "id": "S12-R001",
+      "requirement": "Capture one generation atomically and never fall back on active change",
+      "document": "specification/S12-NATIVE-AND-EXPOSURE.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R002",
+      "requirement": "Prepare complete resident products; no renderer-initiated store/source work",
+      "document": "specification/S12-NATIVE-AND-EXPOSURE.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R003",
+      "requirement": "Retain prepared handles and leases after parent scope close",
+      "document": "specification/S12-NATIVE-AND-EXPOSURE.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R004",
+      "requirement": "Admit exact unique root binding names and concrete selectors",
+      "document": "specification/S12-NATIVE-AND-EXPOSURE.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R005",
+      "requirement": "Keep missing, null and empty values distinct",
+      "document": "specification/S12-NATIVE-AND-EXPOSURE.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R006",
+      "requirement": "Distinguish complete records/views from explicit finite pages",
+      "document": "specification/S12-NATIVE-AND-EXPOSURE.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R007",
+      "requirement": "Preserve canonical values and original view owners/ordinals",
+      "document": "specification/S12-NATIVE-AND-EXPOSURE.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R008",
+      "requirement": "Allowlist descriptor fields without leaking schema/source/private metadata",
+      "document": "specification/S12-NATIVE-AND-EXPOSURE.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R009",
+      "requirement": "Prepare only explicit qualified representation selections with immutable availability",
+      "document": "specification/S12-NATIVE-AND-EXPOSURE.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R010",
+      "requirement": "Account one finite outer exposure ledger including aliases and failed work",
+      "document": "specification/S12-NATIVE-AND-EXPOSURE.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R011",
+      "requirement": "Reject cancellation/late failures without returning partial accepted exposure",
+      "document": "specification/S12-NATIVE-AND-EXPOSURE.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R012",
+      "requirement": "Map actual public LiquidValue cases directly with ordered scalar-exact object entries",
+      "document": "specification/S12-LIQUID-PROJECTION.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R013",
+      "requirement": "Use public exact integer/double conversion and reject unsupported default numbers",
+      "document": "specification/S12-LIQUID-PROJECTION.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R014",
+      "requirement": "Declare uniform all-number decimal text and finite-rounded policies explicitly",
+      "document": "specification/S12-LIQUID-PROJECTION.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R015",
+      "requirement": "Do not confuse boundary fidelity with downstream Liquid arithmetic semantics",
+      "document": "specification/S12-LIQUID-PROJECTION.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R016",
+      "requirement": "Use separate ordinary and required closed-system profiles with no automatic fallback",
+      "document": "specification/S12-LIQUID-PROJECTION.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R017",
+      "requirement": "Conserve latest optional public JSON structural ownership and local ordinal limits",
+      "document": "specification/S12-LIQUID-PROJECTION.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R018",
+      "requirement": "Require real upstream closed constructors/environment and extended namespace APIs",
+      "document": "specification/S12-SYSTEM-CONTRACT-HANDOFF.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R019",
+      "requirement": "Preserve ordinary keys and standard syntax rejection of dot-dollar",
+      "document": "specification/S12-SYSTEM-CONTRACT-HANDOFF.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R020",
+      "requirement": "Qualify primary behavior and decoration preservation/loss through actual operations",
+      "document": "specification/S12-SYSTEM-CONTRACT-HANDOFF.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R021",
+      "requirement": "Throw on unavailable system products; never lazy-convert or recover empty success",
+      "document": "specification/S12-SYSTEM-CONTRACT-HANDOFF.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R022",
+      "requirement": "Require finite system admission and property-work accounting",
+      "document": "specification/S12-SYSTEM-CONTRACT-HANDOFF.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R023",
+      "requirement": "Bind trusted template review to exact immutable root and partial sources",
+      "document": "specification/S12-RENDER-BOUNDARY.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R024",
+      "requirement": "Use actual public inspector as dependency evidence, never exposure/context proof",
+      "document": "specification/S12-RENDER-BOUNDARY.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R025",
+      "requirement": "Reject dynamic/missing/cyclic partials and custom host callbacks in initial profile",
+      "document": "specification/S12-RENDER-BOUNDARY.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R026",
+      "requirement": "Restrict current partial inventory and qualify actual suffix resolution",
+      "document": "specification/S12-RENDER-BOUNDARY.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R027",
+      "requirement": "Emit qualified HTML text and fragments exactly once at compatible reviewed sites",
+      "document": "specification/S12-RENDER-BOUNDARY.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R028",
+      "requirement": "Reject unsupported output contexts and untrusted rich-template mode",
+      "document": "specification/S12-RENDER-BOUNDARY.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R029",
+      "requirement": "Use deterministic time, strict filters and throwing bounded buffered render",
+      "document": "specification/S12-RENDER-BOUNDARY.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R030",
+      "requirement": "Key response caches on all content/template/renderer/policy dependencies",
+      "document": "specification/S12-RENDER-BOUNDARY.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R031",
+      "requirement": "Map explicit accepted resources to generation-qualified immutable delivery descriptors",
+      "document": "specification/S12-RESOURCES-AND-HOSTS.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R032",
+      "requirement": "Plan resource publication dependencies before fragment qualification and sealing",
+      "document": "specification/S12-RESOURCES-AND-HOSTS.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R033",
+      "requirement": "Require actual-byte media qualification before inline image publication",
+      "document": "specification/S12-RESOURCES-AND-HOSTS.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R034",
+      "requirement": "Authorize routes and fully verify buffered GET/HEAD bytes before success headers",
+      "document": "specification/S12-RESOURCES-AND-HOSTS.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R035",
+      "requirement": "Protect publications for future resource requests and retain in-flight leases",
+      "document": "specification/S12-RESOURCES-AND-HOSTS.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R036",
+      "requirement": "Keep unsupported streaming/range/conditional features distinct and fail retired routes",
+      "document": "specification/S12-RESOURCES-AND-HOSTS.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R037",
+      "requirement": "Ground Vapor composition in actual accessible public source before compiled claims",
+      "document": "specification/S12-RESOURCES-AND-HOSTS.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R038",
+      "requirement": "Retain root graph and separate Liquid adapter distribution/import boundaries",
+      "document": "specification/S12-APIS-AND-PACKAGES.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R039",
+      "requirement": "Restrict accepted handle constructors and keep request policies bounded",
+      "document": "specification/S12-APIS-AND-PACKAGES.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R040",
+      "requirement": "Reconcile one qualified current sibling pin without laundering historical evidence",
+      "document": "specification/S12-APIS-AND-PACKAGES.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R041",
+      "requirement": "Preserve typed cancellation/integrity/generation and projection failure causes",
+      "document": "specification/S12-APIS-AND-PACKAGES.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    },
+    {
+      "id": "S12-R042",
+      "requirement": "Keep pending JSONTransform/host/scaffold gates visible and readiness false",
+      "document": "specification/S12-APIS-AND-PACKAGES.md",
+      "status": "specified_implementation_or_sibling_qualification_pending"
+    }
+  ]
+}

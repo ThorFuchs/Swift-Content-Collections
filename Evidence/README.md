@@ -1,0 +1,1 @@
+Local execution goes under runs/ (ignored by git). Keep immutable historical evidence in Documentation/Specification. Bootstrap observations are not S15 runtime qualification records. Build a bounded authorized return bundle according to RETURN-CONTRACT.md.

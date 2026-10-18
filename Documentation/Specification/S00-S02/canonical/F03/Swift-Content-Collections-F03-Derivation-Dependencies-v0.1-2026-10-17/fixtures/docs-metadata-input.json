@@ -1,0 +1,10 @@
+{
+  "metadata": [
+    {"path":"docs/.meta.yml","value":{"language":"en","layout":"docs","tags":["general"]}},
+    {"path":"docs/guide/.meta.yml","value":{"layout":"guide","audience":"developer"}}
+  ],
+  "pages": [
+    {"path":"docs/guide/start.md","frontMatter":{"title":"Start","layout":"special"},"body":"# Start\n"},
+    {"path":"docs/reference/intro.md","frontMatter":{"title":"Reference"},"body":"# Reference\n"}
+  ]
+}

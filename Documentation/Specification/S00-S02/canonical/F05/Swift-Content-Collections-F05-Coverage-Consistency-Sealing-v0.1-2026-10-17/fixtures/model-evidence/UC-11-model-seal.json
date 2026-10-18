@@ -1,0 +1,38 @@
+{
+  "case": "UC-11",
+  "generationModelID": "38d26aa6bbbe7567879b20447303da1add715abbc271cf2709da8763f863f283",
+  "modelManifest": {
+    "branchIDs": [
+      "remoteProducts"
+    ],
+    "build": "UC-11",
+    "fingerprint": "plan-v1",
+    "plan": "UC-11-illustrative",
+    "policy": "GenerationPolicy(require_coordinated_snapshot=False, coordinator_witness=None, coordinator_witness_verified=False, require_all_target_assets=True, allow_weak_bootstrap=True, require_freshness_attestation=False)",
+    "provenanceProof": "3d8f6593c45ae4ce2cc93a4ec62d33520dfd680d56ef2e8ccaf56caf8252ac7f",
+    "qualificationProof": "85a9f800080e70f45458788166b31a1a634ba180f17d6384a222c770543b82ed",
+    "schemaMap": {
+      "remoteProducts": "83bf9cd910211cb349db09bb70156652c568516aa1df201b0c5b793cc9f127d0"
+    },
+    "schemaOrigins": {
+      "remoteProducts": "bootstrap"
+    },
+    "sourceIDs": [
+      "example-source"
+    ],
+    "sourceScopes": {
+      "example-source": {
+        "coverage": "selected",
+        "revisionEvidenceFingerprint": null,
+        "selectionFingerprint": "404fe28ebd1b96d09d0b37f78806c8b82bcb1604c4423c7722a1b52d90e9b5ea",
+        "verifiedUnits": 1
+      }
+    },
+    "targetRoots": {
+      "remoteProducts": "541f9fd46063a9fab1f5a7d51f0741c75df4679b322edc1ffa0eef92bf2f18bc"
+    },
+    "version": 1
+  },
+  "targetFixture": "fixtures/e2e/UC-11-target.json",
+  "warning": "SYNTHETIC SOURCE RECEIPT and MODEL seal; not evidence of real source acquisition or Swift implementation"
+}

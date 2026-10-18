@@ -1,0 +1,10 @@
+[
+  {
+    "logicalRelativePath": "posts/a/intro.md",
+    "fileStem": "intro"
+  },
+  {
+    "logicalRelativePath": "posts/b/intro.md",
+    "fileStem": "intro"
+  }
+]

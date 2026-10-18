@@ -1,0 +1,1 @@
+Use only actual public schema authority/inference/descriptor APIs, bounded public JSONSchema report/annotation integration and positive/negative behavior. No package-only sibling meter. Stage/run with Scripts/run_external.py after actual implementation. This consumer has not compiled or executed in S16.

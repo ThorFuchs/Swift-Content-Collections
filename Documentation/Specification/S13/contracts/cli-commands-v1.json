@@ -1,0 +1,178 @@
+{
+  "profile": "cli-commands-v1",
+  "executable": "swift-content",
+  "commandOptions": [
+    {
+      "command": "capabilities",
+      "requiredOptions": [],
+      "optionalOptions": [
+        "output"
+      ],
+      "storeEffect": "none",
+      "output": "one capability inventory JSON"
+    },
+    {
+      "command": "plan check",
+      "requiredOptions": [
+        "plan"
+      ],
+      "optionalOptions": [
+        "output"
+      ],
+      "storeEffect": "none",
+      "output": "structurallyValidUnadmitted result, planRevision null"
+    },
+    {
+      "command": "plan admit",
+      "requiredOptions": [
+        "plan",
+        "registry",
+        "authority"
+      ],
+      "optionalOptions": [
+        "output"
+      ],
+      "storeEffect": "none",
+      "output": "admitted result with revision and optional privately authorized preimage"
+    },
+    {
+      "command": "store init",
+      "requiredOptions": [
+        "authority"
+      ],
+      "optionalOptions": [
+        "output"
+      ],
+      "storeEffect": "exclusive new store",
+      "output": "store identity/profile result"
+    },
+    {
+      "command": "prepare",
+      "requiredOptions": [
+        "plan",
+        "registry",
+        "authority",
+        "operation-file"
+      ],
+      "optionalOptions": [
+        "output"
+      ],
+      "storeEffect": "inactive candidate/seal only",
+      "output": "sealedInactive result"
+    },
+    {
+      "command": "validate",
+      "requiredOptions": [
+        "plan",
+        "registry",
+        "authority"
+      ],
+      "optionalOptions": [
+        "output"
+      ],
+      "storeEffect": "temporary unsealed candidate only",
+      "output": "validationCompletedWithoutSeal result"
+    },
+    {
+      "command": "activate",
+      "requiredOptions": [
+        "authority",
+        "registry",
+        "request"
+      ],
+      "optionalOptions": [
+        "output"
+      ],
+      "storeEffect": "S09 full CAS/idempotency transition",
+      "output": "actual activation disposition"
+    },
+    {
+      "command": "activation status",
+      "requiredOptions": [
+        "authority",
+        "request-id"
+      ],
+      "optionalOptions": [
+        "output"
+      ],
+      "storeEffect": "read status",
+      "output": "actual request disposition"
+    },
+    {
+      "command": "inspect",
+      "requiredOptions": [
+        "authority",
+        "selection"
+      ],
+      "optionalOptions": [
+        "output"
+      ],
+      "storeEffect": "none",
+      "output": "bounded redacted selected metadata or active token"
+    },
+    {
+      "command": "verify",
+      "requiredOptions": [
+        "authority",
+        "selection"
+      ],
+      "optionalOptions": [
+        "output"
+      ],
+      "storeEffect": "none",
+      "output": "scoped or complete internal closure result"
+    },
+    {
+      "command": "export",
+      "requiredOptions": [
+        "authority",
+        "request"
+      ],
+      "optionalOptions": [
+        "output"
+      ],
+      "storeEffect": "none",
+      "output": "only selected raw export bytes"
+    }
+  ],
+  "parser": "finite exact grammar; reject unknown/duplicate/abbreviated options, extra operands, invalid UTF8 and limit excess",
+  "optionValues": "one following argv element, even if begins hyphen; no argv --option=value form in V1",
+  "paths": "explicit absolute, bounded captured control snapshots; no implicit cwd/home expansion",
+  "outputDefault": "stdout",
+  "fileOutput": "new destination only, explicit host write authorization, atomic no-replace",
+  "operationFile": "prepare only; exclusive private bounded identity record synced before mutation/source open",
+  "unsupported": [
+    "prepare --activate",
+    "force overwrite",
+    "automatic schema widening",
+    "implicit plugin or source discovery",
+    "render/site/server commands"
+  ],
+  "signals": {
+    "SIGINT": 130,
+    "SIGTERM": 143,
+    "uncertainCommitOverride": 8
+  },
+  "selectionOption": "absolute control-file path: inspect-request-v1 or verify-request-v1 according to command",
+  "storeAccessRoles": {
+    "read": [
+      "plan admit",
+      "validate",
+      "activation status",
+      "inspect",
+      "verify",
+      "export"
+    ],
+    "prepare": [
+      "prepare"
+    ],
+    "activate": [
+      "activate",
+      "activation status"
+    ],
+    "initialize": [
+      "store init"
+    ]
+  },
+  "scopeAdmission": "plan/request scope must be in explicit authority.store.scopes; roles are not an ordered privilege ladder"
+}

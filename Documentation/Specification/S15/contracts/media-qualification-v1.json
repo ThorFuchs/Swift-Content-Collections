@@ -1,0 +1,58 @@
+{
+  "profile": "scc-static-images-v1",
+  "privateTarget": "CContentMedia",
+  "owner": "ContentCollectionsCompiler",
+  "media": [
+    {
+      "type": "image/png",
+      "backends": [
+        "pnggroup/libpng",
+        "madler/zlib"
+      ]
+    },
+    {
+      "type": "image/jpeg",
+      "backends": [
+        "libjpeg-turbo/libjpeg-turbo"
+      ]
+    },
+    {
+      "type": "image/gif",
+      "backends": [
+        "google/wuffs"
+      ]
+    },
+    {
+      "type": "image/webp",
+      "backends": [
+        "webmproject/libwebp"
+      ]
+    },
+    {
+      "type": "image/avif",
+      "backends": [
+        "AOMediaCodec/libavif",
+        "videolan/dav1d"
+      ]
+    }
+  ],
+  "caps": {
+    "inputBytes": 8388608,
+    "width": 4096,
+    "height": 4096,
+    "pixels": 4194304,
+    "frames": 1,
+    "decodedRGBAEquivalentBytes": 16777216,
+    "metadataBytes": 1048576,
+    "conservativeNativeLiveBytes": 67108864,
+    "framingObservations": 65536,
+    "outerWorkAllowance": 20000000
+  },
+  "animation": "reject; all required frames/container endings observed,never first-frame truncation",
+  "io": "owned immutable memory only",
+  "output": "same admitted resource bytes,not a re-encoded/sanitized copy",
+  "qualified": false,
+  "failure": "unsupported native allocation/dependency route is capability failure; malformed data remains data rejection,limits/cancel propagate terminally",
+  "formatSelection": "admitted requested media enum; invoke only selected decoder, no fallback after parse failure",
+  "fullOuterDebitOnSuccessOrFailure": true
+}

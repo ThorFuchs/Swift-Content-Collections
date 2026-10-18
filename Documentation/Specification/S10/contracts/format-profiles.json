@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "id": "json-document-v1",
+      "owner": "ContentCollectionsFormats",
+      "backend": "Swift-JSON",
+      "driving": "pull",
+      "projection": "one exact JSON root",
+      "locator": "root/path",
+      "status": "specified_not_runtime_qualified",
+      "limit_groups": [
+        "all",
+        "json"
+      ]
+    },
+    {
+      "id": "json-array-v1",
+      "owner": "ContentCollectionsFormats",
+      "backend": "Swift-JSON",
+      "driving": "pull",
+      "projection": "provisional indexed root-array elements + certified completion",
+      "locator": "array index",
+      "status": "specified_not_runtime_qualified",
+      "limit_groups": [
+        "all",
+        "json"
+      ]
+    },
+    {
+      "id": "ndjson-v1",
+      "owner": "ContentCollectionsFormats",
+      "backend": "Swift-JSON",
+      "driving": "pull",
+      "projection": "one exact JSON per physical record",
+      "locator": "physical record",
+      "status": "specified_not_runtime_qualified",
+      "limit_groups": [
+        "all",
+        "json"
+      ]
+    },
+    {
+      "id": "csv-v1",
+      "owner": "ContentCollectionsFormats",
+      "backend": "repository",
+      "driving": "pump",
+      "projection": "string cells → exact object via explicit headers",
+      "locator": "logical row + byte span",
+      "status": "specified_not_runtime_qualified",
+      "limit_groups": [
+        "all",
+        "tabular"
+      ]
+    },
+    {
+      "id": "tsv-v1",
+      "owner": "ContentCollectionsFormats",
+      "backend": "repository",
+      "driving": "pump",
+      "projection": "same grammar as CSV with TAB delimiter",
+      "locator": "logical row + byte span",
+      "status": "specified_not_runtime_qualified",
+      "limit_groups": [
+        "all",
+        "tabular"
+      ]
+    },
+    {
+      "id": "text-document-v1",
+      "owner": "ContentCollectionsFormats",
+      "backend": "repository",
+      "driving": "buffered",
+      "projection": "one exact string",
+      "locator": "whole source",
+      "status": "specified_not_runtime_qualified",
+      "limit_groups": [
+        "all"
+      ]
+    },
+    {
+      "id": "text-lines-v1",
+      "owner": "ContentCollectionsFormats",
+      "backend": "repository",
+      "driving": "pump",
+      "projection": "ordered strings",
+      "locator": "line + byte span",
+      "status": "specified_not_runtime_qualified",
+      "limit_groups": [
+        "all"
+      ]
+    },
+    {
+      "id": "yaml-json-v1",
+      "owner": "ContentCollectionsYAML",
+      "backend": "LibYAML",
+      "driving": "buffered",
+      "projection": "one exact JSON under JSON-oriented resolver",
+      "locator": "document + backend marks",
+      "status": "specified_not_runtime_qualified",
+      "limit_groups": [
+        "all",
+        "native_document"
+      ]
+    },
+    {
+      "id": "yaml-stream-v1",
+      "owner": "ContentCollectionsYAML",
+      "backend": "LibYAML",
+      "driving": "buffered",
+      "projection": "ordered exact JSON documents",
+      "locator": "document + backend marks",
+      "status": "specified_not_runtime_qualified",
+      "limit_groups": [
+        "all",
+        "native_document"
+      ]
+    },
+    {
+      "id": "toml-json-v1",
+      "owner": "ContentCollectionsTOML",
+      "backend": "toml++",
+      "driving": "buffered",
+      "projection": "sorted tables, exact source numbers, native temporal strings",
+      "locator": "typed source region",
+      "status": "specified_not_runtime_qualified",
+      "limit_groups": [
+        "all",
+        "native_document"
+      ]
+    },
+    {
+      "id": "xml-tree-v1",
+      "owner": "ContentCollectionsXML",
+      "backend": "Expat",
+      "driving": "pump-buffered-output",
+      "projection": "one ordered JSON tree projection",
+      "locator": "child ordinal + expanded name",
+      "status": "specified_not_runtime_qualified",
+      "limit_groups": [
+        "all",
+        "xml"
+      ]
+    },
+    {
+      "id": "markdown-source-v1",
+      "owner": "ContentCollectionsMarkdown",
+      "backend": "repository+registered YAML/TOML",
+      "driving": "buffered",
+      "projection": "object front matter + separate exact body",
+      "locator": "document/body byte spans",
+      "status": "specified_not_runtime_qualified",
+      "limit_groups": [
+        "all",
+        "native_document"
+      ]
+    },
+    {
+      "id": "markdown-plain-v1",
+      "owner": "ContentCollectionsMarkdown",
+      "backend": "cmark-gfm",
+      "driving": "buffered-converter",
+      "projection": "plain-text proposal",
+      "locator": "bound body revision",
+      "status": "specified_not_runtime_qualified",
+      "limit_groups": [
+        "all",
+        "native_document",
+        "representation"
+      ]
+    },
+    {
+      "id": "markdown-html-v1",
+      "owner": "ContentCollectionsMarkdown",
+      "backend": "cmark-gfm",
+      "driving": "buffered-converter",
+      "projection": "unqualified HTML proposal",
+      "locator": "bound body revision",
+      "status": "specified_not_runtime_qualified",
+      "limit_groups": [
+        "all",
+        "native_document",
+        "representation"
+      ]
+    },
+    {
+      "id": "plain-v1",
+      "owner": "ContentCollectionsCompiler",
+      "backend": "repository",
+      "driving": "qualifier",
+      "projection": "exact string/body → plainText",
+      "locator": "owner + source revision",
+      "status": "specified_not_runtime_qualified",
+      "limit_groups": [
+        "all",
+        "representation"
+      ]
+    },
+    {
+      "id": "html-text-v1",
+      "owner": "ContentCollectionsCompiler",
+      "backend": "repository",
+      "driving": "qualifier",
+      "projection": "one-pass text escaping → htmlText",
+      "locator": "owner + source revision",
+      "status": "specified_not_runtime_qualified",
+      "limit_groups": [
+        "all",
+        "representation"
+      ]
+    },
+    {
+      "id": "fragment-v1",
+      "owner": "ContentCollectionsCompiler",
+      "backend": "Lexbor+WebURL",
+      "driving": "buffered-qualifier",
+      "projection": "strict flow fragment after parse/round trip",
+      "locator": "owner + proposal revision",
+      "status": "specified_not_runtime_qualified",
+      "limit_groups": [
+        "all",
+        "representation"
+      ]
+    },
+    {
+      "id": "absolute-https-v1",
+      "owner": "ContentCollectionsCompiler",
+      "backend": "WebURL",
+      "driving": "facet-qualifier",
+      "projection": "original+parsed HTTPS URL",
+      "locator": "canonical value address",
+      "status": "specified_not_runtime_qualified",
+      "limit_groups": [
+        "all",
+        "URL"
+      ]
+    },
+    {
+      "id": "gregorian-text-v1",
+      "owner": "ContentCollectionsCompiler",
+      "backend": "repository",
+      "driving": "facet-qualifier",
+      "projection": "exact components/precision",
+      "locator": "canonical value address",
+      "status": "specified_not_runtime_qualified",
+      "limit_groups": [
+        "all",
+        "temporal"
+      ]
+    },
+    {
+      "id": "toml-native-temporal-v1",
+      "owner": "ContentCollectionsCompiler",
+      "backend": "repository",
+      "driving": "facet-qualifier",
+      "projection": "explicit TOML spelling adaptation, same Gregorian bounds",
+      "locator": "canonical value address",
+      "status": "specified_not_runtime_qualified",
+      "limit_groups": [
+        "all",
+        "temporal"
+      ]
+    }
+  ]
+}

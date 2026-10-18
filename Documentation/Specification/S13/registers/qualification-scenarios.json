@@ -1,0 +1,695 @@
+{
+  "schema_version": 1,
+  "scenarios": [
+    {
+      "id": "S13-Q001",
+      "requirement": "S13-R001",
+      "goal": "Native and manifest authoring converge at one typed admission gateway",
+      "fixtures": [
+        "S13-C001",
+        "S13-C002",
+        "S13-C121"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q002",
+      "requirement": "S13-R002",
+      "goal": "Strict UTF8 exact JSON parser and unknown-field behavior",
+      "fixtures": [
+        "S13-C003",
+        "S13-C004",
+        "S13-C123"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q003",
+      "requirement": "S13-R003",
+      "goal": "Known authored versions only; no implicit alternate format",
+      "fixtures": [
+        "S13-C005",
+        "S13-C006",
+        "S13-C124"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q004",
+      "requirement": "S13-R004",
+      "goal": "Exact ID/key identity and namespace uniqueness",
+      "fixtures": [
+        "S13-C007",
+        "S13-C008",
+        "S13-C128"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q005",
+      "requirement": "S13-R005",
+      "goal": "Expand declared defaults without erasing explicit null",
+      "fixtures": [
+        "S13-C009",
+        "S13-C010"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q006",
+      "requirement": "S13-R006",
+      "goal": "Own complete JSON/byte resources and strict canonical transport",
+      "fixtures": [
+        "S13-C011",
+        "S13-C012"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q007",
+      "requirement": "S13-R007",
+      "goal": "Revisioned registered native code has a known complete configuration codec",
+      "fixtures": [
+        "S13-C013",
+        "S13-C014",
+        "S13-C137",
+        "S13-C138"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q008",
+      "requirement": "S13-R008",
+      "goal": "Source requests do not create authority or implicit discovery",
+      "fixtures": [
+        "S13-C015",
+        "S13-C016"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q009",
+      "requirement": "S13-R009",
+      "goal": "Explicit decoder/extractor route/cardinality/root compatibility",
+      "fixtures": [
+        "S13-C017",
+        "S13-C018",
+        "S13-C122",
+        "S13-C126"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q010",
+      "requirement": "S13-R010",
+      "goal": "Primitive identity and record collection add no general evaluator",
+      "fixtures": [
+        "S13-C019",
+        "S13-C020"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q011",
+      "requirement": "S13-R011",
+      "goal": "Generic transform/join/inheritance/membership uses actual public sibling codec",
+      "fixtures": [
+        "S13-C021",
+        "S13-C022"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q012",
+      "requirement": "S13-R012",
+      "goal": "Schema authority/root/semantic sidecar policies preserve earlier contracts",
+      "fixtures": [
+        "S13-C023",
+        "S13-C024",
+        "S13-C125"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q013",
+      "requirement": "S13-R013",
+      "goal": "Keep structural check, admission and source execution distinct",
+      "fixtures": [
+        "S13-C025",
+        "S13-C026"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q014",
+      "requirement": "S13-R014",
+      "goal": "Read bounded control snapshots without opening sources during admission",
+      "fixtures": [
+        "S13-C027",
+        "S13-C028"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q015",
+      "requirement": "S13-R015",
+      "goal": "Resolve every reference to one correct exact kind/revision",
+      "fixtures": [
+        "S13-C029",
+        "S13-C030",
+        "S13-C127"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q016",
+      "requirement": "S13-R016",
+      "goal": "Check all declared resources and complete registration closure",
+      "fixtures": [
+        "S13-C031",
+        "S13-C032"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q017",
+      "requirement": "S13-R017",
+      "goal": "Build complete acyclic stage graph with deterministic semantic order",
+      "fixtures": [
+        "S13-C033",
+        "S13-C034"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q018",
+      "requirement": "S13-R018",
+      "goal": "Preserve runtime authority/credential isolation from plan data",
+      "fixtures": [
+        "S13-C035",
+        "S13-C036"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q019",
+      "requirement": "S13-R019",
+      "goal": "Validate source/host binding/HTTP/SQLite/directory requirements",
+      "fixtures": [
+        "S13-C037",
+        "S13-C038",
+        "S13-C145",
+        "S13-C146",
+        "S13-C147",
+        "S13-C148",
+        "S13-C149",
+        "S13-C150"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q020",
+      "requirement": "S13-R020",
+      "goal": "Resolve exposure/publication/representation dependencies before execution",
+      "fixtures": [
+        "S13-C039",
+        "S13-C040",
+        "S13-C141",
+        "S13-C142",
+        "S13-C143",
+        "S13-C144"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q021",
+      "requirement": "S13-R021",
+      "goal": "Native durable registrations cannot hide unserializable callbacks",
+      "fixtures": [
+        "S13-C041",
+        "S13-C042"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q022",
+      "requirement": "S13-R022",
+      "goal": "Return no AdmittedContentPlan after late admission failure/cancel",
+      "fixtures": [
+        "S13-C043",
+        "S13-C044"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q023",
+      "requirement": "S13-R023",
+      "goal": "Encode the eleven fixed closed logical sections",
+      "fixtures": [
+        "S13-C045",
+        "S13-C046"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q024",
+      "requirement": "S13-R024",
+      "goal": "Sort metadata by exact UTF8 while preserving JSON content order",
+      "fixtures": [
+        "S13-C047",
+        "S13-C048"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q025",
+      "requirement": "S13-R025",
+      "goal": "Use actual normalized exact number encoding and explicit byte wrapper",
+      "fixtures": [
+        "S13-C049",
+        "S13-C050"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q026",
+      "requirement": "S13-R026",
+      "goal": "Include complete resolved defaults/configuration/implementation preimages",
+      "fixtures": [
+        "S13-C051",
+        "S13-C052"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q027",
+      "requirement": "S13-R027",
+      "goal": "Exclude runtime/future/physical identities without ignoring source dependencies",
+      "fixtures": [
+        "S13-C053",
+        "S13-C054"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q028",
+      "requirement": "S13-R028",
+      "goal": "Retain S08 plan domain and separate section/registration identity domains",
+      "fixtures": [
+        "S13-C055",
+        "S13-C056"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q029",
+      "requirement": "S13-R029",
+      "goal": "Bind S09 plan/policy rows and reconstruct whole canonical root",
+      "fixtures": [
+        "S13-C057",
+        "S13-C058"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q030",
+      "requirement": "S13-R030",
+      "goal": "Refuse unknown required codecs and version reinterpretation",
+      "fixtures": [
+        "S13-C059",
+        "S13-C060"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q031",
+      "requirement": "S13-R031",
+      "goal": "Finite exact command grammar and explicit control paths",
+      "fixtures": [
+        "S13-C061",
+        "S13-C062"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q032",
+      "requirement": "S13-R032",
+      "goal": "Installed versus qualified capabilities and native binding gates",
+      "fixtures": [
+        "S13-C063",
+        "S13-C064"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q033",
+      "requirement": "S13-R033",
+      "goal": "Prepare inactive and validate without eligible seal/frozen pin mutation",
+      "fixtures": [
+        "S13-C065",
+        "S13-C066"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q034",
+      "requirement": "S13-R034",
+      "goal": "Activation uses exact full CAS request and status idempotency",
+      "fixtures": [
+        "S13-C067",
+        "S13-C068",
+        "S13-C135",
+        "S13-C136"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q035",
+      "requirement": "S13-R035",
+      "goal": "Create operation identity record before prepare source/store work",
+      "fixtures": [
+        "S13-C069",
+        "S13-C070"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q036",
+      "requirement": "S13-R036",
+      "goal": "Preserve committed or unknown state after report/cancel failure",
+      "fixtures": [
+        "S13-C071",
+        "S13-C072"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q037",
+      "requirement": "S13-R037",
+      "goal": "Separate stdout payload from bounded redacted diagnostics",
+      "fixtures": [
+        "S13-C073",
+        "S13-C074"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q038",
+      "requirement": "S13-R038",
+      "goal": "Stable exit classes preserve unknown-commit precedence",
+      "fixtures": [
+        "S13-C075",
+        "S13-C076"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q039",
+      "requirement": "S13-R039",
+      "goal": "Verify only scoped internal closure with no source refresh",
+      "fixtures": [
+        "S13-C077",
+        "S13-C078",
+        "S13-C139",
+        "S13-C140"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q040",
+      "requirement": "S13-R040",
+      "goal": "CLI access roles and exact scope authorization remain explicit",
+      "fixtures": [
+        "S13-C079",
+        "S13-C080",
+        "S13-C129",
+        "S13-C130"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q041",
+      "requirement": "S13-R041",
+      "goal": "Exact selected JSON root without descriptor/body wrappers",
+      "fixtures": [
+        "S13-C081",
+        "S13-C082"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q042",
+      "requirement": "S13-R042",
+      "goal": "Full records/view export closes entire population and preserves order",
+      "fixtures": [
+        "S13-C083",
+        "S13-C084"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q043",
+      "requirement": "S13-R043",
+      "goal": "Use public exact JSON writer and number normalization",
+      "fixtures": [
+        "S13-C085",
+        "S13-C086"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q044",
+      "requirement": "S13-R044",
+      "goal": "Explicit NDJSON record framing and empty behavior",
+      "fixtures": [
+        "S13-C087",
+        "S13-C088"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q045",
+      "requirement": "S13-R045",
+      "goal": "Separate page envelope from complete exports",
+      "fixtures": [
+        "S13-C089",
+        "S13-C090",
+        "S13-C132",
+        "S13-C133"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q046",
+      "requirement": "S13-R046",
+      "goal": "Bound cumulative read/writer/output retention/work and fail late atomically",
+      "fixtures": [
+        "S13-C091",
+        "S13-C092"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q047",
+      "requirement": "S13-R047",
+      "goal": "Declare ordered unique columns and concrete paths",
+      "fixtures": [
+        "S13-C093",
+        "S13-C094",
+        "S13-C131",
+        "S13-C134"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q048",
+      "requirement": "S13-R048",
+      "goal": "Enforce cell kinds and explicit JSON-cell conversion",
+      "fixtures": [
+        "S13-C095",
+        "S13-C096"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q049",
+      "requirement": "S13-R049",
+      "goal": "Keep missing/null/empty independent with collision rejection",
+      "fixtures": [
+        "S13-C097",
+        "S13-C098"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q050",
+      "requirement": "S13-R050",
+      "goal": "Emit deterministic always-quoted UTF8 CRLF CSV/TSV",
+      "fixtures": [
+        "S13-C099",
+        "S13-C100"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q051",
+      "requirement": "S13-R051",
+      "goal": "Select explicit narrow formula policy without canonical mutation",
+      "fixtures": [
+        "S13-C101",
+        "S13-C102"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q052",
+      "requirement": "S13-R052",
+      "goal": "Reject forbidden controls and late tabular failures without file publication",
+      "fixtures": [
+        "S13-C103",
+        "S13-C104"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q053",
+      "requirement": "S13-R053",
+      "goal": "Display exact SCCC bytes as canonical unpadded base64url",
+      "fixtures": [
+        "S13-C105",
+        "S13-C106"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q054",
+      "requirement": "S13-R054",
+      "goal": "Enforce token generation/profile/authority and progress semantics",
+      "fixtures": [
+        "S13-C107",
+        "S13-C108"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q055",
+      "requirement": "S13-R055",
+      "goal": "Stage finite buffered bytes; stdout transport failure remains failure",
+      "fixtures": [
+        "S13-C109",
+        "S13-C110"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q056",
+      "requirement": "S13-R056",
+      "goal": "Publish file atomically without replacement or symlink race",
+      "fixtures": [
+        "S13-C111",
+        "S13-C112"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q057",
+      "requirement": "S13-R057",
+      "goal": "Retain actual visible/durability state after publication failure",
+      "fixtures": [
+        "S13-C113",
+        "S13-C114"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q058",
+      "requirement": "S13-R058",
+      "goal": "Machine result status never overstates admission/seal/currentness",
+      "fixtures": [
+        "S13-C115",
+        "S13-C116"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q059",
+      "requirement": "S13-R059",
+      "goal": "Preserve API owners/root graph and keep export independent of Compiler",
+      "fixtures": [
+        "S13-C117",
+        "S13-C118"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    },
+    {
+      "id": "S13-Q060",
+      "requirement": "S13-R060",
+      "goal": "Keep current source/native/scaffold/dependency qualification boundaries visible",
+      "fixtures": [
+        "S13-C119",
+        "S13-C120"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual public native/manifest/CLI consumer or native lifecycle/fault execution; required sibling codecs remain gated"
+    }
+  ]
+}

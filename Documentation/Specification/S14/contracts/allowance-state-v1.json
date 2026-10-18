@@ -1,0 +1,21 @@
+{
+  "profile": "scc-allowance-v1",
+  "states": [
+    "pending",
+    "settled",
+    "consumed"
+  ],
+  "admit": "atomically require spent+pending+new<=cap at every ancestor; checked arithmetic",
+  "successSettlement": "qualified owner-bound actual report within cap: spent+=actual; pending-=allowance; unused escrow released",
+  "unmeasuredSettlement": "spent+=allowance; pending-=allowance",
+  "reuse": "Measured re-settlement is terminal accountingFailure with no second debit/release; repeated close/consumeRemaining after consumption or settlement is idempotent",
+  "liveRetention": "separate lease; success/failure report does not release native/result ownership",
+  "operations": [
+    "beginAllowance",
+    "ownerRestrictedMeasuredSettlement",
+    "consumeRemaining",
+    "close"
+  ],
+  "cumulativeRefunds": false,
+  "publicCallerReportSettlement": false
+}

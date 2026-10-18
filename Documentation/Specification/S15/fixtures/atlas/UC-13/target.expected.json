@@ -1,0 +1,31 @@
+{
+  "xmlArticle": {
+    "name": "article",
+    "attributes": {
+      "id": "a1"
+    },
+    "children": [
+      {
+        "name": "p",
+        "attributes": {},
+        "children": [
+          {
+            "text": "A "
+          },
+          {
+            "name": "em",
+            "attributes": {},
+            "children": [
+              {
+                "text": "bold"
+              }
+            ]
+          },
+          {
+            "text": " point."
+          }
+        ]
+      }
+    ]
+  }
+}

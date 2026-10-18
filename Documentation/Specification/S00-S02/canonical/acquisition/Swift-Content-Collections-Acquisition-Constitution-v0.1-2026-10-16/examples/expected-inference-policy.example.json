@@ -1,0 +1,12 @@
+{
+  "illustrative": true,
+  "policyID": "inference.conservative-bootstrap-v1",
+  "observation": "all-admitted-normalized-candidates",
+  "fieldTypePolicy": "union-observed-with-uncertainty",
+  "requirednessPolicy": "only-declared-required",
+  "identityField": "id",
+  "additionalProperties": "closed-after-frozen-inventory",
+  "unknownDescriptions": "empty-string-plus-origin-absent",
+  "emptySource": "explicit-weak-schema-or-reject",
+  "schemaEvolution": "explicit-successor-only"
+}

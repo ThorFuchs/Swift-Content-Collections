@@ -1,0 +1,485 @@
+{
+  "constraints": "conservative structural assertions",
+  "gaps": [],
+  "noIndependentSemanticValidation": true,
+  "nodeObservations": 19,
+  "nodes": [
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "fields": {
+        "attributes": {
+          "absent": 0,
+          "observedNull": false,
+          "present": 1
+        },
+        "children": {
+          "absent": 0,
+          "observedNull": false,
+          "present": 1
+        },
+        "name": {
+          "absent": 0,
+          "observedNull": false,
+          "present": 1
+        }
+      },
+      "objectCount": 1,
+      "observations": 1,
+      "pathSegments": [],
+      "pointer": "",
+      "types": [
+        "object"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "fields": {
+        "id": {
+          "absent": 0,
+          "observedNull": false,
+          "present": 1
+        }
+      },
+      "objectCount": 1,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "key": "attributes",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/attributes",
+      "types": [
+        "object"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "objectCount": 0,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "key": "attributes",
+          "kind": "property"
+        },
+        {
+          "key": "id",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/attributes/id",
+      "types": [
+        "string"
+      ]
+    },
+    {
+      "arrayCount": 1,
+      "arrayItemObservations": 1,
+      "emptyArraysObserved": 0,
+      "objectCount": 0,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "key": "children",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/children",
+      "types": [
+        "array"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "fields": {
+        "attributes": {
+          "absent": 0,
+          "observedNull": false,
+          "present": 1
+        },
+        "children": {
+          "absent": 0,
+          "observedNull": false,
+          "present": 1
+        },
+        "name": {
+          "absent": 0,
+          "observedNull": false,
+          "present": 1
+        }
+      },
+      "objectCount": 1,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "key": "children",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        }
+      ],
+      "pointer": "/children/*",
+      "types": [
+        "object"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "fields": {},
+      "objectCount": 1,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "key": "children",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "attributes",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/children/*/attributes",
+      "types": [
+        "object"
+      ]
+    },
+    {
+      "arrayCount": 1,
+      "arrayItemObservations": 3,
+      "emptyArraysObserved": 0,
+      "objectCount": 0,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "key": "children",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "children",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/children/*/children",
+      "types": [
+        "array"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "fields": {
+        "attributes": {
+          "absent": 2,
+          "observedNull": false,
+          "present": 1
+        },
+        "children": {
+          "absent": 2,
+          "observedNull": false,
+          "present": 1
+        },
+        "name": {
+          "absent": 2,
+          "observedNull": false,
+          "present": 1
+        },
+        "text": {
+          "absent": 1,
+          "observedNull": false,
+          "present": 2
+        }
+      },
+      "objectCount": 3,
+      "observations": 3,
+      "pathSegments": [
+        {
+          "key": "children",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "children",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        }
+      ],
+      "pointer": "/children/*/children/*",
+      "types": [
+        "object"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "fields": {},
+      "objectCount": 1,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "key": "children",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "children",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "attributes",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/children/*/children/*/attributes",
+      "types": [
+        "object"
+      ]
+    },
+    {
+      "arrayCount": 1,
+      "arrayItemObservations": 1,
+      "emptyArraysObserved": 0,
+      "objectCount": 0,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "key": "children",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "children",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "children",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/children/*/children/*/children",
+      "types": [
+        "array"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "fields": {
+        "text": {
+          "absent": 0,
+          "observedNull": false,
+          "present": 1
+        }
+      },
+      "objectCount": 1,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "key": "children",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "children",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "children",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        }
+      ],
+      "pointer": "/children/*/children/*/children/*",
+      "types": [
+        "object"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "objectCount": 0,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "key": "children",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "children",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "children",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "text",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/children/*/children/*/children/*/text",
+      "types": [
+        "string"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "objectCount": 0,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "key": "children",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "children",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "name",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/children/*/children/*/name",
+      "types": [
+        "string"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "objectCount": 0,
+      "observations": 2,
+      "pathSegments": [
+        {
+          "key": "children",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "children",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "text",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/children/*/children/*/text",
+      "types": [
+        "string"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "objectCount": 0,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "key": "children",
+          "kind": "property"
+        },
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "name",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/children/*/name",
+      "types": [
+        "string"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "objectCount": 0,
+      "observations": 1,
+      "pathSegments": [
+        {
+          "key": "name",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/name",
+      "types": [
+        "string"
+      ]
+    }
+  ],
+  "observationsComplete": true,
+  "policy": "structural-v1",
+  "propertyNamesObserved": 12,
+  "recordCount": null,
+  "rootMode": "document",
+  "strategy": "inferred-bootstrap"
+}

@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:swift-content-collections:seal-storage:1",
+  "description": "Structural envelope contract only; accepted issuer/closure/profile must be verified separately.",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "scc-seal-storage-v1"
+    },
+    "storeID": {
+      "type": "string",
+      "pattern": "^s1-(?!0{32}$)[0-9a-f]{32}$"
+    },
+    "scopeID": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generationID": {
+      "type": "string",
+      "pattern": "^g1-(?!0{32}$)[0-9a-f]{32}$"
+    },
+    "buildID": {
+      "type": "string",
+      "pattern": "^b1-(?!0{32}$)[0-9a-f]{32}$"
+    },
+    "manifestRevision": {
+      "type": "string",
+      "pattern": "^r1-[0-9a-f]{64}$"
+    },
+    "manifestLayout": {
+      "type": "object",
+      "properties": {
+        "blobID": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "byteRoot": {
+          "type": "string",
+          "pattern": "^o1-[0-9a-f]{64}$"
+        },
+        "length": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        }
+      },
+      "required": [
+        "blobID",
+        "byteRoot",
+        "length"
+      ],
+      "additionalProperties": false
+    },
+    "readCatalogLayout": {
+      "type": "object",
+      "properties": {
+        "blobID": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "byteRoot": {
+          "type": "string",
+          "pattern": "^o1-[0-9a-f]{64}$"
+        },
+        "length": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "tableRoot": {
+          "type": "string",
+          "pattern": "^o1-[0-9a-f]{64}$"
+        },
+        "rootHeight": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "rowCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "rowProfile": {
+          "const": "scc.read-catalog.v1"
+        }
+      },
+      "required": [
+        "blobID",
+        "byteRoot",
+        "length",
+        "tableRoot",
+        "rootHeight",
+        "rowCount",
+        "rowProfile"
+      ],
+      "additionalProperties": false
+    },
+    "rootSetRevision": {
+      "type": "string",
+      "pattern": "^r1-[0-9a-f]{64}$"
+    },
+    "rootSetCount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 18446744073709551615
+    },
+    "verifierRevision": {
+      "type": "string",
+      "pattern": "^r1-[0-9a-f]{64}$"
+    },
+    "acceptanceRevision": {
+      "type": "string",
+      "pattern": "^r1-[0-9a-f]{64}$"
+    },
+    "backendProfileRevision": {
+      "type": "string",
+      "pattern": "^r1-[0-9a-f]{64}$"
+    },
+    "expectedActive": {
+      "type": "object",
+      "properties": {
+        "storeID": {
+          "type": "string",
+          "pattern": "^s1-(?!0{32}$)[0-9a-f]{32}$"
+        },
+        "scopeID": {
+          "type": "string",
+          "minLength": 1
+        },
+        "selectionEpoch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "generationID": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^g1-(?!0{32}$)[0-9a-f]{32}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "authorityRevision": {
+          "type": "string",
+          "pattern": "^r1-[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "storeID",
+        "scopeID",
+        "selectionEpoch",
+        "generationID",
+        "authorityRevision"
+      ],
+      "additionalProperties": false
+    },
+    "proposedAuthority": {
+      "type": "object",
+      "properties": {
+        "revision": {
+          "type": "string",
+          "pattern": "^r1-[0-9a-f]{64}$"
+        },
+        "artifact": {
+          "type": "string",
+          "pattern": "^r1-[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "revision",
+        "artifact"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "format",
+    "storeID",
+    "scopeID",
+    "generationID",
+    "buildID",
+    "manifestRevision",
+    "manifestLayout",
+    "readCatalogLayout",
+    "rootSetRevision",
+    "rootSetCount",
+    "verifierRevision",
+    "acceptanceRevision",
+    "backendProfileRevision",
+    "expectedActive",
+    "proposedAuthority"
+  ],
+  "additionalProperties": false
+}

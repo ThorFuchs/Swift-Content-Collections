@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "baseline_inherited_rules": 218,
+  "crosswalk": [
+    {
+      "source_requirement": "S08-R001",
+      "current_document": "specification/S09-BACKENDS-AND-OPEN.md",
+      "status": "retained_with_S09_mechanism_native_qualification_pending"
+    },
+    {
+      "source_requirement": "S08-R002",
+      "current_document": "specification/S09-BYTE-TREES-AND-TABLES.md",
+      "status": "retained_with_S09_mechanism_native_qualification_pending"
+    },
+    {
+      "source_requirement": "S08-R003",
+      "current_document": "specification/S09-BACKENDS-AND-OPEN.md",
+      "status": "retained_with_S09_mechanism_native_qualification_pending"
+    },
+    {
+      "source_requirement": "S08-R004",
+      "current_document": "specification/S09-ARTIFACT-PROFILES.md",
+      "status": "retained_with_S09_mechanism_native_qualification_pending"
+    },
+    {
+      "source_requirement": "S08-R005",
+      "current_document": "specification/S09-BACKENDS-AND-OPEN.md",
+      "status": "retained_with_S09_mechanism_native_qualification_pending"
+    },
+    {
+      "source_requirement": "S08-R006",
+      "current_document": "specification/S09-ARTIFACT-PROFILES.md",
+      "status": "retained_with_S09_mechanism_native_qualification_pending"
+    },
+    {
+      "source_requirement": "S08-R007",
+      "current_document": "specification/S09-BACKENDS-AND-OPEN.md",
+      "status": "retained_with_S09_mechanism_native_qualification_pending"
+    },
+    {
+      "source_requirement": "S08-R008",
+      "current_document": "specification/S09-BACKENDS-AND-OPEN.md",
+      "status": "retained_with_S09_mechanism_native_qualification_pending"
+    },
+    {
+      "source_requirement": "S08-R009",
+      "current_document": "specification/S09-BYTE-TREES-AND-TABLES.md",
+      "status": "retained_with_S09_mechanism_native_qualification_pending"
+    },
+    {
+      "source_requirement": "S08-R010",
+      "current_document": "specification/S09-BYTE-TREES-AND-TABLES.md",
+      "status": "retained_with_S09_mechanism_native_qualification_pending"
+    },
+    {
+      "source_requirement": "S08-R011",
+      "current_document": "specification/S09-BYTE-TREES-AND-TABLES.md",
+      "status": "retained_with_S09_mechanism_native_qualification_pending"
+    },
+    {
+      "source_requirement": "S08-R012",
+      "current_document": "specification/S09-ARTIFACT-PROFILES.md",
+      "status": "retained_with_S09_mechanism_native_qualification_pending"
+    },
+    {
+      "source_requirement": "S08-R013",
+      "current_document": "specification/S09-BYTE-TREES-AND-TABLES.md",
+      "status": "retained_with_S09_mechanism_native_qualification_pending"
+    },
+    {
+      "source_requirement": "S08-R014",
+      "current_document": "specification/S09-WRITE-SEAL-ACTIVATION.md",
+      "status": "retained_with_S09_mechanism_native_qualification_pending"
+    },
+    {
+      "source_requirement": "S08-R015",
+      "current_document": "specification/S09-WRITE-SEAL-ACTIVATION.md",
+      "status": "retained_with_S09_mechanism_native_qualification_pending"
+    },
+    {
+      "source_requirement": "S08-R016",
+      "current_document": "specification/S09-WRITE-SEAL-ACTIVATION.md",
+      "status": "retained_with_S09_mechanism_native_qualification_pending"
+    },
+    {
+      "source_requirement": "S08-R017",
+      "current_document": "specification/S09-WRITE-SEAL-ACTIVATION.md",
+      "status": "retained_with_S09_mechanism_native_qualification_pending"
+    },
+    {
+      "source_requirement": "S08-R018",
+      "current_document": "specification/S09-WRITE-SEAL-ACTIVATION.md",
+      "status": "retained_with_S09_mechanism_native_qualification_pending"
+    },
+    {
+      "source_requirement": "S08-R019",
+      "current_document": "specification/S09-WRITE-SEAL-ACTIVATION.md",
+      "status": "retained_with_S09_mechanism_native_qualification_pending"
+    },
+    {
+      "source_requirement": "S08-R020",
+      "current_document": "specification/S09-READS-AND-CONTINUATIONS.md",
+      "status": "retained_with_S09_mechanism_native_qualification_pending"
+    },
+    {
+      "source_requirement": "S08-R021",
+      "current_document": "specification/S09-RECOVERY-AND-MAINTENANCE.md",
+      "status": "retained_with_S09_mechanism_native_qualification_pending"
+    },
+    {
+      "source_requirement": "S08-R022",
+      "current_document": "specification/S09-RECOVERY-AND-MAINTENANCE.md",
+      "status": "retained_with_S09_mechanism_native_qualification_pending"
+    },
+    {
+      "source_requirement": "S08-R023",
+      "current_document": "specification/S09-BACKENDS-AND-OPEN.md",
+      "status": "retained_with_S09_mechanism_native_qualification_pending"
+    },
+    {
+      "source_requirement": "S08-R024",
+      "current_document": "specification/S09-BACKENDS-AND-OPEN.md",
+      "status": "retained_with_S09_mechanism_native_qualification_pending"
+    }
+  ]
+}

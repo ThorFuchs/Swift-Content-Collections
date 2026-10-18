@@ -1,0 +1,38 @@
+{
+  "profile": "authoring-cli-export-limits-v1",
+  "inclusive": true,
+  "overflow": "fail before allocation/growth",
+  "limits": {
+    "authoredPlanBytes": 8388608,
+    "controlFileBytes": 8388608,
+    "totalControlSnapshotBytes": 33554432,
+    "authoredDepth": 64,
+    "authoredNodes": 200000,
+    "nameUTF8Bytes": 256,
+    "pathSegments": 64,
+    "registrations": 4096,
+    "graphNodes": 65536,
+    "graphEdges": 262144,
+    "argvCount": 128,
+    "argvElementBytes": 8192,
+    "argvTotalBytes": 65536,
+    "diagnosticBytes": 65536,
+    "resultBytes": 8388608,
+    "defaultExportRows": 100000,
+    "defaultExportOutputBytes": 67108864,
+    "defaultExportResidentBytes": 134217728,
+    "defaultExportWorkUnits": 100000000,
+    "defaultExportOperations": 100000,
+    "tabularColumns": 256,
+    "tabularCellUTF8Bytes": 1048576,
+    "continuationWireBytes": 65536,
+    "continuationTextBytes": 87382
+  },
+  "rules": [
+    "host limits can only narrow a requested admitted profile",
+    "one cumulative parse/admit/execute/read/export domain per owning operation; parent work is not reset",
+    "JSON public call ceiling reserved before call; settle to actual successful report, retain full ceiling when errors lack report",
+    "overlapping source/read/writer/output buffers count separately; no constant-memory claim",
+    "S14 reconciles final global domains without claiming these local limits already implement a shared meter"
+  ]
+}

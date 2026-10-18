@@ -1,0 +1,61 @@
+{
+  "profile": "trusted-template-host-v1",
+  "templates": "trusted exact immutable bundle, approved review/placement attestation",
+  "allowedTrust": "hostReviewed",
+  "untrustedRichTemplates": "unsupported",
+  "parserMode": "one explicitly pinned lax/strict/strict2; none is a SystemValues extension switch",
+  "engine": {
+    "strictFilters": true,
+    "referenceTime": "explicit fixed Date required",
+    "customFilters": [],
+    "renderRoute": "throwing render, no diagnostic recovery success"
+  },
+  "preflight": {
+    "inspectAllSuppliedSources": true,
+    "rejectDynamicPartials": true,
+    "rejectMissingReferences": true,
+    "rejectCycles": true,
+    "rootSummaryIsExposureAllowlist": false,
+    "inspectorIsContextProof": false
+  },
+  "partialNames": {
+    "profile": "ascii-template-bundle-v1",
+    "pattern": "[A-Za-z0-9_][A-Za-z0-9_./-]*",
+    "maximumUTF8Bytes": 256,
+    "rejectSegments": [
+      "",
+      ".",
+      ".."
+    ],
+    "leadingSlash": false,
+    "backslash": false,
+    "trailingSlash": false,
+    "rejectSuffixCollision": true,
+    "resolution": "current exact ASCII key then name + .liquid; bind resolved inventory"
+  },
+  "limits": {
+    "sourceBytes": 1048576,
+    "outputBytes": 8388608,
+    "loopIterations": 100000,
+    "nestingDepth": 64,
+    "renderSteps": 1000000,
+    "contextValues": 100000,
+    "dependencyTemplates": 4096,
+    "dependencyNameBytes": 262144,
+    "dependencyEdges": 65536
+  },
+  "successfulDelivery": "buffer completed output before headers; no hidden rebuild/retry/current-generation fallback",
+  "cacheIdentity": [
+    "generation",
+    "exposureRevision",
+    "numericPolicy",
+    "bundleRevision",
+    "resolvedPartialInventory",
+    "rendererRevision",
+    "engineSettings",
+    "referenceTime",
+    "placementPolicy",
+    "publicationMapRevision",
+    "accessPartition"
+  ]
+}

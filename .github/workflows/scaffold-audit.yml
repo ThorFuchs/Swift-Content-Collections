@@ -1,0 +1,28 @@
+{
+  "name": "scaffold-audit",
+  "on": {
+    "push": null,
+    "pull_request": null,
+    "workflow_dispatch": null
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "static-scaffold-only": {
+      "runs-on": "ubuntu-latest",
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Static scaffold scope; no Swift/native qualification",
+          "run": "python3 Scripts/audit_scaffold.py\npython3 -m unittest discover -s Scripts/Tests -v\npython3 Scripts/validate_return.py Examples/Return-notRun"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "requirements": [
+    {
+      "id": "S09-R001",
+      "requirement": "Native authority and bytes share one database",
+      "document": "specification/S09-BACKENDS-AND-OPEN.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R002",
+      "requirement": "Native creation/open checks the rollback/sync/feature profile",
+      "document": "specification/S09-BACKENDS-AND-OPEN.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R003",
+      "requirement": "Native/library budgets distinguish logical bounds from host physical quotas",
+      "document": "specification/S09-BACKENDS-AND-OPEN.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R004",
+      "requirement": "Unknown identity/schema/capability fails without fallback or implicit migration",
+      "document": "specification/S09-BACKENDS-AND-OPEN.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R005",
+      "requirement": "Hashing uses private qualified Crypto and no sibling package-only imports",
+      "document": "specification/S09-BACKENDS-AND-OPEN.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R006",
+      "requirement": "Exact names/IDs/U64 retain their binary semantics in coordination",
+      "document": "specification/S09-BACKENDS-AND-OPEN.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R007",
+      "requirement": "Stored frames/layouts/artifacts are immutable and duplicate IDs are compared",
+      "document": "specification/S09-WRITE-SEAL-ACTIVATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R008",
+      "requirement": "Finalization binds full raw digest, byte-tree root and exact length",
+      "document": "specification/S09-BYTE-TREES-AND-TABLES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R009",
+      "requirement": "Byte trees use canonical finite authenticated ranges",
+      "document": "specification/S09-BYTE-TREES-AND-TABLES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R010",
+      "requirement": "Table frames/packing/keys/row references have fixed verified V1 encoding",
+      "document": "specification/S09-BYTE-TREES-AND-TABLES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R011",
+      "requirement": "Table absence/range proofs cannot be replaced with unverified SQL indexes",
+      "document": "specification/S09-BYTE-TREES-AND-TABLES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R012",
+      "requirement": "Readable roots have complete byte-bound navigation indexes",
+      "document": "specification/S09-BYTE-TREES-AND-TABLES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R013",
+      "requirement": "Structured artifact rows use strict versioned profiles and closed semantic tags",
+      "document": "specification/S09-ARTIFACT-PROFILES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R014",
+      "requirement": "External seal transport/read catalog/root set are complete and noncircular",
+      "document": "specification/S09-ARTIFACT-PROFILES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R015",
+      "requirement": "Typed stage payloads remain qualified data, never executable/native serialization",
+      "document": "specification/S09-ARTIFACT-PROFILES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R016",
+      "requirement": "Unknown-count roots use charged staging/qualified replay before final assembly",
+      "document": "specification/S09-BYTE-TREES-AND-TABLES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R017",
+      "requirement": "Freeze registers a verified complete immutable seal without activating it",
+      "document": "specification/S09-WRITE-SEAL-ACTIVATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R018",
+      "requirement": "Preparation and freeze holds protect all in-progress/shared bytes",
+      "document": "specification/S09-WRITE-SEAL-ACTIVATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R019",
+      "requirement": "Requests bind immutable arguments and one owner/executor",
+      "document": "specification/S09-WRITE-SEAL-ACTIVATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R020",
+      "requirement": "CAS commits full-token selection, authority and receipt in one transaction",
+      "document": "specification/S09-WRITE-SEAL-ACTIVATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R021",
+      "requirement": "Unknown commit/cancellation is resolved without false rollback",
+      "document": "specification/S09-WRITE-SEAL-ACTIVATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R022",
+      "requirement": "Request/ID tombstones retain safe historical replay under finite quotas",
+      "document": "specification/S09-WRITE-SEAL-ACTIVATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R023",
+      "requirement": "Selection/explicit generation eligibility and pin insertion are atomic",
+      "document": "specification/S09-READS-AND-CONTINUATIONS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R024",
+      "requirement": "Every preparation stays in one generation and returns complete bounded products",
+      "document": "specification/S09-READS-AND-CONTINUATIONS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R025",
+      "requirement": "Resident semantic getters do no IO/evaluation/conversion",
+      "document": "specification/S09-READS-AND-CONTINUATIONS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R026",
+      "requirement": "Count/byte-limited pages preserve full entries and next position",
+      "document": "specification/S09-READS-AND-CONTINUATIONS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R027",
+      "requirement": "Continuation encoding binds identity/definition/order/profile without granting authority",
+      "document": "specification/S09-READS-AND-CONTINUATIONS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R028",
+      "requirement": "Close/reentrancy/cancellation have operation ownership and no late results",
+      "document": "specification/S09-READS-AND-CONTINUATIONS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R029",
+      "requirement": "Resident exports own bytes; retention and cumulative delivery are charged honestly",
+      "document": "specification/S09-READS-AND-CONTINUATIONS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R030",
+      "requirement": "Prepared handles retain shared generation/activity lifetime after parent close",
+      "document": "specification/S09-LOCKS-AND-PINS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R031",
+      "requirement": "Stale pin/session reclamation requires exclusive quiescence, never TTL/PID guesses",
+      "document": "specification/S09-LOCKS-AND-PINS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R032",
+      "requirement": "Stable lock inode/nonce/descriptor ownership cannot be replaced or upgraded live",
+      "document": "specification/S09-LOCKS-AND-PINS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R033",
+      "requirement": "Retirement never physically collects through live activities/pins",
+      "document": "specification/S09-LOCKS-AND-PINS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R034",
+      "requirement": "GC roots include current authority, schemas, seals, history and pending work",
+      "document": "specification/S09-RECOVERY-AND-MAINTENANCE.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R035",
+      "requirement": "Complete verified mark precedes physical deletion",
+      "document": "specification/S09-RECOVERY-AND-MAINTENANCE.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R036",
+      "requirement": "Interrupted maintenance preserves a durable guard and safe bounded resume",
+      "document": "specification/S09-RECOVERY-AND-MAINTENANCE.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R037",
+      "requirement": "Recovery reports integrity failures and never silently selects partial/predecessor data",
+      "document": "specification/S09-RECOVERY-AND-MAINTENANCE.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R038",
+      "requirement": "Exclusive recovery preserves committed journal decisions and fences abandoned owners",
+      "document": "specification/S09-RECOVERY-AND-MAINTENANCE.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R039",
+      "requirement": "Backup/migration is explicit offline profile work, not a live-copy/auto-upgrade path",
+      "document": "specification/S09-RECOVERY-AND-MAINTENANCE.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S09-R040",
+      "requirement": "Backend ports/capabilities preserve atomic semantics and module ownership",
+      "document": "specification/S09-API-AND-BACKEND-PORTS.md",
+      "status": "specified_implementation_qualification_pending"
+    }
+  ]
+}

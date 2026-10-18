@@ -1,0 +1,10 @@
+* text=auto
+*.json text eol=lf
+*.swift text eol=lf
+*.py text eol=lf
+*.zip -text
+*.png -text
+*.jpg -text
+*.gif -text
+*.webp -text
+*.avif -text

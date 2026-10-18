@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "purpose": "typed wire-field algebra; not executable evaluator",
+  "structured_row_encoding": "SCCV-1 sorted metadata keys",
+  "types": {
+    "u64": "Exact integer 0...18446744073709551615; binary coordination uses BE8",
+    "exactText": "Decoded scalar sequence; no normalization; profile length caps",
+    "revision": "r1- plus lowercase 64-hex digest under expected semantic domain",
+    "artifact": "Revision of an admitted kind/format in manifest closure",
+    "generation": "g1- plus nonzero 32 lowercase hex digits",
+    "build": "b1- plus nonzero 32 lowercase hex digits",
+    "nullable(T)": "Explicit null or exactly T; omitted required keys are invalid",
+    "list(T)": "Finite ordered list of T under profile count/byte limits",
+    "constraintKnowledge": {
+      "fields": {
+        "tag": "known|notApplicable|undetermined",
+        "value": "nullable(bool)",
+        "reason": "nullable(exactText)"
+      },
+      "rules": [
+        "known requires bool value and null reason",
+        "notApplicable requires null value/reason",
+        "undetermined requires null value and admitted reason code"
+      ]
+    },
+    "origin": {
+      "fields": {
+        "kind": "schemaAnnotations|effectiveOverride|displayFallback|absent",
+        "contributors": "list(schemaLocation)",
+        "overrideRevision": "nullable(revision)",
+        "fallbackKey": "nullable(exactText)"
+      }
+    },
+    "schemaLocation": {
+      "fields": {
+        "schemaRevision": "revision",
+        "instancePath": "typedPath",
+        "keywordPath": "typedPath",
+        "absoluteURI": "nullable(exactText)"
+      }
+    },
+    "typedPath": "Finite array of {tag:property,key:exactText} or {tag:index,index:u64}; evidence arrayItems uses a separate declared selector type",
+    "facet": {
+      "fields": {
+        "tag": "temporal|url|body|reference|resource",
+        "profileRevision": "revision",
+        "payload": "closed S07/S06 payload for this tag"
+      },
+      "rules": [
+        "canonical JSON is never replaced",
+        "no arbitrary executable/native payload",
+        "unknown required tags fail"
+      ]
+    },
+    "association": "Exact admitted logical name plus target artifact/revision, role and same-generation owner coordinates",
+    "dependencyClaim": {
+      "fields": {
+        "tag": "positive|absence|membership|plan|schema|policy|authority",
+        "scope": "exactText",
+        "subject": "exactText",
+        "revision": "revision",
+        "profile": "exactText",
+        "granularity": "exactText"
+      }
+    },
+    "counter": "{metric:exactText,used:u64,limit:u64}",
+    "semanticStatus": "Closed profile tag; failure is never encoded as a successful empty value",
+    "productPayload": "Closed S07 body/resource/representation metadata with semantic ID/revision/media/context/converter/qualifier/association fields",
+    "readCatalogValue": "Exact admitted S08 header/target/view/artifact/profile record; projection checked against manifest",
+    "sectionPayload": "Versioned registered native/stage codec; required unknown version is not admitted as opaque success"
+  }
+}

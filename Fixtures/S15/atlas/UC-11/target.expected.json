@@ -1,0 +1,12 @@
+{
+  "remoteProducts": [
+    {
+      "id": "r1",
+      "title": "Remote One"
+    },
+    {
+      "id": "r2",
+      "title": "Remote Two"
+    }
+  ]
+}

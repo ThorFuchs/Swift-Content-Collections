@@ -1,0 +1,17 @@
+{
+  "profile": "scc-benchmark-semantics-v1",
+  "rules": [
+    "variant must be declared for workload;actual plan/profile/config/policies and source bytes match variant",
+    "only correctness-qualified actual iteration can produce successful observation;failed/terminated observations remain failed check records",
+    "candidate/control compare same fixture/profile/policy/build-mode/host tuple;code/native pin differences are explicit comparison subject",
+    "five actual process groups and seven measured iterations each yield35 per condition;retain two warmups per group separately",
+    "cold single-shot phase requires explicit run-plan variant and produces five separately labeled observations,not invented steady-state sample count",
+    "processIndex/iterationIndex unique within condition/kind/workload/variant/run",
+    "unavailable CPU/RSS are null with reason,never fabricated zeros",
+    "pending cumulative allowances at successful owned-operation completion are zero;live returned result ownership can remain charged",
+    "nativeWorkerPeak equals actual observed service counter peak within profile,not total process thread count",
+    "logical aggregate/subwork/byte-layer accounting follows S14;no synthetic metrics from missing report",
+    "rich-render and authored-transform/reuse variants blocked until actual required public contracts;independent variants do not satisfy those gates",
+    "full raw observations and correctness check records retained;no speed/baseline claim from smoke test or packet generator"
+  ]
+}

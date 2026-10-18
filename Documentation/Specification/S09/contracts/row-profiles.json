@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "payload": "SCCT-1",
+  "row_encoding": "SCCV-1",
+  "unknown_fields": "reject",
+  "key_order": "unsigned lexicographic bytes",
+  "row_profiles": [
+    {
+      "id": "scc.value-directory.v1",
+      "artifact_kind": "semanticMetadata",
+      "key": "tag + node/parent/member coordinates",
+      "required_fields": {
+        "00/header": {
+          "kind": "u64",
+          "offset": "u64",
+          "length": "u64",
+          "parentNode": "nullable(u64)",
+          "childCount": "u64"
+        },
+        "01/child": {
+          "childNode": "u64",
+          "memberOrdinal": "nullable(u64)"
+        },
+        "02/member": {
+          "key": "exactText",
+          "childNode": "u64"
+        }
+      },
+      "context": [
+        "root raw blob/tree/length",
+        "complete preorder and extents"
+      ]
+    },
+    {
+      "id": "scc.descriptor.v1",
+      "artifact_kind": "semanticMetadata",
+      "key": "descriptorID BE8",
+      "required_fields": {
+        "descriptorID": "u64",
+        "title": "exactText",
+        "description": "exactText",
+        "titleOrigin": "origin",
+        "descriptionOrigin": "origin",
+        "schemaRevision": "revision",
+        "authorityRevision": "revision",
+        "variantRevision": "revision",
+        "requiredInParent": "constraintKnowledge",
+        "allowsNull": "constraintKnowledge",
+        "annotationArtifacts": "list(artifact)"
+      },
+      "context": [
+        "descriptor policy",
+        "generation-local descriptor namespace"
+      ]
+    },
+    {
+      "id": "scc.node-semantics.v1",
+      "artifact_kind": "semanticMetadata",
+      "key": "nodeID BE8",
+      "required_fields": {
+        "descriptorID": "u64",
+        "facets": "list(facet)",
+        "associations": "list(association)"
+      },
+      "context": [
+        "root/value-directory",
+        "descriptor table",
+        "semantic plan"
+      ]
+    },
+    {
+      "id": "scc.identity.v1",
+      "artifact_kind": "identityIndex",
+      "key": "exact entryID UTF8",
+      "required_fields": {
+        "ordinal": "u64"
+      },
+      "context": [
+        "generation/collection/root/policy",
+        "record/identified/anonymous counts"
+      ]
+    },
+    {
+      "id": "scc.reference.v1",
+      "artifact_kind": "referenceTable",
+      "key": "nodeID BE8 + relationName UTF8",
+      "required_fields": {
+        "status": "resolved|nullValue|unresolved",
+        "targetCollection": "nullable(exactText)",
+        "targetID": "nullable(exactText)",
+        "targetOrdinal": "nullable(u64)",
+        "ruleRevision": "revision"
+      },
+      "context": [
+        "generation/source/target indexes",
+        "declared rule catalog"
+      ]
+    },
+    {
+      "id": "scc.view-member.v1",
+      "artifact_kind": "viewMembers",
+      "key": "viewOrdinal BE8",
+      "required_fields": {
+        "collection": "exactText",
+        "ownerOrdinal": "u64",
+        "stableID": "nullable(exactText)"
+      },
+      "context": [
+        "generation/view/definition/order/population/lifetime/duplicates"
+      ]
+    },
+    {
+      "id": "scc.schema-resource.v1",
+      "artifact_kind": "schemaBundle",
+      "key": "exact resolved URI UTF8",
+      "required_fields": {
+        "resourceURI": "exactText",
+        "schemaDocument": "artifact",
+        "dialect": "exactText",
+        "registryRevision": "revision",
+        "formatPolicyRevision": "revision"
+      },
+      "context": [
+        "schema authority and engine profile"
+      ]
+    },
+    {
+      "id": "scc.product.v1",
+      "artifact_kind": "productCatalog",
+      "key": "product tag + owner coordinates + exact name",
+      "required_fields": {
+        "productTag": "body|resource|representation",
+        "status": "qualified|notRequested|unavailable|optionalFailure",
+        "name": "exactText",
+        "payloadArtifact": "nullable(artifact)",
+        "diagnosticArtifact": "nullable(artifact)",
+        "metadata": "productPayload"
+      },
+      "context": [
+        "generation/owner",
+        "qualification and availability policy"
+      ]
+    },
+    {
+      "id": "scc.dependency.v1",
+      "artifact_kind": "dependencyLedger",
+      "key": "stageName framing + edgeOrdinal BE8",
+      "required_fields": {
+        "stage": "exactText",
+        "edgeOrdinal": "u64",
+        "claim": "dependencyClaim"
+      },
+      "context": [
+        "complete stage DAG/read-set/adoption policy"
+      ]
+    },
+    {
+      "id": "scc.evidence.v1",
+      "artifact_kind": "evidence",
+      "key": "stageName framing + receiptOrdinal BE8",
+      "required_fields": {
+        "category": "source|fanout|materialization|schema|identity|reference|view|representation|resource|dependency|adoption|accounting",
+        "issuer": "exactText",
+        "issuerRevision": "revision",
+        "buildID": "build",
+        "planRevision": "revision",
+        "stage": "exactText",
+        "inputs": "list(dependencyClaim)",
+        "outputs": "list(artifact)",
+        "outcome": "completed|adopted|permittedAbsence",
+        "payloadProfile": "exactText",
+        "payloadRevision": "revision",
+        "payloadArtifact": "nullable(artifact)",
+        "limitations": "list(exactText)",
+        "counters": "list(counter)"
+      },
+      "context": [
+        "designated issuer and exact required receipt set"
+      ]
+    },
+    {
+      "id": "scc.plan-section.v1",
+      "artifact_kind": "plan",
+      "key": "exact sectionName UTF8",
+      "required_fields": {
+        "section": "exactText",
+        "payloadProfile": "exactText",
+        "payloadRevision": "revision",
+        "payloadArtifact": "nullable(artifact)"
+      },
+      "context": [
+        "admitted S13 plan and actual S04 program profiles"
+      ]
+    },
+    {
+      "id": "scc.policy-section.v1",
+      "artifact_kind": "policy",
+      "key": "exact policySection UTF8",
+      "required_fields": {
+        "section": "generation|activation|retention|budgets",
+        "payloadProfile": "exactText",
+        "payloadRevision": "revision",
+        "payloadArtifact": "nullable(artifact)"
+      },
+      "context": [
+        "registered qualified policy and S14 defaults"
+      ]
+    },
+    {
+      "id": "scc.authority.v1",
+      "artifact_kind": "authorityState",
+      "key": "exact collectionName UTF8",
+      "required_fields": {
+        "state": "selected|pinned|retired",
+        "schemaAuthority": "authored|declarationGenerated|initialInferredBootstrap|frozenInferred",
+        "originAuthority": "authored|declarationGenerated|initialInferredBootstrap",
+        "schemaRevision": "revision",
+        "schemaArtifact": "artifact",
+        "establishedBy": "generation",
+        "inferenceReport": "nullable(artifact)",
+        "policyRevision": "revision",
+        "retiredAtEpoch": "nullable(u64)"
+      },
+      "context": [
+        "scope/predecessor/transition purpose",
+        "keep origin of pin establishment on refresh"
+      ]
+    },
+    {
+      "id": "scc.read-catalog.v1",
+      "artifact_kind": "sealTransport",
+      "key": "tag + exact name/digest",
+      "required_fields": {
+        "recordTag": "header|target|view|artifact|profile",
+        "value": "readCatalogValue"
+      },
+      "context": [
+        "manifest revision and exact projection completeness"
+      ]
+    }
+  ]
+}

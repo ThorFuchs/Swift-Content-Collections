@@ -1,0 +1,213 @@
+{
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "swift-content-check-record-v1"
+    },
+    "checkID": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "lane": {
+      "type": "string",
+      "enum": [
+        "MAC_ARM64",
+        "LINUX_X64",
+        "LINUX_ARM64",
+        "IOS_DEVICE",
+        "IOS_SIM",
+        "WASI_CORE",
+        "MAC_INTEL_DISCOVERY",
+        "LIQUID_SEPARATE",
+        "VAPOR_SEPARATE"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "passed",
+        "failed",
+        "blocked",
+        "notRun",
+        "notApplicable"
+      ]
+    },
+    "codeRevision": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "resolvedLockDigest": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nativeInventoryDigest": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "fixtureInventoryDigest": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "buildTupleDigest": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "command": {
+      "type": "object",
+      "properties": {
+        "argv": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "string",
+            "maxLength": 8192
+          }
+        },
+        "workingDirectoryRole": {
+          "type": "string",
+          "enum": [
+            "root",
+            "externalCore",
+            "externalReader",
+            "externalLiquid",
+            "externalVapor",
+            "separateBenchmarkPackage",
+            "nativeBuild",
+            "fixtureStore"
+          ]
+        }
+      },
+      "required": [
+        "argv",
+        "workingDirectoryRole"
+      ],
+      "additionalProperties": false
+    },
+    "exitCode": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "artifacts": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]*$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 67108864
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "expectedScope": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8192
+    },
+    "observedScope": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 8192
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "blocker": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 8192
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "format",
+    "checkID",
+    "lane",
+    "status",
+    "codeRevision",
+    "resolvedLockDigest",
+    "nativeInventoryDigest",
+    "fixtureInventoryDigest",
+    "buildTupleDigest",
+    "command",
+    "exitCode",
+    "artifacts",
+    "expectedScope",
+    "observedScope",
+    "blocker"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:swift-content:check-record-v1",
+  "description": "Structure only. Passed and notApplicable states require semantic/provenance/lane/evidence checks. Exact relative-path safety is also semantic."
+}

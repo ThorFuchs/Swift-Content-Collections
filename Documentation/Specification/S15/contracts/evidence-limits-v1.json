@@ -1,0 +1,12 @@
+{
+  "profile": "scc-qualification-evidence-limits-v1",
+  "artifactBytes": 67108864,
+  "artifactsPerCheck": 256,
+  "aggregateArtifactBytesPerCheck": 134217728,
+  "checkRecordBytes": 8388608,
+  "argvUTF8Bytes": 65536,
+  "returnBundleBytes": 1073741824,
+  "returnBundleFiles": 4096,
+  "pathUTF8Bytes": 4096,
+  "semantics": "inclusive finite admission bounds;actual identity/fixture/source evidence cannot be silently truncated. Oversize required evidence blocks bundling until explicit separately qualified revision/partition,not pass. Raw logs use recorded bounded capture/truncation facts and private originals under actual authority."
+}

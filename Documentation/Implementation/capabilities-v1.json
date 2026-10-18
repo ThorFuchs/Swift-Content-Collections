@@ -1,0 +1,223 @@
+{
+  "capabilities": [
+    {
+      "id": "CAP-01",
+      "title": "Semantic content core",
+      "owners": [
+        "ContentCollectionsCore"
+      ],
+      "gateFamily": "publicAPI",
+      "implementationTask": "materialize exact contracts/tests and coverage in S16; implement via actual owners/public siblings; retain applicable gates",
+      "state": "notImplemented",
+      "tasks": [
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "CAP-02",
+      "title": "Host-authored plans",
+      "owners": [
+        "ContentCollectionsCompiler",
+        "swift-content"
+      ],
+      "gateFamily": "build",
+      "implementationTask": "materialize exact contracts/tests and coverage in S16; implement via actual owners/public siblings; retain applicable gates",
+      "state": "notImplemented",
+      "tasks": [
+        "T14",
+        "T15",
+        "T18"
+      ]
+    },
+    {
+      "id": "CAP-03",
+      "title": "Acquisition lifecycle",
+      "owners": [
+        "ContentCollectionsAcquisition"
+      ],
+      "gateFamily": "nativeSourcesStore",
+      "implementationTask": "materialize exact contracts/tests and coverage in S16; implement via actual owners/public siblings; retain applicable gates",
+      "state": "notImplemented",
+      "tasks": [
+        "T08"
+      ]
+    },
+    {
+      "id": "CAP-04",
+      "title": "Sources and formats",
+      "owners": [
+        "provider and format adapters"
+      ],
+      "gateFamily": "nativeSourcesStore",
+      "implementationTask": "materialize exact contracts/tests and coverage in S16; implement via actual owners/public siblings; retain applicable gates",
+      "state": "notImplemented",
+      "tasks": [
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T16"
+      ]
+    },
+    {
+      "id": "CAP-05",
+      "title": "Materialization coordination",
+      "owners": [
+        "ContentCollectionsCompiler"
+      ],
+      "gateFamily": "atlas",
+      "implementationTask": "materialize exact contracts/tests and coverage in S16; implement via actual owners/public siblings; retain applicable gates",
+      "state": "notImplemented",
+      "tasks": [
+        "T14",
+        "T15"
+      ]
+    },
+    {
+      "id": "CAP-06",
+      "title": "Derivations and dependencies",
+      "owners": [
+        "ContentCollectionsCompiler"
+      ],
+      "gateFamily": "atlas",
+      "implementationTask": "materialize exact contracts/tests and coverage in S16; implement via actual owners/public siblings; retain applicable gates",
+      "state": "notImplemented",
+      "tasks": [
+        "T15"
+      ]
+    },
+    {
+      "id": "CAP-07",
+      "title": "Schema and descriptors",
+      "owners": [
+        "ContentCollectionsSchema"
+      ],
+      "gateFamily": "publicAPI",
+      "implementationTask": "materialize exact contracts/tests and coverage in S16; implement via actual owners/public siblings; retain applicable gates",
+      "state": "notImplemented",
+      "tasks": [
+        "T07"
+      ]
+    },
+    {
+      "id": "CAP-08",
+      "title": "Representations and resources",
+      "owners": [
+        "Core",
+        "Compiler",
+        "representation adapters"
+      ],
+      "gateFamily": "media",
+      "implementationTask": "materialize exact contracts/tests and coverage in S16; implement via actual owners/public siblings; retain applicable gates",
+      "state": "notImplemented",
+      "tasks": [
+        "T16",
+        "T17"
+      ]
+    },
+    {
+      "id": "CAP-09",
+      "title": "Evidence and sealing",
+      "owners": [
+        "ContentCollectionsCompiler"
+      ],
+      "gateFamily": "codecs",
+      "implementationTask": "materialize exact contracts/tests and coverage in S16; implement via actual owners/public siblings; retain applicable gates",
+      "state": "notImplemented",
+      "tasks": [
+        "T14",
+        "T15"
+      ]
+    },
+    {
+      "id": "CAP-10",
+      "title": "Storage and reading",
+      "owners": [
+        "ContentCollectionsStorage",
+        "ContentCollectionsCore"
+      ],
+      "gateFamily": "nativeSourcesStore",
+      "implementationTask": "materialize exact contracts/tests and coverage in S16; implement via actual owners/public siblings; retain applicable gates",
+      "state": "notImplemented",
+      "tasks": [
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "CAP-11",
+      "title": "Refresh and reuse",
+      "owners": [
+        "ContentCollectionsCompiler"
+      ],
+      "gateFamily": "atlas",
+      "implementationTask": "materialize exact contracts/tests and coverage in S16; implement via actual owners/public siblings; retain applicable gates",
+      "state": "notImplemented",
+      "tasks": [
+        "T15"
+      ]
+    },
+    {
+      "id": "CAP-12",
+      "title": "Consumer and host integration",
+      "owners": [
+        "ContentCollections",
+        "ContentCollectionsLiquid"
+      ],
+      "gateFamily": "richHost",
+      "implementationTask": "materialize exact contracts/tests and coverage in S16; implement via actual owners/public siblings; retain applicable gates",
+      "state": "notImplemented",
+      "tasks": [
+        "T01",
+        "T05",
+        "T19"
+      ]
+    },
+    {
+      "id": "CAP-13",
+      "title": "CLI and structured output",
+      "owners": [
+        "swift-content"
+      ],
+      "gateFamily": "CLI",
+      "implementationTask": "materialize exact contracts/tests and coverage in S16; implement via actual owners/public siblings; retain applicable gates",
+      "state": "notImplemented",
+      "tasks": [
+        "T18"
+      ]
+    },
+    {
+      "id": "CAP-14",
+      "title": "Operational contract",
+      "owners": [
+        "all components under S14"
+      ],
+      "gateFamily": "operations",
+      "implementationTask": "materialize exact contracts/tests and coverage in S16; implement via actual owners/public siblings; retain applicable gates",
+      "state": "notImplemented",
+      "tasks": [
+        "T02",
+        "T20"
+      ]
+    },
+    {
+      "id": "CAP-15",
+      "title": "Qualification and developer experience",
+      "owners": [
+        "repository qualification and documentation"
+      ],
+      "gateFamily": "coverage",
+      "implementationTask": "materialize exact contracts/tests and coverage in S16; implement via actual owners/public siblings; retain applicable gates",
+      "state": "notImplemented",
+      "tasks": [
+        "T00",
+        "T03",
+        "T20",
+        "T21",
+        "T22"
+      ]
+    }
+  ]
+}

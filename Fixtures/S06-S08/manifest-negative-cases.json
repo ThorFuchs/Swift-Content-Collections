@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "base": "manifest-example.json",
+  "base_has_real_closure": false,
+  "cases": [
+    {
+      "id": "M-version",
+      "change": "format = scc-manifest-v999",
+      "expected": "shape_rejection"
+    },
+    {
+      "id": "M-epoch",
+      "change": "expectedActive.selectionEpoch = -1",
+      "expected": "shape_rejection"
+    },
+    {
+      "id": "M-document-count",
+      "change": "targets[0].rootMode = document while recordCount = 0",
+      "expected": "shape_rejection"
+    },
+    {
+      "id": "M-extra-field",
+      "change": "add undeclared top-level field",
+      "expected": "shape_rejection"
+    },
+    {
+      "id": "M-zero-id",
+      "change": "generationID = g1- plus 32 zeros",
+      "expected": "shape_rejection"
+    },
+    {
+      "id": "M-missing-root",
+      "change": "omit targets[0].rootArtifact",
+      "expected": "shape_rejection"
+    },
+    {
+      "id": "M-duplicate-name",
+      "change": "two targets have identical decoded collectionID",
+      "expected": "semantic_name_collision"
+    },
+    {
+      "id": "M-foreign-store",
+      "change": "expectedActive.storeID differs from storeID",
+      "expected": "semantic_token_mismatch"
+    },
+    {
+      "id": "M-absent-artifact",
+      "change": "catalog refers to missing inventory revision",
+      "expected": "artifactClosureIncomplete"
+    },
+    {
+      "id": "M-dependency-cycle",
+      "change": "artifact A depends B and B depends A",
+      "expected": "artifactDependencyCycle"
+    },
+    {
+      "id": "M-orphan",
+      "change": "inventory contains unexplained unreachable artifact",
+      "expected": "artifactClosureIncomplete"
+    },
+    {
+      "id": "M-hash-only",
+      "change": "shape remains valid but bytes/digests are synthetic",
+      "expected": "not_an_accepted_seal"
+    }
+  ]
+}

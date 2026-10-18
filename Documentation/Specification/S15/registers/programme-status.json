@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-18",
+  "scope_capabilities": 15,
+  "full_repository_implementation_ready": false,
+  "chapters": [
+    {
+      "id": "S00",
+      "status": "specified_for_this_milestone"
+    },
+    {
+      "id": "S01",
+      "status": "specified_for_this_milestone"
+    },
+    {
+      "id": "S02",
+      "status": "specified_for_this_milestone"
+    },
+    {
+      "id": "S03",
+      "status": "specified_for_this_milestone_implementation_qualification_pending"
+    },
+    {
+      "id": "S04",
+      "status": "pending_detailed_specification"
+    },
+    {
+      "id": "S05",
+      "status": "specified_for_this_milestone_implementation_qualification_pending"
+    },
+    {
+      "id": "S06",
+      "status": "specified_for_this_milestone_implementation_qualification_pending"
+    },
+    {
+      "id": "S07",
+      "status": "content_policy_and_host_placement_specified_native_and_upstream_integration_pending"
+    },
+    {
+      "id": "S08",
+      "status": "specified_for_this_milestone_implementation_qualification_pending"
+    },
+    {
+      "id": "S09",
+      "status": "specified_for_this_milestone_native_implementation_qualification_pending"
+    },
+    {
+      "id": "S10",
+      "status": "specified_backend_source_inspection_complete_implementation_qualification_pending"
+    },
+    {
+      "id": "S11",
+      "status": "specified_native_provider_contracts_source_inspected_runtime_qualification_pending"
+    },
+    {
+      "id": "S12",
+      "status": "consumer_contracts_source_inspected_rich_Liquid_and_Vapor_integration_gated"
+    },
+    {
+      "id": "S13",
+      "status": "authoring_lowering_CLI_export_contracts_specified_transform_and_native_qualification_pending"
+    },
+    {
+      "id": "S14",
+      "status": "cross_cutting_contracts_specified_public_sibling_accounting_inspected_native_qualification_pending"
+    },
+    {
+      "id": "S15",
+      "status": "qualification_platform_benchmark_and_candidate_pin_contracts_specified_execution_pending"
+    },
+    {
+      "id": "S16",
+      "status": "pending_detailed_specification"
+    }
+  ],
+  "milestone_limits": {
+    "S00": "reconciled logical baseline; full source preservation",
+    "S01": "semantic read contracts; remaining facet/physical details assigned",
+    "S02": "topology/ownership; actual backend/pins assigned S10/S11/S15",
+    "S03": "observable contracts/API targets; native backend and Swift actor qualification pending",
+    "S05": "authority/inference/descriptor contracts; public sibling consumer qualification and activation implementation pending",
+    "S07": "body/facet/resource/representation policy contracts; backends/physical encoding/Liquid integration pending",
+    "S06": "reference/view/dependency contracts; actual transform membership binding and Swift qualification pending",
+    "S08": "candidate/manifest/identity/activation semantics; S09 physical codecs/transactions/leases and crash qualification pending",
+    "S09": "native profile/DDL/byte-table-row formats/read-pin/activation/GC contracts; native Swift/OS/fault qualification and S04/S13 semantic payload integrations pending",
+    "S10": "20 profiles, selected source-inspected backends/private graph, source projections and pull route; no Swift/native runtime qualification or release pins",
+    "S11": "included provider profiles, composite unit coordination, NIO/TLS transport and native authority/SQLite mapping/evidence specified; Swift/OS/network/fault execution and release pins pending",
+    "S12": "native exposure, numeric mapping, trusted bundle/output/resource delivery contracts specified against fresh main sources; required system public API absent and Vapor source unavailable; Swift/runtime qualification pending",
+    "S13": "strict authoring/control/export schemas, canonical typed plan sections, native CLI/exit/output contracts and exact JSON/tabular/page profiles specified; actual public S04 transform codecs and Swift/native implementation pending",
+    "S14": "Typed failures/dispositions, finite shared ledgers and sibling allowance settlement, cancellation/cleanup, deterministic identity, privacy/trust and compatibility specified; static packet QA only",
+    "S15": "Exact implementation candidate revisions and source inspections, cumulative qualification index, thirteen source-to-seal fixture tasks, native/media build profiles, capability lanes, fault hooks, performance method and evidence acceptance specified; no Content runtime or qualified release lock"
+  },
+  "dependency_gates": {
+    "JSONTransform": "pending public sibling contract",
+    "LiquidSystemValues": "Still absent from inspected 80fc06c public value/engine surface; keep S12 actual upstream gate.",
+    "ArtifactEncoding": "S08/S09 physical containers and profiles specified; actual Swift round-trip/semantic codec integration qualification pending",
+    "FormatAndHTTPBackends": "S10/S11 choices and contracts specified; actual macOS/Linux execution and pins S15 pending",
+    "SchemaAnnotations": "public route inspected; complete/dynamic annotation consumer qualification pending",
+    "FragmentQualification": "S10 Lexbor/WebURL route specified; complete error/token observation, round-trip and actual Liquid placement qualification pending",
+    "CumulativeBudgetBridge": "S14 public report/allowance bridge specified; actual Swift/native accounting and fault qualification S15 pending",
+    "ActivationAndLeases": "S09 single-db short-transaction and quiescent lock/pin protocol specified; native crash/lock/lease/GC evidence pending",
+    "ViewMembershipBinding": "S04 public JSONTransform token/ordinal channel pending",
+    "PlanCanonicalLowering": "S13 type-directed logical/section/policy byte contracts specified; actual native owner codecs/SCCT reconstruction and public S04 program codecs qualification pending",
+    "NativeSQLiteAndCryptoPins": "S15 SQLite source commit/Fossil identity, generation recipe and private flags fixed; Crypto 5.0.1 exact candidate; generated amalgamation/symbol/compile/runtime evidence pending.",
+    "MetadataPayloadCodecs": "S09 containers + S11 source facts + S12 publication map + S13 admitted-plan sections specified; actual S04 program payload still gated; native codec execution pending",
+    "NativeFormatPins": "S15 exact source candidates and build profiles selected; generated-source hashes, compiler/SDK/OS tuple, actual lock/build/security/notices and behavioral qualification pending.",
+    "HTTPPeerAndFilesystemConfinement": "S11 precise per-profile authority and connection/descriptor rules specified; native race/peer/cancellation qualification pending",
+    "SQLiteSourceAndPrivateBinding": "S11 query/cell/snapshot/namespace rules and private binding choice specified; S09 source/store engine qualification S15 pending",
+    "VaporHostAPI": "Actual public source now accessible at 2bdfb66; Encodable/renderLiquid routes inspected; required rich system/exact-registry reconciliation and host consumer qualification still gated.",
+    "InlineResourceMedia": "S15 private CContentMedia codec candidates and static-image acceptance selected; allocator/terminal/framing/decode/native qualification pending.",
+    "SiblingPinReconciliation": "S15 exact root candidate JSON pin fixed; actual resolver/public-consumer qualification pending. Liquid main refreshed; Vapor exact prior Liquid pin requires explicit coordinated migration.",
+    "TemplateExactIdentity": "initial ASCII inventory restricts current String-keyed partial APIs; exact-key upstream/Vapor migration separate",
+    "CLIAuthorityAndOutput": "S13 explicit grants/native binding/output no-replace and mutation-report dispositions specified; Darwin/Linux native qualification S15 pending"
+  },
+  "next_tranche": [
+    "S16 conditional full scaffold and Codex implementation handoff using S15 candidate/check contracts",
+    "S04 when the actual public JSONTransform contract is delivered",
+    "Implement and qualify native/public-consumer lanes; promote only evidence-backed capability claims",
+    "Coordinate required rich Liquid/Vapor exact-registry/media integration without losing blockers"
+  ],
+  "new_runtime_proofs": 0
+}

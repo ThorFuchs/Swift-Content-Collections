@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:swift-content:verify-request:v1",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "swift-content-verify-v1"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "generation": {
+      "oneOf": [
+        {
+          "const": "active"
+        },
+        {
+          "type": "string",
+          "pattern": "^g1-[0-9a-f]{32}$"
+        }
+      ]
+    },
+    "selection": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "completeClosure"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "artifact"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^r1-[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "kind",
+            "revision"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "maximumBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "maximumRows": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "maximumWorkUnits": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        }
+      },
+      "required": [
+        "maximumBytes",
+        "maximumRows",
+        "maximumWorkUnits"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "generation",
+    "selection",
+    "limits"
+  ],
+  "additionalProperties": false
+}

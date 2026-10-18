@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "checks": [
+    "All JSON documents parse without binary-float conversion",
+    "44 requirements have 44 explicitly unexecuted qualification scenarios",
+    "Prior packet and nested S00-S02 baseline are byte-identical; prior ZIP CRC valid",
+    "135 unique API owners retain all 104 prior reservations; 16-product graph unchanged and acyclic",
+    "All 18 F03 and 36 F05 rule IDs have retained-obligation crosswalks",
+    "All 5 public-source evidence files match their pinned Git blob IDs",
+    "Manifest schema local references and illustrative required-key alignment resolve (no schema engine executed)",
+    "Candidate-state register is well-formed and keeps activation separate",
+    "All local Markdown links and intended API-name reservations resolve",
+    "83 expected-outcome/literal cases are well-formed; 16 wire and 2 domain-frame literal hashes agree",
+    "Programme retains pending integration/physical-store work and zero new runtime proofs",
+    "SHA256 manifest covers every packet file except itself"
+  ],
+  "errors": [],
+  "executed_runtime_proofs": 0,
+  "not_executed": [
+    "Swift compilation/external consumer",
+    "production SCCV codec/reference/view evaluation",
+    "JSON Schema engine validation of manifest examples",
+    "actual JSONTransform membership binding",
+    "native activation/cancellation/crash/lease/GC qualification"
+  ]
+}

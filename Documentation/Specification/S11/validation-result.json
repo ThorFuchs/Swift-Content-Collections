@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "date": "2026-10-18",
+  "validation_kind": "static_specification_packet_QA",
+  "requirements": 50,
+  "planned_unexecuted_scenarios": 50,
+  "provider_profiles": 13,
+  "expected_unexecuted_provider_cases": 202,
+  "expected_unexecuted_lifetime_cases": 15,
+  "cumulative_API_targets": 193,
+  "root_products": 16,
+  "graph_nodes": 26,
+  "source_snapshots": 15,
+  "typed_source_fact_kinds": 14,
+  "canonical_CIDR_entries_checked": 25,
+  "new_runtime_proofs": 0,
+  "Swift_native_provider_or_database_tests_executed": false
+}

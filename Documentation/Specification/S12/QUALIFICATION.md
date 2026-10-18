@@ -1,0 +1,13 @@
+# S12 implementation qualification plan
+
+Every registers/qualification-scenarios.json record is planned_not_executed. Fixtures describe expected outcomes. This session executes static artifact validation only, not Swift/macOS/Linux/native/Vapor runtime or performance proofs.
+
+Implementation must compile external native consumers using published products and public imports, then exercise the expected native/exposure/numeric/template/system/context/resource/lifetime cases. Use actual current public Swift-JSON integer/exact-double/numericText APIs and Liquid values/engine/inspection APIs, with no @testable, parser-internal or package-only meter access. Test ordinary profile now if implementing that scoped subset. The rich matrix remains blocked until a sibling public pin supplies it; skipping it cannot yield a full integration pass.
+
+Required native lanes include canonical-equivalent keys, missing/null/empty roots, anonymous/stable records and reference-only views, complete-versus-page late membership, exact number conversion and report overflow, scope close/activation during prepare/render, concurrent requests, cancellation at each suspension, independent in-flight ledgers, finite aliases and complete rollback on failures. Preserve original values and restricted representation provenance.
+
+Rich sibling qualification must execute the full handoff primary/decoration/namespace/availability/limits matrix against both standard and extended profiles, exact-once encoded text/fragment outputs in reviewed template contexts and unchanged Shopify corpus. Current inspectors are exercised for literal dependencies/cycles/dynamic findings; they are not treated as context validators. Template bundle identity includes actual suffix resolution and trusted review revision.
+
+Resource lanes require qualified actual media bytes before inline image use; route/access-partition collisions; exact pinned bytes/media; no MIME inference; GET/HEAD byte counts and headers; unauthorized and retired route failures; cancellation and response completion releasing pins; published generation protection across activation and cache lifetime; concurrent S09 GC protection. Vapor lanes wait for actual public manifest/render APIs and use a real composed request lifecycle. No successful old/local checkpoint can certify a new source pin.
+
+Native timing/RSS/throughput measurements belong to S15. Logical limits are policy, cooperative cancellation is not preemption, and a reviewed host template is a trust premise rather than an untrusted-template sandbox proof. New architecture runtime proofs performed by this packet: zero.

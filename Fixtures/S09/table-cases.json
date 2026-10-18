@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "status": "expected_behaviors_not_executed",
+  "cases": [
+    {
+      "id": "C-table-empty",
+      "trigger": "empty complete table",
+      "expected": "verified_absence"
+    },
+    {
+      "id": "C-table-duplicate",
+      "trigger": "two identical byte keys",
+      "expected": "reject_duplicate_key"
+    },
+    {
+      "id": "C-table-unicode",
+      "trigger": "distinct exact UTF8 scalar keys",
+      "expected": "two_distinct_rows"
+    },
+    {
+      "id": "C-table-fence",
+      "trigger": "child fences overlap",
+      "expected": "physicalObjectInvalid"
+    },
+    {
+      "id": "C-table-size",
+      "trigger": "key longer than 8192 bytes",
+      "expected": "profile_limit_failure_no_truncation"
+    },
+    {
+      "id": "C-table-missing-row",
+      "trigger": "leaf authenticates required row but bytes absent",
+      "expected": "artifactIntegrityFailure"
+    },
+    {
+      "id": "C-table-sql-absence",
+      "trigger": "SQL cache misses existing key",
+      "expected": "verified_tree_wins_or_integrity_failure"
+    },
+    {
+      "id": "C-table-tail",
+      "trigger": "internal greedy packing leaves one child",
+      "expected": "canonical_two-group_redistribution"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# S14 examples
+
+These are specification examples, not actual runtime-generated evidence or operational production authority. Repeated-digit revision/digest values are synthetic placeholders and cannot satisfy a production-qualified registry. The read policy illustrates the complete finite metric roster; its effective caps must additionally fit requested/ancestor/local/native minima. The capability example deliberately claims source inspection only and has no runtime evidence digest. Diagnostic expectations use synthetic correlation tokens and fixed safe message references. The fixtures' unsafe input descriptions are test data, not default diagnostic output.

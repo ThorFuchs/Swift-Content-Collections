@@ -1,0 +1,9 @@
+# S10 qualification plan
+
+42 requirements each have a corresponding planned implementation scenario. fixtures/format-cases.json contains 180 expected format/qualification cases; fixtures/lifecycle-cases.json adds 14 control/lifetime cases. None has been executed against Swift/native adapters in this specification turn. Expected acceptance means what the implementation must prove, not that a selected engine was observed accepting it.
+
+Run the format cases at every meaningful byte split: every byte for short UTF-8/quote/CRLF/entity examples, deterministic bounded partitions for larger cases, with provider errors/cancel inserted before EOF and after provisional output. Compare exact JSON using public Swift-JSON exact keys/numbers and object member order, not Foundation/Double dictionaries. Native JSON projections must finish before accepted records and completion receipts are minted. Golden strings/trees and documented error categories are semantic targets; S14 fixes stable diagnostic code spelling.
+
+Add boundary cases at every inclusive limit and one above, repeated-small-value cumulative exhaustion, native allocation failure where supported, concurrent next/abort races, retained input/output lifetime, and no uncharged copies. Native engine crashes or unavailable hooks are qualification failures, never optional data outcomes. Build external consumers for Core, Formats, each rich adapter, Compiler built-ins and the complete native CLI. Run HTML malicious/repair/entity/namespace/control/resource cases through the real parser and serializer, never a mocked safe flag.
+
+Inspect engine upgrades for grammar/security/license changes and rerun the entire applicable corpus. The packet's verify_packet.py checks its own registers, source identities, fixture syntax, XML expected shapes, file integrity, graph and preservation; it does not implement or run these parser tests.

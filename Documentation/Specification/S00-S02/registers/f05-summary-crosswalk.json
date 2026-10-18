@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "compact_rules": [
+    {
+      "compact_id": "F05-01",
+      "detailed_rules": [
+        "SCC-F05-013"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-02",
+      "detailed_rules": [
+        "SCC-F05-004",
+        "SCC-F05-005",
+        "SCC-F05-007"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-03",
+      "detailed_rules": [
+        "SCC-F05-004",
+        "SCC-F05-005"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-04",
+      "detailed_rules": [
+        "SCC-F05-007"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-05",
+      "detailed_rules": [
+        "SCC-F05-006"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-06",
+      "detailed_rules": [
+        "SCC-F05-008",
+        "SCC-F05-009",
+        "SCC-F05-010"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-07",
+      "detailed_rules": [
+        "SCC-F05-010",
+        "SCC-F05-011"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-08",
+      "detailed_rules": [
+        "SCC-F05-009",
+        "SCC-F05-011"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-09",
+      "detailed_rules": [
+        "SCC-F05-014"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-10",
+      "detailed_rules": [
+        "SCC-F05-015"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-11",
+      "detailed_rules": [
+        "SCC-F05-016"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-12",
+      "detailed_rules": [
+        "SCC-F05-017"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-13",
+      "detailed_rules": [
+        "SCC-F05-018"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-14",
+      "detailed_rules": [
+        "SCC-F05-019"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-15",
+      "detailed_rules": [
+        "SCC-F05-014",
+        "SCC-F05-019"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-16",
+      "detailed_rules": [
+        "SCC-F05-020"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-17",
+      "detailed_rules": [
+        "SCC-F05-021"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-18",
+      "detailed_rules": [
+        "SCC-F05-013",
+        "SCC-F05-014",
+        "SCC-F05-019"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-19",
+      "detailed_rules": [
+        "SCC-F05-022",
+        "SCC-F05-031"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-20",
+      "detailed_rules": [
+        "SCC-F05-022"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-21",
+      "detailed_rules": [
+        "SCC-F05-024",
+        "SCC-F05-025"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-22",
+      "detailed_rules": [
+        "SCC-F05-025"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-23",
+      "detailed_rules": [
+        "SCC-F05-026",
+        "SCC-F05-029"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-24",
+      "detailed_rules": [
+        "SCC-F05-027"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-25",
+      "detailed_rules": [
+        "SCC-F05-028"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-26",
+      "detailed_rules": [
+        "SCC-F05-030"
+      ],
+      "additional_contract": null
+    },
+    {
+      "compact_id": "F05-27",
+      "detailed_rules": [
+        "SCC-F05-019"
+      ],
+      "additional_contract": "foundation ADR-004 qualified representations"
+    },
+    {
+      "compact_id": "F05-28",
+      "detailed_rules": [
+        "SCC-F05-033"
+      ],
+      "additional_contract": null
+    }
+  ],
+  "detailed_rules_retained_directly": [
+    "SCC-F05-001",
+    "SCC-F05-002",
+    "SCC-F05-003",
+    "SCC-F05-004",
+    "SCC-F05-005",
+    "SCC-F05-006",
+    "SCC-F05-007",
+    "SCC-F05-008",
+    "SCC-F05-009",
+    "SCC-F05-010",
+    "SCC-F05-011",
+    "SCC-F05-012",
+    "SCC-F05-013",
+    "SCC-F05-014",
+    "SCC-F05-015",
+    "SCC-F05-016",
+    "SCC-F05-017",
+    "SCC-F05-018",
+    "SCC-F05-019",
+    "SCC-F05-020",
+    "SCC-F05-021",
+    "SCC-F05-022",
+    "SCC-F05-023",
+    "SCC-F05-024",
+    "SCC-F05-025",
+    "SCC-F05-026",
+    "SCC-F05-027",
+    "SCC-F05-028",
+    "SCC-F05-029",
+    "SCC-F05-030",
+    "SCC-F05-031",
+    "SCC-F05-032",
+    "SCC-F05-033",
+    "SCC-F05-034",
+    "SCC-F05-035",
+    "SCC-F05-036"
+  ],
+  "candidate_overview_map": {
+    "SCC-001": "BL-02",
+    "SCC-002": "BL-13",
+    "SCC-003": "BL-08",
+    "SCC-004": "BL-04",
+    "SCC-005": "BL-06",
+    "SCC-006": "BL-02",
+    "SCC-007": "BL-25",
+    "SCC-008": "BL-36",
+    "SCC-009": "BL-13",
+    "SCC-010": "BL-30"
+  }
+}

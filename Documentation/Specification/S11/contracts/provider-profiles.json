@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "id": "memory-json-v1",
+      "owner": "ContentCollectionsAcquisition",
+      "route": "structured",
+      "authority": "invocation-owned immutable exact JSON",
+      "locator": "logical value ordinal",
+      "consistency_limit": "no external snapshot claim",
+      "status": "specified_source_inspected_runtime_qualification_pending"
+    },
+    {
+      "id": "memory-bytes-v1",
+      "owner": "ContentCollectionsAcquisition",
+      "route": "bytes",
+      "authority": "complete immutable supplied bytes",
+      "locator": "byte offsets",
+      "consistency_limit": "exact supplied buffer",
+      "status": "specified_source_inspected_runtime_qualification_pending"
+    },
+    {
+      "id": "host-rows-v1",
+      "owner": "ContentCollectionsAcquisition",
+      "route": "structured",
+      "authority": "registered trusted producer with finalize/abort",
+      "locator": "host-declared logical row",
+      "consistency_limit": "actual registered host consistency only",
+      "status": "specified_source_inspected_runtime_qualification_pending"
+    },
+    {
+      "id": "file-handle-v1",
+      "owner": "ContentCollectionsFilesystem",
+      "route": "bytes",
+      "authority": "host-granted duplicated regular-file FD",
+      "locator": "observed file + byte offsets",
+      "consistency_limit": "endpoint checks + observed byte digest",
+      "status": "specified_source_inspected_runtime_qualification_pending"
+    },
+    {
+      "id": "file-root-lineage-v1",
+      "owner": "ContentCollectionsFilesystem",
+      "route": "bytes",
+      "authority": "owned root FD, no-symlink descriptor lineage",
+      "locator": "exact root-relative observed UTF-8 path",
+      "consistency_limit": "endpoint observations; rename lineage explicit",
+      "status": "specified_source_inspected_runtime_qualification_pending"
+    },
+    {
+      "id": "directory-root-lineage-v1",
+      "owner": "ContentCollectionsFilesystem",
+      "route": "composite",
+      "authority": "bounded deterministic inventory + child file sessions",
+      "locator": "sorted path and child locators",
+      "consistency_limit": "two matching scans not atomic snapshot",
+      "status": "specified_source_inspected_runtime_qualification_pending"
+    },
+    {
+      "id": "file-root-beneath-v1",
+      "owner": "ContentCollectionsFilesystem",
+      "route": "bytes",
+      "authority": "Linux openat2 beneath/no-symlink/no-mount",
+      "locator": "root-relative observed UTF-8 path",
+      "consistency_limit": "kernel resolution constraint + endpoint observations",
+      "status": "specified_source_inspected_runtime_qualification_pending"
+    },
+    {
+      "id": "directory-root-beneath-v1",
+      "owner": "ContentCollectionsFilesystem",
+      "route": "composite",
+      "authority": "same Linux stronger opens for bounded unit set",
+      "locator": "sorted path and child locators",
+      "consistency_limit": "kernel open constraint; membership not atomic snapshot",
+      "status": "specified_source_inspected_runtime_qualification_pending"
+    },
+    {
+      "id": "https-response-v1",
+      "owner": "ContentCollectionsHTTP",
+      "route": "bytes",
+      "authority": "vetted numeric peer + full hostname TLS + one framed GET",
+      "locator": "request/message coordinates",
+      "consistency_limit": "observed response and validator facts",
+      "status": "specified_source_inspected_runtime_qualification_pending"
+    },
+    {
+      "id": "https-link-next-v1",
+      "owner": "ContentCollectionsHTTP",
+      "route": "composite",
+      "authority": "same authority for every page/redirect",
+      "locator": "walk ordinal + child record locator",
+      "consistency_limit": "selected server page protocol, not global snapshot",
+      "status": "specified_source_inspected_runtime_qualification_pending"
+    },
+    {
+      "id": "conditional-replay-v1",
+      "owner": "ContentCollectionsHTTP",
+      "route": "bytes",
+      "authority": "same request/auth partition + verified retained body",
+      "locator": "current revalidation + prior capture",
+      "consistency_limit": "not-modified server assertion; validator weakness retained",
+      "status": "specified_source_inspected_runtime_qualification_pending"
+    },
+    {
+      "id": "sqlite-image-v1",
+      "owner": "ContentCollectionsSQLiteSource",
+      "route": "structured",
+      "authority": "immutable standalone rollback-format memory image + registered query",
+      "locator": "row ordinal and typed key",
+      "consistency_limit": "fixed supplied/captured image; no unobserved WAL",
+      "status": "specified_source_inspected_runtime_qualification_pending"
+    },
+    {
+      "id": "sqlite-path-transaction-v1",
+      "owner": "ContentCollectionsSQLiteSource",
+      "route": "structured",
+      "authority": "host namespace lease + readonly private connection/query",
+      "locator": "row ordinal and typed key",
+      "consistency_limit": "one established database-local read transaction",
+      "status": "specified_source_inspected_runtime_qualification_pending"
+    }
+  ],
+  "excluded_builtin_profiles": [
+    "archives",
+    "GraphQL/vendor API semantic protocol",
+    "other relational/NoSQL drivers",
+    "HTTP compression/HTTP2/HTTP3/proxy",
+    "unguarded arbitrary SQLite path",
+    "automatic filesystem snapshot creation"
+  ]
+}

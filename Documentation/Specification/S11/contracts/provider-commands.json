@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "commands": [
+    {
+      "command": "transport.open",
+      "inputs": [
+        "one admitted normalized GET request",
+        "native access/secret/trust context",
+        "resolver",
+        "budget/cancellation"
+      ],
+      "outputs": [
+        "one owned transport session with final bounded response head"
+      ],
+      "preconditions": [
+        "all authority/DNS/numeric peer/TLS/header checks",
+        "no automatic redirects/retries/cache",
+        "body paused/bounded before public source session issuance"
+      ]
+    },
+    {
+      "command": "transport.next",
+      "inputs": [
+        "maximumBodyBytes positive <= chunk ceiling"
+      ],
+      "outputs": [
+        "one owned body chunk or nil after certified HTTP message end"
+      ],
+      "preconditions": [
+        "one in-flight demand",
+        "no error-as-nil",
+        "bounded FIFO/native batch leases"
+      ]
+    },
+    {
+      "command": "transport.finish",
+      "inputs": [],
+      "outputs": [
+        "unqualified transport report with byte counts, actual peer/TLS policy, framing/end and cleanup facts"
+      ],
+      "preconditions": [
+        "next reached terminal nil",
+        "no latched failure",
+        "required cleanup completed"
+      ]
+    },
+    {
+      "command": "transport.abort",
+      "inputs": [
+        "reason"
+      ],
+      "outputs": [
+        "bounded ContentCleanupReport"
+      ],
+      "preconditions": [
+        "idempotent",
+        "revoke late output",
+        "no later resource borrowing"
+      ]
+    },
+    {
+      "command": "sourceSet.next",
+      "inputs": [],
+      "outputs": [
+        "one unchanged child record with bounded set lineage or nil after all children/parent terminal checks"
+      ],
+      "preconditions": [
+        "one child active",
+        "aggregate/source budgets",
+        "per-child independent decoding/completion"
+      ]
+    },
+    {
+      "command": "sourceSet.finish",
+      "inputs": [],
+      "outputs": [
+        "Acquisition-minted ContentSourceSetEnvelope"
+      ],
+      "preconditions": [
+        "all child envelopes",
+        "inventory/termination and consistency checks",
+        "all required cleanup"
+      ]
+    },
+    {
+      "command": "sourceSet.abort",
+      "inputs": [
+        "reason"
+      ],
+      "outputs": [
+        "bounded ContentCleanupReport"
+      ],
+      "preconditions": [
+        "invalidate parent/child operation tokens",
+        "preserve primary error"
+      ]
+    }
+  ],
+  "source_provider_cursor": "S03 next/finalize/abort unchanged for single byte/structured units",
+  "transport_fact_constructor": "native observation only; no source completion authority"
+}

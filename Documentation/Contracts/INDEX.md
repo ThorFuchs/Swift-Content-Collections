@@ -1,0 +1,19 @@
+# Normative contract index
+
+All paths below are relative to Documentation/Specification. Read the entire assigned chapter, related contracts/fixtures, DECISIONS and the latest S14/S15 refinements before choosing a Swift shape. Semantic signature targets may need ordinary access-control/concurrency adjustments; update current API/consumer evidence without silently altering policy or construction authority.
+
+| Component | Primary contract locations | Tasks |
+|---|---|---|
+| Semantic Core and API | S00-S02/specification/S01-*; latest ownership index; S12 native/exposure; S13 export/page APIs | T01/T02 |
+| Operational policies/errors/budgets | S14/specification and contracts; actual JSON report snapshots in S14/S15 | T02, all owners |
+| Acquisition | S03-S05-S07/specification/S03-* and S11 unit/evidence lifetime | T08 |
+| Schema/descriptors | S03-S05-S07/specification/S05-*; S14 sibling accounting | T07 |
+| Plans/dependencies/views/seals | S06-S08/specification and contracts; S13 canonical plan/admission; S14/S15 | T14/T15 |
+| Storage/readers/continuations | S09/specification and contracts; S13 pages/output, S14 store defaults | T05/T06 |
+| Format/qualifier profiles | S10/specification and contracts; S15 native build profiles | T09/T10/T16 |
+| Filesystem/HTTP/SQLite providers | S11/specification and contracts; S15 controlled-server/fault programme | T11/T12/T13 |
+| Resources/native exposure/hosts | S12/specification and contracts; S15 media profile | T01/T17/T19 |
+| CLI/config/canonical/output | S13/specification, contracts and examples; S14 dispositions | T18/T05 |
+| Build/fixtures/lanes/faults/benchmarks | S15/specification and contracts | T00/T03/T20/T21 |
+
+S15/contracts is the latest machine-contract set for dependencies, build/media profiles, lanes, faults, benchmark workloads/recipes, checks and evidence bounds. Earlier canonical encodings and protocols remain in their owner chapters; S15 does not replace them. Current contract navigation and task assignment are not a generated substitute for the full normative text.

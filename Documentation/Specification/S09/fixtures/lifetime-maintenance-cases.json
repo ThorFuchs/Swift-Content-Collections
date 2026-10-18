@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "status": "expected_behaviors_not_executed",
+  "cases": [
+    {
+      "id": "C-lifetime-maintenance-child-live",
+      "trigger": "child survives parent close",
+      "expected": "shared_lock_pin_retained"
+    },
+    {
+      "id": "C-lifetime-maintenance-stale-time",
+      "trigger": "heartbeat old but handle live",
+      "expected": "no_TTL_reclaim"
+    },
+    {
+      "id": "C-lifetime-maintenance-exclusive-busy",
+      "trigger": "live shared activity present",
+      "expected": "maintenanceBusy"
+    },
+    {
+      "id": "C-lifetime-maintenance-idle",
+      "trigger": "facade allocated with no work/leases",
+      "expected": "may_release_activity_for_maintenance"
+    },
+    {
+      "id": "C-lifetime-maintenance-owner-dead",
+      "trigger": "all processes gone, old pin rows remain",
+      "expected": "EX_recovery_can_clear_stale_rows"
+    },
+    {
+      "id": "C-lifetime-maintenance-mark-partial",
+      "trigger": "mark budget exhausted",
+      "expected": "no_sweep"
+    },
+    {
+      "id": "C-lifetime-maintenance-sweep-crash",
+      "trigger": "interruption mid physical sweep",
+      "expected": "maintenanceRequired_then_EX_resume"
+    },
+    {
+      "id": "C-lifetime-maintenance-schema-root",
+      "trigger": "old content gone but pin authority retained",
+      "expected": "schema_bundle_preserved"
+    },
+    {
+      "id": "C-lifetime-maintenance-corrupt-active",
+      "trigger": "selected blob corrupt",
+      "expected": "integrity_error_no_predecessor_fallback"
+    },
+    {
+      "id": "C-lifetime-maintenance-committed-owner",
+      "trigger": "receipt durable before owner dies",
+      "expected": "keep_committed_never_abandon"
+    },
+    {
+      "id": "C-lifetime-maintenance-pending-owner",
+      "trigger": "pending registration only after EX fence",
+      "expected": "abandonedBeforeCommit"
+    },
+    {
+      "id": "C-lifetime-maintenance-fork",
+      "trigger": "inherited private activity used after fork",
+      "expected": "profile_misuse_rejected"
+    }
+  ]
+}

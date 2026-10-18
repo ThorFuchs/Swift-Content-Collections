@@ -1,0 +1,25 @@
+{
+  "lock_version": 1,
+  "prepared_at": "2026-10-16",
+  "swift_tools": "6.4",
+  "swift_language_mode": "6",
+  "platform_baseline": "macOS 26.2 (Vapor 5 beta)",
+  "swift_liquid": {
+    "repo": "https://github.com/ThorFuchs/Swift-Liquid",
+    "release": "1.3.1",
+    "commit": "fb81cf4ff01f1bf098ceb5fff65638b1271294e0",
+    "product": "Liquid",
+    "license": "Apache-2.0"
+  },
+  "vapor": {
+    "repo": "https://github.com/vapor/vapor",
+    "release": "5.0.0-beta.4",
+    "commit": "88754c79b3bb298e2ff2765b092691aae8c757b1",
+    "products": [
+      "Vapor",
+      "VaporTesting (test only)"
+    ],
+    "license": "MIT"
+  },
+  "local_qualification": "O0.5 native Swift 6.4 Debug/Release builds and 57/57 full tests in nine suites per mode, actual Vapor/HTTP witnesses and public consumer. Genuine 31-pin root lock; explicit tool selection. Maintainer acceptance/publication and deferred partial-name policy remain separate."
+}

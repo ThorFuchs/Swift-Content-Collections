@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "feature": "ordered primary values",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "Sources/Liquid/LiquidValue.swift",
+      "declarations": [
+        "LiquidValue",
+        "LiquidObject",
+        "LiquidObject.Entry"
+      ],
+      "contentUse": "direct finite exact-key carrier projection",
+      "status": "actual_public_source_inspected"
+    },
+    {
+      "feature": "render",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "Sources/Liquid/LiquidEngine.swift",
+      "declarations": [
+        "LiquidEngine.init(limits:strictFilters:referenceTime:)",
+        "LiquidEngine.render(template:context:templates:syntaxMode:)",
+        "LiquidEngine.render(_:context:templates:)"
+      ],
+      "contentUse": "throwing bounded render; deterministic time explicit",
+      "status": "actual_public_source_inspected"
+    },
+    {
+      "feature": "per-render caps",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "Sources/Liquid/LiquidLimits.swift",
+      "declarations": [
+        "LiquidLimits"
+      ],
+      "contentUse": "separate sibling capacities plus outer Content exposure text/retention ledger",
+      "status": "actual_public_source_inspected"
+    },
+    {
+      "feature": "parser modes",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "Sources/Liquid/LiquidSyntaxMode.swift",
+      "declarations": [
+        "LiquidSyntaxMode.lax",
+        "LiquidSyntaxMode.strict",
+        "LiquidSyntaxMode.strict2"
+      ],
+      "contentUse": "no system extension mode exists",
+      "status": "actual_public_source_inspected"
+    },
+    {
+      "feature": "template source",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "Sources/Liquid/LiquidTemplate.swift",
+      "declarations": [
+        "LiquidTemplate"
+      ],
+      "contentUse": "reuse exact trusted parsed sources",
+      "status": "actual_public_source_inspected"
+    },
+    {
+      "feature": "template inspection",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "Sources/Liquid/LiquidTemplateInspection.swift",
+      "declarations": [
+        "LiquidTemplateInspection"
+      ],
+      "contentUse": "roots/filter/literal partial/dynamic observations; no output context proof",
+      "status": "actual_public_source_inspected"
+    },
+    {
+      "feature": "dependency inspection",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "Sources/Liquid/LiquidDependencyInspection.swift",
+      "declarations": [
+        "LiquidEngine.inspectDependencies",
+        "LiquidDependencyLimits",
+        "LiquidDependencyInspection"
+      ],
+      "contentUse": "literal bundle preflight and actual ASCII suffix resolution",
+      "status": "actual_public_source_inspected"
+    },
+    {
+      "feature": "custom filters",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "Sources/Liquid/LiquidFilter.swift",
+      "declarations": [
+        "LiquidFilter",
+        "LiquidFilterFailure"
+      ],
+      "contentUse": "real trusted callback API; initial content host installs none",
+      "status": "actual_public_source_inspected"
+    },
+    {
+      "feature": "lossy JSON bridge",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": "Sources/Liquid/LiquidJSON.swift",
+      "declarations": [
+        "LiquidValue.init(json:)"
+      ],
+      "contentUse": "not used to import exact canonical content",
+      "status": "actual_public_source_inspected"
+    },
+    {
+      "feature": "exact decimal conversions",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSON/Number/JSONNumberConversions.swift",
+      "declarations": [
+        "JSONNumber.integer(as:limits:)",
+        "JSONNumber.doubleValue(policy:limits:)",
+        "JSONNumber.numericText(style:limits:)"
+      ],
+      "contentUse": "use public exact/rounded/text policies, never package exactBinary",
+      "status": "actual_public_source_inspected"
+    },
+    {
+      "feature": "canonical carrier",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSON/Value/JSON.swift",
+      "declarations": [
+        "JSON"
+      ],
+      "contentUse": "native prepared exact JSON retained",
+      "status": "actual_public_source_inspected"
+    },
+    {
+      "feature": "exact keys",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSON/Value/JSONKey.swift",
+      "declarations": [
+        "JSONKey"
+      ],
+      "contentUse": "preserve scalar identity; do not collapse via Swift String dictionaries",
+      "status": "actual_public_source_inspected"
+    },
+    {
+      "feature": "scoped known reads",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSON/Reading/JSONReadCursor.swift",
+      "declarations": [
+        "JSON.read(limits:_:)",
+        "JSONReadCursor"
+      ],
+      "contentUse": "single-subtree reads; public scopes do not escape",
+      "status": "actual_public_source_inspected"
+    },
+    {
+      "feature": "public composition",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSON/Limits/JSONCompositionScope.swift",
+      "declarations": [
+        "JSON.withComposition",
+        "JSONCompositionScope"
+      ],
+      "contentUse": "use only supported public operations; not an attachment API for arbitrary Inspection calls",
+      "status": "actual_public_source_inspected"
+    },
+    {
+      "feature": "source snapshot",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSONInspection/JSONStructuralSnapshot.swift",
+      "declarations": [
+        "JSONStructuralSnapshotBuilder",
+        "JSONStructuralSnapshot"
+      ],
+      "contentUse": "optional external native inspection; snapshot-local ordinals",
+      "status": "actual_public_source_inspected"
+    },
+    {
+      "feature": "tree projection",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSONInspection/Projections/JSONTreeProjection.swift",
+      "declarations": [
+        "JSONTreeProjection"
+      ],
+      "contentUse": "source-attached checked metadata; separate full-source-admitted lookups",
+      "status": "actual_public_source_inspected"
+    },
+    {
+      "feature": "sparse table projection",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Sources/JSONInspection/Projections/JSONSparseTableProjection.swift",
+      "declarations": [
+        "JSONSparseTableProjection"
+      ],
+      "contentUse": "complete object row admission; absent/null exact; not schema or stable record identity",
+      "status": "actual_public_source_inspected"
+    },
+    {
+      "feature": "closed system values/views",
+      "repository": "ThorFuchs/Swift-Liquid",
+      "path": null,
+      "declarations": [],
+      "contentUse": "required handoff contract; no invented public type names",
+      "status": "missing_required_public_contract"
+    },
+    {
+      "feature": "Vapor host",
+      "repository": "ThorFuchs/Swift-Liquid-Vapor",
+      "path": null,
+      "declarations": [],
+      "contentUse": "actual accessible repository/pin/manifest/API required",
+      "status": "remote_source_unavailable"
+    },
+    {
+      "feature": "general transformation",
+      "repository": "ThorFuchs/Swift-JSON",
+      "path": "Package.swift",
+      "declarations": [],
+      "contentUse": "no public JSONTransform product at inspected current main; S04 pending",
+      "status": "missing_required_public_contract"
+    }
+  ],
+  "inspectionIsRuntimeQualification": false
+}

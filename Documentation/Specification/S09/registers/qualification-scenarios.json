@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "new_runtime_proofs": 0,
+  "scenarios": [
+    {
+      "id": "Q-S09-001",
+      "requirements": [
+        "S09-R001"
+      ],
+      "trigger": "fail/crash between payload writes and activation metadata",
+      "expected": "one-database authority never points at unstaged external data",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-002",
+      "requirements": [
+        "S09-R002"
+      ],
+      "trigger": "wrong pragma/schema/feature/VFS at open",
+      "expected": "reject profile, never silently switch WAL/NORMAL or migrate",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-003",
+      "requirements": [
+        "S09-R003"
+      ],
+      "trigger": "many small operations, full database, soft cache preference and host quota",
+      "expected": "cumulative caps/full error; no hard-cap claim from a preference",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-004",
+      "requirements": [
+        "S09-R004"
+      ],
+      "trigger": "wrong store/nonce, missing lock file, foreign/unknown schema",
+      "expected": "typed rejection without new lock identity or fallback",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-005",
+      "requirements": [
+        "S09-R005"
+      ],
+      "trigger": "external consumer tries package-only SHA; selected Crypto implementation",
+      "expected": "only public Crypto path; actual SHA vectors/budgets at pin",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-006",
+      "requirements": [
+        "S09-R006"
+      ],
+      "trigger": "U64 above Int64.max, exact composed/decomposed names",
+      "expected": "BE8/exact BLOB round trip, no truncation/collation alias",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-007",
+      "requirements": [
+        "S09-R007"
+      ],
+      "trigger": "same object ID supplied with changed frame/edges",
+      "expected": "compare and reject integrity conflict; no replace/update",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-008",
+      "requirements": [
+        "S09-R008"
+      ],
+      "trigger": "raw digest/length differs from complete finalized tree input",
+      "expected": "finishBlob/seal rejected, not a partial success",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-009",
+      "requirements": [
+        "S09-R009"
+      ],
+      "trigger": "empty/64KiB boundary, reordered/gapped/nonfinal-short leaves",
+      "expected": "canonical tree succeeds; bad range/frame/domain fails",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-010",
+      "requirements": [
+        "S09-R010"
+      ],
+      "trigger": "max key/page sizes, internal singleton tail, duplicate table keys",
+      "expected": "canonical packing; duplicate/oversize fail without truncation",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-011",
+      "requirements": [
+        "S09-R011"
+      ],
+      "trigger": "unverified SQL cache says absent but tree has member",
+      "expected": "verified table proof governs; mismatch is integrity error",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-012",
+      "requirements": [
+        "S09-R012"
+      ],
+      "trigger": "missing/extra child row or wrong subtree offset in value directory",
+      "expected": "seal rejects index; small valid path reads only bounded proofs",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-013",
+      "requirements": [
+        "S09-R013"
+      ],
+      "trigger": "unknown row profile/field/facet status or malformed descriptor knowledge",
+      "expected": "required codec fails, no best-effort metadata truncation",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-014",
+      "requirements": [
+        "S09-R014"
+      ],
+      "trigger": "catalog omits target/artifact or includes own root-set digest",
+      "expected": "projection/closure fails; no self-hash fixed point",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-015",
+      "requirements": [
+        "S09-R015"
+      ],
+      "trigger": "receipt payload is opaque unknown version or serialized native pointer",
+      "expected": "cannot seal required stage; actual owning codec required",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-016",
+      "requirements": [
+        "S09-R016"
+      ],
+      "trigger": "materialization count unknown, first record useful, bad final source tail",
+      "expected": "charged staging/assembly; no source-prefix completion",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-017",
+      "requirements": [
+        "S09-R017"
+      ],
+      "trigger": "freeze races close/cancel; all nodes durable but gate missing",
+      "expected": "at most one immutable seal; no selection/pin mutation",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-018",
+      "requirements": [
+        "S09-R018"
+      ],
+      "trigger": "crash releasing stage holds after successful freeze",
+      "expected": "generation roots protect closure; only extra holds remain",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-019",
+      "requirements": [
+        "S09-R019"
+      ],
+      "trigger": "two identical pending requests and same key with altered args",
+      "expected": "one executor/pending reply; altered binding rejected",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-020",
+      "requirements": [
+        "S09-R020"
+      ],
+      "trigger": "concurrent CAS and bootstrap/evolution on same predecessor",
+      "expected": "one winner; full old/new authority/selection/receipt together",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-021",
+      "requirements": [
+        "S09-R021"
+      ],
+      "trigger": "COMMIT IO/cancellation/ack loss and failed status query",
+      "expected": "committed or explicit unknown; no false definitely-not-committed",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-022",
+      "requirements": [
+        "S09-R022"
+      ],
+      "trigger": "G1 receipt retried after G2/current and G1 payload collection",
+      "expected": "original bounded receipt returned; G2 unchanged; quota does not expire key",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-023",
+      "requirements": [
+        "S09-R023"
+      ],
+      "trigger": "pin/open races retirement and active switch",
+      "expected": "one consistent eligible generation with pin, or explicit failure",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-024",
+      "requirements": [
+        "S09-R024"
+      ],
+      "trigger": "small subtree, oversized whole root, foreign generation handle",
+      "expected": "complete bounded subtree/limit error/generationMismatch",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-025",
+      "requirements": [
+        "S09-R025"
+      ],
+      "trigger": "getter invoked after preparations and source/store access instrumented",
+      "expected": "zero IO/evaluation/conversion; known-name availability stays explicit",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-026",
+      "requirements": [
+        "S09-R026"
+      ],
+      "trigger": "page has some entries then next is too large; first too large",
+      "expected": "correct next continuation or error; no partial entry/implicit cursor advance",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-027",
+      "requirements": [
+        "S09-R027"
+      ],
+      "trigger": "mutated/foreign/stale continuation and forged checksum",
+      "expected": "binding/limits checked; checksum does not grant read authority",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-028",
+      "requirements": [
+        "S09-R028"
+      ],
+      "trigger": "scope close wins while read suspended; worker connection reused",
+      "expected": "no late result or wrong-operation interrupt; bounded cleanup",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-029",
+      "requirements": [
+        "S09-R029"
+      ],
+      "trigger": "export JSON/Data then release handles and mutate native copy",
+      "expected": "owned resident bytes valid; no borrowed storage; delivery budget not reset",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-030",
+      "requirements": [
+        "S09-R030"
+      ],
+      "trigger": "parent closes but child handle lives in another task",
+      "expected": "pin/shared activity remain until last lease owner",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-031",
+      "requirements": [
+        "S09-R031"
+      ],
+      "trigger": "stale heartbeat/PID or process kill while others read",
+      "expected": "no online pin expiry; EX fence required for stale cleanup",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-032",
+      "requirements": [
+        "S09-R032"
+      ],
+      "trigger": "lock file replaced, forked state, child unlock or SH-to-EX conversion",
+      "expected": "native profile rejects misuse; private owner never releases another lease",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-033",
+      "requirements": [
+        "S09-R033"
+      ],
+      "trigger": "generation eligible for retirement but a reader/pending activation exists",
+      "expected": "retirement refused; physical collection waits for quiescence",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-034",
+      "requirements": [
+        "S09-R034"
+      ],
+      "trigger": "old content collected while its frozen schema remains current",
+      "expected": "authority/schema dependencies retained independently",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-035",
+      "requirements": [
+        "S09-R035"
+      ],
+      "trigger": "mark budget exhausted, missing root edge, corrupt frame",
+      "expected": "stop before sweep; never collect from partial/unverified marks",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-036",
+      "requirements": [
+        "S09-R036"
+      ],
+      "trigger": "crash after each detach/layout/edge/object sweep batch",
+      "expected": "durable maintenanceRequired and retained closure; idempotent exclusive recovery",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-037",
+      "requirements": [
+        "S09-R037"
+      ],
+      "trigger": "hot journal, active corruption, readable older generation",
+      "expected": "qualified SQLite/app recovery or explicit failure; no fallback selection",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-038",
+      "requirements": [
+        "S09-R038"
+      ],
+      "trigger": "leftover pending owner after exclusive fence versus committed receipt",
+      "expected": "only actual noncommit becomes abandoned; committed receipt preserved",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-039",
+      "requirements": [
+        "S09-R039"
+      ],
+      "trigger": "unknown schema, raw live copy or requested online migration/backup",
+      "expected": "explicit unsupported capability; no automatic identity/pin reset",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S09-040",
+      "requirements": [
+        "S09-R040"
+      ],
+      "trigger": "memory/native outputs and custom backend without atomic pin/CAS",
+      "expected": "logical outputs agree; unsupported backend capability rejected",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    }
+  ]
+}

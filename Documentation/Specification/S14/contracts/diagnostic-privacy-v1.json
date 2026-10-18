@@ -1,0 +1,27 @@
+{
+  "profile": "scc-diagnostic-privacy-v1",
+  "strategy": "construct only closed safe fields",
+  "messageText": "fixed catalogue references",
+  "forbidden": [
+    "raw JSON/content/schema/template values",
+    "source key/member names",
+    "SQL and parameter values",
+    "URLs or query/userinfo",
+    "headers/cookies/credentials",
+    "absolute paths",
+    "source excerpts",
+    "arbitrary Error.description",
+    "stack traces",
+    "sensitive-value hashes"
+  ],
+  "keyRedactionSufficient": false,
+  "token": "fresh per-invocation correlation only, no authority",
+  "diagnosticCaps": {
+    "observations": 128,
+    "encodedBytes": 65536,
+    "constructionScratchBytes": 65536,
+    "reservedTruncationBytes": 2048
+  },
+  "forensicCapture": "separate explicit revisioned bounded host-authorized private channel; no encryption implementation implied",
+  "publicAliasRegistry": "explicit bounded opt-in separate observability profile; absent from default diagnostic schema"
+}

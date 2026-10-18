@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "purpose": "planned behavioral cases, not executed by packet QA",
+  "cases": [
+    {
+      "id": "A-empty_complete",
+      "input": {
+        "providerEOF": true,
+        "decode": "complete",
+        "extract": "complete",
+        "cancelled": false
+      },
+      "expected": "eligible_envelope"
+    },
+    {
+      "id": "A-early_selection_bad_tail",
+      "input": {
+        "selectedRecords": 1,
+        "tail": "malformed_csv_quote"
+      },
+      "expected": "incompleteSourceInput"
+    },
+    {
+      "id": "A-finish_before_next",
+      "input": {
+        "state": "ready",
+        "operation": "finish"
+      },
+      "expected": "sourceNotExhausted"
+    },
+    {
+      "id": "A-concurrent_next",
+      "input": {
+        "state": "reading",
+        "operation": "next"
+      },
+      "expected": "concurrentSourceOperation"
+    },
+    {
+      "id": "A-late_callback_after_abort",
+      "input": {
+        "state": "aborted",
+        "callback": "record"
+      },
+      "expected": "discard_and_sourceSessionAborted"
+    },
+    {
+      "id": "A-cancel_not_eof",
+      "input": {
+        "providerEOF": false,
+        "cancelled": true
+      },
+      "expected": "cancelled_no_envelope"
+    },
+    {
+      "id": "A-direct_route",
+      "input": {
+        "providerEOF": true,
+        "route": "direct",
+        "admission": "complete",
+        "extract": "complete"
+      },
+      "expected": "eligible_direct_envelope"
+    },
+    {
+      "id": "A-missing_direct_receipt",
+      "input": {
+        "route": "direct",
+        "admission": null
+      },
+      "expected": "invalidSourceReport"
+    },
+    {
+      "id": "A-mismatched_attempt",
+      "input": {
+        "sessionAttempt": "a",
+        "recordAttempt": "b"
+      },
+      "expected": "invalidSourceReport"
+    },
+    {
+      "id": "A-decoder_early_finished",
+      "input": {
+        "providerEOF": false,
+        "decode": "finished",
+        "remainingBytes": "junk"
+      },
+      "expected": "incompleteSourceInput"
+    },
+    {
+      "id": "A-extractor_missing_root",
+      "input": {
+        "providerEOF": true,
+        "decode": "complete",
+        "extract": "missing_required_root"
+      },
+      "expected": "extractionIncomplete"
+    },
+    {
+      "id": "A-count_mismatch",
+      "input": {
+        "observedRecords": 2,
+        "reportedRecords": 3
+      },
+      "expected": "invalidSourceReport"
+    },
+    {
+      "id": "A-etag_not_common_snapshot",
+      "input": {
+        "facts": [
+          "response_etag"
+        ],
+        "requirement": "common_database_snapshot"
+      },
+      "expected": "sourceConsistencyUnsatisfied"
+    },
+    {
+      "id": "A-branch_stops_early",
+      "input": {
+        "branches": [
+          "complete",
+          "selected_first"
+        ],
+        "tail": "invalid"
+      },
+      "expected": "candidate_fails"
+    },
+    {
+      "id": "A-retry_splice",
+      "input": {
+        "attempts": [
+          "a_incomplete",
+          "b_suffix_only"
+        ]
+      },
+      "expected": "no_envelope"
+    },
+    {
+      "id": "A-ledger_parent_exhausted",
+      "input": {
+        "perRecordWithinCap": true,
+        "parentWorkRemaining": 0
+      },
+      "expected": "sourceLimitExceeded"
+    },
+    {
+      "id": "A-cleanup_secondary",
+      "input": {
+        "first": "syntax_error",
+        "later": "close_failed"
+      },
+      "expected": "syntax_error_primary"
+    },
+    {
+      "id": "A-stalled_pump",
+      "input": {
+        "consumed": 0,
+        "emitted": 0,
+        "workProgress": 0,
+        "terminal": false
+      },
+      "expected": "stalledAdapter"
+    }
+  ]
+}

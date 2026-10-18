@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "sources": {
+    "authors": { "provider": "directory", "path": "./content/authors", "format": "json" },
+    "articles": { "provider": "directory", "path": "./content/articles", "format": "json" }
+  },
+  "collections": {
+    "authors": {
+      "source": "authors",
+      "identity": "/id",
+      "schema": "./schemas/author.schema.json"
+    },
+    "articles": {
+      "source": "articles",
+      "identity": "/id",
+      "schema": "./schemas/article.schema.json",
+      "references": {
+        "author": { "from": "/author_id", "to": "authors", "required": true }
+      }
+    }
+  },
+  "presentation": {
+    "public": {
+      "expose": ["articles", "authors"],
+      "maximumEntries": 100,
+      "onCapacity": "fail",
+      "strictSystemValues": true
+    }
+  }
+}

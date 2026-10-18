@@ -1,0 +1,162 @@
+{
+  "profile": "admitted-plan-v1",
+  "logicalRootFields": [
+    "profile",
+    "scope",
+    "loweringRevision",
+    "defaultsRevision",
+    "authorityRequirements",
+    "sections"
+  ],
+  "sections": [
+    {
+      "name": "resources",
+      "payloadProfile": "plan-resources-v1",
+      "order": "exact UTF8 resource ID",
+      "classification": "JSON values are content; byte values become canonical padded standard base64 strings in explicit encoding metadata"
+    },
+    {
+      "name": "decoders",
+      "payloadProfile": "plan-decoders-v1",
+      "order": "exact UTF8 decoder ID",
+      "classification": "closed profile options metadata; supplied header order semantic"
+    },
+    {
+      "name": "sources",
+      "payloadProfile": "plan-sources-v1",
+      "order": "exact UTF8 source ID",
+      "classification": "closed provider/extractor/origin/consistency/limit metadata; exact path components in order"
+    },
+    {
+      "name": "targets",
+      "payloadProfile": "plan-targets-v1",
+      "order": "exact UTF8 collection ID",
+      "classification": "schema resource JSON content; root/authority/identity/evaluation metadata"
+    },
+    {
+      "name": "stages",
+      "payloadProfile": "plan-stages-v1",
+      "order": "deterministic topological stage order, exact UTF8 ID tiebreak",
+      "classification": "metadata; input/population/fanout/member order semantic, actual transform codec owns program classification"
+    },
+    {
+      "name": "semantics",
+      "payloadProfile": "plan-semantics-v1",
+      "order": "exact UTF8 semantic-plan ID; rule array order retained conservatively",
+      "classification": "metadata; literal override strings content; typed property/index/arrayItems selectors preserve order"
+    },
+    {
+      "name": "views",
+      "payloadProfile": "plan-views-v1",
+      "order": "exact UTF8 view ID",
+      "classification": "metadata; population list, occurrence/duplicate/order semantics retained"
+    },
+    {
+      "name": "publications",
+      "payloadProfile": "plan-publications-v1",
+      "order": "exact UTF8 publication ID",
+      "classification": "metadata; exact resource and dependency IDs sorted only for declared sets; no generation-specific future output map"
+    },
+    {
+      "name": "exposures",
+      "payloadProfile": "plan-exposures-v1",
+      "order": "exact UTF8 exposure ID",
+      "classification": "metadata; binding order, exact subtree selectors, explicit page selections and representation requests retained"
+    },
+    {
+      "name": "policies",
+      "payloadProfile": "plan-policies-v1",
+      "order": "fixed generation, activation, retention, budgets family order",
+      "classification": "complete resolved descriptor/configuration with typed content boundaries"
+    },
+    {
+      "name": "registrations",
+      "payloadProfile": "plan-registrations-v1",
+      "order": "exact UTF8 kind then ID; queries exact UTF8 ID",
+      "classification": "header carries logical root profile/scope/lowering/defaults/authority requirements plus component/query descriptor closure"
+    }
+  ],
+  "metadata": "sort object fields by exact decoded UTF8 bytes; no Unicode normalization",
+  "content": "SCCV content insertion order/scalars/arrays/exact normalized number text",
+  "optionalExpansion": {
+    "root.resources": [],
+    "root.decoders": [],
+    "root.derivations": [],
+    "root.semantics": [],
+    "root.views": [],
+    "root.publications": [],
+    "root.exposures": [],
+    "source.originBindings": [],
+    "materialization.dependencies": [],
+    "root.resourceBindings": [],
+    "semanticPlan.resources": []
+  },
+  "requiredFields": "all other fields required by respective typed schema/codec; explicit null distinct from absent",
+  "sourceDefaults": "S10/S11 fixed qualified preset values resolved completely by their owner codecs; any changed default changes defaults/registration revision",
+  "excluded": [
+    "build/generation/store/request allocation IDs",
+    "actual runtime FD/path/credential bytes",
+    "future output/manifest/root revisions",
+    "physical store layout",
+    "authoring formatting/source positions"
+  ],
+  "byteResourceLowering": {
+    "encoding": "base64-rfc4648-padded",
+    "data": "strict canonical standard-base64 text of admitted bytes",
+    "byteLength": "u64",
+    "rawBlobDigest": "existing verified raw SHA256; separate raw-byte resource artifact in closure"
+  },
+  "planRevision": "H(D(scc.plan.v1, [complete logical root SCCV-1 bytes]))",
+  "sectionRevision": "H(D(scc.plan-section.v1, [UTF8(sectionName),UTF8(payloadProfile),sectionSCCVBytes]))",
+  "registrationRevision": "H(D(scc.registration.v1, [complete typed descriptor SCCV-1 bytes excluding its own revision]))",
+  "loweringRevision": "qualified implementation/codec identity supplied by pinned registry; not synthesized from a Swift type name",
+  "s09": {
+    "rowProfile": "scc.plan-section.v1",
+    "rows": 11,
+    "rowKey": "exact section name UTF8; SCCT byte order",
+    "payloadArtifact": "nonnull admitted semanticMetadata for each section",
+    "rootHeaderLocation": "registrations payload header",
+    "reconstruct": "validate all known payload codecs, build logical root and recompute whole planRevision",
+    "policyRowProfile": "scc.policy-section.v1",
+    "policyFamilies": [
+      "generation",
+      "activation",
+      "retention",
+      "budgets"
+    ],
+    "policyPayloadProfile": "resolved-policy-v1"
+  },
+  "blockedProfiles": [
+    "required actual public JSONTransform program/config/membership codec until S04"
+  ],
+  "unknownRequiredProfile": "reject; never copy arbitrary payload and label it admitted",
+  "exactPayloadSchema": "admitted-plan-v1.schema.json",
+  "canonicalConfigurationSchema": "canonical-configuration-node-v1.schema.json",
+  "typedConfigurationNodeRules": [
+    "codec output only after registered profile validation; not arbitrary input admission",
+    "metadataObject members have exact-unique keys sorted by UTF8; metadataArray order is explicit",
+    "jsonContent.value is encoded under content order rules; it is not recursively sorted",
+    "u64/i64 leaf values use actual public JSONNumber normalized spelling",
+    "bytes wrapper has no SCCV raw tag; canonical base64/length/digest agree with admitted bytes",
+    "all tag/wrapper fields are ordinary SCCV metadata; no unknown tags/fields",
+    "defaultsSnapshot is a canonical node of the complete inherited/local defaults data; its own revision excluded from its preimage"
+  ],
+  "exactNormalization": {
+    "topLevel": "sort name-addressed resource/decoder/source/target/semantic/view/publication/exposure definitions by exact UTF8 id",
+    "materializationsAndDerivations": "sort definition arrays by exact UTF8 id; each ordered inputs array retained; expand missing dependencies to [] then sort exact dependency set/reject duplicates",
+    "source": "expand missing originBindings to []; preserve authored order; all other required fields retained exactly after typed value admission",
+    "targets": "schema registry entries canonical URI identity under qualified sibling, sorted exact resolved URI UTF8; conflicting duplicate registry resource identity rejects",
+    "semantics": "all descriptor/facet/body/reference/representation rule arrays preserve authored order conservatively; precedence still explicit not order tiebreak",
+    "publications": "resourceBindings and dependentRepresentations are exact sets, sort UTF8 and reject exact duplicates",
+    "exposures": "binding order preserved; descriptorFields exact set sorted UTF8/reject duplicates; representation request order preserved",
+    "registrations": "components/builtins sorted kind UTF8 then id UTF8; queries sorted id UTF8; dependencies exact revision set sorted bytes/reject duplicates",
+    "header": "logical root header and registrations.header must agree exactly; duplicate storage packaging is explicit",
+    "schedule": "node identity tuple(kind,owner,id,index), exact UTF8 fields then UInt64 index; dependencies sorted same tuple, duplicates reject; deterministic topological order with that ready-node tiebreak; rule index is authored rule ordinal, 0 for single owning stage",
+    "defaultsRevision": "H(D(scc.defaults.v1,[complete defaultsSnapshot canonical-node SCCV bytes]))",
+    "registrationRevision": "H(D(scc.registration.v1,[complete descriptor SCCV bytes excluding own revision])); actual normalized typed config included",
+    "queries": "query descriptor includes explicit defensiveProfile reference; its complete sqlitePolicy descriptor is in the resolved component closure",
+    "resources": "payload has inputs and bindings; both arrays sorted by exact UTF8 id; bindings select declared source candidate aliases, never URLs or filesystem discovery",
+    "queryParameters": "resource JSON must satisfy query-parameters-v1; exact binding count/names from prepared native statement checked before evaluation; no implicit number/bool/blob coercion"
+  },
+  "queryRegistrationRevision": "H(D(scc.query-registration.v1,[queryDescriptorSCCV excluding own revision,resolvedDefensiveProfileDescriptorSCCV]))"
+}

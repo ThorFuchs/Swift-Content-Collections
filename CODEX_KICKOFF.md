@@ -1,0 +1,24 @@
+# Codex implementation kickoff
+
+You are implementing **Swift Content Collections** from this S16 repository scaffold. The goal is the complete package family and its required qualification, with all upstream-dependent work visible. This authoring session has specified the architecture and materialized the tree; no Content implementation or Swift/native runtime result is supplied.
+
+Read AGENTS.md in full, then Documentation/Architecture/AUTHORITY.md, Documentation/Contracts/INDEX.md, Documentation/Implementation/WAVES.md and RETURN-CONTRACT.md. Follow the task DAG and preserve all original specification packets unchanged. There are 438 component requirements, 470 scenarios and 218 foundational rules mapped in obligations-v1.json, plus the 239 public ownership entries in api-tasks-v1.json. Assignment to a task is not execution evidence.
+
+## First assignment: W00–W01
+
+1. Inspect git status and any local instructions. Create an isolated worktree/branch if appropriate. Preserve user changes. Run the static audit and preflight, record Swift/compiler/OS/architecture/SDK and source identity. Use Swift 6.4 and language mode 6; declared Apple floors are 27. Do not silently lower them to make a local build work.
+2. Run `env -u SWIFTCI_USE_LOCAL_DEPS swift package dump-package` and `env -u SWIFTCI_USE_LOCAL_DEPS swift package resolve`. Save the complete output and actual Package.resolved, then run `python3 Scripts/audit_lock.py`. Confirm selected tag revisions, actual transitive inclusion/constraints and source mapping. No sibling local path overrides. If an observed exact candidate cannot resolve/build, investigate actual public source, record the finding and propose the smallest reviewed correction without hiding it as a lock match.
+3. Read S01/API catalog and all later Core amendments in S06/S08/S12/S13/S14. Implement T01's exact IDs, root/presence/address/value/descriptor and pure ports first, keeping opaque construction authority restricted. Implement T02's typed failures/dispositions, checked synchronous ancestor ledger, live leases, finite policies, trusted report allowance escrow and cancellation. Retain Storage/Compiler/native guards while independent Core work proceeds. Do not expose settlement by arbitrary caller reports.
+4. Replace the Core and Tests/Portable guards with real behavior and tests. Exercise missing versus null, exact identity, wrong-kind error, zero/exact/overflow caps, sibling/ancestor atomicity, concurrent admission, retained lease after close, double settlement/forged report, failed-call full debit and first-cause/unknown-output precedence. Expand the external public Core consumer to the actual supported public surface and negative access-control cases.
+5. Run `swift build --target ContentCollectionsCore`, `swift test --package-path Tests/Portable` and the staged external Core consumer. An empty test list or skip cannot pass. Record actual reached test IDs, logs, resolved identity and tuple. Return the W00–W01 tranche according to RETURN-CONTRACT.md, with exact blockers and next tasks. If this work completes and the session has capacity, continue the next dependency-independent ready tasks in WAVES.md; no extra approval is required for routine authorized implementation.
+
+## Gates that stay visible
+
+- T15 waits for actual public JSONTransform program codec/evaluation and ordinal/token channel. Selected Swift-JSON lacks that product. Implement independent codecs/admission/coverage primitives, but do not claim complete admitted-plan/transform/seal/atlas behavior by inventing an evaluator or omitting required sections.
+- T19 waits for the actual rich Liquid system/exact template registry contract and coordinated Swift-Liquid-Vapor migration. Current ordinary object projection is not rich-host completion. Adapter and host consumers are separately distributed and never root dependencies.
+- Native sources, source units, generated configs, namespace/allocator constraints, durability/race behavior and supported platform tuples need actual implementation and execution. Thirteen selected source candidates are not vendored engines or Native.lock.
+- Full-repository and release readiness remain false until all required functional gates and exact public consumers qualify. A documented partial return is valid; false completion is not.
+
+Do not publish a remote repository, push a release or message others under this kickoff alone. Prepare concrete reviewable changes/return evidence. Keep current ownership, original atlas target bytes, absence/inheritance semantics and all late-failure invariants. Make routine private algorithm/file-organization choices within the fixed public contracts; surface only an actual architecture-changing uncertainty.
+
+If this delivered folder has no git metadata, follow START-HERE.md to establish the exact local baseline with the owner's existing identity before claiming commit-based public-consumer qualification.

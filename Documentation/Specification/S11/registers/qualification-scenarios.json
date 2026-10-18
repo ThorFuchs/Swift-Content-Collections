@@ -1,0 +1,506 @@
+{
+  "schema_version": 1,
+  "new_runtime_proofs": 0,
+  "scenarios": [
+    {
+      "id": "Q-S11-001",
+      "requirements": [
+        "S11-R001"
+      ],
+      "trigger": "select archive/GraphQL/unknown profile",
+      "expected": "capability error, never accidental generic semantic support",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-002",
+      "requirements": [
+        "S11-R002"
+      ],
+      "trigger": "manifest locator/secret/link attempts to widen scope",
+      "expected": "deny before unauthorized open/fetch; no parser grants",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-003",
+      "requirements": [
+        "S11-R003"
+      ],
+      "trigger": "mutation/borrowed lazy data/empty value sequence",
+      "expected": "copy or safe retain under charge; exact empty/null distinctions",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-004",
+      "requirements": [
+        "S11-R004"
+      ],
+      "trigger": "host rows yield nil with missing terminal report",
+      "expected": "no complete direct source envelope",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-005",
+      "requirements": [
+        "S11-R005"
+      ],
+      "trigger": "credential/query/path in error, cache ID or origin binding",
+      "expected": "only admitted redacted facts persisted/exposed",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-006",
+      "requirements": [
+        "S11-R006"
+      ],
+      "trigger": "two JSON files or two unterminated page records",
+      "expected": "no byte concatenation; both child terminals required",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-007",
+      "requirements": [
+        "S11-R007"
+      ],
+      "trigger": "child IDs/attempts or count mismatches",
+      "expected": "reject forged closure; preserve original record identity",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-008",
+      "requirements": [
+        "S11-R008"
+      ],
+      "trigger": "valid early file/page followed by failed last child",
+      "expected": "no prefix success or eligible parent envelope",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-009",
+      "requirements": [
+        "S11-R009"
+      ],
+      "trigger": "directory insertion/omission and parent cap reached",
+      "expected": "stable unit order, bounded activity and conservative reuse",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-010",
+      "requirements": [
+        "S11-R010"
+      ],
+      "trigger": "shared FD offset/cancel while pread in flight",
+      "expected": "owned duplicate/pread; no reuse or special data read",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-011",
+      "requirements": [
+        "S11-R011"
+      ],
+      "trigger": "open descendant directory then move it outside root path",
+      "expected": "lineage permission explicit; stronger current-namespace claim rejected",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-012",
+      "requirements": [
+        "S11-R012"
+      ],
+      "trigger": "symlink/magic link/bind mount/unsupported kernel/race",
+      "expected": "reject or bounded same-flags retry; no weaker fallback",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-013",
+      "requirements": [
+        "S11-R013"
+      ],
+      "trigger": "absolute/dot/NUL/invalid UTF8/case alias/hardlink",
+      "expected": "reject invalid or unsupported exact-name capability",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-014",
+      "requirements": [
+        "S11-R014"
+      ],
+      "trigger": "partial read/EINTR/growing or changed file",
+      "expected": "complete observed bytes or failure; not early st_size EOF",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-015",
+      "requirements": [
+        "S11-R015"
+      ],
+      "trigger": "same endpoints with intervening write or mutable source",
+      "expected": "retain limitations; stronger unsupported predicate fails",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-016",
+      "requirements": [
+        "S11-R016"
+      ],
+      "trigger": "shuffled readdir, hidden/excluded trees, suffix dispatch",
+      "expected": "same exact-byte sorted units; no guessed glob/parser",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-017",
+      "requirements": [
+        "S11-R017"
+      ],
+      "trigger": "unreadable matching file/add/remove/rename/final rescan failure",
+      "expected": "whole set failure; empty permission error not empty source",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-018",
+      "requirements": [
+        "S11-R018"
+      ],
+      "trigger": "AHC/internal resolver/IP URL/proxy/HTTP2/upgrade selection",
+      "expected": "unsupported features fail; no internal imports",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-019",
+      "requirements": [
+        "S11-R019"
+      ],
+      "trigger": "encoded traversal, raw fragment, credentials, ambiguous host",
+      "expected": "reject or exact admitted normalized target; no Foundation conversion",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-020",
+      "requirements": [
+        "S11-R020"
+      ],
+      "trigger": "mixed public/private answers, mapped IPv4, result overflow",
+      "expected": "deny entire ineligible set and preserve normalized scope",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-021",
+      "requirements": [
+        "S11-R021"
+      ],
+      "trigger": "DNS rebind or actual peer differs from selected address",
+      "expected": "no second resolution, no request/secret bytes on mismatch",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-022",
+      "requirements": [
+        "S11-R022"
+      ],
+      "trigger": "broad allowlist vs exact loopback exception, NAT64/multicast",
+      "expected": "default deny special space; never-connect forms remain denied",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-023",
+      "requirements": [
+        "S11-R023"
+      ],
+      "trigger": "wrong hostname/chain, insecure callback, unexpected ALPN",
+      "expected": "reject before HTTP credentials; no silent TLS downgrade",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-024",
+      "requirements": [
+        "S11-R024"
+      ],
+      "trigger": "several body events from one socket read/slow consumer",
+      "expected": "charged finite FIFO/read window or failure, no unbounded stream",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-025",
+      "requirements": [
+        "S11-R025"
+      ],
+      "trigger": "Host injection/cookie/proxy env/header collision",
+      "expected": "transport-owned headers; origin-scoped secret resolution",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-026",
+      "requirements": [
+        "S11-R026"
+      ],
+      "trigger": "206/unapproved 204/excess 1xx/mismatched media",
+      "expected": "reject or explicitly empty selected scope",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-027",
+      "requirements": [
+        "S11-R027"
+      ],
+      "trigger": "duplicate CL/TE+CL/truncated chunk/gzip/close-delimited/trailer",
+      "expected": "reject; no hidden decoder/decompressor or error-as-EOF",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-028",
+      "requirements": [
+        "S11-R028"
+      ],
+      "trigger": "framed end, pre-end close, extra delivered response",
+      "expected": "certified message end plus bounded cleanup; no fabricated end",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-029",
+      "requirements": [
+        "S11-R029"
+      ],
+      "trigger": "cross-origin Location, loop, cap, duplicate Location",
+      "expected": "deny or separately permitted new origin/new secret scope",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-030",
+      "requirements": [
+        "S11-R030"
+      ],
+      "trigger": "quoted comma/duplicate rel/anchor/multiple next links",
+      "expected": "one correct next target or rejection, no naive comma split",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-031",
+      "requirements": [
+        "S11-R031"
+      ],
+      "trigger": "last allowed page has next vs no next, late page error",
+      "expected": "fail unfinished walk; complete only after every page terminal",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-032",
+      "requirements": [
+        "S11-R032"
+      ],
+      "trigger": "different pages have same ETag or arbitrary token string",
+      "expected": "observed facts only; explicit qualified service contract needed",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-033",
+      "requirements": [
+        "S11-R033"
+      ],
+      "trigger": "503 then 200, late body error, canceled attempt",
+      "expected": "new attempt/charges, no prefix splicing or disallowed retry",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-034",
+      "requirements": [
+        "S11-R034"
+      ],
+      "trigger": "Retry-After exceeds admitted delay/deadline or unsupported date form",
+      "expected": "stop automatic retry; never retry earlier by truncation",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-035",
+      "requirements": [
+        "S11-R035"
+      ],
+      "trigger": "cache miss/tamper/Vary*/partition mismatch/weak validator",
+      "expected": "reject invalid replay; retain not-modified assertion limitations",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-036",
+      "requirements": [
+        "S11-R036"
+      ],
+      "trigger": "external autoextension/function/module or borrowed connection",
+      "expected": "no unknown side effects or process registry inheritance",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-037",
+      "requirements": [
+        "S11-R037"
+      ],
+      "trigger": "WAL header, mutated buffer, missing capture receipt",
+      "expected": "reject unsupported image; no header patch/live-file copy",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-038",
+      "requirements": [
+        "S11-R038"
+      ],
+      "trigger": "path replacement/WAL sidecar inaccessible/byte-read-only grant",
+      "expected": "deny/fail without immutable=1 or WAL-dropping fallback",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-039",
+      "requirements": [
+        "S11-R039"
+      ],
+      "trigger": "BEGIN without read, concurrent writer, failed end-read",
+      "expected": "database-local read transaction fact only; no false envelope",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-040",
+      "requirements": [
+        "S11-R040"
+      ],
+      "trigger": "interpolated identifier/NUL/missing parameter/extra statement",
+      "expected": "configuration/policy rejection before stepping unsafe SQL",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-041",
+      "requirements": [
+        "S11-R041"
+      ],
+      "trigger": "SELECT load_extension/readfile, PRAGMA/ATTACH/views/vtabs/recursive SQL",
+      "expected": "deny unknown/side-effect paths; never SQLITE_IGNORE null substitution",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-042",
+      "requirements": [
+        "S11-R042"
+      ],
+      "trigger": "large expression/sort/progress quota/BUSY/interrupt race",
+      "expected": "finite charge, no ambient temp spill or later-borrower interrupt",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-043",
+      "requirements": [
+        "S11-R043"
+      ],
+      "trigger": "zero-row duplicate names, NUL/invalid text, late native-kind mismatch",
+      "expected": "reject invalid metadata/cell; complete owned JSON in ordinal order",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-044",
+      "requirements": [
+        "S11-R044"
+      ],
+      "trigger": "big int, float literal rounding, infinity/blob/null",
+      "expected": "exact integer; selected roundtrip/bits/base64 semantics or rejection",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-045",
+      "requirements": [
+        "S11-R045"
+      ],
+      "trigger": "duplicate/unsorted/wrong-type keys, second singleton row",
+      "expected": "fail rather than sort/pick-first/invent content ID",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-046",
+      "requirements": [
+        "S11-R046"
+      ],
+      "trigger": "digest/ETag/file endpoint/transaction facts combined",
+      "expected": "only exact admitted predicates; no cross-source snapshot claim",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-047",
+      "requirements": [
+        "S11-R047"
+      ],
+      "trigger": "many files/pages/retries each under child cap",
+      "expected": "fail aggregate cap; no reset/replay budget escape",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-048",
+      "requirements": [
+        "S11-R048"
+      ],
+      "trigger": "getaddrinfo/pread returns after timeout, service saturated",
+      "expected": "no late connect/output, finite quarantine and honest cleanup disposition",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-049",
+      "requirements": [
+        "S11-R049"
+      ],
+      "trigger": "Core + rich provider consumers and host CSQLite collision",
+      "expected": "16 root products; no Core network/native/renderer dependency",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "Q-S11-050",
+      "requirements": [
+        "S11-R050"
+      ],
+      "trigger": "packet checks pass without native adapters",
+      "expected": "no runtime-qualified or full-repo-ready claim",
+      "phase": "implementation",
+      "status": "planned_not_executed"
+    }
+  ]
+}

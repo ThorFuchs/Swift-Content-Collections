@@ -1,0 +1,17 @@
+flowchart TD
+  H[Host authority and build plan] --> S[Unique ContentSourceSession]
+  S --> Header[Provisional ContentSourceHeader]
+  S --> Cursor[Bounded byte or structured row cursor]
+  Cursor --> Decode[Declared decoder]
+  Decode --> Extract[Declared extractor]
+  Extract --> Records[Unqualified source records and hints]
+  Records --> Normalize[Swift-JSON exact normalization]
+  Normalize --> Compiler[Content Schema and semantic compiler]
+  S -. provider final .-> P[ProviderCompletion]
+  Decode -. grammar final .-> D[DecoderCompletion]
+  Extract -. extractor final .-> X[ExtractorCompletion]
+  P --> E[Completed immutable ContentSourceEnvelope]
+  D --> E
+  X --> E
+  E --> Compiler
+  Compiler --> Sealed[Sealed ContentGeneration]

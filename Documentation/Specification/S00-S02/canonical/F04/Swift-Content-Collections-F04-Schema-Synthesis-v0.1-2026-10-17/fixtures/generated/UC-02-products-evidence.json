@@ -1,0 +1,107 @@
+{
+  "constraints": "conservative structural assertions",
+  "gaps": [],
+  "noIndependentSemanticValidation": true,
+  "nodeObservations": 8,
+  "nodes": [
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "fields": {
+        "price": {
+          "absent": 0,
+          "observedNull": false,
+          "present": 2
+        },
+        "sku": {
+          "absent": 0,
+          "observedNull": false,
+          "present": 2
+        },
+        "title": {
+          "absent": 0,
+          "observedNull": false,
+          "present": 2
+        }
+      },
+      "objectCount": 2,
+      "observations": 2,
+      "pathSegments": [
+        {
+          "kind": "arrayItems"
+        }
+      ],
+      "pointer": "/*",
+      "types": [
+        "object"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "objectCount": 0,
+      "observations": 2,
+      "pathSegments": [
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "price",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/*/price",
+      "types": [
+        "string"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "objectCount": 0,
+      "observations": 2,
+      "pathSegments": [
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "sku",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/*/sku",
+      "types": [
+        "string"
+      ]
+    },
+    {
+      "arrayCount": 0,
+      "arrayItemObservations": 0,
+      "emptyArraysObserved": 0,
+      "objectCount": 0,
+      "observations": 2,
+      "pathSegments": [
+        {
+          "kind": "arrayItems"
+        },
+        {
+          "key": "title",
+          "kind": "property"
+        }
+      ],
+      "pointer": "/*/title",
+      "types": [
+        "string"
+      ]
+    }
+  ],
+  "observationsComplete": true,
+  "policy": "structural-v1",
+  "propertyNamesObserved": 3,
+  "recordCount": 2,
+  "rootMode": "records",
+  "strategy": "inferred-bootstrap"
+}

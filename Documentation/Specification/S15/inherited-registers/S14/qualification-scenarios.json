@@ -1,0 +1,725 @@
+{
+  "schema_version": 1,
+  "scenarios": [
+    {
+      "id": "S14-Q001",
+      "requirement": "S14-R001",
+      "goal": "Keep first observed cause",
+      "fixtures": [
+        "S14-C001",
+        "S14-C002"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q002",
+      "requirement": "S14-R002",
+      "goal": "Classify typed sibling errors in actual input context",
+      "fixtures": [
+        "S14-C003",
+        "S14-C004"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q003",
+      "requirement": "S14-R003",
+      "goal": "Keep schema invalidity separate from operational failure",
+      "fixtures": [
+        "S14-C005",
+        "S14-C006"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q004",
+      "requirement": "S14-R004",
+      "goal": "Optional suppression uses exact eligible data mapping",
+      "fixtures": [
+        "S14-C007",
+        "S14-C008"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q005",
+      "requirement": "S14-R005",
+      "goal": "Retain independent commit and candidate facts",
+      "fixtures": [
+        "S14-C009",
+        "S14-C010"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q006",
+      "requirement": "S14-R006",
+      "goal": "Resolve unknown durable outcomes through exact evidence",
+      "fixtures": [
+        "S14-C011",
+        "S14-C012"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q007",
+      "requirement": "S14-R007",
+      "goal": "Represent actual publication visibility and delivery",
+      "fixtures": [
+        "S14-C013",
+        "S14-C014"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q008",
+      "requirement": "S14-R008",
+      "goal": "Select CLI exit without changing historical primary",
+      "fixtures": [
+        "S14-C015",
+        "S14-C016",
+        "S14-C129",
+        "S14-C130"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q009",
+      "requirement": "S14-R009",
+      "goal": "Charge all ancestors atomically",
+      "fixtures": [
+        "S14-C017",
+        "S14-C018"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q010",
+      "requirement": "S14-R010",
+      "goal": "Check counter arithmetic and capacities",
+      "fixtures": [
+        "S14-C019",
+        "S14-C020"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q011",
+      "requirement": "S14-R011",
+      "goal": "Keep cumulative charges nonrefundable",
+      "fixtures": [
+        "S14-C021",
+        "S14-C022"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q012",
+      "requirement": "S14-R012",
+      "goal": "Retain region leases across handle copies and scope close",
+      "fixtures": [
+        "S14-C023",
+        "S14-C024"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q013",
+      "requirement": "S14-R013",
+      "goal": "Reserve finite ancestor escrow before opaque calls",
+      "fixtures": [
+        "S14-C025",
+        "S14-C026",
+        "S14-C131"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q014",
+      "requirement": "S14-R014",
+      "goal": "Settle successful trusted reports exactly once",
+      "fixtures": [
+        "S14-C027",
+        "S14-C028",
+        "S14-C132"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q015",
+      "requirement": "S14-R015",
+      "goal": "Consume unreported or failed call allowance conservatively",
+      "fixtures": [
+        "S14-C029",
+        "S14-C030",
+        "S14-C133"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q016",
+      "requirement": "S14-R016",
+      "goal": "Separate live overlap and occurrence work",
+      "fixtures": [
+        "S14-C031",
+        "S14-C032",
+        "S14-C134"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q017",
+      "requirement": "S14-R017",
+      "goal": "Use actual supported public composition scope",
+      "fixtures": [
+        "S14-C033",
+        "S14-C034"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q018",
+      "requirement": "S14-R018",
+      "goal": "Map aggregate JSON work without double-counting",
+      "fixtures": [
+        "S14-C035",
+        "S14-C036",
+        "S14-C135"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q019",
+      "requirement": "S14-R019",
+      "goal": "Treat capacity-only zeros as non-authoritative capacity evidence",
+      "fixtures": [
+        "S14-C037",
+        "S14-C038"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q020",
+      "requirement": "S14-R020",
+      "goal": "Validate report version/domain/invocation",
+      "fixtures": [
+        "S14-C039",
+        "S14-C040"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q021",
+      "requirement": "S14-R021",
+      "goal": "Preserve conservative S12 numeric-call policy",
+      "fixtures": [
+        "S14-C041",
+        "S14-C042",
+        "S14-C136"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q022",
+      "requirement": "S14-R022",
+      "goal": "Map structured resource overflow and cancellation distinctly",
+      "fixtures": [
+        "S14-C043",
+        "S14-C044"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q023",
+      "requirement": "S14-R023",
+      "goal": "Admit finite Liquid boundaries without parsing messages",
+      "fixtures": [
+        "S14-C045",
+        "S14-C046"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q024",
+      "requirement": "S14-R024",
+      "goal": "Keep opaque/native and transform gates honest",
+      "fixtures": [
+        "S14-C047",
+        "S14-C048"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q025",
+      "requirement": "S14-R025",
+      "goal": "Apply aggregate and unchanged local ceilings together",
+      "fixtures": [
+        "S14-C049",
+        "S14-C050"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q026",
+      "requirement": "S14-R026",
+      "goal": "Preserve finite semantic scheduling and service quotas",
+      "fixtures": [
+        "S14-C051",
+        "S14-C052",
+        "S14-C137"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q027",
+      "requirement": "S14-R027",
+      "goal": "Apply additional persistence bounds without identity changes",
+      "fixtures": [
+        "S14-C053",
+        "S14-C054"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q028",
+      "requirement": "S14-R028",
+      "goal": "Keep SQLite record and transaction constraints coherent",
+      "fixtures": [
+        "S14-C055",
+        "S14-C056"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q029",
+      "requirement": "S14-R029",
+      "goal": "Use finite fail-fast busy handling and safe retries",
+      "fixtures": [
+        "S14-C057",
+        "S14-C058"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q030",
+      "requirement": "S14-R030",
+      "goal": "Enforce persistent journal and history quotas",
+      "fixtures": [
+        "S14-C059",
+        "S14-C060",
+        "S14-C138"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q031",
+      "requirement": "S14-R031",
+      "goal": "Distinguish logical store caps from physical quota guarantees",
+      "fixtures": [
+        "S14-C061",
+        "S14-C062"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q032",
+      "requirement": "S14-R032",
+      "goal": "Keep service and operation retention finite",
+      "fixtures": [
+        "S14-C063",
+        "S14-C064"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q033",
+      "requirement": "S14-R033",
+      "goal": "Check owned loops at actual bounded checkpoints",
+      "fixtures": [
+        "S14-C065",
+        "S14-C066",
+        "S14-C139"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q034",
+      "requirement": "S14-R034",
+      "goal": "Use inherited monotonic deadlines without renewal",
+      "fixtures": [
+        "S14-C067",
+        "S14-C068"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q035",
+      "requirement": "S14-R035",
+      "goal": "Keep cancellation distinct from absence/exhaustion",
+      "fixtures": [
+        "S14-C069",
+        "S14-C070"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q036",
+      "requirement": "S14-R036",
+      "goal": "Quarantine actual blocked native ownership",
+      "fixtures": [
+        "S14-C071",
+        "S14-C072"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q037",
+      "requirement": "S14-R037",
+      "goal": "Respect activation commit linearization",
+      "fixtures": [
+        "S14-C073",
+        "S14-C074",
+        "S14-C140"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q038",
+      "requirement": "S14-R038",
+      "goal": "Respect file publication critical point",
+      "fixtures": [
+        "S14-C075",
+        "S14-C076"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q039",
+      "requirement": "S14-R039",
+      "goal": "Restrict and bound cleanup work",
+      "fixtures": [
+        "S14-C077",
+        "S14-C078"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q040",
+      "requirement": "S14-R040",
+      "goal": "Avoid async destructor and lease-release escapes",
+      "fixtures": [
+        "S14-C079",
+        "S14-C080"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q041",
+      "requirement": "S14-R041",
+      "goal": "Define determinism by exact semantic inputs",
+      "fixtures": [
+        "S14-C081",
+        "S14-C082"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q042",
+      "requirement": "S14-R042",
+      "goal": "Preserve exact keys and deliberate metadata ordering",
+      "fixtures": [
+        "S14-C083",
+        "S14-C084"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q043",
+      "requirement": "S14-R043",
+      "goal": "Preserve declared source and complete query ordering",
+      "fixtures": [
+        "S14-C085",
+        "S14-C086"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q044",
+      "requirement": "S14-R044",
+      "goal": "Preserve stage/rule/membership semantics",
+      "fixtures": [
+        "S14-C087",
+        "S14-C088",
+        "S14-C141"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q045",
+      "requirement": "S14-R045",
+      "goal": "Require explicit semantic clock/environment inputs",
+      "fixtures": [
+        "S14-C089",
+        "S14-C090"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q046",
+      "requirement": "S14-R046",
+      "goal": "Bind cache identity closure and lifetime",
+      "fixtures": [
+        "S14-C091",
+        "S14-C092"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q047",
+      "requirement": "S14-R047",
+      "goal": "Keep operational evidence out of content identities",
+      "fixtures": [
+        "S14-C093",
+        "S14-C094"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q048",
+      "requirement": "S14-R048",
+      "goal": "Require complete output on bounded failure",
+      "fixtures": [
+        "S14-C095",
+        "S14-C096",
+        "S14-C142"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q049",
+      "requirement": "S14-R049",
+      "goal": "Construct safe fields without arbitrary descriptions",
+      "fixtures": [
+        "S14-C097",
+        "S14-C098"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q050",
+      "requirement": "S14-R050",
+      "goal": "Exclude secrets in all raw data shapes",
+      "fixtures": [
+        "S14-C099",
+        "S14-C100"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q051",
+      "requirement": "S14-R051",
+      "goal": "Reject hashing and key-redaction as privacy authority",
+      "fixtures": [
+        "S14-C101",
+        "S14-C102"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q052",
+      "requirement": "S14-R052",
+      "goal": "Bound truncation and logging failure behavior",
+      "fixtures": [
+        "S14-C103",
+        "S14-C104",
+        "S14-C143"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q053",
+      "requirement": "S14-R053",
+      "goal": "Separate private evidence and publication channels",
+      "fixtures": [
+        "S14-C105",
+        "S14-C106"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q054",
+      "requirement": "S14-R054",
+      "goal": "Do not mint trust from serialized observations",
+      "fixtures": [
+        "S14-C107",
+        "S14-C108"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q055",
+      "requirement": "S14-R055",
+      "goal": "Preserve operation-specific grants and source isolation",
+      "fixtures": [
+        "S14-C109",
+        "S14-C110"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q056",
+      "requirement": "S14-R056",
+      "goal": "Keep template/media/placement qualifications explicit",
+      "fixtures": [
+        "S14-C111",
+        "S14-C112"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q057",
+      "requirement": "S14-R057",
+      "goal": "Reject unknown required profile and codec versions",
+      "fixtures": [
+        "S14-C113",
+        "S14-C114"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q058",
+      "requirement": "S14-R058",
+      "goal": "Version default expansion and requested policy identities",
+      "fixtures": [
+        "S14-C115",
+        "S14-C116"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q059",
+      "requirement": "S14-R059",
+      "goal": "Keep storage migration explicit and unsupported V1",
+      "fixtures": [
+        "S14-C117",
+        "S14-C118"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q060",
+      "requirement": "S14-R060",
+      "goal": "Distinguish source inspection from runtime qualification",
+      "fixtures": [
+        "S14-C119",
+        "S14-C120",
+        "S14-C144"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q061",
+      "requirement": "S14-R061",
+      "goal": "Bind evidence to exact provenance/build/target/check scope",
+      "fixtures": [
+        "S14-C121",
+        "S14-C122"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q062",
+      "requirement": "S14-R062",
+      "goal": "Preserve module and existing ownership boundaries",
+      "fixtures": [
+        "S14-C123",
+        "S14-C124"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q063",
+      "requirement": "S14-R063",
+      "goal": "Retain actual sibling/native integration gates",
+      "fixtures": [
+        "S14-C125",
+        "S14-C126"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    },
+    {
+      "id": "S14-Q064",
+      "requirement": "S14-R064",
+      "goal": "Carry implementation obligations into S15/S16",
+      "fixtures": [
+        "S14-C127",
+        "S14-C128"
+      ],
+      "status": "planned_not_executed",
+      "evidenceRequired": "actual Swift public consumer, concurrency/lifetime/accounting, native fault or trust/privacy execution at exact S15 pin/build/target as applicable"
+    }
+  ]
+}

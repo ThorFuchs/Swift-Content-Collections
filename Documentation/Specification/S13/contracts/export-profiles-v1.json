@@ -1,0 +1,115 @@
+{
+  "profile": "export-profiles-v1",
+  "selectionMatrix": [
+    {
+      "encoding": "json-value-v1",
+      "selections": [
+        "value"
+      ],
+      "root": "exact selected JSON value",
+      "presentation": [
+        "compact",
+        "pretty2"
+      ],
+      "finalBytes": "LF"
+    },
+    {
+      "encoding": "json-records-v1",
+      "selections": [
+        "records",
+        "view"
+      ],
+      "root": "complete ordered array of original record objects",
+      "presentation": [
+        "compact",
+        "pretty2"
+      ],
+      "finalBytes": "LF"
+    },
+    {
+      "encoding": "ndjson-records-v1",
+      "selections": [
+        "records",
+        "view"
+      ],
+      "root": "one compact object + LF each, empty population zero bytes",
+      "presentation": [
+        "compact"
+      ],
+      "finalBytes": "LF per record"
+    },
+    {
+      "encoding": "json-page-v1",
+      "selections": [
+        "recordPage",
+        "viewPage"
+      ],
+      "root": "explicit page-result-v1 envelope",
+      "presentation": [
+        "compact",
+        "pretty2"
+      ],
+      "finalBytes": "LF"
+    },
+    {
+      "encoding": "csv-v1",
+      "selections": [
+        "records",
+        "view"
+      ],
+      "root": "explicit ordered columns and all records",
+      "presentation": [
+        "compact"
+      ],
+      "finalBytes": "CRLF each row/header"
+    },
+    {
+      "encoding": "tsv-v1",
+      "selections": [
+        "records",
+        "view"
+      ],
+      "root": "same declared quoted dialect with TAB",
+      "presentation": [
+        "compact"
+      ],
+      "finalBytes": "CRLF each row/header"
+    }
+  ],
+  "JSONWriter": {
+    "actualPublic": "JSONWriter / JSONWritingOptions",
+    "keyOrder": "insertion",
+    "numberStyle": "normalized",
+    "indentation": "nil or 2 spaces",
+    "sortOrCanonicalClaim": false
+  },
+  "tabular": {
+    "headers": "nonempty ordered exact-unique; same control/formula checks",
+    "quote": "every field, double embedded U+0022",
+    "delimiter": {
+      "csv-v1": ",",
+      "tsv-v1": "\t"
+    },
+    "recordTerminator": "\r\n",
+    "BOM": false,
+    "wireControls": "reject C0 except TAB CR LF and reject DEL",
+    "missingAndNull": "explicit independent reject/literal; marker collision with present converted cell fails",
+    "kinds": [
+      "string",
+      "number",
+      "boolean",
+      "scalar",
+      "jsonCell"
+    ],
+    "formulaPolicies": [
+      "rejectRiskyText",
+      "preserveText"
+    ],
+    "riskyText": "after ASCII SPACE/TAB/CR/LF prefix, first scalar = + - @; typed numeric/bool bypass",
+    "roundTripTypesGuaranteed": false
+  },
+  "fullExportLimit": "fail without accepted output; never return successful prefix",
+  "filePublication": "staged complete output, qualified atomic no-replace, refuse existing destination",
+  "stdoutPublication": "checked write; failure may leave prefix and nonzero status",
+  "representationOrDescriptorInjection": false
+}

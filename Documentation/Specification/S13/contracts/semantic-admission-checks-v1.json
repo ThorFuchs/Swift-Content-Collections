@@ -1,0 +1,207 @@
+{
+  "profile": "semantic-admission-checks-v1",
+  "checks": [
+    {
+      "id": "S13-A001",
+      "check": "exactNames",
+      "rule": "all namespaces exact UTF8 key uniqueness, never Swift String canonical equality"
+    },
+    {
+      "id": "S13-A002",
+      "check": "byteCaps",
+      "rule": "enforce UTF8/cumulative bytes beyond JSON Schema scalar maxLength"
+    },
+    {
+      "id": "S13-A003",
+      "check": "nonzeroIDs",
+      "rule": "s1/b1/g1/a1 all-zero allocation ID forbidden after format check"
+    },
+    {
+      "id": "S13-A004",
+      "check": "resourceKinds",
+      "rule": "memory JSON requires json resource; memory bytes requires bytes resource; schema/query/program resource kinds checked"
+    },
+    {
+      "id": "S13-A005",
+      "check": "base64",
+      "rule": "strict canonical padded standard base64 for byte resources, no whitespace; decode then re-encode equality"
+    },
+    {
+      "id": "S13-A006",
+      "check": "routes",
+      "rule": "bytes route requires decoder; structured route requires decoder null"
+    },
+    {
+      "id": "S13-A007",
+      "check": "extractorCompatibility",
+      "rule": "selected path is concrete; streaming unit shape and root mode checked, no guessed source array mode"
+    },
+    {
+      "id": "S13-A008",
+      "check": "singleProducer",
+      "rule": "every collection exactly one materialization/derivation producer; all targets declared"
+    },
+    {
+      "id": "S13-A009",
+      "check": "primitiveInputs",
+      "rule": "identityDocument and collectObjectRecords exactly one primary input, no named origin injection"
+    },
+    {
+      "id": "S13-A010",
+      "check": "primitiveFrame",
+      "rule": "identityDocument wholeInput only; collectObjectRecords perSourceRecord/wholeInput according to registered extractor object-unit contract; closedFanout requires actual S04 binding unless independently qualified static coordinator profile"
+    },
+    {
+      "id": "S13-A011",
+      "check": "primitiveRoot",
+      "rule": "identityDocument document; collectObjectRecords records; wrong mode rejects"
+    },
+    {
+      "id": "S13-A012",
+      "check": "derivationPrograms",
+      "rule": "inheritance/join/derivedTarget require registeredTransform; primitives cannot implement generic semantics"
+    },
+    {
+      "id": "S13-A013",
+      "check": "transformGate",
+      "rule": "registeredTransform contract/program/capabilities require actual public qualified S04 codec before admitted plan issuance"
+    },
+    {
+      "id": "S13-A014",
+      "check": "viewOrder",
+      "rule": "allMembers allows population order only; registeredProgram requires registeredMembership program and actual public channel"
+    },
+    {
+      "id": "S13-A015",
+      "check": "stableViews",
+      "rule": "stableMembers requires every selected population to have stable identity and qualified membership; duplicates follow exact declared policy"
+    },
+    {
+      "id": "S13-A016",
+      "check": "schemaAuthority",
+      "rule": "one S05 authority; document identity must be none; frozen pin failures never bootstrap"
+    },
+    {
+      "id": "S13-A017",
+      "check": "originFacts",
+      "rule": "closed fact names may be bound only if actually available/allowed by source profile; missing obeys reject/omit"
+    },
+    {
+      "id": "S13-A018",
+      "check": "paths",
+      "rule": "filesystem components strict UTF8, no empty/dot/dotdot/slash/NUL; URL/path policy follows S10/S11 not string prefix"
+    },
+    {
+      "id": "S13-A019",
+      "check": "directoryChoice",
+      "rule": "suffixTree must select nonempty suffixes or includeAllRegularFiles; excluded exact component/path rules retained; duplicate exact paths reject"
+    },
+    {
+      "id": "S13-A020",
+      "check": "queryRegistration",
+      "rule": "query resolves trusted host registration exact revision and defensive profile; parameter count/types/real/blob/order mapping complete"
+    },
+    {
+      "id": "S13-A021",
+      "check": "hostBindings",
+      "rule": "FD/producer/capture/image/live namespace bindings require actual host bridge/lease; no forged path assertion"
+    },
+    {
+      "id": "S13-A022",
+      "check": "registryClosure",
+      "rule": "only known compiled implementation and typed configuration codec; expand full defaults and verify every revision/preimage"
+    },
+    {
+      "id": "S13-A023",
+      "check": "DAG",
+      "rule": "all explicit and semantic resource/publication/representation/schema/identity/reference/view producer dependencies present and acyclic"
+    },
+    {
+      "id": "S13-A024",
+      "check": "representation",
+      "rule": "context/profile/source kind and optional data-failure policy compatibility; dependency complete before required output"
+    },
+    {
+      "id": "S13-A025",
+      "check": "publicationOrder",
+      "rule": "map stage after resource admission before affected fragment qualification; no future generation map output in plan"
+    },
+    {
+      "id": "S13-A026",
+      "check": "exposure",
+      "rule": "visibility allowlist and known representation names; rich Liquid unavailable gate only when actually requested"
+    },
+    {
+      "id": "S13-A027",
+      "check": "scopes",
+      "rule": "plan/request scope in authority.store.scopes; no role escalation or cross-partition reuse"
+    },
+    {
+      "id": "S13-A028",
+      "check": "capabilities",
+      "rule": "schema-valid envelope is not native qualification or permission to start sources"
+    },
+    {
+      "id": "S13-A029",
+      "check": "exportMatrix",
+      "rule": "selection/encoding/presentation matrix exact; tabular required only for csv/tsv and null otherwise"
+    },
+    {
+      "id": "S13-A030",
+      "check": "exportRoot",
+      "rule": "value any JSON; full records/view require complete object population; pages only json-page-v1"
+    },
+    {
+      "id": "S13-A031",
+      "check": "tabularHeaders",
+      "rule": "nonempty exact-unique names, finite count/bytes; no inferred union"
+    },
+    {
+      "id": "S13-A032",
+      "check": "tabularMarkers",
+      "rule": "independent missing/null policies; literal markers distinct; present converted cells cannot collide with either marker"
+    },
+    {
+      "id": "S13-A033",
+      "check": "tabularControls",
+      "rule": "header/marker/text cell forbidden C0/DEL checks and explicit formula policy; no normalization"
+    },
+    {
+      "id": "S13-A034",
+      "check": "continuation",
+      "rule": "canonical unpadded base64url plus complete native SCCC frame/checksum/bindings; token is no pin/grant"
+    },
+    {
+      "id": "S13-A035",
+      "check": "pageProgress",
+      "rule": "items/positions equal length; complete iff continuation null; no empty page with nonnull unchanged token"
+    },
+    {
+      "id": "S13-A036",
+      "check": "inspectActive",
+      "rule": "activeState selection requires generation active; explicit generation cannot assert current pointer"
+    },
+    {
+      "id": "S13-A037",
+      "check": "outputPaths",
+      "rule": "explicit scoped output/control authority; existing/symlink destination refused; no input/result overwrite"
+    },
+    {
+      "id": "S13-A038",
+      "check": "outcome",
+      "rule": "known committed output failure stays committed; unknown commit exit8 dominates false cancellation rollback"
+    },
+    {
+      "id": "S13-A039",
+      "check": "metadataContent",
+      "rule": "owner-declared classification; unknown mixed payload cannot be sorted and hashed as qualified"
+    },
+    {
+      "id": "S13-A040",
+      "check": "sectionClosure",
+      "rule": "exactly11 unique known section profiles with nonnull admitted artifacts; reconstruct header/root and verify whole plan revision"
+    }
+  ],
+  "schemaAloneSufficient": false,
+  "executionHere": "not executed native admission"
+}

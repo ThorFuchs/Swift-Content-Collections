@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-18",
+  "observations": [
+    {
+      "repository": "apple/swift-nio",
+      "commit": "6db9d9abd92ad7399b8a564cafbb87d3507245fa",
+      "committed": "2026-10-05T08:05:01Z",
+      "observedURL": "https://github.com/apple/swift-nio/commit/6db9d9abd92ad7399b8a564cafbb87d3507245fa",
+      "selection": "Add socket options related to fragmentation (#3757)"
+    },
+    {
+      "repository": "apple/swift-crypto",
+      "commit": "1c80d3aff53fedc445b60692980cb4f19a618657",
+      "committed": "2026-10-09T11:38:27Z",
+      "observedURL": "https://github.com/apple/swift-crypto/commit/1c80d3aff53fedc445b60692980cb4f19a618657",
+      "selection": "Require compressed encoding when deserializing OPRF elements (#479)"
+    },
+    {
+      "repository": "karwa/swift-checkit",
+      "commit": "f2b91bd4ec068a0ab8a73051c0077d1e1b614b43",
+      "committed": "2020-11-19T14:21:17Z",
+      "observedURL": "https://github.com/karwa/swift-checkit/commit/f2b91bd4ec068a0ab8a73051c0077d1e1b614b43",
+      "selection": "Disable BidirectionalCollection in-place index formation tests, due to SR-13874"
+    },
+    {
+      "repository": "apple/swift-atomics",
+      "commit": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+      "committed": "2026-06-23T21:01:29Z",
+      "observedURL": "https://github.com/apple/swift-atomics/commit/0442cb5a3f98ab802acb777929fdb446bda11a34",
+      "selection": "Merge pull request #126 from apple/rename-passRetained"
+    },
+    {
+      "repository": "apple/swift-collections",
+      "commit": "35a1edcb8ebd2bfe251d587f0b69e62af28f508c",
+      "committed": "2026-10-12T20:35:52Z",
+      "observedURL": "https://github.com/apple/swift-collections/commit/35a1edcb8ebd2bfe251d587f0b69e62af28f508c",
+      "selection": "Merge pull request #757 from lorentey/work/enable-traits-in-cmake"
+    },
+    {
+      "repository": "apple/swift-system",
+      "commit": "869129b7bf4ecc57b97d0193ad29690ca2134750",
+      "committed": "2026-08-13T19:54:10Z",
+      "observedURL": "https://github.com/apple/swift-system/commit/869129b7bf4ecc57b97d0193ad29690ca2134750",
+      "selection": "fix(MachPort): silence concurrency check for mach_task_self_ (#379)"
+    },
+    {
+      "repository": "apple/swift-asn1",
+      "commit": "3b6410f7dee09eb33cdd26260c5fd47fda19b0e2",
+      "committed": "2026-09-09T10:43:22Z",
+      "observedURL": "https://github.com/apple/swift-asn1/commit/3b6410f7dee09eb33cdd26260c5fd47fda19b0e2",
+      "selection": "Validate base64 content (#131)"
+    },
+    {
+      "repository": "apple/swift-certificates",
+      "commit": "ff86b924ead66f853b8baf91f3c41926a8f36177",
+      "committed": "2026-09-22T13:03:05Z",
+      "observedURL": "https://github.com/apple/swift-certificates/commit/ff86b924ead66f853b8baf91f3c41926a8f36177",
+      "selection": "Treat a /0 ipAddress name constraint as covering the whole address space (#317)"
+    }
+  ],
+  "meaning": "GitHub commit lookups at selected release refs; candidate tag binding rechecked by actual resolver before promotion"
+}

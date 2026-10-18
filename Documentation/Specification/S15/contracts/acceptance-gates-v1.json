@@ -1,0 +1,91 @@
+{
+  "profile": "scc-acceptance-gates-v1",
+  "gates": [
+    {
+      "id": "G01",
+      "name": "provenance",
+      "requires": "source bytes,candidate constraints,actual resolver/Native.lock,licenses/security review",
+      "family": "build",
+      "status": "notRun"
+    },
+    {
+      "id": "G02",
+      "name": "build",
+      "requires": "clean debug/optimized and private symbols/availability/strict concurrency",
+      "family": "build",
+      "status": "notRun"
+    },
+    {
+      "id": "G03",
+      "name": "publicAPI",
+      "requires": "external public Core/Schema/Reader/full-link consumers",
+      "family": "externalCore",
+      "status": "notRun"
+    },
+    {
+      "id": "G04",
+      "name": "atlas",
+      "requires": "all thirteen applicable source-to-seal and counterexample traces",
+      "family": "atlas",
+      "status": "notRun"
+    },
+    {
+      "id": "G05",
+      "name": "codecs",
+      "requires": "canonical/artifact/continuation/identity/compatibility vectors",
+      "family": "codecs",
+      "status": "notRun"
+    },
+    {
+      "id": "G06",
+      "name": "nativeSourcesStore",
+      "requires": "real source/HTTP/SQLite locks/transactions/faults/GC",
+      "family": "nativeFaults",
+      "status": "notRun"
+    },
+    {
+      "id": "G07",
+      "name": "operations",
+      "requires": "shared ledger/cancel/cleanup/quarantine/privacy",
+      "family": "budgetsPrivacy",
+      "status": "notRun"
+    },
+    {
+      "id": "G08",
+      "name": "media",
+      "requires": "all five declared static-image profiles on claimed native tuple",
+      "family": "media",
+      "status": "notRun"
+    },
+    {
+      "id": "G09",
+      "name": "CLI",
+      "requires": "real grants/options/operation/output/exit contracts",
+      "family": "CLI",
+      "status": "notRun"
+    },
+    {
+      "id": "G10",
+      "name": "performance",
+      "requires": "correctness-gated actual baseline/observations,scoped status",
+      "family": "benchmarks",
+      "status": "notRun"
+    },
+    {
+      "id": "G11",
+      "name": "richHost",
+      "requires": "actual S12 public system/Liquid/Vapor migration/consumer",
+      "family": "externalVapor",
+      "status": "blocked"
+    },
+    {
+      "id": "G12",
+      "name": "coverage",
+      "requires": "all applicable inherited/S15 IDs linked to actual checks or exact blockers",
+      "family": "coverage",
+      "status": "notRun"
+    }
+  ],
+  "promotion": "all required functional gates passed for exact claim tuple; performance separately baselinePending until actual baseline; full required rich-host/S04 work remains blocked,not an excluded completion",
+  "fullRepositoryReady": false
+}

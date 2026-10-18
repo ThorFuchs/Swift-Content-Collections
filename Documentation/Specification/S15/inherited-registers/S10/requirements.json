@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "requirements": [
+    {
+      "id": "S10-R001",
+      "requirement": "Explicit closed profile admission without fallback",
+      "document": "specification/S10-ADMISSION-AND-DRIVING.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R002",
+      "requirement": "Exact JSON boundary without universal DataValue",
+      "document": "specification/S10-ADMISSION-AND-DRIVING.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R003",
+      "requirement": "UTF-8, BOM and syntax normalization policies are explicit",
+      "document": "specification/S10-ADMISSION-AND-DRIVING.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R004",
+      "requirement": "Cumulative finite limits and sibling lifetime accounting",
+      "document": "specification/S10-ADMISSION-AND-DRIVING.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R005",
+      "requirement": "Pull input has one isolated owner and no speculative prefetch",
+      "document": "specification/S10-ADMISSION-AND-DRIVING.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R006",
+      "requirement": "Pull completion requires actual provider and grammar terminal",
+      "document": "specification/S10-ADMISSION-AND-DRIVING.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R007",
+      "requirement": "Strict JSON uses actual public sibling APIs",
+      "document": "specification/S10-JSON-TABULAR-TEXT.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R008",
+      "requirement": "Root-array elements remain provisional until document completion",
+      "document": "specification/S10-JSON-TABULAR-TEXT.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R009",
+      "requirement": "NDJSON strict framing and empty-stream behavior",
+      "document": "specification/S10-JSON-TABULAR-TEXT.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R010",
+      "requirement": "CSV and TSV finite exact quoted grammar",
+      "document": "specification/S10-JSON-TABULAR-TEXT.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R011",
+      "requirement": "Explicit exact unique nonempty header policy",
+      "document": "specification/S10-JSON-TABULAR-TEXT.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R012",
+      "requirement": "Tabular width and cells preserve empty versus missing text",
+      "document": "specification/S10-JSON-TABULAR-TEXT.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R013",
+      "requirement": "Text document and lines have distinct finite semantics",
+      "document": "specification/S10-JSON-TABULAR-TEXT.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R014",
+      "requirement": "YAML scalar resolution is named and exact",
+      "document": "specification/S10-YAML-AND-TOML.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R015",
+      "requirement": "YAML tags, anchors and aliases cannot expand or execute",
+      "document": "specification/S10-YAML-AND-TOML.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R016",
+      "requirement": "YAML mapping keys use exact decoded string identity",
+      "document": "specification/S10-YAML-AND-TOML.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R017",
+      "requirement": "YAML single and stream document framing differs explicitly",
+      "document": "specification/S10-YAML-AND-TOML.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R018",
+      "requirement": "TOML numbers map from exact source tokens",
+      "document": "specification/S10-YAML-AND-TOML.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R019",
+      "requirement": "TOML source regions use scalar-column to byte mapping",
+      "document": "specification/S10-YAML-AND-TOML.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R020",
+      "requirement": "TOML tables and native temporal kinds have deterministic mapping",
+      "document": "specification/S10-YAML-AND-TOML.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R021",
+      "requirement": "XML explicit projection preserves names/order/mixed content",
+      "document": "specification/S10-XML.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R022",
+      "requirement": "XML DTD and all external entity routes are denied",
+      "document": "specification/S10-XML.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R023",
+      "requirement": "XML normalization, declarations and callback latches are explicit",
+      "document": "specification/S10-XML.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R024",
+      "requirement": "Front matter exact boundaries dispatch registered decoders",
+      "document": "specification/S10-MARKDOWN.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R025",
+      "requirement": "Markdown metadata and exact body remain separate",
+      "document": "specification/S10-MARKDOWN.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R026",
+      "requirement": "Markdown parser is revisioned core grammar with bounded AST",
+      "document": "specification/S10-MARKDOWN.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R027",
+      "requirement": "Markdown plain converter has fixed structural text rules",
+      "document": "specification/S10-MARKDOWN.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R028",
+      "requirement": "Markdown HTML converter proposes only declared constructs",
+      "document": "specification/S10-MARKDOWN.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R029",
+      "requirement": "HTML uses exact fragment context and both complete error streams",
+      "document": "specification/S10-QUALIFIERS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R030",
+      "requirement": "Complete fragment allowlist is closed",
+      "document": "specification/S10-QUALIFIERS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R031",
+      "requirement": "Serialize/reparse compares canonical tree and URL/resource observations",
+      "document": "specification/S10-QUALIFIERS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R032",
+      "requirement": "URL backend/IDNA identity and original spelling are bound",
+      "document": "specification/S10-QUALIFIERS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R033",
+      "requirement": "URL scope and forbidden encodings are explicit",
+      "document": "specification/S10-QUALIFIERS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R034",
+      "requirement": "Images use same-generation associated resource mappings",
+      "document": "specification/S10-QUALIFIERS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R035",
+      "requirement": "Temporal recognizers preserve exact precision without ambient zones",
+      "document": "specification/S10-QUALIFIERS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R036",
+      "requirement": "Proposal and qualification authority and optional failures stay separate",
+      "document": "specification/S10-QUALIFIERS.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R037",
+      "requirement": "Private backend graph keeps product and Core boundaries",
+      "document": "specification/S10-APIS-AND-PACKAGES.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R038",
+      "requirement": "Reproducible inspected evidence and release/license gates",
+      "document": "specification/S10-BACKEND-INTEGRATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R039",
+      "requirement": "Native capabilities do not claim hard preemption or RSS",
+      "document": "specification/S10-BACKEND-INTEGRATION.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R040",
+      "requirement": "Locators state actual coordinate quality",
+      "document": "specification/S10-JSON-TABULAR-TEXT.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R041",
+      "requirement": "Reports bind actual profile, source and dependency identities",
+      "document": "specification/S10-ADMISSION-AND-DRIVING.md",
+      "status": "specified_implementation_qualification_pending"
+    },
+    {
+      "id": "S10-R042",
+      "requirement": "Backend and public consumer qualification remains an explicit gate",
+      "document": "specification/S10-BACKEND-INTEGRATION.md",
+      "status": "specified_implementation_qualification_pending"
+    }
+  ]
+}

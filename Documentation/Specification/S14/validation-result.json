@@ -1,0 +1,23 @@
+{
+  "milestone": "S14",
+  "status": "static_packet_checks_passed",
+  "baseline_sha256": "80ab8c4592174b6e4c140dd7ff1ed871362301718c699b9ff1793ec612197fdb",
+  "requirements": 64,
+  "planned_qualification_scenarios": 64,
+  "expected_behavior_cases": 144,
+  "accounting_vectors": 8,
+  "exit_vectors": 8,
+  "privacy_output_vectors": 3,
+  "structural_schemas": 3,
+  "exact_GitHub_snapshots": 22,
+  "cumulative_API_types": 239,
+  "root_products": 16,
+  "root_targets": 26,
+  "shared_metrics": 35,
+  "public_JSON_metrics_mapped": 49,
+  "error_codes": 95,
+  "runtime_tests_executed": false,
+  "Swift_compilation_executed": false,
+  "standards_schema_validation_executed": false,
+  "full_repository_implementation_ready": false
+}

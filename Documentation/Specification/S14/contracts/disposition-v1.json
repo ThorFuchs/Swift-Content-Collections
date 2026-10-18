@@ -1,0 +1,64 @@
+{
+  "profile": "scc-operation-disposition-v1",
+  "fields": {
+    "candidate": [
+      "notApplicable",
+      "noneCreated",
+      "building",
+      "sealedInactive",
+      "discarded",
+      "unknown"
+    ],
+    "activation": [
+      "notApplicable",
+      "notAttempted",
+      "notCommitted",
+      "committed",
+      "unknown"
+    ],
+    "output": [
+      "notApplicable",
+      "notStarted",
+      "buffered",
+      "partial",
+      "publishedDurabilityUnknown",
+      "publishedDurable",
+      "unknown"
+    ],
+    "cleanup": [
+      "notRequired",
+      "pending",
+      "completed",
+      "timedOut",
+      "failed"
+    ]
+  },
+  "independent": true,
+  "unknownResolution": "exact native/store journal or output observation, never inference from an exception",
+  "exitPrecedence": [
+    {
+      "when": "activation=unknown OR candidate=unknown OR output=unknown",
+      "exit": 8
+    },
+    {
+      "when": "known output delivery/sync failure",
+      "exit": 7
+    },
+    {
+      "when": "first cause cancelled with handled SIGINT",
+      "exit": 130
+    },
+    {
+      "when": "first cause cancelled with handled SIGTERM",
+      "exit": 143
+    },
+    {
+      "when": "other first cause",
+      "exit": "registered category mapping"
+    },
+    {
+      "when": "complete requested work and all required cleanup/delivery successful",
+      "exit": 0
+    }
+  ]
+}

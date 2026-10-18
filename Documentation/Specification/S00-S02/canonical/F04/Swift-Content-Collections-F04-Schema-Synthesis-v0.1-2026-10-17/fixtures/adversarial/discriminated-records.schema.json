@@ -1,0 +1,8 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"array",
+  "items":{"oneOf":[
+    {"type":"object","properties":{"kind":{"const":"article"},"title":{"type":"string"}},"required":["kind","title"]},
+    {"type":"object","properties":{"kind":{"const":"tutorial"},"steps":{"type":"integer"}},"required":["kind","steps"]}
+  ]}
+}

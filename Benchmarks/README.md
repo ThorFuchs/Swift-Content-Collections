@@ -1,0 +1,5 @@
+# Separate measured-workload package
+
+This executable is outside the root product/target graph. T21 implements B01–B08 using the exact recipes, deterministic fixtures, finite policies and semantic witnesses in the copied S15 contracts. Fixed source/media encoding happens outside the clock. Required correctness/lock/native/build evidence precedes any timing. Five fresh native processes each contribute seven measured observations after two warmups; do not fabricate baselines or universal thresholds. RSS/CPU null reasons and requested/effective budgets stay explicit. See S15-BENCHMARKS.md for bounds and per-workload upstream gates.
+
+After implementation, stage the benchmark package outside source trees with SCC_ROOT_CHECKOUT set to a clean committed root checkout. Run `swift run -c release ContentCollectionsBenchmarks --manifest workloads-v1.json --output <fresh-owned-run-directory>`. The current source intentionally cannot compile. Actual CLI parser, workload generation, clock/measurement records and process orchestration remain T21 work. A fixture encoder run or source inspection is not a benchmark observation.

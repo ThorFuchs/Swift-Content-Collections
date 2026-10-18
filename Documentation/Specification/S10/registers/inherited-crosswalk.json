@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "inherited_rule": "AC-006",
+      "disposition": "retained; see S10 profile/authority/budget/provenance clauses"
+    },
+    {
+      "inherited_rule": "AC-012",
+      "disposition": "retained; see S10 profile/authority/budget/provenance clauses"
+    },
+    {
+      "inherited_rule": "AC-013",
+      "disposition": "retained; see S10 profile/authority/budget/provenance clauses"
+    },
+    {
+      "inherited_rule": "AC-022",
+      "disposition": "retained; see S10 profile/authority/budget/provenance clauses"
+    },
+    {
+      "inherited_rule": "AC-027",
+      "disposition": "retained; see S10 profile/authority/budget/provenance clauses"
+    },
+    {
+      "inherited_rule": "AC-028",
+      "disposition": "retained; see S10 profile/authority/budget/provenance clauses"
+    },
+    {
+      "inherited_rule": "AC-031",
+      "disposition": "retained; see S10 profile/authority/budget/provenance clauses"
+    },
+    {
+      "inherited_rule": "AC-032",
+      "disposition": "retained; see S10 profile/authority/budget/provenance clauses"
+    },
+    {
+      "inherited_rule": "AC-034",
+      "disposition": "retained; see S10 profile/authority/budget/provenance clauses"
+    },
+    {
+      "inherited_rule": "AC-035",
+      "disposition": "retained; see S10 profile/authority/budget/provenance clauses"
+    },
+    {
+      "inherited_rule": "AC-036",
+      "disposition": "retained; see S10 profile/authority/budget/provenance clauses"
+    },
+    {
+      "inherited_rule": "AC-037",
+      "disposition": "retained; see S10 profile/authority/budget/provenance clauses"
+    },
+    {
+      "inherited_rule": "AC-038",
+      "disposition": "retained; see S10 profile/authority/budget/provenance clauses"
+    },
+    {
+      "inherited_rule": "AC-039",
+      "disposition": "retained; see S10 profile/authority/budget/provenance clauses"
+    },
+    {
+      "inherited_rule": "AC-041",
+      "disposition": "retained; see S10 profile/authority/budget/provenance clauses"
+    },
+    {
+      "inherited_rule": "AC-061",
+      "disposition": "retained; see S10 profile/authority/budget/provenance clauses"
+    },
+    {
+      "inherited_rule": "AC-067",
+      "disposition": "retained; see S10 profile/authority/budget/provenance clauses"
+    },
+    {
+      "inherited_rule": "AC-069",
+      "disposition": "retained; see S10 profile/authority/budget/provenance clauses"
+    },
+    {
+      "inherited_rule": "AC-073",
+      "disposition": "retained; see S10 profile/authority/budget/provenance clauses"
+    },
+    {
+      "inherited_rule": "F01-D01",
+      "disposition": "retained; see S10 profile/authority/budget/provenance clauses"
+    },
+    {
+      "inherited_rule": "F02-D04",
+      "disposition": "retained; see S10 profile/authority/budget/provenance clauses"
+    },
+    {
+      "inherited_rule": "SCC-F05-003",
+      "disposition": "retained; see S10 profile/authority/budget/provenance clauses"
+    }
+  ],
+  "explicit_amendments": [
+    "D-S10-02 refines S03 input-pump-only proposed driving route",
+    "D-S10-10 selects S02 Markdown to Compiler edge",
+    "D-S10-11 clarifies native checkpoint capability without preemption promise"
+  ]
+}

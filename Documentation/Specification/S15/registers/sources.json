@@ -1,0 +1,606 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-18",
+  "baseline": {
+    "file": "evidence/Swift-Content-Collections-S14-Specification-v0.1-2026-10-18.zip",
+    "sha256": "a9ca34b62cf8ee6399dec4e83faf7e8b0f8d41a02e7c2ef2042cd2c58667665e"
+  },
+  "github": [
+    {
+      "repository": "ThorFuchs/Swift-JSON",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "path": "Package.swift",
+      "git_blob": "dcdd32cf43ccab1af86d99f4b3297de0bb77c6e6",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/Package.swift",
+      "file": "evidence/github/ThorFuchs--Swift-JSON/1a0306d076a08c8c43281f91412a11cd744ff3f6/Package.swift",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "apple/swift-nio",
+      "commit": "6db9d9abd92ad7399b8a564cafbb87d3507245fa",
+      "path": "Package.swift",
+      "git_blob": "18af92a13f6fc7d81b832f6a070f9a0d527804fc",
+      "url": "https://github.com/apple/swift-nio/blob/6db9d9abd92ad7399b8a564cafbb87d3507245fa/Package.swift",
+      "file": "evidence/github/apple--swift-nio/6db9d9abd92ad7399b8a564cafbb87d3507245fa/Package.swift",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "apple/swift-nio-ssl",
+      "commit": "15e0b9e495786807272dd4891fa4bac76aa43034",
+      "path": "Package.swift",
+      "git_blob": "cc7abe3a4998f86145c278b4fc904c8d687d0723",
+      "url": "https://github.com/apple/swift-nio-ssl/blob/15e0b9e495786807272dd4891fa4bac76aa43034/Package.swift",
+      "file": "evidence/github/apple--swift-nio-ssl/15e0b9e495786807272dd4891fa4bac76aa43034/Package.swift",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "apple/swift-crypto",
+      "commit": "1c80d3aff53fedc445b60692980cb4f19a618657",
+      "path": "Package.swift",
+      "git_blob": "13c452efd14c6dd8e1e79b159c1fb325f9c417a3",
+      "url": "https://github.com/apple/swift-crypto/blob/1c80d3aff53fedc445b60692980cb4f19a618657/Package.swift",
+      "file": "evidence/github/apple--swift-crypto/1c80d3aff53fedc445b60692980cb4f19a618657/Package.swift",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "karwa/swift-url",
+      "commit": "9306a962396a50d7d88e924afcd7ec67226763db",
+      "path": "Package.swift",
+      "git_blob": "47fa099585ef4da660dec2d1df95a21e57a6dede",
+      "url": "https://github.com/karwa/swift-url/blob/9306a962396a50d7d88e924afcd7ec67226763db/Package.swift",
+      "file": "evidence/github/karwa--swift-url/9306a962396a50d7d88e924afcd7ec67226763db/Package.swift",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "apple/swift-atomics",
+      "commit": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+      "path": "Package.swift",
+      "git_blob": "5aace102f02942576d950d076c0b293ec2532da2",
+      "url": "https://github.com/apple/swift-atomics/blob/0442cb5a3f98ab802acb777929fdb446bda11a34/Package.swift",
+      "file": "evidence/github/apple--swift-atomics/0442cb5a3f98ab802acb777929fdb446bda11a34/Package.swift",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "apple/swift-collections",
+      "commit": "35a1edcb8ebd2bfe251d587f0b69e62af28f508c",
+      "path": "Package.swift",
+      "git_blob": "e61884ad9a0ef8ce57b709e328e9fab5402e8532",
+      "url": "https://github.com/apple/swift-collections/blob/35a1edcb8ebd2bfe251d587f0b69e62af28f508c/Package.swift",
+      "file": "evidence/github/apple--swift-collections/35a1edcb8ebd2bfe251d587f0b69e62af28f508c/Package.swift",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "apple/swift-system",
+      "commit": "869129b7bf4ecc57b97d0193ad29690ca2134750",
+      "path": "Package.swift",
+      "git_blob": "e6dbeae2dec4cbf070fa86ea5bf36fbe6eed074b",
+      "url": "https://github.com/apple/swift-system/blob/869129b7bf4ecc57b97d0193ad29690ca2134750/Package.swift",
+      "file": "evidence/github/apple--swift-system/869129b7bf4ecc57b97d0193ad29690ca2134750/Package.swift",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "apple/swift-asn1",
+      "commit": "3b6410f7dee09eb33cdd26260c5fd47fda19b0e2",
+      "path": "Package.swift",
+      "git_blob": "22198e81c222f62d53b873f90ac6b56032253420",
+      "url": "https://github.com/apple/swift-asn1/blob/3b6410f7dee09eb33cdd26260c5fd47fda19b0e2/Package.swift",
+      "file": "evidence/github/apple--swift-asn1/3b6410f7dee09eb33cdd26260c5fd47fda19b0e2/Package.swift",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "apple/swift-certificates",
+      "commit": "ff86b924ead66f853b8baf91f3c41926a8f36177",
+      "path": "Package.swift",
+      "git_blob": "f43f1aa80e2af5f49ffc9f26e5cb62f4062055d4",
+      "url": "https://github.com/apple/swift-certificates/blob/ff86b924ead66f853b8baf91f3c41926a8f36177/Package.swift",
+      "file": "evidence/github/apple--swift-certificates/ff86b924ead66f853b8baf91f3c41926a8f36177/Package.swift",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "karwa/swift-checkit",
+      "commit": "f2b91bd4ec068a0ab8a73051c0077d1e1b614b43",
+      "path": "Package.swift",
+      "git_blob": "e8fe7841c7031e84a2be4c6b842dc85e28b0b9c8",
+      "url": "https://github.com/karwa/swift-checkit/blob/f2b91bd4ec068a0ab8a73051c0077d1e1b614b43/Package.swift",
+      "file": "evidence/github/karwa--swift-checkit/f2b91bd4ec068a0ab8a73051c0077d1e1b614b43/Package.swift",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "ThorFuchs/Swift-JSON",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "path": "LICENSE",
+      "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "url": "https://github.com/ThorFuchs/Swift-JSON/blob/1a0306d076a08c8c43281f91412a11cd744ff3f6/LICENSE",
+      "file": "evidence/github/ThorFuchs--Swift-JSON/1a0306d076a08c8c43281f91412a11cd744ff3f6/LICENSE",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "apple/swift-nio",
+      "commit": "6db9d9abd92ad7399b8a564cafbb87d3507245fa",
+      "path": "LICENSE.txt",
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "url": "https://github.com/apple/swift-nio/blob/6db9d9abd92ad7399b8a564cafbb87d3507245fa/LICENSE.txt",
+      "file": "evidence/github/apple--swift-nio/6db9d9abd92ad7399b8a564cafbb87d3507245fa/LICENSE.txt",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "apple/swift-nio-ssl",
+      "commit": "15e0b9e495786807272dd4891fa4bac76aa43034",
+      "path": "LICENSE.txt",
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "url": "https://github.com/apple/swift-nio-ssl/blob/15e0b9e495786807272dd4891fa4bac76aa43034/LICENSE.txt",
+      "file": "evidence/github/apple--swift-nio-ssl/15e0b9e495786807272dd4891fa4bac76aa43034/LICENSE.txt",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "apple/swift-crypto",
+      "commit": "1c80d3aff53fedc445b60692980cb4f19a618657",
+      "path": "LICENSE.txt",
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "url": "https://github.com/apple/swift-crypto/blob/1c80d3aff53fedc445b60692980cb4f19a618657/LICENSE.txt",
+      "file": "evidence/github/apple--swift-crypto/1c80d3aff53fedc445b60692980cb4f19a618657/LICENSE.txt",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "karwa/swift-url",
+      "commit": "9306a962396a50d7d88e924afcd7ec67226763db",
+      "path": "LICENSE",
+      "git_blob": "2177e46be638ebde124464b3c0ee0851063951e0",
+      "url": "https://github.com/karwa/swift-url/blob/9306a962396a50d7d88e924afcd7ec67226763db/LICENSE",
+      "file": "evidence/github/karwa--swift-url/9306a962396a50d7d88e924afcd7ec67226763db/LICENSE",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "apple/swift-nio",
+      "commit": "6db9d9abd92ad7399b8a564cafbb87d3507245fa",
+      "path": "Sources/NIOPosix/Bootstrap.swift",
+      "git_blob": "67411127b3c8c635abf67960bd885f2f0ba140a4",
+      "url": "https://github.com/apple/swift-nio/blob/6db9d9abd92ad7399b8a564cafbb87d3507245fa/Sources/NIOPosix/Bootstrap.swift",
+      "file": "evidence/github/apple--swift-nio/6db9d9abd92ad7399b8a564cafbb87d3507245fa/Sources/NIOPosix/Bootstrap.swift",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "apple/swift-nio",
+      "commit": "6db9d9abd92ad7399b8a564cafbb87d3507245fa",
+      "path": "Sources/NIOHTTP1/HTTPDecoder.swift",
+      "git_blob": "888bf9df879cff3034d6d1637b0a1c2beaa5a1d7",
+      "url": "https://github.com/apple/swift-nio/blob/6db9d9abd92ad7399b8a564cafbb87d3507245fa/Sources/NIOHTTP1/HTTPDecoder.swift",
+      "file": "evidence/github/apple--swift-nio/6db9d9abd92ad7399b8a564cafbb87d3507245fa/Sources/NIOHTTP1/HTTPDecoder.swift",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "pnggroup/libpng",
+      "commit": "18ea3e9404a09f42d92f952a4c0d1dd3d688182a",
+      "path": "png.h",
+      "git_blob": "3b784121378a1cb396d0bc107c9f1475e294333b",
+      "url": "https://github.com/pnggroup/libpng/blob/18ea3e9404a09f42d92f952a4c0d1dd3d688182a/png.h",
+      "file": "evidence/github/pnggroup--libpng/18ea3e9404a09f42d92f952a4c0d1dd3d688182a/png.h",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "pnggroup/libpng",
+      "commit": "18ea3e9404a09f42d92f952a4c0d1dd3d688182a",
+      "path": "LICENSE.md",
+      "git_blob": "1b765ae9f96abea77d3d9a88c543e3b5f4725813",
+      "url": "https://github.com/pnggroup/libpng/blob/18ea3e9404a09f42d92f952a4c0d1dd3d688182a/LICENSE.md",
+      "file": "evidence/github/pnggroup--libpng/18ea3e9404a09f42d92f952a4c0d1dd3d688182a/LICENSE.md",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "pnggroup/libpng",
+      "commit": "18ea3e9404a09f42d92f952a4c0d1dd3d688182a",
+      "path": "pnglibconf.h.prebuilt",
+      "git_blob": "a93265241166581702cfd68a176df9ce6209d386",
+      "url": "https://github.com/pnggroup/libpng/blob/18ea3e9404a09f42d92f952a4c0d1dd3d688182a/pnglibconf.h.prebuilt",
+      "file": "evidence/github/pnggroup--libpng/18ea3e9404a09f42d92f952a4c0d1dd3d688182a/pnglibconf.h.prebuilt",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "madler/zlib",
+      "commit": "767c4c947852e143f582c85f14cf573411df1b35",
+      "path": "zlib.h",
+      "git_blob": "ff137fce87de8755b73ad17f3555a2b9ade346f1",
+      "url": "https://github.com/madler/zlib/blob/767c4c947852e143f582c85f14cf573411df1b35/zlib.h",
+      "file": "evidence/github/madler--zlib/767c4c947852e143f582c85f14cf573411df1b35/zlib.h",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "madler/zlib",
+      "commit": "767c4c947852e143f582c85f14cf573411df1b35",
+      "path": "LICENSE",
+      "git_blob": "b7a69d058e616651eae27b3f90c0b7fd36c099b2",
+      "url": "https://github.com/madler/zlib/blob/767c4c947852e143f582c85f14cf573411df1b35/LICENSE",
+      "file": "evidence/github/madler--zlib/767c4c947852e143f582c85f14cf573411df1b35/LICENSE",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "libjpeg-turbo/libjpeg-turbo",
+      "commit": "2fa570c514a4b0e70342ef8b32ce1cda21b85710",
+      "path": "src/jpeglib.h",
+      "git_blob": "f7076a18d0106f28c608ac06272dcb397916a0c1",
+      "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/blob/2fa570c514a4b0e70342ef8b32ce1cda21b85710/src/jpeglib.h",
+      "file": "evidence/github/libjpeg-turbo--libjpeg-turbo/2fa570c514a4b0e70342ef8b32ce1cda21b85710/src/jpeglib.h",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "libjpeg-turbo/libjpeg-turbo",
+      "commit": "2fa570c514a4b0e70342ef8b32ce1cda21b85710",
+      "path": "LICENSE.md",
+      "git_blob": "37a489b245eeb16c9ad8fae217b54f07ca00a65c",
+      "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/blob/2fa570c514a4b0e70342ef8b32ce1cda21b85710/LICENSE.md",
+      "file": "evidence/github/libjpeg-turbo--libjpeg-turbo/2fa570c514a4b0e70342ef8b32ce1cda21b85710/LICENSE.md",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "google/wuffs",
+      "commit": "2a6876f8bbd36cda1f29472fb67fe7792fad4a0e",
+      "path": "example/gifplayer/gifplayer.c",
+      "git_blob": "449aae732182867769bd9fdd3c186b849fbabc02",
+      "url": "https://github.com/google/wuffs/blob/2a6876f8bbd36cda1f29472fb67fe7792fad4a0e/example/gifplayer/gifplayer.c",
+      "file": "evidence/github/google--wuffs/2a6876f8bbd36cda1f29472fb67fe7792fad4a0e/example/gifplayer/gifplayer.c",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "google/wuffs",
+      "commit": "2a6876f8bbd36cda1f29472fb67fe7792fad4a0e",
+      "path": "LICENSE",
+      "git_blob": "279e3cc7ba9e9484682cc271901a604891a5d9b7",
+      "url": "https://github.com/google/wuffs/blob/2a6876f8bbd36cda1f29472fb67fe7792fad4a0e/LICENSE",
+      "file": "evidence/github/google--wuffs/2a6876f8bbd36cda1f29472fb67fe7792fad4a0e/LICENSE",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "google/wuffs",
+      "commit": "2a6876f8bbd36cda1f29472fb67fe7792fad4a0e",
+      "path": "LICENSE-APACHE",
+      "git_blob": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+      "url": "https://github.com/google/wuffs/blob/2a6876f8bbd36cda1f29472fb67fe7792fad4a0e/LICENSE-APACHE",
+      "file": "evidence/github/google--wuffs/2a6876f8bbd36cda1f29472fb67fe7792fad4a0e/LICENSE-APACHE",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "google/wuffs",
+      "commit": "2a6876f8bbd36cda1f29472fb67fe7792fad4a0e",
+      "path": "LICENSE-MIT",
+      "git_blob": "87cf6995cad6dd1f5314961a35862d6cd80ff756",
+      "url": "https://github.com/google/wuffs/blob/2a6876f8bbd36cda1f29472fb67fe7792fad4a0e/LICENSE-MIT",
+      "file": "evidence/github/google--wuffs/2a6876f8bbd36cda1f29472fb67fe7792fad4a0e/LICENSE-MIT",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "webmproject/libwebp",
+      "commit": "0464ce36981fc8169f69923eb6957dd46848967a",
+      "path": "src/webp/decode.h",
+      "git_blob": "a576db99cbceb41ab5703ce8124aa35d3fbeb453",
+      "url": "https://github.com/webmproject/libwebp/blob/0464ce36981fc8169f69923eb6957dd46848967a/src/webp/decode.h",
+      "file": "evidence/github/webmproject--libwebp/0464ce36981fc8169f69923eb6957dd46848967a/src/webp/decode.h",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "webmproject/libwebp",
+      "commit": "0464ce36981fc8169f69923eb6957dd46848967a",
+      "path": "src/webp/demux.h",
+      "git_blob": "513c74423ca0836ad40d65f1d6f3485db0dbf075",
+      "url": "https://github.com/webmproject/libwebp/blob/0464ce36981fc8169f69923eb6957dd46848967a/src/webp/demux.h",
+      "file": "evidence/github/webmproject--libwebp/0464ce36981fc8169f69923eb6957dd46848967a/src/webp/demux.h",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "webmproject/libwebp",
+      "commit": "0464ce36981fc8169f69923eb6957dd46848967a",
+      "path": "COPYING",
+      "git_blob": "7a6f99547d4d6b4c5e6d5321acfaeba313e08de3",
+      "url": "https://github.com/webmproject/libwebp/blob/0464ce36981fc8169f69923eb6957dd46848967a/COPYING",
+      "file": "evidence/github/webmproject--libwebp/0464ce36981fc8169f69923eb6957dd46848967a/COPYING",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "AOMediaCodec/libavif",
+      "commit": "b1e4d339c1ff5b547664c85f1713279f4997d694",
+      "path": "include/avif/avif.h",
+      "git_blob": "92ea16132e85283c875befc18fa48ccbac5e4f4b",
+      "url": "https://github.com/AOMediaCodec/libavif/blob/b1e4d339c1ff5b547664c85f1713279f4997d694/include/avif/avif.h",
+      "file": "evidence/github/AOMediaCodec--libavif/b1e4d339c1ff5b547664c85f1713279f4997d694/include/avif/avif.h",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "AOMediaCodec/libavif",
+      "commit": "b1e4d339c1ff5b547664c85f1713279f4997d694",
+      "path": "LICENSE",
+      "git_blob": "350eb9d15ce1553438b09b8cd14c803e86da316b",
+      "url": "https://github.com/AOMediaCodec/libavif/blob/b1e4d339c1ff5b547664c85f1713279f4997d694/LICENSE",
+      "file": "evidence/github/AOMediaCodec--libavif/b1e4d339c1ff5b547664c85f1713279f4997d694/LICENSE",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "AOMediaCodec/libavif",
+      "commit": "b1e4d339c1ff5b547664c85f1713279f4997d694",
+      "path": "CMakeLists.txt",
+      "git_blob": "ae2e6ec0dc5550fa6e76afbd9c790c6ed3cfd69b",
+      "url": "https://github.com/AOMediaCodec/libavif/blob/b1e4d339c1ff5b547664c85f1713279f4997d694/CMakeLists.txt",
+      "file": "evidence/github/AOMediaCodec--libavif/b1e4d339c1ff5b547664c85f1713279f4997d694/CMakeLists.txt",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "videolan/dav1d",
+      "commit": "d7a83f6e0f9360188a38ceae0883f3d132d87b47",
+      "path": "include/dav1d/dav1d.h",
+      "git_blob": "e8f070577917d77043f15127ceada59d10a118af",
+      "url": "https://github.com/videolan/dav1d/blob/d7a83f6e0f9360188a38ceae0883f3d132d87b47/include/dav1d/dav1d.h",
+      "file": "evidence/github/videolan--dav1d/d7a83f6e0f9360188a38ceae0883f3d132d87b47/include/dav1d/dav1d.h",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "videolan/dav1d",
+      "commit": "d7a83f6e0f9360188a38ceae0883f3d132d87b47",
+      "path": "COPYING",
+      "git_blob": "8d4d6418c1ab4adf0a05bddfc11182216d5238a1",
+      "url": "https://github.com/videolan/dav1d/blob/d7a83f6e0f9360188a38ceae0883f3d132d87b47/COPYING",
+      "file": "evidence/github/videolan--dav1d/d7a83f6e0f9360188a38ceae0883f3d132d87b47/COPYING",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "videolan/dav1d",
+      "commit": "d7a83f6e0f9360188a38ceae0883f3d132d87b47",
+      "path": "meson_options.txt",
+      "git_blob": "c04deffd73a2bd42a5829939bde7cf21337ecea1",
+      "url": "https://github.com/videolan/dav1d/blob/d7a83f6e0f9360188a38ceae0883f3d132d87b47/meson_options.txt",
+      "file": "evidence/github/videolan--dav1d/d7a83f6e0f9360188a38ceae0883f3d132d87b47/meson_options.txt",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "yaml/libyaml",
+      "commit": "90a56d4500aa1a1798514c5cb55c3ad4cb095f94",
+      "path": "include/yaml.h",
+      "git_blob": "5d634276627e9138341bdc2a90293449ddae2575",
+      "url": "https://github.com/yaml/libyaml/blob/90a56d4500aa1a1798514c5cb55c3ad4cb095f94/include/yaml.h",
+      "file": "evidence/github/yaml--libyaml/90a56d4500aa1a1798514c5cb55c3ad4cb095f94/include/yaml.h",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "marzer/tomlplusplus",
+      "commit": "1e8829b793b66ad17011732a146b8077d379b011",
+      "path": "include/toml%2B%2B/impl/preprocessor.hpp",
+      "git_blob": "8a6706f234a00085f7d64e888f1df45a1b893431",
+      "url": "https://github.com/marzer/tomlplusplus/blob/1e8829b793b66ad17011732a146b8077d379b011/include/toml%2B%2B/impl/preprocessor.hpp",
+      "file": "evidence/github/marzer--tomlplusplus/1e8829b793b66ad17011732a146b8077d379b011/include/toml%2B%2B/impl/preprocessor.hpp",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "libexpat/libexpat",
+      "commit": "628f49ba13f789b2f94e678367c8d5da474c12bc",
+      "path": "expat/CMakeLists.txt",
+      "git_blob": "352c9c83c9b11850f5eaf32efc13a3e3da1b5e9c",
+      "url": "https://github.com/libexpat/libexpat/blob/628f49ba13f789b2f94e678367c8d5da474c12bc/expat/CMakeLists.txt",
+      "file": "evidence/github/libexpat--libexpat/628f49ba13f789b2f94e678367c8d5da474c12bc/expat/CMakeLists.txt",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "github/cmark-gfm",
+      "commit": "27d942c8b0a62d192f616e5bf3578f4b6a89e180",
+      "path": "CMakeLists.txt",
+      "git_blob": "12b4915e39a40df36cafd779cd7964278ba6f946",
+      "url": "https://github.com/github/cmark-gfm/blob/27d942c8b0a62d192f616e5bf3578f4b6a89e180/CMakeLists.txt",
+      "file": "evidence/github/github--cmark-gfm/27d942c8b0a62d192f616e5bf3578f4b6a89e180/CMakeLists.txt",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "lexbor/lexbor",
+      "commit": "f4cbbcd91359a0ec9499e3ce7e263de629482d61",
+      "path": "CMakeLists.txt",
+      "git_blob": "b37b425469e861f2a1b4e7222a00a1ecdfff19e2",
+      "url": "https://github.com/lexbor/lexbor/blob/f4cbbcd91359a0ec9499e3ce7e263de629482d61/CMakeLists.txt",
+      "file": "evidence/github/lexbor--lexbor/f4cbbcd91359a0ec9499e3ce7e263de629482d61/CMakeLists.txt",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "sqlite/sqlite",
+      "commit": "43a48f77585a88940c727f33682151418f544059",
+      "path": "VERSION",
+      "git_blob": "8265151962455206d09767d7f72d0d70e5aeaeca",
+      "url": "https://github.com/sqlite/sqlite/blob/43a48f77585a88940c727f33682151418f544059/VERSION",
+      "file": "evidence/github/sqlite--sqlite/43a48f77585a88940c727f33682151418f544059/VERSION",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "yaml/libyaml",
+      "commit": "90a56d4500aa1a1798514c5cb55c3ad4cb095f94",
+      "path": "License",
+      "git_blob": "3d82c281ee8ceb45368153139f5935bd8d39c816",
+      "url": "https://github.com/yaml/libyaml/blob/90a56d4500aa1a1798514c5cb55c3ad4cb095f94/License",
+      "file": "evidence/github/yaml--libyaml/90a56d4500aa1a1798514c5cb55c3ad4cb095f94/License",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "marzer/tomlplusplus",
+      "commit": "1e8829b793b66ad17011732a146b8077d379b011",
+      "path": "LICENSE",
+      "git_blob": "261cd6158738041e15adb526423d05075b060fcb",
+      "url": "https://github.com/marzer/tomlplusplus/blob/1e8829b793b66ad17011732a146b8077d379b011/LICENSE",
+      "file": "evidence/github/marzer--tomlplusplus/1e8829b793b66ad17011732a146b8077d379b011/LICENSE",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "libexpat/libexpat",
+      "commit": "628f49ba13f789b2f94e678367c8d5da474c12bc",
+      "path": "expat/COPYING",
+      "git_blob": "c6d184a8aae845ce7bf4d195b214d8244d457f8f",
+      "url": "https://github.com/libexpat/libexpat/blob/628f49ba13f789b2f94e678367c8d5da474c12bc/expat/COPYING",
+      "file": "evidence/github/libexpat--libexpat/628f49ba13f789b2f94e678367c8d5da474c12bc/expat/COPYING",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "github/cmark-gfm",
+      "commit": "27d942c8b0a62d192f616e5bf3578f4b6a89e180",
+      "path": "COPYING",
+      "git_blob": "db88a81b3ec3513cda9a4822565fbc06d958b74a",
+      "url": "https://github.com/github/cmark-gfm/blob/27d942c8b0a62d192f616e5bf3578f4b6a89e180/COPYING",
+      "file": "evidence/github/github--cmark-gfm/27d942c8b0a62d192f616e5bf3578f4b6a89e180/COPYING",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "lexbor/lexbor",
+      "commit": "f4cbbcd91359a0ec9499e3ce7e263de629482d61",
+      "path": "LICENSE",
+      "git_blob": "8b95d81459559351937a4804e0568c1e5efc93ec",
+      "url": "https://github.com/lexbor/lexbor/blob/f4cbbcd91359a0ec9499e3ce7e263de629482d61/LICENSE",
+      "file": "evidence/github/lexbor--lexbor/f4cbbcd91359a0ec9499e3ce7e263de629482d61/LICENSE",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "sqlite/sqlite",
+      "commit": "43a48f77585a88940c727f33682151418f544059",
+      "path": "manifest.uuid",
+      "git_blob": "9ae735fc479add7b31112f6142b3ab444431c1b2",
+      "url": "https://github.com/sqlite/sqlite/blob/43a48f77585a88940c727f33682151418f544059/manifest.uuid",
+      "file": "evidence/github/sqlite--sqlite/43a48f77585a88940c727f33682151418f544059/manifest.uuid",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "sqlite/sqlite",
+      "commit": "43a48f77585a88940c727f33682151418f544059",
+      "path": "LICENSE.md",
+      "git_blob": "aa439fce58d0cfc4d21f0bdfbb48e09d3eda3a67",
+      "url": "https://github.com/sqlite/sqlite/blob/43a48f77585a88940c727f33682151418f544059/LICENSE.md",
+      "file": "evidence/github/sqlite--sqlite/43a48f77585a88940c727f33682151418f544059/LICENSE.md",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "sqlite/sqlite",
+      "commit": "43a48f77585a88940c727f33682151418f544059",
+      "path": "tool/mksqlite3c.tcl",
+      "git_blob": "fac29638a8c5a342a94f252e5cd41545dee4132d",
+      "url": "https://github.com/sqlite/sqlite/blob/43a48f77585a88940c727f33682151418f544059/tool/mksqlite3c.tcl",
+      "file": "evidence/github/sqlite--sqlite/43a48f77585a88940c727f33682151418f544059/tool/mksqlite3c.tcl",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "karwa/swift-checkit",
+      "commit": "f2b91bd4ec068a0ab8a73051c0077d1e1b614b43",
+      "path": "LICENSE",
+      "git_blob": "05905b073e4f04accdbf39ca1391f3d5bdca61e1",
+      "url": "https://github.com/karwa/swift-checkit/blob/f2b91bd4ec068a0ab8a73051c0077d1e1b614b43/LICENSE",
+      "file": "evidence/github/karwa--swift-checkit/f2b91bd4ec068a0ab8a73051c0077d1e1b614b43/LICENSE",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "apple/swift-nio-ssl",
+      "commit": "15e0b9e495786807272dd4891fa4bac76aa43034",
+      "path": "Sources/NIOSSL/NIOSSLClientHandler.swift",
+      "git_blob": "f4d0a363d60d8a9f92d63b990c750e126ebb6c0d",
+      "url": "https://github.com/apple/swift-nio-ssl/blob/15e0b9e495786807272dd4891fa4bac76aa43034/Sources/NIOSSL/NIOSSLClientHandler.swift",
+      "file": "evidence/github/apple--swift-nio-ssl/15e0b9e495786807272dd4891fa4bac76aa43034/Sources/NIOSSL/NIOSSLClientHandler.swift",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "ThorFuchs/Swift-Liquid",
+      "commit": "80fc06cfe3ab4bda764c088df489b14d3a7882a7",
+      "path": "Sources/Liquid/LiquidRenderMetrics.swift",
+      "git_blob": "14bbb941bdf7ceef93fe46b1994400e3532ae5d0",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/80fc06cfe3ab4bda764c088df489b14d3a7882a7/Sources/Liquid/LiquidRenderMetrics.swift",
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/80fc06cfe3ab4bda764c088df489b14d3a7882a7/Sources/Liquid/LiquidRenderMetrics.swift",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "ThorFuchs/Swift-Liquid",
+      "commit": "80fc06cfe3ab4bda764c088df489b14d3a7882a7",
+      "path": "Package.swift",
+      "git_blob": "bce5e605e47681976a7d66aeb141898bc3dd6562",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/80fc06cfe3ab4bda764c088df489b14d3a7882a7/Package.swift",
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/80fc06cfe3ab4bda764c088df489b14d3a7882a7/Package.swift",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "ThorFuchs/Swift-Liquid-Vapor",
+      "commit": "2bdfb66df1884d36050aedf62b06209983d43436",
+      "path": "Package.swift",
+      "git_blob": "1f094bf6ae508c69c0423dd2e743d2383c1da4b1",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Package.swift",
+      "file": "evidence/github/ThorFuchs--Swift-Liquid-Vapor/2bdfb66df1884d36050aedf62b06209983d43436/Package.swift",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "ThorFuchs/Swift-Liquid",
+      "commit": "80fc06cfe3ab4bda764c088df489b14d3a7882a7",
+      "path": "Sources/Liquid/LiquidValue.swift",
+      "git_blob": "34381f6bffa39b735418e304175e944fa0389b8e",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/80fc06cfe3ab4bda764c088df489b14d3a7882a7/Sources/Liquid/LiquidValue.swift",
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/80fc06cfe3ab4bda764c088df489b14d3a7882a7/Sources/Liquid/LiquidValue.swift",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "ThorFuchs/Swift-Liquid",
+      "commit": "80fc06cfe3ab4bda764c088df489b14d3a7882a7",
+      "path": "Sources/Liquid/LiquidEngine.swift",
+      "git_blob": "f4d1ccc3913e8dc78d8da304af1db6487787956a",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/80fc06cfe3ab4bda764c088df489b14d3a7882a7/Sources/Liquid/LiquidEngine.swift",
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/80fc06cfe3ab4bda764c088df489b14d3a7882a7/Sources/Liquid/LiquidEngine.swift",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "ThorFuchs/Swift-Liquid",
+      "commit": "80fc06cfe3ab4bda764c088df489b14d3a7882a7",
+      "path": "Sources/Liquid/LiquidLimits.swift",
+      "git_blob": "c5c73a68324bec53b7337cffa532f8df4a98e847",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid/blob/80fc06cfe3ab4bda764c088df489b14d3a7882a7/Sources/Liquid/LiquidLimits.swift",
+      "file": "evidence/github/ThorFuchs--Swift-Liquid/80fc06cfe3ab4bda764c088df489b14d3a7882a7/Sources/Liquid/LiquidLimits.swift",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "ThorFuchs/Swift-Liquid-Vapor",
+      "commit": "2bdfb66df1884d36050aedf62b06209983d43436",
+      "path": "Documentation/References/UPSTREAM_LOCK.json",
+      "git_blob": "fc60c48be7bb95ec22373feb42b5981c71c17d68",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Documentation/References/UPSTREAM_LOCK.json",
+      "file": "evidence/github/ThorFuchs--Swift-Liquid-Vapor/2bdfb66df1884d36050aedf62b06209983d43436/Documentation/References/UPSTREAM_LOCK.json",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "ThorFuchs/Swift-Liquid-Vapor",
+      "commit": "2bdfb66df1884d36050aedf62b06209983d43436",
+      "path": "Sources/LiquidVapor/LiquidVaporRenderer.swift",
+      "git_blob": "8b1472e39a87715bd2a0a8688db9353a47cf94e6",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporRenderer.swift",
+      "file": "evidence/github/ThorFuchs--Swift-Liquid-Vapor/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporRenderer.swift",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "ThorFuchs/Swift-Liquid-Vapor",
+      "commit": "2bdfb66df1884d36050aedf62b06209983d43436",
+      "path": "Sources/LiquidVapor/LiquidVaporTemplates.swift",
+      "git_blob": "aeab97317c46240b38a6b268cc4952022a83e466",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporTemplates.swift",
+      "file": "evidence/github/ThorFuchs--Swift-Liquid-Vapor/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporTemplates.swift",
+      "status": "source_inspected_not_built"
+    },
+    {
+      "repository": "ThorFuchs/Swift-Liquid-Vapor",
+      "commit": "2bdfb66df1884d36050aedf62b06209983d43436",
+      "path": "Sources/LiquidVapor/LiquidVaporContextEncoder.swift",
+      "git_blob": "0796a2f3481e7db90826c0fed69f2765aa8abe1b",
+      "url": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporContextEncoder.swift",
+      "file": "evidence/github/ThorFuchs--Swift-Liquid-Vapor/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporContextEncoder.swift",
+      "status": "source_inspected_not_built"
+    }
+  ],
+  "headObservations": [
+    {
+      "repository": "ThorFuchs/Swift-JSON",
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "committed": "2026-10-18T12:15:01Z",
+      "message": "docs: link verified Developer Kit Preview downloads (#62)"
+    },
+    {
+      "repository": "ThorFuchs/Swift-Liquid",
+      "commit": "80fc06cfe3ab4bda764c088df489b14d3a7882a7",
+      "committed": "2026-10-18T13:06:43Z",
+      "message": "Consolidate the reviewed Liquid core and DocC transport (#19)"
+    },
+    {
+      "repository": "ThorFuchs/Swift-Liquid-Vapor",
+      "commit": "2bdfb66df1884d36050aedf62b06209983d43436",
+      "committed": "2026-10-16T18:53:48Z",
+      "message": "Freeze R4 host guidance and conditional exact-registry transition"
+    }
+  ]
+}

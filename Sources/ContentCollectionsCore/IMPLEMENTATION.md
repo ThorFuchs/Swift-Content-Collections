@@ -1,0 +1,101 @@
+# ContentCollectionsCore
+
+Tasks: T01, T02. Dependencies: none.
+
+Replace Scaffold only as real implementation is introduced; a compiling empty module is not acceptance. Exact public owners and contract search references are in Documentation/Implementation/api-tasks-v1.json. Public surface entries owned here:
+
+- `ContentCollectionID` — facade alias selected
+- `ContentEntryID` — facade alias selected
+- `ContentViewID` — facade alias selected
+- `ContentGenerationID` — facade alias selected
+- `ContentRevisionID` — facade alias selected
+- `ContentRootMode` — facade alias selected
+- `ContentPresence` — facade alias selected
+- `ContentPathSegment` — facade alias selected
+- `ContentValuePath` — facade alias selected
+- `ContentEvidencePath` — facade alias selected
+- `ContentEntryLocator` — facade alias selected
+- `ContentValueAddress` — facade alias selected
+- `ContentDescriptorID` — facade alias selected
+- `ContentSchemaAuthority` — facade alias selected
+- `ContentCollection` — facade alias selected
+- `ContentEntry` — facade alias selected
+- `ContentField` — facade alias selected
+- `ContentValue` — facade alias selected
+- `ContentValueKind` — facade alias selected
+- `ContentDescriptor` — facade alias selected
+- `ContentConstraintKnowledge` — facade alias selected
+- `ContentSemanticFacets` — facade alias selected
+- `ContentReference` — facade alias selected
+- `ContentView` — facade alias selected
+- `ContentRepresentation` — facade alias selected
+- `ContentRepresentationAvailability` — facade alias selected
+- `PreparedContentRepresentation` — facade alias selected
+- `ContentResourceReference` — facade alias selected
+- `ContentBody` — facade alias selected
+- `ContentRecordPage` — facade alias selected
+- `ContentCatalogPage` — facade alias selected
+- `ContentBudgetContext`
+- `ContentBudgetMetric`
+- `ContentBudgetLease`
+- `ContentBudgetFailure`
+- `ContentSchemaIdentity`
+- `ContentDescriptorOrigin`
+- `ContentResourceID`
+- `ContentResourceRevision`
+- `ContentResource`
+- `PreparedContentResource`
+- `PreparedContentBody`
+- `ContentTemporalFacet`
+- `ContentURLFacet`
+- `ContentBodyAssociation`
+- `ContentResourceAssociation`
+- `ContentRepresentationName`
+- `ContentRepresentationContext`
+- `ContentQualificationReceipt`
+- `ContentReferenceTarget`
+- `ContentReferenceResolution`
+- `ContentViewLifetime`
+- `ContentViewDuplicatePolicy`
+- `ContentViewEntryReference`
+- `ContentViewItem`
+- `ContentViewPage`
+- `ContentStoreID`
+- `ContentBuildID`
+- `ContentGenerationScopeID`
+- `ContentActivationRequestID`
+- `ContentBlobID`
+- `ContentArtifactKind`
+- `ContentArtifactRecord`
+- `ContentGenerationManifest`
+- `ContentDurabilityProfile`
+- `ContentSealVerification`
+- `SealedContentGeneration`
+- `ContentActiveState`
+- `ContentActivationReceipt`
+- `ContentPageContinuation`
+- `ContentExposureLimits`
+- `ContentDescriptorVisibility`
+- `PreparedContentExposure`
+- `PreparedContentBinding`
+- `ContentExposurePageInfo`
+- `ContentExposureReport`
+- `ContentPublicationMap`
+- `ContentPublicationResource`
+- `ContentPublicationPolicy`
+- `ContentExportFormat`
+- `ContentTabularColumn`
+- `ContentTabularExportPolicy`
+- `ContentExportReport`
+- `PreparedContentExport`
+- `ContentFailure` — facade alias selected
+- `ContentFailureCode` — facade alias selected
+- `ContentFailureCategory` — facade alias selected
+- `ContentOperationPhase` — facade alias selected
+- `ContentOperationDisposition` — facade alias selected
+- `ContentDiagnostic` — facade alias selected
+- `ContentBudgetAllowance` — facade alias selected
+- `ContentBudgetSnapshot` — facade alias selected
+- `ContentOperationalPolicy` — facade alias selected
+- `ContentCapabilityRequirement` — facade alias selected
+- `ContentCapabilityEvidence` — facade alias selected

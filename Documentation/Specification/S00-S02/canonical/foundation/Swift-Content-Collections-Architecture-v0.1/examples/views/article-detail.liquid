@@ -1,0 +1,17 @@
+{% comment %}
+Illustrative Swift-Liquid extended syntax; requires proposed System Values & Views
+and dot-dollar property access. This will NOT parse under current Shopify-only Swift-Liquid.
+{% endcomment %}
+<main>
+  <h1>{{ page.article.title.$htmlText }}</h1>
+  <p>By {{ page.article.author.name | escape }}</p>
+  <p class="metadata">{{ page.article.title.$descriptor.description | escape }}</p>
+  <article>{{ page.article.body.$html }}</article>
+  <nav>
+    {% for entry in site.collections.recent_articles %}
+      <a href="{{ entry.url | escape }}">{{ entry.title | escape }}</a>
+    {% else %}
+      <p>No other articles.</p>
+    {% endfor %}
+  </nav>
+</main>

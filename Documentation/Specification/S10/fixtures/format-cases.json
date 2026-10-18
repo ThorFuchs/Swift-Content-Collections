@@ -1,0 +1,2493 @@
+{
+  "schema_version": 1,
+  "status": "expected_not_executed",
+  "cases": [
+    {
+      "id": "F-S10-001",
+      "profile": "json-document-v1",
+      "input_utf8": "null",
+      "requirements": [
+        "S10-R002",
+        "S10-R007"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "null"
+      }
+    },
+    {
+      "id": "F-S10-002",
+      "profile": "json-document-v1",
+      "input_utf8": "17",
+      "requirements": [
+        "S10-R002",
+        "S10-R007"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "17"
+      }
+    },
+    {
+      "id": "F-S10-003",
+      "profile": "json-document-v1",
+      "input_utf8": "9007199254740993",
+      "requirements": [
+        "S10-R002",
+        "S10-R007"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "9007199254740993"
+      }
+    },
+    {
+      "id": "F-S10-004",
+      "profile": "json-document-v1",
+      "input_utf8": "0.10000000000000001",
+      "requirements": [
+        "S10-R002",
+        "S10-R007"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "0.10000000000000001"
+      }
+    },
+    {
+      "id": "F-S10-005",
+      "profile": "json-document-v1",
+      "input_utf8": "[]",
+      "requirements": [
+        "S10-R002",
+        "S10-R007"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "[]"
+      }
+    },
+    {
+      "id": "F-S10-006",
+      "profile": "json-document-v1",
+      "input_utf8": "{\"b\":1,\"a\":2}",
+      "requirements": [
+        "S10-R002",
+        "S10-R007"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"b\":1,\"a\":2}"
+      }
+    },
+    {
+      "id": "F-S10-007",
+      "profile": "json-document-v1",
+      "input_utf8": "{\"é\":1,\"é\":2}",
+      "requirements": [
+        "S10-R002",
+        "S10-R007"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"é\":1,\"é\":2}"
+      }
+    },
+    {
+      "id": "F-S10-008",
+      "profile": "json-document-v1",
+      "input_utf8": "{\"a\":1,\"\\u0061\":2}",
+      "requirements": [
+        "S10-R002",
+        "S10-R007"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "duplicateDecodedKey"
+    },
+    {
+      "id": "F-S10-009",
+      "profile": "json-document-v1",
+      "input_utf8": "{} []",
+      "requirements": [
+        "S10-R006",
+        "S10-R007"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "trailingData"
+    },
+    {
+      "id": "F-S10-010",
+      "profile": "json-document-v1",
+      "input_utf8": "﻿{}",
+      "requirements": [
+        "S10-R003"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "BOMNotAdmitted"
+    },
+    {
+      "id": "F-S10-011",
+      "profile": "json-document-v1",
+      "input_utf8": "",
+      "requirements": [
+        "S10-R006"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "incompleteSourceInput"
+    },
+    {
+      "id": "F-S10-012",
+      "profile": "json-document-v1",
+      "input_utf8": "",
+      "requirements": [
+        "S10-R003"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "invalidUTF8",
+      "input_hex": "c328",
+      "input_encoding": "hex_overrides_input_utf8"
+    },
+    {
+      "id": "F-S10-013",
+      "profile": "json-array-v1",
+      "input_utf8": "[]",
+      "requirements": [
+        "S10-R008"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "elements": [],
+        "document_completed_required": true
+      }
+    },
+    {
+      "id": "F-S10-014",
+      "profile": "json-array-v1",
+      "input_utf8": "[1,{\"a\":2}]",
+      "requirements": [
+        "S10-R008"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "element_json": [
+          "1",
+          "{\"a\":2}"
+        ],
+        "document_completed_required": true
+      }
+    },
+    {
+      "id": "F-S10-015",
+      "profile": "json-array-v1",
+      "input_utf8": "[1,",
+      "requirements": [
+        "S10-R006",
+        "S10-R008"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "incompleteSourceInput",
+      "provisional_element_json": [
+        "1"
+      ]
+    },
+    {
+      "id": "F-S10-016",
+      "profile": "json-array-v1",
+      "input_utf8": "[1]x",
+      "requirements": [
+        "S10-R006",
+        "S10-R008"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "trailingData",
+      "provisional_element_json": [
+        "1"
+      ]
+    },
+    {
+      "id": "F-S10-017",
+      "profile": "json-array-v1",
+      "input_utf8": "{}",
+      "requirements": [
+        "S10-R008"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "rootKindMismatch"
+    },
+    {
+      "id": "F-S10-018",
+      "profile": "ndjson-v1",
+      "input_utf8": "",
+      "requirements": [
+        "S10-R009"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "record_json": [],
+        "terminal_nil_required": true
+      }
+    },
+    {
+      "id": "F-S10-019",
+      "profile": "ndjson-v1",
+      "input_utf8": "{}\n",
+      "requirements": [
+        "S10-R009"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "record_json": [
+          "{}"
+        ],
+        "terminal_nil_required": true
+      }
+    },
+    {
+      "id": "F-S10-020",
+      "profile": "ndjson-v1",
+      "input_utf8": "{}\r\nnull",
+      "requirements": [
+        "S10-R009"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "record_json": [
+          "{}",
+          "null"
+        ],
+        "terminal_nil_required": true
+      }
+    },
+    {
+      "id": "F-S10-021",
+      "profile": "ndjson-v1",
+      "input_utf8": "9007199254740993",
+      "requirements": [
+        "S10-R009"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "record_json": [
+          "9007199254740993"
+        ],
+        "terminal_nil_required": true
+      }
+    },
+    {
+      "id": "F-S10-022",
+      "profile": "ndjson-v1",
+      "input_utf8": "\n",
+      "requirements": [
+        "S10-R009"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "invalidRecord"
+    },
+    {
+      "id": "F-S10-023",
+      "profile": "ndjson-v1",
+      "input_utf8": "{}\n\n",
+      "requirements": [
+        "S10-R009"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "invalidRecord"
+    },
+    {
+      "id": "F-S10-024",
+      "profile": "ndjson-v1",
+      "input_utf8": "{}\n{",
+      "requirements": [
+        "S10-R009"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "invalidRecord"
+    },
+    {
+      "id": "F-S10-025",
+      "profile": "ndjson-v1",
+      "input_utf8": "{} {}\n",
+      "requirements": [
+        "S10-R009"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "invalidRecord"
+    },
+    {
+      "id": "F-S10-026",
+      "profile": "csv-v1",
+      "input_utf8": "id,amount\n00123,1.00",
+      "requirements": [
+        "S10-R010",
+        "S10-R011",
+        "S10-R012"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"id\":\"00123\",\"amount\":\"1.00\"}"
+      },
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-027",
+      "profile": "csv-v1",
+      "input_utf8": "a,b\r\n\"x,y\",\"a\"\"b\"\r\n",
+      "requirements": [
+        "S10-R010"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"a\":\"x,y\",\"b\":\"a\\\"b\"}"
+      },
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-028",
+      "profile": "csv-v1",
+      "input_utf8": "a,b\n1,",
+      "requirements": [
+        "S10-R012"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"a\":\"1\",\"b\":\"\"}"
+      },
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-029",
+      "profile": "csv-v1",
+      "input_utf8": "a,b\n\"x\r\ny\",z",
+      "requirements": [
+        "S10-R010",
+        "S10-R040"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"a\":\"x\\r\\ny\",\"b\":\"z\"}"
+      },
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-030",
+      "profile": "csv-v1",
+      "input_utf8": "a,a\nx,y",
+      "requirements": [
+        "S10-R010",
+        "S10-R011",
+        "S10-R012"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "duplicateHeader",
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-031",
+      "profile": "csv-v1",
+      "input_utf8": "a,\nx,y",
+      "requirements": [
+        "S10-R010",
+        "S10-R011",
+        "S10-R012"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "emptyHeader",
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-032",
+      "profile": "csv-v1",
+      "input_utf8": "a,b\nx",
+      "requirements": [
+        "S10-R010",
+        "S10-R011",
+        "S10-R012"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "rowWidthMismatch",
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-033",
+      "profile": "csv-v1",
+      "input_utf8": "a\n\"unterminated",
+      "requirements": [
+        "S10-R010",
+        "S10-R011",
+        "S10-R012"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "incompleteSourceInput",
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-034",
+      "profile": "csv-v1",
+      "input_utf8": "a\n\"x\"z",
+      "requirements": [
+        "S10-R010",
+        "S10-R011",
+        "S10-R012"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "invalidQuotedField",
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-035",
+      "profile": "csv-v1",
+      "input_utf8": "a\rb",
+      "requirements": [
+        "S10-R010",
+        "S10-R011",
+        "S10-R012"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "bareRecordCR",
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-036",
+      "profile": "csv-v1",
+      "input_utf8": "",
+      "requirements": [
+        "S10-R011"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "records": []
+      },
+      "header_policy": "suppliedHeaders",
+      "headers": [
+        "a"
+      ]
+    },
+    {
+      "id": "F-S10-037",
+      "profile": "csv-v1",
+      "input_utf8": "",
+      "requirements": [
+        "S10-R011"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "missingHeader",
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-038",
+      "profile": "csv-v1",
+      "input_utf8": "é,é\nx,y",
+      "requirements": [
+        "S10-R002",
+        "S10-R011"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "exact_property_utf8_hex": [
+          "c3a9",
+          "65cc81"
+        ],
+        "values": [
+          "x",
+          "y"
+        ]
+      },
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-039",
+      "profile": "tsv-v1",
+      "input_utf8": "id\tamount\n00123\t1.00",
+      "requirements": [
+        "S10-R010",
+        "S10-R011",
+        "S10-R012"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"id\":\"00123\",\"amount\":\"1.00\"}"
+      },
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-040",
+      "profile": "tsv-v1",
+      "input_utf8": "a\tb\r\n\"x\ty\"\t\"a\"\"b\"\r\n",
+      "requirements": [
+        "S10-R010"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"a\":\"x\\ty\",\"b\":\"a\\\"b\"}"
+      },
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-041",
+      "profile": "tsv-v1",
+      "input_utf8": "a\tb\n1\t",
+      "requirements": [
+        "S10-R012"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"a\":\"1\",\"b\":\"\"}"
+      },
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-042",
+      "profile": "tsv-v1",
+      "input_utf8": "a\tb\n\"x\r\ny\"\tz",
+      "requirements": [
+        "S10-R010",
+        "S10-R040"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"a\":\"x\\r\\ny\",\"b\":\"z\"}"
+      },
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-043",
+      "profile": "tsv-v1",
+      "input_utf8": "a\ta\nx\ty",
+      "requirements": [
+        "S10-R010",
+        "S10-R011",
+        "S10-R012"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "duplicateHeader",
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-044",
+      "profile": "tsv-v1",
+      "input_utf8": "a\t\nx\ty",
+      "requirements": [
+        "S10-R010",
+        "S10-R011",
+        "S10-R012"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "emptyHeader",
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-045",
+      "profile": "tsv-v1",
+      "input_utf8": "a\tb\nx",
+      "requirements": [
+        "S10-R010",
+        "S10-R011",
+        "S10-R012"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "rowWidthMismatch",
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-046",
+      "profile": "tsv-v1",
+      "input_utf8": "a\n\"unterminated",
+      "requirements": [
+        "S10-R010",
+        "S10-R011",
+        "S10-R012"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "incompleteSourceInput",
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-047",
+      "profile": "tsv-v1",
+      "input_utf8": "a\n\"x\"z",
+      "requirements": [
+        "S10-R010",
+        "S10-R011",
+        "S10-R012"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "invalidQuotedField",
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-048",
+      "profile": "tsv-v1",
+      "input_utf8": "a\rb",
+      "requirements": [
+        "S10-R010",
+        "S10-R011",
+        "S10-R012"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "bareRecordCR",
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-049",
+      "profile": "tsv-v1",
+      "input_utf8": "",
+      "requirements": [
+        "S10-R011"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "records": []
+      },
+      "header_policy": "suppliedHeaders",
+      "headers": [
+        "a"
+      ]
+    },
+    {
+      "id": "F-S10-050",
+      "profile": "tsv-v1",
+      "input_utf8": "",
+      "requirements": [
+        "S10-R011"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "missingHeader",
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-051",
+      "profile": "tsv-v1",
+      "input_utf8": "é\té\nx\ty",
+      "requirements": [
+        "S10-R002",
+        "S10-R011"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "exact_property_utf8_hex": [
+          "c3a9",
+          "65cc81"
+        ],
+        "values": [
+          "x",
+          "y"
+        ]
+      },
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-052",
+      "profile": "csv-v1",
+      "input_utf8": "a\n\n",
+      "requirements": [
+        "S10-R010",
+        "S10-R012"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "record_json": [
+          "{\"a\":\"\"}"
+        ]
+      },
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-053",
+      "profile": "csv-v1",
+      "input_utf8": "a\nx\"y",
+      "requirements": [
+        "S10-R010"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "quoteInUnquotedField",
+      "header_policy": "firstRowHeaders"
+    },
+    {
+      "id": "F-S10-054",
+      "profile": "csv-v1",
+      "input_utf8": "a\n1",
+      "requirements": [
+        "S10-R011"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "headerPolicyRequired"
+    },
+    {
+      "id": "F-S10-055",
+      "profile": "text-document-v1",
+      "input_utf8": "",
+      "requirements": [
+        "S10-R003",
+        "S10-R013"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "\"\""
+      }
+    },
+    {
+      "id": "F-S10-056",
+      "profile": "text-document-v1",
+      "input_utf8": "a\r\nb\n",
+      "requirements": [
+        "S10-R003",
+        "S10-R013"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "\"a\\r\\nb\\n\""
+      }
+    },
+    {
+      "id": "F-S10-057",
+      "profile": "text-document-v1",
+      "input_utf8": "00123\n",
+      "requirements": [
+        "S10-R003",
+        "S10-R013"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "\"00123\\n\""
+      }
+    },
+    {
+      "id": "F-S10-058",
+      "profile": "text-document-v1",
+      "input_utf8": "é é",
+      "requirements": [
+        "S10-R003",
+        "S10-R013"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "\"é é\""
+      }
+    },
+    {
+      "id": "F-S10-059",
+      "profile": "text-lines-v1",
+      "input_utf8": "",
+      "requirements": [
+        "S10-R013",
+        "S10-R040"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "lines": []
+      }
+    },
+    {
+      "id": "F-S10-060",
+      "profile": "text-lines-v1",
+      "input_utf8": "a\n",
+      "requirements": [
+        "S10-R013",
+        "S10-R040"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "lines": [
+          "a"
+        ]
+      }
+    },
+    {
+      "id": "F-S10-061",
+      "profile": "text-lines-v1",
+      "input_utf8": "a\n\n",
+      "requirements": [
+        "S10-R013",
+        "S10-R040"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "lines": [
+          "a",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "F-S10-062",
+      "profile": "text-lines-v1",
+      "input_utf8": "a\r\nb",
+      "requirements": [
+        "S10-R013",
+        "S10-R040"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "lines": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "F-S10-063",
+      "profile": "text-lines-v1",
+      "input_utf8": "a\rb",
+      "requirements": [
+        "S10-R013",
+        "S10-R040"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "lines": [
+          "a\rb"
+        ]
+      }
+    },
+    {
+      "id": "F-S10-064",
+      "profile": "text-lines-v1",
+      "input_utf8": "\n",
+      "requirements": [
+        "S10-R013",
+        "S10-R040"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "lines": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "F-S10-065",
+      "profile": "yaml-json-v1",
+      "input_utf8": "x: 9007199254740993",
+      "requirements": [
+        "S10-R014",
+        "S10-R017"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"x\":9007199254740993}"
+      }
+    },
+    {
+      "id": "F-S10-066",
+      "profile": "yaml-json-v1",
+      "input_utf8": "x: 0.10000000000000001",
+      "requirements": [
+        "S10-R014",
+        "S10-R017"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"x\":0.10000000000000001}"
+      }
+    },
+    {
+      "id": "F-S10-067",
+      "profile": "yaml-json-v1",
+      "input_utf8": "x: 00123",
+      "requirements": [
+        "S10-R014",
+        "S10-R017"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"x\":\"00123\"}"
+      }
+    },
+    {
+      "id": "F-S10-068",
+      "profile": "yaml-json-v1",
+      "input_utf8": "x: on",
+      "requirements": [
+        "S10-R014",
+        "S10-R017"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"x\":\"on\"}"
+      }
+    },
+    {
+      "id": "F-S10-069",
+      "profile": "yaml-json-v1",
+      "input_utf8": "x: .inf",
+      "requirements": [
+        "S10-R014",
+        "S10-R017"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"x\":\".inf\"}"
+      }
+    },
+    {
+      "id": "F-S10-070",
+      "profile": "yaml-json-v1",
+      "input_utf8": "x: 2024-02-29",
+      "requirements": [
+        "S10-R014",
+        "S10-R017"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"x\":\"2024-02-29\"}"
+      }
+    },
+    {
+      "id": "F-S10-071",
+      "profile": "yaml-json-v1",
+      "input_utf8": "x: \"true\"",
+      "requirements": [
+        "S10-R014",
+        "S10-R017"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"x\":\"true\"}"
+      }
+    },
+    {
+      "id": "F-S10-072",
+      "profile": "yaml-json-v1",
+      "input_utf8": "x: true\ny: null",
+      "requirements": [
+        "S10-R014",
+        "S10-R017"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"x\":true,\"y\":null}"
+      }
+    },
+    {
+      "id": "F-S10-073",
+      "profile": "yaml-json-v1",
+      "input_utf8": "x: |\n  a\n",
+      "requirements": [
+        "S10-R014",
+        "S10-R017"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"x\":\"a\\n\"}"
+      }
+    },
+    {
+      "id": "F-S10-074",
+      "profile": "yaml-json-v1",
+      "input_utf8": "x: !!str true",
+      "requirements": [
+        "S10-R014",
+        "S10-R017"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"x\":\"true\"}"
+      }
+    },
+    {
+      "id": "F-S10-075",
+      "profile": "yaml-json-v1",
+      "input_utf8": "",
+      "requirements": [
+        "S10-R014",
+        "S10-R017"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "null"
+      }
+    },
+    {
+      "id": "F-S10-076",
+      "profile": "yaml-json-v1",
+      "input_utf8": "---\n",
+      "requirements": [
+        "S10-R014",
+        "S10-R017"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "null"
+      }
+    },
+    {
+      "id": "F-S10-077",
+      "profile": "yaml-json-v1",
+      "input_utf8": "x: &a 1",
+      "requirements": [
+        "S10-R015",
+        "S10-R016",
+        "S10-R017"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "anchorNotAdmitted"
+    },
+    {
+      "id": "F-S10-078",
+      "profile": "yaml-json-v1",
+      "input_utf8": "x: *a",
+      "requirements": [
+        "S10-R015",
+        "S10-R016",
+        "S10-R017"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "aliasNotAdmitted"
+    },
+    {
+      "id": "F-S10-079",
+      "profile": "yaml-json-v1",
+      "input_utf8": "x: !!binary SGk=",
+      "requirements": [
+        "S10-R015",
+        "S10-R016",
+        "S10-R017"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "tagNotAdmitted"
+    },
+    {
+      "id": "F-S10-080",
+      "profile": "yaml-json-v1",
+      "input_utf8": "x: !include secret",
+      "requirements": [
+        "S10-R015",
+        "S10-R016",
+        "S10-R017"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "tagNotAdmitted"
+    },
+    {
+      "id": "F-S10-081",
+      "profile": "yaml-json-v1",
+      "input_utf8": "x: !!int 00123",
+      "requirements": [
+        "S10-R015",
+        "S10-R016",
+        "S10-R017"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "invalidTaggedScalar"
+    },
+    {
+      "id": "F-S10-082",
+      "profile": "yaml-json-v1",
+      "input_utf8": "true: x",
+      "requirements": [
+        "S10-R015",
+        "S10-R016",
+        "S10-R017"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "nonstringKey"
+    },
+    {
+      "id": "F-S10-083",
+      "profile": "yaml-json-v1",
+      "input_utf8": "? [a,b]\n: x",
+      "requirements": [
+        "S10-R015",
+        "S10-R016",
+        "S10-R017"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "collectionKey"
+    },
+    {
+      "id": "F-S10-084",
+      "profile": "yaml-json-v1",
+      "input_utf8": "a: 1\n\"\\u0061\": 2",
+      "requirements": [
+        "S10-R015",
+        "S10-R016",
+        "S10-R017"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "duplicateDecodedKey"
+    },
+    {
+      "id": "F-S10-085",
+      "profile": "yaml-json-v1",
+      "input_utf8": "---\na: 1\n---\nb: 2",
+      "requirements": [
+        "S10-R015",
+        "S10-R016",
+        "S10-R017"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "extraDocument"
+    },
+    {
+      "id": "F-S10-086",
+      "profile": "yaml-json-v1",
+      "input_utf8": "é: 1\né: 2",
+      "requirements": [
+        "S10-R002",
+        "S10-R016"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"é\":1,\"é\":2}"
+      }
+    },
+    {
+      "id": "F-S10-087",
+      "profile": "yaml-stream-v1",
+      "input_utf8": "",
+      "requirements": [
+        "S10-R017"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "document_json": []
+      }
+    },
+    {
+      "id": "F-S10-088",
+      "profile": "yaml-stream-v1",
+      "input_utf8": "---\n---\nx: 1",
+      "requirements": [
+        "S10-R017"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "document_json": [
+          "null",
+          "{\"x\":1}"
+        ]
+      }
+    },
+    {
+      "id": "F-S10-089",
+      "profile": "toml-json-v1",
+      "input_utf8": "x = 0.10000000000000001",
+      "requirements": [
+        "S10-R018",
+        "S10-R019",
+        "S10-R020"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"x\":0.10000000000000001}"
+      }
+    },
+    {
+      "id": "F-S10-090",
+      "profile": "toml-json-v1",
+      "input_utf8": "x = +1_000",
+      "requirements": [
+        "S10-R018",
+        "S10-R019",
+        "S10-R020"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"x\":1000}"
+      }
+    },
+    {
+      "id": "F-S10-091",
+      "profile": "toml-json-v1",
+      "input_utf8": "x = 0x7f",
+      "requirements": [
+        "S10-R018",
+        "S10-R019",
+        "S10-R020"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"x\":127}"
+      }
+    },
+    {
+      "id": "F-S10-092",
+      "profile": "toml-json-v1",
+      "input_utf8": "x = -9223372036854775808",
+      "requirements": [
+        "S10-R018",
+        "S10-R019",
+        "S10-R020"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"x\":-9223372036854775808}"
+      }
+    },
+    {
+      "id": "F-S10-093",
+      "profile": "toml-json-v1",
+      "input_utf8": "b = 2\na = 1",
+      "requirements": [
+        "S10-R018",
+        "S10-R019",
+        "S10-R020"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"a\":1,\"b\":2}"
+      }
+    },
+    {
+      "id": "F-S10-094",
+      "profile": "toml-json-v1",
+      "input_utf8": "x = 1979-05-27 07:32:00.123456789123Z",
+      "requirements": [
+        "S10-R018",
+        "S10-R019",
+        "S10-R020"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"x\":\"1979-05-27 07:32:00.123456789123Z\"}"
+      }
+    },
+    {
+      "id": "F-S10-095",
+      "profile": "toml-json-v1",
+      "input_utf8": "\"é\" = 0.10000000000000001\r\n",
+      "requirements": [
+        "S10-R018",
+        "S10-R019",
+        "S10-R020"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"é\":0.10000000000000001}"
+      }
+    },
+    {
+      "id": "F-S10-096",
+      "profile": "toml-json-v1",
+      "input_utf8": "\"é\" = 9.01 # comment",
+      "requirements": [
+        "S10-R018",
+        "S10-R019",
+        "S10-R020"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"é\":9.01}"
+      }
+    },
+    {
+      "id": "F-S10-097",
+      "profile": "toml-json-v1",
+      "input_utf8": "x = {b=2,a=1}",
+      "requirements": [
+        "S10-R018",
+        "S10-R019",
+        "S10-R020"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"x\":{\"a\":1,\"b\":2}}"
+      }
+    },
+    {
+      "id": "F-S10-098",
+      "profile": "toml-json-v1",
+      "input_utf8": "a.b = 1",
+      "requirements": [
+        "S10-R018",
+        "S10-R019",
+        "S10-R020"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"a\":{\"b\":1}}"
+      }
+    },
+    {
+      "id": "F-S10-099",
+      "profile": "toml-json-v1",
+      "input_utf8": "x=inf",
+      "requirements": [
+        "S10-R018",
+        "S10-R020"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "unsupportedSourceKind"
+    },
+    {
+      "id": "F-S10-100",
+      "profile": "toml-json-v1",
+      "input_utf8": "x=nan",
+      "requirements": [
+        "S10-R018",
+        "S10-R020"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "unsupportedSourceKind"
+    },
+    {
+      "id": "F-S10-101",
+      "profile": "toml-json-v1",
+      "input_utf8": "x=9223372036854775808",
+      "requirements": [
+        "S10-R018",
+        "S10-R020"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "unsupportedIntegerRange"
+    },
+    {
+      "id": "F-S10-102",
+      "profile": "toml-json-v1",
+      "input_utf8": "x=1\nx=2",
+      "requirements": [
+        "S10-R018",
+        "S10-R020"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "duplicateKey"
+    },
+    {
+      "id": "F-S10-103",
+      "profile": "toml-json-v1",
+      "input_utf8": "x=1e9999",
+      "requirements": [
+        "S10-R018",
+        "S10-R020"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "backendNumericRange"
+    },
+    {
+      "id": "F-S10-104",
+      "profile": "xml-tree-v1",
+      "input_utf8": "<r/>",
+      "requirements": [
+        "S10-R021",
+        "S10-R023"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"type\":\"document\",\"children\":[{\"type\":\"element\",\"name\":{\"uri\":\"\",\"local\":\"r\",\"prefix\":\"\"},\"namespaces\":[],\"attributes\":[],\"children\":[]}]}"
+      }
+    },
+    {
+      "id": "F-S10-105",
+      "profile": "xml-tree-v1",
+      "input_utf8": "<r>A<![CDATA[B]]>&amp;C<b/>D</r>",
+      "requirements": [
+        "S10-R021",
+        "S10-R023"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"type\":\"document\",\"children\":[{\"type\":\"element\",\"name\":{\"uri\":\"\",\"local\":\"r\",\"prefix\":\"\"},\"namespaces\":[],\"attributes\":[],\"children\":[{\"type\":\"text\",\"text\":\"AB&C\"},{\"type\":\"element\",\"name\":{\"uri\":\"\",\"local\":\"b\",\"prefix\":\"\"},\"namespaces\":[],\"attributes\":[],\"children\":[]},{\"type\":\"text\",\"text\":\"D\"}]}]}"
+      }
+    },
+    {
+      "id": "F-S10-106",
+      "profile": "xml-tree-v1",
+      "input_utf8": "<p:r xmlns:p=\"u\" b=\"2\" a=\"1\"/>",
+      "requirements": [
+        "S10-R021",
+        "S10-R023"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"type\":\"document\",\"children\":[{\"type\":\"element\",\"name\":{\"uri\":\"u\",\"local\":\"r\",\"prefix\":\"p\"},\"namespaces\":[{\"prefix\":\"p\",\"uri\":\"u\"}],\"attributes\":[{\"name\":{\"uri\":\"\",\"local\":\"a\",\"prefix\":\"\"},\"value\":\"1\"},{\"name\":{\"uri\":\"\",\"local\":\"b\",\"prefix\":\"\"},\"value\":\"2\"}],\"children\":[]}]}"
+      }
+    },
+    {
+      "id": "F-S10-107",
+      "profile": "xml-tree-v1",
+      "input_utf8": "<r>a\r\nb<!--c--><?x y?>z</r>",
+      "requirements": [
+        "S10-R021",
+        "S10-R023"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "json_output": "{\"type\":\"document\",\"children\":[{\"type\":\"element\",\"name\":{\"uri\":\"\",\"local\":\"r\",\"prefix\":\"\"},\"namespaces\":[],\"attributes\":[],\"children\":[{\"type\":\"text\",\"text\":\"a\\nb\"},{\"type\":\"comment\",\"text\":\"c\"},{\"type\":\"pi\",\"target\":\"x\",\"data\":\"y\"},{\"type\":\"text\",\"text\":\"z\"}]}]}"
+      }
+    },
+    {
+      "id": "F-S10-108",
+      "profile": "xml-tree-v1",
+      "input_utf8": "<!DOCTYPE r><r/>",
+      "requirements": [
+        "S10-R021",
+        "S10-R022",
+        "S10-R023"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "DTDNotAdmitted"
+    },
+    {
+      "id": "F-S10-109",
+      "profile": "xml-tree-v1",
+      "input_utf8": "<!DOCTYPE r SYSTEM \"file:///secret\"><r/>",
+      "requirements": [
+        "S10-R021",
+        "S10-R022",
+        "S10-R023"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "DTDNotAdmitted"
+    },
+    {
+      "id": "F-S10-110",
+      "profile": "xml-tree-v1",
+      "input_utf8": "<!DOCTYPE r [<!ENTITY a \"x\">]><r>&a;</r>",
+      "requirements": [
+        "S10-R021",
+        "S10-R022",
+        "S10-R023"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "DTDNotAdmitted"
+    },
+    {
+      "id": "F-S10-111",
+      "profile": "xml-tree-v1",
+      "input_utf8": "<r>&unknown;</r>",
+      "requirements": [
+        "S10-R021",
+        "S10-R022",
+        "S10-R023"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "undeclaredEntity"
+    },
+    {
+      "id": "F-S10-112",
+      "profile": "xml-tree-v1",
+      "input_utf8": "<?xml version=\"1.1\"?><r/>",
+      "requirements": [
+        "S10-R021",
+        "S10-R022",
+        "S10-R023"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "XMLVersionNotAdmitted"
+    },
+    {
+      "id": "F-S10-113",
+      "profile": "xml-tree-v1",
+      "input_utf8": "<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?><r/>",
+      "requirements": [
+        "S10-R021",
+        "S10-R022",
+        "S10-R023"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "encodingNotAdmitted"
+    },
+    {
+      "id": "F-S10-114",
+      "profile": "xml-tree-v1",
+      "input_utf8": "<r><x></r>",
+      "requirements": [
+        "S10-R021",
+        "S10-R022",
+        "S10-R023"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "malformedXML"
+    },
+    {
+      "id": "F-S10-115",
+      "profile": "markdown-source-v1",
+      "input_utf8": "# Hi\r\n\r\n",
+      "requirements": [
+        "S10-R024",
+        "S10-R025"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "metadata_json": "{}",
+        "body_utf8": "# Hi\r\n\r\n"
+      }
+    },
+    {
+      "id": "F-S10-116",
+      "profile": "markdown-source-v1",
+      "input_utf8": "---\r\ntitle: Hi\r\n---\r\n\r\n# Body\r\n",
+      "requirements": [
+        "S10-R024",
+        "S10-R025"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "metadata_json": "{\"title\":\"Hi\"}",
+        "body_utf8": "\r\n# Body\r\n"
+      }
+    },
+    {
+      "id": "F-S10-117",
+      "profile": "markdown-source-v1",
+      "input_utf8": "+++\nx=1\n+++\nBody",
+      "requirements": [
+        "S10-R024",
+        "S10-R025"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "metadata_json": "{\"x\":1}",
+        "body_utf8": "Body"
+      }
+    },
+    {
+      "id": "F-S10-118",
+      "profile": "markdown-source-v1",
+      "input_utf8": "---\nbody: authored\n---\nActual",
+      "requirements": [
+        "S10-R025"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "metadata_json": "{\"body\":\"authored\"}",
+        "body_utf8": "Actual"
+      }
+    },
+    {
+      "id": "F-S10-119",
+      "profile": "markdown-source-v1",
+      "input_utf8": "---\nx: 1",
+      "requirements": [
+        "S10-R024"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "frontMatterMissingClose"
+    },
+    {
+      "id": "F-S10-120",
+      "profile": "markdown-source-v1",
+      "input_utf8": "---\n---\nBody",
+      "requirements": [
+        "S10-R024"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "frontMatterMustBeObject"
+    },
+    {
+      "id": "F-S10-121",
+      "profile": "markdown-source-v1",
+      "input_utf8": "---\n[1,2]\n---\nBody",
+      "requirements": [
+        "S10-R024"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "frontMatterMustBeObject"
+    },
+    {
+      "id": "F-S10-122",
+      "profile": "markdown-source-v1",
+      "input_utf8": " ---\nbody",
+      "requirements": [
+        "S10-R024"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "metadata_json": "{}",
+        "body_utf8": " ---\nbody"
+      }
+    },
+    {
+      "id": "F-S10-123",
+      "profile": "markdown-plain-v1",
+      "input_utf8": "[label](https://e.example)",
+      "requirements": [
+        "S10-R026",
+        "S10-R027"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "text": "label\n"
+      }
+    },
+    {
+      "id": "F-S10-124",
+      "profile": "markdown-plain-v1",
+      "input_utf8": "![alt](content-resource:x)",
+      "requirements": [
+        "S10-R026",
+        "S10-R027"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "text": "alt\n"
+      }
+    },
+    {
+      "id": "F-S10-125",
+      "profile": "markdown-plain-v1",
+      "input_utf8": "<b>x</b>",
+      "requirements": [
+        "S10-R026",
+        "S10-R027"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "text": "<b>x</b>\n"
+      }
+    },
+    {
+      "id": "F-S10-126",
+      "profile": "markdown-plain-v1",
+      "input_utf8": "~~x~~",
+      "requirements": [
+        "S10-R026",
+        "S10-R027"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "text": "~~x~~\n"
+      }
+    },
+    {
+      "id": "F-S10-127",
+      "profile": "markdown-plain-v1",
+      "input_utf8": "",
+      "requirements": [
+        "S10-R026",
+        "S10-R027"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "text": ""
+      }
+    },
+    {
+      "id": "F-S10-128",
+      "profile": "markdown-plain-v1",
+      "input_utf8": "# Heading\n\nText",
+      "requirements": [
+        "S10-R026",
+        "S10-R027"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "text": "Heading\n\nText\n"
+      }
+    },
+    {
+      "id": "F-S10-129",
+      "profile": "markdown-html-v1",
+      "input_utf8": "<script>x</script>",
+      "requirements": [
+        "S10-R026",
+        "S10-R028"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "tree_description": "p/text or escaped block text, contains literal <script>x</script>, no script element"
+      }
+    },
+    {
+      "id": "F-S10-130",
+      "profile": "markdown-html-v1",
+      "input_utf8": "```swift\nx < y\n```",
+      "requirements": [
+        "S10-R028"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "tree_description": "pre/code text x < y + LF; no class attribute"
+      }
+    },
+    {
+      "id": "F-S10-131",
+      "profile": "markdown-html-v1",
+      "input_utf8": "[x](javascript:alert(1))",
+      "requirements": [
+        "S10-R028",
+        "S10-R033"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "proposal_contains_link": true,
+        "subsequent_fragment_outcome": "reject"
+      }
+    },
+    {
+      "id": "F-S10-132",
+      "profile": "markdown-html-v1",
+      "input_utf8": "a\u0000b",
+      "requirements": [
+        "S10-R026"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "NULNotAdmitted"
+    },
+    {
+      "id": "F-S10-133",
+      "profile": "html-text-v1",
+      "input_utf8": "A &amp; B",
+      "requirements": [
+        "S10-R003",
+        "S10-R036"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "text": "A &amp;amp; B",
+        "context": "htmlText"
+      }
+    },
+    {
+      "id": "F-S10-134",
+      "profile": "html-text-v1",
+      "input_utf8": "<b>O'Reilly</b>",
+      "requirements": [
+        "S10-R003",
+        "S10-R036"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "text": "&lt;b&gt;O&#39;Reilly&lt;/b&gt;",
+        "context": "htmlText"
+      }
+    },
+    {
+      "id": "F-S10-135",
+      "profile": "html-text-v1",
+      "input_utf8": "\"&<>",
+      "requirements": [
+        "S10-R003",
+        "S10-R036"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "text": "&quot;&amp;&lt;&gt;",
+        "context": "htmlText"
+      }
+    },
+    {
+      "id": "F-S10-136",
+      "profile": "plain-v1",
+      "input_utf8": "é\r\né",
+      "requirements": [
+        "S10-R002",
+        "S10-R036"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "text": "é\r\né",
+        "context": "plainText"
+      }
+    },
+    {
+      "id": "F-S10-137",
+      "profile": "fragment-v1",
+      "input_utf8": "<p>A &amp; B</p>",
+      "requirements": [
+        "S10-R029",
+        "S10-R030",
+        "S10-R031"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "zero_errors_required": true,
+        "equivalent_reparse_required": true
+      }
+    },
+    {
+      "id": "F-S10-138",
+      "profile": "fragment-v1",
+      "input_utf8": "<table><tr><td>x</td></tr></table>",
+      "requirements": [
+        "S10-R029",
+        "S10-R030",
+        "S10-R031"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "zero_errors_required": true,
+        "equivalent_reparse_required": true
+      }
+    },
+    {
+      "id": "F-S10-139",
+      "profile": "fragment-v1",
+      "input_utf8": "<a href=\"#part\">x</a>",
+      "requirements": [
+        "S10-R029",
+        "S10-R030",
+        "S10-R031"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "zero_errors_required": true,
+        "equivalent_reparse_required": true
+      }
+    },
+    {
+      "id": "F-S10-140",
+      "profile": "fragment-v1",
+      "input_utf8": "<p id=\"x\">a</p>",
+      "requirements": [
+        "S10-R029",
+        "S10-R030",
+        "S10-R033",
+        "S10-R034"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "attributeNotAdmitted"
+    },
+    {
+      "id": "F-S10-141",
+      "profile": "fragment-v1",
+      "input_utf8": "<svg><a/></svg>",
+      "requirements": [
+        "S10-R029",
+        "S10-R030",
+        "S10-R033",
+        "S10-R034"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "namespaceNotAdmitted"
+    },
+    {
+      "id": "F-S10-142",
+      "profile": "fragment-v1",
+      "input_utf8": "<!--x--><p>y</p>",
+      "requirements": [
+        "S10-R029",
+        "S10-R030",
+        "S10-R033",
+        "S10-R034"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "nodeNotAdmitted"
+    },
+    {
+      "id": "F-S10-143",
+      "profile": "fragment-v1",
+      "input_utf8": "<!DOCTYPE html><p>x</p>",
+      "requirements": [
+        "S10-R029",
+        "S10-R030",
+        "S10-R033",
+        "S10-R034"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "forbiddenSyntax"
+    },
+    {
+      "id": "F-S10-144",
+      "profile": "fragment-v1",
+      "input_utf8": "<template><p>x</p></template>",
+      "requirements": [
+        "S10-R029",
+        "S10-R030",
+        "S10-R033",
+        "S10-R034"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "elementNotAdmitted"
+    },
+    {
+      "id": "F-S10-145",
+      "profile": "fragment-v1",
+      "input_utf8": "<p><b>x</p>",
+      "requirements": [
+        "S10-R029",
+        "S10-R030",
+        "S10-R033",
+        "S10-R034"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "elementOrParseError"
+    },
+    {
+      "id": "F-S10-146",
+      "profile": "fragment-v1",
+      "input_utf8": "<a href=\"#a\" href=\"#b\">x</a>",
+      "requirements": [
+        "S10-R029",
+        "S10-R030",
+        "S10-R033",
+        "S10-R034"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "parseError"
+    },
+    {
+      "id": "F-S10-147",
+      "profile": "fragment-v1",
+      "input_utf8": "<img src=\"https://e.example/x\">",
+      "requirements": [
+        "S10-R029",
+        "S10-R030",
+        "S10-R033",
+        "S10-R034"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "resourceAliasRequired"
+    },
+    {
+      "id": "F-S10-148",
+      "profile": "fragment-v1",
+      "input_utf8": "<a href=\"jav&#x61;script:alert(1)\">x</a>",
+      "requirements": [
+        "S10-R029",
+        "S10-R030",
+        "S10-R033",
+        "S10-R034"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "URLPolicyRejected"
+    },
+    {
+      "id": "F-S10-149",
+      "profile": "fragment-v1",
+      "input_utf8": "<img src=\"content-resource:photo\" alt=\"x\">",
+      "requirements": [
+        "S10-R031",
+        "S10-R034"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "mapped_src": "https://pub.example/docs/photo.png",
+        "equivalent_reparse_required": true
+      },
+      "resource_mapping": {
+        "photo": {
+          "resource_id": "fixture-resource",
+          "generation": "same",
+          "url": "https://pub.example/docs/photo.png"
+        }
+      },
+      "publication_base": "https://pub.example/docs/",
+      "scope_path": "/docs/"
+    },
+    {
+      "id": "F-S10-150",
+      "profile": "fragment-v1",
+      "input_utf8": "<a href=\"chapter\">x</a>",
+      "requirements": [
+        "S10-R033"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "resolved_href": "https://pub.example/docs/chapter"
+      },
+      "publication_base": "https://pub.example/docs/",
+      "scope_path": "/docs/"
+    },
+    {
+      "id": "F-S10-151",
+      "profile": "absolute-https-v1",
+      "input_utf8": "https://EXAMPLE.com:443/x",
+      "requirements": [
+        "S10-R032"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "scheme": "https",
+        "original_retained": true,
+        "serialization_retained": true
+      }
+    },
+    {
+      "id": "F-S10-152",
+      "profile": "absolute-https-v1",
+      "input_utf8": "https://bücher.example/",
+      "requirements": [
+        "S10-R032"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "scheme": "https",
+        "original_retained": true,
+        "serialization_retained": true
+      }
+    },
+    {
+      "id": "F-S10-153",
+      "profile": "absolute-https-v1",
+      "input_utf8": "http://e.example/",
+      "requirements": [
+        "S10-R033"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "URLPolicyRejected"
+    },
+    {
+      "id": "F-S10-154",
+      "profile": "absolute-https-v1",
+      "input_utf8": "https:e.example/",
+      "requirements": [
+        "S10-R033"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "URLPolicyRejected"
+    },
+    {
+      "id": "F-S10-155",
+      "profile": "absolute-https-v1",
+      "input_utf8": "https://@e.example/",
+      "requirements": [
+        "S10-R033"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "URLPolicyRejected"
+    },
+    {
+      "id": "F-S10-156",
+      "profile": "absolute-https-v1",
+      "input_utf8": "https://u:p@e.example/",
+      "requirements": [
+        "S10-R033"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "URLPolicyRejected"
+    },
+    {
+      "id": "F-S10-157",
+      "profile": "absolute-https-v1",
+      "input_utf8": " https://e.example/",
+      "requirements": [
+        "S10-R033"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "URLPolicyRejected"
+    },
+    {
+      "id": "F-S10-158",
+      "profile": "absolute-https-v1",
+      "input_utf8": "https://e.example/a\\b",
+      "requirements": [
+        "S10-R033"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "URLPolicyRejected"
+    },
+    {
+      "id": "F-S10-159",
+      "profile": "absolute-https-v1",
+      "input_utf8": "https://e.example/%0a",
+      "requirements": [
+        "S10-R033"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "URLPolicyRejected"
+    },
+    {
+      "id": "F-S10-160",
+      "profile": "absolute-https-v1",
+      "input_utf8": "https://e.example/%zz",
+      "requirements": [
+        "S10-R033"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "URLPolicyRejected"
+    },
+    {
+      "id": "F-S10-161",
+      "profile": "fragment-v1",
+      "input_utf8": "<a href=\"//evil.example/x\">x</a>",
+      "requirements": [
+        "S10-R033"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "URLPolicyRejected",
+      "publication_base": "https://pub.example/docs/",
+      "scope_path": "/docs/"
+    },
+    {
+      "id": "F-S10-162",
+      "profile": "fragment-v1",
+      "input_utf8": "<a href=\"../escape\">x</a>",
+      "requirements": [
+        "S10-R033"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "URLPolicyRejected",
+      "publication_base": "https://pub.example/docs/",
+      "scope_path": "/docs/"
+    },
+    {
+      "id": "F-S10-163",
+      "profile": "fragment-v1",
+      "input_utf8": "<a href=\"%2e%2e/x\">x</a>",
+      "requirements": [
+        "S10-R033"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "URLPolicyRejected",
+      "publication_base": "https://pub.example/docs/",
+      "scope_path": "/docs/"
+    },
+    {
+      "id": "F-S10-164",
+      "profile": "fragment-v1",
+      "input_utf8": "<a href=\"x%2fy\">x</a>",
+      "requirements": [
+        "S10-R033"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "URLPolicyRejected",
+      "publication_base": "https://pub.example/docs/",
+      "scope_path": "/docs/"
+    },
+    {
+      "id": "F-S10-165",
+      "profile": "fragment-v1",
+      "input_utf8": "<a href=\"x%255cy\">x</a>",
+      "requirements": [
+        "S10-R033"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "URLPolicyRejected",
+      "publication_base": "https://pub.example/docs/",
+      "scope_path": "/docs/"
+    },
+    {
+      "id": "F-S10-166",
+      "profile": "fragment-v1",
+      "input_utf8": "<a href=\"https://u@e.example/\">x</a>",
+      "requirements": [
+        "S10-R033"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "URLPolicyRejected",
+      "publication_base": "https://pub.example/docs/",
+      "scope_path": "/docs/"
+    },
+    {
+      "id": "F-S10-167",
+      "profile": "gregorian-text-v1",
+      "input_utf8": "2024-02-29",
+      "requirements": [
+        "S10-R035"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "exact_components_required": true,
+        "ambient_zone": false
+      }
+    },
+    {
+      "id": "F-S10-168",
+      "profile": "gregorian-text-v1",
+      "input_utf8": "0001-01-01",
+      "requirements": [
+        "S10-R035"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "exact_components_required": true,
+        "ambient_zone": false
+      }
+    },
+    {
+      "id": "F-S10-169",
+      "profile": "gregorian-text-v1",
+      "input_utf8": "23:59:59.123456789",
+      "requirements": [
+        "S10-R035"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "exact_components_required": true,
+        "ambient_zone": false
+      }
+    },
+    {
+      "id": "F-S10-170",
+      "profile": "gregorian-text-v1",
+      "input_utf8": "2024-01-01T00:00:00+14:00",
+      "requirements": [
+        "S10-R035"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "exact_components_required": true,
+        "ambient_zone": false
+      }
+    },
+    {
+      "id": "F-S10-171",
+      "profile": "gregorian-text-v1",
+      "input_utf8": "2024-01-01T00:00:00Z",
+      "requirements": [
+        "S10-R035"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "exact_components_required": true,
+        "ambient_zone": false
+      }
+    },
+    {
+      "id": "F-S10-172",
+      "profile": "gregorian-text-v1",
+      "input_utf8": "2023-02-29",
+      "requirements": [
+        "S10-R035"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "temporalProfileRejected"
+    },
+    {
+      "id": "F-S10-173",
+      "profile": "gregorian-text-v1",
+      "input_utf8": "0000-01-01",
+      "requirements": [
+        "S10-R035"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "temporalProfileRejected"
+    },
+    {
+      "id": "F-S10-174",
+      "profile": "gregorian-text-v1",
+      "input_utf8": "24:00:00",
+      "requirements": [
+        "S10-R035"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "temporalProfileRejected"
+    },
+    {
+      "id": "F-S10-175",
+      "profile": "gregorian-text-v1",
+      "input_utf8": "23:59:60",
+      "requirements": [
+        "S10-R035"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "temporalProfileRejected"
+    },
+    {
+      "id": "F-S10-176",
+      "profile": "gregorian-text-v1",
+      "input_utf8": "00:00:00.1234567891",
+      "requirements": [
+        "S10-R035"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "temporalProfileRejected"
+    },
+    {
+      "id": "F-S10-177",
+      "profile": "gregorian-text-v1",
+      "input_utf8": "2024-01-01T00:00:00-00:00",
+      "requirements": [
+        "S10-R035"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "temporalProfileRejected"
+    },
+    {
+      "id": "F-S10-178",
+      "profile": "gregorian-text-v1",
+      "input_utf8": "2024-01-01T00:00:00+14:01",
+      "requirements": [
+        "S10-R035"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "temporalProfileRejected"
+    },
+    {
+      "id": "F-S10-179",
+      "profile": "toml-native-temporal-v1",
+      "input_utf8": "1979-05-27 07:32:00z",
+      "requirements": [
+        "S10-R020",
+        "S10-R035"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "accept",
+      "expected": {
+        "syntax_adaptation": "1979-05-27T07:32:00Z",
+        "canonical_string_unchanged": true
+      }
+    },
+    {
+      "id": "F-S10-180",
+      "profile": "toml-native-temporal-v1",
+      "input_utf8": "1979-05-27T07:32:00.123456789123Z",
+      "requirements": [
+        "S10-R020",
+        "S10-R035"
+      ],
+      "status": "expected_not_executed",
+      "outcome": "reject",
+      "error_category": "temporalProfileRejected"
+    }
+  ]
+}

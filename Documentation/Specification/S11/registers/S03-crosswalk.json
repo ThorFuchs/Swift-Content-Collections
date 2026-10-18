@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "prior_requirement": "S03-R001",
+      "S11_requirements": [
+        "S11-R001",
+        "S11-R002"
+      ],
+      "disposition": "retained and concretized; single-unit contract unchanged, explicit composite route added"
+    },
+    {
+      "prior_requirement": "S03-R002",
+      "S11_requirements": [
+        "S11-R002",
+        "S11-R005"
+      ],
+      "disposition": "retained and concretized; single-unit contract unchanged, explicit composite route added"
+    },
+    {
+      "prior_requirement": "S03-R003",
+      "S11_requirements": [
+        "S11-R003",
+        "S11-R004"
+      ],
+      "disposition": "retained and concretized; single-unit contract unchanged, explicit composite route added"
+    },
+    {
+      "prior_requirement": "S03-R004",
+      "S11_requirements": [
+        "S11-R006",
+        "S11-R007"
+      ],
+      "disposition": "retained and concretized; single-unit contract unchanged, explicit composite route added"
+    },
+    {
+      "prior_requirement": "S03-R005",
+      "S11_requirements": [
+        "S11-R006",
+        "S11-R008"
+      ],
+      "disposition": "retained and concretized; single-unit contract unchanged, explicit composite route added"
+    },
+    {
+      "prior_requirement": "S03-R006",
+      "S11_requirements": [
+        "S11-R007",
+        "S11-R008"
+      ],
+      "disposition": "retained and concretized; single-unit contract unchanged, explicit composite route added"
+    },
+    {
+      "prior_requirement": "S03-R007",
+      "S11_requirements": [
+        "S11-R006",
+        "S11-R043",
+        "S11-R044"
+      ],
+      "disposition": "retained and concretized; single-unit contract unchanged, explicit composite route added"
+    },
+    {
+      "prior_requirement": "S03-R008",
+      "S11_requirements": [
+        "S11-R013",
+        "S11-R014",
+        "S11-R043",
+        "S11-R044"
+      ],
+      "disposition": "retained and concretized; single-unit contract unchanged, explicit composite route added"
+    },
+    {
+      "prior_requirement": "S03-R009",
+      "S11_requirements": [
+        "S11-R006",
+        "S11-R008",
+        "S11-R048"
+      ],
+      "disposition": "retained and concretized; single-unit contract unchanged, explicit composite route added"
+    },
+    {
+      "prior_requirement": "S03-R010",
+      "S11_requirements": [
+        "S11-R046",
+        "S11-R047",
+        "S11-R048"
+      ],
+      "disposition": "retained and concretized; single-unit contract unchanged, explicit composite route added"
+    },
+    {
+      "prior_requirement": "S03-R011",
+      "S11_requirements": [
+        "S11-R003",
+        "S11-R024",
+        "S11-R047"
+      ],
+      "disposition": "retained and concretized; single-unit contract unchanged, explicit composite route added"
+    },
+    {
+      "prior_requirement": "S03-R012",
+      "S11_requirements": [
+        "S11-R003",
+        "S11-R004",
+        "S11-R007"
+      ],
+      "disposition": "retained and concretized; single-unit contract unchanged, explicit composite route added"
+    },
+    {
+      "prior_requirement": "S03-R013",
+      "S11_requirements": [
+        "S11-R002",
+        "S11-R005",
+        "S11-R021",
+        "S11-R038"
+      ],
+      "disposition": "retained and concretized; single-unit contract unchanged, explicit composite route added"
+    },
+    {
+      "prior_requirement": "S03-R014",
+      "S11_requirements": [
+        "S11-R005",
+        "S11-R047"
+      ],
+      "disposition": "retained and concretized; single-unit contract unchanged, explicit composite route added"
+    },
+    {
+      "prior_requirement": "S03-R015",
+      "S11_requirements": [
+        "S11-R008",
+        "S11-R048"
+      ],
+      "disposition": "retained and concretized; single-unit contract unchanged, explicit composite route added"
+    },
+    {
+      "prior_requirement": "S03-R016",
+      "S11_requirements": [
+        "S11-R015",
+        "S11-R032",
+        "S11-R039",
+        "S11-R046"
+      ],
+      "disposition": "retained and concretized; single-unit contract unchanged, explicit composite route added"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# Swift Content Collections S15 qualification and dependency candidates
+
+Version 0.1 • 2026-10-18 • Specification and static artifact checks; Content implementation qualification is not executed.
+
+S15 fixes the qualification/evidence ladder, exact dependency source candidates, scoped platform lanes, native build/media profiles, complete thirteen-case source-to-seal fixture tasks, reached fault checkpoints, measured workload method and acceptance/return contract. The unchanged S14 ZIP recursively preserves every earlier milestone. Eight chapters add 48 requirements, 48 planned qualifications and 96 expected behavior cases; the inherited index preserves 390 earlier component requirements, 422 scenarios and 218 foundational rules. Combined component/scenario counts are 438/470; foundational rules remain a separate register.
+
+The source refresh preserves current Swift-JSON 1a0306d, inspects newer Swift-Liquid 80fc06c and now-accessible Swift-Liquid-Vapor 2bdfb66. Required public JSONTransform and Liquid system interfaces are still absent at these inspected surfaces. Vapor pins a different exact Liquid revision, so coordinated migration/consumer qualification remains a gate. No sibling pin is silently overridden.
+
+Eleven exact Swift package candidates (five direct and six possible resolver-closure/test members) and thirteen native source candidates are recorded. These are not an executed Package.resolved, a generated Native.lock or release-qualified pins. Actual resolver inclusion, generated source/config hashes, toolchain/SDK/OS tuples, native build/behavior and security/notice closure remain implementation checks. Nine platform lanes, 32 fault hooks and eight benchmark workloads make that work concrete.
+
+The thirteen atlas target files remain exact F05 bytes. New authored source files and explicit programs/evidence/counterexamples make each case executable once its real dependencies exist. UC-04/UC-13 keep native source projections separate from final authored target shape/order. UC-12 tests the legitimate weak-frozen-schema refresh rather than inventing drift. Eighteen small media binary inputs cover five static formats plus malformed/animated/oversize cases; local Pillow fixture encoding does not qualify the selected native decoders.
+
+CContentMedia is a new private Compiler target for the selected decoder bundle. Root products remain 16, targets become 27, and all 239 public API ownership rows remain unchanged. Core dependencies and separate Liquid/Vapor distribution boundaries stay as specified.
+
+Start with the eight specification chapters, contracts/ machine rules, registers/scaffold-readiness.json, INTEGRATION-GATES.md and QUALIFICATION.md. verify_packet.py checks static packet integrity only. No Content Swift/native runtime, standards schema-validator conformance or benchmark measurement is claimed. Next is S16: actual conditional repository scaffold, AGENTS/CI/checks, implementation waves and Codex kickoff/return instructions with every required blocker visible.

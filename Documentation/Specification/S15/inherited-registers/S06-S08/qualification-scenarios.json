@@ -1,0 +1,490 @@
+{
+  "schema_version": 1,
+  "new_runtime_proofs": 0,
+  "scenarios": [
+    {
+      "id": "Q-S06-001",
+      "requirements": [
+        "S06-R001"
+      ],
+      "trigger": "none/optional/required policies over final transformed records",
+      "expected": "no guessed identity; final materialized binding only",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S06-002",
+      "requirements": [
+        "S06-R002"
+      ],
+      "trigger": "equal IDs, numeric IDs and composed/decomposed scalar strings",
+      "expected": "duplicate exact strings fail; numeric rejected; distinct scalars retained",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S06-003",
+      "requirements": [
+        "S06-R003"
+      ],
+      "trigger": "optional ID absent/null/empty versus valid string",
+      "expected": "only absent becomes anonymous; others reject as specified",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S06-004",
+      "requirements": [
+        "S06-R004"
+      ],
+      "trigger": "file rename/origin ID binding with changed exposure policy",
+      "expected": "explicit provenance/authority dependency; no injected JSON ID",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S06-005",
+      "requirements": [
+        "S06-R005"
+      ],
+      "trigger": "reference target is document, unknown collection or another scope",
+      "expected": "plan admission fails without remote/implicit resolution",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S06-006",
+      "requirements": [
+        "S06-R006"
+      ],
+      "trigger": "missing/null/empty ID/ordinary target absence/operational exhaustion",
+      "expected": "distinct presence/null/unresolved outcomes; operational errors propagate",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S06-007",
+      "requirements": [
+        "S06-R007"
+      ],
+      "trigger": "forward reference emitted before complete target census",
+      "expected": "wait for complete qualified index; late duplicate/missing required edge fails seal",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S06-008",
+      "requirements": [
+        "S06-R008"
+      ],
+      "trigger": "A->B->A domain cycle and A/B materialization stage cycle",
+      "expected": "finite relation cycle accepted; evaluation cycle rejected pre-open",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S06-009",
+      "requirements": [
+        "S06-R009"
+      ],
+      "trigger": "reference from G0 prepared in G1 scope; locator/index mismatch",
+      "expected": "generationMismatch or referenceIntegrityFailure; no silent missing/current lookup",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S06-010",
+      "requirements": [
+        "S06-R010"
+      ],
+      "trigger": "optional absent author later inserted or duplicate key added",
+      "expected": "absence/uniqueness dependencies dirty affected products",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S06-011",
+      "requirements": [
+        "S06-R011"
+      ],
+      "trigger": "view selector copies/changes row with same ID",
+      "expected": "requires new owning target/schema; no equality-based owner reconstruction",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S06-012",
+      "requirements": [
+        "S06-R012"
+      ],
+      "trigger": "anonymous member selected under stableMembers then generationLocal",
+      "expected": "stable mode rejects; explicit local mode accepts without durable positional export",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S06-013",
+      "requirements": [
+        "S06-R013"
+      ],
+      "trigger": "equal JSON in two owners; output token foreign/out of range",
+      "expected": "right token selects right owner; invalid token rejected",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S06-014",
+      "requirements": [
+        "S06-R014"
+      ],
+      "trigger": "equal sort keys, missing keys and unstable iteration order",
+      "expected": "qualified total tie policy or rejection; no hidden second sorter",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S06-015",
+      "requirements": [
+        "S06-R015"
+      ],
+      "trigger": "repeated owner under reject and preserveOccurrences",
+      "expected": "default duplicate failure; explicit repeats have separate view positions",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S06-016",
+      "requirements": [
+        "S06-R016"
+      ],
+      "trigger": "view tries to retitle entry or treat Markdown body as HTML",
+      "expected": "entry descriptors/products retained; new qualification required for changed meaning",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S06-017",
+      "requirements": [
+        "S06-R017"
+      ],
+      "trigger": "insert new top-ranked nonmember into latest-N population",
+      "expected": "view invalidated despite unchanged prior positive members",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S06-018",
+      "requirements": [
+        "S06-R018"
+      ],
+      "trigger": "dynamic selector read-set unavailable; cache appears byte-equal",
+      "expected": "whole-population dependency/recompute; current source/evidence obligations still apply",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S06-019",
+      "requirements": [
+        "S06-R019"
+      ],
+      "trigger": "page repeats entries; large entry exceeds bound; parent scope closes",
+      "expected": "complete bounded items/positions; limit error; returned handles stay valid/pinned",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S06-020",
+      "requirements": [
+        "S06-R020"
+      ],
+      "trigger": "view/representation prerequisites cycle or one required view fails",
+      "expected": "admission rejects cycle; candidate fails without empty-view substitution",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler"
+    },
+    {
+      "id": "Q-S08-001",
+      "requirements": [
+        "S08-R001"
+      ],
+      "trigger": "old scope has two targets; candidate silently omits one",
+      "expected": "scope transition rejected unless explicit removal is admitted",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler/ContentCollectionsStorage"
+    },
+    {
+      "id": "Q-S08-002",
+      "requirements": [
+        "S08-R002"
+      ],
+      "trigger": "generation addresses allocated before artifacts; manifest points to own digest",
+      "expected": "allocated-ID design has no fixed point; self-hash inventory rejected",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler/ContentCollectionsStorage"
+    },
+    {
+      "id": "Q-S08-003",
+      "requirements": [
+        "S08-R003"
+      ],
+      "trigger": "pipelined stages overlap; duplicate seal/write races across await",
+      "expected": "independent running work allowed; sealing exclusive; seal immutable",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler/ContentCollectionsStorage"
+    },
+    {
+      "id": "Q-S08-004",
+      "requirements": [
+        "S08-R004"
+      ],
+      "trigger": "right receipt count but stale build/input/issuer or duplicate stage",
+      "expected": "evidenceMismatch; typed required set checked",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler/ContentCollectionsStorage"
+    },
+    {
+      "id": "Q-S08-005",
+      "requirements": [
+        "S08-R005"
+      ],
+      "trigger": "completed HTTP pages/ETags supplied as coordinated snapshot/latest claim",
+      "expected": "coverage can pass; unmet consistency/freshness predicate fails without upgrading",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler/ContentCollectionsStorage"
+    },
+    {
+      "id": "Q-S08-006",
+      "requirements": [
+        "S08-R006"
+      ],
+      "trigger": "late invalid record, required reference/view/representation failure",
+      "expected": "no seal; previous active state preserved",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler/ContentCollectionsStorage"
+    },
+    {
+      "id": "Q-S08-007",
+      "requirements": [
+        "S08-R007"
+      ],
+      "trigger": "all metadata present but blob missing, mutable or undurable",
+      "expected": "no eligible seal/activation under required profile",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler/ContentCollectionsStorage"
+    },
+    {
+      "id": "Q-S08-008",
+      "requirements": [
+        "S08-R008"
+      ],
+      "trigger": "sealed candidate never activated or loses CAS",
+      "expected": "never becomes current implicitly; immutable seal remains historical/inactive",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler/ContentCollectionsStorage"
+    },
+    {
+      "id": "Q-S08-009",
+      "requirements": [
+        "S08-R009"
+      ],
+      "trigger": "exact Unicode keys, member reorder, arrays and malformed SCCV frames",
+      "expected": "scalar/order fidelity; invalid framing rejected; no lossy decode",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler/ContentCollectionsStorage"
+    },
+    {
+      "id": "Q-S08-010",
+      "requirements": [
+        "S08-R010"
+      ],
+      "trigger": "1/1.000/-0 and long fraction/large exponent through real public APIs",
+      "expected": "canonical equal-number vectors agree; exact fraction retained; original lexeme not claimed",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler/ContentCollectionsStorage"
+    },
+    {
+      "id": "Q-S08-011",
+      "requirements": [
+        "S08-R011"
+      ],
+      "trigger": "equal payload under different artifact domains/context and raw blob role",
+      "expected": "domain framing/revision checks; bytes alone confer no trust",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler/ContentCollectionsStorage"
+    },
+    {
+      "id": "Q-S08-012",
+      "requirements": [
+        "S08-R012"
+      ],
+      "trigger": "unknown fields/version, duplicate names and root/count mismatch",
+      "expected": "strict structural plus semantic manifest admission failure",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler/ContentCollectionsStorage"
+    },
+    {
+      "id": "Q-S08-013",
+      "requirements": [
+        "S08-R013"
+      ],
+      "trigger": "missing dependency, orphan artifact and artifact cycle versus reference cycle",
+      "expected": "closure/DAG failures rejected; finite domain cycle remains valid",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler/ContentCollectionsStorage"
+    },
+    {
+      "id": "Q-S08-014",
+      "requirements": [
+        "S08-R014"
+      ],
+      "trigger": "epoch/generation/authority/store mismatch and UInt64 max",
+      "expected": "full-token conflict; no wrap or ID-only CAS",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler/ContentCollectionsStorage"
+    },
+    {
+      "id": "Q-S08-015",
+      "requirements": [
+        "S08-R015"
+      ],
+      "trigger": "fault before/after native activation commit and schema pin update",
+      "expected": "complete old or new state with receipt; never mixed selection/authority",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler/ContentCollectionsStorage"
+    },
+    {
+      "id": "Q-S08-016",
+      "requirements": [
+        "S08-R016"
+      ],
+      "trigger": "concurrent bootstrap/evolution and remove/re-add tombstoned collection",
+      "expected": "one CAS winner; retained pin cannot be bypassed by fresh inference",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler/ContentCollectionsStorage"
+    },
+    {
+      "id": "Q-S08-017",
+      "requirements": [
+        "S08-R017"
+      ],
+      "trigger": "same key retried identically, changed args, and later G2 current",
+      "expected": "original receipt for exact retry; changed args fail; G2 stays selected",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler/ContentCollectionsStorage"
+    },
+    {
+      "id": "Q-S08-018",
+      "requirements": [
+        "S08-R018"
+      ],
+      "trigger": "commit succeeds but ack/cancellation/status lookup fails",
+      "expected": "committed or explicit unknown; no false rollback; status/retry resolves journal",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler/ContentCollectionsStorage"
+    },
+    {
+      "id": "Q-S08-019",
+      "requirements": [
+        "S08-R019"
+      ],
+      "trigger": "stale seal amended with current token or automatically force-activated",
+      "expected": "reject request; new build/requalification required",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler/ContentCollectionsStorage"
+    },
+    {
+      "id": "Q-S08-020",
+      "requirements": [
+        "S08-R020"
+      ],
+      "trigger": "active switches while reader captures/pins; explicit inactive read",
+      "expected": "atomic selection/pin; one generation per scope; inactive read explicitly marked",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler/ContentCollectionsStorage"
+    },
+    {
+      "id": "Q-S08-021",
+      "requirements": [
+        "S08-R021"
+      ],
+      "trigger": "prepared handle survives parent close; cross-process collector races",
+      "expected": "live lease keeps full closure; no deletion from local counter/guessed expiry",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler/ContentCollectionsStorage"
+    },
+    {
+      "id": "Q-S08-022",
+      "requirements": [
+        "S08-R022"
+      ],
+      "trigger": "crash in each preparation/seal/commit window; later active corruption",
+      "expected": "qualified old/new outcome; explicit integrity error, no silent newest/predecessor fallback",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler/ContentCollectionsStorage"
+    },
+    {
+      "id": "Q-S08-023",
+      "requirements": [
+        "S08-R023"
+      ],
+      "trigger": "in-memory/native/WASI capabilities lack durable guarantees",
+      "expected": "processResident honest; persistent request rejected absent qualified backend profile",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler/ContentCollectionsStorage"
+    },
+    {
+      "id": "Q-S08-024",
+      "requirements": [
+        "S08-R024"
+      ],
+      "trigger": "content activation succeeds but publisher deploy fails; audit contains secret",
+      "expected": "separate publisher outcome; redacted bounded manifest/audit, no secret disclosure",
+      "status": "planned_not_executed",
+      "phase": "implementation",
+      "owner": "ContentCollectionsCompiler/ContentCollectionsStorage"
+    }
+  ]
+}

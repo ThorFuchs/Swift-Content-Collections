@@ -1,0 +1,253 @@
+{
+  "profile": "scc-budget-metrics-v1",
+  "counterWidth": "UInt64_checked",
+  "metrics": [
+    {
+      "name": "workUnits",
+      "kind": "cumulative",
+      "unit": "logical work units under named owner mapping",
+      "zero": "deny",
+      "overflow": "terminal_no_partial_counter_change"
+    },
+    {
+      "name": "numericWorkUnits",
+      "kind": "cumulative",
+      "unit": "numeric subwork, independently capped but not added again to aggregate",
+      "zero": "deny",
+      "overflow": "terminal_no_partial_counter_change"
+    },
+    {
+      "name": "operations",
+      "kind": "cumulative",
+      "unit": "owned public/native operation issuances",
+      "zero": "deny",
+      "overflow": "terminal_no_partial_counter_change"
+    },
+    {
+      "name": "sourceBytes",
+      "kind": "cumulative",
+      "unit": "admitted provider payload bytes across all sources",
+      "zero": "deny",
+      "overflow": "terminal_no_partial_counter_change"
+    },
+    {
+      "name": "networkIngressBytes",
+      "kind": "cumulative",
+      "unit": "transport ingress bytes including TLS framing",
+      "zero": "deny",
+      "overflow": "terminal_no_partial_counter_change"
+    },
+    {
+      "name": "httpWireBytes",
+      "kind": "cumulative",
+      "unit": "decrypted HTTP framing and body bytes",
+      "zero": "deny",
+      "overflow": "terminal_no_partial_counter_change"
+    },
+    {
+      "name": "records",
+      "kind": "cumulative",
+      "unit": "accepted source record emissions",
+      "zero": "deny",
+      "overflow": "terminal_no_partial_counter_change"
+    },
+    {
+      "name": "deliveredBytes",
+      "kind": "cumulative",
+      "unit": "bytes delivered/prepared for the caller, repeated requests charged again",
+      "zero": "deny",
+      "overflow": "terminal_no_partial_counter_change"
+    },
+    {
+      "name": "artifactBytesWritten",
+      "kind": "cumulative",
+      "unit": "logical bytes admitted to store writes, retries included",
+      "zero": "deny",
+      "overflow": "terminal_no_partial_counter_change"
+    },
+    {
+      "name": "controlBytes",
+      "kind": "cumulative",
+      "unit": "owned authored/control input bytes",
+      "zero": "deny",
+      "overflow": "terminal_no_partial_counter_change"
+    },
+    {
+      "name": "evidenceBytes",
+      "kind": "cumulative",
+      "unit": "retained/generated evidence production bytes",
+      "zero": "deny",
+      "overflow": "terminal_no_partial_counter_change"
+    },
+    {
+      "name": "diagnosticBytes",
+      "kind": "cumulative",
+      "unit": "encoded safe diagnostic bytes",
+      "zero": "deny",
+      "overflow": "terminal_no_partial_counter_change"
+    },
+    {
+      "name": "outputBytes",
+      "kind": "cumulative",
+      "unit": "rendered/exported output bytes admitted before delivery",
+      "zero": "deny",
+      "overflow": "terminal_no_partial_counter_change"
+    },
+    {
+      "name": "visitedEntries",
+      "kind": "cumulative",
+      "unit": "filesystem enumeration entries",
+      "zero": "deny",
+      "overflow": "terminal_no_partial_counter_change"
+    },
+    {
+      "name": "sources",
+      "kind": "cumulative",
+      "unit": "source session admissions, including attempts",
+      "zero": "deny",
+      "overflow": "terminal_no_partial_counter_change"
+    },
+    {
+      "name": "stages",
+      "kind": "cumulative",
+      "unit": "stage executions",
+      "zero": "deny",
+      "overflow": "terminal_no_partial_counter_change"
+    },
+    {
+      "name": "pages",
+      "kind": "cumulative",
+      "unit": "page preparations or source HTTP pages",
+      "zero": "deny",
+      "overflow": "terminal_no_partial_counter_change"
+    },
+    {
+      "name": "reportItems",
+      "kind": "cumulative",
+      "unit": "generated structured report observations",
+      "zero": "deny",
+      "overflow": "terminal_no_partial_counter_change"
+    },
+    {
+      "name": "attempts",
+      "kind": "cumulative",
+      "unit": "open/native retry attempts",
+      "zero": "deny",
+      "overflow": "terminal_no_partial_counter_change"
+    },
+    {
+      "name": "redirects",
+      "kind": "cumulative",
+      "unit": "HTTP redirects",
+      "zero": "deny",
+      "overflow": "terminal_no_partial_counter_change"
+    },
+    {
+      "name": "retainedBytes",
+      "kind": "live",
+      "unit": "conservative admitted logical owned regions",
+      "zero": "deny",
+      "release": "last_actual_owner_idempotent"
+    },
+    {
+      "name": "stagingBytes",
+      "kind": "live",
+      "unit": "logical staging ownership pending seal/discard",
+      "zero": "deny",
+      "release": "last_actual_owner_idempotent"
+    },
+    {
+      "name": "nativeWorkers",
+      "kind": "live",
+      "unit": "actual occupied native service worker slots",
+      "zero": "deny",
+      "release": "last_actual_owner_idempotent"
+    },
+    {
+      "name": "queuedOperations",
+      "kind": "live",
+      "unit": "queued native requests",
+      "zero": "deny",
+      "release": "last_actual_owner_idempotent"
+    },
+    {
+      "name": "storeConnections",
+      "kind": "live",
+      "unit": "live owned store connections",
+      "zero": "deny",
+      "release": "last_actual_owner_idempotent"
+    },
+    {
+      "name": "openReadScopes",
+      "kind": "live",
+      "unit": "live authorized read scopes",
+      "zero": "deny",
+      "release": "last_actual_owner_idempotent"
+    },
+    {
+      "name": "preparedHandles",
+      "kind": "live",
+      "unit": "live returned/preparing handles",
+      "zero": "deny",
+      "release": "last_actual_owner_idempotent"
+    },
+    {
+      "name": "valueDepth",
+      "kind": "capacity",
+      "unit": "count",
+      "default": 128,
+      "source": "S14 additional persistence bound or unchanged S09 physical constraint"
+    },
+    {
+      "name": "persistedJSONKeyBytes",
+      "kind": "capacity",
+      "unit": "bytes",
+      "default": 1024,
+      "source": "S14 additional persistence bound or unchanged S09 physical constraint"
+    },
+    {
+      "name": "typedPathEncodedBytes",
+      "kind": "capacity",
+      "unit": "bytes",
+      "default": 4096,
+      "source": "S14 additional persistence bound or unchanged S09 physical constraint"
+    },
+    {
+      "name": "logicalIdentifierUTF8Bytes",
+      "kind": "capacity",
+      "unit": "bytes",
+      "default": 256,
+      "source": "S14 additional persistence bound or unchanged S09 physical constraint"
+    },
+    {
+      "name": "physicalTableKeyBytes",
+      "kind": "capacity",
+      "unit": "bytes",
+      "default": 8192,
+      "source": "S14 additional persistence bound or unchanged S09 physical constraint"
+    },
+    {
+      "name": "coordinationRecordBytes",
+      "kind": "capacity",
+      "unit": "bytes",
+      "default": 65536,
+      "source": "S14 additional persistence bound or unchanged S09 physical constraint"
+    },
+    {
+      "name": "sqliteMinimumLimitLength",
+      "kind": "capacity",
+      "unit": "bytes",
+      "default": 262144,
+      "source": "S14 additional persistence bound or unchanged S09 physical constraint"
+    },
+    {
+      "name": "diagnosticObservations",
+      "kind": "capacity",
+      "unit": "count",
+      "default": 128,
+      "source": "S14 additional persistence bound or unchanged S09 physical constraint"
+    }
+  ],
+  "aggregateRule": "one charge per named ownership boundary; subsystem work may be separately capped, never added twice to aggregate work",
+  "scope": "metric names are exact; local native/format dimensions remain in their own unchanged profiles"
+}
