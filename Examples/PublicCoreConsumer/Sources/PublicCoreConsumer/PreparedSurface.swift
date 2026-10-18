@@ -59,11 +59,14 @@ func exposure(_ value: PreparedContentExposure, binding: PreparedContentBinding,
     let _: [PreparedContentBinding.Descriptor] = binding.descriptors
     let _: ContentExposurePageInfo? = binding.pageInfo
     let _: [ContentExposureReport.Binding] = report.bindings
+    let _: [[ContentExposureReport.Binding.Representation]] = report.bindings.map(\.representations)
     let _: [ContentExposureLimits.Metric: UInt64] = report.counters
     let _: ContentPublicationPolicy = publication.policy
     let _: [ContentPublicationResource] = publication.resources
     let _: String = resource.routeSuffix
     let _: ContentPublicationResource.Media = resource.media
     let _: ContentRevisionID? = resource.mediaReceiptArtifact
+    let _: ContentRevisionID = resource.publicationPolicyRevision
+    let _: ContentRevisionID = resource.deliveryProfileRevision
     let _: Bool = info.hasMore
 }

@@ -16,15 +16,17 @@ private enum CC01 {
         for (metric, cap) in caps { values[metric] = cap }
         return _ContentBudgetLedger(policy: try .init(caps: values, deadlineMilliseconds: 300000), phase: .reading, start: start)
     }
-    static func value(_ json: JSON = .null, path: ContentValuePath = .init(), budget: _ContentBudgetLedger) throws -> ContentValue {
+    static func value(_ json: JSON = .null, path: ContentValuePath = .init(), budget: _ContentBudgetLedger,
+                      rootRepresentations: [JSONKey: ContentRepresentationAvailability] = [:]) throws -> ContentValue {
         let generation = try gen(), revision = try rev()
         var metadata: [ContentValuePath: _ContentNodeMetadata] = [:]
+        let rootPath = path
         var stack = [(json, path)]
         while let (node, path) = stack.popLast() {
             metadata[path] = .init(descriptor: .init(id: .init(generationID: generation, ordinal: UInt64(metadata.count)),
                 schemaIdentity: .init(documentRevision: revision, registryRevision: revision, profileRevision: revision), schemaAuthority: .authored,
                 variantRevision: revision, semanticPlanRevision: revision, title: "", description: "", titleOrigins: [], descriptionOrigins: [],
-                requiredInParent: .notApplicable, allowsNull: .known(true), annotations: [:]))
+                requiredInParent: .notApplicable, allowsNull: .known(true), annotations: [:]),representations: path == rootPath ? rootRepresentations : [:])
             switch node {
             case .object(let object): for field in object { stack.append((field.value,path.appending(.property(field.key)))) }
             case .array(let array): for index in array.indices { stack.append((array[index],path.appending(.index(UInt64(index))))) }
@@ -133,7 +135,7 @@ private enum CC01 {
             activationPolicyRevision: revision, commitEvidenceRevision: revision) }
     }
     @Test func CC01_004_exposureMetadataAbsenceAndAddressChecks() throws {
-        let ledger = try CC01.ledger(), value = try CC01.value(JSON.parse(#"{"v":null}"#),budget: ledger), revision = try CC01.rev()
+        let ledger = try CC01.ledger(), value = try CC01.value(JSON.parse(#"{"v":null}"#),budget: ledger,rootRepresentations: ["text": .notRequested]), revision = try CC01.rev()
         let limits = ContentExposureLimits.defaults
         #expect(limits.caps.count == ContentExposureLimits.Metric.allCases.count)
         #expect(try limits.tightened([.bindings: 1000]).caps[.bindings] == 64)
@@ -144,12 +146,17 @@ private enum CC01 {
         let missingAddress = ContentValueAddress(generationID: try CC01.gen(), collectionID: CC01.collection,path: .init(segments: [.property("absent")]))
         let absent = try PreparedContentBinding.Descriptor(address: missingAddress, fields: [:], visibility: .none)
         #expect(throws: ContentFailure.self) { try PreparedContentBinding(name: "item",generationID: CC01.gen(),selection: .value(value),descriptors: [absent],representations: [],resources: [],pageInfo: nil,limits: limits,budget: ledger) }
+        var counters = Dictionary(uniqueKeysWithValues: ContentExposureLimits.Metric.allCases.map { ($0,UInt64(0)) })
+        counters[.bindings] = 2; counters[.reportEntries] = 3; counters[.representationSlots] = 1
+        let slot = try ContentExposureReport.Binding.Representation(owner: value.address,name: .init(exact: "text"),availability: .notRequested)
         let report = try ContentExposureReport(storeID: CC01.store(), generationID: CC01.gen(), planRevision: revision, policyRevision: revision,
-            bindings: [.init(name: "omitted",outcome: .omittedMissing,selectedAddresses: [],pageInfo: nil),.init(name: "item",outcome: .present,selectedAddresses: [value.address],pageInfo: nil)],
-            counters: [:],limitations: [.logicalAccountingOnly],limits: limits,budget: ledger)
+            bindings: [.init(name: "omitted",outcome: .omittedMissing,selectedAddresses: [],pageInfo: nil),.init(name: "item",outcome: .present,selectedAddresses: [value.address],pageInfo: nil,representations: [slot])],
+            counters: counters,limitations: [.logicalAccountingOnly],limits: limits,budget: ledger)
         let exposure = try PreparedContentExposure(bindings: [binding],verifiedReport: report,limits: limits,
             retention: ledger.reserve(.retainedBytes,amount: 4096),lifetime: .init(onRelease: {}),budget: ledger)
         #expect(exposure.bindings.count == 1); #expect(exposure.report.bindings.count == 2)
+        #expect(exposure.report.bindings.last?.representations.count == 1)
+        #expect(throws: ContentFailure.self) { try ContentExposureReport.Binding.Representation(owner: value.address,name: .init(exact: "x"),availability: .optionalFailure(.init(code: .limitExceeded,phase: .representation))) }
         #expect(throws: ContentFailure.self) { try PreparedContentExposure(bindings: [],verifiedReport: report,limits: limits,
             retention: ledger.reserve(.retainedBytes,amount: 4096),lifetime: .init(onRelease: {}),budget: ledger) }
         let pageInfo = try ContentExposurePageInfo(binding: CC01.binding(),positions: [],continuation: nil,population: 0,limit: 0,budget: ledger)
@@ -167,6 +174,8 @@ private enum CC01 {
         let different = try ContentPublicationResource(verifiedResource: CC01.resource("s",length: 4),resourceArtifact: revision,media: .attachment,mediaReceiptArtifact: nil,policy: policy,routeSuffix: suffix)
         #expect(throws: ContentFailure.self) { try ContentPublicationMap(verifiedRevision: revision,generationID: CC01.gen(),policy: policy,resources: [a,different],limit: 2,budget: ledger) }
         #expect(throws: ContentFailure.self) { try ContentPublicationResource(verifiedResource: CC01.resource(media: "image/png"),resourceArtifact: revision,media: .png,mediaReceiptArtifact: nil,policy: policy,routeSuffix: "ignored") }
+        let foreignPolicy = ContentPublicationPolicy(verifiedRevision: try CC01.rev(7),canonicalBaseOrigin: "https://example.invalid",canonicalPathScope: "/content/",accessPartitionRevision: revision,deliveryProfileRevision: revision,retentionPolicyRevision: revision)
+        #expect(throws: ContentFailure.self) { try ContentPublicationMap(verifiedRevision: revision,generationID: CC01.gen(),policy: foreignPolicy,resources: [a],limit: 1,budget: ledger) }
     }
     @Test func CC01_006_tabularDeclarationAndPreparedExportAreDistinctFromWriter() throws {
         let column = try ContentTabularColumn(header: "é",path: .init(segments: [.property("a.b"),.index(0)]),kind: .scalar,missing: .literalText("M"),null: .literalText("N"))

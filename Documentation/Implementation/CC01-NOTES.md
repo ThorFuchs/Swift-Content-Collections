@@ -15,6 +15,10 @@ invariants; they do not run a schema evaluator, canonical codec, acceptance gate
 URL/media qualifier, publication planner, exporter or durable transaction.
 Storage/Compiler and other owners must verify complete production inputs before
 issuing these carriers. Private synthetic carrier fixtures are not accepted seals.
+Exposure reports retain explicit slot availability and complete finite counters;
+bundle checks compare those slots with resident values/payloads. Manifest and
+exposure constructors retain the owning preparer's complete pre-admitted region.
+Publication entries bind the map policy and delivery profile as well as generation.
 
 The common ledger helper adds inherited tightened deadlines, control states,
 pre-authorized finite cleanup policy and a restricted teardown port. Cleanup can

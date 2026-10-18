@@ -44,6 +44,8 @@ public struct ContentPublicationResource: Sendable {
     public let mediaProfileRevision: ContentRevisionID
     public let mediaReceiptArtifact: ContentRevisionID?
     public let accessPartitionRevision: ContentRevisionID
+    public let publicationPolicyRevision: ContentRevisionID
+    public let deliveryProfileRevision: ContentRevisionID
     public let deliveryProfile = "buffered-resource-v1"
     public let routeSuffix: String
     public var disposition: Disposition { media == .attachment ? .attachment : .inline }
@@ -56,12 +58,13 @@ public struct ContentPublicationResource: Sendable {
         guard routeSuffix == expected else { throw ContentFailure(code: .publicationCollision, phase: .verification) }
         reference = resource.reference; self.resourceArtifact = resourceArtifact; blobID = resource.blobID; byteLength = resource.byteLength
         self.media = media; mediaProfileRevision = resource.mediaProfileRevision; self.mediaReceiptArtifact = mediaReceiptArtifact
-        accessPartitionRevision = policy.accessPartitionRevision; self.routeSuffix = routeSuffix
+        accessPartitionRevision = policy.accessPartitionRevision; publicationPolicyRevision = policy.revision
+        deliveryProfileRevision = policy.deliveryProfileRevision; self.routeSuffix = routeSuffix
     }
     package func sameDelivery(as other: Self) -> Bool {
         reference.generationID == other.reference.generationID && blobID == other.blobID && byteLength == other.byteLength &&
         media == other.media && disposition == other.disposition && accessPartitionRevision == other.accessPartitionRevision &&
-        deliveryProfile == other.deliveryProfile && mediaProfileRevision == other.mediaProfileRevision
+        deliveryProfile == other.deliveryProfile && deliveryProfileRevision == other.deliveryProfileRevision && mediaProfileRevision == other.mediaProfileRevision
     }
 }
 public struct ContentPublicationMap: Sendable {
@@ -78,6 +81,9 @@ public struct ContentPublicationMap: Sendable {
             try budget.checkCancellation(); try budget.charge(.workUnits, amount: 1)
             guard resource.reference.generationID == generationID, resource.accessPartitionRevision == policy.accessPartitionRevision else {
                 throw ContentFailure(code: .generationMismatch, phase: .verification)
+            }
+            guard resource.publicationPolicyRevision == policy.revision, resource.deliveryProfileRevision == policy.deliveryProfileRevision else {
+                throw ContentFailure(code: .publicationCollision, phase: .verification)
             }
             if let previous {
                 let a = Array(previous.id.exact.string.utf8), b = Array(resource.reference.id.exact.string.utf8)
