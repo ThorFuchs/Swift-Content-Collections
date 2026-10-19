@@ -749,10 +749,12 @@
         "Documentation/Specification/S00-S02/specification/S01-READ-SCOPES.md",
         "Documentation/Specification/S00-S02/specification/S02-API-OWNERSHIP.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -781,10 +783,12 @@
         "Documentation/Specification/S00-S02/specification/S01-API-CATALOG.md",
         "Documentation/Specification/S00-S02/specification/S01-READ-SCOPES.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -801,10 +805,12 @@
       "contractDocuments": [
         "Documentation/Specification/S00-S02/specification/S01-API-CATALOG.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -821,10 +827,12 @@
       "contractDocuments": [
         "Documentation/Specification/S00-S02/specification/S01-API-CATALOG.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -1077,10 +1085,12 @@
         "Documentation/Specification/S06-S08/specification/S08-ACTIVATION.md",
         "Documentation/Specification/S06-S08/specification/S08-READERS-RECOVERY-AND-APIS.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -1097,10 +1107,12 @@
       "contractDocuments": [
         "Documentation/Specification/S09/specification/S09-API-AND-BACKEND-PORTS.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -2748,10 +2760,12 @@
         "Documentation/Specification/S06-S08/specification/S08-ENCODING-AND-IDENTITY.md",
         "Documentation/Specification/S06-S08/specification/S08-READERS-RECOVERY-AND-APIS.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -2768,10 +2782,12 @@
       "contractDocuments": [
         "Documentation/Specification/S06-S08/specification/S08-READERS-RECOVERY-AND-APIS.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -2813,10 +2829,12 @@
         "Documentation/Specification/S09/specification/S09-API-AND-BACKEND-PORTS.md",
         "Documentation/Specification/S09/specification/S09-BACKENDS-AND-OPEN.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -2833,10 +2851,12 @@
       "contractDocuments": [
         "Documentation/Specification/S09/specification/S09-API-AND-BACKEND-PORTS.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -2853,10 +2873,12 @@
       "contractDocuments": [
         "Documentation/Specification/S09/specification/S09-API-AND-BACKEND-PORTS.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -2873,10 +2895,12 @@
       "contractDocuments": [
         "Documentation/Specification/S09/specification/S09-API-AND-BACKEND-PORTS.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -2893,10 +2917,12 @@
       "contractDocuments": [
         "Documentation/Specification/S09/specification/S09-API-AND-BACKEND-PORTS.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -2913,10 +2939,12 @@
       "contractDocuments": [
         "Documentation/Specification/S09/specification/S09-API-AND-BACKEND-PORTS.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -2933,10 +2961,12 @@
       "contractDocuments": [
         "Documentation/Specification/S09/specification/S09-API-AND-BACKEND-PORTS.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -2953,10 +2983,12 @@
       "contractDocuments": [
         "Documentation/Specification/S09/specification/S09-API-AND-BACKEND-PORTS.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -2973,10 +3005,12 @@
       "contractDocuments": [
         "Documentation/Specification/S09/specification/S09-API-AND-BACKEND-PORTS.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -2993,10 +3027,12 @@
       "contractDocuments": [
         "Documentation/Specification/S09/specification/S09-API-AND-BACKEND-PORTS.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -3013,10 +3049,12 @@
       "contractDocuments": [
         "Documentation/Specification/S09/specification/S09-API-AND-BACKEND-PORTS.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -3033,10 +3071,12 @@
       "contractDocuments": [
         "Documentation/Specification/S09/specification/S09-API-AND-BACKEND-PORTS.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -3053,10 +3093,12 @@
       "contractDocuments": [
         "Documentation/Specification/S09/specification/S09-API-AND-BACKEND-PORTS.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -4038,10 +4080,12 @@
         "Documentation/Specification/S12/specification/S12-APIS-AND-PACKAGES.md",
         "Documentation/Specification/S12/specification/S12-NATIVE-AND-EXPOSURE.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -4059,10 +4103,12 @@
       "contractDocuments": [
         "Documentation/Specification/S12/specification/S12-APIS-AND-PACKAGES.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -4080,10 +4126,12 @@
       "contractDocuments": [
         "Documentation/Specification/S12/specification/S12-APIS-AND-PACKAGES.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -4102,10 +4150,12 @@
         "Documentation/Specification/S12/specification/S12-APIS-AND-PACKAGES.md",
         "Documentation/Specification/S12/specification/S12-NATIVE-AND-EXPOSURE.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -4124,10 +4174,12 @@
         "Documentation/Specification/S12/specification/S12-APIS-AND-PACKAGES.md",
         "Documentation/Specification/S12/specification/S12-RESOURCES-AND-HOSTS.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -4476,10 +4528,12 @@
         "Documentation/Specification/S13/specification/S13-APIS-AND-PACKAGES.md",
         "Documentation/Specification/S13/specification/S13-JSON-EXPORT.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -4496,10 +4550,12 @@
       "contractDocuments": [
         "Documentation/Specification/S13/specification/S13-APIS-AND-PACKAGES.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -4516,10 +4572,12 @@
       "contractDocuments": [
         "Documentation/Specification/S13/specification/S13-APIS-AND-PACKAGES.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -4537,10 +4595,12 @@
         "Documentation/Specification/S13/specification/S13-APIS-AND-PACKAGES.md",
         "Documentation/Specification/S13/specification/S13-JSON-EXPORT.md"
       ],
-      "implementationState": "notImplementedInCC03ValueCodecSlice",
+      "implementationState": "notImplementedInCC04PrivatePhysicalSlice",
       "evidence": [
         "CC03-NOTES.md",
-        "storage-codec-status-v1.json"
+        "storage-codec-status-v1.json",
+        "CC04-NOTES.md",
+        "byte-tree-status-v1.json"
       ],
       "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
@@ -4583,9 +4643,11 @@
       "implementationState": "localImplementationPresentOwnerQualificationDeferred",
       "evidence": [
         "CC01-NOTES.md",
-        "core-api-status-v1.json"
+        "core-api-status-v1.json",
+        "CC04-NOTES.md",
+        "../Contracts/error-profile-supersession-v1.json"
       ],
-      "signatureState": "95 Core declarations present; final staged check required",
+      "signatureState": "CC04-D01 adds fourteen enum cases; newly constructed diagnostics explicitly use v2; owner unchanged",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -4670,9 +4732,11 @@
       "implementationState": "localImplementationPresentOwnerQualificationDeferred",
       "evidence": [
         "CC01-NOTES.md",
-        "core-api-status-v1.json"
+        "core-api-status-v1.json",
+        "CC04-NOTES.md",
+        "../Contracts/error-profile-supersession-v1.json"
       ],
-      "signatureState": "95 Core declarations present; final staged check required",
+      "signatureState": "CC04-D01 adds fourteen enum cases; newly constructed diagnostics explicitly use v2; owner unchanged",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {

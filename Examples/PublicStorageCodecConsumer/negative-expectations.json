@@ -28,5 +28,50 @@
     "member": "_ContentUnreportedCall",
     "reason": "has no member named",
     "module": "ContentCollectionsCore"
+  },
+  "_SCCKID": {
+    "member": "_SCCKID",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCKOwner": {
+    "member": "_SCCKOwner",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCKLimits": {
+    "member": "_SCCKLimits",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCKBuilder": {
+    "member": "_SCCKBuilder",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCKLayout": {
+    "member": "_SCCKLayout",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCKAnchor": {
+    "member": "_SCCKAnchor",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCKVerifier": {
+    "member": "_SCCKVerifier",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCKPrepared": {
+    "member": "_SCCKPrepared",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCKObject": {
+    "member": "_SCCKObject",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
   }
 }

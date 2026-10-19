@@ -6941,9 +6941,23 @@
         "T05",
         "T06"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null
+      "state": "inProgress",
+      "checks": [
+        "cc04-storage-private"
+      ],
+      "blocker": null,
+      "assertions": [
+        "CC04_002_sixHistoricalFramesAndAllHostileLiteralPrefixes",
+        "CC04_003_nineStreamedVectorsAllSplitsProofsAndFullHash",
+        "CC04_004_shapeOnlyU64ArithmeticNoAllocation",
+        "CC04_005_fifteenHostileProofScenariosAndUnvisitedScope",
+        "CC04_006_streamStateReentryErrorsEmptyAndRequests",
+        "CC04_007_allActualCancellationBoundariesDeadlineAndNoLockCallback",
+        "CC04_008_exactZeroCumulativeCapsAndRetainedOwnerBundles",
+        "CC04_009_privateFiniteProfileLimitsAndActualResultDeadline",
+        "CC04_010_actualTaskCancellationAtReturnedFetch"
+      ],
+      "scope": "Private SCCK frames/physical completion/range-full proofs only; semantic seal/native storage/services/other lanes remain unqualified"
     },
     {
       "key": "S09:requirement:S09-R009",
@@ -6956,9 +6970,23 @@
         "T05",
         "T06"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null
+      "state": "inProgress",
+      "checks": [
+        "cc04-storage-private"
+      ],
+      "blocker": null,
+      "assertions": [
+        "CC04_002_sixHistoricalFramesAndAllHostileLiteralPrefixes",
+        "CC04_003_nineStreamedVectorsAllSplitsProofsAndFullHash",
+        "CC04_004_shapeOnlyU64ArithmeticNoAllocation",
+        "CC04_005_fifteenHostileProofScenariosAndUnvisitedScope",
+        "CC04_006_streamStateReentryErrorsEmptyAndRequests",
+        "CC04_007_allActualCancellationBoundariesDeadlineAndNoLockCallback",
+        "CC04_008_exactZeroCumulativeCapsAndRetainedOwnerBundles",
+        "CC04_009_privateFiniteProfileLimitsAndActualResultDeadline",
+        "CC04_010_actualTaskCancellationAtReturnedFetch"
+      ],
+      "scope": "Private SCCK frames/physical completion/range-full proofs only; semantic seal/native storage/services/other lanes remain unqualified"
     },
     {
       "key": "S09:requirement:S09-R010",
@@ -7541,9 +7569,23 @@
         "T05",
         "T06"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null
+      "state": "inProgress",
+      "checks": [
+        "cc04-storage-private"
+      ],
+      "blocker": null,
+      "assertions": [
+        "CC04_002_sixHistoricalFramesAndAllHostileLiteralPrefixes",
+        "CC04_003_nineStreamedVectorsAllSplitsProofsAndFullHash",
+        "CC04_004_shapeOnlyU64ArithmeticNoAllocation",
+        "CC04_005_fifteenHostileProofScenariosAndUnvisitedScope",
+        "CC04_006_streamStateReentryErrorsEmptyAndRequests",
+        "CC04_007_allActualCancellationBoundariesDeadlineAndNoLockCallback",
+        "CC04_008_exactZeroCumulativeCapsAndRetainedOwnerBundles",
+        "CC04_009_privateFiniteProfileLimitsAndActualResultDeadline",
+        "CC04_010_actualTaskCancellationAtReturnedFetch"
+      ],
+      "scope": "Private SCCK frames/physical completion/range-full proofs only; semantic seal/native storage/services/other lanes remain unqualified"
     },
     {
       "key": "S09:scenario:Q-S09-009",
@@ -7556,9 +7598,23 @@
         "T05",
         "T06"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null
+      "state": "inProgress",
+      "checks": [
+        "cc04-storage-private"
+      ],
+      "blocker": null,
+      "assertions": [
+        "CC04_002_sixHistoricalFramesAndAllHostileLiteralPrefixes",
+        "CC04_003_nineStreamedVectorsAllSplitsProofsAndFullHash",
+        "CC04_004_shapeOnlyU64ArithmeticNoAllocation",
+        "CC04_005_fifteenHostileProofScenariosAndUnvisitedScope",
+        "CC04_006_streamStateReentryErrorsEmptyAndRequests",
+        "CC04_007_allActualCancellationBoundariesDeadlineAndNoLockCallback",
+        "CC04_008_exactZeroCumulativeCapsAndRetainedOwnerBundles",
+        "CC04_009_privateFiniteProfileLimitsAndActualResultDeadline",
+        "CC04_010_actualTaskCancellationAtReturnedFetch"
+      ],
+      "scope": "Private SCCK frames/physical completion/range-full proofs only; semantic seal/native storage/services/other lanes remain unqualified"
     },
     {
       "key": "S09:scenario:Q-S09-010",

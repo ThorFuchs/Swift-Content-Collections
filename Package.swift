@@ -61,7 +61,7 @@ let package = Package(
         .target(name: "CContentMedia", dependencies: [], exclude: ["IMPLEMENTATION.md"], publicHeadersPath: "include"),
         .testTarget(name: "ContentCoreTests", dependencies: ["ContentCollectionsCore", .product(name: "JSON", package: "Swift-JSON")], exclude: ["README.md"]),
         .testTarget(name: "ContentBudgetContractTests", dependencies: ["ContentCollectionsCore", .product(name: "JSON", package: "Swift-JSON")], exclude: ["README.md"]),
-        .testTarget(name: "ContentArtifactCodecTests", dependencies: ["ContentCollectionsStorage", "ContentCollectionsCore", .product(name: "JSON", package: "Swift-JSON")], exclude: ["README.md", "Fixtures"]),
+        .testTarget(name: "ContentArtifactCodecTests", dependencies: ["ContentCollectionsStorage", "ContentCollectionsCore", .product(name: "JSON", package: "Swift-JSON"), .product(name: "JSONSchema", package: "Swift-JSON")], exclude: ["README.md", "Fixtures"]),
         .testTarget(name: "ContentStorageTests", dependencies: ["ContentCollectionsStorage"], exclude: ["README.md"]),
         .testTarget(name: "ContentSQLiteStoreTests", dependencies: ["ContentCollectionsSQLiteStore"], exclude: ["README.md"]),
         .testTarget(name: "ContentSchemaTests", dependencies: ["ContentCollectionsSchema"], exclude: ["README.md"]),

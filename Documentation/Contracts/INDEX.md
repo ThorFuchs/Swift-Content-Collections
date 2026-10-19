@@ -17,3 +17,5 @@ All paths below are relative to Documentation/Specification. Read the entire ass
 | Build/fixtures/lanes/faults/benchmarks | S15/specification and contracts | T00/T03/T20/T21 |
 
 S15/contracts is the latest machine-contract set for dependencies, build/media profiles, lanes, faults, benchmark workloads/recipes, checks and evidence bounds. Earlier canonical encodings and protocols remain in their owner chapters; S15 does not replace them. Current contract navigation and task assignment are not a generated substitute for the full normative text.
+
+CC04-D01 explicitly supersedes the active error/diagnostic profiles with [error-catalogue-v2.json](../Contracts/error-catalogue-v2.json), [diagnostic-v2.schema.json](../Contracts/diagnostic-v2.schema.json) and [the exact supersession](../Contracts/error-profile-supersession-v1.json). All 95 inherited mappings remain unchanged; fourteen S09 constants are added. Newly constructed diagnostics use v2. Immutable v1 packets remain historical contracts. Declaration of an error does not qualify its owning service.

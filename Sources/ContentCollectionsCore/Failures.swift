@@ -1,4 +1,4 @@
-// Builtin vocabulary from the immutable S14 catalogue. No arbitrary error text is retained.
+// Active CC04-D01 v2 vocabulary; immutable S14 v1 is preserved. No arbitrary error text is retained.
 import JSON
 
 public enum ContentFailureCategory: String, Sendable, CaseIterable {
@@ -134,8 +134,27 @@ public enum ContentFailureCode: String, Sendable, CaseIterable {
     case nativeServiceBusy
     case cleanupFailed
     case outputSynchronizationFailed
+    case storeProfileUnsupported
+    case storeIdentityMismatch
+    case storeInitializationIncomplete
+    case unknownGenerationScope
+    case storeLockMissing
+    case storeActivityBusy
+    case maintenanceBusy
+    case maintenanceRequired
+    case storeCapacityExceeded
+    case continuationInvalid
+    case physicalObjectInvalid
+    case physicalIndexMismatch
+    case preparationClosed
+    case requestJournalFull
     public var defaultCategory: ContentFailureCategory {
         switch self {
+        case .preparationClosed: return .internalFailure
+        case .storeProfileUnsupported, .unknownGenerationScope: return .configuration
+        case .storeIdentityMismatch, .storeInitializationIncomplete, .storeLockMissing, .continuationInvalid, .physicalObjectInvalid, .physicalIndexMismatch: return .integrity
+        case .storeCapacityExceeded, .requestJournalFull: return .resource
+        case .storeActivityBusy, .maintenanceBusy, .maintenanceRequired: return .io
         case .invalidCLIUsage: return .usage
         case .incompatibleAdapterProfile, .unsupportedSourceKind, .unsupportedRepresentationProfile, .invalidActivationRequest, .authorityTransitionInvalid, .invalidExposurePlan, .unsupportedLiquidProjection, .invalidTemplateBundle, .unsupportedOutputPlacement, .invalidAuthoredPlan, .unsupportedPlanVersion, .unknownPlanField, .duplicatePlanName, .unresolvedPlanReference, .planReferenceKindMismatch, .planDependencyCycle, .planNotSerializable, .invalidProfileConfiguration, .invalidOperationalPolicy, .unsupportedRequiredProfile, .unknownRequiredCode: return .configuration
         case .unsupportedLiquidSystemContract, .dependencyUnavailable: return .dependency
@@ -261,7 +280,7 @@ public struct ContentOperationDisposition: Sendable, Equatable {
 
 /// Fixed, closed observations. A copied diagnostic grants no authority.
 public struct ContentDiagnostic: Sendable {
-    public let format = "swift-content-cli-diagnostic-v1"
+    public let format = "swift-content-cli-diagnostic-v2"
     public let operation: String
     public let failure: ContentFailure
     public let disposition: ContentOperationDisposition

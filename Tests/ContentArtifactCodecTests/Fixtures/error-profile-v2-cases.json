@@ -1,0 +1,2615 @@
+{
+  "profile": "scc-cc04-error-profile-fixtures-v1",
+  "scope": "Expected values only; actual Core construction and selected public JSONSchema validation are assigned to Codex",
+  "positive": [
+    {
+      "id": "E-wrongValueKind",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "wrongValueKind",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.wrongValueKind",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-wrongRootMode",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "wrongRootMode",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.wrongRootMode",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-stableIdentityUnavailable",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "stableIdentityUnavailable",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.stableIdentityUnavailable",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-unknownRepresentation",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "unknownRepresentation",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.unknownRepresentation",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-representationUnavailable",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "representationUnavailable",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.representationUnavailable",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-generationMismatch",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "generationMismatch",
+        "category": "integrity",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.generationMismatch",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-artifactIntegrityFailure",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "artifactIntegrityFailure",
+        "category": "integrity",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.artifactIntegrityFailure",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-readScopeClosed",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "readScopeClosed",
+        "category": "io",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.readScopeClosed",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-noActiveGeneration",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "noActiveGeneration",
+        "category": "io",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.noActiveGeneration",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-readLimitExceeded",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "readLimitExceeded",
+        "category": "resource",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.readLimitExceeded",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 6,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-cancelled",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "cancelled",
+        "category": "cancellation",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.cancelled",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 10,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-sourceNotExhausted",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "sourceNotExhausted",
+        "category": "internalFailure",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.sourceNotExhausted",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-concurrentSourceOperation",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "concurrentSourceOperation",
+        "category": "internalFailure",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.concurrentSourceOperation",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-sourceSessionFinished",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "sourceSessionFinished",
+        "category": "internalFailure",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.sourceSessionFinished",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-sourceSessionAborted",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "sourceSessionAborted",
+        "category": "internalFailure",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.sourceSessionAborted",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-invalidSourceReport",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "invalidSourceReport",
+        "category": "internalFailure",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.invalidSourceReport",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-stalledAdapter",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "stalledAdapter",
+        "category": "internalFailure",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.stalledAdapter",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-incompatibleAdapterProfile",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "incompatibleAdapterProfile",
+        "category": "configuration",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.incompatibleAdapterProfile",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-unsupportedSourceKind",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "unsupportedSourceKind",
+        "category": "configuration",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.unsupportedSourceKind",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-incompleteSourceInput",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "incompleteSourceInput",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.incompleteSourceInput",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-extractionIncomplete",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "extractionIncomplete",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.extractionIncomplete",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-sourceConsistencyUnsatisfied",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "sourceConsistencyUnsatisfied",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.sourceConsistencyUnsatisfied",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-sourceCoverageUnsatisfied",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "sourceCoverageUnsatisfied",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.sourceCoverageUnsatisfied",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-sourcePermissionDenied",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "sourcePermissionDenied",
+        "category": "authorization",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.sourcePermissionDenied",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 4,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-sourceLimitExceeded",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "sourceLimitExceeded",
+        "category": "resource",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.sourceLimitExceeded",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 6,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-unsupportedRepresentationProfile",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "unsupportedRepresentationProfile",
+        "category": "configuration",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.unsupportedRepresentationProfile",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-candidateClosed",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "candidateClosed",
+        "category": "internalFailure",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.candidateClosed",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-concurrentCandidateOperation",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "concurrentCandidateOperation",
+        "category": "internalFailure",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.concurrentCandidateOperation",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-evidenceMismatch",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "evidenceMismatch",
+        "category": "integrity",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.evidenceMismatch",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-artifactEncodingInvalid",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "artifactEncodingInvalid",
+        "category": "integrity",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.artifactEncodingInvalid",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-artifactClosureIncomplete",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "artifactClosureIncomplete",
+        "category": "integrity",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.artifactClosureIncomplete",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-artifactDependencyCycle",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "artifactDependencyCycle",
+        "category": "integrity",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.artifactDependencyCycle",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-incompleteGeneration",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "incompleteGeneration",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.incompleteGeneration",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-sealUnavailable",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "sealUnavailable",
+        "category": "capability",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.sealUnavailable",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 4,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-unsupportedDurabilityProfile",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "unsupportedDurabilityProfile",
+        "category": "capability",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.unsupportedDurabilityProfile",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 4,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-activationConflict",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "activationConflict",
+        "category": "conflict",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.activationConflict",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 9,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-generationAlreadyActivated",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "generationAlreadyActivated",
+        "category": "conflict",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.generationAlreadyActivated",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 9,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-invalidActivationRequest",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "invalidActivationRequest",
+        "category": "configuration",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.invalidActivationRequest",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-authorityTransitionInvalid",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "authorityTransitionInvalid",
+        "category": "configuration",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.authorityTransitionInvalid",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-activationEpochExhausted",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "activationEpochExhausted",
+        "category": "resource",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.activationEpochExhausted",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 6,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-activationOutcomeUnknown",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "activationOutcomeUnknown",
+        "category": "io",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "unknown",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.activationOutcomeUnknown",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 8,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-generationUnavailable",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "generationUnavailable",
+        "category": "io",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.generationUnavailable",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-invalidExposurePlan",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "invalidExposurePlan",
+        "category": "configuration",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.invalidExposurePlan",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-unsupportedLiquidProjection",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "unsupportedLiquidProjection",
+        "category": "configuration",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.unsupportedLiquidProjection",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-invalidTemplateBundle",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "invalidTemplateBundle",
+        "category": "configuration",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.invalidTemplateBundle",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-unsupportedOutputPlacement",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "unsupportedOutputPlacement",
+        "category": "configuration",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.unsupportedOutputPlacement",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-exposureSelectionMissing",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "exposureSelectionMissing",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.exposureSelectionMissing",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-numericProjectionUnavailable",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "numericProjectionUnavailable",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.numericProjectionUnavailable",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-publicationCollision",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "publicationCollision",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.publicationCollision",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-unsupportedPublicationMedia",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "unsupportedPublicationMedia",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.unsupportedPublicationMedia",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-publicationUnavailable",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "publicationUnavailable",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.publicationUnavailable",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-exposureLimitExceeded",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "exposureLimitExceeded",
+        "category": "resource",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.exposureLimitExceeded",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 6,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-exposureIncompleteMembership",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "exposureIncompleteMembership",
+        "category": "integrity",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.exposureIncompleteMembership",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-unsupportedLiquidSystemContract",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "unsupportedLiquidSystemContract",
+        "category": "dependency",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.unsupportedLiquidSystemContract",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-untrustedTemplateBundle",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "untrustedTemplateBundle",
+        "category": "authorization",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.untrustedTemplateBundle",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 4,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-invalidAuthoredPlan",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "invalidAuthoredPlan",
+        "category": "configuration",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.invalidAuthoredPlan",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-unsupportedPlanVersion",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "unsupportedPlanVersion",
+        "category": "configuration",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.unsupportedPlanVersion",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-unknownPlanField",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "unknownPlanField",
+        "category": "configuration",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.unknownPlanField",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-duplicatePlanName",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "duplicatePlanName",
+        "category": "configuration",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.duplicatePlanName",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-unresolvedPlanReference",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "unresolvedPlanReference",
+        "category": "configuration",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.unresolvedPlanReference",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-planReferenceKindMismatch",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "planReferenceKindMismatch",
+        "category": "configuration",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.planReferenceKindMismatch",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-planDependencyCycle",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "planDependencyCycle",
+        "category": "configuration",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.planDependencyCycle",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-planNotSerializable",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "planNotSerializable",
+        "category": "configuration",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.planNotSerializable",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-invalidProfileConfiguration",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "invalidProfileConfiguration",
+        "category": "configuration",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.invalidProfileConfiguration",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-dependencyUnavailable",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "dependencyUnavailable",
+        "category": "dependency",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.dependencyUnavailable",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-invalidCLIUsage",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "invalidCLIUsage",
+        "category": "usage",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.invalidCLIUsage",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 2,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-unsupportedNativeBinding",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "unsupportedNativeBinding",
+        "category": "capability",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.unsupportedNativeBinding",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 4,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-outputCapabilityUnavailable",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "outputCapabilityUnavailable",
+        "category": "capability",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.outputCapabilityUnavailable",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 4,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-exportSelectionMissing",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "exportSelectionMissing",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.exportSelectionMissing",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-exportIncompletePopulation",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "exportIncompletePopulation",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.exportIncompletePopulation",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-exportTypeMismatch",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "exportTypeMismatch",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.exportTypeMismatch",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-tabularSentinelCollision",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "tabularSentinelCollision",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.tabularSentinelCollision",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-tabularFormulaRejected",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "tabularFormulaRejected",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.tabularFormulaRejected",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-tabularControlRejected",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "tabularControlRejected",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.tabularControlRejected",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-outputAlreadyExists",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "outputAlreadyExists",
+        "category": "io",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.outputAlreadyExists",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-outputDeliveryFailed",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "outputDeliveryFailed",
+        "category": "io",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.outputDeliveryFailed",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-invalidOperationalPolicy",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "invalidOperationalPolicy",
+        "category": "configuration",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.invalidOperationalPolicy",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-unsupportedRequiredProfile",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "unsupportedRequiredProfile",
+        "category": "configuration",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.unsupportedRequiredProfile",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-unknownRequiredCode",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "unknownRequiredCode",
+        "category": "configuration",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.unknownRequiredCode",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-authorityRevoked",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "authorityRevoked",
+        "category": "authorization",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.authorityRevoked",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 4,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-unsupportedRequiredCapability",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "unsupportedRequiredCapability",
+        "category": "capability",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.unsupportedRequiredCapability",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 4,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-sourceDataRejected",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "sourceDataRejected",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.sourceDataRejected",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-schemaValidationRejected",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "schemaValidationRejected",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.schemaValidationRejected",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-representationDataRejected",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "representationDataRejected",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.representationDataRejected",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-representationQualificationRejected",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "representationQualificationRejected",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.representationQualificationRejected",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 5,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-limitExceeded",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "limitExceeded",
+        "category": "resource",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.limitExceeded",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 6,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-counterOverflow",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "counterOverflow",
+        "category": "resource",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.counterOverflow",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 6,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-deadlineExceeded",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "deadlineExceeded",
+        "category": "resource",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.deadlineExceeded",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 6,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-storeQuotaExceeded",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "storeQuotaExceeded",
+        "category": "resource",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.storeQuotaExceeded",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 6,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-accountingFailure",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "accountingFailure",
+        "category": "internalFailure",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.accountingFailure",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-upstreamFailure",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "upstreamFailure",
+        "category": "internalFailure",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.upstreamFailure",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-storeBusy",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "storeBusy",
+        "category": "io",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.storeBusy",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-nativeServiceBusy",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "nativeServiceBusy",
+        "category": "io",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.nativeServiceBusy",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-cleanupFailed",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "cleanupFailed",
+        "category": "io",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.cleanupFailed",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-outputSynchronizationFailed",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "outputSynchronizationFailed",
+        "category": "io",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.outputSynchronizationFailed",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-storeProfileUnsupported",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "storeProfileUnsupported",
+        "category": "configuration",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.storeProfileUnsupported",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-storeIdentityMismatch",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "storeIdentityMismatch",
+        "category": "integrity",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.storeIdentityMismatch",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-storeInitializationIncomplete",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "storeInitializationIncomplete",
+        "category": "integrity",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.storeInitializationIncomplete",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-unknownGenerationScope",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "unknownGenerationScope",
+        "category": "configuration",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.unknownGenerationScope",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 3,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-storeLockMissing",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "storeLockMissing",
+        "category": "integrity",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.storeLockMissing",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-storeActivityBusy",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "storeActivityBusy",
+        "category": "io",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.storeActivityBusy",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-maintenanceBusy",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "maintenanceBusy",
+        "category": "io",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.maintenanceBusy",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-maintenanceRequired",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "maintenanceRequired",
+        "category": "io",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.maintenanceRequired",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-storeCapacityExceeded",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "storeCapacityExceeded",
+        "category": "resource",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.storeCapacityExceeded",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 6,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-continuationInvalid",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "continuationInvalid",
+        "category": "integrity",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.continuationInvalid",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-physicalObjectInvalid",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "physicalObjectInvalid",
+        "category": "integrity",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.physicalObjectInvalid",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-physicalIndexMismatch",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "physicalIndexMismatch",
+        "category": "integrity",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.physicalIndexMismatch",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-preparationClosed",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "preparationClosed",
+        "category": "internalFailure",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.preparationClosed",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 7,
+      "schema": "diagnostic-v2.schema.json"
+    },
+    {
+      "id": "E-requestJournalFull",
+      "expectedDiagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "requestJournalFull",
+        "category": "resource",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.requestJournalFull",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "expectedExit": 6,
+      "schema": "diagnostic-v2.schema.json"
+    }
+  ],
+  "historicalV1Positive": {
+    "format": "swift-content-cli-diagnostic-v1",
+    "phase": "verification",
+    "code": "wrongValueKind",
+    "category": "data",
+    "operation": "00000000000000000000000000000000",
+    "disposition": {
+      "candidate": "notApplicable",
+      "activation": "notApplicable",
+      "output": "notApplicable",
+      "cleanup": "notRequired"
+    },
+    "messageReference": "scc.error.wrongValueKind",
+    "sequence": 1,
+    "resource": null,
+    "secondaryCount": 0
+  },
+  "negative": [
+    {
+      "id": "E-N01-v1-new-code",
+      "diagnostic": {
+        "format": "swift-content-cli-diagnostic-v1",
+        "phase": "verification",
+        "code": "physicalObjectInvalid",
+        "category": "integrity",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.physicalObjectInvalid",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "schema": "historical-v1",
+      "expectedValid": false,
+      "reason": "New S09 code/message absent from exact v1 enums"
+    },
+    {
+      "id": "E-N02-v1-new-format-old-code",
+      "diagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "wrongValueKind",
+        "category": "data",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.wrongValueKind",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "schema": "historical-v1",
+      "expectedValid": false,
+      "reason": "v2 format cannot be labelled/accepted as v1"
+    },
+    {
+      "id": "E-N03-wrong-message",
+      "diagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "physicalObjectInvalid",
+        "category": "integrity",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.artifactIntegrityFailure",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "schema": "active-v2",
+      "expectedValid": false,
+      "reason": "New code requires exact matching safe message"
+    },
+    {
+      "id": "E-N04-wrong-category",
+      "diagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "physicalObjectInvalid",
+        "category": "resource",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.physicalObjectInvalid",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "schema": "active-v2",
+      "expectedValid": false,
+      "reason": "New physical code is integrity, not resource"
+    },
+    {
+      "id": "E-N05-unknown-code",
+      "diagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "unregisteredNativeText",
+        "category": "integrity",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.physicalObjectInvalid",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "schema": "active-v2",
+      "expectedValid": false,
+      "reason": "No arbitrary runtime code string"
+    },
+    {
+      "id": "E-N06-extra-root-field",
+      "diagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "physicalObjectInvalid",
+        "category": "integrity",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.physicalObjectInvalid",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0,
+        "rawPayload": "test-sentinel"
+      },
+      "schema": "active-v2",
+      "expectedValid": false,
+      "reason": "Root field set remains closed"
+    },
+    {
+      "id": "E-N07-extra-nested-field",
+      "diagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "physicalObjectInvalid",
+        "category": "integrity",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired",
+          "nativeMessage": "test-sentinel"
+        },
+        "messageReference": "scc.error.physicalObjectInvalid",
+        "sequence": 1,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "schema": "active-v2",
+      "expectedValid": false,
+      "reason": "Nested field set remains closed"
+    },
+    {
+      "id": "E-N08-invalid-sequence",
+      "diagnostic": {
+        "format": "swift-content-cli-diagnostic-v2",
+        "phase": "verification",
+        "code": "physicalObjectInvalid",
+        "category": "integrity",
+        "operation": "00000000000000000000000000000000",
+        "disposition": {
+          "candidate": "notApplicable",
+          "activation": "notApplicable",
+          "output": "notApplicable",
+          "cleanup": "notRequired"
+        },
+        "messageReference": "scc.error.physicalObjectInvalid",
+        "sequence": 0,
+        "resource": null,
+        "secondaryCount": 0
+      },
+      "schema": "active-v2",
+      "expectedValid": false,
+      "reason": "Existing sequence lower bound preserved"
+    }
+  ],
+  "precedenceControls": [
+    "unknown durable disposition wins exit8 even with earlier primary",
+    "known output failure preserves primary but exit7",
+    "SIGINT130/SIGTERM143 remain distinct",
+    "same idempotent request proven success is separate from incompatible transition conflict"
+  ]
+}

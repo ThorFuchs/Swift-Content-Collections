@@ -1,0 +1,147 @@
+{
+  "profile": "scc-cc04-error-supersession-v1",
+  "decision": "CC04-D01",
+  "state": "specifiedImplementationAndRuntimePending",
+  "fromCatalogue": "scc-error-catalogue-v1",
+  "toCatalogue": "scc-error-catalogue-v2",
+  "fromDiagnosticFormat": "swift-content-cli-diagnostic-v1",
+  "toDiagnosticFormat": "swift-content-cli-diagnostic-v2",
+  "baseCatalogueSHA256": "ccf96c7c07d04ad12d3c96abd47bd39761be6c2244b466a41ca6b012a493825b",
+  "baseSchemaSHA256": "cb0ee267ef47022fdda82a5ffac4ec1e2ece2abd82d7abfaffe39f666a0b06e5",
+  "preservedBuiltinCount": 95,
+  "addedCount": 14,
+  "resultCount": 109,
+  "additions": [
+    {
+      "code": "storeProfileUnsupported",
+      "origin": "S09",
+      "defaultCategory": "configuration",
+      "defaultExit": 3,
+      "messageReference": "scc.error.storeProfileUnsupported",
+      "optionalRepresentationDataEligible": false
+    },
+    {
+      "code": "storeIdentityMismatch",
+      "origin": "S09",
+      "defaultCategory": "integrity",
+      "defaultExit": 7,
+      "messageReference": "scc.error.storeIdentityMismatch",
+      "optionalRepresentationDataEligible": false
+    },
+    {
+      "code": "storeInitializationIncomplete",
+      "origin": "S09",
+      "defaultCategory": "integrity",
+      "defaultExit": 7,
+      "messageReference": "scc.error.storeInitializationIncomplete",
+      "optionalRepresentationDataEligible": false
+    },
+    {
+      "code": "unknownGenerationScope",
+      "origin": "S09",
+      "defaultCategory": "configuration",
+      "defaultExit": 3,
+      "messageReference": "scc.error.unknownGenerationScope",
+      "optionalRepresentationDataEligible": false
+    },
+    {
+      "code": "storeLockMissing",
+      "origin": "S09",
+      "defaultCategory": "integrity",
+      "defaultExit": 7,
+      "messageReference": "scc.error.storeLockMissing",
+      "optionalRepresentationDataEligible": false
+    },
+    {
+      "code": "storeActivityBusy",
+      "origin": "S09",
+      "defaultCategory": "io",
+      "defaultExit": 7,
+      "messageReference": "scc.error.storeActivityBusy",
+      "optionalRepresentationDataEligible": false
+    },
+    {
+      "code": "maintenanceBusy",
+      "origin": "S09",
+      "defaultCategory": "io",
+      "defaultExit": 7,
+      "messageReference": "scc.error.maintenanceBusy",
+      "optionalRepresentationDataEligible": false
+    },
+    {
+      "code": "maintenanceRequired",
+      "origin": "S09",
+      "defaultCategory": "io",
+      "defaultExit": 7,
+      "messageReference": "scc.error.maintenanceRequired",
+      "optionalRepresentationDataEligible": false
+    },
+    {
+      "code": "storeCapacityExceeded",
+      "origin": "S09",
+      "defaultCategory": "resource",
+      "defaultExit": 6,
+      "messageReference": "scc.error.storeCapacityExceeded",
+      "optionalRepresentationDataEligible": false
+    },
+    {
+      "code": "continuationInvalid",
+      "origin": "S09",
+      "defaultCategory": "integrity",
+      "defaultExit": 7,
+      "messageReference": "scc.error.continuationInvalid",
+      "optionalRepresentationDataEligible": false
+    },
+    {
+      "code": "physicalObjectInvalid",
+      "origin": "S09",
+      "defaultCategory": "integrity",
+      "defaultExit": 7,
+      "messageReference": "scc.error.physicalObjectInvalid",
+      "optionalRepresentationDataEligible": false
+    },
+    {
+      "code": "physicalIndexMismatch",
+      "origin": "S09",
+      "defaultCategory": "integrity",
+      "defaultExit": 7,
+      "messageReference": "scc.error.physicalIndexMismatch",
+      "optionalRepresentationDataEligible": false
+    },
+    {
+      "code": "preparationClosed",
+      "origin": "S09",
+      "defaultCategory": "internalFailure",
+      "defaultExit": 7,
+      "messageReference": "scc.error.preparationClosed",
+      "optionalRepresentationDataEligible": false
+    },
+    {
+      "code": "requestJournalFull",
+      "origin": "S09",
+      "defaultCategory": "resource",
+      "defaultExit": 6,
+      "messageReference": "scc.error.requestJournalFull",
+      "optionalRepresentationDataEligible": false
+    }
+  ],
+  "unchanged": [
+    "All95 inherited catalogue rows including category/exit/message/optional eligibility",
+    "All inherited context overrides/categories/phases/disposition precedence",
+    "All wire fields/resource domains/privacy/numeric bounds except explicit version/code/message enumerations",
+    "All persistent value/hash/storage formats and required semantic profiles"
+  ],
+  "activeImplementationPaths": [
+    "Documentation/Contracts/error-catalogue-v2.json",
+    "Documentation/Contracts/diagnostic-v2.schema.json",
+    "Documentation/Contracts/error-profile-supersession-v1.json"
+  ],
+  "implementationActions": [
+    "Add fourteen named enum constants to existing Core ContentFailureCode; no new public type",
+    "Set current ContentDiagnostic.format to swift-content-cli-diagnostic-v2 for all newly issued diagnostics",
+    "Publish active contract/index/supersession references without editing immutable S14",
+    "Qualify every old/new code mapping and closed-schema sample through actual Core values",
+    "Keep actual CLI writer/store/continuation behavior unimplemented until respective owner tranche"
+  ],
+  "historicalV1": "Retain exact catalogue/schema/fixtures as historical profiles. No silent extension or automatic translation of a v1 envelope; no new legacy projection API is assigned."
+}

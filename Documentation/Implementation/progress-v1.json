@@ -111,9 +111,11 @@
         "cc01-private",
         "cc02-private",
         "cc03-core-private",
-        "cc03-storage-private"
+        "cc03-storage-private",
+        "cc04-storage-private"
       ],
-      "reason": "CC01 implements all 95 Core declarations and common operational primitives; production owning gateways/integration and final exact-source qualification remain separate. See CC01-NOTES.md and return evidence."
+      "reason": "Existing operational Core plus CC04-D01 explicit109-code/v2 profile; broader service integration remains",
+      "scope": "CC04 Core v2 catalogue/private SCCK physical primitives and actual Crypto/ledger ownership only; broader owning services/semantic issuers/platforms remain"
     },
     {
       "id": "T03",
@@ -125,9 +127,10 @@
       "state": "inProgress",
       "records": [
         "cc02-digest-build",
-        "cc02-digest-driver"
+        "cc02-digest-driver",
+        "cc04-storage-private"
       ],
-      "scope": "Private raw/SCCD byte primitive on recorded Mac debug tuple; owner allowance/retention mapping and other tuples deferred"
+      "scope": "CC04 Core v2 catalogue/private SCCK physical primitives and actual Crypto/ledger ownership only; broader owning services/semantic issuers/platforms remain"
     },
     {
       "id": "T05",
@@ -135,9 +138,10 @@
       "records": [
         "cc03-storage-build",
         "cc03-storage-private",
-        "cc03-storage-external"
+        "cc03-storage-external",
+        "cc04-storage-private"
       ],
-      "scope": "Private SCCV/value and budget/digest ownership only; all public services/physical/typed codecs/readers/store remain absent"
+      "scope": "CC04 Core v2 catalogue/private SCCK physical primitives and actual Crypto/ledger ownership only; broader owning services/semantic issuers/platforms remain"
     },
     {
       "id": "T06",
@@ -225,6 +229,6 @@
       "records": []
     }
   ],
-  "currentTranche": "Documentation/Implementation/CC03-NOTES.md",
-  "latestTranche": "CC03: bounded T05 SCCV/public-JSON owner/raw Crypto slice; return for review before further work"
+  "currentTranche": "Documentation/Implementation/CC04-NOTES.md",
+  "latestTranche": "CC04: explicit v2 errors and bounded private SCCK/domain owner/stream/proof; return for review"
 }

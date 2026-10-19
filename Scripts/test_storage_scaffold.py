@@ -11,7 +11,7 @@ class StorageScaffoldChecks(unittest.TestCase):
   self.assertEqual(sum(t['type']=='test' for t in targets.values()),17)
   codec=targets['ContentArtifactCodecTests'];self.assertIn('Fixtures',codec['exclude'])
   manifest=(ROOT/'Package.swift').read_text()
-  self.assertIn('.testTarget(name: "ContentArtifactCodecTests", dependencies: ["ContentCollectionsStorage", "ContentCollectionsCore", .product(name: "JSON", package: "Swift-JSON")]',manifest)
+  self.assertIn('.testTarget(name: "ContentArtifactCodecTests", dependencies: ["ContentCollectionsStorage", "ContentCollectionsCore", .product(name: "JSON", package: "Swift-JSON"), .product(name: "JSONSchema", package: "Swift-JSON")]',manifest)
   for name in ['_ContentDigestSupport','ContentCollectionsStorage','ContentCollectionsCore']:self.assertNotIn('Compiler',str(targets[name]['dependencies']))
  def test_CC03_AUD_002_actual_root_harness_and_assertion_fixture_parity(self):
   folder=ROOT/'Tests/StorageImplementation';manifest=(folder/'Package.swift').read_text()
@@ -19,7 +19,7 @@ class StorageScaffoldChecks(unittest.TestCase):
   self.assertIn('.product(name: "ContentCollectionsStorage", package: "Swift-Content-Collections")',manifest)
   self.assertFalse((folder/'Sources').exists())
   source=ROOT/'Tests/ContentArtifactCodecTests';copy=folder/'Tests/StorageImplementationChecks'
-  for name in ['CodecTests.swift','OwnershipTests.swift']:
+  for name in ['CodecTests.swift','OwnershipTests.swift','ByteTreeTests.swift','ByteTreeFaultTests.swift']:
    self.assertEqual((source/name).read_bytes(),(copy/name).read_bytes())
    self.assertIn('@testable import ContentCollectionsStorage',(copy/name).read_text())
   for p in (source/'Fixtures').iterdir():self.assertEqual(p.read_bytes(),(copy/'Fixtures'/p.name).read_bytes())
@@ -30,9 +30,9 @@ class StorageScaffoldChecks(unittest.TestCase):
     p=root/parent;p.mkdir(parents=True);(p/'link').symlink_to('missing')
    self.assertEqual(sorted(authored_symlinks(root)),['Documentation/StorageImplementation/.build/link','Fixtures/.build/link'])
  def test_CC03_AUD_004_no_public_codec_or_constructor(self):
-  files=list((ROOT/'Sources/ContentCollectionsStorage').glob('*.swift'));self.assertEqual(len(files),2)
+  files=list((ROOT/'Sources/ContentCollectionsStorage').glob('*.swift'));self.assertEqual(len(files),3)
   for p in files:
    self.assertNotRegex(p.read_text(),r'(?m)^\s*public\s+(?:struct|class|enum|func|protocol)\b')
    self.assertNotIn('import ContentCollectionsCompiler',p.read_text())
-  self.assertEqual(len(list((ROOT/'Examples/PublicStorageCodecConsumer/Negative').glob('*.swift'))),6)
+  self.assertEqual(len(list((ROOT/'Examples/PublicStorageCodecConsumer/Negative').glob('*.swift'))),15)
 if __name__=='__main__':unittest.main(verbosity=2)
