@@ -1,0 +1,195 @@
+{
+  "profile": "scc-cc05-ordered-table-status-v1",
+  "reviewedBase": "006ddf9a21bfae5b173185ad854ccef8ff77f537",
+  "scope": "Private SCCP/SCCT producer/proofs/canonical audit and one scc.identity.v1 ordinal codec only; no complete semantic table/index/artifact/store/seal/native qualification",
+  "assertions": [
+    "CC05_101_identityExactWireActualUInt64AndTypedNegatives",
+    "CC05_102_historicalStrictFramesDescriptorsAndHostilePrefixes",
+    "CC05_103_allTenCanonicalTablesTwoProducerSplitsAndProofs",
+    "CC05_F01_actualForeignQuotaAtStageAndFetch",
+    "CC05_F02_directAndWrappedSignalProjection",
+    "CC05_F03_localDimensionsVersusRealQuota",
+    "CC05_F02_priorSignalLocalSequenceAndIdempotentForwarding",
+    "CC05_F03_allLocalDimensionsAndRealCoreOverflow",
+    "CC05_H01_actualPreparedCapacityAboveGrowthBoundaryAndExactLease",
+    "CC05_104_authenticatedCrossPageRowAndDomainFailures",
+    "CC05_105_fullAuditRejectsAlternatePackingAndOffPathScope",
+    "CC05_106_profilesBoundedBatchesHintsAndRealLimits",
+    "CC05_107_writerStateOrderingStageOwnershipAndClosedResults",
+    "CC05_108_actualTableCancellationCallbacksEscrowAndRetainedRegions",
+    "CC05_109_actualIntegerQuotaAndDeadlinePaths",
+    "CC05_110_concurrentPrivateOwnersShareOneRealAncestorRegion",
+    "CC05_111_exactLocalProofCapsForwardedCallbackAndNativeDetails"
+  ],
+  "graph": {
+    "products": 16,
+    "implementationTargets": 27,
+    "rootTestTargets": 17,
+    "publicOwners": 239
+  },
+  "publicStorageServiceDeclarations": 0,
+  "productionRowProfiles": [
+    "scc.identity.v1"
+  ],
+  "testOnlyProfile": "scc.test.physical-row.v1: DEBUG qualification only; production typed gate rejects",
+  "tasks": {
+    "T02": "inProgress",
+    "T04": "inProgress",
+    "T05": "inProgress"
+  },
+  "acceptance": [
+    {
+      "id": "A01",
+      "state": "implementedExactEvidenceInReturn"
+    },
+    {
+      "id": "A02",
+      "state": "implementedExactEvidenceInReturn"
+    },
+    {
+      "id": "A03",
+      "state": "implementedExactEvidenceInReturn"
+    },
+    {
+      "id": "A04",
+      "state": "implementedExactEvidenceInReturn"
+    },
+    {
+      "id": "A05",
+      "state": "implementedExactEvidenceInReturn"
+    },
+    {
+      "id": "A06",
+      "state": "implementedExactEvidenceInReturn"
+    },
+    {
+      "id": "A07",
+      "state": "implementedExactEvidenceInReturn"
+    },
+    {
+      "id": "A08",
+      "state": "implementedExactEvidenceInReturn"
+    },
+    {
+      "id": "A09",
+      "state": "implementedExactEvidenceInReturn"
+    },
+    {
+      "id": "A10",
+      "state": "implementedExactEvidenceInReturn"
+    },
+    {
+      "id": "A11",
+      "state": "implementedExactEvidenceInReturn"
+    },
+    {
+      "id": "A12",
+      "state": "implementedExactEvidenceInReturn"
+    }
+  ],
+  "obligations": [
+    {
+      "key": "S09:requirement:S09-R010",
+      "assertions": [
+        "CC05_101_identityExactWireActualUInt64AndTypedNegatives",
+        "CC05_102_historicalStrictFramesDescriptorsAndHostilePrefixes",
+        "CC05_103_allTenCanonicalTablesTwoProducerSplitsAndProofs",
+        "CC05_104_authenticatedCrossPageRowAndDomainFailures",
+        "CC05_105_fullAuditRejectsAlternatePackingAndOffPathScope",
+        "CC05_106_profilesBoundedBatchesHintsAndRealLimits",
+        "CC05_107_writerStateOrderingStageOwnershipAndClosedResults",
+        "CC05_108_actualTableCancellationCallbacksEscrowAndRetainedRegions",
+        "CC05_109_actualIntegerQuotaAndDeadlinePaths",
+        "CC05_110_concurrentPrivateOwnersShareOneRealAncestorRegion",
+        "CC05_111_exactLocalProofCapsForwardedCallbackAndNativeDetails"
+      ],
+      "scope": "Private SCCP/SCCT producer/proofs/canonical audit and one scc.identity.v1 ordinal codec only; no complete semantic table/index/artifact/store/seal/native qualification"
+    },
+    {
+      "key": "S09:requirement:S09-R011",
+      "assertions": [
+        "CC05_101_identityExactWireActualUInt64AndTypedNegatives",
+        "CC05_102_historicalStrictFramesDescriptorsAndHostilePrefixes",
+        "CC05_103_allTenCanonicalTablesTwoProducerSplitsAndProofs",
+        "CC05_104_authenticatedCrossPageRowAndDomainFailures",
+        "CC05_105_fullAuditRejectsAlternatePackingAndOffPathScope",
+        "CC05_106_profilesBoundedBatchesHintsAndRealLimits",
+        "CC05_107_writerStateOrderingStageOwnershipAndClosedResults",
+        "CC05_108_actualTableCancellationCallbacksEscrowAndRetainedRegions",
+        "CC05_109_actualIntegerQuotaAndDeadlinePaths",
+        "CC05_110_concurrentPrivateOwnersShareOneRealAncestorRegion",
+        "CC05_111_exactLocalProofCapsForwardedCallbackAndNativeDetails"
+      ],
+      "scope": "Private SCCP/SCCT producer/proofs/canonical audit and one scc.identity.v1 ordinal codec only; no complete semantic table/index/artifact/store/seal/native qualification"
+    },
+    {
+      "key": "S09:requirement:S09-R013",
+      "assertions": [
+        "CC05_101_identityExactWireActualUInt64AndTypedNegatives",
+        "CC05_102_historicalStrictFramesDescriptorsAndHostilePrefixes",
+        "CC05_103_allTenCanonicalTablesTwoProducerSplitsAndProofs",
+        "CC05_104_authenticatedCrossPageRowAndDomainFailures",
+        "CC05_105_fullAuditRejectsAlternatePackingAndOffPathScope",
+        "CC05_106_profilesBoundedBatchesHintsAndRealLimits",
+        "CC05_107_writerStateOrderingStageOwnershipAndClosedResults",
+        "CC05_108_actualTableCancellationCallbacksEscrowAndRetainedRegions",
+        "CC05_109_actualIntegerQuotaAndDeadlinePaths",
+        "CC05_110_concurrentPrivateOwnersShareOneRealAncestorRegion",
+        "CC05_111_exactLocalProofCapsForwardedCallbackAndNativeDetails"
+      ],
+      "scope": "Private SCCP/SCCT producer/proofs/canonical audit and one scc.identity.v1 ordinal codec only; no complete semantic table/index/artifact/store/seal/native qualification"
+    },
+    {
+      "key": "S09:scenario:Q-S09-010",
+      "assertions": [
+        "CC05_101_identityExactWireActualUInt64AndTypedNegatives",
+        "CC05_102_historicalStrictFramesDescriptorsAndHostilePrefixes",
+        "CC05_103_allTenCanonicalTablesTwoProducerSplitsAndProofs",
+        "CC05_104_authenticatedCrossPageRowAndDomainFailures",
+        "CC05_105_fullAuditRejectsAlternatePackingAndOffPathScope",
+        "CC05_106_profilesBoundedBatchesHintsAndRealLimits",
+        "CC05_107_writerStateOrderingStageOwnershipAndClosedResults",
+        "CC05_108_actualTableCancellationCallbacksEscrowAndRetainedRegions",
+        "CC05_109_actualIntegerQuotaAndDeadlinePaths",
+        "CC05_110_concurrentPrivateOwnersShareOneRealAncestorRegion",
+        "CC05_111_exactLocalProofCapsForwardedCallbackAndNativeDetails"
+      ],
+      "scope": "Private SCCP/SCCT producer/proofs/canonical audit and one scc.identity.v1 ordinal codec only; no complete semantic table/index/artifact/store/seal/native qualification"
+    },
+    {
+      "key": "S09:scenario:Q-S09-011",
+      "assertions": [
+        "CC05_101_identityExactWireActualUInt64AndTypedNegatives",
+        "CC05_102_historicalStrictFramesDescriptorsAndHostilePrefixes",
+        "CC05_103_allTenCanonicalTablesTwoProducerSplitsAndProofs",
+        "CC05_104_authenticatedCrossPageRowAndDomainFailures",
+        "CC05_105_fullAuditRejectsAlternatePackingAndOffPathScope",
+        "CC05_106_profilesBoundedBatchesHintsAndRealLimits",
+        "CC05_107_writerStateOrderingStageOwnershipAndClosedResults",
+        "CC05_108_actualTableCancellationCallbacksEscrowAndRetainedRegions",
+        "CC05_109_actualIntegerQuotaAndDeadlinePaths",
+        "CC05_110_concurrentPrivateOwnersShareOneRealAncestorRegion",
+        "CC05_111_exactLocalProofCapsForwardedCallbackAndNativeDetails"
+      ],
+      "scope": "Private SCCP/SCCT producer/proofs/canonical audit and one scc.identity.v1 ordinal codec only; no complete semantic table/index/artifact/store/seal/native qualification"
+    },
+    {
+      "key": "S09:scenario:Q-S09-013",
+      "assertions": [
+        "CC05_101_identityExactWireActualUInt64AndTypedNegatives",
+        "CC05_102_historicalStrictFramesDescriptorsAndHostilePrefixes",
+        "CC05_103_allTenCanonicalTablesTwoProducerSplitsAndProofs",
+        "CC05_104_authenticatedCrossPageRowAndDomainFailures",
+        "CC05_105_fullAuditRejectsAlternatePackingAndOffPathScope",
+        "CC05_106_profilesBoundedBatchesHintsAndRealLimits",
+        "CC05_107_writerStateOrderingStageOwnershipAndClosedResults",
+        "CC05_108_actualTableCancellationCallbacksEscrowAndRetainedRegions",
+        "CC05_109_actualIntegerQuotaAndDeadlinePaths",
+        "CC05_110_concurrentPrivateOwnersShareOneRealAncestorRegion",
+        "CC05_111_exactLocalProofCapsForwardedCallbackAndNativeDetails"
+      ],
+      "scope": "Private SCCP/SCCT producer/proofs/canonical audit and one scc.identity.v1 ordinal codec only; no complete semantic table/index/artifact/store/seal/native qualification"
+    }
+  ],
+  "fullReady": false
+}

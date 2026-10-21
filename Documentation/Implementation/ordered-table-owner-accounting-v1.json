@@ -1,0 +1,66 @@
+{
+  "profile": "sccp-owner-logical-v1",
+  "productionSources": [
+    "Sources/ContentCollectionsStorage/OrderedTable.swift",
+    "Sources/ContentCollectionsStorage/IdentityRow.swift",
+    "Sources/ContentCollectionsStorage/ByteTree.swift",
+    "Sources/ContentCollectionsStorage/CodecOwnership.swift",
+    "Sources/ContentCollectionsCore/BudgetLedger.swift"
+  ],
+  "caps": {
+    "pageBytes": 65536,
+    "storedKeyBytes": 8192,
+    "queryBytes": 16384,
+    "formatHeight": 64,
+    "defaultCallerHeight": 8,
+    "defaultRows": 10000,
+    "defaultPages": 4096,
+    "defaultProofBytes": 67108864,
+    "defaultResultBytes": 4194304,
+    "defaultResultRows": 1024,
+    "rowPayloadBytes": 262144
+  },
+  "regions": {
+    "packer": "1048576*(callerDepth+1): one bounded greedy leaf and delayed previous/current groups per finite level, descriptor/key arrays/header overlap; no corpus or level collection",
+    "parsedPageBytes": 524288,
+    "physicalObject": "2*frameBytes+256, independently stage-owned",
+    "tableLayoutBytes": 512,
+    "point": "2*queryBytes+1024",
+    "range": "2*storedKeyCap+512+2*requestedByteCap+512*requestedRowCap; checked multiplication/addition, retains next key independently",
+    "proof": "524288*(callerDepth+1), admitted before callbacks",
+    "rowAndDescriptor": "Actual existing SCCK/SCCV regions and separate native scratch held through complete returns; no reported peak refund"
+  },
+  "crypto": {
+    "bridge": "One actual Storage _SCCKHash through selected root SCCDigest/Crypto",
+    "domainRoles": [
+      "scc.byte-node.v1",
+      "scc.table-page.v1"
+    ],
+    "byteNodeSCCDOverhead": 46,
+    "pageSCCDOverhead": 47,
+    "updates": "Five separate bounded SCCD headers plus ceil(frameBytes/1024); raw payload uses its actual canonical<=1024 update plan",
+    "opaqueCost": "256+128*(payloadUpdates+domainHeaderUpdates), entire work escrow consumed on success/failure/unreported; scratch5152; owned bytes charged separately",
+    "nativeReports": "None fabricated; no CPU/allocator/RSS measurement or refund"
+  },
+  "JSON": {
+    "integerRoute": "JSONNumber.integer(as: UInt64.self, limits:)",
+    "closedRow": "JSONObject.build -> SCCV actual bounded admit/normalized renderer; decoder actual public integer conversion; exactly one ordinal field",
+    "finiteOptions": "Existing qualified49-value balanced base tightened by actual ancestor clamp and SCCV limits; integer is a separate unreported generic65536 work/4096 numeric attempt with its own live scratch/full debit",
+    "trustedIntegerConstructor": "Only UInt64 input, at most20 digits; pre-reserved4096 logical temporary bytes and20 owned work, checks around the actual public trusted constructor; no arbitrary-size integer or decimal replacement"
+  },
+  "work": "Finite operation+work on constructor admission/append/checkpoint/finalize/fetch/parse/hint; every compare/copy quantum<=1024. Every repeated proof fetch/byte and audit row traversal is charged. No ledger lock spans callbacks/Crypto/await.",
+  "staging": "Row bundles retain/bind exact parent stage. Child emission windows close themselves; parent stage owns finish/abort and all provisional immutable objects. Abort does not promise durable rollback/GC.",
+  "audit": "Stream all required pages/row closures through actual bounded canonical packer; discard rebuilt temporary objects and compare root/height/count; no hidden staging/store mutation or corpus collection.",
+  "hints": "Finite unqualified suggestion, compared observationally with verified leaf ID; no hint-only absence and no fetch under a wrong suggested ID.",
+  "aliasProtocol": "Retain matching private bundle for all copyable key/row/frame/layout aliases; leases retain ancestry after close, not a type-enforced public guarantee.",
+  "localResources": "Null for unregistered physical dimensions, actual Core/JSON approved details preserved.",
+  "noDeliveryClaims": [
+    "sourceBytes",
+    "artifactBytesWritten",
+    "deliveredBytes",
+    "outputBytes"
+  ],
+  "readiness": "Logical finite profile only; no hard RSS/disk quota/preemptive native/runtime guarantee.",
+  "groupOwnership": "Reference-identified per-level state; transfer previous/current arrays before mutation/emission to avoid per-append whole-group COW. Bounded metadata traversals/copies and fixed framing/UTF8 work are charged; frame/descriptor outputs pre-sized.",
+  "qualificationSourceWorkspace": "2MiB finite fixture workspace reserved before generating<=64 keys/524288 bytes; separate query fixture workspace is independently reserved. This test-only corpus is not production builder storage."
+}

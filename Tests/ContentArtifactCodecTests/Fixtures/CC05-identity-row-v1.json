@@ -1,0 +1,89 @@
+{
+  "profile": "scc-cc05-identity-row-v1",
+  "status": "expectedDataNotSwiftExecution",
+  "positive": [
+    {
+      "ordinal": "0",
+      "normalizedToken": "0",
+      "wireHex": "53434356000106000000000000000100000000000000076f7264696e616c03000000000000000130",
+      "rawSHA256": "af7420dee96f8ada0a26891e0320f6c3d6717a5cbed79827e5bb5b0ddcdeaff3",
+      "SCCKRoot": "o1-4e5682329439c74a0118c2f4248aaa1a92f2554f58fa03d44687d7a300d44a21"
+    },
+    {
+      "ordinal": "1",
+      "normalizedToken": "1",
+      "wireHex": "53434356000106000000000000000100000000000000076f7264696e616c03000000000000000131",
+      "rawSHA256": "6c9fb89e25156ab3a38ee2b789f460d452596010a49e96576d415d49718b0419",
+      "SCCKRoot": "o1-4d66e54bbde76a95ab820882dbc44f70a6a0b87fd6c796b56b5b4090cd19b435"
+    },
+    {
+      "ordinal": "2",
+      "normalizedToken": "2",
+      "wireHex": "53434356000106000000000000000100000000000000076f7264696e616c03000000000000000132",
+      "rawSHA256": "e720213540d6c58dc2a4c9bdb9cb1a8818c6416271b2fbb88814830e8e010185",
+      "SCCKRoot": "o1-ba7be9fad86c0c36d1a7b14047160d70d2b0726ac73f917807c7c2a91e02b2d8"
+    },
+    {
+      "ordinal": "1000",
+      "normalizedToken": "1e3",
+      "wireHex": "53434356000106000000000000000100000000000000076f7264696e616c030000000000000003316533",
+      "rawSHA256": "86e9f206abb22dfb59eb2e5481ee75187492b52520fb2c9758bff5f8fa28fc5d",
+      "SCCKRoot": "o1-53c8146663e07502584c5159b5fad09b6f6037950f9a764576a131adc630bfcb"
+    },
+    {
+      "ordinal": "18446744073709551615",
+      "normalizedToken": "18446744073709551615",
+      "wireHex": "53434356000106000000000000000100000000000000076f7264696e616c0300000000000000143138343436373434303733373039353531363135",
+      "rawSHA256": "a86e38f725c3742e7e7e4abc2fa6fe4e487b303f0b513be1346bcec4d2b88d5c",
+      "SCCKRoot": "o1-e5c3baccd55dc56027100f717f6e391162ea740ac42a3aeacf65145eb9e74a0c"
+    }
+  ],
+  "negative": [
+    {
+      "id": "missing-field",
+      "inputJSON": "{}",
+      "expectedCode": "artifactEncodingInvalid"
+    },
+    {
+      "id": "extra-field",
+      "inputJSON": "{\"extra\":0,\"ordinal\":1}",
+      "expectedCode": "artifactEncodingInvalid"
+    },
+    {
+      "id": "wrong-field",
+      "inputJSON": "{\"index\":1}",
+      "expectedCode": "artifactEncodingInvalid"
+    },
+    {
+      "id": "wrong-kind",
+      "inputJSON": "{\"ordinal\":\"1\"}",
+      "expectedCode": "artifactEncodingInvalid"
+    },
+    {
+      "id": "negative",
+      "inputJSON": "{\"ordinal\":-1}",
+      "expectedCode": "artifactEncodingInvalid"
+    },
+    {
+      "id": "fraction",
+      "inputJSON": "{\"ordinal\":1.5}",
+      "expectedCode": "artifactEncodingInvalid"
+    },
+    {
+      "id": "overflow",
+      "inputJSON": "{\"ordinal\":18446744073709551616}",
+      "expectedCode": "artifactEncodingInvalid"
+    },
+    {
+      "id": "null",
+      "inputJSON": "{\"ordinal\":null}",
+      "expectedCode": "artifactEncodingInvalid"
+    },
+    {
+      "id": "array",
+      "inputJSON": "[1]",
+      "expectedCode": "artifactEncodingInvalid"
+    }
+  ],
+  "resourceAndCancellation": "Exercise actual public integer conversion under finite ancestor allowances; preserve real resource/configuration/cancel failures rather than remapping them as malformed data."
+}

@@ -55,5 +55,12 @@
     "_SCCKPrepared.init": "fileprivate, only complete verifier transition",
     "anchor": "package observation supplied by trusted owner; semantic binding/issuer later",
     "allSCCKTypes": "package or private; no public declaration/product"
+  },
+  "CC05Corrections": {
+    "decision": "CC05-F01/F02/F03/H01",
+    "localErrorResource": "null for private local caps/arithmetic/intervals; real Core/JSON details unchanged",
+    "outputCapacity": "Known length pre-sized after result/proof leases; same conservative2*length+256 region",
+    "forwarding": "Receiving operation owns sequence/first cause/signals and idempotent safe-cause propagation",
+    "pageFraming": "Explicit separate table-page domain adds47 overhead bytes; original byte-node domain remains46"
   }
 }

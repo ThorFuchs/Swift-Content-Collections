@@ -112,10 +112,11 @@
         "cc02-private",
         "cc03-core-private",
         "cc03-storage-private",
-        "cc04-storage-private"
+        "cc04-storage-private",
+        "cc05-storage-private"
       ],
-      "reason": "Existing operational Core plus CC04-D01 explicit109-code/v2 profile; broader service integration remains",
-      "scope": "CC04 Core v2 catalogue/private SCCK physical primitives and actual Crypto/ledger ownership only; broader owning services/semantic issuers/platforms remain"
+      "reason": "CC05 F01/F02/F03/H01 plus actual private owner integration; production services/platform qualification remain partial",
+      "scope": "Private SCCP/SCCT producer/proofs/canonical audit and one scc.identity.v1 ordinal codec only; no complete semantic table/index/artifact/store/seal/native qualification"
     },
     {
       "id": "T03",
@@ -128,9 +129,10 @@
       "records": [
         "cc02-digest-build",
         "cc02-digest-driver",
-        "cc04-storage-private"
+        "cc04-storage-private",
+        "cc05-storage-private"
       ],
-      "scope": "CC04 Core v2 catalogue/private SCCK physical primitives and actual Crypto/ledger ownership only; broader owning services/semantic issuers/platforms remain"
+      "scope": "Private SCCP/SCCT producer/proofs/canonical audit and one scc.identity.v1 ordinal codec only; no complete semantic table/index/artifact/store/seal/native qualification"
     },
     {
       "id": "T05",
@@ -139,9 +141,10 @@
         "cc03-storage-build",
         "cc03-storage-private",
         "cc03-storage-external",
-        "cc04-storage-private"
+        "cc04-storage-private",
+        "cc05-storage-private"
       ],
-      "scope": "CC04 Core v2 catalogue/private SCCK physical primitives and actual Crypto/ledger ownership only; broader owning services/semantic issuers/platforms remain"
+      "scope": "Private SCCP/SCCT producer/proofs/canonical audit and one scc.identity.v1 ordinal codec only; no complete semantic table/index/artifact/store/seal/native qualification"
     },
     {
       "id": "T06",
@@ -229,6 +232,6 @@
       "records": []
     }
   ],
-  "currentTranche": "Documentation/Implementation/CC04-NOTES.md",
-  "latestTranche": "CC04: explicit v2 errors and bounded private SCCK/domain owner/stream/proof; return for review"
+  "currentTranche": "Documentation/Implementation/CC05-NOTES.md",
+  "latestTranche": "CC05: receiving-owner corrections and private ordered tables/one identity row profile; return for review"
 }

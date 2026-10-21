@@ -73,5 +73,70 @@
     "member": "_SCCKObject",
     "reason": "has no member named",
     "module": "ContentCollectionsStorage"
+  },
+  "_SCCTBuilder": {
+    "member": "_SCCTBuilder",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCTLayout": {
+    "member": "_SCCTLayout",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCTReader": {
+    "member": "_SCCTReader",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCTOwner": {
+    "member": "_SCCTOwner",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCPCodec": {
+    "member": "_SCCPCodec",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCTDescriptor": {
+    "member": "_SCCTDescriptor",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCPPage": {
+    "member": "_SCCPPage",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCIdentityCodec": {
+    "member": "_SCCIdentityCodec",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCIdentityPayload": {
+    "member": "_SCCIdentityPayload",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCIdentityValue": {
+    "member": "_SCCIdentityValue",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCTBatch": {
+    "member": "_SCCTBatch",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCTAudit": {
+    "member": "_SCCTAudit",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCTHint": {
+    "member": "_SCCTHint",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
   }
 }

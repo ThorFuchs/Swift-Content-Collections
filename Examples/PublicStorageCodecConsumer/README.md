@@ -1,1 +1,1 @@
-Independent public import/link positive controls and fifteen intended package-name refusals. No public codec, physical anchor issuer, finalized layout or Storage service is exported. The SCCK private harness tests actual root implementation separately.
+Independent public import/link positive controls and28 intended package-name refusals. No public SCCV/SCCK/SCCP/SCCT codec, row/layout issuer or Storage service is exported. Private actual-root implementation tests are separate.

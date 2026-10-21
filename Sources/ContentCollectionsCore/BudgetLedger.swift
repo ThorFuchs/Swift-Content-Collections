@@ -261,6 +261,21 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
                                             signal: ContentFailure.Signal? = nil, resource: ContentFailure.Resource? = nil) -> ContentFailure {
         domain.health.withLock { $0.observe(code, phase: phase ?? self.phase, resource: resource, signal: signal) }
     }
+    /// Transfer a safe observation into this operation. Incoming sequences are
+    /// observations, never local ordering authority. Re-propagation of an already
+    /// retained safe cause is idempotent; direct observe still records new events.
+    package func forward(_ failure: ContentFailure) -> ContentFailure {
+        domain.health.withLock { health in
+            func sameCause(_ known: ContentFailure) -> Bool {
+                known.code == failure.code && known.phase == failure.phase &&
+                known.resource == failure.resource && known.signal == failure.signal
+            }
+            if health.primary.map(sameCause) == true || health.secondary.contains(where: sameCause) {
+                return health.primary!
+            }
+            return health.observe(failure.code, phase: failure.phase, resource: failure.resource, signal: failure.signal)
+        }
+    }
     fileprivate func release(_ lease: ContentBudgetLease) {
         domain.health.withLock { _ in
             guard !lease.released else { return }

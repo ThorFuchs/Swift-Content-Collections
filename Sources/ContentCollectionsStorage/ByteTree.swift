@@ -1,6 +1,8 @@
 import ContentCollectionsCore
 import _ContentDigestSupport
 
+package enum _SCCPhysicalDomain: String { case byteNode = "scc.byte-node.v1", tablePage = "scc.table-page.v1" }
+
 /// CC04 logical-v1: finite private operation policy, not an allocator/RSS bound.
 package struct _SCCKLimits {
     package var totalBytes: UInt64 = 33554432
@@ -113,18 +115,19 @@ package final class _SCCKOwner {
     package static let builderRegion: UInt64 = 1048576
     package let budget: _ContentBudgetLedger
     package let limits: _SCCKLimits
+    private let rowPayload: Bool
     #if DEBUG
     package var _probe: ((_SCCKEvent) -> Void)?
     #endif
-    package init(budget: _ContentBudgetLedger, limits: _SCCKLimits = .init()) throws {
-        self.budget = budget; self.limits = limits
+    package init(budget: _ContentBudgetLedger, limits: _SCCKLimits = .init(), rowPayload: Bool = false) throws {
+        self.budget = budget; self.limits = limits; self.rowPayload = rowPayload
         guard [limits.totalBytes, limits.outputBytes, limits.proofBytes, limits.nodes, limits.frameBytes].allSatisfy({ $0 <= UInt64(Int.max) }),
               limits.frameBytes <= 65559, limits.depth <= 6 else { throw budget.observe(.invalidProfileConfiguration, phase: .admission) }
     }
-    func fail(_ code: ContentFailureCode) -> ContentFailure { budget.observe(code, phase: .verification) }
+    func fail(_ code: ContentFailureCode) -> ContentFailure { budget.snapshot().primary ?? budget.observe(rowPayload && code == .physicalObjectInvalid ? .artifactIntegrityFailure : code, phase: .verification) }
     func map(_ error: Error) -> ContentFailure {
-        if let f = error as? ContentFailure { return budget.observe(f.code, phase: f.phase, resource: f.resource) }
-        if let f = error as? ContentBudgetFailure { return f.failure }
+        if let f = error as? ContentFailure { return budget.forward(f) }
+        if let f = error as? ContentBudgetFailure { return budget.forward(f.failure) }
         if error is CancellationError { return fail(.cancelled) }
         if let f = error as? SCCDigestFailure {
             switch f {
@@ -150,13 +153,13 @@ package final class _SCCKOwner {
     }
     func invocation() throws { try budget.charge(.operations, amount: 1); try work(1) }
     func cap(_ n: UInt64, _ max: UInt64, code: ContentFailureCode = .limitExceeded) throws {
-        guard n <= max else { throw budget.observe(code, phase: .verification, resource: .init(metric: .retainedBytes, limit: max, attempted: n, overflow: false)) }
+        guard n <= max else { throw fail(code) }
     }
     func add(_ a: UInt64, _ b: UInt64, physical: Bool = false) throws -> UInt64 {
         let (n, overflow) = a.addingReportingOverflow(b)
         guard !overflow else {
             if physical { throw fail(.physicalObjectInvalid) }
-            throw budget.observe(.counterOverflow, phase: .verification, resource: .init(metric: .workUnits, limit: .max, attempted: nil, overflow: true))
+            throw fail(.counterOverflow)
         }
         return n
     }
@@ -196,9 +199,10 @@ package final class _SCCKOwner {
         guard sum == length else { throw fail(.physicalObjectInvalid) }
         return .init(level: Int(level), start: start, length: length, children: children, payload: 0..<0, lease: parseLease)
     }
-    func nodeID(_ bytes: [UInt8]) throws -> _SCCKID {
+    func nodeID(_ bytes: [UInt8]) throws -> _SCCKID { try physicalID(bytes, domain: .byteNode) }
+    func physicalID(_ bytes: [UInt8], domain: _SCCPhysicalDomain) throws -> _SCCKID {
         try cap(UInt64(bytes.count), limits.frameBytes)
-        let hash = try _SCCKHash(owner: self, count: UInt64(bytes.count), node: true)
+        let hash = try _SCCKHash(owner: self, count: UInt64(bytes.count), node: true, domain: domain.rawValue)
         do {
             for start in stride(from: 0, to: bytes.count, by: 1024) { try hash.update(bytes[start..<min(start+1024,bytes.count)]) }
             return try _SCCKID(hash.finish())
@@ -212,7 +216,7 @@ private final class _SCCKHash {
     private let node: Bool
     private var call: _ContentUnreportedCall?
     private var digest: SCCDigest?
-    init(owner: _SCCKOwner, count: UInt64, node: Bool) throws {
+    init(owner: _SCCKOwner, count: UInt64, node: Bool, domain: String = "scc.byte-node.v1") throws {
         self.owner = owner; self.node = node
         let updates = _SCCKShape.ceil(count,1024) + (node ? 5 : 0)
         let cost = try owner.add(256, updates * 128)
@@ -220,8 +224,8 @@ private final class _SCCKHash {
         call = try owner.budget.admitUnreportedCall(work: cost, numeric: nil, live: 5152, minimumWork: cost, minimumLive: 5152)
         do {
             try owner.event(node ? .nodeAdmitted : .rawAdmitted)
-            let limits = try SCCDigestLimits(frameBytes: node ? owner.add(count, UInt64(30 + "scc.byte-node.v1".utf8.count)) : count,
-                                            parts: node ? 1 : 0, labelBytes: node ? UInt64("scc.byte-node.v1".utf8.count) : 0, chunkBytes: 1024)
+            let limits = try SCCDigestLimits(frameBytes: node ? owner.add(count, UInt64(30 + domain.utf8.count)) : count,
+                                            parts: node ? 1 : 0, labelBytes: node ? UInt64(domain.utf8.count) : 0, chunkBytes: 1024)
             let hook: (SCCDigestBoundary) throws -> Void = { [owner] boundary in
                 switch boundary {
                 case .begin: try owner.event(node ? .nodeBegin : .rawBegin)
@@ -231,7 +235,7 @@ private final class _SCCKHash {
                 }
             }
             if node {
-                digest = try SCCDigest(label: "scc.byte-node.v1", partCount: 1, limits: limits, boundary: hook)
+                digest = try SCCDigest(label: domain, partCount: 1, limits: limits, boundary: hook)
                 try owner.budget.checkCancellation(); try digest!.beginPart(byteCount: count)
             } else { digest = try SCCDigest(rawByteCount: count, limits: limits, boundary: hook) }
             try owner.budget.checkCancellation()
@@ -402,6 +406,9 @@ package final class _SCCKVerifier {
     private let owner: _SCCKOwner
     private let source: any _SCCKFetch
     private var active = false
+    #if DEBUG
+    package private(set) var _lastPreparedCapacity: Int?
+    #endif
     package init(owner: _SCCKOwner, source: any _SCCKFetch) { self.owner = owner; self.source = source }
     package func prepare(_ anchor: _SCCKAnchor, offset: UInt64, length: UInt64, full: Bool = false) throws -> _SCCKPrepared {
         guard !active else { throw owner.fail(.accountingFailure) }
@@ -409,8 +416,7 @@ package final class _SCCKVerifier {
         do {
             try owner.event(.entry); try owner.invocation()
             let end = try owner.add(offset,length), shape = _SCCKShape(total:anchor.total)
-            guard end <= anchor.total else { throw owner.budget.observe(.readLimitExceeded,phase:.reading,
-                resource:.init(metric:.deliveredBytes,limit:anchor.total,attempted:end,overflow:false)) }
+            guard end <= anchor.total else { throw owner.budget.forward(.init(code:.readLimitExceeded,phase:.reading)) }
             guard anchor.height == shape.height else { throw owner.fail(.physicalObjectInvalid) }
             try owner.cap(UInt64(shape.height),owner.limits.depth)
             guard !full || (offset == 0 && length == anchor.total) else { throw owner.fail(.invalidProfileConfiguration) }
@@ -423,7 +429,13 @@ package final class _SCCKVerifier {
             defer { proofLease.release() }
             var raw: _SCCKHash? = full ? try _SCCKHash(owner:owner,count:anchor.total,node:false) : nil
             defer { raw?.close() }
-            var output: [UInt8] = [], proofBytes: UInt64 = 0, fetched: UInt64 = 0
+            var output: [UInt8] = []
+            output.reserveCapacity(Int(length)) // H01: both result/proof regions already admitted.
+            #if DEBUG
+            _lastPreparedCapacity = output.capacity
+            #endif
+            try owner.budget.checkCancellation()
+            var proofBytes: UInt64 = 0, fetched: UInt64 = 0
             func visit(_ id: _SCCKID, level: Int, firstLeaf: UInt64, root: Bool = false) throws {
                 let extent = shape.extent(level:level,firstLeaf:firstLeaf)
                 try owner.invocation(); fetched = try owner.add(fetched,1); try owner.cap(fetched,owner.limits.nodes)

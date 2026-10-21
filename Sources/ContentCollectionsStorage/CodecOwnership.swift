@@ -18,7 +18,7 @@ package struct _SCCVLimits: Sendable {
     package var quantum: UInt64 = 1024
     package init() {}
 }
-package enum _SCCVJSONCall: String { case admission, numberParse, numberRender, objectBuild }
+package enum _SCCVJSONCall: String { case admission, numberParse, numberRender, objectBuild, ordinalInteger }
 package enum _SCCVEvent: Equatable {
     case entry, work, jsonAdmitted(_SCCVJSONCall), jsonEntered(_SCCVJSONCall), jsonReturned(_SCCVJSONCall)
     case cryptoAdmitted, cryptoBegin, cryptoBytes, cryptoUpdated, cryptoFinalize, cryptoResult
@@ -96,7 +96,7 @@ package final class _SCCVCodec {
         quantumWork += units
         if quantumWork >= limits.quantum { quantumWork = 0; try event(.work) }
     }
-    func fail(_ code: ContentFailureCode = .artifactEncodingInvalid) -> ContentFailure { budget.observe(code, phase: .decoding) }
+    func fail(_ code: ContentFailureCode = .artifactEncodingInvalid) -> ContentFailure { budget.snapshot().primary ?? budget.observe(code, phase: .decoding) }
     func cap(_ amount: UInt64, _ maximum: UInt64, _ metric: ContentBudgetMetric = .outputBytes) throws {
         guard amount <= maximum else { throw budget.observe(.limitExceeded, phase: .decoding,
             resource: .init(metric: metric, limit: maximum, attempted: amount, overflow: false)) }
@@ -108,14 +108,15 @@ package final class _SCCVCodec {
         return result
     }
     func map(_ error: Error) -> ContentFailure {
-        if let failure = error as? ContentFailure { return failure }
+        if let failure = error as? ContentFailure { return budget.forward(failure) }
+        if let failure = error as? ContentBudgetFailure { return budget.forward(failure.failure) }
         if error is CancellationError { return fail(.cancelled) }
         if let json = error as? JSONFailure {
             switch json.category {
             case .resource: return budget.observe(json.code == .counterOverflow ? .counterOverflow : .limitExceeded,
                 phase: .decoding, resource: json.resource.map { .init(json: $0) })
             case .configuration: return fail(.invalidProfileConfiguration)
-            case .syntax: return fail()
+            case .syntax, .conversion: return fail()
             default: return fail(.upstreamFailure)
             }
         }
