@@ -197,3 +197,73 @@ private final class SCCVReader: SCCVTraversal {
         }
     }
 }
+
+/// One resident canonical-wire coordinate per value, not encoded row storage.
+package struct _SCCVCoordinate {
+    package let parent:Int?
+    package let kind:UInt8
+    package let start:Int
+    package var end:Int
+    package let count:UInt64
+    package let key:Range<Int>?
+    package let ordinal:UInt64
+    package var after:Int
+}
+package final class _SCCVCoordinates {
+    package let nodes:[_SCCVCoordinate]
+    package let members:UInt64
+    package let rowCount:UInt64
+    package let wire:_SCCVBytes
+    private let region:ContentBudgetLease
+    fileprivate init(_ nodes:[_SCCVCoordinate],members:UInt64,rows:UInt64,wire:_SCCVBytes,region:ContentBudgetLease){self.nodes=nodes;self.members=members;rowCount=rows;self.wire=wire;self.region=region}
+}
+extension _SCCVCodec {
+    /// Same framing primitives as decode. Caller has fully admitted this wire;
+    /// this pass inspects lengths/tags only, never decimal meaning or JSON text.
+    func coordinates(_ wire:_SCCVBytes,table:_SCCTOwner)throws->_SCCVCoordinates {
+        try event(.entry);try table.cap(UInt64(wire.bytes.count),limits.wireBytes)
+        let size=try table.add(try table.multiply(limits.nodes,256),try table.add(try table.multiply(limits.depth,128),65536))
+        let region=try budget.reserve(.retainedBytes,amount:size)
+        struct Frame {let node:Int;var remaining:UInt64;var ordinal:UInt64}
+        var nodes:[_SCCVCoordinate]=[];nodes.reserveCapacity(Int(limits.nodes))
+        var stack:[Frame]=[];stack.reserveCapacity(Int(limits.depth))
+        let r=SCCVReader(owner:self,bytes:wire.bytes)
+        for expected:UInt8 in [83,67,67,86,0,1] {guard try r.byte()==expected else {throw fail()}}
+        func span(key:Bool=false,number:Bool=false)throws->Range<Int> {
+            let length=try r.integer();guard length <= UInt64(r.bytes.count-r.index) else {throw fail()}
+            try r.text(length,key:key,number:number);let start=r.index
+            for _ in 0..<Int(length){_ = try r.byte()}
+            return start..<r.index
+        }
+        var members:UInt64=0
+        repeat {
+            var parent:Int?,key:Range<Int>?,ordinal:UInt64=0
+            if !stack.isEmpty {
+                let last=stack.count-1;parent=stack[last].node;ordinal=stack[last].ordinal
+                stack[last].remaining -= 1;stack[last].ordinal += 1
+                if nodes[parent!].kind == 6 {key=try span(key:true);try table.cap(UInt64(key!.count),8182);members=try table.add(members,1)}
+            }
+            try r.node();let start=r.index,kind=try r.byte();var count:UInt64=0
+            switch kind {
+            case 0...2:break
+            case 3:_ = try span(number:true)
+            case 4:_ = try span()
+            case 5,6:
+                _ = try r.depth(UInt64(stack.count));count=try r.integer()
+                guard count <= UInt64(r.bytes.count-r.index)/(kind == 6 ? 9:1) else {throw fail()}
+                try r.children(count)
+            default:throw fail()
+            }
+            let current=nodes.count
+            nodes.append(.init(parent:parent,kind:kind,start:start,end:r.index,count:count,key:key,ordinal:ordinal,after:current+1))
+            if count > 0 {stack.append(.init(node:current,remaining:count,ordinal:0))}
+            while let frame=stack.last,frame.remaining == 0 {
+                nodes[frame.node].end=r.index;nodes[frame.node].after=nodes.count;stack.removeLast();try work()
+            }
+        } while !stack.isEmpty
+        guard r.index == wire.bytes.count,!nodes.isEmpty else {throw fail()}
+        let rows=try table.add(try table.multiply(UInt64(nodes.count),2)-1,members)
+        try table.cap(rows,table.limits.rows);try budget.checkCancellation()
+        return .init(nodes,members:members,rows:rows,wire:wire,region:region)
+    }
+}

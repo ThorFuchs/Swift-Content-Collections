@@ -1,7 +1,7 @@
 {
   "profile": "scc-cc05-ordered-table-status-v1",
   "reviewedBase": "006ddf9a21bfae5b173185ad854ccef8ff77f537",
-  "scope": "Private SCCP/SCCT producer/proofs/canonical audit and one scc.identity.v1 ordinal codec only; no complete semantic table/index/artifact/store/seal/native qualification",
+  "scope": "Historical CC05 scope: Private SCCP/SCCT producer/proofs/canonical audit and one scc.identity.v1 ordinal codec only; no complete semantic table/index/artifact/store/seal/native qualification",
   "assertions": [
     "CC05_101_identityExactWireActualUInt64AndTypedNegatives",
     "CC05_102_historicalStrictFramesDescriptorsAndHostilePrefixes",
@@ -191,5 +191,6 @@
       "scope": "Private SCCP/SCCT producer/proofs/canonical audit and one scc.identity.v1 ordinal codec only; no complete semantic table/index/artifact/store/seal/native qualification"
     }
   ],
-  "fullReady": false
+  "fullReady": false,
+  "currentExtension": "CC06 value-directory-status-v1.json now records the second closed production row codec and current assertion scope; prior CC05 evidence is unchanged"
 }

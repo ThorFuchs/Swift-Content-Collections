@@ -35,9 +35,10 @@
         "ContentCollectionsCore"
       ],
       "work": "Implement S14 first-cause failure/disposition, synchronous ancestor ledger, live leases, report-bound allowance escrow, finite policy and cancellation.",
-      "state": "notStarted",
+      "state": "inProgress",
       "blocker": null,
-      "acceptance": "Implemented contracts and positive/negative assertions with exact source/build/lock/fixture evidence; guard removal or empty/skip tests cannot complete a task."
+      "acceptance": "Implemented contracts and positive/negative assertions with exact source/build/lock/fixture evidence; guard removal or empty/skip tests cannot complete a task.",
+      "currentScopeReference": "Documentation/Implementation/value-directory-status-v1.json"
     },
     {
       "id": "T03",
@@ -70,9 +71,10 @@
         "_ContentDigestSupport"
       ],
       "work": "Implement Crypto-backed selected SHA256 domains; no new digest implementation.",
-      "state": "notStarted",
+      "state": "inProgress",
       "blocker": null,
-      "acceptance": "Implemented contracts and positive/negative assertions with exact source/build/lock/fixture evidence; guard removal or empty/skip tests cannot complete a task."
+      "acceptance": "Implemented contracts and positive/negative assertions with exact source/build/lock/fixture evidence; guard removal or empty/skip tests cannot complete a task.",
+      "currentScopeReference": "Documentation/Implementation/value-directory-status-v1.json"
     },
     {
       "id": "T05",
@@ -85,9 +87,10 @@
         "ContentCollectionsStorage"
       ],
       "work": "Implement pure canonical SCCV/SCCT and artifact codecs, immutable store ports, bounded readers/pins/continuations and exact export payload preparation.",
-      "state": "notStarted",
+      "state": "inProgress",
       "blocker": null,
-      "acceptance": "Implemented contracts and positive/negative assertions with exact source/build/lock/fixture evidence; guard removal or empty/skip tests cannot complete a task."
+      "acceptance": "Implemented contracts and positive/negative assertions with exact source/build/lock/fixture evidence; guard removal or empty/skip tests cannot complete a task.",
+      "currentScopeReference": "Documentation/Implementation/value-directory-status-v1.json"
     },
     {
       "id": "T06",

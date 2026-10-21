@@ -151,7 +151,7 @@ final class CC05FalseHint: _SCCTHint {
         let opaqueStage=CC04Stage(),opaque=try CC05.make(CC05.table("unsigned-binary-order"),owner:owner,stage:opaqueStage)
         let prod=try _SCCTOwner(budget:CC04.root())
         _ = try CC03.failure(.unsupportedRequiredProfile){_ = try _SCCTReader(owner:prod,layout:opaque,source:opaqueStage).point([])}
-        let unknown=_SCCTDescriptor(profile:"scc.value-directory.v1",height:0,rows:5,root:layout.descriptor.root)
+        let unknown=_SCCTDescriptor(profile:"scc.value-directory.v2",height:0,rows:5,root:layout.descriptor.root)
         try CC05.testRefuse("required-profile",.unsupportedRequiredProfile,descriptor:unknown,source:stage)
         let noGrant=try _SCCTOwner(budget:CC04.root())
         _ = try CC03.failure(.accountingFailure){_ = try _SCCTReader(_testUnqualified:noGrant,descriptor:layout.descriptor,source:stage).point([97])}

@@ -300,6 +300,10 @@ package final class _SCCTBuilder {
         self.owner=owner;self.total=total;self.stage=stage;profile=_SCCIdentityCodec.profile;identity=try .init(owner:owner)
         try start()
     }
+    package init(directory owner: _SCCTOwner, total: UInt64, stage: any _SCCKStage) throws {
+        self.owner=owner;self.total=total;self.stage=stage;profile=_SCCDirectoryCodec.profile;identity=try .init(owner:owner)
+        try start()
+    }
     #if DEBUG
     /// Qualification-only raw-key profile; never accepted by the production typed gateway.
     package init(_testPhysical owner: _SCCTOwner, total: UInt64, stage: any _SCCKStage) throws {
@@ -328,10 +332,20 @@ package final class _SCCTBuilder {
     package func append(key: [UInt8], payload: _SCCIdentityPayload) throws {
         try step {
             try owner.event(.row);try owner.cap(UInt64(key.count),owner.limits.keyBytes)
+            guard profile != _SCCDirectoryCodec.profile else {throw owner.fail(.artifactIntegrityFailure)}
             if profile == _SCCIdentityCodec.profile {try identity.key(key)}
             guard received < total, payload.belongs(to:stage) else {throw owner.fail(.artifactIntegrityFailure)}
             let a=payload.layout.anchor
             try owner.cap(a.total,owner.limits.rowBytes)
+            try packer!.append(.init(key:key,blob:a.blob,root:a.root,length:a.total));received += 1
+        }
+    }
+    package func append(key:[UInt8],payload:_SCCDirectoryPayload)throws {
+        try step {
+            try owner.event(.row);try owner.cap(UInt64(key.count),owner.limits.keyBytes)
+            guard profile == _SCCDirectoryCodec.profile,received < total,payload.belongs(to:stage),
+                  try owner.compare(key,payload.key) == 0 else {throw owner.fail(.artifactIntegrityFailure)}
+            let a=payload.layout.anchor;try owner.cap(a.total,owner.limits.rowBytes)
             try packer!.append(.init(key:key,blob:a.blob,root:a.root,length:a.total));received += 1
         }
     }
@@ -362,8 +376,11 @@ package final class _SCCTBuilder {
 package protocol _SCCTHint: AnyObject {func locate(_ key:[UInt8])throws->_SCCKID?}
 package struct _SCCTLoadedRow {
     package let reference: _SCCPRow
-    package let ordinal: UInt64
+    package let value: _SCCTRowValue
+    package var ordinal: UInt64? {if case .identity(let n)=value{return n};return nil}
+    package var directory: _SCCDirectoryValue? {if case .directory(let v)=value{return v};return nil}
 }
+package enum _SCCTRowValue {case identity(UInt64),directory(_SCCDirectoryValue)}
 package struct _SCCTPosition {package let key:[UInt8];package let ordinal:UInt64}
 package final class _SCCTBatch {
     package let rows:[_SCCTLoadedRow]
@@ -383,7 +400,7 @@ package final class _SCCTAudit {
 }
 /// Gateway-specific closure classifier runs BEFORE the lower byte verifier can
 /// latch missing as its primary. Actual backend/quota/cancel failures propagate.
-private final class _SCCTRowFetch: _SCCKFetch {
+final class _SCCTRowFetch: _SCCKFetch {
     let source:any _SCCKFetch
     let owner:_SCCTOwner
     init(_ source:any _SCCKFetch,owner:_SCCTOwner){self.source=source;self.owner=owner}
@@ -407,11 +424,25 @@ package final class _SCCTReader {
     private let descriptor:_SCCTDescriptor
     private let layout:_SCCTLayout?
     private let hint:(any _SCCTHint)?
+    private var observedPayload:_SCCKAnchor?
     private let codec:_SCCPCodec
     private var active=false
     private var fetches:UInt64=0,proofBytes:UInt64=0
     package init(owner:_SCCTOwner,layout:_SCCTLayout,source:any _SCCKFetch,hint:(any _SCCTHint)?=nil) {
         self.owner=owner;self.layout=layout;self.hint=hint;descriptor=layout.descriptor;self.source=source;codec = .init(owner:owner)
+    }
+    /// Non-issuing production observation reader, restricted to the closed directory
+    /// profile. Full correspondence owner decides completion; this cannot mint a layout.
+    init(directoryObservation owner:_SCCTOwner,descriptor:_SCCTDescriptor,payload:_SCCKAnchor,source:any _SCCKFetch) {
+        self.owner=owner;self.layout=nil;self.hint=nil;self.descriptor=descriptor;self.source=source;codec = .init(owner:owner);observedPayload=payload
+    }
+    func observeDirectoryPoint(_ key:[UInt8])throws->_SCCTBatch {
+        guard descriptor.profile == _SCCDirectoryCodec.profile else {throw owner.fail(.unsupportedRequiredProfile)}
+        return try pointImpl(key,test:true)
+    }
+    func observeDirectoryAudit()throws->_SCCTAudit {
+        guard descriptor.profile == _SCCDirectoryCodec.profile else {throw owner.fail(.unsupportedRequiredProfile)}
+        return try auditImpl(test:true)
     }
     #if DEBUG
     /// Explicit unqualified proof/audit seam. It cannot issue a finalized layout,
@@ -424,7 +455,7 @@ package final class _SCCTReader {
     package func _testAudit()throws->_SCCTAudit {try auditImpl(test:true)}
     #endif
     private func admitProfile(test:Bool) throws {
-        if descriptor.profile == _SCCIdentityCodec.profile {return}
+        if descriptor.profile == _SCCIdentityCodec.profile || descriptor.profile == _SCCDirectoryCodec.profile {return}
         #if DEBUG
         if test && descriptor.profile == "scc.test.physical-row.v1" {return}
         #endif
@@ -445,6 +476,11 @@ package final class _SCCTReader {
                 let actual=try _SCCKVerifier(owner:owner.physical,source:source).prepare(layout.payload.anchor,offset:0,length:layout.payload.anchor.total,full:true)
                 let d=try codec.parseDescriptor(actual.bytes)
                 guard d.profile == descriptor.profile,d.height == descriptor.height,d.rows == descriptor.rows,d.root == descriptor.root,actual.bytes == layout.bytes else {throw owner.fail(.artifactIntegrityFailure)}
+            }
+            if let a=observedPayload {
+                let actual=try _SCCKVerifier(owner:owner.physical,source:_SCCTRowFetch(source,owner:owner)).prepare(a,offset:0,length:a.total,full:true)
+                let d=try codec.parseDescriptor(actual.bytes)
+                guard d.profile == descriptor.profile,d.height == descriptor.height,d.rows == descriptor.rows,d.root == descriptor.root else {throw owner.fail(.artifactIntegrityFailure)}
             }
             let result=try body();try owner.event(.result);return result
         } catch {throw owner.physical.map(error)}
@@ -480,13 +516,15 @@ package final class _SCCTReader {
         try owner.cap(row.length,owner.limits.rowBytes);try owner.event(.payload)
         let identity=try _SCCIdentityCodec(owner:owner)
         if descriptor.profile == _SCCIdentityCodec.profile {try identity.key(row.key)}
-        else {guard test else {throw owner.fail(.unsupportedRequiredProfile)}}
+        else if descriptor.profile != _SCCDirectoryCodec.profile {guard test else {throw owner.fail(.unsupportedRequiredProfile)}}
         let byteOwner=try _SCCKOwner(budget:owner.budget,rowPayload:true)
         // Height is derived, never supplied by an unqualified row cache.
         let anchor=_SCCKAnchor(blob:row.blob,total:row.length,root:row.root,height:_SCCKShape(total:row.length).height)
         let input=try _SCCKVerifier(owner:byteOwner,source:_SCCTRowFetch(source,owner:owner)).prepare(anchor,offset:0,length:row.length,full:true)
-        let value=try identity.decode(input.bytes)
-        withExtendedLifetime(input){};return .init(reference:row,ordinal:value.ordinal)
+        let value:_SCCTRowValue
+        if descriptor.profile == _SCCDirectoryCodec.profile {value = .directory(try _SCCDirectoryCodec(owner:owner).decode(input.bytes,key:row.key))}
+        else {value = .identity(try identity.decode(input.bytes).ordinal)}
+        withExtendedLifetime(input){};return .init(reference:row,value:value)
     }
     package func point(_ key:[UInt8])throws->_SCCTBatch {try pointImpl(key,test:false)}
     private func pointImpl(_ key:[UInt8],test:Bool)throws->_SCCTBatch {

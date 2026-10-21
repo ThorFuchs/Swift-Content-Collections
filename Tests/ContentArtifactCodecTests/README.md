@@ -1,10 +1,13 @@
-# ContentArtifactCodecTests — CC03
+# Private codec qualification
 
-Two meaningful assertion files cover private SCCV/content bytes, hostile framing,
-actual public sibling calls, ancestor escrow, live bundles, cancellation and real
-Storage-to-Crypto ownership. They mirror byte-for-byte into the separate
-Tests/StorageImplementation package, including inventoried source-relative fixtures.
-Use that isolated private package: a root filter still compiles unrelated guarded
-test dependencies. No missing public Storage service or physical codec is qualified
-by this SCCV-only assertion suite. Exact IDs/checks/acceptance rows are in current
-storage-codec-status-v1.json and the bounded return evidence.
+CC03–CC06 tests exercise the actual root SCCV/SCCK/SCCP/SCCT and finite resident
+value-directory code, public JSON/Crypto calls, hostile bytes/proofs, ownership,
+accounting, cancellation and lifetime. Source-relative fixtures and every Swift
+assertion mirror byte-for-byte into Tests/StorageImplementation. A root test filter
+still compiles unrelated guarded dependencies; use that existing isolated package.
+
+The public-only Portable tests, privileged actual-module authority/digest drivers
+and independent public consumers are separate evidence. These tests issue no
+public Storage service, semantic ContentValue, artifact/seal, native/store or
+release qualification. Exact reached names and obligation scopes belong to the
+current CC06 return and value-directory-status-v1.json.

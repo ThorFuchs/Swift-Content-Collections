@@ -19,6 +19,8 @@ package struct _SCCVLimits: Sendable {
     package init() {}
 }
 package enum _SCCVJSONCall: String { case admission, numberParse, numberRender, objectBuild, ordinalInteger }
+/// Selected before any call. No retry escalation or change to the old schedule.
+package enum _SCCVCallPolicy:String { case standard = "sccv-owner-logical-v1", residentRoot = "sccv-json-resident-root-v1" }
 package enum _SCCVEvent: Equatable {
     case entry, work, jsonAdmitted(_SCCVJSONCall), jsonEntered(_SCCVJSONCall), jsonReturned(_SCCVJSONCall)
     case cryptoAdmitted, cryptoBegin, cryptoBytes, cryptoUpdated, cryptoFinalize, cryptoResult
@@ -53,6 +55,7 @@ package final class _SCCVCodec {
     package static let cryptoProfile = "scc-crypto-raw-owner-v1"
     let budget: _ContentBudgetLedger
     let limits: _SCCVLimits
+    let callPolicy: _SCCVCallPolicy
     let regionBytes: UInt64
     private var quantumWork: UInt64 = 0
     #if DEBUG
@@ -60,8 +63,8 @@ package final class _SCCVCodec {
     package private(set) var _lastNativeLimits: JSONLimits?
     package private(set) var _lastCryptoChunkBytes: UInt64?
     #endif
-    package init(budget: _ContentBudgetLedger, limits: _SCCVLimits = .init()) throws {
-        self.budget = budget; self.limits = limits
+    package init(budget: _ContentBudgetLedger, limits: _SCCVLimits = .init(), callPolicy: _SCCVCallPolicy = .standard) throws {
+        self.budget = budget; self.limits = limits; self.callPolicy = callPolicy
         let values = [limits.wireBytes, limits.nodes, limits.items, limits.stringBytes, limits.keyBytes, limits.textBytes,
                       limits.depth, limits.numberTokenBytes, limits.numberDigits, limits.absoluteExponent]
         guard values.allSatisfy({ $0 < UInt64(Int.max) }), limits.depth > 0, limits.depth <= 128,
@@ -133,7 +136,8 @@ package final class _SCCVCodec {
     }
     func json<T>(_ call: _SCCVJSONCall, _ body: (JSONLimits) throws -> T) throws -> T {
         try budget.charge(.operations, amount: 1)
-        let attempt = try budget.admitUnreportedCall(work: 65536, numeric: 4096, live: min(16777216, regionBytes))
+        let requested: UInt64 = callPolicy == .residentRoot && (call == .admission || call == .objectBuild) ? 1048576 : 65536
+        let attempt = try budget.admitUnreportedCall(work: requested, numeric: 4096, live: min(16777216, regionBytes))
         defer { attempt.allowance.consumeRemaining(); attempt.retention.release() }
         do {
             var native = JSONLimits.balanced // exact selected 49-value base

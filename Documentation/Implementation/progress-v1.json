@@ -232,6 +232,6 @@
       "records": []
     }
   ],
-  "currentTranche": "Documentation/Implementation/CC05-NOTES.md",
-  "latestTranche": "CC05: receiving-owner corrections and private ordered tables/one identity row profile; return for review"
+  "currentTranche": "Documentation/Implementation/CC06-NOTES.md",
+  "latestTranche": "CC06: finite resident byte-bound value directory and selected JSON preparation; stop for review"
 }

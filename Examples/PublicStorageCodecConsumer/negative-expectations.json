@@ -138,5 +138,80 @@
     "member": "_SCCTHint",
     "reason": "has no member named",
     "module": "ContentCollectionsStorage"
+  },
+  "_SCCDirectoryKey": {
+    "member": "_SCCDirectoryKey",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCDirectoryRow": {
+    "member": "_SCCDirectoryRow",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCDirectoryPayload": {
+    "member": "_SCCDirectoryPayload",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCDirectoryValue": {
+    "member": "_SCCDirectoryValue",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCDirectoryCodec": {
+    "member": "_SCCDirectoryCodec",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCVRoot": {
+    "member": "_SCCVRoot",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCValueDirectory": {
+    "member": "_SCCValueDirectory",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCDirectoryPrepared": {
+    "member": "_SCCDirectoryPrepared",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCDirectoryEngine": {
+    "member": "_SCCDirectoryEngine",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCDirectoryLimits": {
+    "member": "_SCCDirectoryLimits",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCVCoordinates": {
+    "member": "_SCCVCoordinates",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCVCoordinate": {
+    "member": "_SCCVCoordinate",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCVCallPolicy": {
+    "member": "_SCCVCallPolicy",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCTRowValue": {
+    "member": "_SCCTRowValue",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCDirectoryEvent": {
+    "member": "_SCCDirectoryEvent",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
   }
 }

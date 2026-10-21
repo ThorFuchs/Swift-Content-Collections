@@ -1,0 +1,180 @@
+{
+  "profile": "scc-cc06-directory-faults-v1",
+  "status": "assignedNotExecuted",
+  "cases": [
+    {
+      "id": "unknown-kind",
+      "trigger": "header kind=7",
+      "expected": "artifactEncodingInvalid",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "missing-field",
+      "trigger": "omit required field",
+      "expected": "artifactEncodingInvalid",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "extra-field",
+      "trigger": "add unknown field",
+      "expected": "artifactEncodingInvalid",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "reordered-fields",
+      "trigger": "well-typed metadata in wrong stored order",
+      "expected": "artifactEncodingInvalid",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "fractional-u64",
+      "trigger": "coordinate encoded as 1.5",
+      "expected": "artifactEncodingInvalid",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "negative-u64",
+      "trigger": "coordinate encoded as -1",
+      "expected": "artifactEncodingInvalid",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "overflow-u64",
+      "trigger": "coordinate encoded as 18446744073709551616",
+      "expected": "artifactEncodingInvalid",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "wrong-key-width",
+      "trigger": "short/long header,array,member key",
+      "expected": "artifactEncodingInvalid",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "array-member-ordinal",
+      "trigger": "array child has nonnull ordinal",
+      "expected": "artifactEncodingInvalid",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "object-null-ordinal",
+      "trigger": "object child has null ordinal",
+      "expected": "artifactEncodingInvalid",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "root-offset",
+      "trigger": "rehashed well-formed root header offset=7",
+      "expected": "physicalIndexMismatch",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "extent-overflow",
+      "trigger": "offset+length exceeds U64 or source",
+      "expected": "physicalIndexMismatch",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "parent-cycle",
+      "trigger": "rehashed parent points to self/descendant",
+      "expected": "physicalIndexMismatch",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "wrong-kind-tag",
+      "trigger": "well-typed header kind disagrees with source tag",
+      "expected": "physicalIndexMismatch",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "wrong-child-count",
+      "trigger": "well-typed header count differs",
+      "expected": "physicalIndexMismatch",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "wrong-member-order",
+      "trigger": "lookup/member ordinal or exact key differs from source order",
+      "expected": "physicalIndexMismatch",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "extra-row",
+      "trigger": "well-formed row not in complete source projection",
+      "expected": "physicalIndexMismatch",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "missing-required-row",
+      "trigger": "present/in-range child or header/member row absent",
+      "expected": "artifactIntegrityFailure",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "missing-row-payload",
+      "trigger": "table authenticates row but row SCCK closure absent",
+      "expected": "artifactIntegrityFailure",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "source-corrupt",
+      "trigger": "source bytes fail expected digest/domain",
+      "expected": "artifactIntegrityFailure",
+      "rehashedStructuralInput": false
+    },
+    {
+      "id": "foreign-root",
+      "trigger": "directory/root binding observations disagree",
+      "expected": "physicalIndexMismatch",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "foreign-profile-stage",
+      "trigger": "wrong closed row profile or parent stage",
+      "expected": "typed refusal; no layout or completed bundle",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "unknown-profile",
+      "trigger": "required directory profile version not implemented",
+      "expected": "unsupportedRequiredProfile",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "forged-complete",
+      "trigger": "caller hashes/test descriptor/partial proof presented as complete",
+      "expected": "no completed bundle without full producer/validator",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "noncanonical-table",
+      "trigger": "valid alternate page packing under unqualified descriptor",
+      "expected": "physicalObjectInvalid from complete canonical audit",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "off-path-corruption",
+      "trigger": "first source leaf corrupt; prepare cross-source-leaf.target.small",
+      "expected": "selected proof can succeed; complete validator fails when reaching corrupt first leaf",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "first-too-large",
+      "trigger": "selected complete JSON one byte above caller read cap",
+      "expected": "readLimitExceeded; no truncated result",
+      "rehashedStructuralInput": true
+    },
+    {
+      "id": "real-quotas",
+      "trigger": "ancestor work/numeric/live or JSON quota exact/one-under",
+      "expected": "actual limitExceeded/counterOverflow details; no incomplete success",
+      "rehashedStructuralInput": false
+    },
+    {
+      "id": "cancel-state-lifetime",
+      "trigger": "task/signal/deadline/callback/reentry/close/result/alias boundaries",
+      "expected": "first cause retained; no late result; actual leases persist through matching bundle lifetime",
+      "rehashedStructuralInput": false
+    }
+  ]
+}

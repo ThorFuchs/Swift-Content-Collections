@@ -150,9 +150,9 @@ enum CC05 {
                     let result=try test ? reader._testPoint(query) : reader.point(query),expected=expectedQueries[i]
                     try CC05.assertKey(query,expected["query"] as! [String:Any],root:root)
                     #expect(!result.rows.isEmpty == expected["found"] as! Bool)
-                    if let ordinal=expected["ordinal"] as? String{#expect(String(result.rows[0].ordinal) == ordinal)}
+                    if let ordinal=expected["ordinal"] as? String{#expect(String(result.rows[0].ordinal!) == ordinal)}
                     let path=stage.fetched.filter{ids.contains($0)};#expect(path == expected["pagePath"] as! [String])
-                    try CC05.emit("CC05_POINT_\(row["id"]!)_\(split)_\(i)",["found":!result.rows.isEmpty,"pagePath":path,"allFetched":stage.fetched,"ordinal":result.rows.first.map{String($0.ordinal)} as Any? ?? NSNull()])
+                    try CC05.emit("CC05_POINT_\(row["id"]!)_\(split)_\(i)",["found":!result.rows.isEmpty,"pagePath":path,"allFetched":stage.fetched,"ordinal":result.rows.first.map{String($0.ordinal!)} as Any? ?? NSNull()])
                 }
                 let range=row["range"] as! [String:Any]
                 let lower=input.isEmpty ? [] : input[input.count/3].0,upper=input.isEmpty ? [255] : input[2*input.count/3].0

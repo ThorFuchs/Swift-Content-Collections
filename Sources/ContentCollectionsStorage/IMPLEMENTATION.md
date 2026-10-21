@@ -35,7 +35,7 @@ Replace Scaffold only as real implementation is introduced; a compiling empty mo
 - `ContentExportLimits`
 - `ContentExporter`
 
-## CC03 implemented subtranche
+## Historical CC03 implemented subtranche
 
 The private/package `_SCCVCodec` is the one SCCV-1 content value gateway. It invokes
 actual finite public JSONNumber parse/normalized-render, JSONObject.build and
@@ -50,3 +50,13 @@ memory backend, readers/pins, typed artifact schema, physical tree/table, public
 SCCC, seal/closure, activation/export or durability is implemented by building this
 partial module. See Documentation/Implementation/CC03-NOTES.md and
 storage-codec-status-v1.json for exact cost/ownership/qualification boundaries.
+
+## Current CC06 private scope
+
+The private SCCV/SCCK/SCCP/SCCT implementation now has exactly the identity and
+value-directory closed row codecs, complete resident-root correspondence and
+selected verified JSON preparation. All thirty public services remain absent.
+Current contracts, region formulas and assertion scopes are in CC06-NOTES.md and
+value-directory-status-v1.json / value-directory-owner-accounting-v1.json under
+Documentation/Implementation. No public semantic handles, store/pin/seal/native
+service or full-repository/release readiness follows.

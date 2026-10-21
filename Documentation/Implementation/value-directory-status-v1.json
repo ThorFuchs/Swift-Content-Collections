@@ -1,0 +1,291 @@
+{
+  "profile": "scc-cc06-value-directory-status-v1",
+  "reviewedBase": "211a6df28bdf4f471a1efea947979a4368bab6fd",
+  "scope": "Private finite resident SCCV/SCCK root binding, complete value-directory correspondence and bounded verified resident JSON preparation only; no ContentValue semantic metadata/context, artifact, seal, store, pin, native or release completion",
+  "assertions": [
+    "CC06_203_closedMalformedRowsAndNumericKeyRoutes",
+    "CC06_204_rehashedContradictionsMissingExtraForeignRootsAndCanonicalAudit",
+    "CC06_205_selectedProofOffPathCorruptionAndRequiredClosure",
+    "CC06_206_profileStageAndKeyMismatchesNeverIssueLayout",
+    "CC06_207_residentScheduleDefaultUnchangedClampsAndFullDebit",
+    "CC06_208_actualTaskCancellationInsideResidentCallFullDebit",
+    "CC06_209_exactCoordinateRowsKeysDepthAndSelectedReadLimits",
+    "CC06_210_cancellationReentryCloseCallbacksAndRetainedResult",
+    "CC06_211_foreignFailureSignalRetryDeadlineAndRealNativeDetail",
+    "CC06_212_concurrentCoordinateAdmissionSharedAncestor",
+    "CC06_213_exactTotalProofCapsSiblingOverlapAndForeignIssuer",
+    "CC06_201_allExactVectorsCoordinatesRowsPagesAndStoredValidation",
+    "CC06_202_allTypedPathsCompleteJSONAndExactSelectedProofs"
+  ],
+  "graph": {
+    "products": 16,
+    "implementationTargets": 27,
+    "rootTestTargets": 17,
+    "publicOwners": 239
+  },
+  "publicStorageServices": 0,
+  "productionRowProfiles": [
+    "scc.identity.v1",
+    "scc.value-directory.v1"
+  ],
+  "testProfile": "DEBUG scc.test.physical-row.v1; ordinary production gates reject",
+  "tasks": {
+    "T02": "inProgress",
+    "T04": "inProgress",
+    "T05": "inProgress"
+  },
+  "acceptance": [
+    {
+      "id": "A01",
+      "assertions": [
+        "CC06_203_closedMalformedRowsAndNumericKeyRoutes",
+        "CC06_206_profileStageAndKeyMismatchesNeverIssueLayout",
+        "CC06_213_exactTotalProofCapsSiblingOverlapAndForeignIssuer"
+      ],
+      "checks": [
+        "cc06-storage-private"
+      ],
+      "scope": "Private finite resident SCCV/SCCK root binding, complete value-directory correspondence and bounded verified resident JSON preparation only; no ContentValue semantic metadata/context, artifact, seal, store, pin, native or release completion"
+    },
+    {
+      "id": "A02",
+      "assertions": [
+        "CC06_203_closedMalformedRowsAndNumericKeyRoutes",
+        "CC06_201_allExactVectorsCoordinatesRowsPagesAndStoredValidation"
+      ],
+      "checks": [
+        "cc06-storage-private"
+      ],
+      "scope": "Private finite resident SCCV/SCCK root binding, complete value-directory correspondence and bounded verified resident JSON preparation only; no ContentValue semantic metadata/context, artifact, seal, store, pin, native or release completion"
+    },
+    {
+      "id": "A03",
+      "assertions": [
+        "CC06_201_allExactVectorsCoordinatesRowsPagesAndStoredValidation"
+      ],
+      "checks": [
+        "cc06-storage-private"
+      ],
+      "scope": "Private finite resident SCCV/SCCK root binding, complete value-directory correspondence and bounded verified resident JSON preparation only; no ContentValue semantic metadata/context, artifact, seal, store, pin, native or release completion"
+    },
+    {
+      "id": "A04",
+      "assertions": [
+        "CC06_209_exactCoordinateRowsKeysDepthAndSelectedReadLimits",
+        "CC06_212_concurrentCoordinateAdmissionSharedAncestor",
+        "CC06_201_allExactVectorsCoordinatesRowsPagesAndStoredValidation"
+      ],
+      "checks": [
+        "cc06-storage-private"
+      ],
+      "scope": "Private finite resident SCCV/SCCK root binding, complete value-directory correspondence and bounded verified resident JSON preparation only; no ContentValue semantic metadata/context, artifact, seal, store, pin, native or release completion"
+    },
+    {
+      "id": "A05",
+      "assertions": [
+        "CC06_204_rehashedContradictionsMissingExtraForeignRootsAndCanonicalAudit",
+        "CC06_205_selectedProofOffPathCorruptionAndRequiredClosure",
+        "CC06_213_exactTotalProofCapsSiblingOverlapAndForeignIssuer",
+        "CC06_201_allExactVectorsCoordinatesRowsPagesAndStoredValidation"
+      ],
+      "checks": [
+        "cc06-storage-private"
+      ],
+      "scope": "Private finite resident SCCV/SCCK root binding, complete value-directory correspondence and bounded verified resident JSON preparation only; no ContentValue semantic metadata/context, artifact, seal, store, pin, native or release completion"
+    },
+    {
+      "id": "A06",
+      "assertions": [
+        "CC06_204_rehashedContradictionsMissingExtraForeignRootsAndCanonicalAudit",
+        "CC06_205_selectedProofOffPathCorruptionAndRequiredClosure",
+        "CC06_202_allTypedPathsCompleteJSONAndExactSelectedProofs"
+      ],
+      "checks": [
+        "cc06-storage-private"
+      ],
+      "scope": "Private finite resident SCCV/SCCK root binding, complete value-directory correspondence and bounded verified resident JSON preparation only; no ContentValue semantic metadata/context, artifact, seal, store, pin, native or release completion"
+    },
+    {
+      "id": "A07",
+      "assertions": [
+        "CC06_205_selectedProofOffPathCorruptionAndRequiredClosure",
+        "CC06_209_exactCoordinateRowsKeysDepthAndSelectedReadLimits",
+        "CC06_202_allTypedPathsCompleteJSONAndExactSelectedProofs"
+      ],
+      "checks": [
+        "cc06-storage-private"
+      ],
+      "scope": "Private finite resident SCCV/SCCK root binding, complete value-directory correspondence and bounded verified resident JSON preparation only; no ContentValue semantic metadata/context, artifact, seal, store, pin, native or release completion"
+    },
+    {
+      "id": "A08",
+      "assertions": [
+        "CC06_203_closedMalformedRowsAndNumericKeyRoutes",
+        "CC06_204_rehashedContradictionsMissingExtraForeignRootsAndCanonicalAudit",
+        "CC06_205_selectedProofOffPathCorruptionAndRequiredClosure",
+        "CC06_206_profileStageAndKeyMismatchesNeverIssueLayout"
+      ],
+      "checks": [
+        "cc06-storage-private"
+      ],
+      "scope": "Private finite resident SCCV/SCCK root binding, complete value-directory correspondence and bounded verified resident JSON preparation only; no ContentValue semantic metadata/context, artifact, seal, store, pin, native or release completion"
+    },
+    {
+      "id": "A09",
+      "assertions": [
+        "CC06_207_residentScheduleDefaultUnchangedClampsAndFullDebit",
+        "CC06_208_actualTaskCancellationInsideResidentCallFullDebit",
+        "CC06_209_exactCoordinateRowsKeysDepthAndSelectedReadLimits",
+        "CC06_211_foreignFailureSignalRetryDeadlineAndRealNativeDetail",
+        "CC06_212_concurrentCoordinateAdmissionSharedAncestor",
+        "CC06_213_exactTotalProofCapsSiblingOverlapAndForeignIssuer"
+      ],
+      "checks": [
+        "cc06-storage-private"
+      ],
+      "scope": "Private finite resident SCCV/SCCK root binding, complete value-directory correspondence and bounded verified resident JSON preparation only; no ContentValue semantic metadata/context, artifact, seal, store, pin, native or release completion"
+    },
+    {
+      "id": "A10",
+      "assertions": [
+        "CC06_208_actualTaskCancellationInsideResidentCallFullDebit",
+        "CC06_210_cancellationReentryCloseCallbacksAndRetainedResult",
+        "CC06_211_foreignFailureSignalRetryDeadlineAndRealNativeDetail",
+        "CC06_213_exactTotalProofCapsSiblingOverlapAndForeignIssuer"
+      ],
+      "checks": [
+        "cc06-storage-private"
+      ],
+      "scope": "Private finite resident SCCV/SCCK root binding, complete value-directory correspondence and bounded verified resident JSON preparation only; no ContentValue semantic metadata/context, artifact, seal, store, pin, native or release completion"
+    },
+    {
+      "id": "A11",
+      "assertions": [
+        "CC06_201_allExactVectorsCoordinatesRowsPagesAndStoredValidation",
+        "CC06_202_allTypedPathsCompleteJSONAndExactSelectedProofs"
+      ],
+      "checks": [
+        "cc06-storage-private"
+      ],
+      "scope": "Private finite resident SCCV/SCCK root binding, complete value-directory correspondence and bounded verified resident JSON preparation only; no ContentValue semantic metadata/context, artifact, seal, store, pin, native or release completion"
+    },
+    {
+      "id": "A12",
+      "assertions": [
+        "CC06_203_closedMalformedRowsAndNumericKeyRoutes",
+        "CC06_204_rehashedContradictionsMissingExtraForeignRootsAndCanonicalAudit",
+        "CC06_205_selectedProofOffPathCorruptionAndRequiredClosure",
+        "CC06_206_profileStageAndKeyMismatchesNeverIssueLayout",
+        "CC06_207_residentScheduleDefaultUnchangedClampsAndFullDebit",
+        "CC06_208_actualTaskCancellationInsideResidentCallFullDebit",
+        "CC06_209_exactCoordinateRowsKeysDepthAndSelectedReadLimits",
+        "CC06_210_cancellationReentryCloseCallbacksAndRetainedResult",
+        "CC06_211_foreignFailureSignalRetryDeadlineAndRealNativeDetail",
+        "CC06_212_concurrentCoordinateAdmissionSharedAncestor",
+        "CC06_213_exactTotalProofCapsSiblingOverlapAndForeignIssuer",
+        "CC06_201_allExactVectorsCoordinatesRowsPagesAndStoredValidation",
+        "CC06_202_allTypedPathsCompleteJSONAndExactSelectedProofs"
+      ],
+      "checks": [
+        "cc06-storage-private"
+      ],
+      "scope": "Private finite resident SCCV/SCCK root binding, complete value-directory correspondence and bounded verified resident JSON preparation only; no ContentValue semantic metadata/context, artifact, seal, store, pin, native or release completion"
+    }
+  ],
+  "obligations": [
+    {
+      "key": "S09:requirement:S09-R012",
+      "assertions": [
+        "CC06_203_closedMalformedRowsAndNumericKeyRoutes",
+        "CC06_204_rehashedContradictionsMissingExtraForeignRootsAndCanonicalAudit",
+        "CC06_205_selectedProofOffPathCorruptionAndRequiredClosure",
+        "CC06_206_profileStageAndKeyMismatchesNeverIssueLayout",
+        "CC06_207_residentScheduleDefaultUnchangedClampsAndFullDebit",
+        "CC06_208_actualTaskCancellationInsideResidentCallFullDebit",
+        "CC06_209_exactCoordinateRowsKeysDepthAndSelectedReadLimits",
+        "CC06_210_cancellationReentryCloseCallbacksAndRetainedResult",
+        "CC06_211_foreignFailureSignalRetryDeadlineAndRealNativeDetail",
+        "CC06_212_concurrentCoordinateAdmissionSharedAncestor",
+        "CC06_213_exactTotalProofCapsSiblingOverlapAndForeignIssuer",
+        "CC06_201_allExactVectorsCoordinatesRowsPagesAndStoredValidation",
+        "CC06_202_allTypedPathsCompleteJSONAndExactSelectedProofs"
+      ],
+      "scope": "Private finite resident SCCV/SCCK root binding, complete value-directory correspondence and bounded verified resident JSON preparation only; no ContentValue semantic metadata/context, artifact, seal, store, pin, native or release completion",
+      "checks": [
+        "cc06-storage-private"
+      ],
+      "state": "inProgress"
+    },
+    {
+      "key": "S09:requirement:S09-R013",
+      "assertions": [
+        "CC06_203_closedMalformedRowsAndNumericKeyRoutes",
+        "CC06_204_rehashedContradictionsMissingExtraForeignRootsAndCanonicalAudit",
+        "CC06_205_selectedProofOffPathCorruptionAndRequiredClosure",
+        "CC06_206_profileStageAndKeyMismatchesNeverIssueLayout",
+        "CC06_207_residentScheduleDefaultUnchangedClampsAndFullDebit",
+        "CC06_208_actualTaskCancellationInsideResidentCallFullDebit",
+        "CC06_209_exactCoordinateRowsKeysDepthAndSelectedReadLimits",
+        "CC06_210_cancellationReentryCloseCallbacksAndRetainedResult",
+        "CC06_211_foreignFailureSignalRetryDeadlineAndRealNativeDetail",
+        "CC06_212_concurrentCoordinateAdmissionSharedAncestor",
+        "CC06_213_exactTotalProofCapsSiblingOverlapAndForeignIssuer",
+        "CC06_201_allExactVectorsCoordinatesRowsPagesAndStoredValidation",
+        "CC06_202_allTypedPathsCompleteJSONAndExactSelectedProofs"
+      ],
+      "scope": "Private finite resident SCCV/SCCK root binding, complete value-directory correspondence and bounded verified resident JSON preparation only; no ContentValue semantic metadata/context, artifact, seal, store, pin, native or release completion",
+      "checks": [
+        "cc06-storage-private"
+      ],
+      "state": "inProgress"
+    },
+    {
+      "key": "S09:scenario:Q-S09-012",
+      "assertions": [
+        "CC06_203_closedMalformedRowsAndNumericKeyRoutes",
+        "CC06_204_rehashedContradictionsMissingExtraForeignRootsAndCanonicalAudit",
+        "CC06_205_selectedProofOffPathCorruptionAndRequiredClosure",
+        "CC06_206_profileStageAndKeyMismatchesNeverIssueLayout",
+        "CC06_207_residentScheduleDefaultUnchangedClampsAndFullDebit",
+        "CC06_208_actualTaskCancellationInsideResidentCallFullDebit",
+        "CC06_209_exactCoordinateRowsKeysDepthAndSelectedReadLimits",
+        "CC06_210_cancellationReentryCloseCallbacksAndRetainedResult",
+        "CC06_211_foreignFailureSignalRetryDeadlineAndRealNativeDetail",
+        "CC06_212_concurrentCoordinateAdmissionSharedAncestor",
+        "CC06_213_exactTotalProofCapsSiblingOverlapAndForeignIssuer",
+        "CC06_201_allExactVectorsCoordinatesRowsPagesAndStoredValidation",
+        "CC06_202_allTypedPathsCompleteJSONAndExactSelectedProofs"
+      ],
+      "scope": "Private finite resident SCCV/SCCK root binding, complete value-directory correspondence and bounded verified resident JSON preparation only; no ContentValue semantic metadata/context, artifact, seal, store, pin, native or release completion",
+      "checks": [
+        "cc06-storage-private"
+      ],
+      "state": "inProgress"
+    },
+    {
+      "key": "S09:scenario:Q-S09-013",
+      "assertions": [
+        "CC06_203_closedMalformedRowsAndNumericKeyRoutes",
+        "CC06_204_rehashedContradictionsMissingExtraForeignRootsAndCanonicalAudit",
+        "CC06_205_selectedProofOffPathCorruptionAndRequiredClosure",
+        "CC06_206_profileStageAndKeyMismatchesNeverIssueLayout",
+        "CC06_207_residentScheduleDefaultUnchangedClampsAndFullDebit",
+        "CC06_208_actualTaskCancellationInsideResidentCallFullDebit",
+        "CC06_209_exactCoordinateRowsKeysDepthAndSelectedReadLimits",
+        "CC06_210_cancellationReentryCloseCallbacksAndRetainedResult",
+        "CC06_211_foreignFailureSignalRetryDeadlineAndRealNativeDetail",
+        "CC06_212_concurrentCoordinateAdmissionSharedAncestor",
+        "CC06_213_exactTotalProofCapsSiblingOverlapAndForeignIssuer",
+        "CC06_201_allExactVectorsCoordinatesRowsPagesAndStoredValidation",
+        "CC06_202_allTypedPathsCompleteJSONAndExactSelectedProofs"
+      ],
+      "scope": "Private finite resident SCCV/SCCK root binding, complete value-directory correspondence and bounded verified resident JSON preparation only; no ContentValue semantic metadata/context, artifact, seal, store, pin, native or release completion",
+      "checks": [
+        "cc06-storage-private"
+      ],
+      "state": "inProgress"
+    }
+  ],
+  "completeRepository": false,
+  "releaseReady": false
+}
