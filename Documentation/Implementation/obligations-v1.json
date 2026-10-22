@@ -7063,10 +7063,11 @@
       ],
       "state": "inProgress",
       "checks": [
-        "cc06-storage-private"
+        "cc06-storage-private",
+        "cc07-storage-private"
       ],
       "blocker": null,
-      "scope": "Private finite resident SCCV/SCCK root binding, complete value-directory correspondence and bounded verified resident JSON preparation only; no ContentValue semantic metadata/context, artifact, seal, store, pin, native or release completion",
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion",
       "assertions": [
         "CC06_203_closedMalformedRowsAndNumericKeyRoutes",
         "CC06_204_rehashedContradictionsMissingExtraForeignRootsAndCanonicalAudit",
@@ -7080,7 +7081,20 @@
         "CC06_212_concurrentCoordinateAdmissionSharedAncestor",
         "CC06_213_exactTotalProofCapsSiblingOverlapAndForeignIssuer",
         "CC06_201_allExactVectorsCoordinatesRowsPagesAndStoredValidation",
-        "CC06_202_allTypedPathsCompleteJSONAndExactSelectedProofs"
+        "CC06_202_allTypedPathsCompleteJSONAndExactSelectedProofs",
+        "CC07_301_denseSmallKeysFullDirectoryAndUnchangedPacking",
+        "CC07_302_303_codecOnlyExactTypedRoundTripsAndHistoricalPrimitive",
+        "CC07_304_305_allPairsTwoSplitsProducerAndUnqualifiedStoredValidation",
+        "CC07_306_allRehashedAndLiteralRecordFaults",
+        "CC07_307_everyAssignedPhysicalFaultProducerAndStored",
+        "CC07_308_recordCodecDimensionBoundariesAnd49ActualOptions",
+        "CC07_308_dependencyRoleAndCombinedProofBoundaries",
+        "CC07_309_hashExactEscrowScratchAndCancellationQuanta",
+        "CC07_309_actualTaskForeignQuotaSignalAndTimerPreservation",
+        "CC07_310_pairCallbacksCloseReentryErrorsAndPublicationHealth",
+        "CC07_310_retainedPairAliasesAncestryAndSimultaneousRecordOverlap",
+        "CC07_310_concurrentAuxiliaryAdmissionHasAtomicSharedAncestor",
+        "CC07_310_recordGatewayHealthAroundActualNativeCalls"
       ]
     },
     {
@@ -7097,7 +7111,8 @@
       "state": "inProgress",
       "checks": [
         "cc05-storage-private",
-        "cc06-storage-private"
+        "cc06-storage-private",
+        "cc07-storage-private"
       ],
       "blocker": null,
       "assertions": [
@@ -7124,9 +7139,22 @@
         "CC06_212_concurrentCoordinateAdmissionSharedAncestor",
         "CC06_213_exactTotalProofCapsSiblingOverlapAndForeignIssuer",
         "CC06_201_allExactVectorsCoordinatesRowsPagesAndStoredValidation",
-        "CC06_202_allTypedPathsCompleteJSONAndExactSelectedProofs"
+        "CC06_202_allTypedPathsCompleteJSONAndExactSelectedProofs",
+        "CC07_301_denseSmallKeysFullDirectoryAndUnchangedPacking",
+        "CC07_302_303_codecOnlyExactTypedRoundTripsAndHistoricalPrimitive",
+        "CC07_304_305_allPairsTwoSplitsProducerAndUnqualifiedStoredValidation",
+        "CC07_306_allRehashedAndLiteralRecordFaults",
+        "CC07_307_everyAssignedPhysicalFaultProducerAndStored",
+        "CC07_308_recordCodecDimensionBoundariesAnd49ActualOptions",
+        "CC07_308_dependencyRoleAndCombinedProofBoundaries",
+        "CC07_309_hashExactEscrowScratchAndCancellationQuanta",
+        "CC07_309_actualTaskForeignQuotaSignalAndTimerPreservation",
+        "CC07_310_pairCallbacksCloseReentryErrorsAndPublicationHealth",
+        "CC07_310_retainedPairAliasesAncestryAndSimultaneousRecordOverlap",
+        "CC07_310_concurrentAuxiliaryAdmissionHasAtomicSharedAncestor",
+        "CC07_310_recordGatewayHealthAroundActualNativeCalls"
       ],
-      "scope": "Private finite resident SCCV/SCCK root binding, complete value-directory correspondence and bounded verified resident JSON preparation only; no ContentValue semantic metadata/context, artifact, seal, store, pin, native or release completion"
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion"
     },
     {
       "key": "S09:requirement:S09-R014",
@@ -7771,10 +7799,11 @@
       ],
       "state": "inProgress",
       "checks": [
-        "cc06-storage-private"
+        "cc06-storage-private",
+        "cc07-storage-private"
       ],
       "blocker": null,
-      "scope": "Private finite resident SCCV/SCCK root binding, complete value-directory correspondence and bounded verified resident JSON preparation only; no ContentValue semantic metadata/context, artifact, seal, store, pin, native or release completion",
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion",
       "assertions": [
         "CC06_203_closedMalformedRowsAndNumericKeyRoutes",
         "CC06_204_rehashedContradictionsMissingExtraForeignRootsAndCanonicalAudit",
@@ -7788,7 +7817,20 @@
         "CC06_212_concurrentCoordinateAdmissionSharedAncestor",
         "CC06_213_exactTotalProofCapsSiblingOverlapAndForeignIssuer",
         "CC06_201_allExactVectorsCoordinatesRowsPagesAndStoredValidation",
-        "CC06_202_allTypedPathsCompleteJSONAndExactSelectedProofs"
+        "CC06_202_allTypedPathsCompleteJSONAndExactSelectedProofs",
+        "CC07_301_denseSmallKeysFullDirectoryAndUnchangedPacking",
+        "CC07_302_303_codecOnlyExactTypedRoundTripsAndHistoricalPrimitive",
+        "CC07_304_305_allPairsTwoSplitsProducerAndUnqualifiedStoredValidation",
+        "CC07_306_allRehashedAndLiteralRecordFaults",
+        "CC07_307_everyAssignedPhysicalFaultProducerAndStored",
+        "CC07_308_recordCodecDimensionBoundariesAnd49ActualOptions",
+        "CC07_308_dependencyRoleAndCombinedProofBoundaries",
+        "CC07_309_hashExactEscrowScratchAndCancellationQuanta",
+        "CC07_309_actualTaskForeignQuotaSignalAndTimerPreservation",
+        "CC07_310_pairCallbacksCloseReentryErrorsAndPublicationHealth",
+        "CC07_310_retainedPairAliasesAncestryAndSimultaneousRecordOverlap",
+        "CC07_310_concurrentAuxiliaryAdmissionHasAtomicSharedAncestor",
+        "CC07_310_recordGatewayHealthAroundActualNativeCalls"
       ]
     },
     {
@@ -7805,7 +7847,8 @@
       "state": "inProgress",
       "checks": [
         "cc05-storage-private",
-        "cc06-storage-private"
+        "cc06-storage-private",
+        "cc07-storage-private"
       ],
       "blocker": null,
       "assertions": [
@@ -7832,9 +7875,22 @@
         "CC06_212_concurrentCoordinateAdmissionSharedAncestor",
         "CC06_213_exactTotalProofCapsSiblingOverlapAndForeignIssuer",
         "CC06_201_allExactVectorsCoordinatesRowsPagesAndStoredValidation",
-        "CC06_202_allTypedPathsCompleteJSONAndExactSelectedProofs"
+        "CC06_202_allTypedPathsCompleteJSONAndExactSelectedProofs",
+        "CC07_301_denseSmallKeysFullDirectoryAndUnchangedPacking",
+        "CC07_302_303_codecOnlyExactTypedRoundTripsAndHistoricalPrimitive",
+        "CC07_304_305_allPairsTwoSplitsProducerAndUnqualifiedStoredValidation",
+        "CC07_306_allRehashedAndLiteralRecordFaults",
+        "CC07_307_everyAssignedPhysicalFaultProducerAndStored",
+        "CC07_308_recordCodecDimensionBoundariesAnd49ActualOptions",
+        "CC07_308_dependencyRoleAndCombinedProofBoundaries",
+        "CC07_309_hashExactEscrowScratchAndCancellationQuanta",
+        "CC07_309_actualTaskForeignQuotaSignalAndTimerPreservation",
+        "CC07_310_pairCallbacksCloseReentryErrorsAndPublicationHealth",
+        "CC07_310_retainedPairAliasesAncestryAndSimultaneousRecordOverlap",
+        "CC07_310_concurrentAuxiliaryAdmissionHasAtomicSharedAncestor",
+        "CC07_310_recordGatewayHealthAroundActualNativeCalls"
       ],
-      "scope": "Private finite resident SCCV/SCCK root binding, complete value-directory correspondence and bounded verified resident JSON preparation only; no ContentValue semantic metadata/context, artifact, seal, store, pin, native or release completion"
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion"
     },
     {
       "key": "S09:scenario:Q-S09-014",
