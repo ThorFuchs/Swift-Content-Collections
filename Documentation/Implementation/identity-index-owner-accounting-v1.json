@@ -1,0 +1,47 @@
+{
+  "profile": "scc-cc08-identity-owner-accounting-v1",
+  "owner": "Sources/ContentCollectionsStorage/IdentityIndex.swift",
+  "workspace": "65536 + recordsCap*(2*keyBytesCap+256) + 4*pathBytesCap + 128*pathSegmentsCap",
+  "defaultWorkspace": 2443264,
+  "lookupRegion": "4096 + 2*keyBytesCap",
+  "defaultLookupRegion": 6144,
+  "census": "Owned admitted generation/collection/path, exact UTF8 keys and UInt64 ordinals plus two bounded index-sort arrays; no encoded row corpus or String identity map",
+  "work": "Checked charged UTF8 measurement/copy/key admission, each record/path step, sorting initialization/merge and byte comparator, canonical audit and each correspondence point; owner checkpoints <=1024 work and around callbacks/native calls",
+  "limits": {
+    "records": 1024,
+    "keyBytes": 1024,
+    "collectionBytes": 1024,
+    "pathSegments": 16,
+    "pathBytes": 4096,
+    "globalProofObjects": 250000,
+    "globalProofBytes": 134217728,
+    "lookupObjects": 1024,
+    "lookupBytes": 1048576,
+    "innerPairObjects": 100000,
+    "innerPairBytes": 16777216
+  },
+  "proof": "Every repeated nested fetch consumes global allowance; actual output length checked before use. Smaller pair/directory/table/codec/ancestor caps remain effective.",
+  "JSON": {
+    "standardWork": 65536,
+    "numeric": 4096,
+    "sourceD06AdmissionObjectBuild": 1048576,
+    "actualOptionFields": 49,
+    "fullUnreportedDebit": true
+  },
+  "hash": {
+    "domain": "scc.artifact-record.v1",
+    "framedLength": "wireLength + 52",
+    "work": "256 + 128*(5 + ceil(wireLength/1024))",
+    "scratch": 5152,
+    "actualByteWorkAdditional": true,
+    "fullUnreportedDebit": true
+  },
+  "lifetime": "Completed index retains admitted census/workspace, verified root-directory pair, artifact record and producer layout when present. Lookup retains completed binding and query/result region. Closed scopes retain ancestry through actual owners. Stage failure is not rollback; stage owns provisional objects until actual release.",
+  "authority": "Only complete producer/stored routes issue fileprivate index; observation row reader cannot mint SCCTLayout/index/lookup. Private lookup issues no locator/pin/I/O grant.",
+  "limitations": [
+    "Finite resident lane only",
+    "Logical bounds are not RSS/CPU/disk/native-preemption guarantees",
+    "Private aliases require matching bundle owners",
+    "Existing Core audit ancestry/cancellation-quantum findings remain open"
+  ]
+}

@@ -1,6 +1,6 @@
 # ContentCollectionsStorage
 
-Tasks: T05. Dependencies: ContentCollectionsCore, _ContentDigestSupport.
+Tasks: T05. Dependencies: ContentCollectionsCore, JSON, _ContentDigestSupport.
 
 Replace Scaffold only as real implementation is introduced; a compiling empty module is not acceptance. Exact public owners and contract search references are in Documentation/Implementation/api-tasks-v1.json. Public surface entries owned here:
 
@@ -51,7 +51,7 @@ SCCC, seal/closure, activation/export or durability is implemented by building t
 partial module. See Documentation/Implementation/CC03-NOTES.md and
 storage-codec-status-v1.json for exact cost/ownership/qualification boundaries.
 
-## Current CC06 private scope
+## Historical CC06 private scope
 
 The private SCCV/SCCK/SCCP/SCCT implementation now has exactly the identity and
 value-directory closed row codecs, complete resident-root correspondence and
@@ -60,3 +60,9 @@ Current contracts, region formulas and assertion scopes are in CC06-NOTES.md and
 value-directory-status-v1.json / value-directory-owner-accounting-v1.json under
 Documentation/Implementation. No public semantic handles, store/pin/seal/native
 service or full-repository/release readiness follows.
+
+## Current CC08 private scope
+
+The current navigation registers are [CC08 notes](../../Documentation/Implementation/CC08-NOTES.md), [identity status](../../Documentation/Implementation/identity-index-status-v1.json), [ownership accounting](../../Documentation/Implementation/identity-index-owner-accounting-v1.json) and [progress](../../Documentation/Implementation/progress-v1.json). The completed CC07 physical root/directory pair remains the prerequisite; its historical scope is in [CC07 notes](../../Documentation/Implementation/CC07-NOTES.md).
+
+CC08 adds one private complete finite resident identity-index producer/stored validator and bounded lookup. None emits no index; optional admits absence only. Stored validation binds an independently supplied generation/collection/rootMode/concrete policy and revalidates complete current pair/table/source correspondence. Private row observation grants no layout/completion authority. All thirty public services, public Compiler policy/origin/semantic qualification, manifests/seals/stores/pins and native services remain pending.

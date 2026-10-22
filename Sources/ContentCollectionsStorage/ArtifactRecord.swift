@@ -9,6 +9,7 @@ package struct _SCCArtifactTable { package let height:UInt64; package let root:_
 package enum _SCCArtifactContext {
     case target(_SCCArtifactTree)
     case directory(tree:_SCCArtifactTree,nodes:UInt64,source:_SCCArtifactSource,table:_SCCArtifactTable)
+    case identity(_SCCIdentityContext)
 }
 package struct _SCCArtifactDependency { package let ordinal:UInt64; package let revision:ContentRevisionID; package let role:String }
 package struct _SCCArtifactDescriptor {
@@ -97,12 +98,12 @@ package final class _SCCArtifactRecordCodec {
     private func object(_ fields:[(String,JSON)])throws->JSON {
         .object(try value.json(.objectBuild){options in try JSONObject.build(limits:options){a in for (k,v) in fields{try owner.work(1);try a.append(k,value:v)}}})
     }
-    private func digest(_ j:JSON,prefix:String)throws->[UInt8] {
+    private func digest(_ j:JSON,prefix:String,digits:Int=64)throws->[UInt8] {
         let s=try text(j)
         var iterator=s.utf8.makeIterator()
         for b in prefix.utf8 {try owner.work(1);guard iterator.next()==b else {throw owner.fail(.artifactEncodingInvalid)}}
         var out:[UInt8]=[];out.reserveCapacity(32);var high:UInt8?
-        for _ in 0..<64 {
+        for _ in 0..<digits {
             try owner.work(1)
             guard let b=iterator.next() else {throw owner.fail(.artifactEncodingInvalid)}
             let n:UInt8
@@ -141,6 +142,19 @@ package final class _SCCArtifactRecordCodec {
             let source=try _SCCArtifactSource(blob:ContentBlobID(verifiedBytes:digest(s[0].value,prefix:"sha256:")),length:integer(s[1].value),tree:tree(s[2].value))
             let t=try names(c[5].value,["height","root","rowCount"])
             context = try .directory(tree:tree(c[0].value),nodes:integer(c[1].value),source:source,table:.init(height:integer(t[0].value),root:_SCCKID(digest(t[1].value,prefix:"o1-")),rows:integer(t[2].value)))
+        } else if try compare(kind,"identityIndex")==0 {
+            try required(o[4].value,"scct-1")
+            let c=try names(o[2].value,["anonymousCount","byteTree","collectionID","generationID","identifiedCount","policy","profile","recordCount","rootArtifact","rootMode","rowProfile","table"])
+            try required(c[6].value,"scc.identity-index-context.v1");try required(c[10].value,"scc.identity.v1")
+            let mode=try text(c[9].value)
+            if try compare(mode,"document")==0 {throw owner.fail(.wrongRootMode)}
+            try required(c[9].value,"records")
+            let collection=try text(c[2].value);guard !collection.isEmpty else {throw owner.fail(.artifactEncodingInvalid)}
+            let generation=try ContentGenerationID(verifiedBytes:digest(c[3].value,prefix:"g1-",digits:32))
+            let t=try names(c[11].value,["height","root","rowCount"])
+            context = try .identity(.init(anonymous:integer(c[0].value),tree:tree(c[1].value),collection:collection,generation:generation,
+                identified:integer(c[4].value),policy:parseIdentityPolicy(c[5].value),records:integer(c[7].value),
+                rootArtifact:ContentRevisionID(verifiedBytes:digest(c[8].value,prefix:"r1-")),table:.init(height:integer(t[0].value),root:_SCCKID(digest(t[1].value,prefix:"o1-")),rows:integer(t[2].value))))
         } else {throw owner.fail(.unsupportedRequiredProfile)}
         guard case .array(let array)=o[3].value else {throw owner.fail(.artifactEncodingInvalid)}
         try owner.cap(UInt64(array.count),limits.dependencies)
@@ -159,10 +173,63 @@ package final class _SCCArtifactRecordCodec {
             let source=try object([("blobID",.string(s.blob.description)),("byteLength",number(s.length)),("byteTree",treeJSON(s.tree)),("format",.string("sccv-1"))])
             let tab=try object([("height",number(table.height)),("root",.string(table.root.description)),("rowCount",number(table.rows))])
             context=try object([("byteTree",treeJSON(t)),("nodeCount",number(n)),("profile",.string("scc.value-directory-context.v1")),("rowProfile",.string("scc.value-directory.v1")),("source",source),("table",tab)]);format="scct-1";kind="semanticMetadata"
+        case .identity(let i):
+            let table=try object([("height",number(i.table.height)),("root",.string(i.table.root.description)),("rowCount",number(i.table.rows))])
+            context=try object([("anonymousCount",number(i.anonymous)),("byteTree",treeJSON(i.tree)),("collectionID",.string(i.collection)),
+                ("generationID",.string(i.generation.description)),("identifiedCount",number(i.identified)),("policy",identityPolicyJSON(i.policy)),
+                ("profile",.string("scc.identity-index-context.v1")),("recordCount",number(i.records)),("rootArtifact",.string(i.rootArtifact.description)),
+                ("rootMode",.string("records")),("rowProfile",.string("scc.identity.v1")),("table",table)])
+            format="scct-1";kind="identityIndex"
         }
         var deps:[JSON]=[];deps.reserveCapacity(d.dependencies.count)
         for d in d.dependencies {deps.append(try object([("ordinal",number(d.ordinal)),("revisionID",.string(d.revision.description)),("role",.string(d.role))]))}
         return try object([("blobID",.string(d.blob.description)),("byteLength",number(d.length)),("context",context),("dependencies",.array(deps)),("format",.string(format)),("kind",.string(kind))])
+    }
+    private func parseIdentityPolicy(_ j:JSON)throws->_SCCIdentityPolicy {
+        let o=try names(j,["mode","path","profile"]);try required(o[2].value,"scc.identity-path-policy.v1")
+        let mode=try text(o[0].value)
+        guard try compare(mode,"optional")==0 || compare(mode,"required")==0 else {throw owner.fail(.unsupportedRequiredProfile)}
+        guard case .array(let a)=o[1].value else {throw owner.fail(.artifactEncodingInvalid)}
+        try owner.cap(UInt64(a.count),16)
+        var path:[ContentPathSegment]=[];path.reserveCapacity(a.count);var encoded:UInt64=0
+        let pathCap=min(4096,owner.budget.snapshot().caps[.typedPathEncodedBytes]!)
+        for item in a {
+            guard case .object(let step)=item,step.count==1 else {throw owner.fail(.artifactEncodingInvalid)}
+            encoded=try owner.add(encoded,9);try owner.cap(encoded,pathCap)
+            if try compare(step[0].key.string,"property")==0 {
+                let s=try text(step[0].value)
+                // Decoded text lives in the record's retained SCCV/auxiliary region;
+                // this public constructor has a fixed <=1024-byte admitted bound.
+                var n:UInt64=0
+                for _ in s.utf8 {try owner.work(1);n=try owner.add(n,1);try owner.cap(n,min(pathCap-encoded,min(1024,owner.budget.snapshot().caps[.persistedJSONKeyBytes]!)))}
+                encoded=try owner.add(encoded,n)
+                try owner.work(n);path.append(.property(JSONKey(s)))
+            } else if try compare(step[0].key.string,"index")==0 {path.append(.index(try integer(step[0].value)))}
+            else {throw owner.fail(.artifactEncodingInvalid)}
+        }
+        try identityPathBounds(path)
+        return try compare(mode,"optional")==0 ? .optional(path):.required(path)
+    }
+    private func identityPathBounds(_ path:[ContentPathSegment])throws {
+        try owner.cap(UInt64(path.count),16)
+        var count:UInt64=0
+        for s in path {
+            count=try owner.add(count,9)
+            if case .property(let key)=s {
+                var size:UInt64=0
+                for _ in key.string.utf8 {try owner.work(1);size=try owner.add(size,1);try owner.cap(size,min(1024,owner.budget.snapshot().caps[.persistedJSONKeyBytes]!))}
+                count=try owner.add(count,size)
+            }
+            try owner.cap(count,min(4096,owner.budget.snapshot().caps[.typedPathEncodedBytes]!))
+        }
+    }
+    private func identityPolicyJSON(_ policy:_SCCIdentityPolicy)throws->JSON {
+        let mode:String,path:[ContentPathSegment]
+        switch policy {case .optional(let p):mode="optional";path=p;case .required(let p):mode="required";path=p;default:throw owner.fail(.unsupportedRequiredProfile)}
+        try identityPathBounds(path)
+        var steps:[JSON]=[];steps.reserveCapacity(path.count)
+        for s in path {switch s {case .property(let k):steps.append(try object([("property",.string(k.string))]));case .index(let n):steps.append(try object([("index",number(n))]))}}
+        return try object([("mode",.string(mode)),("path",.array(steps)),("profile",.string("scc.identity-path-policy.v1"))])
     }
     /// Actual streamed SCCD. Input belongs to an admitted record region.
     private func hash(_ wire:_SCCVBytes)throws->ContentRevisionID {

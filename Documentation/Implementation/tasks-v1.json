@@ -7,7 +7,7 @@
       "requires": [],
       "owners": [],
       "work": "Record Swift 6.4, host/SDK/architecture, clean source identity and actual resolver closure; run manifest dump and lock audit.",
-      "state": "notStarted",
+      "state": "completed",
       "blocker": null,
       "acceptance": "Implemented contracts and positive/negative assertions with exact source/build/lock/fixture evidence; guard removal or empty/skip tests cannot complete a task."
     },
@@ -21,7 +21,7 @@
         "ContentCollectionsCore"
       ],
       "work": "Implement semantic IDs, presence, exact addressing, resident values, descriptors and pure ports from S01 and later ownership refinements.",
-      "state": "notStarted",
+      "state": "inProgress",
       "blocker": null,
       "acceptance": "Implemented contracts and positive/negative assertions with exact source/build/lock/fixture evidence; guard removal or empty/skip tests cannot complete a task."
     },
@@ -359,5 +359,6 @@
       "blocker": "Full completion depends on T15/T19 plus actual native/platform/runtime/notice qualification.",
       "acceptance": "Implemented contracts and positive/negative assertions with exact source/build/lock/fixture evidence; guard removal or empty/skip tests cannot complete a task."
     }
-  ]
+  ],
+  "executionStatusRegister": "Documentation/Implementation/progress-v1.json; current bounded tranche: identity-index-status-v1.json. Historical task assignment does not establish execution."
 }

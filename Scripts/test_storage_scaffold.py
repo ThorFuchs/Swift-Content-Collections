@@ -30,9 +30,9 @@ class StorageScaffoldChecks(unittest.TestCase):
     p=root/parent;p.mkdir(parents=True);(p/'link').symlink_to('missing')
    self.assertEqual(sorted(authored_symlinks(root)),['Documentation/StorageImplementation/.build/link','Fixtures/.build/link'])
  def test_CC03_AUD_004_no_public_codec_or_constructor(self):
-  files=list((ROOT/'Sources/ContentCollectionsStorage').glob('*.swift'));self.assertEqual(len(files),9)
+  files=list((ROOT/'Sources/ContentCollectionsStorage').glob('*.swift'));self.assertEqual(len(files),10)
   for p in files:
    self.assertNotRegex(p.read_text(),r'(?m)^\s*public\s+(?:struct|class|enum|func|protocol)\b')
    self.assertNotIn('import ContentCollectionsCompiler',p.read_text())
-  self.assertEqual(len(list((ROOT/'Examples/PublicStorageCodecConsumer/Negative').glob('*.swift'))),58)
+  self.assertEqual(len(list((ROOT/'Examples/PublicStorageCodecConsumer/Negative').glob('*.swift'))),67)
 if __name__=='__main__':unittest.main(verbosity=2)

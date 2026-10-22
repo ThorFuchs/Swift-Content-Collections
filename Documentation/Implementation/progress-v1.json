@@ -114,10 +114,11 @@
         "cc03-storage-private",
         "cc04-storage-private",
         "cc05-storage-private",
-        "cc07-storage-private"
+        "cc07-storage-private",
+        "cc08-storage-private"
       ],
-      "reason": "CC07 private owner integration only; full canonical task remains partial",
-      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion"
+      "reason": "CC08 private owner integration only; full canonical task remains partial",
+      "scope": "Private complete finite resident identity-index projection, exact typed artifact binding, full stored validation and bounded observation lookup; Mac arm64 debug only; no public semantic/policy/store/manifest/seal/native/release completion"
     },
     {
       "id": "T03",
@@ -132,10 +133,11 @@
         "cc02-digest-driver",
         "cc04-storage-private",
         "cc05-storage-private",
-        "cc07-storage-private"
+        "cc07-storage-private",
+        "cc08-storage-private"
       ],
-      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion",
-      "reason": "CC07 private owner integration only; full canonical task remains partial"
+      "scope": "Private complete finite resident identity-index projection, exact typed artifact binding, full stored validation and bounded observation lookup; Mac arm64 debug only; no public semantic/policy/store/manifest/seal/native/release completion",
+      "reason": "CC08 private owner integration only; full canonical task remains partial"
     },
     {
       "id": "T05",
@@ -146,10 +148,11 @@
         "cc03-storage-external",
         "cc04-storage-private",
         "cc05-storage-private",
-        "cc07-storage-private"
+        "cc07-storage-private",
+        "cc08-storage-private"
       ],
-      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion",
-      "reason": "CC07 private owner integration only; full canonical task remains partial"
+      "scope": "Private complete finite resident identity-index projection, exact typed artifact binding, full stored validation and bounded observation lookup; Mac arm64 debug only; no public semantic/policy/store/manifest/seal/native/release completion",
+      "reason": "CC08 private owner integration only; full canonical task remains partial"
     },
     {
       "id": "T06",
@@ -237,6 +240,6 @@
       "records": []
     }
   ],
-  "currentTranche": "Documentation/Implementation/CC07-NOTES.md",
-  "latestTranche": "CC07 private artifact record and physical exact-root/value-directory pair; stop for review"
+  "currentTranche": "Documentation/Implementation/CC08-NOTES.md",
+  "latestTranche": "CC08 private complete finite identity-index projection and binding; stop for review"
 }

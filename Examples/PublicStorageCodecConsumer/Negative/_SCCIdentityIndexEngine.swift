@@ -1,0 +1,2 @@
+import ContentCollectionsStorage
+let forbidden = ContentCollectionsStorage._SCCIdentityIndexEngine.self

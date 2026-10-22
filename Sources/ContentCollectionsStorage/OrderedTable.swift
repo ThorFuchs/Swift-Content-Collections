@@ -444,6 +444,19 @@ package final class _SCCTReader {
         guard descriptor.profile == _SCCDirectoryCodec.profile else {throw owner.fail(.unsupportedRequiredProfile)}
         return try auditImpl(test:true)
     }
+    /// Authenticated identity observations only. No finalized-layout or census
+    /// constructor is available here; the identity owner proves correspondence.
+    convenience init(identityObservation owner:_SCCTOwner,descriptor:_SCCTDescriptor,payload:_SCCKAnchor,source:any _SCCKFetch) {
+        self.init(directoryObservation:owner,descriptor:descriptor,payload:payload,source:source)
+    }
+    func observeIdentityPoint(_ key:[UInt8])throws->_SCCTBatch {
+        guard descriptor.profile == _SCCIdentityCodec.profile else {throw owner.fail(.unsupportedRequiredProfile)}
+        return try pointImpl(key,test:true)
+    }
+    func observeIdentityAudit(_ observe:((_SCCTLoadedRow)throws->Void)?=nil)throws->_SCCTAudit {
+        guard descriptor.profile == _SCCIdentityCodec.profile else {throw owner.fail(.unsupportedRequiredProfile)}
+        return try auditImpl(test:true,identityObservation:observe)
+    }
     #if DEBUG
     /// Explicit unqualified proof/audit seam. It cannot issue a finalized layout,
     /// and normal point/range/audit entry points refuse without that layout.
@@ -586,7 +599,7 @@ package final class _SCCTReader {
         }
     }
     package func audit()throws->_SCCTAudit {try auditImpl(test:false)}
-    private func auditImpl(test:Bool)throws->_SCCTAudit {
+    private func auditImpl(test:Bool,identityObservation:((_SCCTLoadedRow)throws->Void)?=nil)throws->_SCCTAudit {
         try step(test:test) {
             let packer=try _SCCPPacker(owner:owner,emit:{_ in try self.owner.event(.audit)})
             defer{packer.close()}
@@ -595,7 +608,7 @@ package final class _SCCTReader {
                 let p=try page(id,level:level,binding:binding)
                 if level == 0 {
                     for row in p.rows {
-                        _ = try load(row,test:test);try packer.append(row)
+                        let loaded=try load(row,test:test);try identityObservation?(loaded);try packer.append(row)
                         count=try owner.add(count,1);try owner.cap(count,owner.limits.rows)
                     }
                 } else {for child in p.children {try visit(child.id,level:level-1,binding:child)}}

@@ -1,0 +1,88 @@
+{
+  "profile": "scc-cc08-identity-index-v1",
+  "status": "assignedNotExecuted",
+  "authority": "Additive S06/S09 physical projection refinement; Compiler retains public policy/semantic/origin-evidence ownership",
+  "recordProfile": "scc.identity.v1",
+  "requestModes": [
+    "none",
+    "optionalConcretePath",
+    "requiredConcretePath"
+  ],
+  "persistedModes": [
+    "optional",
+    "required"
+  ],
+  "pathStepForms": [
+    [
+      "property"
+    ],
+    [
+      "index"
+    ]
+  ],
+  "policyFields": [
+    "mode",
+    "path",
+    "profile"
+  ],
+  "policyProfile": "scc.identity-path-policy.v1",
+  "contextProfile": "scc.identity-index-context.v1",
+  "contextFields": [
+    "anonymousCount",
+    "byteTree",
+    "collectionID",
+    "generationID",
+    "identifiedCount",
+    "policy",
+    "profile",
+    "recordCount",
+    "rootArtifact",
+    "rootMode",
+    "rowProfile",
+    "table"
+  ],
+  "artifactKind": "identityIndex",
+  "artifactFormat": "scct-1",
+  "dependencies": [
+    {
+      "role": "root",
+      "ordinal": 0,
+      "revision": "actual verified root artifact revision"
+    }
+  ],
+  "expectedTuple": [
+    "generationID",
+    "collectionID",
+    "rootMode",
+    "policy",
+    "actualRootArtifactRevision"
+  ],
+  "counts": [
+    "recordCount = identifiedCount + anonymousCount",
+    "identifiedCount = table.rowCount",
+    "required => anonymousCount0"
+  ],
+  "limits": {
+    "records": 1024,
+    "keyUTF8Bytes": 1024,
+    "collectionUTF8Bytes": 1024,
+    "pathSegments": 16,
+    "selectorEncodedBytes": 4096,
+    "proofObjects": 250000,
+    "proofBytes": 134217728,
+    "lookupProofObjects": 1024,
+    "lookupProofBytes": 1048576
+  },
+  "workspace": "65536 + recordCap*(2*keyCap+256) + 4*selectorByteCap + 128*selectorSegmentCap; additional to actual pair/SCCV/native/row/table/record owners",
+  "smallerExistingCapsRemainEffective": true,
+  "issuedPublicOwners": 0,
+  "issuedSemanticOrSealAuthority": false,
+  "lookupResult": "private missing or owning UInt64 ordinal; completed binding required",
+  "newHashDomains": 0,
+  "expectedData": {
+    "positiveCases": 12,
+    "sourceFaults": 11,
+    "storedRecordFaults": 15,
+    "additionalFaultAssignments": 6
+  }
+}

@@ -5441,9 +5441,29 @@
         "T14",
         "T15"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null
+      "state": "inProgress",
+      "checks": [
+        "cc08-storage-private"
+      ],
+      "blocker": "CC08 qualifies only the private physical projection/binding; Compiler authored policy/origin evidence, semantic references, manifests/seals and public service integration remain unimplemented.",
+      "assertions": [
+        "CC08_402_403_404_406_allExactProducersStoredValidatorsAndPointProofs",
+        "CC08_401_noneOriginDocumentsAndSeparateExpectedTuple",
+        "CC08_407_allElevenSourceFaultsBeforeAnyIndexRowEmission",
+        "CC08_404_allFifteenRehashedStoredFaults",
+        "CC08_408_exactTightZeroLocalAndActualAncestorBounds",
+        "CC08_408_measuredGlobalLookupProofAndPreallocationGuards",
+        "CC08_408_innerTableAndIdentityRecordCapsRemainEffective",
+        "CC08_409_stageFetchForeignSignalsCloseReentryAndFirstCause",
+        "CC08_409_allOwnedCancellationPhasesAndMonotonicDeadline",
+        "CC08_409_actualTaskNativeHashFullDebitAndPublicationCancellation",
+        "CC08_410_aliasesRetainClosedAncestryAndSimultaneousOwners",
+        "CC08_410_concurrentWorkspaceAdmissionIsAtomic",
+        "CC08_403_strictGenerationPolicyContextAndFieldTypes",
+        "CC08_405_freshlyRehashedRowsProfilesPackingAndNonissuingObservations",
+        "CC08_405_currentPairAndIndexPhysicalClosureOnBothRoutes",
+        "CC08_406_selectedProofAvoidsUnrelatedLeafButFullAuditReachesIt"
+      ]
     },
     {
       "key": "S06-S08:requirement:S06-R002",
@@ -5456,9 +5476,29 @@
         "T14",
         "T15"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null
+      "state": "inProgress",
+      "checks": [
+        "cc08-storage-private"
+      ],
+      "blocker": "CC08 qualifies only the private physical projection/binding; Compiler authored policy/origin evidence, semantic references, manifests/seals and public service integration remain unimplemented.",
+      "assertions": [
+        "CC08_402_403_404_406_allExactProducersStoredValidatorsAndPointProofs",
+        "CC08_401_noneOriginDocumentsAndSeparateExpectedTuple",
+        "CC08_407_allElevenSourceFaultsBeforeAnyIndexRowEmission",
+        "CC08_404_allFifteenRehashedStoredFaults",
+        "CC08_408_exactTightZeroLocalAndActualAncestorBounds",
+        "CC08_408_measuredGlobalLookupProofAndPreallocationGuards",
+        "CC08_408_innerTableAndIdentityRecordCapsRemainEffective",
+        "CC08_409_stageFetchForeignSignalsCloseReentryAndFirstCause",
+        "CC08_409_allOwnedCancellationPhasesAndMonotonicDeadline",
+        "CC08_409_actualTaskNativeHashFullDebitAndPublicationCancellation",
+        "CC08_410_aliasesRetainClosedAncestryAndSimultaneousOwners",
+        "CC08_410_concurrentWorkspaceAdmissionIsAtomic",
+        "CC08_403_strictGenerationPolicyContextAndFieldTypes",
+        "CC08_405_freshlyRehashedRowsProfilesPackingAndNonissuingObservations",
+        "CC08_405_currentPairAndIndexPhysicalClosureOnBothRoutes",
+        "CC08_406_selectedProofAvoidsUnrelatedLeafButFullAuditReachesIt"
+      ]
     },
     {
       "key": "S06-S08:requirement:S06-R003",
@@ -5471,9 +5511,29 @@
         "T14",
         "T15"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null
+      "state": "inProgress",
+      "checks": [
+        "cc08-storage-private"
+      ],
+      "blocker": "CC08 qualifies only the private physical projection/binding; Compiler authored policy/origin evidence, semantic references, manifests/seals and public service integration remain unimplemented.",
+      "assertions": [
+        "CC08_402_403_404_406_allExactProducersStoredValidatorsAndPointProofs",
+        "CC08_401_noneOriginDocumentsAndSeparateExpectedTuple",
+        "CC08_407_allElevenSourceFaultsBeforeAnyIndexRowEmission",
+        "CC08_404_allFifteenRehashedStoredFaults",
+        "CC08_408_exactTightZeroLocalAndActualAncestorBounds",
+        "CC08_408_measuredGlobalLookupProofAndPreallocationGuards",
+        "CC08_408_innerTableAndIdentityRecordCapsRemainEffective",
+        "CC08_409_stageFetchForeignSignalsCloseReentryAndFirstCause",
+        "CC08_409_allOwnedCancellationPhasesAndMonotonicDeadline",
+        "CC08_409_actualTaskNativeHashFullDebitAndPublicationCancellation",
+        "CC08_410_aliasesRetainClosedAncestryAndSimultaneousOwners",
+        "CC08_410_concurrentWorkspaceAdmissionIsAtomic",
+        "CC08_403_strictGenerationPolicyContextAndFieldTypes",
+        "CC08_405_freshlyRehashedRowsProfilesPackingAndNonissuingObservations",
+        "CC08_405_currentPairAndIndexPhysicalClosureOnBothRoutes",
+        "CC08_406_selectedProofAvoidsUnrelatedLeafButFullAuditReachesIt"
+      ]
     },
     {
       "key": "S06-S08:requirement:S06-R004",
@@ -5921,16 +5981,33 @@
       "state": "inProgress",
       "checks": [
         "cc02-digest-driver",
-        "cc03-storage-private"
+        "cc03-storage-private",
+        "cc08-storage-private"
       ],
-      "blocker": "CC03 SCCV/owner Mac debug scope only; full inherited services/production typed issuers and other required lanes remain unqualified.",
+      "blocker": "CC08 qualifies only the private physical projection/binding; Compiler authored policy/origin evidence, semantic references, manifests/seals and public service integration remain unimplemented.",
       "assertions": [
         "CC02-N01..N10",
         "CC02-P_*",
         "CC02-V_*",
         "CC03_002_allHistoricalAndSupplementalExactFramesAndRawHashes",
         "CC03_013_cryptoSuccessDenialFailureAndResultCancellationActualSnapshots",
-        "CC03_017_multichunkOwnerHashAndSecondChunkCancellation"
+        "CC03_017_multichunkOwnerHashAndSecondChunkCancellation",
+        "CC08_402_403_404_406_allExactProducersStoredValidatorsAndPointProofs",
+        "CC08_401_noneOriginDocumentsAndSeparateExpectedTuple",
+        "CC08_407_allElevenSourceFaultsBeforeAnyIndexRowEmission",
+        "CC08_404_allFifteenRehashedStoredFaults",
+        "CC08_408_exactTightZeroLocalAndActualAncestorBounds",
+        "CC08_408_measuredGlobalLookupProofAndPreallocationGuards",
+        "CC08_408_innerTableAndIdentityRecordCapsRemainEffective",
+        "CC08_409_stageFetchForeignSignalsCloseReentryAndFirstCause",
+        "CC08_409_allOwnedCancellationPhasesAndMonotonicDeadline",
+        "CC08_409_actualTaskNativeHashFullDebitAndPublicationCancellation",
+        "CC08_410_aliasesRetainClosedAncestryAndSimultaneousOwners",
+        "CC08_410_concurrentWorkspaceAdmissionIsAtomic",
+        "CC08_403_strictGenerationPolicyContextAndFieldTypes",
+        "CC08_405_freshlyRehashedRowsProfilesPackingAndNonissuingObservations",
+        "CC08_405_currentPairAndIndexPhysicalClosureOnBothRoutes",
+        "CC08_406_selectedProofAvoidsUnrelatedLeafButFullAuditReachesIt"
       ]
     },
     {
@@ -6152,9 +6229,29 @@
         "T14",
         "T15"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null
+      "state": "inProgress",
+      "checks": [
+        "cc08-storage-private"
+      ],
+      "blocker": "CC08 qualifies only the private physical projection/binding; Compiler authored policy/origin evidence, semantic references, manifests/seals and public service integration remain unimplemented.",
+      "assertions": [
+        "CC08_402_403_404_406_allExactProducersStoredValidatorsAndPointProofs",
+        "CC08_401_noneOriginDocumentsAndSeparateExpectedTuple",
+        "CC08_407_allElevenSourceFaultsBeforeAnyIndexRowEmission",
+        "CC08_404_allFifteenRehashedStoredFaults",
+        "CC08_408_exactTightZeroLocalAndActualAncestorBounds",
+        "CC08_408_measuredGlobalLookupProofAndPreallocationGuards",
+        "CC08_408_innerTableAndIdentityRecordCapsRemainEffective",
+        "CC08_409_stageFetchForeignSignalsCloseReentryAndFirstCause",
+        "CC08_409_allOwnedCancellationPhasesAndMonotonicDeadline",
+        "CC08_409_actualTaskNativeHashFullDebitAndPublicationCancellation",
+        "CC08_410_aliasesRetainClosedAncestryAndSimultaneousOwners",
+        "CC08_410_concurrentWorkspaceAdmissionIsAtomic",
+        "CC08_403_strictGenerationPolicyContextAndFieldTypes",
+        "CC08_405_freshlyRehashedRowsProfilesPackingAndNonissuingObservations",
+        "CC08_405_currentPairAndIndexPhysicalClosureOnBothRoutes",
+        "CC08_406_selectedProofAvoidsUnrelatedLeafButFullAuditReachesIt"
+      ]
     },
     {
       "key": "S06-S08:scenario:Q-S06-002",
@@ -6167,9 +6264,29 @@
         "T14",
         "T15"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null
+      "state": "inProgress",
+      "checks": [
+        "cc08-storage-private"
+      ],
+      "blocker": "CC08 qualifies only the private physical projection/binding; Compiler authored policy/origin evidence, semantic references, manifests/seals and public service integration remain unimplemented.",
+      "assertions": [
+        "CC08_402_403_404_406_allExactProducersStoredValidatorsAndPointProofs",
+        "CC08_401_noneOriginDocumentsAndSeparateExpectedTuple",
+        "CC08_407_allElevenSourceFaultsBeforeAnyIndexRowEmission",
+        "CC08_404_allFifteenRehashedStoredFaults",
+        "CC08_408_exactTightZeroLocalAndActualAncestorBounds",
+        "CC08_408_measuredGlobalLookupProofAndPreallocationGuards",
+        "CC08_408_innerTableAndIdentityRecordCapsRemainEffective",
+        "CC08_409_stageFetchForeignSignalsCloseReentryAndFirstCause",
+        "CC08_409_allOwnedCancellationPhasesAndMonotonicDeadline",
+        "CC08_409_actualTaskNativeHashFullDebitAndPublicationCancellation",
+        "CC08_410_aliasesRetainClosedAncestryAndSimultaneousOwners",
+        "CC08_410_concurrentWorkspaceAdmissionIsAtomic",
+        "CC08_403_strictGenerationPolicyContextAndFieldTypes",
+        "CC08_405_freshlyRehashedRowsProfilesPackingAndNonissuingObservations",
+        "CC08_405_currentPairAndIndexPhysicalClosureOnBothRoutes",
+        "CC08_406_selectedProofAvoidsUnrelatedLeafButFullAuditReachesIt"
+      ]
     },
     {
       "key": "S06-S08:scenario:Q-S06-003",
@@ -6182,9 +6299,29 @@
         "T14",
         "T15"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null
+      "state": "inProgress",
+      "checks": [
+        "cc08-storage-private"
+      ],
+      "blocker": "CC08 qualifies only the private physical projection/binding; Compiler authored policy/origin evidence, semantic references, manifests/seals and public service integration remain unimplemented.",
+      "assertions": [
+        "CC08_402_403_404_406_allExactProducersStoredValidatorsAndPointProofs",
+        "CC08_401_noneOriginDocumentsAndSeparateExpectedTuple",
+        "CC08_407_allElevenSourceFaultsBeforeAnyIndexRowEmission",
+        "CC08_404_allFifteenRehashedStoredFaults",
+        "CC08_408_exactTightZeroLocalAndActualAncestorBounds",
+        "CC08_408_measuredGlobalLookupProofAndPreallocationGuards",
+        "CC08_408_innerTableAndIdentityRecordCapsRemainEffective",
+        "CC08_409_stageFetchForeignSignalsCloseReentryAndFirstCause",
+        "CC08_409_allOwnedCancellationPhasesAndMonotonicDeadline",
+        "CC08_409_actualTaskNativeHashFullDebitAndPublicationCancellation",
+        "CC08_410_aliasesRetainClosedAncestryAndSimultaneousOwners",
+        "CC08_410_concurrentWorkspaceAdmissionIsAtomic",
+        "CC08_403_strictGenerationPolicyContextAndFieldTypes",
+        "CC08_405_freshlyRehashedRowsProfilesPackingAndNonissuingObservations",
+        "CC08_405_currentPairAndIndexPhysicalClosureOnBothRoutes",
+        "CC08_406_selectedProofAvoidsUnrelatedLeafButFullAuditReachesIt"
+      ]
     },
     {
       "key": "S06-S08:scenario:Q-S06-004",
@@ -7064,9 +7201,10 @@
       "state": "inProgress",
       "checks": [
         "cc06-storage-private",
-        "cc07-storage-private"
+        "cc07-storage-private",
+        "cc08-storage-private"
       ],
-      "blocker": null,
+      "blocker": "CC08 qualifies only the private physical projection/binding; Compiler authored policy/origin evidence, semantic references, manifests/seals and public service integration remain unimplemented.",
       "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion",
       "assertions": [
         "CC06_203_closedMalformedRowsAndNumericKeyRoutes",
@@ -7094,7 +7232,23 @@
         "CC07_310_pairCallbacksCloseReentryErrorsAndPublicationHealth",
         "CC07_310_retainedPairAliasesAncestryAndSimultaneousRecordOverlap",
         "CC07_310_concurrentAuxiliaryAdmissionHasAtomicSharedAncestor",
-        "CC07_310_recordGatewayHealthAroundActualNativeCalls"
+        "CC07_310_recordGatewayHealthAroundActualNativeCalls",
+        "CC08_402_403_404_406_allExactProducersStoredValidatorsAndPointProofs",
+        "CC08_401_noneOriginDocumentsAndSeparateExpectedTuple",
+        "CC08_407_allElevenSourceFaultsBeforeAnyIndexRowEmission",
+        "CC08_404_allFifteenRehashedStoredFaults",
+        "CC08_408_exactTightZeroLocalAndActualAncestorBounds",
+        "CC08_408_measuredGlobalLookupProofAndPreallocationGuards",
+        "CC08_408_innerTableAndIdentityRecordCapsRemainEffective",
+        "CC08_409_stageFetchForeignSignalsCloseReentryAndFirstCause",
+        "CC08_409_allOwnedCancellationPhasesAndMonotonicDeadline",
+        "CC08_409_actualTaskNativeHashFullDebitAndPublicationCancellation",
+        "CC08_410_aliasesRetainClosedAncestryAndSimultaneousOwners",
+        "CC08_410_concurrentWorkspaceAdmissionIsAtomic",
+        "CC08_403_strictGenerationPolicyContextAndFieldTypes",
+        "CC08_405_freshlyRehashedRowsProfilesPackingAndNonissuingObservations",
+        "CC08_405_currentPairAndIndexPhysicalClosureOnBothRoutes",
+        "CC08_406_selectedProofAvoidsUnrelatedLeafButFullAuditReachesIt"
       ]
     },
     {
@@ -7112,9 +7266,10 @@
       "checks": [
         "cc05-storage-private",
         "cc06-storage-private",
-        "cc07-storage-private"
+        "cc07-storage-private",
+        "cc08-storage-private"
       ],
-      "blocker": null,
+      "blocker": "CC08 qualifies only the private physical projection/binding; Compiler authored policy/origin evidence, semantic references, manifests/seals and public service integration remain unimplemented.",
       "assertions": [
         "CC05_101_identityExactWireActualUInt64AndTypedNegatives",
         "CC05_102_historicalStrictFramesDescriptorsAndHostilePrefixes",
@@ -7152,7 +7307,23 @@
         "CC07_310_pairCallbacksCloseReentryErrorsAndPublicationHealth",
         "CC07_310_retainedPairAliasesAncestryAndSimultaneousRecordOverlap",
         "CC07_310_concurrentAuxiliaryAdmissionHasAtomicSharedAncestor",
-        "CC07_310_recordGatewayHealthAroundActualNativeCalls"
+        "CC07_310_recordGatewayHealthAroundActualNativeCalls",
+        "CC08_402_403_404_406_allExactProducersStoredValidatorsAndPointProofs",
+        "CC08_401_noneOriginDocumentsAndSeparateExpectedTuple",
+        "CC08_407_allElevenSourceFaultsBeforeAnyIndexRowEmission",
+        "CC08_404_allFifteenRehashedStoredFaults",
+        "CC08_408_exactTightZeroLocalAndActualAncestorBounds",
+        "CC08_408_measuredGlobalLookupProofAndPreallocationGuards",
+        "CC08_408_innerTableAndIdentityRecordCapsRemainEffective",
+        "CC08_409_stageFetchForeignSignalsCloseReentryAndFirstCause",
+        "CC08_409_allOwnedCancellationPhasesAndMonotonicDeadline",
+        "CC08_409_actualTaskNativeHashFullDebitAndPublicationCancellation",
+        "CC08_410_aliasesRetainClosedAncestryAndSimultaneousOwners",
+        "CC08_410_concurrentWorkspaceAdmissionIsAtomic",
+        "CC08_403_strictGenerationPolicyContextAndFieldTypes",
+        "CC08_405_freshlyRehashedRowsProfilesPackingAndNonissuingObservations",
+        "CC08_405_currentPairAndIndexPhysicalClosureOnBothRoutes",
+        "CC08_406_selectedProofAvoidsUnrelatedLeafButFullAuditReachesIt"
       ],
       "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion"
     },

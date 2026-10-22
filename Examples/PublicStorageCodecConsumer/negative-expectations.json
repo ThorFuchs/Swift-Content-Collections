@@ -288,5 +288,50 @@
     "member": "_SCCArtifactPairEngine",
     "reason": "has no member named",
     "module": "ContentCollectionsStorage"
+  },
+  "_SCCIdentityPolicy": {
+    "member": "_SCCIdentityPolicy",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCIdentityRequest": {
+    "member": "_SCCIdentityRequest",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCIdentityContext": {
+    "member": "_SCCIdentityContext",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCIdentityIndexLimits": {
+    "member": "_SCCIdentityIndexLimits",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCIdentityIndex": {
+    "member": "_SCCIdentityIndex",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCIdentityOutcome": {
+    "member": "_SCCIdentityOutcome",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCIdentityLookup": {
+    "member": "_SCCIdentityLookup",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCIdentityEvent": {
+    "member": "_SCCIdentityEvent",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCIdentityIndexEngine": {
+    "member": "_SCCIdentityIndexEngine",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
   }
 }
