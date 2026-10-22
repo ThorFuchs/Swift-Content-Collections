@@ -57,14 +57,15 @@ package final class _SCCVCodec {
     let limits: _SCCVLimits
     let callPolicy: _SCCVCallPolicy
     let regionBytes: UInt64
+    private let checkOwner: (() throws -> Void)?
     private var quantumWork: UInt64 = 0
     #if DEBUG
     package var _probe: ((_SCCVEvent) -> Void)?
     package private(set) var _lastNativeLimits: JSONLimits?
     package private(set) var _lastCryptoChunkBytes: UInt64?
     #endif
-    package init(budget: _ContentBudgetLedger, limits: _SCCVLimits = .init(), callPolicy: _SCCVCallPolicy = .standard) throws {
-        self.budget = budget; self.limits = limits; self.callPolicy = callPolicy
+    package init(budget: _ContentBudgetLedger, limits: _SCCVLimits = .init(), callPolicy: _SCCVCallPolicy = .standard, checkOwner: (() throws -> Void)? = nil) throws {
+        self.budget = budget; self.limits = limits; self.callPolicy = callPolicy; self.checkOwner = checkOwner
         let values = [limits.wireBytes, limits.nodes, limits.items, limits.stringBytes, limits.keyBytes, limits.textBytes,
                       limits.depth, limits.numberTokenBytes, limits.numberDigits, limits.absoluteExponent]
         guard values.allSatisfy({ $0 < UInt64(Int.max) }), limits.depth > 0, limits.depth <= 128,
@@ -87,11 +88,11 @@ package final class _SCCVCodec {
         regionBytes = size
     }
     func event(_ value: _SCCVEvent, after: Bool = true) throws {
-        try budget.checkCancellation()
+        try budget.checkCancellation(); try checkOwner?()
         #if DEBUG
         _probe?(value) // No ledger lock is held over an owner/test callback.
         #endif
-        if after { try budget.checkCancellation() }
+        if after { try budget.checkCancellation(); try checkOwner?() }
     }
     func work(_ units: UInt64 = 1) throws {
         precondition(units <= 1024) // All owned loops pass a byte/node or bounded chunk.

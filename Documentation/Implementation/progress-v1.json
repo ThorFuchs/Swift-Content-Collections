@@ -115,8 +115,8 @@
         "cc04-storage-private",
         "cc05-storage-private"
       ],
-      "reason": "CC05 F01/F02/F03/H01 plus actual private owner integration; production services/platform qualification remain partial",
-      "scope": "Private SCCP/SCCT producer/proofs/canonical audit and one scc.identity.v1 ordinal codec only; no complete semantic table/index/artifact/store/seal/native qualification"
+      "reason": "CC07 private owner integration only; full canonical task remains partial",
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion"
     },
     {
       "id": "T03",
@@ -132,7 +132,8 @@
         "cc04-storage-private",
         "cc05-storage-private"
       ],
-      "scope": "Private SCCP/SCCT producer/proofs/canonical audit and one scc.identity.v1 ordinal codec only; no complete semantic table/index/artifact/store/seal/native qualification"
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion",
+      "reason": "CC07 private owner integration only; full canonical task remains partial"
     },
     {
       "id": "T05",
@@ -144,7 +145,8 @@
         "cc04-storage-private",
         "cc05-storage-private"
       ],
-      "scope": "Private SCCP/SCCT producer/proofs/canonical audit and one scc.identity.v1 ordinal codec only; no complete semantic table/index/artifact/store/seal/native qualification"
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion",
+      "reason": "CC07 private owner integration only; full canonical task remains partial"
     },
     {
       "id": "T06",
@@ -232,6 +234,6 @@
       "records": []
     }
   ],
-  "currentTranche": "Documentation/Implementation/CC06-NOTES.md",
-  "latestTranche": "CC06: finite resident byte-bound value directory and selected JSON preparation; stop for review"
+  "currentTranche": "Documentation/Implementation/CC07-NOTES.md",
+  "latestTranche": "CC07 private artifact record and physical exact-root/value-directory pair; stop for review"
 }

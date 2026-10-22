@@ -24,10 +24,10 @@ def main():
   r,out=run(p.stem,p);text=(out/'stdout.log').read_text()+(out/'stderr.log').read_text()
   errors=sorted(set(l for l in text.splitlines() if re.search(r'\.swift:\d+:\d+: error:',l)))
   reached=r['exitCode']!=0 and r['captureFailure'] is None and len(errors)==1 and ('inaccessible' in errors[0] or 'no accessible initializers' in errors[0])
-  r.update(assertion='CC06_AUTHORITY_'+p.stem,expected='package type is visible; completion initializer is inaccessible',diagnostics=errors,reached=reached)
+  r.update(assertion=('CC07_AUTHORITY_' if p.stem.startswith('Artifact') else 'CC06_AUTHORITY_')+p.stem,expected='package type is visible; completion initializer is inaccessible',diagnostics=errors,reached=reached)
   (out/'observation.json').write_text(json.dumps(r,indent=2)+'\n');negatives.append(r)
  control,_=run('positive-after',driver/'Positive.swift')
  inputs=[Path(owning[0]),module,driver/'Positive.swift',*(driver/'Negative').glob('*.swift')]
- r=dict(rootRevision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),owningCompilerCommand=owning,argvBase=base,inputs=[dict(path=str(p),bytes=p.stat().st_size,sha256=sha(p)) for p in inputs],positive=positive,negative=negatives,control=control,scope='Privileged same-package-name actual built module typechecks, not public API or runtime evidence',allReached=all(x['reached'] for x in negatives) and len(negatives)==5 and control['exitCode']==0 and control['captureFailure'] is None)
+ r=dict(rootRevision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),owningCompilerCommand=owning,argvBase=base,inputs=[dict(path=str(p),bytes=p.stat().st_size,sha256=sha(p)) for p in inputs],positive=positive,negative=negatives,control=control,scope='Privileged same-package-name actual built module typechecks, not public API or runtime evidence',allReached=all(x['reached'] for x in negatives) and len(negatives)==8 and control['exitCode']==0 and control['captureFailure'] is None)
  (a.output/'observation.json').write_text(json.dumps(r,indent=2)+'\n');return 0 if r['allReached'] else 1
 if __name__=='__main__':sys.exit(main())

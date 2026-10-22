@@ -1,0 +1,38 @@
+{
+  "profile": "scc-artifact-record-logical-v1",
+  "auxiliary": "4096 + 8*wireCap + 512*dependencyCap + 8*roleByteCap",
+  "auxiliaryDefault": 569344,
+  "SCCVRegion": "65536 + 8*wireCap + 512*nodeCap + 128*depthCap",
+  "SCCVRecordDefault": 854016,
+  "encodeOverlap": "auxiliary + projection SCCV region + encoded SCCV region + decoded SCCV region + actual simultaneous native scratch and raw result; wire and typed facts retained by observation",
+  "decodeOverlap": "auxiliary explicit input-copy/wire/typed region + decoded SCCV region + actual native scratch",
+  "pairRegion": 4096,
+  "pairOverlap": "Both record observations simultaneously plus full CC06 source/directory result ownership; all ancestors apply",
+  "hash": {
+    "domain": "scc.artifact-record.v1",
+    "framedLength": "wireLength + 52",
+    "payloadUpdates": "ceil(wireLength/1024)",
+    "work": "256 + 128*(5 + ceil(wireLength/1024))",
+    "scratch": 5152,
+    "actualBytesChargedSeparately": true,
+    "unreportedFullDebit": true
+  },
+  "JSON": {
+    "policy": "standard",
+    "work": 65536,
+    "numeric": 4096,
+    "sourceD06Unchanged": true
+  },
+  "proofWindow": {
+    "objects": 100000,
+    "bytes": 16777216,
+    "countsRepeatedFetches": true,
+    "smallerUnderlyingCapsApply": true
+  },
+  "lifetime": "Retain matching observation/pair bundles for every extracted copyable alias; close cannot release a live result; no under-owned public Core carrier emitted",
+  "limitations": [
+    "Logical accounting is not allocator-exact/RSS/CPU/disk measurement",
+    "Finite resident source lane only",
+    "No accepted semantic/seal/store authority"
+  ]
+}

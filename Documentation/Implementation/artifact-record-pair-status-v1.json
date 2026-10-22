@@ -1,0 +1,322 @@
+{
+  "profile": "scc-cc07-artifact-record-pair-status-v1",
+  "reviewedBase": "cbfd0f23a1b12416df52c4992a167127ac654aae",
+  "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion",
+  "assertions": [
+    "CC07_301_denseSmallKeysFullDirectoryAndUnchangedPacking",
+    "CC07_302_303_codecOnlyExactTypedRoundTripsAndHistoricalPrimitive",
+    "CC07_304_305_allPairsTwoSplitsProducerAndUnqualifiedStoredValidation",
+    "CC07_306_allRehashedAndLiteralRecordFaults",
+    "CC07_307_everyAssignedPhysicalFaultProducerAndStored",
+    "CC07_308_recordCodecDimensionBoundariesAnd49ActualOptions",
+    "CC07_308_dependencyRoleAndCombinedProofBoundaries",
+    "CC07_309_hashExactEscrowScratchAndCancellationQuanta",
+    "CC07_309_actualTaskForeignQuotaSignalAndTimerPreservation",
+    "CC07_310_pairCallbacksCloseReentryErrorsAndPublicationHealth",
+    "CC07_310_retainedPairAliasesAncestryAndSimultaneousRecordOverlap",
+    "CC07_310_concurrentAuxiliaryAdmissionHasAtomicSharedAncestor",
+    "CC07_310_recordGatewayHealthAroundActualNativeCalls"
+  ],
+  "graph": {
+    "products": 16,
+    "implementationTargets": 27,
+    "rootTestTargets": 17,
+    "publicOwners": 239,
+    "CoreOwners": 95
+  },
+  "publicStorageServices": 0,
+  "tasks": {
+    "T02": "inProgress",
+    "T04": "inProgress",
+    "T05": "inProgress"
+  },
+  "acceptance": [
+    {
+      "id": "A01",
+      "state": "qualificationPendingFinalSource",
+      "assertions": [
+        "CC07_301_denseSmallKeysFullDirectoryAndUnchangedPacking"
+      ],
+      "checks": [
+        "cc07-storage-private"
+      ],
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion"
+    },
+    {
+      "id": "A02",
+      "state": "qualificationPendingFinalSource",
+      "assertions": [
+        "CC07_302_303_codecOnlyExactTypedRoundTripsAndHistoricalPrimitive",
+        "CC07_304_305_allPairsTwoSplitsProducerAndUnqualifiedStoredValidation"
+      ],
+      "checks": [
+        "cc07-storage-private"
+      ],
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion"
+    },
+    {
+      "id": "A03",
+      "state": "qualificationPendingFinalSource",
+      "assertions": [
+        "CC07_302_303_codecOnlyExactTypedRoundTripsAndHistoricalPrimitive",
+        "CC07_304_305_allPairsTwoSplitsProducerAndUnqualifiedStoredValidation",
+        "CC07_309_hashExactEscrowScratchAndCancellationQuanta",
+        "CC07_309_actualTaskForeignQuotaSignalAndTimerPreservation"
+      ],
+      "checks": [
+        "cc07-storage-private"
+      ],
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion"
+    },
+    {
+      "id": "A04",
+      "state": "qualificationPendingFinalSource",
+      "assertions": [
+        "CC07_304_305_allPairsTwoSplitsProducerAndUnqualifiedStoredValidation"
+      ],
+      "checks": [
+        "cc07-storage-private"
+      ],
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion"
+    },
+    {
+      "id": "A05",
+      "state": "qualificationPendingFinalSource",
+      "assertions": [
+        "CC07_304_305_allPairsTwoSplitsProducerAndUnqualifiedStoredValidation"
+      ],
+      "checks": [
+        "cc07-storage-private"
+      ],
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion"
+    },
+    {
+      "id": "A06",
+      "state": "qualificationPendingFinalSource",
+      "assertions": [
+        "CC07_306_allRehashedAndLiteralRecordFaults"
+      ],
+      "checks": [
+        "cc07-storage-private"
+      ],
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion"
+    },
+    {
+      "id": "A07",
+      "state": "qualificationPendingFinalSource",
+      "assertions": [
+        "CC07_307_everyAssignedPhysicalFaultProducerAndStored"
+      ],
+      "checks": [
+        "cc07-storage-private"
+      ],
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion"
+    },
+    {
+      "id": "A08",
+      "state": "qualificationPendingFinalSource",
+      "assertions": [
+        "CC07_308_recordCodecDimensionBoundariesAnd49ActualOptions",
+        "CC07_308_dependencyRoleAndCombinedProofBoundaries"
+      ],
+      "checks": [
+        "cc07-storage-private"
+      ],
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion"
+    },
+    {
+      "id": "A09",
+      "state": "qualificationPendingFinalSource",
+      "assertions": [
+        "CC07_309_hashExactEscrowScratchAndCancellationQuanta",
+        "CC07_309_actualTaskForeignQuotaSignalAndTimerPreservation"
+      ],
+      "checks": [
+        "cc07-storage-private"
+      ],
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion"
+    },
+    {
+      "id": "A10",
+      "state": "qualificationPendingFinalSource",
+      "assertions": [
+        "CC07_310_pairCallbacksCloseReentryErrorsAndPublicationHealth",
+        "CC07_310_retainedPairAliasesAncestryAndSimultaneousRecordOverlap",
+        "CC07_310_concurrentAuxiliaryAdmissionHasAtomicSharedAncestor",
+        "CC07_310_recordGatewayHealthAroundActualNativeCalls"
+      ],
+      "checks": [
+        "cc07-storage-private"
+      ],
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion"
+    },
+    {
+      "id": "A11",
+      "state": "qualificationPendingFinalSource",
+      "assertions": [],
+      "checks": [
+        "cc07-directory-authority",
+        "cc07-core-external",
+        "cc07-storage-external"
+      ],
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion"
+    },
+    {
+      "id": "A12",
+      "state": "qualificationPendingFinalSource",
+      "assertions": [],
+      "checks": [
+        "cc07-storage-private",
+        "cc07-core-private",
+        "cc07-portable",
+        "cc07-digest-driver",
+        "cc07-scaffold",
+        "cc07-lock"
+      ],
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion"
+    }
+  ],
+  "obligations": [
+    {
+      "key": "S08:requirement:S08-R011",
+      "state": "inProgress",
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion",
+      "checks": [
+        "cc07-storage-private"
+      ],
+      "assertions": [
+        "CC07_301_denseSmallKeysFullDirectoryAndUnchangedPacking",
+        "CC07_302_303_codecOnlyExactTypedRoundTripsAndHistoricalPrimitive",
+        "CC07_304_305_allPairsTwoSplitsProducerAndUnqualifiedStoredValidation",
+        "CC07_306_allRehashedAndLiteralRecordFaults",
+        "CC07_307_everyAssignedPhysicalFaultProducerAndStored",
+        "CC07_308_recordCodecDimensionBoundariesAnd49ActualOptions",
+        "CC07_308_dependencyRoleAndCombinedProofBoundaries",
+        "CC07_309_hashExactEscrowScratchAndCancellationQuanta",
+        "CC07_309_actualTaskForeignQuotaSignalAndTimerPreservation",
+        "CC07_310_pairCallbacksCloseReentryErrorsAndPublicationHealth",
+        "CC07_310_retainedPairAliasesAncestryAndSimultaneousRecordOverlap",
+        "CC07_310_concurrentAuxiliaryAdmissionHasAtomicSharedAncestor",
+        "CC07_310_recordGatewayHealthAroundActualNativeCalls"
+      ]
+    },
+    {
+      "key": "S08:scenario:Q-S08-011",
+      "state": "inProgress",
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion",
+      "checks": [
+        "cc07-storage-private"
+      ],
+      "assertions": [
+        "CC07_301_denseSmallKeysFullDirectoryAndUnchangedPacking",
+        "CC07_302_303_codecOnlyExactTypedRoundTripsAndHistoricalPrimitive",
+        "CC07_304_305_allPairsTwoSplitsProducerAndUnqualifiedStoredValidation",
+        "CC07_306_allRehashedAndLiteralRecordFaults",
+        "CC07_307_everyAssignedPhysicalFaultProducerAndStored",
+        "CC07_308_recordCodecDimensionBoundariesAnd49ActualOptions",
+        "CC07_308_dependencyRoleAndCombinedProofBoundaries",
+        "CC07_309_hashExactEscrowScratchAndCancellationQuanta",
+        "CC07_309_actualTaskForeignQuotaSignalAndTimerPreservation",
+        "CC07_310_pairCallbacksCloseReentryErrorsAndPublicationHealth",
+        "CC07_310_retainedPairAliasesAncestryAndSimultaneousRecordOverlap",
+        "CC07_310_concurrentAuxiliaryAdmissionHasAtomicSharedAncestor",
+        "CC07_310_recordGatewayHealthAroundActualNativeCalls"
+      ]
+    },
+    {
+      "key": "S09:requirement:S09-R012",
+      "state": "inProgress",
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion",
+      "checks": [
+        "cc07-storage-private"
+      ],
+      "assertions": [
+        "CC07_301_denseSmallKeysFullDirectoryAndUnchangedPacking",
+        "CC07_302_303_codecOnlyExactTypedRoundTripsAndHistoricalPrimitive",
+        "CC07_304_305_allPairsTwoSplitsProducerAndUnqualifiedStoredValidation",
+        "CC07_306_allRehashedAndLiteralRecordFaults",
+        "CC07_307_everyAssignedPhysicalFaultProducerAndStored",
+        "CC07_308_recordCodecDimensionBoundariesAnd49ActualOptions",
+        "CC07_308_dependencyRoleAndCombinedProofBoundaries",
+        "CC07_309_hashExactEscrowScratchAndCancellationQuanta",
+        "CC07_309_actualTaskForeignQuotaSignalAndTimerPreservation",
+        "CC07_310_pairCallbacksCloseReentryErrorsAndPublicationHealth",
+        "CC07_310_retainedPairAliasesAncestryAndSimultaneousRecordOverlap",
+        "CC07_310_concurrentAuxiliaryAdmissionHasAtomicSharedAncestor",
+        "CC07_310_recordGatewayHealthAroundActualNativeCalls"
+      ]
+    },
+    {
+      "key": "S09:requirement:S09-R013",
+      "state": "inProgress",
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion",
+      "checks": [
+        "cc07-storage-private"
+      ],
+      "assertions": [
+        "CC07_301_denseSmallKeysFullDirectoryAndUnchangedPacking",
+        "CC07_302_303_codecOnlyExactTypedRoundTripsAndHistoricalPrimitive",
+        "CC07_304_305_allPairsTwoSplitsProducerAndUnqualifiedStoredValidation",
+        "CC07_306_allRehashedAndLiteralRecordFaults",
+        "CC07_307_everyAssignedPhysicalFaultProducerAndStored",
+        "CC07_308_recordCodecDimensionBoundariesAnd49ActualOptions",
+        "CC07_308_dependencyRoleAndCombinedProofBoundaries",
+        "CC07_309_hashExactEscrowScratchAndCancellationQuanta",
+        "CC07_309_actualTaskForeignQuotaSignalAndTimerPreservation",
+        "CC07_310_pairCallbacksCloseReentryErrorsAndPublicationHealth",
+        "CC07_310_retainedPairAliasesAncestryAndSimultaneousRecordOverlap",
+        "CC07_310_concurrentAuxiliaryAdmissionHasAtomicSharedAncestor",
+        "CC07_310_recordGatewayHealthAroundActualNativeCalls"
+      ]
+    },
+    {
+      "key": "S09:scenario:Q-S09-012",
+      "state": "inProgress",
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion",
+      "checks": [
+        "cc07-storage-private"
+      ],
+      "assertions": [
+        "CC07_301_denseSmallKeysFullDirectoryAndUnchangedPacking",
+        "CC07_302_303_codecOnlyExactTypedRoundTripsAndHistoricalPrimitive",
+        "CC07_304_305_allPairsTwoSplitsProducerAndUnqualifiedStoredValidation",
+        "CC07_306_allRehashedAndLiteralRecordFaults",
+        "CC07_307_everyAssignedPhysicalFaultProducerAndStored",
+        "CC07_308_recordCodecDimensionBoundariesAnd49ActualOptions",
+        "CC07_308_dependencyRoleAndCombinedProofBoundaries",
+        "CC07_309_hashExactEscrowScratchAndCancellationQuanta",
+        "CC07_309_actualTaskForeignQuotaSignalAndTimerPreservation",
+        "CC07_310_pairCallbacksCloseReentryErrorsAndPublicationHealth",
+        "CC07_310_retainedPairAliasesAncestryAndSimultaneousRecordOverlap",
+        "CC07_310_concurrentAuxiliaryAdmissionHasAtomicSharedAncestor",
+        "CC07_310_recordGatewayHealthAroundActualNativeCalls"
+      ]
+    },
+    {
+      "key": "S09:scenario:Q-S09-013",
+      "state": "inProgress",
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion",
+      "checks": [
+        "cc07-storage-private"
+      ],
+      "assertions": [
+        "CC07_301_denseSmallKeysFullDirectoryAndUnchangedPacking",
+        "CC07_302_303_codecOnlyExactTypedRoundTripsAndHistoricalPrimitive",
+        "CC07_304_305_allPairsTwoSplitsProducerAndUnqualifiedStoredValidation",
+        "CC07_306_allRehashedAndLiteralRecordFaults",
+        "CC07_307_everyAssignedPhysicalFaultProducerAndStored",
+        "CC07_308_recordCodecDimensionBoundariesAnd49ActualOptions",
+        "CC07_308_dependencyRoleAndCombinedProofBoundaries",
+        "CC07_309_hashExactEscrowScratchAndCancellationQuanta",
+        "CC07_309_actualTaskForeignQuotaSignalAndTimerPreservation",
+        "CC07_310_pairCallbacksCloseReentryErrorsAndPublicationHealth",
+        "CC07_310_retainedPairAliasesAncestryAndSimultaneousRecordOverlap",
+        "CC07_310_concurrentAuxiliaryAdmissionHasAtomicSharedAncestor",
+        "CC07_310_recordGatewayHealthAroundActualNativeCalls"
+      ]
+    }
+  ],
+  "completeRepository": false,
+  "releaseReady": false,
+  "evidenceState": "Final clean-source execution pending; earlier CC07 runs are debugging observations; original assigned packet unchanged"
+}

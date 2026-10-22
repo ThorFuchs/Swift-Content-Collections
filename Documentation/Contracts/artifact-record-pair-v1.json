@@ -1,0 +1,124 @@
+{
+  "profile": "scc-cc07-artifact-record-pair-v1",
+  "status": "assignedNotExecuted",
+  "authority": "Additive active S08/S09 refinement; immutable historical corpus unchanged",
+  "descriptorFields": [
+    "blobID",
+    "byteLength",
+    "context",
+    "dependencies",
+    "format",
+    "kind"
+  ],
+  "dependencyFields": [
+    "ordinal",
+    "revisionID",
+    "role"
+  ],
+  "dependencyOrder": "exact role UTF-8 then UInt64 ordinal; unique pair; stored order verified, never silently sorted",
+  "revision": {
+    "algorithm": "SHA-256",
+    "domain": "scc.artifact-record.v1",
+    "parts": 1,
+    "labelBytes": 22,
+    "domainOverhead": 52,
+    "display": "r1- plus 64 lowercase hex",
+    "selfRevisionInPreimage": false
+  },
+  "typedProfiles": {
+    "root": {
+      "kind": "exactRoot",
+      "format": "sccv-1",
+      "contextProfile": "scc.target-root-context.v1",
+      "contextFields": [
+        "byteTree",
+        "profile",
+        "purpose"
+      ],
+      "purpose": "target",
+      "pairDependencies": [
+        {
+          "ordinal": 0,
+          "role": "valueIndex",
+          "revision": "computed directory record revision"
+        }
+      ]
+    },
+    "directory": {
+      "kind": "semanticMetadata",
+      "format": "scct-1",
+      "contextProfile": "scc.value-directory-context.v1",
+      "contextFields": [
+        "byteTree",
+        "nodeCount",
+        "profile",
+        "rowProfile",
+        "source",
+        "table"
+      ],
+      "rowProfile": "scc.value-directory.v1",
+      "sourceFields": [
+        "blobID",
+        "byteLength",
+        "byteTree",
+        "format"
+      ],
+      "tableFields": [
+        "height",
+        "root",
+        "rowCount"
+      ],
+      "pairDependencies": []
+    },
+    "byteTreeFields": [
+      "format",
+      "length",
+      "root"
+    ],
+    "byteTreeFormat": "scck-1"
+  },
+  "limits": {
+    "descriptorWireBytes": 65536,
+    "pairRecordCount": 2,
+    "combinedRecordBytes": 131072,
+    "dependencies": 64,
+    "roleUTF8Bytes": 1024,
+    "nodes": 512,
+    "containerItems": 128,
+    "depth": 16,
+    "metadataKeyBytes": 128,
+    "stringBytes": 1024,
+    "aggregateTextBytes": 32768,
+    "numberTokenBytes": 32,
+    "numberDigits": 20,
+    "absoluteExponent": 19,
+    "quantum": 1024,
+    "pairProofObjects": 100000,
+    "pairProofBytes": 16777216
+  },
+  "hashSchedule": {
+    "profile": "scc-artifact-record-logical-v1",
+    "work": "256 + 128 * (5 + ceil(descriptorBytes/1024))",
+    "retainedScratch": 5152,
+    "fullUnreportedDebitAfterEntry": true
+  },
+  "auxiliaryRegion": "4096 + 8*wireCap + 512*dependencyCap + 8*roleByteCap; additional to actual SCCV/native/result owners; code-backed representation may justify explicit conservative private revision",
+  "JSONPolicy": {
+    "selectedBeforeCall": "standard",
+    "workUnits": 65536,
+    "numericWorkUnits": 4096,
+    "D06SourceOnly": true,
+    "actual49OptionCaptureRequired": true
+  },
+  "completedPairAuthority": "fileprivate issuing producer/full-validator only; revalidate complete actual physical closure on both paths",
+  "retention": "both descriptor observations and completed CC06 directory/source owners retained through aliases",
+  "publicArtifactIssuance": false,
+  "manifestOrSealIssuance": false,
+  "expectedData": {
+    "pairs": 13,
+    "descriptorOnly": 3,
+    "recordFaults": 43,
+    "physicalFaults": 5
+  },
+  "dependencyRoleNonempty": true
+}

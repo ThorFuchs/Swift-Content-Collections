@@ -5,7 +5,18 @@ import JSON
 package enum _SCCDirectoryKey {
     case header(UInt64), object(UInt64,[UInt8]), array(UInt64,UInt64), member(UInt64,UInt64)
     func bytes(_ owner:_SCCTOwner)throws->[UInt8] {
-        var out:[UInt8]=[];out.reserveCapacity(8192)
+        let length:UInt64
+        switch self {
+        case .header:length=9
+        case .member:length=17
+        case .array:length=18
+        case .object(_,let key):
+            try owner.cap(UInt64(key.count),8182)
+            length=try owner.add(10,UInt64(key.count))
+        }
+        try owner.cap(length,min(owner.limits.keyBytes,owner.budget.snapshot().caps[.physicalTableKeyBytes]!))
+        guard let capacity=Int(exactly:length) else {throw owner.fail(.limitExceeded)}
+        var out:[UInt8]=[];out.reserveCapacity(capacity)
         switch self {
         case .header(let n):out.append(0);try owner.integer(n,to:&out)
         case .object(let n,let key):

@@ -213,5 +213,80 @@
     "member": "_SCCDirectoryEvent",
     "reason": "has no member named",
     "module": "ContentCollectionsStorage"
+  },
+  "_SCCArtifactTree": {
+    "member": "_SCCArtifactTree",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCArtifactSource": {
+    "member": "_SCCArtifactSource",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCArtifactTable": {
+    "member": "_SCCArtifactTable",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCArtifactContext": {
+    "member": "_SCCArtifactContext",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCArtifactDependency": {
+    "member": "_SCCArtifactDependency",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCArtifactDescriptor": {
+    "member": "_SCCArtifactDescriptor",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCArtifactLimits": {
+    "member": "_SCCArtifactLimits",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCArtifactEvent": {
+    "member": "_SCCArtifactEvent",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCArtifactRecordObservation": {
+    "member": "_SCCArtifactRecordObservation",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCArtifactRecordCodec": {
+    "member": "_SCCArtifactRecordCodec",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCArtifactPairLimits": {
+    "member": "_SCCArtifactPairLimits",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCArtifactPhysicalRoot": {
+    "member": "_SCCArtifactPhysicalRoot",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCRootArtifactPair": {
+    "member": "_SCCRootArtifactPair",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCArtifactPairEvent": {
+    "member": "_SCCArtifactPairEvent",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCArtifactPairEngine": {
+    "member": "_SCCArtifactPairEngine",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
   }
 }
