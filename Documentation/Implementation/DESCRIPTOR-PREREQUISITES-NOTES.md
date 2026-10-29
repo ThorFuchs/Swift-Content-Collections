@@ -46,3 +46,27 @@ Liquid's separately inspected descriptor-only6ed4719 component. Neither its
 reported tests nor public descriptor construction prove Content provenance or
 complete rich rendering. Root16 products/27 targets/17 tests/239 owners and all
 nine selected pins are preserved. No push, publication or message is performed.
+
+After disk recovery, final clean-source qualification passed the root Core build,
+100 private Core tests,14 public Portable XCTest cases,8 external runtime markers
+and71 ordinary access refusals. A separate constructor control first proves
+package-only input access using the owning compiler command's actual package
+name, then requires the report's fileprivate constructor refusal. Directory-
+derived SwiftPM package names must not be replaced by a presumed static name.
+The initial fresh control using the original directory name is unqualified and
+retained alongside its corrected actual-package positive/refusal pair.
+
+An automatic Portable resolution selected swift-collections1.7.5 instead of the
+selected1.7.3. Its lock, patch and runtime logs are preserved as an unaccepted
+resolver observation. No pin changed: the final Portable/private/external runs
+enforce Package.resolved with --force-resolved-versions and all nine actual pin
+states/source locations match. Final public capture/retention ran alone; a
+premature admission-test overlap failed, then all six checks passed serially.
+No result is attributed backward to the earlier source, drift or failed lanes.
+
+The coordinator subsequently reports Liquid admission-only5d4d3ef9a53bad67db6f753f33d3ec72174d9b6a
+(tree da851338cc33c4cd17a6f952015261f2a4e6f4f9), following policy-identity9767525.
+Its reported196 functions/2474 parameterized cases are coordination evidence,
+not Content execution or rich-render completion. Runtime propagation, typed
+system access, syntax and actual render/inspection are still reported pending.
+No dependency migration or Content issuance follows from that report.

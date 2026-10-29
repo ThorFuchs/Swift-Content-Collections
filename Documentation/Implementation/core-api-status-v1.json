@@ -2391,9 +2391,11 @@
         "scope": "Native descriptor presence/allowlist/omission reports with real ancestry/live ownership; no accepted exposure, Schema, Liquid or publication issuance",
         "checks": [
           "descriptor-private-core",
-          "descriptor-module-access"
+          "descriptor-module-access",
+          "descriptor-public-core",
+          "descriptor-portable"
         ],
-        "publicFreshStaging": "blocked by existing2GiB threshold; built-module typechecks only",
+        "publicFreshStaging": "Passed clean staged public Core:8 runtime markers/71 ordinary refusals; new accepted descriptor facts are signature-only; actual binaries/modules retained",
         "constructorAuthority": "Report initializer fileprivate; projector/facts package-only; no accepted exposure issuer",
         "statusRegister": "descriptor-prerequisites-status-v1.json"
       }
@@ -2436,9 +2438,11 @@
         "scope": "Native descriptor presence/allowlist/omission reports with real ancestry/live ownership; no accepted exposure, Schema, Liquid or publication issuance",
         "checks": [
           "descriptor-private-core",
-          "descriptor-module-access"
+          "descriptor-module-access",
+          "descriptor-public-core",
+          "descriptor-portable"
         ],
-        "publicFreshStaging": "blocked by existing2GiB threshold; built-module typechecks only",
+        "publicFreshStaging": "Passed clean staged public Core:8 runtime markers/71 ordinary refusals; new accepted descriptor facts are signature-only; actual binaries/modules retained",
         "constructorAuthority": "Report initializer fileprivate; projector/facts package-only; no accepted exposure issuer",
         "statusRegister": "descriptor-prerequisites-status-v1.json"
       }
@@ -2478,9 +2482,11 @@
         "scope": "Native descriptor presence/allowlist/omission reports with real ancestry/live ownership; no accepted exposure, Schema, Liquid or publication issuance",
         "checks": [
           "descriptor-private-core",
-          "descriptor-module-access"
+          "descriptor-module-access",
+          "descriptor-public-core",
+          "descriptor-portable"
         ],
-        "publicFreshStaging": "blocked by existing2GiB threshold; built-module typechecks only",
+        "publicFreshStaging": "Passed clean staged public Core:8 runtime markers/71 ordinary refusals; new accepted descriptor facts are signature-only; actual binaries/modules retained",
         "constructorAuthority": "Report initializer fileprivate; projector/facts package-only; no accepted exposure issuer",
         "statusRegister": "descriptor-prerequisites-status-v1.json"
       }
@@ -2552,9 +2558,11 @@
         "scope": "Native descriptor presence/allowlist/omission reports with real ancestry/live ownership; no accepted exposure, Schema, Liquid or publication issuance",
         "checks": [
           "descriptor-private-core",
-          "descriptor-module-access"
+          "descriptor-module-access",
+          "descriptor-public-core",
+          "descriptor-portable"
         ],
-        "publicFreshStaging": "blocked by existing2GiB threshold; built-module typechecks only",
+        "publicFreshStaging": "Passed clean staged public Core:8 runtime markers/71 ordinary refusals; new accepted descriptor facts are signature-only; actual binaries/modules retained",
         "constructorAuthority": "Report initializer fileprivate; projector/facts package-only; no accepted exposure issuer",
         "statusRegister": "descriptor-prerequisites-status-v1.json"
       }

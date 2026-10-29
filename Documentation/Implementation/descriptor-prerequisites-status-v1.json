@@ -22,13 +22,24 @@
       "DESC_012_reportCannotUnderstateProducedFactsOrDuplicateOwners"
     ],
     "check": "descriptor-private-core",
-    "tuple": "Full Xcode Swift6.4.2/language6, SDK27.2, arm64 macOS27.0 floor; no floor/global developer selection change"
+    "tuple": "Full Xcode Swift6.4.2/language6, SDK27.2, arm64 macOS27.0 floor; no floor/global developer selection change",
+    "portableTests": 14
   },
   "access": {
     "ordinaryNewRefusals": 4,
     "distinctSamePackageReportConstructorRefusals": 1,
     "positiveControls": "Actual PreparedSurface before/after against built Core/JSON; typecheck only",
-    "check": "descriptor-module-access"
+    "check": "descriptor-module-access",
+    "stagedPublicCore": {
+      "runtimeMarkers": 8,
+      "ordinaryAccessRefusals": 71,
+      "allSelectedPinsMatch": true,
+      "retainedBinaryAndModules": true,
+      "check": "descriptor-public-core"
+    },
+    "actualPackageName": "scc_descriptor_qualified_b07c64f",
+    "samePackagePositiveControl": "Package-only _ContentDescriptorFacts constructor succeeds under actual owning -package-name before report fileprivate constructor refusal",
+    "initialFreshSamePackageObservation": "Unqualified: old driver used original directory package name; preserved separately and corrected using actual owning command"
   },
   "graph": {
     "products": 16,
@@ -48,12 +59,14 @@
   "failedAttempts": [
     "Nested SwiftPM sandbox refusal before compilation, separately preserved",
     "ENOSPC before root build capture directory: build process not launched",
-    "ENOSPC during documentation/status write attempts; interrupted writes retried safely"
+    "ENOSPC during documentation/status write attempts; interrupted writes retried safely",
+    "Automatic Portable transitive1.7.5 resolver drift: not accepted; selected1.7.3 rerun passed",
+    "Public runner rejected dirty clean clone after generated Portable lock drift",
+    "Evidence-admission tests overlapped active public slot; all6 passed after slot release"
   ],
   "pendingQualification": [
-    "Clean staged external Core package with71 ordinary refusals (67 inherited+4 new); existing2GiB capacity guard denied admission",
-    "Fresh public Portable/standalone root-Core/optimized/sanitizer/platform/scale lanes; historical baselines are not reruns",
-    "Actual verbose compiler invocation/filemaps for this new build were not retained; raw SwiftPM command, source hashes, actual compiler/SDK and binary/module bytes are retained"
+    "Optimized descriptor projection, sanitizer, other supported platforms and representative scale; no such lane inferred from debug Mac evidence",
+    "Full semantic producer/exposure/Liquid/publication and inherited owner qualification remain deferred"
   ],
   "remaining": [
     "Declared schema type vocabulary including integer; six-case ContentValueKind is not runtime inference",
@@ -65,5 +78,8 @@
   "fullF04Complete": false,
   "fullM0Complete": false,
   "fullRepositoryReady": false,
-  "releaseReady": false
+  "releaseReady": false,
+  "recoveredCapacity": "After repeated ENOSPC, observed free capacity exceeded guard; final clean root/Portable/public/private checks ran serially where required. Earlier failures remain immutable evidence.",
+  "resolverCorrection": "No re-pin: final Portable/private/external calls enforce selected resolved versions; original automatic1.7.5 lock and rejected dirty-root attempt preserved.",
+  "actualCompilerInputs": "fresh-input-binding.json includes actual verbose root compiler invocation, output map, source equality and retained binaries/modules/objects."
 }
