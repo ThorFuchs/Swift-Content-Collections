@@ -21,7 +21,7 @@ def main():
   seed_lock(ROOT,staged,a.output)
   old=os.environ.get('SCC_ROOT_CHECKOUT');old_adapter=os.environ.get('SCC_ADAPTER_CHECKOUT');os.environ['SCC_ROOT_CHECKOUT']=str(ROOT);os.environ['SCC_ADAPTER_CHECKOUT']=str(ROOT/'Integrations/Swift-Content-Collections-Liquid')
   try:
-   result=bounded_run(['swift','run','-v',name],staged,a.output)
+   result=bounded_run(['swift','run','--force-resolved-versions','-v',name],staged,a.output)
    result['pinReview']=review_lock(ROOT,staged,a.output)
    if not result['pinReview']['allPinStatesAndLocationsMatch']:result['exitCode']=1
    if a.consumer=='core' and result['exitCode']==0 and result['captureFailure'] is None:
@@ -35,7 +35,7 @@ def main():
      probe=staged/'Sources'/name/'Probe.swift'
      probe.write_bytes(source.read_bytes())
      capture=a.output/('negative-'+source.stem);capture.mkdir(mode=0o700)
-     observation=bounded_run(['swift','build'],staged,capture)
+     observation=bounded_run(['swift','build','--force-resolved-versions'],staged,capture)
      diagnostic=(capture/'stdout.log').read_text()+(capture/'stderr.log').read_text()
      spec=expectations[source.stem]
      # Require the actual Probe source diagnostic, exact intended member and
@@ -50,7 +50,7 @@ def main():
      probe.unlink()
     result['negativeProbes']=negatives
     control=a.output/'positive-after-negatives';control.mkdir(mode=0o700)
-    control_result=bounded_run(['swift','build'],staged,control)
+    control_result=bounded_run(['swift','build','--force-resolved-versions'],staged,control)
     (control/'observation.json').write_text(json.dumps(control_result,indent=2)+'\n')
     result['positiveControl']=control_result
     result['negativeAssertionsReached']=len(negatives)==len(expectations) and all(x['expectedCompileRejectionReached'] for x in negatives) and control_result['exitCode']==0 and control_result['captureFailure'] is None
