@@ -7,7 +7,7 @@ def load(p):return json.loads((ROOT/p).read_text())
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 # Only these authored package locations have disposable SwiftPM metadata. An
 # identically named directory in Documentation/Fixtures/Sources stays audited.
-PACKAGE_ROOTS = ('', 'Tests/Portable', 'Tests/CoreImplementation', 'Tests/StorageImplementation', 'Examples/PublicStorageCodecConsumer', 'Benchmarks',
+PACKAGE_ROOTS = ('', 'Tests/Portable', 'Tests/CoreImplementation', 'Tests/StorageImplementation', 'Tests/SchemaImplementation', 'Examples/PublicStorageCodecConsumer', 'Benchmarks',
  'Integrations/Swift-Content-Collections-Liquid',
  *(f'Examples/{name}' for name in ('PublicCoreConsumer','PublicReaderConsumer','PublicSchemaConsumer',
  'PublicFullLinkConsumer','PublicLiquidConsumer','PublicVaporConsumer')))

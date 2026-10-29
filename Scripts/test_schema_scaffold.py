@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Static source/harness/access inventories, not runtime qualification."""
 from pathlib import Path
-import json,os,re,unittest
+import json,os,re,unittest,tempfile
+from audit_scaffold import authored_symlinks
 ROOT=Path(__file__).resolve().parent.parent
 class SchemaScaffoldChecks(unittest.TestCase):
  def test_SCH_AUD_001_fixed_graph_and_existing_owners(self):
@@ -31,4 +32,10 @@ class SchemaScaffoldChecks(unittest.TestCase):
   self.assertEqual(len(re.findall(r'fileprivate init\(',source)),2)
   for line in source.splitlines():
    if 'public func' in line:self.assertNotIn('JSONOperationReport',line)
+ def test_SCH_AUD_004_generated_exclusions_are_exact(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp)
+   for parent in ['Tests/SchemaImplementation/.build','Tests/SchemaImplementation/.swiftpm','Documentation/SchemaImplementation/.build','Fixtures/.build']:
+    p=root/parent;p.mkdir(parents=True);(p/'link').symlink_to('missing')
+   self.assertEqual(sorted(authored_symlinks(root)),['Documentation/SchemaImplementation/.build/link','Fixtures/.build/link'])
 if __name__=='__main__':unittest.main(verbosity=2)
