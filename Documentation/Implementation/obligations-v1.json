@@ -11533,10 +11533,17 @@
         "T17",
         "T19"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null,
-      "assertions": []
+      "state": "inProgress",
+      "checks": [
+        "exposure-request-private"
+      ],
+      "blocker": "Native request-shape expectations only; full semantic/read/exposure/host obligation remains unqualified.",
+      "assertions": [
+        "EXP_REQ_001_allSixConcreteSelectorsAndZeroFullMembership",
+        "EXP_REQ_002_exactUnicodeNamesAndDuplicateRefusal",
+        "EXP_REQ_003_bindingNameInclusiveBytesAndNoLiquidIdentifierPolicy",
+        "EXP_REQ_004_zeroEmptyAndOverBindingCapsFailBeforeRetention"
+      ]
     },
     {
       "key": "S12:requirement:S12-R005",
@@ -11567,10 +11574,15 @@
         "T17",
         "T19"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null,
-      "assertions": []
+      "state": "inProgress",
+      "checks": [
+        "exposure-request-private"
+      ],
+      "blocker": "Native request-shape expectations only; full semantic/read/exposure/host obligation remains unqualified.",
+      "assertions": [
+        "EXP_REQ_006_pagePositiveCountFullZeroAndOverflow",
+        "EXP_REQ_011_headerShapedContinuationCannotBypassMissingSCCC"
+      ]
     },
     {
       "key": "S12:requirement:S12-R007",
@@ -11603,14 +11615,16 @@
       ],
       "state": "inProgress",
       "checks": [
-        "descriptor-private-core"
+        "descriptor-private-core",
+        "exposure-request-private"
       ],
-      "blocker": "Only finite native descriptor prerequisite assertions qualify; actual semantic/exposure/host owners and full inherited obligation remain unqualified.",
+      "blocker": "Native request-shape expectations only; full semantic/read/exposure/host obligation remains unqualified.",
       "assertions": [
         "DESC_001_noneAndAdmittedEmptyAreDistinct",
         "DESC_002_knownFalseEmptyAndDeclaredOrderSurvive",
         "DESC_003_unknownAndInapplicableAreOmittedWithReasons",
-        "DESC_011_correspondenceRequiresRealOwnerAndSharedProjection"
+        "DESC_011_correspondenceRequiresRealOwnerAndSharedProjection",
+        "EXP_REQ_010_missingPolicyAndVisibilityStayExplicitNoPlanRevisionMinted"
       ]
     },
     {
@@ -11625,10 +11639,14 @@
         "T17",
         "T19"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null,
-      "assertions": []
+      "state": "inProgress",
+      "checks": [
+        "exposure-request-private"
+      ],
+      "blocker": "Native request-shape expectations only; full semantic/read/exposure/host obligation remains unqualified.",
+      "assertions": [
+        "EXP_REQ_005_representationOrderDispositionAndDuplicateExactName"
+      ]
     },
     {
       "key": "S12:requirement:S12-R010",
@@ -11644,15 +11662,18 @@
       ],
       "state": "inProgress",
       "checks": [
-        "descriptor-private-core"
+        "descriptor-private-core",
+        "exposure-request-private"
       ],
-      "blocker": "Only finite native descriptor prerequisite assertions qualify; actual semantic/exposure/host owners and full inherited obligation remain unqualified.",
+      "blocker": "Native request-shape expectations only; full semantic/read/exposure/host obligation remains unqualified.",
       "assertions": [
         "DESC_004_inclusiveTextFieldReportAndOccurrenceCaps",
         "DESC_005_repeatedAliasesPayCumulativeOccurrenceCost",
         "DESC_006_siblingsChargeRealAncestorReportAdmission",
         "DESC_008_exactRetainedBoundaryAndOneShort",
-        "DESC_012_reportCannotUnderstateProducedFactsOrDuplicateOwners"
+        "DESC_012_reportCannotUnderstateProducedFactsOrDuplicateOwners",
+        "EXP_REQ_007_pathAndIdentifierActualAncestorClamp",
+        "EXP_REQ_008_residentAdmissionInclusiveAndLeaseAfterClose"
       ]
     },
     {
@@ -11669,12 +11690,14 @@
       ],
       "state": "inProgress",
       "checks": [
-        "descriptor-private-core"
+        "descriptor-private-core",
+        "exposure-request-private"
       ],
-      "blocker": "Only finite native descriptor prerequisite assertions qualify; actual semantic/exposure/host owners and full inherited obligation remain unqualified.",
+      "blocker": "Native request-shape expectations only; full semantic/read/exposure/host obligation remains unqualified.",
       "assertions": [
         "DESC_009_cancelDuringOwnedBytesDropsPartialResult",
-        "DESC_010_reentryAndFirstCauseAreTerminal"
+        "DESC_010_reentryAndFirstCauseAreTerminal",
+        "EXP_REQ_009_siblingsAndCancelBeforeReturnHaveNoPartialOutput"
       ]
     },
     {

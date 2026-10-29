@@ -18,7 +18,7 @@ def main():
   with public_run_guard(ROOT,a.output), tempfile.TemporaryDirectory(prefix='scc-storage-public-') as tmp:
    staged=Path(tmp)/'PublicStorageCodecConsumer';shutil.copytree(ROOT/'Examples/PublicStorageCodecConsumer',staged,ignore=shutil.ignore_patterns('.build','.swiftpm','Package.resolved'))
    seed_lock(ROOT,staged,a.output)
-   result=bounded_run(['swift','run','-v','PublicStorageCodecConsumer'],staged,a.output)
+   result=bounded_run(['swift','run','--force-resolved-versions','-v','PublicStorageCodecConsumer'],staged,a.output)
    result['pinReview']=review_lock(ROOT,staged,a.output)
    if not result['pinReview']['allPinStatesAndLocationsMatch']:result['exitCode']=1
    output=(a.output/'stdout.log').read_text();result['positiveMarkers']=['EXT_STORAGE_001','EXT_STORAGE_002']
@@ -27,7 +27,7 @@ def main():
    if result['exitCode']==0 and result['captureFailure'] is None and result['positiveReached']:
     for name,expect in expectations.items():
      probe=staged/'Sources/PublicStorageCodecConsumer/Probe.swift';probe.write_bytes((staged/'Negative'/(name+'.swift')).read_bytes())
-     out=a.output/('negative-'+name);out.mkdir();record=bounded_run(['swift','build'],staged,out)
+     out=a.output/('negative-'+name);out.mkdir();record=bounded_run(['swift','build','--force-resolved-versions'],staged,out)
      logs=(out/'stdout.log').read_text()+(out/'stderr.log').read_text()
      errors=[line for line in logs.splitlines() if re.search(r'Probe.swift:\d+:\d+: error:',line)]
      # Public lookup hides package names entirely on this Swift toolchain.
@@ -38,11 +38,11 @@ def main():
      reached=record['exitCode']!=0 and record['captureFailure'] is None and len(unique)==1 and exact in unique[0]
      record.update(assertion='EXT_STORAGE_NEG_'+name,expected=expect,diagnostics=errors,uniqueDiagnostics=unique,reached=reached)
      (out/'observation.json').write_text(json.dumps(record,indent=2)+'\n');negatives.append(record);probe.unlink()
-    out=a.output/'positive-after-negatives';out.mkdir();control=bounded_run(['swift','build'],staged,out)
+    out=a.output/'positive-after-negatives';out.mkdir();control=bounded_run(['swift','build','--force-resolved-versions'],staged,out)
     (out/'observation.json').write_text(json.dumps(control,indent=2)+'\n');result['positiveControl']=control
    else:result['positiveControl']=None
    if (staged/'Package.resolved').exists():shutil.copy2(staged/'Package.resolved',a.output/'Package.resolved')
-   result.update(rootRevision=revision,negativeProbes=negatives,negativeReached=len(negatives)==len(expectations) and all(x['reached'] for x in negatives),qualification=False,scope='Public import/link and package gateway refusal only; no public codec/readback service')
+   result.update(rootRevision=revision,negativeProbes=negatives,negativeReached=len(negatives)==len(expectations) and all(x['reached'] for x in negatives),qualification=False,scope='Public native request data/import/link and package gateway refusal only; no public codec/readback/completed exposure service')
    success=result['exitCode']==0 and result['captureFailure'] is None and result['positiveReached'] and result['negativeReached'] and result['positiveControl']['exitCode']==0 and result['positiveControl']['captureFailure'] is None
    result['retention']=retain_public(staged,a.output,'PublicStorageCodecConsumer') if success else {'passed':False,'failure':'positiveOrControlFailed'}
    success=success and result['retention']['passed']

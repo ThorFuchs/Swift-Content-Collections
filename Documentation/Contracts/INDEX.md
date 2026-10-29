@@ -1,5 +1,10 @@
 # Normative contract index
 
+[Native request-shape admission](exposure-request-admission-v1.json) implements
+ordinary Storage exposure request declarations and private finite pre-read checks.
+Actual semantic/read/pin/SCCC/exposure issuers remain open; see
+[current status](../Implementation/exposure-request-status-v1.json).
+
 The [native descriptor prerequisites](descriptor-native-prerequisites-v1.json)
 refine S12's none/admitted-empty distinction, closed omission reports and retained
 private projection accounting. Current source-bound scope and unfinished semantic,

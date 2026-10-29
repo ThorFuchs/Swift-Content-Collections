@@ -1,4 +1,5 @@
 import ContentCollectionsStorage
+let exposureRequestType = _ContentExposureRequestAdmission.self
 let rootObservation = _SCCVRoot.self
 let completeDirectory = _SCCValueDirectory.self
 let rowPayload = _SCCDirectoryPayload.self

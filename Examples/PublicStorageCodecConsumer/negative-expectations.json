@@ -343,5 +343,10 @@
     "member": "_SCCResidentArtifactRecords",
     "reason": "has no member named",
     "module": "ContentCollectionsStorage"
+  },
+  "_ContentExposureRequestAdmission": {
+    "member": "_ContentExposureRequestAdmission",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
   }
 }

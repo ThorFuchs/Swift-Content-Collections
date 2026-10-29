@@ -4196,17 +4196,17 @@
       "type": "ContentExposurePlan",
       "owner": "ContentCollectionsStorage",
       "facade_alias": false,
-      "status": "S12_contract_target_not_compiled",
+      "status": "native_trusted_request_declaration_private_shape_admission_only",
       "distribution": "root",
       "tasks": [
         "T05"
       ],
-      "intendedSource": "./Sources/ContentCollectionsStorage/ContentExposurePlan.swift",
+      "intendedSource": "./Sources/ContentCollectionsStorage/ExposureRequest.swift",
       "contractDocuments": [
         "Documentation/Specification/S12/specification/S12-APIS-AND-PACKAGES.md",
         "Documentation/Specification/S12/specification/S12-NATIVE-AND-EXPOSURE.md"
       ],
-      "implementationState": "notImplementedInCC07PrivateArtifactPairSlice",
+      "implementationState": "privateFiniteRequestShapeOnly",
       "evidence": [
         "CC03-NOTES.md",
         "storage-codec-status-v1.json",
@@ -4217,25 +4217,27 @@
         "CC06-NOTES.md",
         "value-directory-status-v1.json",
         "CC07-NOTES.md",
-        "artifact-record-pair-status-v1.json"
+        "artifact-record-pair-status-v1.json",
+        "exposure-request-status-v1.json"
       ],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
-      "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
+      "signatureState": "ordinary_request_declaration_present_qualification_pending",
+      "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance",
+      "implementationScope": "exposure-request-status-v1.json; actual accepted Storage exposure service remains unavailable"
     },
     {
       "type": "ContentExposureBindingRequest",
       "owner": "ContentCollectionsStorage",
       "facade_alias": false,
-      "status": "S12_contract_target_not_compiled",
+      "status": "native_trusted_request_declaration_private_shape_admission_only",
       "distribution": "root",
       "tasks": [
         "T05"
       ],
-      "intendedSource": "./Sources/ContentCollectionsStorage/ContentExposureBindingRequest.swift",
+      "intendedSource": "./Sources/ContentCollectionsStorage/ExposureRequest.swift",
       "contractDocuments": [
         "Documentation/Specification/S12/specification/S12-APIS-AND-PACKAGES.md"
       ],
-      "implementationState": "notImplementedInCC07PrivateArtifactPairSlice",
+      "implementationState": "privateFiniteRequestShapeOnly",
       "evidence": [
         "CC03-NOTES.md",
         "storage-codec-status-v1.json",
@@ -4246,25 +4248,27 @@
         "CC06-NOTES.md",
         "value-directory-status-v1.json",
         "CC07-NOTES.md",
-        "artifact-record-pair-status-v1.json"
+        "artifact-record-pair-status-v1.json",
+        "exposure-request-status-v1.json"
       ],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
-      "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
+      "signatureState": "ordinary_request_declaration_present_qualification_pending",
+      "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance",
+      "implementationScope": "exposure-request-status-v1.json; actual accepted Storage exposure service remains unavailable"
     },
     {
       "type": "ContentExposureSelection",
       "owner": "ContentCollectionsStorage",
       "facade_alias": false,
-      "status": "S12_contract_target_not_compiled",
+      "status": "native_trusted_request_declaration_private_shape_admission_only",
       "distribution": "root",
       "tasks": [
         "T05"
       ],
-      "intendedSource": "./Sources/ContentCollectionsStorage/ContentExposureSelection.swift",
+      "intendedSource": "./Sources/ContentCollectionsStorage/ExposureRequest.swift",
       "contractDocuments": [
         "Documentation/Specification/S12/specification/S12-APIS-AND-PACKAGES.md"
       ],
-      "implementationState": "notImplementedInCC07PrivateArtifactPairSlice",
+      "implementationState": "privateFiniteRequestShapeOnly",
       "evidence": [
         "CC03-NOTES.md",
         "storage-codec-status-v1.json",
@@ -4275,10 +4279,12 @@
         "CC06-NOTES.md",
         "value-directory-status-v1.json",
         "CC07-NOTES.md",
-        "artifact-record-pair-status-v1.json"
+        "artifact-record-pair-status-v1.json",
+        "exposure-request-status-v1.json"
       ],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
-      "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
+      "signatureState": "ordinary_request_declaration_present_qualification_pending",
+      "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance",
+      "implementationScope": "exposure-request-status-v1.json; actual accepted Storage exposure service remains unavailable"
     },
     {
       "type": "ContentExposurePreparer",

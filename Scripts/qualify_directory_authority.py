@@ -28,6 +28,6 @@ def main():
   (out/'observation.json').write_text(json.dumps(r,indent=2)+'\n');negatives.append(r)
  control,_=run('positive-after',driver/'Positive.swift')
  inputs=[Path(owning[0]),module,driver/'Positive.swift',*(driver/'Negative').glob('*.swift')]
- r=dict(rootRevision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),owningCompilerCommand=owning,argvBase=base,inputs=[dict(path=str(p),bytes=p.stat().st_size,sha256=sha(p)) for p in inputs],positive=positive,negative=negatives,control=control,scope='Privileged same-package-name actual built module typechecks, not public API or runtime evidence',allReached=all(x['reached'] for x in negatives) and len(negatives)==(12 if a.module=='ContentCollectionsStorage' else 1) and control['exitCode']==0 and control['captureFailure'] is None)
+ r=dict(rootRevision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),owningCompilerCommand=owning,argvBase=base,inputs=[dict(path=str(p),bytes=p.stat().st_size,sha256=sha(p)) for p in inputs],positive=positive,negative=negatives,control=control,scope='Privileged same-package-name actual built module typechecks, not public API or runtime evidence',allReached=all(x['reached'] for x in negatives) and len(negatives)==(13 if a.module=='ContentCollectionsStorage' else 1) and control['exitCode']==0 and control['captureFailure'] is None)
  (a.output/'observation.json').write_text(json.dumps(r,indent=2)+'\n');return 0 if r['allReached'] else 1
 if __name__=='__main__':sys.exit(main())

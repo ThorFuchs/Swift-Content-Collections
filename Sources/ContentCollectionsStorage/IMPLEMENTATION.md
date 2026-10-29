@@ -1,5 +1,13 @@
 # ContentCollectionsStorage
 
+Current native request declaration scope: ContentExposurePlan,
+ContentExposureBindingRequest and ContentExposureSelection now exist as trusted
+unadmitted input data, with a private finite request-shape gateway. See
+[current request status](../../Documentation/Implementation/exposure-request-status-v1.json)
+and [notes](../../Documentation/Implementation/EXPOSURE-REQUEST-NOTES.md).
+All accepted service/read/pin/seal/exposure/host gateways below remain unqualified;
+the historical counts below describe their original returns.
+
 Tasks: T05. Dependencies: ContentCollectionsCore, JSON, _ContentDigestSupport.
 
 Replace Scaffold only as real implementation is introduced; a compiling empty module is not acceptance. Exact public owners and contract search references are in Documentation/Implementation/api-tasks-v1.json. Public surface entries owned here:

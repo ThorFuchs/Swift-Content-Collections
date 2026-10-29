@@ -1226,22 +1226,25 @@
       "type": "ContentExposurePlan",
       "owner": "ContentCollectionsStorage",
       "facade_alias": false,
-      "status": "S12_contract_target_not_compiled",
-      "distribution": "root"
+      "status": "native_trusted_request_declaration_private_shape_admission_only",
+      "distribution": "root",
+      "implementationScope": "exposure-request-status-v1.json; actual accepted Storage exposure service remains unavailable"
     },
     {
       "type": "ContentExposureBindingRequest",
       "owner": "ContentCollectionsStorage",
       "facade_alias": false,
-      "status": "S12_contract_target_not_compiled",
-      "distribution": "root"
+      "status": "native_trusted_request_declaration_private_shape_admission_only",
+      "distribution": "root",
+      "implementationScope": "exposure-request-status-v1.json; actual accepted Storage exposure service remains unavailable"
     },
     {
       "type": "ContentExposureSelection",
       "owner": "ContentCollectionsStorage",
       "facade_alias": false,
-      "status": "S12_contract_target_not_compiled",
-      "distribution": "root"
+      "status": "native_trusted_request_declaration_private_shape_admission_only",
+      "distribution": "root",
+      "implementationScope": "exposure-request-status-v1.json; actual accepted Storage exposure service remains unavailable"
     },
     {
       "type": "ContentExposurePreparer",

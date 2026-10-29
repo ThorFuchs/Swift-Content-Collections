@@ -1,5 +1,10 @@
 # Specification authority and scope
 
+[Native exposure request-shape admission](../Contracts/exposure-request-admission-v1.json)
+adds three existing Storage request owners and private finite pre-read validation.
+It creates no S13 admitted plan, accepted exposure, read/pin/SCCC or host authority.
+Current scope is Implementation/exposure-request-status-v1.json; historical packets stay unchanged.
+
 The [native descriptor prerequisite refinement](../Contracts/descriptor-native-prerequisites-v1.json)
 records none/admitted-empty distinction, omission statuses and retained private
 projection accounting. It changes no historical S12/S13 bytes or public ownership
