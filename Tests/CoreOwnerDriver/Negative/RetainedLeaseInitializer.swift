@@ -1,2 +1,2 @@
 import ContentCollectionsCore
-let forbidden = _ContentRetainedLease()
+func forbidden(_ lease: ContentBudgetLease) { _ = _ContentRetainedLease(lease) }
