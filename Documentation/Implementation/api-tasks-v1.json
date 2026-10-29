@@ -4218,11 +4218,13 @@
         "value-directory-status-v1.json",
         "CC07-NOTES.md",
         "artifact-record-pair-status-v1.json",
-        "exposure-request-status-v1.json"
+        "exposure-request-status-v1.json",
+        "EXPOSURE-REQUEST-NOTES.md"
       ],
-      "signatureState": "ordinary_request_declaration_present_qualification_pending",
+      "signatureState": "actual_public_native_request_signatures_compiled_and_runtime_request_control_reached",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance",
-      "implementationScope": "exposure-request-status-v1.json; actual accepted Storage exposure service remains unavailable"
+      "implementationScope": "exposure-request-status-v1.json; actual accepted Storage exposure service remains unavailable",
+      "qualificationScope": "Native public request data and private finite shape admission only;117 actual private tests,70 public refusals and13 separate constructor refusals; complete Storage services remain unqualified"
     },
     {
       "type": "ContentExposureBindingRequest",
@@ -4249,11 +4251,13 @@
         "value-directory-status-v1.json",
         "CC07-NOTES.md",
         "artifact-record-pair-status-v1.json",
-        "exposure-request-status-v1.json"
+        "exposure-request-status-v1.json",
+        "EXPOSURE-REQUEST-NOTES.md"
       ],
-      "signatureState": "ordinary_request_declaration_present_qualification_pending",
+      "signatureState": "actual_public_native_request_signatures_compiled_and_runtime_request_control_reached",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance",
-      "implementationScope": "exposure-request-status-v1.json; actual accepted Storage exposure service remains unavailable"
+      "implementationScope": "exposure-request-status-v1.json; actual accepted Storage exposure service remains unavailable",
+      "qualificationScope": "Native public request data and private finite shape admission only;117 actual private tests,70 public refusals and13 separate constructor refusals; complete Storage services remain unqualified"
     },
     {
       "type": "ContentExposureSelection",
@@ -4280,11 +4284,13 @@
         "value-directory-status-v1.json",
         "CC07-NOTES.md",
         "artifact-record-pair-status-v1.json",
-        "exposure-request-status-v1.json"
+        "exposure-request-status-v1.json",
+        "EXPOSURE-REQUEST-NOTES.md"
       ],
-      "signatureState": "ordinary_request_declaration_present_qualification_pending",
+      "signatureState": "actual_public_native_request_signatures_compiled_and_runtime_request_control_reached",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance",
-      "implementationScope": "exposure-request-status-v1.json; actual accepted Storage exposure service remains unavailable"
+      "implementationScope": "exposure-request-status-v1.json; actual accepted Storage exposure service remains unavailable",
+      "qualificationScope": "Native public request data and private finite shape admission only;117 actual private tests,70 public refusals and13 separate constructor refusals; complete Storage services remain unqualified"
     },
     {
       "type": "ContentExposurePreparer",

@@ -24,7 +24,7 @@ def main():
   r,out=run(p.stem,p);text=(out/'stdout.log').read_text()+(out/'stderr.log').read_text()
   errors=sorted(set(l for l in text.splitlines() if re.search(r'\.swift:\d+:\d+: error:',l)))
   reached=r['exitCode']!=0 and r['captureFailure'] is None and len(errors)==1 and ('inaccessible' in errors[0] or 'no accessible initializers' in errors[0])
-  r.update(assertion=('F04_AUTHORITY_' if a.module=='ContentCollectionsCore' else 'F04_PRODUCER_AUTHORITY_' if p.stem.startswith('Resident') else 'CC08_AUTHORITY_' if p.stem.startswith('Identity') else 'CC07_AUTHORITY_' if p.stem.startswith('Artifact') else 'CC06_AUTHORITY_')+p.stem,expected='package type is visible; completion initializer is inaccessible',diagnostics=errors,reached=reached)
+  r.update(assertion=('F04_AUTHORITY_' if a.module=='ContentCollectionsCore' else 'EXP_REQ_AUTHORITY_' if p.stem=='ExposureRequest' else 'F04_PRODUCER_AUTHORITY_' if p.stem.startswith('Resident') else 'CC08_AUTHORITY_' if p.stem.startswith('Identity') else 'CC07_AUTHORITY_' if p.stem.startswith('Artifact') else 'CC06_AUTHORITY_')+p.stem,expected='package type is visible; completion initializer is inaccessible',diagnostics=errors,reached=reached)
   (out/'observation.json').write_text(json.dumps(r,indent=2)+'\n');negatives.append(r)
  control,_=run('positive-after',driver/'Positive.swift')
  inputs=[Path(owning[0]),module,driver/'Positive.swift',*(driver/'Negative').glob('*.swift')]

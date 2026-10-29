@@ -1,7 +1,7 @@
 {
   "profile": "scc-exposure-request-status-v1",
   "base": "214821768bd10d3e3378afca5dc3f03f1e7c202d",
-  "state": "executedPrivateShapeMacArm64DebugPublicQualificationPending",
+  "state": "qualifiedPrivateShapeMacArm64DebugWithPublicRequestSurface",
   "contract": "Documentation/Contracts/exposure-request-admission-v1.json",
   "scope": "Three existing public Storage trusted request declarations and private finite pre-read shape admission only",
   "assignments": [
@@ -259,5 +259,18 @@
     ],
     "check": "exposure-request-private",
     "sourceBeforeAfterRelevantBytesMatch": true
-  }
+  },
+  "public": {
+    "runtimeMarkers": 2,
+    "ordinaryRefusals": 70,
+    "privateConstructorRefusals": 13,
+    "newConstructorAssertion": "EXP_REQ_AUTHORITY_ExposureRequest",
+    "actualOwningPackageName": "scc_exposure_request_qualified",
+    "pinsMatch": true,
+    "check": "exposure-request-public",
+    "scope": "Ordinary trusted request data only; plan signature compilation does not issue an admitted plan or exposure"
+  },
+  "initialCandidate": "Initial117-test source differs by two final cap-error lines; reconstructed original bytes match all source-before hashes and are separately preserved. Final117 test run has exact relevant source-before/after equality.",
+  "upstream": "902ecad Content-facing boundary source review compatible in bounded scope; native/reference evidence inventories verified, not executed here. Content issuer/placement/lifetime, wider parity and migration holds remain.",
+  "evidence": "Exact final source/lock/fixture/compiler/binary tuple and original logs in current return; no whole obligation/task or release promotion."
 }

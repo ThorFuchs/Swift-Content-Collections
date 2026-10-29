@@ -1228,7 +1228,8 @@
       "facade_alias": false,
       "status": "native_trusted_request_declaration_private_shape_admission_only",
       "distribution": "root",
-      "implementationScope": "exposure-request-status-v1.json; actual accepted Storage exposure service remains unavailable"
+      "implementationScope": "exposure-request-status-v1.json; actual accepted Storage exposure service remains unavailable",
+      "qualificationScope": "Native public request data and private finite shape admission only;117 actual private tests,70 public refusals and13 separate constructor refusals; complete Storage services remain unqualified"
     },
     {
       "type": "ContentExposureBindingRequest",
@@ -1236,7 +1237,8 @@
       "facade_alias": false,
       "status": "native_trusted_request_declaration_private_shape_admission_only",
       "distribution": "root",
-      "implementationScope": "exposure-request-status-v1.json; actual accepted Storage exposure service remains unavailable"
+      "implementationScope": "exposure-request-status-v1.json; actual accepted Storage exposure service remains unavailable",
+      "qualificationScope": "Native public request data and private finite shape admission only;117 actual private tests,70 public refusals and13 separate constructor refusals; complete Storage services remain unqualified"
     },
     {
       "type": "ContentExposureSelection",
@@ -1244,7 +1246,8 @@
       "facade_alias": false,
       "status": "native_trusted_request_declaration_private_shape_admission_only",
       "distribution": "root",
-      "implementationScope": "exposure-request-status-v1.json; actual accepted Storage exposure service remains unavailable"
+      "implementationScope": "exposure-request-status-v1.json; actual accepted Storage exposure service remains unavailable",
+      "qualificationScope": "Native public request data and private finite shape admission only;117 actual private tests,70 public refusals and13 separate constructor refusals; complete Storage services remain unqualified"
     },
     {
       "type": "ContentExposurePreparer",
