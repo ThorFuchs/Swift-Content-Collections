@@ -1,7 +1,6 @@
 {
   "profile": "scc-rc1-foundations-status-v1",
   "updatedOn": "2026-10-29",
-  "implementationRevision": "92e52beae9e1c92b17ed90c11369787119f6572f",
   "fullRepositoryReady": false,
   "F01": {
     "state": "completedStaticReproducibility",
@@ -21,7 +20,8 @@
       "fresh-lock",
       "fresh-clean"
     ],
-    "scope": "Actual committed/indexed originals and a clean fresh clone; immutable inventories unchanged; no Swift/runtime promotion"
+    "scope": "Actual committed/indexed originals and a clean fresh clone; immutable inventories unchanged; no Swift/runtime promotion",
+    "implementationRevision": "92e52beae9e1c92b17ed90c11369787119f6572f"
   },
   "F02": {
     "state": "implemented",
@@ -58,5 +58,13 @@
     "T15": "blocked"
   },
   "qualification": "F01 static scope remains recorded. F02/F03 source is implemented; only exact final run/return records promote scoped qualification. Expected assertions are not execution evidence. Full M0/F04 and release gates remain open.",
-  "canonicalTaskStateSource": "Documentation/Implementation/tasks-v1.json"
+  "canonicalTaskStateSource": "Documentation/Implementation/tasks-v1.json",
+  "currentStatusAuthority": "core-resident-ownership-status-v1.json and exact source/run/return records; no self-referential HEAD claim",
+  "F04": {
+    "state": "implementedIndependentCoreSlice",
+    "profile": "scc-resident-handoff-v1",
+    "scope": "Exclusive concrete-ledger lease handoff, public artifact-record/publication-map retention, manifest/seal/receipt and extracted resident metadata lifetime, exact-pin sequential public harness and current claim indexes",
+    "evidence": "core-resident-ownership-status-v1.json and exact final return records",
+    "productionOwnerAcceptance": "Still pending real Schema/Storage/Compiler producer gates; a private carrier fixture cannot mint an accepted generation"
+  }
 }

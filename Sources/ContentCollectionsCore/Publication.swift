@@ -72,8 +72,11 @@ public struct ContentPublicationMap: Sendable {
     public let generationID: ContentGenerationID
     public let policy: ContentPublicationPolicy
     public let resources: [ContentPublicationResource]
+    private let region: _ContentResidentRegion
     package init(verifiedRevision revision: ContentRevisionID, generationID: ContentGenerationID, policy: ContentPublicationPolicy,
-                 resources: [ContentPublicationResource], limit: UInt64, budget: any ContentBudgetContext) throws {
+                 resources: [ContentPublicationResource], limit: UInt64, retention: ContentBudgetLease,
+                 lifetime: _ContentLifetime, budget: any ContentBudgetContext) throws {
+        let region = try _ContentResidentRegion(lease: retention, lifetime: lifetime, budget: budget)
         guard UInt64(resources.count) <= limit else { throw ContentFailure(code: .exposureLimitExceeded, phase: .verification) }
         var previous: ContentResourceReference?
         var routes: [String: ContentPublicationResource] = [:]
@@ -97,5 +100,7 @@ public struct ContentPublicationMap: Sendable {
             routes[resource.routeSuffix] = resource; previous = resource.reference
         }
         self.revision = revision; self.generationID = generationID; self.policy = policy; self.resources = resources
+        try budget.checkCancellation()
+        self.region = region
     }
 }

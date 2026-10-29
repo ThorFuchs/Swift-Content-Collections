@@ -70,7 +70,29 @@ func refused(_ body: () throws -> Void) -> ContentFailure? {
         try require(cleanup.snapshot().cancellationQuantum == 3,"cleanupQuantum")
         try require(cleanup.finish(.completed,pendingNative:false) == .completed,"cleanupFinish")
         passed("M0_OPT_008_cleanupQuantum")
-        try require(reached == 8,"nonemptyDiscovery")
-        print("M0_OPT_TOTAL 8 profile=\(q.snapshot().accountingProfile)")
+        let handoff=try root(),token=try handoff.reserve(.retainedBytes,amount:128)
+        var resident:_ContentRetainedLease?=try token.transferToResident(minimumBytes:128,budget:handoff)
+        token.release();handoff.close()
+        try require(handoff.snapshot().live[.retainedBytes] == 128,"transferredAlias")
+        withExtendedLifetime(resident){};resident=nil
+        try require(handoff.snapshot().live[.retainedBytes] == 0,"transferredFinalOwner")
+        passed("F04_OPT_001_exclusiveHandoff")
+        let donor=try root(),receiver=try root(),foreign=try donor.reserve(.retainedBytes,amount:128)
+        try require(refused {_ = try foreign.transferToResident(minimumBytes:128,budget:receiver)}?.code == .accountingFailure,"foreignLease")
+        try require(donor.snapshot().primary == nil,"foreignDonorHealth")
+        foreign.release()
+        passed("F04_OPT_002_foreignLease")
+        let recordBudget=try root(),call=try recordBudget.beginAllowance([.workUnits:10000,.numericWorkUnits:4096])
+        var recordOptions=JSONLimits.balanced;recordOptions[.retainedBytes]=65536
+        let parsed=try call.parseJSON(Array("null".utf8),limits:recordOptions)
+        let revision=try ContentRevisionID(verifiedBytes:Array(repeating:1,count:32))
+        var record:ContentArtifactRecord?=try .init(verifiedRevision:revision,blobID:.init(verifiedBytes:Array(repeating:2,count:32)),kind:.exactRoot,format:"sccv-1",byteLength:0,context:parsed.value,dependencies:[],retention:parsed.retention,lifetime:.init(onRelease:{}),budget:recordBudget)
+        parsed.retention.release();recordBudget.close()
+        try require(record?.context == .null && recordBudget.snapshot().live[.retainedBytes] == 65536,"recordOwner")
+        withExtendedLifetime(record){};record=nil
+        try require(recordBudget.snapshot().live[.retainedBytes] == 0,"recordFinalOwner")
+        passed("F04_OPT_003_actualContextRetention")
+        try require(reached == 11,"nonemptyDiscovery")
+        print("M0_OPT_TOTAL 11 profile=\(q.snapshot().accountingProfile)")
     }
 }

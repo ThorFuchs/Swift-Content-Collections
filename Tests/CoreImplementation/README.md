@@ -2,7 +2,7 @@ Private actual-root Core implementation harness. It imports the root Core produc
 with explicit @testable access; no implementation source is copied. It is separate
 from the public Portable suite and staged ordinary public consumers.
 
-The six mirrored source files contain70 Swift Testing cases after F02/F03.
+The six mirrored source files contain84 Swift Testing cases after F02/F03.
 Scripts/test_core_scaffold.py checks exact root/harness assertion parity. Nonempty
 actual discovery and reached/passed IDs govern qualification; the count is an
 expectation, never execution evidence. Explicit concurrency tests remain inside

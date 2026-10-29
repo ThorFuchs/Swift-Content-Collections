@@ -597,7 +597,10 @@
       "checks": [
         "cc01-external",
         "cc01-private"
-      ]
+      ],
+      "currentOwnershipContract": "Documentation/Contracts/resident-handoff-v1.json",
+      "currentQualificationIndex": "Documentation/Implementation/core-resident-ownership-status-v1.json",
+      "producerGate": "Production owner pre-admits full conservative region and verifies semantics; private carrier fixture is not accepted service authority"
     },
     {
       "type": "ContentValueKind",
@@ -666,7 +669,10 @@
       "checks": [
         "cc01-external",
         "cc01-private"
-      ]
+      ],
+      "currentOwnershipContract": "Documentation/Contracts/resident-handoff-v1.json",
+      "currentQualificationIndex": "Documentation/Implementation/core-resident-ownership-status-v1.json",
+      "producerGate": "Production owner pre-admits full conservative region and verifies semantics; private carrier fixture is not accepted service authority"
     },
     {
       "type": "ContentConstraintKnowledge",
@@ -730,7 +736,10 @@
       "checks": [
         "cc01-external",
         "cc01-private"
-      ]
+      ],
+      "currentOwnershipContract": "Documentation/Contracts/resident-handoff-v1.json",
+      "currentQualificationIndex": "Documentation/Implementation/core-resident-ownership-status-v1.json",
+      "producerGate": "Production owner pre-admits full conservative region and verifies semantics; private carrier fixture is not accepted service authority"
     },
     {
       "type": "ContentReference",
@@ -826,7 +835,10 @@
       "checks": [
         "cc01-external",
         "cc01-private"
-      ]
+      ],
+      "currentOwnershipContract": "Documentation/Contracts/resident-handoff-v1.json",
+      "currentQualificationIndex": "Documentation/Implementation/core-resident-ownership-status-v1.json",
+      "producerGate": "Production owner pre-admits full conservative region and verifies semantics; private carrier fixture is not accepted service authority"
     },
     {
       "type": "ContentRepresentationAvailability",
@@ -889,7 +901,10 @@
       "checks": [
         "cc01-external",
         "cc01-private"
-      ]
+      ],
+      "currentOwnershipContract": "Documentation/Contracts/resident-handoff-v1.json",
+      "currentQualificationIndex": "Documentation/Implementation/core-resident-ownership-status-v1.json",
+      "producerGate": "Production owner pre-admits full conservative region and verifies semantics; private carrier fixture is not accepted service authority"
     },
     {
       "type": "ContentResourceReference",
@@ -1357,7 +1372,10 @@
       "checks": [
         "cc01-external",
         "cc01-private"
-      ]
+      ],
+      "currentOwnershipContract": "Documentation/Contracts/resident-handoff-v1.json",
+      "currentQualificationIndex": "Documentation/Implementation/core-resident-ownership-status-v1.json",
+      "producerGate": "Production owner pre-admits full conservative region and verifies semantics; private carrier fixture is not accepted service authority"
     },
     {
       "type": "PreparedContentBody",
@@ -1388,7 +1406,10 @@
       "checks": [
         "cc01-external",
         "cc01-private"
-      ]
+      ],
+      "currentOwnershipContract": "Documentation/Contracts/resident-handoff-v1.json",
+      "currentQualificationIndex": "Documentation/Implementation/core-resident-ownership-status-v1.json",
+      "producerGate": "Production owner pre-admits full conservative region and verifies semantics; private carrier fixture is not accepted service authority"
     },
     {
       "type": "ContentTemporalFacet",
@@ -2058,7 +2079,10 @@
       "checks": [
         "cc01-external",
         "cc01-private"
-      ]
+      ],
+      "currentOwnershipContract": "Documentation/Contracts/resident-handoff-v1.json",
+      "currentQualificationIndex": "Documentation/Implementation/core-resident-ownership-status-v1.json",
+      "producerGate": "Production owner pre-admits full conservative region and verifies semantics; private carrier fixture is not accepted service authority"
     },
     {
       "type": "ContentGenerationManifest",
@@ -2090,7 +2114,10 @@
       "checks": [
         "cc01-external",
         "cc01-private"
-      ]
+      ],
+      "currentOwnershipContract": "Documentation/Contracts/resident-handoff-v1.json",
+      "currentQualificationIndex": "Documentation/Implementation/core-resident-ownership-status-v1.json",
+      "producerGate": "Production owner pre-admits full conservative region and verifies semantics; private carrier fixture is not accepted service authority"
     },
     {
       "type": "ContentDurabilityProfile",
@@ -2186,7 +2213,10 @@
       "checks": [
         "cc01-external",
         "cc01-private"
-      ]
+      ],
+      "currentOwnershipContract": "Documentation/Contracts/resident-handoff-v1.json",
+      "currentQualificationIndex": "Documentation/Implementation/core-resident-ownership-status-v1.json",
+      "producerGate": "Production owner pre-admits full conservative region and verifies semantics; private carrier fixture is not accepted service authority"
     },
     {
       "type": "ContentActiveState",
@@ -2250,7 +2280,10 @@
       "checks": [
         "cc01-external",
         "cc01-private"
-      ]
+      ],
+      "currentOwnershipContract": "Documentation/Contracts/resident-handoff-v1.json",
+      "currentQualificationIndex": "Documentation/Implementation/core-resident-ownership-status-v1.json",
+      "producerGate": "Production owner pre-admits full conservative region and verifies semantics; private carrier fixture is not accepted service authority"
     },
     {
       "type": "ContentPageContinuation",
@@ -2377,7 +2410,10 @@
       "checks": [
         "cc01-external",
         "cc01-private"
-      ]
+      ],
+      "currentOwnershipContract": "Documentation/Contracts/resident-handoff-v1.json",
+      "currentQualificationIndex": "Documentation/Implementation/core-resident-ownership-status-v1.json",
+      "producerGate": "Production owner pre-admits full conservative region and verifies semantics; private carrier fixture is not accepted service authority"
     },
     {
       "type": "PreparedContentBinding",
@@ -2505,7 +2541,10 @@
       "checks": [
         "cc01-external",
         "cc01-private"
-      ]
+      ],
+      "currentOwnershipContract": "Documentation/Contracts/resident-handoff-v1.json",
+      "currentQualificationIndex": "Documentation/Implementation/core-resident-ownership-status-v1.json",
+      "producerGate": "Production owner pre-admits full conservative region and verifies semantics; private carrier fixture is not accepted service authority"
     },
     {
       "type": "ContentPublicationResource",
@@ -2722,7 +2761,10 @@
       "checks": [
         "cc01-external",
         "cc01-private"
-      ]
+      ],
+      "currentOwnershipContract": "Documentation/Contracts/resident-handoff-v1.json",
+      "currentQualificationIndex": "Documentation/Implementation/core-resident-ownership-status-v1.json",
+      "producerGate": "Production owner pre-admits full conservative region and verifies semantics; private carrier fixture is not accepted service authority"
     },
     {
       "type": "ContentFailure",

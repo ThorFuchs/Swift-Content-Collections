@@ -123,7 +123,7 @@ private enum CC01 {
             recordCount: 0, rootArtifact: revision, schemaArtifact: revision, authorityArtifact: revision, semanticArtifact: revision, identityIndex: nil) }
         let blob = try ContentBlobID(verifiedBytes: Array(repeating: 4,count: 32))
         #expect(throws: ContentFailure.self) { try ContentArtifactRecord(verifiedRevision: revision, blobID: blob, kind: .resource, format: "raw-bytes-1", byteLength: 0,
-            context: .null, dependencies: [.init(role: "r",ordinal: 1,revision: revision),.init(role: "r",ordinal: 1,revision: revision)], budget: ledger) }
+            context: .null, dependencies: [.init(role: "r",ordinal: 1,revision: revision),.init(role: "r",ordinal: 1,revision: revision)], retention: ledger.reserve(.retainedBytes, amount: 4096), lifetime: .init(onRelease: {}), budget: ledger) }
         let verification = ContentSealVerification(semanticManifestRevision: revision, catalogLayout: .init(revision: revision, byteLength: 1),
             manifestLayout: .init(revision: revision, byteLength: 1), physicalRootSetRevision: revision, physicalRootCount: 1, verifierRevision: revision, profileRevision: revision)
         let seal = try SealedContentGeneration(verifiedManifest: manifest, manifestRevision: revision, manifestBlobID: blob, acceptanceRevision: revision, verification: verification)
@@ -169,13 +169,13 @@ private enum CC01 {
         let suffix = "g/" + resource.generationID.description + "/r/" + String(repeating: "04",count: 32) + ".bin"
         let a = try ContentPublicationResource(verifiedResource: resource,resourceArtifact: revision,media: .attachment,mediaReceiptArtifact: nil,policy: policy,routeSuffix: suffix)
         let b = try ContentPublicationResource(verifiedResource: CC01.resource("s"),resourceArtifact: revision,media: .attachment,mediaReceiptArtifact: nil,policy: policy,routeSuffix: suffix)
-        let map = try ContentPublicationMap(verifiedRevision: revision,generationID: CC01.gen(),policy: policy,resources: [a,b],limit: 2,budget: ledger)
+        let map = try ContentPublicationMap(verifiedRevision: revision,generationID: CC01.gen(),policy: policy,resources: [a,b],limit: 2,retention: ledger.reserve(.retainedBytes,amount:4096),lifetime:.init(onRelease:{}),budget: ledger)
         #expect(map.resources.count == 2); #expect(a.sameDelivery(as: b)); #expect(a.disposition == .attachment)
         let different = try ContentPublicationResource(verifiedResource: CC01.resource("s",length: 4),resourceArtifact: revision,media: .attachment,mediaReceiptArtifact: nil,policy: policy,routeSuffix: suffix)
-        #expect(throws: ContentFailure.self) { try ContentPublicationMap(verifiedRevision: revision,generationID: CC01.gen(),policy: policy,resources: [a,different],limit: 2,budget: ledger) }
+        #expect(throws: ContentFailure.self) { try ContentPublicationMap(verifiedRevision: revision,generationID: CC01.gen(),policy: policy,resources: [a,different],limit: 2,retention: ledger.reserve(.retainedBytes,amount:4096),lifetime:.init(onRelease:{}),budget: ledger) }
         #expect(throws: ContentFailure.self) { try ContentPublicationResource(verifiedResource: CC01.resource(media: "image/png"),resourceArtifact: revision,media: .png,mediaReceiptArtifact: nil,policy: policy,routeSuffix: "ignored") }
         let foreignPolicy = ContentPublicationPolicy(verifiedRevision: try CC01.rev(7),canonicalBaseOrigin: "https://example.invalid",canonicalPathScope: "/content/",accessPartitionRevision: revision,deliveryProfileRevision: revision,retentionPolicyRevision: revision)
-        #expect(throws: ContentFailure.self) { try ContentPublicationMap(verifiedRevision: revision,generationID: CC01.gen(),policy: foreignPolicy,resources: [a],limit: 1,budget: ledger) }
+        #expect(throws: ContentFailure.self) { try ContentPublicationMap(verifiedRevision: revision,generationID: CC01.gen(),policy: foreignPolicy,resources: [a],limit: 1,retention: ledger.reserve(.retainedBytes,amount:4096),lifetime:.init(onRelease:{}),budget: ledger) }
     }
     @Test func CC01_006_tabularDeclarationAndPreparedExportAreDistinctFromWriter() throws {
         let column = try ContentTabularColumn(header: "é",path: .init(segments: [.property("a.b"),.index(0)]),kind: .scalar,missing: .literalText("M"),null: .literalText("N"))

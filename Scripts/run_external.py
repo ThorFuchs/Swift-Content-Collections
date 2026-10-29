@@ -5,6 +5,7 @@ import argparse,os,shutil,subprocess,sys,json,tempfile,re
 sys.path.insert(0,str(Path(__file__).resolve().parent/'Qualification'))
 from run_check import bounded_run,ROOT
 from retain_public import retain_public
+from external_provenance import public_run_guard,seed_lock,review_lock
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--consumer',choices=['core','reader','schema','full','liquid','vapor'],required=True);ap.add_argument('--output',type=Path,required=True);a=ap.parse_args()
  if not a.output.is_absolute() or a.output.exists():raise ValueError('fresh absolute output required')
@@ -15,11 +16,14 @@ def main():
  if rev.returncode or status.returncode or status.stdout:print('blocked: clean committed root checkout required',file=sys.stderr);return 3
  name={'core':'PublicCoreConsumer','reader':'PublicReaderConsumer','schema':'PublicSchemaConsumer','full':'PublicFullLinkConsumer','liquid':'PublicLiquidConsumer','vapor':'PublicVaporConsumer'}[a.consumer]
  a.output.mkdir(parents=True,mode=0o700)
- with tempfile.TemporaryDirectory(prefix='scc-public-consumer-') as tmp:
+ with public_run_guard(ROOT,a.output), tempfile.TemporaryDirectory(prefix='scc-public-consumer-') as tmp:
   staged=Path(tmp)/name;shutil.copytree(ROOT/'Examples'/name,staged,ignore=shutil.ignore_patterns('.build','.swiftpm','Package.resolved'))
+  seed_lock(ROOT,staged,a.output)
   old=os.environ.get('SCC_ROOT_CHECKOUT');old_adapter=os.environ.get('SCC_ADAPTER_CHECKOUT');os.environ['SCC_ROOT_CHECKOUT']=str(ROOT);os.environ['SCC_ADAPTER_CHECKOUT']=str(ROOT/'Integrations/Swift-Content-Collections-Liquid')
   try:
    result=bounded_run(['swift','run','-v',name],staged,a.output)
+   result['pinReview']=review_lock(ROOT,staged,a.output)
+   if not result['pinReview']['allPinStatesAndLocationsMatch']:result['exitCode']=1
    if a.consumer=='core' and result['exitCode']==0 and result['captureFailure'] is None:
     reached=['EXT_CORE_00'+str(i) for i in range(1,9)]
     positive=(a.output/'stdout.log').read_text()

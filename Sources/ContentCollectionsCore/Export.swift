@@ -102,6 +102,7 @@ public struct PreparedContentExport: Sendable {
             throw ContentFailure(code: .readLimitExceeded, phase: .export)
         }
         region = try .admit(bytes: report.byteCount, lifetime: lifetime, budget: budget)
+        try budget.checkCancellation()
         self.bytes = bytes; self.report = report
     }
 }

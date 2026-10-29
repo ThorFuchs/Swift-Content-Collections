@@ -3,10 +3,12 @@ import JSON
 // Immutable region ownership is shared by copies. This hook is supplied by the
 // actual pin owner; Core does not create or remove a durable generation pin.
 package final class _ContentResidentRegion: Sendable {
-    private let lease: ContentBudgetLease
+    private let lease: _ContentRetainedLease
     private let lifetime: _ContentLifetime
-    package init(lease: ContentBudgetLease, lifetime: _ContentLifetime) {
-        self.lease = lease; self.lifetime = lifetime
+    package init(lease: ContentBudgetLease, lifetime: _ContentLifetime,
+                 minimumBytes: UInt64 = 128, budget: any ContentBudgetContext) throws {
+        self.lease = try lease.transferToResident(minimumBytes: minimumBytes, budget: budget)
+        self.lifetime = lifetime
     }
     package static func admit(bytes: UInt64, overhead: UInt64 = 128, lifetime: _ContentLifetime,
                               budget: any ContentBudgetContext) throws -> _ContentResidentRegion {
@@ -15,14 +17,16 @@ package final class _ContentResidentRegion: Sendable {
             throw ContentFailure(code: .counterOverflow, phase: .reading)
         }
         try budget.checkCancellation()
-        return .init(lease: try budget.reserve(.retainedBytes, amount: amount), lifetime: lifetime)
+        return try .init(lease: budget.reserve(.retainedBytes, amount: amount), lifetime: lifetime,
+                         minimumBytes: amount, budget: budget)
     }
 }
 
 /// Complete resident qualified text. Receipt verification/conversion remains the
 /// producer's obligation; construction here only checks the resident binding.
 public struct PreparedContentRepresentation: Sendable {
-    public let representation: ContentRepresentation
+    private let storedRepresentation: ContentRepresentation
+    public var representation: ContentRepresentation { storedRepresentation.retaining(region) }
     public let text: String
     private let region: _ContentResidentRegion
     public var owner: ContentValueAddress { representation.owner }
@@ -37,11 +41,16 @@ public struct PreparedContentRepresentation: Sendable {
         guard let text = String(validating: utf8, as: UTF8.self) else {
             throw ContentFailure(code: .artifactEncodingInvalid, phase: .reading)
         }
-        self.representation = representation; self.text = text; self.region = region
+        try budget.checkCancellation()
+        storedRepresentation = representation; self.text = text; self.region = region
     }
 }
 
 public struct ContentBody: Sendable {
+    private var residentOwner: _ContentResidentRegion? = nil
+    package func retaining(_ owner: _ContentResidentRegion) -> Self {
+        var result = self; if result.residentOwner == nil { result.residentOwner = owner }; return result
+    }
     public enum Encoding: String, Sendable { case utf8 }
     public let association: ContentBodyAssociation
     public let mediaType: String
@@ -68,7 +77,8 @@ public struct ContentBody: Sendable {
     }
 }
 public struct PreparedContentBody: Sendable {
-    public let body: ContentBody
+    private let storedBody: ContentBody
+    public var body: ContentBody { storedBody.retaining(region) }
     public let text: String
     private let region: _ContentResidentRegion
     package init(verified body: ContentBody, utf8: [UInt8], limit: UInt64,
@@ -81,10 +91,15 @@ public struct PreparedContentBody: Sendable {
         guard let text = String(validating: utf8, as: UTF8.self) else {
             throw ContentFailure(code: .artifactEncodingInvalid, phase: .reading)
         }
-        self.body = body; self.text = text; self.region = region
+        try budget.checkCancellation()
+        storedBody = body; self.text = text; self.region = region
     }
 }
 public struct ContentResource: Sendable {
+    private var residentOwner: _ContentResidentRegion? = nil
+    package func retaining(_ owner: _ContentResidentRegion) -> Self {
+        var result = self; if result.residentOwner == nil { result.residentOwner = owner }; return result
+    }
     public let reference: ContentResourceReference
     public let blobID: ContentBlobID
     public let mediaType: String
@@ -102,7 +117,8 @@ public struct ContentResource: Sendable {
     }
 }
 public struct PreparedContentResource: Sendable {
-    public let resource: ContentResource
+    private let storedResource: ContentResource
+    public var resource: ContentResource { storedResource.retaining(region) }
     public let bytes: [UInt8]
     private let region: _ContentResidentRegion
     package init(verified resource: ContentResource, bytes: [UInt8], limit: UInt64,
@@ -112,6 +128,7 @@ public struct PreparedContentResource: Sendable {
         }
         guard UInt64(bytes.count) <= limit else { throw ContentFailure(code: .readLimitExceeded, phase: .reading) }
         region = try .admit(bytes: UInt64(bytes.count), lifetime: lifetime, budget: budget)
-        self.resource = resource; self.bytes = bytes
+        try budget.checkCancellation()
+        storedResource = resource; self.bytes = bytes
     }
 }

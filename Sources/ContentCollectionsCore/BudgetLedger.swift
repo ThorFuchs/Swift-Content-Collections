@@ -352,7 +352,40 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
     }
     fileprivate func release(_ lease: ContentBudgetLease) {
         domain.health.withLock { _ in
-            guard !lease.released else { return }
+            // After handoff only the immutable region's private owner may
+            // release this reservation. A producer's old public alias is not
+            // authority to make a still-live prepared result free.
+            guard !lease.released, !lease.transferred else { return }
+            lease.released = true
+            for n in ancestors() { n.live[lease.metric, default: 0] -= lease.amount }
+        }
+    }
+    fileprivate func transfer(_ lease: ContentBudgetLease, minimum: UInt64,
+                              beforePublication: (() -> Void)? = nil) throws -> _ContentRetainedLease {
+        try domain.health.withLock { health in
+            try check(&health)
+            guard lease.ledger.domain === domain, lease.ledger.node === node,
+                  lease.metric == .retainedBytes, lease.amount >= minimum,
+                  !lease.released, !lease.transferred else {
+                throw health.observe(.accountingFailure, phase: phase)
+            }
+            lease.transferred = true
+        }
+        // Fixed ownership token, allocated outside the shared ledger lock.
+        let owner = _ContentRetainedLease(lease)
+        beforePublication?() // No ledger lock is held over a callback.
+        try checkCancellation()
+        return owner
+    }
+    #if DEBUG
+    internal func _challengeResidentTransfer(_ lease: ContentBudgetLease,
+                                            beforePublication: @escaping () -> Void) throws -> _ContentRetainedLease {
+        try transfer(lease, minimum: 128, beforePublication: beforePublication)
+    }
+    #endif
+    fileprivate func releaseTransferred(_ lease: ContentBudgetLease) {
+        domain.health.withLock { _ in
+            guard lease.transferred, !lease.released else { return }
             lease.released = true
             for n in ancestors() { n.live[lease.metric, default: 0] -= lease.amount }
         }
@@ -510,11 +543,30 @@ public final class ContentBudgetLease: Sendable {
     fileprivate let metric: ContentBudgetMetric
     fileprivate let amount: UInt64
     fileprivate nonisolated(unsafe) var released = false // BudgetDomain lock only.
+    fileprivate nonisolated(unsafe) var transferred = false // Same lock.
     fileprivate init(ledger: _ContentBudgetLedger, metric: ContentBudgetMetric, amount: UInt64) {
         self.ledger = ledger; self.metric = metric; self.amount = amount
     }
     public func release() { ledger.release(self) }
     deinit { ledger.release(self) }
+    /// Handoff, not a footprint report or new reservation. The producer must
+    /// pre-admit its complete conservative region before loading/constructing
+    /// the payload. The minimum only checks this carrier's known header bound.
+    package func transferToResident(minimumBytes: UInt64, budget: any ContentBudgetContext) throws -> _ContentRetainedLease {
+        guard let receiving = budget as? _ContentBudgetLedger else {
+            // Custom host ports remain trusted public ports. They cannot stand
+            // in for the concrete owning ledger at this private issuance gate.
+            throw ContentFailure(code: .accountingFailure, phase: .reading)
+        }
+        return try receiving.transfer(self, minimum: minimumBytes)
+    }
+}
+/// No public construction or release. Copies of a resident region share this
+/// token; only its last actual owner returns the transferred live reservation.
+package final class _ContentRetainedLease: Sendable {
+    private let lease: ContentBudgetLease
+    fileprivate init(_ lease: ContentBudgetLease) { self.lease = lease }
+    deinit { lease.ledger.releaseTransferred(lease) }
 }
 public final class ContentBudgetAllowance: Sendable {
     fileprivate enum State { case pending, running, settled, consumed }

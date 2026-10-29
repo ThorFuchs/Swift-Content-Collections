@@ -1,8 +1,8 @@
 # ContentCollectionsCore
 
-Tasks: T01, T02. Dependencies: none.
+Tasks: T01, T02. Dependency: the selected public Swift-JSON JSON product only.
 
-Replace Scaffold only as real implementation is introduced; a compiling empty module is not acceptance. Exact public owners and contract search references are in Documentation/Implementation/api-tasks-v1.json. Public surface entries owned here:
+Core contains real semantic carriers, shared ledger/escrow and scoped resident ownership. Production Schema/Storage/Compiler issuer services and full task acceptance remain open. See Documentation/Implementation/core-resident-ownership-status-v1.json and exact return records. Exact public owners and contract search references are in Documentation/Implementation/api-tasks-v1.json. Public surface entries owned here:
 
 - `ContentCollectionID` — facade alias selected
 - `ContentEntryID` — facade alias selected

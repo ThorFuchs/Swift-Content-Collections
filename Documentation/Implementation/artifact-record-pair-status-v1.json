@@ -155,11 +155,11 @@
       "id": "A11",
       "state": "implementedPrivateSliceRequiringSourceBoundReturnEvidence",
       "assertions": [
-        "CC06_AUTHORITY_DirectoryPayloadInitializer",
-        "CC06_AUTHORITY_LayoutInitializer",
-        "CC06_AUTHORITY_CoordinatesInitializer",
-        "CC06_AUTHORITY_RootInitializer",
-        "CC06_AUTHORITY_ValueDirectoryInitializer",
+        "CC06_AUTHORITY__SCCDirectoryPayload",
+        "CC06_AUTHORITY__SCCTLayout",
+        "CC06_AUTHORITY__SCCVCoordinates",
+        "CC06_AUTHORITY__SCCVRoot",
+        "CC06_AUTHORITY__SCCValueDirectory",
         "CC07_AUTHORITY_ArtifactPairInitializer",
         "CC07_AUTHORITY_ArtifactPhysicalRootInitializer",
         "CC07_AUTHORITY_ArtifactRecordObservationInitializer",
@@ -174,7 +174,15 @@
         "cc07-core-external",
         "cc07-storage-external"
       ],
-      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion"
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion",
+      "historicalDescriptiveAliases": {
+        "CC06_AUTHORITY_DirectoryPayloadInitializer": "CC06_AUTHORITY__SCCDirectoryPayload",
+        "CC06_AUTHORITY_LayoutInitializer": "CC06_AUTHORITY__SCCTLayout",
+        "CC06_AUTHORITY_CoordinatesInitializer": "CC06_AUTHORITY__SCCVCoordinates",
+        "CC06_AUTHORITY_RootInitializer": "CC06_AUTHORITY__SCCVRoot",
+        "CC06_AUTHORITY_ValueDirectoryInitializer": "CC06_AUTHORITY__SCCValueDirectory"
+      },
+      "currentQualificationAuthority": "Current exact-source constructor/public records; historical CC07 return is unchanged. CC08 adds two separately named Identity constructor refusals."
     },
     {
       "id": "A12",

@@ -5,6 +5,7 @@ import sys,argparse,subprocess,tempfile,shutil,os,json,re
 sys.path.insert(0,str(Path(__file__).resolve().parent/'Qualification'))
 from run_check import ROOT,bounded_run
 from retain_public import retain_public
+from external_provenance import public_run_guard,seed_lock,review_lock
 
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);a=ap.parse_args()
@@ -14,9 +15,12 @@ def main():
  a.output.mkdir(mode=0o700)
  old=os.environ.get('SCC_ROOT_CHECKOUT');os.environ['SCC_ROOT_CHECKOUT']=str(ROOT)
  try:
-  with tempfile.TemporaryDirectory(prefix='scc-storage-public-') as tmp:
+  with public_run_guard(ROOT,a.output), tempfile.TemporaryDirectory(prefix='scc-storage-public-') as tmp:
    staged=Path(tmp)/'PublicStorageCodecConsumer';shutil.copytree(ROOT/'Examples/PublicStorageCodecConsumer',staged,ignore=shutil.ignore_patterns('.build','.swiftpm','Package.resolved'))
+   seed_lock(ROOT,staged,a.output)
    result=bounded_run(['swift','run','-v','PublicStorageCodecConsumer'],staged,a.output)
+   result['pinReview']=review_lock(ROOT,staged,a.output)
+   if not result['pinReview']['allPinStatesAndLocationsMatch']:result['exitCode']=1
    output=(a.output/'stdout.log').read_text();result['positiveMarkers']=['EXT_STORAGE_001','EXT_STORAGE_002']
    result['positiveReached']=all(x in output for x in result['positiveMarkers'])
    expectations=json.loads((staged/'negative-expectations.json').read_text());negatives=[]

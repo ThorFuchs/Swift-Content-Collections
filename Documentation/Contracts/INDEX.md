@@ -1,5 +1,7 @@
 # Normative contract index
 
+RC1-D07 records the [private resident handoff profile](resident-handoff-v1.json). It preserves public owners/persistent bytes and certifies no future producer footprint, semantic or native service. Current scope is in Implementation/core-resident-ownership-status-v1.json; exact final records govern qualification.
+
 All paths below are relative to Documentation/Specification. Read the entire assigned chapter, related contracts/fixtures, DECISIONS and the latest S14/S15 refinements before choosing a Swift shape. Semantic signature targets may need ordinary access-control/concurrency adjustments; update current API/consumer evidence without silently altering policy or construction authority.
 
 | Component | Primary contract locations | Tasks |

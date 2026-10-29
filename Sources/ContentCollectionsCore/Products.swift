@@ -118,6 +118,10 @@ public struct ContentBodyAssociation: Sendable {
     }
 }
 public struct ContentSemanticFacets: Sendable {
+    private var residentOwner: _ContentResidentRegion? = nil
+    package func retaining(_ owner: _ContentResidentRegion) -> Self {
+        var result = self; if result.residentOwner == nil { result.residentOwner = owner }; return result
+    }
     public static let version: UInt16 = 1
     public let temporal: ContentTemporalFacet?
     public let url: ContentURLFacet?
@@ -146,6 +150,10 @@ public struct ContentQualificationReceipt: Sendable {
     }
 }
 public struct ContentRepresentation: Sendable {
+    private var residentOwner: _ContentResidentRegion? = nil
+    package func retaining(_ owner: _ContentResidentRegion) -> Self {
+        var result = self; if result.residentOwner == nil { result.residentOwner = owner }; return result
+    }
     public let name: ContentRepresentationName
     public let mediaType: String
     public let byteLength: UInt64

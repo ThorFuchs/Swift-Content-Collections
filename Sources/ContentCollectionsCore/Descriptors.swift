@@ -27,6 +27,10 @@ public struct ContentDescriptorOrigin: Sendable {
     }
 }
 public struct ContentDescriptor: Sendable {
+    private var residentOwner: _ContentResidentRegion? = nil
+    package func retaining(_ owner: _ContentResidentRegion) -> Self {
+        var result = self; if result.residentOwner == nil { result.residentOwner = owner }; return result
+    }
     public let id: ContentDescriptorID
     public let schemaIdentity: ContentSchemaIdentity
     public let schemaAuthority: ContentSchemaAuthority

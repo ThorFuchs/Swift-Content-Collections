@@ -1,5 +1,7 @@
 # Specification authority and scope
 
+RC1-D07 records the [private resident handoff profile](../Contracts/resident-handoff-v1.json). It preserves public owners/persistent bytes and certifies no future producer footprint, semantic or native service. Current scope is in Implementation/core-resident-ownership-status-v1.json; exact final records govern qualification.
+
 The full specification corpus is preserved in Documentation/Specification, grouped by milestone. Each directory is an unchanged packet reading copy, including its evidence, checksum manifest and original verifier. Historical verification establishes that historical packet's scope only. Fixture copies in Fixtures are convenience copies bound by fixture-inventory-v1.json; edit expectations only through an explicit reviewed fixture change.
 
 Read S00-S02/specification/S00-RECONCILIATION.md for original source precedence, retained canonical obligations and corrected F04/F05 summaries. Later explicit decisions refine earlier provisional choices; original text stays retained. The latest 239-row ownership and 27-target graph in Implementation are the current index. S16 changes no public type ownership and adds no ordinary target/product. It adds 17 root test targets and separate consumer/test/benchmark/adapter packages. Scope remains CAP-01 through CAP-15.

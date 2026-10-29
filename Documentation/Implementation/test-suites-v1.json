@@ -6,7 +6,9 @@
         "ContentCollectionsCore"
       ],
       "task": "T01",
-      "state": "notImplemented"
+      "state": "implementedPrivateHarnessQualificationScoped",
+      "executionPackage": "Tests/CoreImplementation",
+      "qualificationAuthority": "Exact discovered/reached IDs and source/lock/tuple-bound records; root filters still compile unfinished native dependencies"
     },
     {
       "name": "ContentBudgetContractTests",
@@ -14,7 +16,9 @@
         "ContentCollectionsCore"
       ],
       "task": "T02",
-      "state": "notImplemented"
+      "state": "implementedPrivateHarnessQualificationScoped",
+      "executionPackage": "Tests/CoreImplementation",
+      "qualificationAuthority": "Exact discovered/reached IDs and source/lock/tuple-bound records; root filters still compile unfinished native dependencies"
     },
     {
       "name": "ContentArtifactCodecTests",
@@ -22,7 +26,9 @@
         "ContentCollectionsStorage"
       ],
       "task": "T05",
-      "state": "notImplemented"
+      "state": "implementedPrivateHarnessQualificationScoped",
+      "executionPackage": "Tests/StorageImplementation",
+      "qualificationAuthority": "Exact discovered/reached IDs and source/lock/tuple-bound records; root filters still compile unfinished native dependencies"
     },
     {
       "name": "ContentStorageTests",

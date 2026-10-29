@@ -382,5 +382,23 @@
     "member": "cancellationQuantum",
     "reason": "cannot assign",
     "positiveControl": "checkBudgetPort read signature and positive-after-negatives"
+  },
+  "retained-lease-hidden": {
+    "type": "ContentCollectionsCore",
+    "member": "_ContentRetainedLease",
+    "reason": "has no member named",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "resident-region-hidden": {
+    "type": "ContentCollectionsCore",
+    "member": "_ContentResidentRegion",
+    "reason": "has no member named",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "lease-transfer": {
+    "type": "ContentBudgetLease",
+    "member": "transferToResident",
+    "reason": "inaccessible",
+    "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
   }
 }

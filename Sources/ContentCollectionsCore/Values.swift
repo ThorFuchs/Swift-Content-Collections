@@ -19,10 +19,9 @@ package struct _ContentNodeMetadata: Sendable {
 }
 private final class ValueRegion: Sendable {
     let metadata: [ContentValuePath: _ContentNodeMetadata]
-    let retention: ContentBudgetLease
-    let generationLifetime: _ContentLifetime
-    init(metadata: [ContentValuePath: _ContentNodeMetadata], retention: ContentBudgetLease, generationLifetime: _ContentLifetime) {
-        self.metadata = metadata; self.retention = retention; self.generationLifetime = generationLifetime
+    let ownership: _ContentResidentRegion
+    init(metadata: [ContentValuePath: _ContentNodeMetadata], ownership: _ContentResidentRegion) {
+        self.metadata = metadata; self.ownership = ownership
     }
 }
 
@@ -42,14 +41,18 @@ public struct ContentValue: Sendable {
         }
     }
     private var metadata: _ContentNodeMetadata { region.metadata[address.path]! }
-    public var descriptor: ContentDescriptor { metadata.descriptor }
-    public var semanticFacets: ContentSemanticFacets { metadata.facets }
+    public var descriptor: ContentDescriptor { metadata.descriptor.retaining(region.ownership) }
+    public var semanticFacets: ContentSemanticFacets { metadata.facets.retaining(region.ownership) }
 
     /// Owners supply already admitted JSON and complete verified side metadata. This
     /// checks coverage/addresses; it does not qualify schema/facets or mint a seal.
     package static func prepare(verifiedJSON: JSON, address: ContentValueAddress,
                                 metadata: [ContentValuePath: _ContentNodeMetadata], retention: ContentBudgetLease,
                                 generationLifetime: _ContentLifetime, budget: any ContentBudgetContext) throws -> Self {
+        // Claim before traversing metadata or allocating validation scratch.
+        // The owning preparer has already admitted the full JSON+semantics
+        // region; this gate does not replace that producer's footprint bound.
+        let ownership = try _ContentResidentRegion(lease: retention, lifetime: generationLifetime, budget: budget)
         var pending: [(JSON, ContentValuePath)] = [(verifiedJSON, address.path)]
         var visited: UInt64 = 0
         while let (value, path) = pending.popLast() {
@@ -106,7 +109,8 @@ public struct ContentValue: Sendable {
             }
         }
         guard visited == UInt64(metadata.count) else { throw ContentFailure(code: .artifactIntegrityFailure, phase: .reading) }
-        let region = ValueRegion(metadata: metadata, retention: retention, generationLifetime: generationLifetime)
+        try budget.checkCancellation()
+        let region = ValueRegion(metadata: metadata, ownership: ownership)
         return .init(address: address, json: verifiedJSON, region: region)
     }
     private func child(_ json: JSON, segment: ContentPathSegment) -> Self {
@@ -144,6 +148,9 @@ public struct ContentValue: Sendable {
     }
     public func representation(named name: JSONKey) throws -> ContentRepresentationAvailability {
         guard let status = metadata.representations[name] else { throw ContentFailure(code: .unknownRepresentation, phase: .reading) }
+        if case .qualified(let representation) = status {
+            return .qualified(representation.retaining(region.ownership))
+        }
         return status
     }
 }

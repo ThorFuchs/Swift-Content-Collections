@@ -1,0 +1,43 @@
+{
+  "profile": "scc-resident-handoff-v1",
+  "decision": "RC1-D07 independent Core ownership completion",
+  "authority": [
+    "S01-READ-SCOPES lifetime",
+    "S08-READERS-RECOVERY-AND-APIS retained handles",
+    "S09-READS-AND-CONTINUATIONS pre-admitted complete regions/plain exports",
+    "S14-BUDGET-LEDGER region leases",
+    "S15-FAULTS-AND-LIFETIMES real checkpoints"
+  ],
+  "immutablePacketsChanged": false,
+  "persistentBytesChanged": false,
+  "aggregateOperationalCapsChanged": false,
+  "handoff": {
+    "issuer": "Actual private concrete Core ledger; exact receiving node/domain",
+    "requires": "Active untransferred retainedBytes lease covering the complete conservative payload/metadata/scratch bound established by its executing producer; known control header minimum128 bytes",
+    "notAFootprintReport": "The header check does not measure JSON/metadata/native output. The executing producer must pre-admit the complete bound before loading/allocating. Core cannot certify arbitrary payload extent, canonical bytes, semantics, generation pins or issuer authority from a lease.",
+    "transition": "Atomic claim; fixed owner token allocated outside the lock; final health recheck. Foreign/released/undersized/wrong-metric/reused/closed/failed handoffs refuse.",
+    "release": "Only the final private resident owner releases a transferred lease. Old producer release aliases cannot make a live result free. Untransferred release remains idempotent.",
+    "minimumRegionControlBytes": 128,
+    "customHostPorts": "Remain trusted public ports; caller-supplied ports/reports cannot replace the concrete ledger at this private issuer gate. Future custom-port integration belongs to actual service admission.",
+    "failure": "Receiving concrete ledger latches accountingFailure for invalid handoff; prior first cause preserved; foreign donor untouched. Closed/cancel/deadline keep typed cause."
+  },
+  "carriers": {
+    "ContentArtifactRecord": "Requires complete pre-admitted retained context/dependency region and lifetime; no Core canonical hash/payload/semantic verification authority",
+    "ContentGenerationManifest": "Claims full pre-admitted metadata region before validation and retains owned artifact records",
+    "SealedContentGeneration/ContentActivationReceipt": "Share manifest/artifact ownership; private fixtures do not implement sealing, activation or durable receipts",
+    "ContentValue": "Claims complete pre-admitted JSON/semantics region; children share region; extracted descriptor/facets/qualified representation retain it",
+    "ContentPublicationMap": "Requires complete pre-admitted policy/resource/route-validation region; planner/media delivery still future",
+    "PreparedContentExposure": "Claims full pre-admitted region before validation; constituent selected values/pages retain own regions",
+    "PreparedContentRepresentation/Body/Resource/Export": "Exclusive resident handoff, final health checks and shared metadata ownership where applicable"
+  },
+  "exports": "Plain JSON/String/bytes, IDs, positional continuations and passive reference/report data are owned value exports, not live read grants or durable pins. Native copies beyond admitted exports are host work.",
+  "validationWork": "Metered exact UTF-8 iterator comparisons and fixed-state manifest ordering/removal scan replace temporary name arrays/sets.",
+  "publicDelta": {
+    "newNominalTypes": [],
+    "ownersMoved": [],
+    "newProducts": [],
+    "newTargets": [],
+    "members": "PreparedContentRepresentation.representation, PreparedContentBody.body, PreparedContentResource.resource remain public read-only getters. No public issuer/handoff constructor."
+  },
+  "qualificationAuthority": "core-resident-ownership-status-v1.json plus exact final records, not assignments"
+}

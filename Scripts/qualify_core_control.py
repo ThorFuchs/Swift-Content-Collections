@@ -31,8 +31,8 @@ def main():
  link=a.output/'link';link.mkdir();r=bounded_run(argv,ROOT,link);(link/'observation.json').write_text(json.dumps(r,indent=2)+'\n')
  if r['exitCode'] or r['captureFailure']:return 1
  run=a.output/'run';run.mkdir();r=bounded_run([str(binary)],ROOT,run)
- text=(run/'stdout.log').read_text();required=['M0_OPT_001_zeroAtomic','M0_OPT_002_exactAndRelease','M0_OPT_003_boundedAncestry','M0_OPT_004_concurrentAdmission','M0_OPT_005_retainedAncestry','M0_OPT_006_quantumAndActualReport','M0_OPT_007_failedFullDebit','M0_OPT_008_cleanupQuantum']
- r.update(argv=[str(binary)],binarySHA256=sha(binary),requiredAssertions=required,reached={x.strip() for x in text.splitlines() if x.startswith('M0_OPT_') and not x.startswith('M0_OPT_TOTAL')}==set(required) and 'M0_OPT_TOTAL 8' in text)
+ text=(run/'stdout.log').read_text();required=['M0_OPT_001_zeroAtomic','M0_OPT_002_exactAndRelease','M0_OPT_003_boundedAncestry','M0_OPT_004_concurrentAdmission','M0_OPT_005_retainedAncestry','M0_OPT_006_quantumAndActualReport','M0_OPT_007_failedFullDebit','M0_OPT_008_cleanupQuantum','F04_OPT_001_exclusiveHandoff','F04_OPT_002_foreignLease','F04_OPT_003_actualContextRetention']
+ r.update(argv=[str(binary)],binarySHA256=sha(binary),requiredAssertions=required,reached={x.strip() for x in text.splitlines() if (x.startswith('M0_OPT_') or x.startswith('F04_OPT_')) and not x.startswith('M0_OPT_TOTAL')}==set(required) and 'M0_OPT_TOTAL 11' in text)
  (run/'observation.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r,indent=2))
  return 0 if r['exitCode']==0 and r['captureFailure'] is None and r['reached'] else 1
 if __name__=='__main__':sys.exit(main())

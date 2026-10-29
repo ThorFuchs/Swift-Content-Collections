@@ -1,5 +1,19 @@
 import JSON
 
+// Exact byte comparison with fixed iterator state. No proportional temporary
+// UTF-8 arrays or unmetered String normalization/comparison in carrier checks.
+private func _contentMetadataOrder<A: Sequence, B: Sequence>(_ a: A, _ b: B,
+    budget: any ContentBudgetContext) throws -> Int where A.Element == UInt8, B.Element == UInt8 {
+    var left = a.makeIterator(), right = b.makeIterator()
+    while true {
+        try budget.checkCancellation(); try budget.charge(.workUnits, amount: 1)
+        let x = left.next(), y = right.next()
+        if x == nil { return y == nil ? 0 : -1 }
+        if y == nil { return 1 }
+        if x! != y! { return x! < y! ? -1 : 1 }
+    }
+}
+
 public enum ContentArtifactKind: String, Sendable, CaseIterable {
     case exactRoot, schemaBundle, semanticMetadata, identityIndex, referenceTable, viewMembers
     case body, resource, representation, dependencyLedger, evidence, plan, policy, authorityState, productCatalog
@@ -20,17 +34,23 @@ public struct ContentArtifactRecord: Sendable {
     public let byteLength: UInt64
     public let context: JSON
     public let dependencies: [Dependency]
+    private let region: _ContentResidentRegion
     // Digest/framing/payload verification is performed by Storage's canonical
     // codec gateway. This read carrier does not certify caller-provided bytes.
     package init(verifiedRevision: ContentRevisionID, blobID: ContentBlobID, kind: ContentArtifactKind,
                  format: JSONKey, byteLength: UInt64, context: JSON, dependencies: [Dependency],
+                 retention: ContentBudgetLease, lifetime: _ContentLifetime,
                  budget: any ContentBudgetContext) throws {
+        // Storage's producer pre-admits the entire decoded context/dependency
+        // region before loading it and keeps the full conservative reservation.
+        // This is not artifact revision/payload/semantic validation authority.
+        let region = try _ContentResidentRegion(lease: retention, lifetime: lifetime, budget: budget)
         var prior: Dependency?
         for dependency in dependencies {
             try budget.checkCancellation(); try budget.charge(.workUnits, amount: 1)
             if let prior {
-                let a = Array(prior.role.string.utf8), b = Array(dependency.role.string.utf8)
-                guard a.lexicographicallyPrecedes(b) || (a == b && prior.ordinal < dependency.ordinal) else {
+                let order = try _contentMetadataOrder(prior.role.string.utf8, dependency.role.string.utf8, budget: budget)
+                guard order < 0 || (order == 0 && prior.ordinal < dependency.ordinal) else {
                     throw ContentFailure(code: .artifactEncodingInvalid, phase: .verification)
                 }
             }
@@ -38,6 +58,8 @@ public struct ContentArtifactRecord: Sendable {
         }
         revisionID = verifiedRevision; self.blobID = blobID; self.kind = kind; self.format = format
         self.byteLength = byteLength; self.context = context; self.dependencies = dependencies
+        try budget.checkCancellation()
+        self.region = region
     }
 }
 public struct ContentDurabilityProfile: Sendable, Equatable {
@@ -126,7 +148,7 @@ public struct ContentGenerationManifest: Sendable {
     public let authorityTransition: ContentRevisionID
     public let acceptancePolicy: ContentRevisionID
     public let artifacts: [ContentArtifactRecord]
-    private let region: _ContentResidentRegion
+    fileprivate let region: _ContentResidentRegion
     /// Complete, owner-verified logical metadata. This initializer does not run
     /// the S08 acceptance gate, load artifacts, or manufacture a closure witness.
     package init(verifiedStoreID storeID: ContentStoreID, scopeID: ContentGenerationScopeID,
@@ -138,27 +160,33 @@ public struct ContentGenerationManifest: Sendable {
                  authorityTransition: ContentRevisionID, acceptancePolicy: ContentRevisionID,
                  artifacts: [ContentArtifactRecord], retention: ContentBudgetLease, lifetime: _ContentLifetime,
                  budget: any ContentBudgetContext) throws {
+        let region = try _ContentResidentRegion(lease: retention, lifetime: lifetime, budget: budget)
         guard storeID == expectedActive.storeID, scopeID == expectedActive.scopeID,
               generationID != expectedActive.generationID else { throw ContentFailure(code: .generationMismatch, phase: .verification) }
-        func ordered(_ keys: [[UInt8]]) throws {
-            var previous: [UInt8]?
-            for key in keys {
+        func ordered<S: Sequence, Bytes: Sequence>(_ values: S, key: (S.Element) -> Bytes) throws where Bytes.Element == UInt8 {
+            var previous: S.Element?
+            for value in values {
                 try budget.checkCancellation(); try budget.charge(.workUnits, amount: 1)
-                guard previous.map({ $0.lexicographicallyPrecedes(key) }) ?? true else {
+                if let previous, try _contentMetadataOrder(key(previous), key(value), budget: budget) >= 0 {
                     throw ContentFailure(code: .artifactEncodingInvalid, phase: .verification)
                 }
-                previous = key
+                previous = value
             }
         }
-        try ordered(engineProfiles.map { Array($0.name.string.utf8) })
-        try ordered(targets.map { Array($0.collectionID.exact.string.utf8) })
-        try ordered(removedCollections.map { Array($0.exact.string.utf8) })
-        try ordered(views.map { Array($0.viewID.exact.string.utf8) })
-        try ordered(artifacts.map { $0.revisionID.bytes })
-        let names = Set(targets.map(\.collectionID))
+        try ordered(engineProfiles, key: { $0.name.string.utf8 })
+        try ordered(targets, key: { $0.collectionID.exact.string.utf8 })
+        try ordered(removedCollections, key: { $0.exact.string.utf8 })
+        try ordered(views, key: { $0.viewID.exact.string.utf8 })
+        try ordered(artifacts, key: { $0.revisionID.bytes })
+        var targetIndex = 0
         for removed in removedCollections {
-            try budget.checkCancellation(); try budget.charge(.workUnits, amount: 1)
-            guard !names.contains(removed) else { throw ContentFailure(code: .artifactIntegrityFailure, phase: .verification) }
+            while targetIndex < targets.count {
+                let order = try _contentMetadataOrder(targets[targetIndex].collectionID.exact.string.utf8,
+                                                       removed.exact.string.utf8, budget: budget)
+                if order == 0 { throw ContentFailure(code: .artifactIntegrityFailure, phase: .verification) }
+                if order > 0 { break }
+                targetIndex += 1
+            }
         }
         self.storeID = storeID; self.scopeID = scopeID; self.generationID = generationID; self.buildID = buildID
         self.planRevision = planRevision; self.planArtifact = planArtifact; self.expectedActive = expectedActive
@@ -168,7 +196,8 @@ public struct ContentGenerationManifest: Sendable {
         self.authorityTransition = authorityTransition; self.acceptancePolicy = acceptancePolicy; self.artifacts = artifacts
         // The owning preparer admits the complete metadata region before
         // loading/decoding it, exactly as for ContentValue.prepare.
-        region = .init(lease: retention, lifetime: lifetime)
+        try budget.checkCancellation()
+        self.region = region
     }
 }
 public struct ContentSealVerification: Sendable {
@@ -203,6 +232,8 @@ public struct SealedContentGeneration: Sendable {
     public let durabilityProfile: ContentDurabilityProfile
     public let verification: ContentSealVerification
     public let expectedActive: ContentActiveState
+    fileprivate let region: _ContentResidentRegion
+    private let artifactOwners: [ContentArtifactRecord]
     // Only Compiler's completed acceptance gate / Storage's verified decoder may
     // issue this handle. A package test fixture is not an accepted generation.
     package init(verifiedManifest manifest: ContentGenerationManifest, manifestRevision: ContentRevisionID,
@@ -211,6 +242,7 @@ public struct SealedContentGeneration: Sendable {
         storeID = manifest.storeID; scopeID = manifest.scopeID; generationID = manifest.generationID; buildID = manifest.buildID
         self.manifestRevision = manifestRevision; self.manifestBlobID = manifestBlobID; self.acceptanceRevision = acceptanceRevision
         durabilityProfile = manifest.durabilityProfile; self.verification = verification; expectedActive = manifest.expectedActive
+        region = manifest.region; artifactOwners = manifest.artifacts
     }
 }
 public struct ContentActivationReceipt: Sendable {
@@ -224,6 +256,7 @@ public struct ContentActivationReceipt: Sendable {
     public let activationPolicyRevision: ContentRevisionID
     public let commitEvidenceRevision: ContentRevisionID
     public let durabilityProfile: ContentDurabilityProfile
+    private let sealOwner: SealedContentGeneration
     package init(verifiedRequestID requestID: ContentActivationRequestID, seal: SealedContentGeneration,
                  predecessor: ContentActiveState, result: ContentActiveState,
                  activationPolicyRevision: ContentRevisionID, commitEvidenceRevision: ContentRevisionID) throws {
@@ -236,5 +269,6 @@ public struct ContentActivationReceipt: Sendable {
         manifestRevision = seal.manifestRevision; self.predecessor = predecessor; self.result = result
         self.activationPolicyRevision = activationPolicyRevision; self.commitEvidenceRevision = commitEvidenceRevision
         durabilityProfile = seal.durabilityProfile
+        sealOwner = seal
     }
 }
