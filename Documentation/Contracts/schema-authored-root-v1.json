@@ -1,0 +1,28 @@
+{
+  "profile": "scc-authored-atomic-root-v1",
+  "scope": "Genuine public native compilation/evaluation and root annotation candidates only; not full S05 authority or accepted descriptors",
+  "authority": "Authored only. No inference, declaration generation, frozen pin lookup, registry loading or fallback.",
+  "allowedRootKeywords": ["$schema", "$comment", "type", "title", "description", "const", "enum", "default", "examples", "deprecated", "readOnly", "writeOnly"],
+  "rootInspection": "Actual CompiledJSONSchema.nodeWithReport at the root. No custom schema walker. All subschema-bearing/other root keywords fail this named profile; const/default/examples remain arbitrary data and are not recursively scanned.",
+  "offline": "Actual compiler raw-JSON overload with registry.empty, no I/O or resource loader. Unsupported dialect/reference/vocabulary failures stay typed configuration failures.",
+  "evaluation": "Actual JSONSchemaValidator.validateWithReport with basic output, complete diagnostics and collectAnnotations true on every call. No CompiledJSONSchema.validate no-report shortcut.",
+  "candidates": "Root title/description from actual successful annotations, or root empty-string fallback. Root null validity can prove known nullable true in this profile. Other summaries remain undetermined; no runtime kind-to-schema-type inference. These are not ContentDescriptor/SchemaIdentity objects or complete origins/variants.",
+  "callSchedule": {
+    "base": "Selected public JSONLimits.balanced, all finite dimensions retained",
+    "commonOverrides": {"inputBytes":1048576,"aggregateTextBytes":1048576,"schemaBytes":1048576,"schemaNodes":4096},
+    "compilation": {"workUnits":64000000,"nominalLiveBytes":67108864,"numericWorkUnits":1000000},
+    "evaluation": {"workUnits":8000000,"evaluationWorkUnits":8000000,"nominalLiveBytes":33554432,"numericWorkUnits":1000000},
+    "inspection": {"workUnits":262144,"nominalLiveBytes":8388608,"numericWorkUnits":4096},
+    "supersession": "Separately named bounded profile; S14 historical generic call ceilings and legacy numeric policies are unchanged. No claim that every maximum-size input fits.",
+    "effectiveOptions": "Atomically admit actual work/numeric/live against every ancestor, pass clamped options including subwork/retained dimensions, cancellation quantum, depth and key widths; never grow/retry after a terminal failure"
+  },
+  "trustedReportPort": "Core remains JSON-only. A package-only pure port binds private invocation nonce, closed Schema role/domain, accountingVersion1 and escrow. Public Schema methods have no report, backend or callback inputs; private adapters invoke actual selected library APIs inside the bound call. This depends on audited trusted package code, not sandboxing malicious native registrations. Public report construction alone conveys no authority.",
+  "settlement": "Successful real reports commit aggregate work once plus its separate numeric metric, never adding compile/evaluation/regex subwork again. Failed/unreported/wrong/replayed/ambiguous calls consume full escrow. Completed false verdict settles measured work before schemaValidationRejected and yields no descriptor candidates.",
+  "lifetime": "Private compiled/evaluation constructors hold transferred real Core regions. Keep conservative native live bounds rather than reported peaks. Close revokes new calls; actual returned class aliases retain their regions/ancestry until last release.",
+  "errors": "Existing v2 invalidProfileConfiguration/unsupportedRequiredProfile/unsupportedRequiredCapability/schemaValidationRejected/cancelled/resource mappings. Dedicated broader S05 profile/error additions remain a later explicit catalogue decision. Raw native locations/messages are not default diagnostics.",
+  "remaining": ["Full Content schema/registry/semantic/policy identities and canonical codecs", "Complete effective descriptors/origins/variants/constraint calculus and declared integer vocabulary", "All applicator/reference/dynamic/child metadata profiles", "Inference/declaration/freeze/evolution", "Actual accepted generation/read/store/seal/exposure/publication/host paths", "Other platform/optimized/sanitizer/scale qualification"],
+  "acceptedCoreDescriptorIssued": false,
+  "acceptedGenerationIssued": false,
+  "pinsChanged": false,
+  "ordinaryGraphChanged": false
+}

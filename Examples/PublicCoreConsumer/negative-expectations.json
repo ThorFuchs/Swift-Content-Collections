@@ -424,5 +424,11 @@
     "member": "_ContentDescriptorFacts",
     "reason": "has no member named",
     "positiveControl": "descriptorOmission read signatures and positive-after-negatives"
+  },
+  "schema-report-role": {
+    "type": "ContentCollectionsCore",
+    "member": "_ContentSchemaReportRole",
+    "reason": "has no member named",
+    "positiveControl": "Public Core surface and positive-after-negatives"
   }
 }

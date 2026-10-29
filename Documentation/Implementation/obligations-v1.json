@@ -4256,9 +4256,15 @@
       "tasks": [
         "T07"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null
+      "state": "inProgress",
+      "checks": [
+        "schema-authored-private"
+      ],
+      "blocker": "Closed authored atomic-root native report/ownership subcases only; full lifecycle/identity/registry/semantic/effective descriptor and other profiles remain unqualified.",
+      "assertions": [
+        "SCH_001_actualPublicBooleanCompileAndRootEvaluation",
+        "SCH_008_nativeFailureFullDebitNoInferenceOrRetry"
+      ]
     },
     {
       "key": "S03-S05-S07:requirement:S05-R002",
@@ -4284,9 +4290,23 @@
       "tasks": [
         "T07"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null
+      "state": "inProgress",
+      "checks": [
+        "schema-authored-private"
+      ],
+      "blocker": "Closed authored atomic-root native report/ownership subcases only; full lifecycle/identity/registry/semantic/effective descriptor and other profiles remain unqualified.",
+      "assertions": [
+        "SCH_001_actualPublicBooleanCompileAndRootEvaluation",
+        "SCH_002_falseVerdictSettlesActualBeforeTerminalRejection",
+        "SCH_003_exactIntegerAndCompleteActualAnnotations",
+        "SCH_005_subschemaProfilesAndExternalReferencesStayGated",
+        "SCH_006_actualOptionsHonorAncestorWorkRetentionAndQuantum",
+        "SCH_007_reportChallengesConsumeEscrowAndCannotIssueProduct",
+        "SCH_008_nativeFailureFullDebitNoInferenceOrRetry",
+        "SCH_009_zeroOperationAndPriorCancellationDoNotIssue",
+        "SCH_010_outputAliasesRetainActualRegionsAfterClose",
+        "SCH_011_realAncestorDepthAndKeyWidthsReachNativeOptions"
+      ]
     },
     {
       "key": "S03-S05-S07:requirement:S05-R004",
@@ -4298,9 +4318,15 @@
       "tasks": [
         "T07"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null
+      "state": "inProgress",
+      "checks": [
+        "schema-authored-private"
+      ],
+      "blocker": "Closed authored atomic-root native report/ownership subcases only; full lifecycle/identity/registry/semantic/effective descriptor and other profiles remain unqualified.",
+      "assertions": [
+        "SCH_004_constantDataIsNotRecursivelyTreatedAsSchema",
+        "SCH_005_subschemaProfilesAndExternalReferencesStayGated"
+      ]
     },
     {
       "key": "S03-S05-S07:requirement:S05-R005",
@@ -4424,9 +4450,15 @@
       "tasks": [
         "T07"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null
+      "state": "inProgress",
+      "checks": [
+        "schema-authored-private"
+      ],
+      "blocker": "Closed authored atomic-root native report/ownership subcases only; full lifecycle/identity/registry/semantic/effective descriptor and other profiles remain unqualified.",
+      "assertions": [
+        "SCH_002_falseVerdictSettlesActualBeforeTerminalRejection",
+        "SCH_003_exactIntegerAndCompleteActualAnnotations"
+      ]
     },
     {
       "key": "S03-S05-S07:requirement:S05-R014",
@@ -4452,9 +4484,14 @@
       "tasks": [
         "T07"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null
+      "state": "inProgress",
+      "checks": [
+        "schema-authored-private"
+      ],
+      "blocker": "Closed authored atomic-root native report/ownership subcases only; full lifecycle/identity/registry/semantic/effective descriptor and other profiles remain unqualified.",
+      "assertions": [
+        "SCH_002_falseVerdictSettlesActualBeforeTerminalRejection"
+      ]
     },
     {
       "key": "S03-S05-S07:requirement:S05-R016",

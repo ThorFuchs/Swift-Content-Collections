@@ -1,0 +1,18 @@
+{
+  "compiled-init": {
+    "member": "init",
+    "reason": "inaccessible"
+  },
+  "evaluation-init": {
+    "member": "init",
+    "reason": "inaccessible"
+  },
+  "native-private": {
+    "member": "native",
+    "reason": "inaccessible"
+  },
+  "report-role": {
+    "member": "_ContentSchemaReportRole",
+    "reason": "has no member named"
+  }
+}

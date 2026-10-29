@@ -27,6 +27,7 @@ def retain_public(staged,output,name):
   result['files'].append({'path':target.relative_to(output).as_posix(),'bytes':target.stat().st_size,'sha256':hashlib.sha256(target.read_bytes()).hexdigest()})
  keep(binary,name)
  required={'ContentCollectionsCore','JSON'}
+ if name=='PublicSchemaConsumer':required|={'ContentCollectionsSchema','JSONSchema','JSONRegexRuntime'}
  if name=='PublicStorageCodecConsumer':required|={'ContentCollectionsStorage','_ContentDigestSupport','Crypto'}
  found=set()
  for module in sorted(required):

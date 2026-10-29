@@ -52,7 +52,9 @@
         "ContentCollectionsSchema"
       ],
       "task": "T07",
-      "state": "notImplemented"
+      "state": "implementedPartialPrivateHarnessQualificationScoped",
+      "executionPackage": "Tests/SchemaImplementation",
+      "qualificationAuthority": "Exact reached Schema IDs and source/lock/tuple; full root build still blocked by other guards"
     },
     {
       "name": "ContentAcquisitionTests",

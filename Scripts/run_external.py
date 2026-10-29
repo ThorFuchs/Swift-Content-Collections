@@ -24,6 +24,25 @@ def main():
    result=bounded_run(['swift','run','--force-resolved-versions','-v',name],staged,a.output)
    result['pinReview']=review_lock(ROOT,staged,a.output)
    if not result['pinReview']['allPinStatesAndLocationsMatch']:result['exitCode']=1
+   if a.consumer=='schema' and result['exitCode']==0 and result['captureFailure'] is None:
+    reached=['EXT_SCHEMA_00'+str(i) for i in range(1,6)]
+    result['requiredAssertions']=reached
+    result['assertionsReached']=all(x in (a.output/'stdout.log').read_text() for x in reached)
+    expected=json.loads((staged/'negative-expectations.json').read_text());negative=[]
+    for name,spec in expected.items():
+     probe=staged/'Sources/PublicSchemaConsumer/Probe.swift'
+     probe.write_bytes((staged/'Negative'/(name+'.swift')).read_bytes())
+     out=a.output/('negative-'+name);out.mkdir();r=bounded_run(['swift','build','--force-resolved-versions'],staged,out)
+     diagnostic=(out/'stdout.log').read_text()+(out/'stderr.log').read_text()
+     errors=sorted(set(line for line in diagnostic.splitlines() if re.search(r'Probe.swift:\d+:\d+: error:',line)))
+     valid=r['exitCode']!=0 and not r['captureFailure'] and len(errors)==1 and spec['reason'] in errors[0] and spec['member'] in errors[0]
+     r.update(assertion='EXT_SCHEMA_NEG_'+name,reached=valid,diagnostics=errors)
+     (out/'observation.json').write_text(json.dumps(r,indent=2)+'\n');negative.append(r);probe.unlink()
+    out=a.output/'positive-after-negatives';out.mkdir();control=bounded_run(['swift','build','--force-resolved-versions'],staged,out)
+    (out/'observation.json').write_text(json.dumps(control,indent=2)+'\n')
+    result['negativeProbes']=negative;result['positiveControl']=control
+    result['negativeAssertionsReached']=all(n['reached'] for n in negative) and len(negative)==4 and control['exitCode']==0 and not control['captureFailure']
+    if not result['assertionsReached'] or not result['negativeAssertionsReached']:result['exitCode']=1
    if a.consumer=='core' and result['exitCode']==0 and result['captureFailure'] is None:
     reached=['EXT_CORE_00'+str(i) for i in range(1,9)]
     positive=(a.output/'stdout.log').read_text()

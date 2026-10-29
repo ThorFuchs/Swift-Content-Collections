@@ -117,8 +117,8 @@
         "ContentCollectionsSchema"
       ],
       "work": "Implement authored/declaration/bootstrap/frozen authority, inference and immutable descriptors using actual public JSONSchema reports/annotations.",
-      "state": "notStarted",
-      "blocker": null,
+      "state": "inProgress",
+      "blocker": "Only authored atomic-root native producer; full Schema identity/registry/semantic/effective descriptor/inference/freeze and persistence remain. See schema-authored-root-status-v1.json.",
       "acceptance": "Implemented contracts and positive/negative assertions with exact source/build/lock/fixture evidence; guard removal or empty/skip tests cannot complete a task."
     },
     {

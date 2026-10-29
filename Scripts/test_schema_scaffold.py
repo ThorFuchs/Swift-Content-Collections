@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Static source/harness/access inventories, not runtime qualification."""
+from pathlib import Path
+import json,os,re,unittest
+ROOT=Path(__file__).resolve().parent.parent
+class SchemaScaffoldChecks(unittest.TestCase):
+ def test_SCH_AUD_001_fixed_graph_and_existing_owners(self):
+  manifest=json.loads(Path(os.environ['SCC_MANIFEST_DUMP']).read_text())
+  self.assertEqual(len(manifest['products']),16)
+  self.assertEqual(len(manifest['targets']),44)
+  self.assertEqual(sum(t['type']=='test' for t in manifest['targets']),17)
+  core=next(t for t in manifest['targets'] if t['name']=='ContentCollectionsCore')
+  self.assertNotIn('Schema',str(core['dependencies']))
+  api=json.loads((ROOT/'Documentation/Implementation/api-tasks-v1.json').read_text())['types']
+  self.assertEqual(len(api),239)
+  declared=re.findall(r'^public (?:struct|final class) (\w+)',(ROOT/'Sources/ContentCollectionsSchema/AuthoredRoot.swift').read_text(),re.M)
+  self.assertEqual(len(declared),5)
+  self.assertTrue(all(any(t['type']==n and t['owner']=='ContentCollectionsSchema' for t in api) for n in declared))
+ def test_SCH_AUD_002_actual_root_harness_source_parity(self):
+  folder=ROOT/'Tests/SchemaImplementation'
+  self.assertFalse((folder/'Sources').exists())
+  self.assertIn('.product(name: "ContentCollectionsSchema", package: "Swift-Content-Collections")',(folder/'Package.swift').read_text())
+  original=ROOT/'Tests/ContentSchemaTests/AuthoredRootTests.swift'
+  self.assertEqual(original.read_bytes(),(folder/'Tests/ContentSchemaImplementationChecks/AuthoredRootTests.swift').read_bytes())
+  self.assertEqual(len(re.findall(r'@Test func SCH_',original.read_text())),11)
+ def test_SCH_AUD_003_public_and_constructor_lanes_distinct(self):
+  self.assertEqual(len(list((ROOT/'Examples/PublicSchemaConsumer/Negative').glob('*.swift'))),4)
+  self.assertEqual(len(list((ROOT/'Tests/SchemaOwnerDriver/Negative').glob('*.swift'))),2)
+  self.assertEqual(len(list((ROOT/'Examples/PublicCoreConsumer/Negative').glob('*.swift'))),72)
+  source=(ROOT/'Sources/ContentCollectionsSchema/AuthoredRoot.swift').read_text()
+  self.assertEqual(len(re.findall(r'fileprivate init\(',source)),2)
+  for line in source.splitlines():
+   if 'public func' in line:self.assertNotIn('JSONOperationReport',line)
+if __name__=='__main__':unittest.main(verbosity=2)

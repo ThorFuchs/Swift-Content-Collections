@@ -1,5 +1,10 @@
 # Normative contract index
 
+[Authored atomic-root Schema](schema-authored-root-v1.json) is the first native
+compile/evaluate/report lane. It is not full S05 or accepted descriptor authority;
+[current scope](../Implementation/schema-authored-root-status-v1.json) identifies
+actual checks and remaining gates.
+
 [Native request-shape admission](exposure-request-admission-v1.json) implements
 ordinary Storage exposure request declarations and private finite pre-read checks.
 Actual semantic/read/pin/SCCC/exposure issuers remain open; see

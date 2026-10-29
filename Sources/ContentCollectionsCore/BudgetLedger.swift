@@ -7,6 +7,17 @@ private final class ParseInvocation: Sendable {
     let options: JSONLimits
     init(options: JSONLimits) { self.options = options }
 }
+private final class SchemaReportInvocation: Sendable {
+    let role: _ContentSchemaReportRole
+    init(_ role: _ContentSchemaReportRole) { self.role = role }
+}
+package enum _ContentSchemaReportRole: Sendable {
+    case compilation, evaluation, inspection
+    var domain: JSONOperationDomain {
+        switch self { case .compilation: .schemaCompilation; case .evaluation: .schemaEvaluation; case .inspection: .core }
+    }
+}
+package enum _ContentSchemaReportChallenge { case none, wrongVersion, wrongDomain, foreignInvocation, overReport, duplicate }
 internal enum _ContentParseChallenge { case none, wrongVersion, wrongDomain, foreignInvocation, overReport, duplicate, cancelAtSiblingBoundary }
 
 // One synchronization domain per host-admitted operation. No global/task-local authority.
@@ -432,6 +443,80 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
             allowance.invocation = invocation
         }
     }
+    fileprivate func startSchemaReport(_ allowance: ContentBudgetAllowance, invocation: SchemaReportInvocation) throws {
+        try domain.health.withLock { health in
+            guard allowance.state == .pending else { throw health.observe(.accountingFailure,phase:phase) }
+            try check(&health)
+            guard allowance.caps[.workUnits] != nil, allowance.caps[.numericWorkUnits] != nil else {
+                throw health.observe(.accountingFailure,phase:phase)
+            }
+            allowance.state = .running; allowance.schemaInvocation = invocation
+        }
+    }
+    fileprivate func finishSchemaReport(_ allowance: ContentBudgetAllowance, invocation: SchemaReportInvocation,
+                                        statistics: JSONOperationStatistics, challenge: _ContentSchemaReportChallenge) throws {
+        try domain.health.withLock { health in
+            guard allowance.state == .running else { throw health.observe(.accountingFailure,phase:phase) }
+            let measured: [ContentBudgetMetric:UInt64] = [.workUnits:statistics[.workUnits],.numericWorkUnits:statistics[.numericWorkUnits]]
+            let nonce = challenge == .foreignInvocation ? SchemaReportInvocation(invocation.role) : invocation
+            var valid = statistics.accountingVersion == 1 && statistics.domain == invocation.role.domain &&
+                allowance.schemaInvocation === nonce && challenge != .wrongVersion && challenge != .wrongDomain && challenge != .overReport
+            for (metric,value) in measured { if value > allowance.caps[metric,default:0] { valid = false } }
+            guard valid else {
+                commit(allowance,measured:allowance.caps); allowance.state = .consumed
+                throw health.observe(.accountingFailure,phase:phase)
+            }
+            commit(allowance,measured:measured); allowance.state = .settled
+            try check(&health)
+        }
+    }
+    /// Pure Core port for the audited Schema-owned synchronous invocations.
+    /// No public API accepts a report/callback; Schema's private adapters create
+    /// the report by invoking the selected library inside this bound call.
+    /// Trusted package code is not sandboxed. This is not a backend report port.
+    package func _schemaReportedCall<Output:Sendable>(role: _ContentSchemaReportRole, limits requested: JSONLimits,
+              challenge: _ContentSchemaReportChallenge = .none,
+              invoke: (JSONLimits) throws -> JSONOperationReport<Output>) throws -> (result: Output, retention: ContentBudgetLease, statistics: JSONOperationStatistics, nativeLimits: JSONLimits) {
+        try charge(.operations,amount:1)
+        let call = try admitUnreportedCall(work:requested[.workUnits],numeric:requested[.numericWorkUnits],live:requested[.retainedBytes],minimumLive:128)
+        var limits = requested
+        limits[.workUnits] = min(limits[.workUnits],call.work)
+        limits[.numericWorkUnits] = min(limits[.numericWorkUnits],call.numeric ?? 0)
+        limits[.retainedBytes] = min(limits[.retainedBytes],call.live)
+        limits[.cancellationQuantum] = min(limits[.cancellationQuantum],cancellationQuantum)
+        let local = snapshot().caps
+        limits[.maxDepth] = min(limits[.maxDepth],local[.valueDepth]!)
+        limits[.keyBytes] = min(limits[.keyBytes],local[.persistedJSONKeyBytes]!)
+        for metric: JSONResourceMetric in [.compileWorkUnits,.evaluationWorkUnits,.regexCompileWorkUnits,.regexSearchWorkUnits,.aggregateRegexWorkUnits] {
+            limits[metric] = min(limits[metric],call.work)
+        }
+        for metric: JSONResourceMetric in [.compiledPlanBytes,.regexRetainedBytes,.annotationBytes] {
+            limits[metric] = min(limits[metric],call.live)
+        }
+        let nonce = SchemaReportInvocation(role)
+        do {
+            try startSchemaReport(call.allowance,invocation:nonce)
+            try checkCancellation()
+            let report = try invoke(limits) // No ledger lock crosses the sibling call.
+            try finishSchemaReport(call.allowance,invocation:nonce,statistics:report.statistics,challenge:challenge)
+            if challenge == .duplicate { try finishSchemaReport(call.allowance,invocation:nonce,statistics:report.statistics,challenge:.none) }
+            return (report.result,call.retention,report.statistics,limits)
+        } catch {
+            call.allowance.consumeRemaining(); call.retention.release()
+            if let f = error as? ContentFailure { throw forward(f) }
+            if error is CancellationError { throw observe(.cancelled) }
+            if let f = error as? JSONFailure {
+                switch f.category {
+                case .resource: throw observe(f.code == .counterOverflow ? .counterOverflow : .limitExceeded,resource:f.resource.map { .init(json:$0) })
+                case .configuration: throw observe(.invalidProfileConfiguration)
+                default: throw observe(.upstreamFailure)
+                }
+            }
+            // Schema's owning adapter maps its actual typed compilation/evaluation
+            // failures; Core retains no JSONSchema dependency or raw error text.
+            throw error
+        }
+    }
     fileprivate func finishParse(_ allowance: ContentBudgetAllowance, invocation: ParseInvocation,
                                   statistics: JSONOperationStatistics, challenge: _ContentParseChallenge) throws {
         try domain.health.withLock { health in
@@ -589,6 +674,7 @@ public final class ContentBudgetAllowance: Sendable {
     fileprivate let caps: [ContentBudgetMetric: UInt64]
     fileprivate nonisolated(unsafe) var state: State = .pending // BudgetDomain lock only.
     fileprivate nonisolated(unsafe) var invocation: ParseInvocation? // Same domain lock.
+    fileprivate nonisolated(unsafe) var schemaInvocation: SchemaReportInvocation? // Same domain lock.
     fileprivate init(ledger: _ContentBudgetLedger, caps: [ContentBudgetMetric: UInt64]) { self.ledger = ledger; self.caps = caps }
     public func consumeRemaining() { ledger.consume(self) }
     public func close() { consumeRemaining() }

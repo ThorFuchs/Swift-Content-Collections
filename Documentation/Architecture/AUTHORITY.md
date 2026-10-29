@@ -1,5 +1,10 @@
 # Specification authority and scope
 
+[The authored atomic-root Schema lane](../Contracts/schema-authored-root-v1.json)
+uses actual public JSONSchema report routes and private invocation-bound Core
+accounting. It produces no Content schema identity, accepted descriptor, generation
+or exposure. Full S05/lifecycle/semantic/host gates remain; see current Schema status.
+
 [Native exposure request-shape admission](../Contracts/exposure-request-admission-v1.json)
 adds three existing Storage request owners and private finite pre-read validation.
 It creates no S13 admitted plan, accepted exposure, read/pin/SCCC or host authority.
