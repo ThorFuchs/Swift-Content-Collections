@@ -44,6 +44,12 @@ Only passing actual final checks can close RCA-03. The final commit/checkout
 identities are recorded there after the source commit, avoiding a self-referential
 commit claim here. F02/F03 ledger/quantum repairs remain pending in this tranche.
 
+F01 is now verified at `92e52beae9e1c92b17ed90c11369787119f6572f`: a real
+clean clone passes both byte and scaffold audits for all1178 inventory entries;
+the nine-pin lock and both original inventories are byte-identical to the reviewed
+CC08 baseline. [Current scoped status](rc1-foundations-status-v1.json) separates
+that completed static correction from pending F02/F03 and runtime/release work.
+
 The inherited shell SDKROOT pointed to CommandLineTools. The initial discovery
 showed that setting DEVELOPER_DIR alone did not replace it. Final foundation checks
 explicitly use full Xcode.app, its Swift6.4.2 toolchain and MacOSX27.2 SDK, with

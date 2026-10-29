@@ -1,0 +1,54 @@
+{
+  "profile": "scc-rc1-foundations-status-v1",
+  "updatedOn": "2026-10-29",
+  "implementationRevision": "92e52beae9e1c92b17ed90c11369787119f6572f",
+  "fullRepositoryReady": false,
+  "F01": {
+    "state": "completedStaticReproducibility",
+    "finding": "RCA-03",
+    "decision": "D02",
+    "originalGitMismatches": 20,
+    "verifiedFiles": 1178,
+    "historicalFiles": 1025,
+    "convenienceFixtureFiles": 153,
+    "evidenceBase": "Evidence/runs/rc1-m0-2026-10-29",
+    "checks": [
+      "final-git-bytes",
+      "fresh-git-bytes",
+      "final-scaffold",
+      "fresh-scaffold",
+      "final-lock",
+      "fresh-lock",
+      "fresh-clean"
+    ],
+    "scope": "Actual committed/indexed originals and a clean fresh clone; immutable inventories unchanged; no Swift/runtime promotion"
+  },
+  "F02": {
+    "state": "pending",
+    "finding": "RCA-01",
+    "scope": "Admit ledger topology and bound locked traversal; preserve ancestor atomicity and retained leases"
+  },
+  "F03": {
+    "state": "pending",
+    "finding": "RCA-02",
+    "scope": "Retain and honor tightened cancellation quantum in actual native options; record any API/profile delta"
+  },
+  "S04": {
+    "state": "upstreamImplementationPendingOwnerReported",
+    "reportedOn": "2026-10-29",
+    "selectedJSONRevision": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+    "pinChanged": false,
+    "qualifiedDelivery": false
+  },
+  "publicAPIChanges": [],
+  "publicOwnerChanges": [],
+  "targetChanges": [],
+  "changedNormativeExpectations": [],
+  "canonicalTaskState": {
+    "T00": "inProgress",
+    "T01": "inProgress",
+    "T02": "inProgress",
+    "T15": "blocked"
+  },
+  "qualification": "Static reproducibility only. Existing CC08 runtime evidence retains its original source/build scope; F02/F03 and all other release gates remain open."
+}
