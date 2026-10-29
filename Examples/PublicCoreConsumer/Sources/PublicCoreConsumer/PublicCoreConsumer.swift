@@ -30,7 +30,9 @@ func checkBudgetPort(_ context: any ContentBudgetContext) throws {
     try context.checkCancellation()
     let _: any ContentBudgetContext = try context.scoped([.workUnits: 1])
     let allowance = try context.beginAllowance([.workUnits: 1]); allowance.consumeRemaining(); allowance.close()
-    let _: ContentBudgetSnapshot = context.snapshot()
+    let snapshot = context.snapshot()
+    let _: String = snapshot.accountingProfile
+    let _: UInt64 = snapshot.cancellationQuantum
     lease.release()
 }
 @main struct PublicCoreConsumer {

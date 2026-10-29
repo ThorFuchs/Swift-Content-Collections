@@ -4,6 +4,7 @@ from pathlib import Path
 import argparse,os,shutil,subprocess,sys,json,tempfile,re
 sys.path.insert(0,str(Path(__file__).resolve().parent/'Qualification'))
 from run_check import bounded_run,ROOT
+from retain_public import retain_public
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--consumer',choices=['core','reader','schema','full','liquid','vapor'],required=True);ap.add_argument('--output',type=Path,required=True);a=ap.parse_args()
  if not a.output.is_absolute() or a.output.exists():raise ValueError('fresh absolute output required')
@@ -18,7 +19,7 @@ def main():
   staged=Path(tmp)/name;shutil.copytree(ROOT/'Examples'/name,staged,ignore=shutil.ignore_patterns('.build','.swiftpm','Package.resolved'))
   old=os.environ.get('SCC_ROOT_CHECKOUT');old_adapter=os.environ.get('SCC_ADAPTER_CHECKOUT');os.environ['SCC_ROOT_CHECKOUT']=str(ROOT);os.environ['SCC_ADAPTER_CHECKOUT']=str(ROOT/'Integrations/Swift-Content-Collections-Liquid')
   try:
-   result=bounded_run(['swift','run',name],staged,a.output)
+   result=bounded_run(['swift','run','-v',name],staged,a.output)
    if a.consumer=='core' and result['exitCode']==0 and result['captureFailure'] is None:
     reached=['EXT_CORE_00'+str(i) for i in range(1,9)]
     positive=(a.output/'stdout.log').read_text()
@@ -50,6 +51,9 @@ def main():
     result['positiveControl']=control_result
     result['negativeAssertionsReached']=len(negatives)==len(expectations) and all(x['expectedCompileRejectionReached'] for x in negatives) and control_result['exitCode']==0 and control_result['captureFailure'] is None
     if not result['assertionsReached'] or not result['negativeAssertionsReached']:result['exitCode']=1
+   if result['exitCode']==0 and result['captureFailure'] is None:
+    result['retention']=retain_public(staged,a.output,name)
+   else:result['retention']={'passed':False,'failure':'positiveOrControlFailed'}
   finally:
    if old is None:os.environ.pop('SCC_ROOT_CHECKOUT',None)
    else:os.environ['SCC_ROOT_CHECKOUT']=old
@@ -59,7 +63,7 @@ def main():
   if lock.exists():shutil.copy2(lock,a.output/'Package.resolved')
   result.update({'format':'scc-external-observation-v1','consumer':name,'rootRevision':rev.stdout.strip(),'qualification':False,'scope':'actual public consumer; Core signature compilation, marked runtime assertions, exact negative probes and positive control remain separately reviewable'})
   (a.output/'observation.json').write_text(json.dumps(result,indent=2)+'\n')
-  return 0 if result['exitCode']==0 and result['captureFailure'] is None else 1
+  return 0 if result['exitCode']==0 and result['captureFailure'] is None and result['retention']['passed'] else 1
 if __name__=='__main__':
  try:sys.exit(main())
  except (OSError,ValueError,subprocess.TimeoutExpired) as e:print(str(e),file=sys.stderr);sys.exit(1)

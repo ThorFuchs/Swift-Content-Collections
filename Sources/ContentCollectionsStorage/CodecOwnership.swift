@@ -57,6 +57,7 @@ package final class _SCCVCodec {
     let limits: _SCCVLimits
     let callPolicy: _SCCVCallPolicy
     let regionBytes: UInt64
+    let quantum: UInt64
     private let checkOwner: (() throws -> Void)?
     private var quantumWork: UInt64 = 0
     #if DEBUG
@@ -66,6 +67,7 @@ package final class _SCCVCodec {
     #endif
     package init(budget: _ContentBudgetLedger, limits: _SCCVLimits = .init(), callPolicy: _SCCVCallPolicy = .standard, checkOwner: (() throws -> Void)? = nil) throws {
         self.budget = budget; self.limits = limits; self.callPolicy = callPolicy; self.checkOwner = checkOwner
+        quantum = min(limits.quantum, budget.cancellationQuantum)
         let values = [limits.wireBytes, limits.nodes, limits.items, limits.stringBytes, limits.keyBytes, limits.textBytes,
                       limits.depth, limits.numberTokenBytes, limits.numberDigits, limits.absoluteExponent]
         guard values.allSatisfy({ $0 < UInt64(Int.max) }), limits.depth > 0, limits.depth <= 128,
@@ -95,10 +97,15 @@ package final class _SCCVCodec {
         if after { try budget.checkCancellation(); try checkOwner?() }
     }
     func work(_ units: UInt64 = 1) throws {
-        precondition(units <= 1024) // All owned loops pass a byte/node or bounded chunk.
-        try budget.charge(.workUnits, amount: units)
-        quantumWork += units
-        if quantumWork >= limits.quantum { quantumWork = 0; try event(.work) }
+        precondition(units <= 1024) // Fixed framing or an owned bounded byte/node chunk.
+        if units == 0 { try budget.checkCancellation(); return }
+        var remaining = units
+        while remaining > 0 {
+            let count = min(remaining, quantum - quantumWork)
+            try budget.charge(.workUnits, amount: count)
+            quantumWork += count; remaining -= count
+            if quantumWork == quantum { quantumWork = 0; try event(.work) }
+        }
     }
     func fail(_ code: ContentFailureCode = .artifactEncodingInvalid) -> ContentFailure { budget.snapshot().primary ?? budget.observe(code, phase: .decoding) }
     func cap(_ amount: UInt64, _ maximum: UInt64, _ metric: ContentBudgetMetric = .outputBytes) throws {
@@ -149,7 +156,7 @@ package final class _SCCVCodec {
             native[.keyBytes] = min(limits.keyBytes, budget.snapshot().caps[.persistedJSONKeyBytes]!)
             native[.stringBytes] = limits.stringBytes; native[.aggregateTextBytes] = limits.textBytes
             native[.numberTokenBytes] = limits.numberTokenBytes; native[.numberDigits] = limits.numberDigits
-            native[.absoluteExponent] = limits.absoluteExponent; native[.cancellationQuantum] = min(limits.quantum, 1024)
+            native[.absoluteExponent] = limits.absoluteExponent; native[.cancellationQuantum] = quantum
             try native.validate()
             #if DEBUG
             _lastNativeLimits = native // One fixed 49-value instrumentation slot.
@@ -172,7 +179,11 @@ package final class _SCCVCodec {
         try event(.entry)
         let count = UInt64(input.bytes.count)
         try cap(count, limits.wireBytes)
-        let cost = try adding(256, try adding(count, 1023) / 1024 * 128)
+        let updates = count / quantum + (count % quantum == 0 ? 0 : 1)
+        let (scaled, overflow) = updates.multipliedReportingOverflow(by: 128)
+        guard !overflow else { throw fail(.counterOverflow) }
+        let cost = try adding(256, scaled)
+        let chunk = Int(quantum)
         try budget.charge(.operations, amount: 1)
         let call = try budget.admitUnreportedCall(work: cost, numeric: nil, live: 5152, minimumWork: cost, minimumLive: 5152)
         var digest: SCCDigest?
@@ -185,7 +196,7 @@ package final class _SCCVCodec {
             let resultLease = try budget.reserve(.retainedBytes, amount: 64)
             var transferred = false
             defer { if !transferred { resultLease.release() } }
-            digest = try SCCDigest(rawByteCount: count, limits: .init(frameBytes: limits.wireBytes, parts: 0, labelBytes: 0, chunkBytes: 1024), boundary: { [input, self] boundary in
+            digest = try SCCDigest(rawByteCount: count, limits: .init(frameBytes: limits.wireBytes, parts: 0, labelBytes: 0, chunkBytes: quantum), boundary: { [input, self] boundary in
                 withExtendedLifetime(input) {}
                 switch boundary {
                 case .begin: try event(.cryptoBegin)
@@ -199,9 +210,9 @@ package final class _SCCVCodec {
                 }
             })
             try budget.checkCancellation() // actual context constructor returned
-            for start in stride(from: 0, to: input.bytes.count, by: 1024) {
+            for start in stride(from: 0, to: input.bytes.count, by: chunk) {
                 try budget.checkCancellation()
-                try digest!.update(input.bytes[start..<min(start + 1024, input.bytes.count)])
+                try digest!.update(input.bytes[start..<min(start + chunk, input.bytes.count)])
                 try event(.cryptoUpdated) // actual opaque update returned
             }
             let bytes = try digest!.finalize()

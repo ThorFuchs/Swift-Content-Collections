@@ -370,5 +370,17 @@
     "member": "init",
     "reason": "inaccessible",
     "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "snapshot-accounting-immutable": {
+    "type": "ContentBudgetSnapshot",
+    "member": "accountingProfile",
+    "reason": "cannot assign",
+    "positiveControl": "checkBudgetPort read signature and positive-after-negatives"
+  },
+  "snapshot-quantum-immutable": {
+    "type": "ContentBudgetSnapshot",
+    "member": "cancellationQuantum",
+    "reason": "cannot assign",
+    "positiveControl": "checkBudgetPort read signature and positive-after-negatives"
   }
 }

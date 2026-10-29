@@ -190,7 +190,7 @@ private final class CC08AdmissionBox:@unchecked Sendable {
         let held=CC03.snapshot(parent)
         alias=nil;#expect(parent.snapshot().live[.retainedBytes,default:0]>0)
         guard case .ordinal(let n)=found!.value else {Issue.record("lost retained result");return};#expect(n==4)
-        found=nil;#expect(parent.snapshot().live[.retainedBytes,default:0]==0)
+        found=nil;#expect(parent.snapshot().live[.retainedBytes,default:0]==8192) // child/engine controller remains live
         try CC08.emit("CC08_RETAINED_ANCESTRY",["held":held,"released":CC03.snapshot(parent),"ordinal":n])
         let a=try CC08.prepared(c),z=try CC08.prepared(c),root=try CC08.root(),left=try root.child([:]),right=try root.child([:])
         let one=try CC08.produce(c,CC08.engine(left),a.0,a.1),live=left.snapshot().live[.retainedBytes,default:0]
@@ -201,7 +201,7 @@ private final class CC08AdmissionBox:@unchecked Sendable {
     }
     @Test func CC08_410_concurrentWorkspaceAdmissionIsAtomic()throws {
         let c=try CC08.caseNamed("required-exact-order"),(pair,stage)=try CC08.prepared(c),r=try CC08.request(c)
-        let size=try CC08.engine(CC08.root()).workspaceBytes,root=try CC08.root([.retainedBytes:size]),held=DispatchSemaphore(value:0),release=DispatchSemaphore(value:0),denied=DispatchSemaphore(value:0),group=DispatchGroup(),outcomes=Mutex<[String]>([])
+        let size=try CC08.engine(CC08.root()).workspaceBytes,root=try CC08.root([.retainedBytes:size+16384]),held=DispatchSemaphore(value:0),release=DispatchSemaphore(value:0),denied=DispatchSemaphore(value:0),group=DispatchGroup(),outcomes=Mutex<[String]>([])
         let none=_SCCIdentityRequest(generation:r.generation,collection:r.collection,rootMode:r.rootMode,policy:.none)
         let a=CC08AdmissionBox(try CC08.engine(root.child([:])),none,pair,stage),b=CC08AdmissionBox(try CC08.engine(root.child([:])),none,pair,stage)
         a.engine._probe={if case .admission=$0 {held.signal();#expect(release.wait(timeout:.now()+10) == .success)}}
@@ -210,7 +210,7 @@ private final class CC08AdmissionBox:@unchecked Sendable {
         group.enter();DispatchQueue.global().async {defer{denied.signal();group.leave()};do{_ = try b.engine.produce(b.request,pair:b.pair,source:b.stage,stage:b.stage);outcomes.withLock{$0.append("issued")}}catch{outcomes.withLock{$0.append((error as! ContentFailure).code.rawValue)}}}
         #expect(denied.wait(timeout:.now()+10) == .success);release.signal();#expect(group.wait(timeout:.now()+10) == .success)
         a.engine._probe=nil;#expect(outcomes.withLock{$0}==["limitExceeded","limitExceeded"])
-        #expect(root.snapshot().peaks[.retainedBytes,default:0]==size && root.snapshot().live[.retainedBytes,default:0]==0 && stage.fetched.isEmpty)
+        #expect(root.snapshot().peaks[.retainedBytes,default:0]==size+16384 && root.snapshot().live[.retainedBytes,default:0]==16384 && stage.fetched.isEmpty)
         try CC08.emit("CC08_CONCURRENT_ADMISSION",["outcomes":outcomes.withLock{$0},"workspace":size,"snapshot":CC03.snapshot(root)])
     }
 }

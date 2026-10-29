@@ -115,12 +115,16 @@ package final class _SCCKOwner {
     package static let builderRegion: UInt64 = 1048576
     package let budget: _ContentBudgetLedger
     package let limits: _SCCKLimits
+    package let quantum: UInt64
     private let rowPayload: Bool
     #if DEBUG
     package var _probe: ((_SCCKEvent) -> Void)?
+    package fileprivate(set) var _lastDigestChunkBytes: UInt64?
+    package fileprivate(set) var _lastDigestByteCount: UInt64?
+    package fileprivate(set) var _lastDigestCallWork: UInt64?
     #endif
     package init(budget: _ContentBudgetLedger, limits: _SCCKLimits = .init(), rowPayload: Bool = false) throws {
-        self.budget = budget; self.limits = limits; self.rowPayload = rowPayload
+        self.budget = budget; self.limits = limits; self.rowPayload = rowPayload; quantum = budget.cancellationQuantum
         guard [limits.totalBytes, limits.outputBytes, limits.proofBytes, limits.nodes, limits.frameBytes].allSatisfy({ $0 <= UInt64(Int.max) }),
               limits.frameBytes <= 65559, limits.depth <= 6 else { throw budget.observe(.invalidProfileConfiguration, phase: .admission) }
     }
@@ -149,7 +153,7 @@ package final class _SCCKOwner {
     }
     func work(_ count: UInt64) throws {
         var remaining = count
-        while remaining > 0 { let n = min(1024, remaining); try budget.charge(.workUnits, amount: n); remaining -= n; try event(.work) }
+        while remaining > 0 { let n = min(quantum, remaining); try budget.charge(.workUnits, amount: n); remaining -= n; try event(.work) }
     }
     func invocation() throws { try budget.charge(.operations, amount: 1); try work(1) }
     func cap(_ n: UInt64, _ max: UInt64, code: ContentFailureCode = .limitExceeded) throws {
@@ -204,13 +208,14 @@ package final class _SCCKOwner {
         try cap(UInt64(bytes.count), limits.frameBytes)
         let hash = try _SCCKHash(owner: self, count: UInt64(bytes.count), node: true, domain: domain.rawValue)
         do {
-            for start in stride(from: 0, to: bytes.count, by: 1024) { try hash.update(bytes[start..<min(start+1024,bytes.count)]) }
+            for start in stride(from: 0, to: bytes.count, by: Int(quantum)) { try hash.update(bytes[start..<min(start+Int(quantum),bytes.count)]) }
             return try _SCCKID(hash.finish())
         } catch { hash.close(); throw map(error) }
     }
 }
 /// Actual SCCDigest context + pending full opaque debit + scratch lease. Raw
-/// updates are canonical 1024-byte pieces, independent of source chunk splits.
+/// updates use the effective quantum within canonical leaves, independent of
+/// source chunk splits. The default1024-byte schedule is unchanged.
 private final class _SCCKHash {
     private let owner: _SCCKOwner
     private let node: Bool
@@ -218,18 +223,34 @@ private final class _SCCKHash {
     private var digest: SCCDigest?
     init(owner: _SCCKOwner, count: UInt64, node: Bool, domain: String = "scc.byte-node.v1") throws {
         self.owner = owner; self.node = node
-        let updates = _SCCKShape.ceil(count,1024) + (node ? 5 : 0)
-        let cost = try owner.add(256, updates * 128)
+        let quantum = owner.quantum
+        let headers = node ? _SCCKShape.ceil(6,quantum) + 3 * _SCCKShape.ceil(8,quantum) + _SCCKShape.ceil(UInt64(domain.utf8.count),quantum) : 0
+        // Raw input is updated at canonical leaf boundaries. A quantum such as
+        // 13 does not divide65536, so each leaf's tail is a separate actual call.
+        let payloadUpdates = node ? _SCCKShape.ceil(count,quantum)
+            : count / 65536 * _SCCKShape.ceil(65536,quantum) + _SCCKShape.ceil(count % 65536,quantum)
+        let updates = try owner.add(payloadUpdates, headers)
+        let (scaled, overflow) = updates.multipliedReportingOverflow(by: 128)
+        guard !overflow else { throw owner.fail(.counterOverflow) }
+        let cost = try owner.add(256, scaled)
         try owner.invocation()
         call = try owner.budget.admitUnreportedCall(work: cost, numeric: nil, live: 5152, minimumWork: cost, minimumLive: 5152)
         do {
             try owner.event(node ? .nodeAdmitted : .rawAdmitted)
             let limits = try SCCDigestLimits(frameBytes: node ? owner.add(count, UInt64(30 + domain.utf8.count)) : count,
-                                            parts: node ? 1 : 0, labelBytes: node ? UInt64(domain.utf8.count) : 0, chunkBytes: 1024)
+                                            parts: node ? 1 : 0, labelBytes: node ? UInt64(domain.utf8.count) : 0, chunkBytes: quantum)
+            #if DEBUG
+            owner._lastDigestChunkBytes = UInt64(limits.chunkBytes)
+            owner._lastDigestCallWork = cost
+            #endif
             let hook: (SCCDigestBoundary) throws -> Void = { [owner] boundary in
                 switch boundary {
                 case .begin: try owner.event(node ? .nodeBegin : .rawBegin)
-                case .bytes(let n): try owner.work(n); try owner.event(node ? .nodeBytes : .rawBytes)
+                case .bytes(let n):
+                    #if DEBUG
+                    owner._lastDigestByteCount = n
+                    #endif
+                    try owner.work(n); try owner.event(node ? .nodeBytes : .rawBytes)
                 case .finalize: try owner.event(node ? .nodeFinalize : .rawFinalize)
                 case .result: try owner.event(node ? .nodeResult : .rawResult)
                 }
@@ -312,7 +333,7 @@ package final class _SCCKBuilder {
             guard next <= shape.total else { throw owner.fail(.artifactIntegrityFailure) }
             var index = bytes.startIndex
             while index < bytes.endIndex {
-                let count = min(1024, min(65536-buffer.count, bytes.endIndex-index))
+                let count = min(Int(owner.quantum), min(65536-buffer.count, bytes.endIndex-index))
                 try owner.work(UInt64(count)); try check()
                 buffer.append(contentsOf: bytes[index..<index+count]); index += count
                 received += UInt64(count)
@@ -335,15 +356,15 @@ package final class _SCCKBuilder {
     private func leaf() throws {
         // Retain raw context/input until actual returns. Source bytes are consumed
         // once; both hashes observe this same owned buffer, no caller digest.
-        for start in stride(from:0,to:buffer.count,by:1024) { try raw!.update(buffer[start..<min(start+1024,buffer.count)]); try check() }
+        for start in stride(from:0,to:buffer.count,by:Int(owner.quantum)) { try raw!.update(buffer[start..<min(start+Int(owner.quantum),buffer.count)]); try check() }
         let size = UInt64(buffer.count), frameSize = size+23
         try owner.cap(frameSize,owner.limits.frameBytes)
         let lease = try owner.budget.reserve(.retainedBytes,amount:frameSize*2+256)
         var transferred = false; defer { if !transferred { lease.release() } }
         try owner.work(23)
         var bytes = [UInt8](arrayLiteral:83,67,67,75,0,1,0) + owner.u64(leafStart) + owner.u64(size)
-        for start in stride(from:0,to:buffer.count,by:1024) {
-            let end = min(start+1024,buffer.count); try owner.work(UInt64(end-start)); try check()
+        for start in stride(from:0,to:buffer.count,by:Int(owner.quantum)) {
+            let end = min(start+Int(owner.quantum),buffer.count); try owner.work(UInt64(end-start)); try check()
             bytes.append(contentsOf:buffer[start..<end])
         }
         // Mark transferred before callback: a failing stage may retain the bundle.
@@ -449,13 +470,13 @@ package final class _SCCKVerifier {
                 guard node.level == level, node.start == extent.start, node.length == extent.length else { throw owner.fail(.physicalObjectInvalid) }
                 if level == 0 {
                     if full {
-                        for start in stride(from:node.payload.lowerBound,to:node.payload.upperBound,by:1024) { try raw!.update(object.bytes[start..<min(start+1024,node.payload.upperBound)]) }
+                        for start in stride(from:node.payload.lowerBound,to:node.payload.upperBound,by:Int(owner.quantum)) { try raw!.update(object.bytes[start..<min(start+Int(owner.quantum),node.payload.upperBound)]) }
                     }
                     let lo = max(offset,node.start), hi = min(end,try owner.add(node.start,node.length,physical:true))
                     if lo < hi {
                         let start = node.payload.lowerBound+Int(lo-node.start), count = Int(hi-lo)
-                        for i in stride(from:0,to:count,by:1024) {
-                            let n = min(1024,count-i); try owner.work(UInt64(n))
+                        for i in stride(from:0,to:count,by:Int(owner.quantum)) {
+                            let n = min(Int(owner.quantum),count-i); try owner.work(UInt64(n))
                             output.append(contentsOf:object.bytes[start+i..<start+i+n])
                         }
                     }

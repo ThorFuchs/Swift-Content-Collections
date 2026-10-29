@@ -22,6 +22,7 @@ package final class _SCCTOwner {
     package let physical: _SCCKOwner
     package let limits: _SCCTLimits
     package var budget: _ContentBudgetLedger { physical.budget }
+    package var quantum: UInt64 { physical.quantum }
     #if DEBUG
     package var _probe: ((_SCCTEvent) -> Void)?
     #endif
@@ -49,14 +50,14 @@ package final class _SCCTOwner {
     func compare(_ a: [UInt8], _ b: [UInt8]) throws -> Int {
         var i = 0; let count = min(a.count,b.count)
         while i < count {
-            let end = min(i+1024,count); try work(UInt64(end-i))
+            let end = min(i+Int(quantum),count); try work(UInt64(end-i))
             while i < end { if a[i] != b[i] { return a[i] < b[i] ? -1 : 1 }; i += 1 }
         }
         try work(1); return a.count == b.count ? 0 : a.count < b.count ? -1 : 1
     }
     func append(_ bytes: ArraySlice<UInt8>, to output: inout [UInt8]) throws {
         var i = bytes.startIndex
-        while i < bytes.endIndex { let end = min(i+1024,bytes.endIndex); try work(UInt64(end-i)); output.append(contentsOf:bytes[i..<end]); i = end }
+        while i < bytes.endIndex { let end = min(i+Int(quantum),bytes.endIndex); try work(UInt64(end-i)); output.append(contentsOf:bytes[i..<end]); i = end }
     }
     func integer(_ value: UInt64, to output: inout [UInt8]) throws { try append(physical.u64(value)[...],to:&output) }
     func field(_ bytes: [UInt8], to output: inout [UInt8]) throws { try integer(UInt64(bytes.count),to:&output); try append(bytes[...],to:&output) }

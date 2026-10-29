@@ -29,19 +29,19 @@ private func expectCode(_ code: ContentFailureCode, _ body: () throws -> Void) {
         #expect(b.snapshot().primary?.resource?.overflow == true); #expect(b.snapshot().primary?.resource?.attemptedUsage == nil)
     }
     @Test func BUD_003_childFailureLatchesSharedOperation() throws {
-        let root = try ledger([.workUnits: 10]), a = try root.child([.workUnits: 3]), b = try root.child([.workUnits: 10])
+        let root = try ledger([.workUnits: 12]), a = try root.child([.workUnits: 3]), b = try root.child([.workUnits: 10])
         try a.charge(.workUnits, amount: 3)
         expectCode(.limitExceeded) { try a.charge(.workUnits, amount: 1) }
-        #expect(root.snapshot().spent[.workUnits] == 3); #expect(a.snapshot().spent[.workUnits] == 3)
+        #expect(root.snapshot().spent[.workUnits] == 5); #expect(a.snapshot().spent[.workUnits] == 3)
         expectCode(.limitExceeded) { try b.charge(.workUnits, amount: 1) }
         expectCode(.limitExceeded) { _ = try root.child([.workUnits: 100]) }
         #expect(b.snapshot().spent.isEmpty)
     }
     @Test func BUD_004_parentFailureDoesNotAdvanceChild() throws {
-        let root = try ledger([.workUnits: 5]), a = try root.child([:]), b = try root.child([:])
+        let root = try ledger([.workUnits: 7]), a = try root.child([:]), b = try root.child([:])
         try a.charge(.workUnits, amount: 4)
         expectCode(.limitExceeded) { try b.charge(.workUnits, amount: 2) }
-        #expect(root.snapshot().spent[.workUnits] == 4); #expect(b.snapshot().spent.isEmpty)
+        #expect(root.snapshot().spent[.workUnits] == 6); #expect(b.snapshot().spent.isEmpty)
     }
     @Test func BUD_005_concurrentAdmissionLinearizes() async throws {
         let root = try ledger([.workUnits: 32])
@@ -52,20 +52,22 @@ private func expectCode(_ code: ContentFailureCode, _ body: () throws -> Void) {
         #expect(accepted == 32); #expect(root.snapshot().spent[.workUnits] == 32)
     }
     @Test func BUD_006_leasesRetainAncestorsAndReleaseIdempotently() throws {
-        let root = try ledger([.retainedBytes: 12])
-        let lease: ContentBudgetLease
-        do { let child = try root.child([.retainedBytes: 12]); lease = try child.reserve(.retainedBytes, amount: 12); child.close() }
-        root.close(); #expect(root.snapshot().live[.retainedBytes] == 12)
-        lease.release(); lease.release()
-        #expect(root.snapshot().live[.retainedBytes] == 0); #expect(root.snapshot().peaks[.retainedBytes] == 12)
+        let root = try ledger([.retainedBytes: 8204])
+        var lease: ContentBudgetLease?
+        do { let child = try root.child([.retainedBytes: 8204]); lease = try child.reserve(.retainedBytes, amount: 12); child.close() }
+        root.close(); #expect(root.snapshot().live[.retainedBytes] == 8204)
+        lease!.release(); lease!.release()
+        #expect(root.snapshot().live[.retainedBytes] == 8192)
+        lease = nil
+        #expect(root.snapshot().live[.retainedBytes] == 0); #expect(root.snapshot().peaks[.retainedBytes] == 8204)
     }
     @Test func BUD_007_pendingEscrowCountsAcrossSiblings() throws {
-        let root = try ledger([.workUnits: 10]), a = try root.child([:]), b = try root.child([:])
+        let root = try ledger([.workUnits: 12]), a = try root.child([:]), b = try root.child([:])
         let allowance = try a.beginAllowance([.workUnits: 7])
         expectCode(.limitExceeded) { try b.charge(.workUnits, amount: 4) }
-        #expect(root.snapshot().pending[.workUnits] == 7); #expect(root.snapshot().spent.isEmpty)
+        #expect(root.snapshot().pending[.workUnits] == 7); #expect(root.snapshot().spent[.workUnits] == 2)
         allowance.close(); allowance.close()
-        #expect(root.snapshot().pending[.workUnits] == 0); #expect(root.snapshot().spent[.workUnits] == 7)
+        #expect(root.snapshot().pending[.workUnits] == 0); #expect(root.snapshot().spent[.workUnits] == 9)
     }
     @Test func BUD_008_multiMetricEscrowFailureIsAtomic() throws {
         let root = try ledger([.workUnits: 5, .operations: 1])

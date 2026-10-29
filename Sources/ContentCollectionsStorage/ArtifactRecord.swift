@@ -233,9 +233,11 @@ package final class _SCCArtifactRecordCodec {
     }
     /// Actual streamed SCCD. Input belongs to an admitted record region.
     private func hash(_ wire:_SCCVBytes)throws->ContentRevisionID {
-        let count=UInt64(wire.bytes.count),frame=try owner.add(count,52),updates=count/1024+(count%1024==0 ? 0:1)
-        let cost=try owner.add(256,owner.multiply(try owner.add(5,updates),128))
-        let used=try SCCDigestLimits(frameBytes:frame,parts:1,labelBytes:22,chunkBytes:1024)
+        let quantum=owner.quantum,count=UInt64(wire.bytes.count),frame=try owner.add(count,52)
+        let updates=_SCCKShape.ceil(count,quantum)
+        let headers=_SCCKShape.ceil(6,quantum)+3*_SCCKShape.ceil(8,quantum)+_SCCKShape.ceil(22,quantum)
+        let cost=try owner.add(256,owner.multiply(try owner.add(headers,updates),128))
+        let used=try SCCDigestLimits(frameBytes:frame,parts:1,labelBytes:22,chunkBytes:quantum)
         #if DEBUG
         _hashLimits=used;_hashWork=cost
         #endif
@@ -255,7 +257,7 @@ package final class _SCCArtifactRecordCodec {
         }
         try check();try context!.beginPart(byteCount:count)
         var i=0
-        for start in stride(from:0,to:wire.bytes.count,by:1024){try check();try context!.update(wire.bytes[start..<min(start+1024,wire.bytes.count)]);i += 1;try event(.hashUpdated(i))}
+        for start in stride(from:0,to:wire.bytes.count,by:Int(quantum)){try check();try context!.update(wire.bytes[start..<min(start+Int(quantum),wire.bytes.count)]);i += 1;try event(.hashUpdated(i))}
         try context!.endPart();let bytes=try context!.finalize();try check()
         return try ContentRevisionID(verifiedBytes:bytes)
     }

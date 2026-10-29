@@ -3024,7 +3024,10 @@
       "applicableAssertions": [
         "BUD_016",
         "CC01_012",
-        "CC01_017"
+        "CC01_017",
+        "M0_CORE_001_zeroScopeAdmissionIsAtomicForEachDimension",
+        "M0_CORE_009_effectiveQuantumIsMinimumAndObservable",
+        "M0_CORE_010_actualParserUsesTightenedOptionsAndReport"
       ],
       "privatelyTested": true,
       "privateEvidence": "cc01-private: final clean-source discovery/reached assertions; intermediate observations retained separately",
@@ -3048,7 +3051,20 @@
       "checks": [
         "cc01-external",
         "cc01-private"
-      ]
+      ],
+      "memberAdditions": [
+        {
+          "signature": "public let accountingProfile: String",
+          "state": "implementationPresentQualificationInExactRunRecords",
+          "authority": "read-only observation"
+        },
+        {
+          "signature": "public let cancellationQuantum: UInt64",
+          "state": "implementationPresentQualificationInExactRunRecords",
+          "authority": "read-only observation"
+        }
+      ],
+      "currentControlProfile": "scc-budget-ledger-v2"
     },
     {
       "type": "ContentOperationalPolicy",

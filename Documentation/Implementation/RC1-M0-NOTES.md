@@ -56,3 +56,8 @@ explicitly use full Xcode.app, its Swift6.4.2 toolchain and MacOSX27.2 SDK, with
 SWIFTCI_USE_LOCAL_DEPS unset. No global developer selection or deployment floor is
 changed. This static repair requires no Swift rebuild; earlier binary/runtime
 evidence retains its own exact source and tuple scope.
+
+F02/F03 implementation now uses the explicit scc-budget-ledger-v2 refinement. See
+[Core control notes](RC1-CORE-CONTROL-NOTES.md) and [the current register](core-control-status-v2.json).
+Their exact-source run/return records govern qualification; full M0/F04 and all
+release gates remain open. No upstream1.8 delivery or lock migration is inferred.

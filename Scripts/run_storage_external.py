@@ -4,6 +4,7 @@ from pathlib import Path
 import sys,argparse,subprocess,tempfile,shutil,os,json,re
 sys.path.insert(0,str(Path(__file__).resolve().parent/'Qualification'))
 from run_check import ROOT,bounded_run
+from retain_public import retain_public
 
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);a=ap.parse_args()
@@ -15,7 +16,7 @@ def main():
  try:
   with tempfile.TemporaryDirectory(prefix='scc-storage-public-') as tmp:
    staged=Path(tmp)/'PublicStorageCodecConsumer';shutil.copytree(ROOT/'Examples/PublicStorageCodecConsumer',staged,ignore=shutil.ignore_patterns('.build','.swiftpm','Package.resolved'))
-   result=bounded_run(['swift','run','PublicStorageCodecConsumer'],staged,a.output)
+   result=bounded_run(['swift','run','-v','PublicStorageCodecConsumer'],staged,a.output)
    output=(a.output/'stdout.log').read_text();result['positiveMarkers']=['EXT_STORAGE_001','EXT_STORAGE_002']
    result['positiveReached']=all(x in output for x in result['positiveMarkers'])
    expectations=json.loads((staged/'negative-expectations.json').read_text());negatives=[]
@@ -39,6 +40,8 @@ def main():
    if (staged/'Package.resolved').exists():shutil.copy2(staged/'Package.resolved',a.output/'Package.resolved')
    result.update(rootRevision=revision,negativeProbes=negatives,negativeReached=len(negatives)==len(expectations) and all(x['reached'] for x in negatives),qualification=False,scope='Public import/link and package gateway refusal only; no public codec/readback service')
    success=result['exitCode']==0 and result['captureFailure'] is None and result['positiveReached'] and result['negativeReached'] and result['positiveControl']['exitCode']==0 and result['positiveControl']['captureFailure'] is None
+   result['retention']=retain_public(staged,a.output,'PublicStorageCodecConsumer') if success else {'passed':False,'failure':'positiveOrControlFailed'}
+   success=success and result['retention']['passed']
    (a.output/'observation.json').write_text(json.dumps(result,indent=2)+'\n');return 0 if success else 1
  finally:
   if old is None:os.environ.pop('SCC_ROOT_CHECKOUT',None)

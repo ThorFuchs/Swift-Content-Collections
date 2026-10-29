@@ -28,7 +28,7 @@ enum CC03 {
     }
     static func snapshot(_ root: _ContentBudgetLedger) -> [String: Any] {
         let s = root.snapshot()
-        return ["workSpent":s.spent[.workUnits, default: 0],"numericSpent":s.spent[.numericWorkUnits, default: 0],
+        return ["accountingProfile":s.accountingProfile,"cancellationQuantum":s.cancellationQuantum,"workSpent":s.spent[.workUnits, default: 0],"numericSpent":s.spent[.numericWorkUnits, default: 0],
                 "workPending":s.pending[.workUnits, default: 0],"numericPending":s.pending[.numericWorkUnits, default: 0],
                 "live":s.live[.retainedBytes, default: 0],"peak":s.peaks[.retainedBytes, default: 0],
                 "primary":s.primary?.code.rawValue as Any? ?? NSNull()]

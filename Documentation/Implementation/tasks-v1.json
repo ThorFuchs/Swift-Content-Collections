@@ -38,7 +38,7 @@
       "state": "inProgress",
       "blocker": null,
       "acceptance": "Implemented contracts and positive/negative assertions with exact source/build/lock/fixture evidence; guard removal or empty/skip tests cannot complete a task.",
-      "currentScopeReference": "Documentation/Implementation/artifact-record-pair-status-v1.json"
+      "currentScopeReference": "Documentation/Implementation/core-control-status-v2.json"
     },
     {
       "id": "T03",

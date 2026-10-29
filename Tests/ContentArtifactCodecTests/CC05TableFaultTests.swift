@@ -269,11 +269,11 @@ final class CC05FalseHint: _SCCTHint {
         #expect(keepRoot.snapshot().live[.retainedBytes] == 0);#expect(keepRoot.snapshot().spent == consumption)
         try CC05.emit("CC05_TABLE_RETAINED_AFTER_CLOSE",["liveAtClose":live,"snapshot":CC03.snapshot(keepRoot)])
         // Finite shared region admission cannot be replaced with a fresh root.
-        let shared=try CC04.root([.retainedBytes:9437184]),a=try shared.child([:]),c=try shared.child([:])
+        let shared=try CC04.root([.retainedBytes:9453568]),a=try shared.child([:]),c=try shared.child([:])
         let first=try _SCCTBuilder(owner:_SCCTOwner(budget:a),total:0,stage:CC04Stage())
         _ = try CC03.failure(.limitExceeded){_ = try _SCCTBuilder(owner:_SCCTOwner(budget:c),total:0,stage:CC04Stage())}
         _ = try CC03.failure(.limitExceeded){try first.checkpoint()}
-        #expect(shared.snapshot().live[.retainedBytes,default:0] == 0)
+        #expect(shared.snapshot().live[.retainedBytes,default:0] == 16384) // two live controllers; payload released
         try CC05.emit("CC05_SIBLING_LIVE_ADMISSION",["snapshot":CC03.snapshot(shared)])
     }
     @Test func CC05_109_actualIntegerQuotaAndDeadlinePaths()async throws {

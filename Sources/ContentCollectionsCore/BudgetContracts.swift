@@ -383,4 +383,8 @@ public struct ContentBudgetSnapshot: Sendable {
     public let controlState: ControlState
     public let caps: [ContentBudgetMetric: UInt64]
     public let deadlineMilliseconds: UInt64
+    /// Logical ledger/control allocation schedule; not a wire or RSS profile.
+    public let accountingProfile: String
+    /// Inherited minimum used by executing owners and their actual native options.
+    public let cancellationQuantum: UInt64
 }

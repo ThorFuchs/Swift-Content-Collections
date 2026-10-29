@@ -45,22 +45,50 @@ private final class BudgetDomain: Sendable {
 private final class BudgetNode: @unchecked Sendable {
     let parent: BudgetNode?
     let caps: [ContentBudgetMetric: UInt64]
+    let depth: UInt64
+    // The parent-issued region follows this node, including descendant/lease aliases.
+    let topology: ContentBudgetLease?
     // Protected by BudgetDomain.health, including all ancestors.
     var spent: [ContentBudgetMetric: UInt64] = [:]
     var pending: [ContentBudgetMetric: UInt64] = [:]
     var live: [ContentBudgetMetric: UInt64] = [:]
     var peaks: [ContentBudgetMetric: UInt64] = [:]
     var closed = false
-    init(parent: BudgetNode?, caps: [ContentBudgetMetric: UInt64]) { self.parent = parent; self.caps = caps }
+    init(parent: BudgetNode?, caps: [ContentBudgetMetric: UInt64], topology: ContentBudgetLease? = nil) {
+        self.parent = parent; self.caps = caps; self.topology = topology
+        depth = (parent?.depth ?? 0) + 1
+        if parent != nil {
+            live[.retainedBytes] = _ContentBudgetLedger.topologyNodeBytes
+            peaks[.retainedBytes] = _ContentBudgetLedger.topologyNodeBytes
+        }
+    }
+}
+
+// A restartable, fixed-state walk. Never materialize proportional scratch under
+// the domain lock. Admission bounds the complete chain to maximumScopeDepth.
+private struct BudgetAncestors: Sequence {
+    let first: BudgetNode
+    struct Iterator: IteratorProtocol {
+        var current: BudgetNode?
+        mutating func next() -> BudgetNode? {
+            guard let result = current else { return nil }
+            current = result.parent; return result
+        }
+    }
+    func makeIterator() -> Iterator { Iterator(current: first) }
 }
 
 /// Shared implementation helper for the executing owners. It is not a public root factory.
 package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
+    package static let accountingProfile = "scc-budget-ledger-v2"
+    package static let topologyNodeBytes: UInt64 = 8192
+    package static let maximumScopeDepth: UInt64 = 128
     private let domain: BudgetDomain
     private let node: BudgetNode
     private let start: ContinuousClock.Instant
     private let deadline: ContinuousClock.Instant
     private let deadlineMilliseconds: UInt64
+    package let cancellationQuantum: UInt64
     private let phase: ContentOperationPhase
     private let cleanupPolicy: ContentOperationalPolicy?
 
@@ -68,29 +96,28 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
                  start: ContinuousClock.Instant = .now) {
         domain = BudgetDomain(observationCap: Int(policy.caps[.diagnosticObservations]!))
         node = BudgetNode(parent: nil, caps: policy.caps)
-        self.start = start; deadlineMilliseconds = policy.deadlineMilliseconds
+        self.start = start; deadlineMilliseconds = policy.deadlineMilliseconds; cancellationQuantum = policy.cancellationQuantum
         deadline = start.advanced(by: .milliseconds(Int64(policy.deadlineMilliseconds))); self.phase = phase
-        cleanupPolicy = .defaults(for: .cleanup)
+        cleanupPolicy = try! .defaults(for: .cleanup).tightened(cancellationQuantum: policy.cancellationQuantum)
     }
     private init(cleanupPolicy policy: ContentOperationalPolicy, start: ContinuousClock.Instant) {
         domain = BudgetDomain(observationCap: Int(policy.caps[.diagnosticObservations]!))
         node = BudgetNode(parent: nil, caps: policy.caps)
-        self.start = start; deadlineMilliseconds = policy.deadlineMilliseconds
+        self.start = start; deadlineMilliseconds = policy.deadlineMilliseconds; cancellationQuantum = policy.cancellationQuantum
         deadline = start.advanced(by: .milliseconds(Int64(policy.deadlineMilliseconds)))
         phase = .cleanup; cleanupPolicy = nil
     }
-    private init(parent: _ContentBudgetLedger, caps: [ContentBudgetMetric: UInt64], deadlineMilliseconds: UInt64?) {
-        domain = parent.domain; node = BudgetNode(parent: parent.node, caps: caps)
+    private init(parent: _ContentBudgetLedger, caps: [ContentBudgetMetric: UInt64], deadlineMilliseconds: UInt64?, cancellationQuantum: UInt64?, topology: ContentBudgetLease) {
+        domain = parent.domain; node = BudgetNode(parent: parent.node, caps: caps, topology: topology)
         start = parent.start
         self.deadlineMilliseconds = min(deadlineMilliseconds ?? parent.deadlineMilliseconds, parent.deadlineMilliseconds)
         deadline = min(parent.deadline, start.advanced(by: .milliseconds(Int64(self.deadlineMilliseconds))))
-        phase = parent.phase; cleanupPolicy = parent.cleanupPolicy
+        let quantum = min(cancellationQuantum ?? parent.cancellationQuantum, parent.cancellationQuantum)
+        self.cancellationQuantum = quantum
+        phase = parent.phase
+        cleanupPolicy = parent.cleanupPolicy.map { try! $0.tightened(cancellationQuantum: quantum) }
     }
-    private func chain() -> [BudgetNode] {
-        var nodes: [BudgetNode] = []; var current: BudgetNode? = node
-        while let n = current { nodes.append(n); current = n.parent }
-        return nodes
-    }
+    private func ancestors() -> BudgetAncestors { BudgetAncestors(first: node) }
     /// No callback, native call, allocation of caller-controlled size or suspension under lock.
     private func check(_ health: inout BudgetHealth, at now: ContinuousClock.Instant = .now) throws {
         if let primary = health.primary { throw primary }
@@ -106,7 +133,7 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
             }
             throw health.observe(.deadlineExceeded, phase: phase, resource: .init(deadlineMilliseconds: deadlineMilliseconds, elapsedMilliseconds: milliseconds))
         }
-        if chain().contains(where: { $0.closed }) { throw health.observe(.readScopeClosed, phase: phase) }
+        if ancestors().contains(where: { $0.closed }) { throw health.observe(.readScopeClosed, phase: phase) }
         guard health.control == .admitted || health.control == .running else { throw health.observe(.readScopeClosed, phase: phase) }
         health.control = .running
     }
@@ -127,7 +154,7 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
         try domain.health.withLock { health in
             try check(&health)
             guard metric.kind == .cumulative else { throw health.observe(.accountingFailure, phase: phase) }
-            let nodes = chain()
+            let nodes = ancestors()
             for n in nodes {
                 try checkAddition(amount, used: n.spent[metric, default: 0], pending: n.pending[metric, default: 0],
                                   metric: metric, cap: n.caps[metric]!, health: &health)
@@ -142,7 +169,7 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
             guard Int(exactly: amount) != nil else {
                 throw reject(&health, metric: metric, limit: UInt64(Int.max), attempted: amount, overflow: false)
             }
-            let nodes = chain()
+            let nodes = ancestors()
             for n in nodes {
                 try checkAddition(amount, used: n.live[metric, default: 0], pending: 0,
                                   metric: metric, cap: n.caps[metric]!, health: &health)
@@ -158,18 +185,62 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
     // Deterministic clock observation seam on the actual checkpoint path.
     package func checkpoint(at now: ContinuousClock.Instant) throws { try domain.health.withLock { try check(&$0, at: now) } }
     package func scoped(_ caps: [ContentBudgetMetric: UInt64]) throws -> any ContentBudgetContext { try child(caps) }
-    package func child(_ caps: [ContentBudgetMetric: UInt64], deadlineMilliseconds: UInt64? = nil) throws -> _ContentBudgetLedger {
-        try domain.health.withLock { health in
+    package func child(_ caps: [ContentBudgetMetric: UInt64], deadlineMilliseconds: UInt64? = nil, cancellationQuantum: UInt64? = nil) throws -> _ContentBudgetLedger {
+        try childImpl(caps, deadlineMilliseconds: deadlineMilliseconds, cancellationQuantum: cancellationQuantum)
+    }
+    #if DEBUG
+    internal func _challengeChildBeforePublication(_ beforePublication: @escaping () -> Void) throws -> _ContentBudgetLedger {
+        try childImpl([:], beforePublication: beforePublication)
+    }
+    #endif
+    private func childImpl(_ caps: [ContentBudgetMetric: UInt64], deadlineMilliseconds: UInt64? = nil,
+                           cancellationQuantum: UInt64? = nil, beforePublication: (() -> Void)? = nil) throws -> _ContentBudgetLedger {
+        // Immutable, closed-roster caps are copied only after admission and
+        // outside the lock. The fixed bootstrap root is trusted host control;
+        // every descendant owns a separately admitted logical metadata region.
+        let topology = try domain.health.withLock { health in
             try check(&health)
-            var effective = node.caps
             if let deadlineMilliseconds, deadlineMilliseconds == 0 || deadlineMilliseconds > UInt64(Int64.max) {
                 throw health.observe(.invalidOperationalPolicy, phase: phase)
             }
-            for metric in ContentBudgetMetric.allCases {
-                if let requested = caps[metric] { effective[metric] = min(requested, effective[metric]!) }
+            if let cancellationQuantum, !(1...1024).contains(cancellationQuantum) {
+                throw health.observe(.invalidOperationalPolicy, phase: phase)
             }
-            return _ContentBudgetLedger(parent: self, caps: effective, deadlineMilliseconds: deadlineMilliseconds)
+            guard node.depth < Self.maximumScopeDepth else {
+                // A private control-depth cap is not a Content JSON depth metric.
+                throw health.observe(.limitExceeded, phase: phase)
+            }
+            let childLiveCap = min(caps[.retainedBytes] ?? node.caps[.retainedBytes]!, node.caps[.retainedBytes]!)
+            try checkAddition(Self.topologyNodeBytes, used: 0, pending: 0, metric: .retainedBytes,
+                              cap: childLiveCap, health: &health)
+            // One atomic multi-metric admission. A refusal advances no counter.
+            for n in ancestors() {
+                try checkAddition(node.depth, used: n.spent[.workUnits, default: 0], pending: n.pending[.workUnits, default: 0],
+                                  metric: .workUnits, cap: n.caps[.workUnits]!, health: &health)
+                try checkAddition(1, used: n.spent[.operations, default: 0], pending: n.pending[.operations, default: 0],
+                                  metric: .operations, cap: n.caps[.operations]!, health: &health)
+                try checkAddition(Self.topologyNodeBytes, used: n.live[.retainedBytes, default: 0], pending: 0,
+                                  metric: .retainedBytes, cap: n.caps[.retainedBytes]!, health: &health)
+            }
+            for n in ancestors() {
+                n.spent[.workUnits, default: 0] += node.depth
+                n.spent[.operations, default: 0] += 1
+                n.live[.retainedBytes, default: 0] += Self.topologyNodeBytes
+                n.peaks[.retainedBytes] = max(n.peaks[.retainedBytes, default: 0], n.live[.retainedBytes]!)
+            }
+            return ContentBudgetLease(ledger: self, metric: .retainedBytes, amount: Self.topologyNodeBytes)
         }
+        var effective = node.caps
+        for metric in ContentBudgetMetric.allCases {
+            if let requested = caps[metric] { effective[metric] = min(requested, effective[metric]!) }
+        }
+        let result = _ContentBudgetLedger(parent: self, caps: effective,
+                                         deadlineMilliseconds: deadlineMilliseconds, cancellationQuantum: cancellationQuantum, topology: topology)
+        #if DEBUG
+        beforePublication?() // Real allocated/admitted node, outside every lock.
+        #endif
+        try result.checkCancellation() // Never expose a newly stopped context.
+        return result
     }
     package func beginAllowance(_ caps: [ContentBudgetMetric: UInt64]) throws -> ContentBudgetAllowance {
         try domain.health.withLock { health in
@@ -177,7 +248,7 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
             guard !caps.isEmpty, caps.keys.allSatisfy({ $0.kind == .cumulative }) else {
                 throw health.observe(.accountingFailure, phase: phase)
             }
-            let nodes = chain()
+            let nodes = ancestors()
             // Stable metric order; a failed multi-metric admission mutates no usage counter.
             for metric in ContentBudgetMetric.allCases {
                 guard let amount = caps[metric] else { continue }
@@ -199,12 +270,15 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
             guard work > 0, live > 0, minimumWork > 0, minimumWork <= work,
                   minimumLive > 0, minimumLive <= live, Int(exactly: live) != nil,
                   numeric == nil || numeric! > 0 else { throw health.observe(.invalidOperationalPolicy, phase: phase) }
-            let nodes = chain()
+            let nodes = ancestors()
             func available(_ metric: ContentBudgetMetric, live: Bool = false) -> UInt64 {
-                nodes.map { n in
-                    live ? n.caps[metric]! - n.live[metric, default: 0]
-                         : n.caps[metric]! - n.spent[metric, default: 0] - n.pending[metric, default: 0]
-                }.min()!
+                var result = UInt64.max
+                for n in nodes {
+                    let amount = live ? n.caps[metric]! - n.live[metric, default: 0]
+                        : n.caps[metric]! - n.spent[metric, default: 0] - n.pending[metric, default: 0]
+                    result = min(result, amount)
+                }
+                return result
             }
             let effectiveWork = min(work, available(.workUnits))
             let effectiveNumeric = numeric.map { min($0, available(.numericWorkUnits)) }
@@ -231,7 +305,7 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
             ContentBudgetSnapshot(spent: node.spent, pending: node.pending, live: node.live, peaks: node.peaks,
                                   primary: health.primary, secondary: health.secondary, droppedSecondaryCount: health.dropped,
                                   secondaryOverflow: health.overflow, closed: node.closed, controlState: health.control,
-                                  caps: node.caps, deadlineMilliseconds: deadlineMilliseconds)
+                                  caps: node.caps, deadlineMilliseconds: deadlineMilliseconds, accountingProfile: Self.accountingProfile, cancellationQuantum: cancellationQuantum)
         }
     }
     package func close() { domain.health.withLock { _ in node.closed = true } }
@@ -280,7 +354,7 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
         domain.health.withLock { _ in
             guard !lease.released else { return }
             lease.released = true
-            for n in chain() { n.live[lease.metric, default: 0] -= lease.amount }
+            for n in ancestors() { n.live[lease.metric, default: 0] -= lease.amount }
         }
     }
     fileprivate func consume(_ allowance: ContentBudgetAllowance) {
@@ -292,13 +366,18 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
     }
     // Invoked only under the domain lock; escrow invariant proves these sums fit.
     private func commit(_ allowance: ContentBudgetAllowance, measured: [ContentBudgetMetric: UInt64]) {
-        for n in chain() {
+        for n in ancestors() {
             for (metric, cap) in allowance.caps {
                 n.pending[metric, default: 0] -= cap
                 n.spent[metric, default: 0] += measured[metric] ?? cap
             }
         }
     }
+    #if DEBUG
+    fileprivate func parseOptions(_ allowance: ContentBudgetAllowance) -> JSONLimits? {
+        domain.health.withLock { _ in allowance.invocation?.options }
+    }
+    #endif
     fileprivate func startParse(_ allowance: ContentBudgetAllowance, invocation: ParseInvocation) throws {
         try domain.health.withLock { health in
             guard allowance.state == .pending else { throw health.observe(.accountingFailure, phase: phase) }
@@ -454,6 +533,7 @@ public final class ContentBudgetAllowance: Sendable {
         try parseJSON(bytes, limits: requested, challenge: .none)
     }
     #if DEBUG
+    internal var _lastParseLimits: JSONLimits? { ledger.parseOptions(self) }
     // Fault injection on the actual success-report validation path. Every test
     // still invokes the real parser; challenges only invalidate its binding.
     // There is no test or public API that settles invented successful numbers.
@@ -465,7 +545,7 @@ public final class ContentBudgetAllowance: Sendable {
         var limits = requested
         limits[.workUnits] = min(limits[.workUnits], caps[.workUnits, default: 0])
         if let numeric = caps[.numericWorkUnits] { limits[.numericWorkUnits] = min(limits[.numericWorkUnits], numeric) }
-        limits[.cancellationQuantum] = min(limits[.cancellationQuantum], 1024)
+        limits[.cancellationQuantum] = min(limits[.cancellationQuantum], ledger.cancellationQuantum)
         let invocation = ParseInvocation(options: limits)
         do { try ledger.startParse(self, invocation: invocation) }
         catch { consumeRemaining(); throw error }

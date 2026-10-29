@@ -24,14 +24,18 @@
     "scope": "Actual committed/indexed originals and a clean fresh clone; immutable inventories unchanged; no Swift/runtime promotion"
   },
   "F02": {
-    "state": "pending",
+    "state": "implemented",
     "finding": "RCA-01",
-    "scope": "Admit ledger topology and bound locked traversal; preserve ancestor atomicity and retained leases"
+    "profile": "scc-budget-ledger-v2",
+    "scope": "Atomic descendant metadata admission; bounded fixed-state ancestry; actual retained-node lifetime and deterministic pre-handoff revocation",
+    "evidence": "core-control-status-v2.json and exact final run/return records"
   },
   "F03": {
-    "state": "pending",
+    "state": "implemented",
     "finding": "RCA-02",
-    "scope": "Retain and honor tightened cancellation quantum in actual native options; record any API/profile delta"
+    "profile": "scc-budget-ledger-v2",
+    "scope": "Inherited/observable quantum reaches actual JSON options, owned work and Crypto payload/header chunks; full failed-call debit preserved",
+    "evidence": "core-control-status-v2.json and exact final run/return records"
   },
   "S04": {
     "state": "upstreamImplementationPendingOwnerReported",
@@ -40,15 +44,19 @@
     "pinChanged": false,
     "qualifiedDelivery": false
   },
-  "publicAPIChanges": [],
+  "publicAPIChanges": [
+    "ContentBudgetSnapshot.accountingProfile: String (read only)",
+    "ContentBudgetSnapshot.cancellationQuantum: UInt64 (read only)"
+  ],
   "publicOwnerChanges": [],
   "targetChanges": [],
   "changedNormativeExpectations": [],
   "canonicalTaskState": {
-    "T00": "inProgress",
+    "T00": "completed",
     "T01": "inProgress",
     "T02": "inProgress",
     "T15": "blocked"
   },
-  "qualification": "Static reproducibility only. Existing CC08 runtime evidence retains its original source/build scope; F02/F03 and all other release gates remain open."
+  "qualification": "F01 static scope remains recorded. F02/F03 source is implemented; only exact final run/return records promote scoped qualification. Expected assertions are not execution evidence. Full M0/F04 and release gates remain open.",
+  "canonicalTaskStateSource": "Documentation/Implementation/tasks-v1.json"
 }

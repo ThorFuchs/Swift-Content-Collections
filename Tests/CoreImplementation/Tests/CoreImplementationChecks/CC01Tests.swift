@@ -211,14 +211,14 @@ private enum CC01 {
         }
     }
     @Test func CC01_007_exactAncestorSpentPendingAndScopeFailure() throws {
-        let root = try CC01.ledger([.workUnits: 10]), child = try root.child([.workUnits: 5])
+        let root = try CC01.ledger([.workUnits: 11]), child = try root.child([.workUnits: 5])
         try root.charge(.workUnits,amount: 5); try child.charge(.workUnits,amount: 3)
         try child.charge(.workUnits,amount: 2)
-        #expect(root.snapshot().spent[.workUnits] == 10); #expect(child.snapshot().spent[.workUnits] == 5)
-        let other = try CC01.ledger([.workUnits: 10]), restricted = try other.child([.workUnits: 5])
+        #expect(root.snapshot().spent[.workUnits] == 11); #expect(child.snapshot().spent[.workUnits] == 5)
+        let other = try CC01.ledger([.workUnits: 11]), restricted = try other.child([.workUnits: 5])
         try other.charge(.workUnits,amount: 5); try restricted.charge(.workUnits,amount: 3)
         #expect(throws: ContentFailure.self) { try restricted.charge(.workUnits,amount: 3) }
-        #expect(other.snapshot().spent[.workUnits] == 8); #expect(restricted.snapshot().spent[.workUnits] == 3)
+        #expect(other.snapshot().spent[.workUnits] == 9); #expect(restricted.snapshot().spent[.workUnits] == 3)
         #expect(throws: ContentFailure.self) { try other.child([:]) }
         let escrow = try CC01.ledger([.workUnits: 100]); try escrow.charge(.workUnits,amount: 60)
         let a = try escrow.beginAllowance([.workUnits: 20]), b = try escrow.beginAllowance([.workUnits: 20])

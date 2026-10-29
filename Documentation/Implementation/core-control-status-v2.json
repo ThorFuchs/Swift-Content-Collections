@@ -1,0 +1,49 @@
+{
+  "profile": "scc-core-control-status-v2",
+  "contract": "Documentation/Contracts/core-ledger-control-v2.json",
+  "implementationState": "implemented",
+  "qualificationAuthority": "Exact final source/lock/build/fixture/run records, not this expected-check register",
+  "evidenceBase": "Evidence/runs/rc1-m0-core-2026-10-29",
+  "publicOwnerCount": 239,
+  "CoreOwnerCount": 95,
+  "products": 16,
+  "implementationTargets": 27,
+  "rootTestTargets": 17,
+  "expectedChecks": {
+    "actualRootPrivateCore": 70,
+    "actualRootPrivateStorage": 92,
+    "publicPortable": 14,
+    "optimizedPrivateDriver": 8,
+    "ordinaryCoreNegativeBuilds": 64,
+    "ordinaryStorageNegativeBuilds": 67,
+    "privilegedConstructorNegativeBuilds": 10
+  },
+  "APIChanges": [
+    {
+      "owner": "ContentBudgetSnapshot",
+      "member": "accountingProfile: String",
+      "access": "public let",
+      "authority": "immutable observation; no initializer/issuer/settlement authority"
+    },
+    {
+      "owner": "ContentBudgetSnapshot",
+      "member": "cancellationQuantum: UInt64",
+      "access": "public let",
+      "authority": "immutable observation; no initializer/issuer/settlement authority"
+    }
+  ],
+  "publicTypesAdded": [],
+  "ownersMoved": [],
+  "selectedPinsChanged": false,
+  "persistentBytesChanged": false,
+  "wholeTaskCompleted": false,
+  "fullM0Complete": false,
+  "fullRepositoryReady": false,
+  "remaining": [
+    "F04 public carrier context/dependency retention and current evidence/index closure",
+    "S04 actual upstream delivery/public qualification and deliberate lock migration",
+    "Native source/Native.lock/durability/platform qualification",
+    "Rich-host/adapter migration and full semantic/store/compiler/CLI services",
+    "Full release/sanitizer/platform/scale gates outside this scoped repair"
+  ]
+}

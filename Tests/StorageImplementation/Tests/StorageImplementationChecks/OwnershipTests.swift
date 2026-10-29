@@ -21,14 +21,15 @@ import JSON
             if event == .cryptoAdmitted { stages.append(CC03.snapshot(root)) }
         }
         let one = try first.encode(.null), before = root.snapshot()
-        #expect(before.spent[.workUnits] == 65935); #expect(before.spent[.numericWorkUnits] == 4096)
+        #expect(before.spent[.workUnits] == 65937); #expect(before.spent[.numericWorkUnits] == 4096)
         #expect(stages.count == 3); #expect(stages[0]["workPending"] as? UInt64 == 65536)
         #expect(stages[1]["workPending"] as? UInt64 == 65536); #expect(stages[2]["workPending"] as? UInt64 == 384)
         let two = try second.encode(.null)
-        #expect(root.snapshot().spent[.workUnits] == 131870)
+        #expect(root.snapshot().spent[.workUnits] == 131872)
         #expect(root.snapshot().spent[.numericWorkUnits] == 8192)
         #expect(root.snapshot().pending[.workUnits] == 0)
-        #expect(a.snapshot().spent[.workUnits] == b.snapshot().spent[.workUnits])
+        #expect(a.snapshot().spent[.workUnits] == 65935 && b.snapshot().spent[.workUnits] == 65935)
+        #expect(root.snapshot().spent[.operations,default:0] >= 2) // two admitted controllers
         #expect(root.snapshot().spent[.sourceBytes,default:0] == 0)
         #expect(root.snapshot().spent[.artifactBytesWritten,default:0] == 0)
         #expect(root.snapshot().spent[.deliveredBytes,default:0] == 0)
@@ -37,21 +38,21 @@ import JSON
         withExtendedLifetime((one,two)) {}
     }
     @Test func CC03_008_atomicAncestorClampPendingAndIdempotentFullConsume() throws {
-        let root = try CC03.root([.workUnits:100,.numericWorkUnits:100,.retainedBytes:100])
+        let root = try CC03.root([.workUnits:102,.numericWorkUnits:100,.retainedBytes:16484])
         let a = try root.child([:]), b = try root.child([:])
         let first = try a.admitUnreportedCall(work:90,numeric:60,live:60)
         let second = try b.admitUnreportedCall(work:90,numeric:60,live:60)
         #expect(first.work == 90 && first.numeric == 60 && first.live == 60)
         #expect(second.work == 10 && second.numeric == 40 && second.live == 40)
         let pending = CC03.snapshot(root)
-        #expect(root.snapshot().pending[.workUnits] == 100); #expect(root.snapshot().spent[.workUnits,default:0] == 0)
+        #expect(root.snapshot().pending[.workUnits] == 100); #expect(root.snapshot().spent[.workUnits,default:0] == 2)
         _ = try CC03.failure(.limitExceeded) { _ = try root.admitUnreportedCall(work:1,numeric:1,live:1) }
-        #expect(root.snapshot().pending[.workUnits] == 100); #expect(root.snapshot().live[.retainedBytes] == 100)
+        #expect(root.snapshot().pending[.workUnits] == 100); #expect(root.snapshot().live[.retainedBytes] == 16484)
         first.allowance.consumeRemaining(); first.allowance.consumeRemaining(); second.allowance.close(); second.allowance.close()
-        #expect(root.snapshot().spent[.workUnits] == 100); #expect(root.snapshot().spent[.numericWorkUnits] == 100)
+        #expect(root.snapshot().spent[.workUnits] == 102); #expect(root.snapshot().spent[.numericWorkUnits] == 100)
         #expect(root.snapshot().pending[.workUnits] == 0)
         root.close(); first.retention.release(); first.retention.release(); second.retention.release(); second.retention.release()
-        #expect(root.snapshot().live[.retainedBytes] == 0); #expect(root.snapshot().spent[.workUnits] == 100)
+        #expect(root.snapshot().live[.retainedBytes] == 16384); #expect(root.snapshot().spent[.workUnits] == 102)
         try CC03.emit("CC03_ESCROW_ATOMIC",["pending":pending,"final":CC03.snapshot(root)])
     }
     @Test func CC03_009_concurrentAdmissionClampsCompleteAncestorTuple() throws {
@@ -133,9 +134,10 @@ import JSON
         #expect(borrowedBytes?.count == 35)
         borrowedCopy = nil; borrowedBytes = nil // Release extracted aliases before their accounting bundles.
         wireAlias = nil; blobAlias = nil
-        #expect(root.snapshot().live[.retainedBytes] == codec.regionBytes)
+        #expect(root.snapshot().live[.retainedBytes] == codec.regionBytes + 8192)
         withExtendedLifetime(decodedAlias) {}; decodedAlias = nil; decodedAlias = nil
-        #expect(root.snapshot().live[.retainedBytes] == 0); #expect(root.snapshot().spent == spent)
+        // The still-live codec/child own their controller; all payload is gone.
+        #expect(root.snapshot().live[.retainedBytes] == 8192); #expect(root.snapshot().spent == spent)
         try CC03.emit("CC03_OWNER_LIFETIME",["liveBeforeClose":live,"final":CC03.snapshot(root),"protocol":"retain bundle for all extracted copyable JSON/byte aliases; not type-enforced"])
     }
     @Test func CC03_013_cryptoSuccessDenialFailureAndResultCancellationActualSnapshots() throws {

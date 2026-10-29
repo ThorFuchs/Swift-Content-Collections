@@ -134,7 +134,7 @@ package final class _SCCDirectoryEngine {
                 try table.work(UInt64(order.count));var temp=Array(repeating:0,count:order.count);var width=1
                 func less(_ a:Int,_ b:Int)throws->Bool {
                     let x=nodes[a].key!,y=nodes[b].key!;let count=min(x.count,y.count);var p=0
-                    while p<count {let end=min(p+1024,count);try table.work(UInt64(end-p));while p<end {let l=wire[x.lowerBound+p],r=wire[y.lowerBound+p];if l != r{return l<r};p += 1}}
+                    while p<count {let end=min(p+Int(table.quantum),count);try table.work(UInt64(end-p));while p<end {let l=wire[x.lowerBound+p],r=wire[y.lowerBound+p];if l != r{return l<r};p += 1}}
                     try table.work(1);return x.count<y.count
                 }
                 while width<order.count {
