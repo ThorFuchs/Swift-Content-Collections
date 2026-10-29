@@ -1,0 +1,182 @@
+{
+  "profile": "scc-artifact-resident-records-status-v1",
+  "contract": "Documentation/Contracts/artifact-resident-records-v1.json",
+  "state": "implementedPrivateFiniteIssuer",
+  "evidenceBase": "Evidence/runs/rc1-m0-f04-producers-qualified-2026-10-29",
+  "sourceBase": "36970c6d71201374106bd6eb0a78060fbfcea271",
+  "sourceState": "Exact committed source and actual binaries are identified in the final return; earlier dirty-candidate observations are separately source-bound.",
+  "scope": "Private finite canonical artifact-record producer/stored routes to retained Core carriers; no new public Storage service or accepted generation authority",
+  "assignments": [
+    {
+      "assertion": "F04_PRODUCER_001_allPairVectorsIssueExactResidentDescriptors",
+      "status": "executedScopedMacArm64Debug",
+      "check": "f04-storage-regressions"
+    },
+    {
+      "assertion": "F04_PRODUCER_002_allIdentityVectorsUseExpectedTupleAndRealIssuer",
+      "status": "executedScopedMacArm64Debug",
+      "check": "f04-storage-regressions"
+    },
+    {
+      "assertion": "F04_PRODUCER_003_admissionPrecedesFetchAndDeniesZeroHandles",
+      "status": "executedScopedMacArm64Debug",
+      "check": "f04-storage-regressions"
+    },
+    {
+      "assertion": "F04_PRODUCER_004_exactCohortReservationIsLiveAndNotAHeaderClaim",
+      "status": "executedScopedMacArm64Debug",
+      "check": "f04-storage-regressions"
+    },
+    {
+      "assertion": "F04_PRODUCER_005_currentClosureCorruptionCannotIssueCoreMetadata",
+      "status": "executedScopedMacArm64Debug",
+      "check": "f04-storage-regressions"
+    },
+    {
+      "assertion": "F04_PRODUCER_006_residentKeysUseActualNativeOptionsAndFailedFullDebit",
+      "status": "executedScopedMacArm64Debug",
+      "check": "f04-storage-regressions"
+    },
+    {
+      "assertion": "F04_PRODUCER_007_extractedSendableRecordOwnsWholeCohortAfterClose",
+      "status": "executedScopedMacArm64Debug",
+      "check": "f04-storage-regressions"
+    },
+    {
+      "assertion": "F04_PRODUCER_008_finalRevocationDropsAllPartialCarriers",
+      "status": "executedScopedMacArm64Debug",
+      "check": "f04-storage-regressions"
+    },
+    {
+      "assertion": "F04_PRODUCER_009_siblingsShareHandleAdmissionAndRetainedAncestry",
+      "status": "executedScopedMacArm64Debug",
+      "check": "f04-storage-regressions"
+    },
+    {
+      "assertion": "F04_PRODUCER_010_foreignExpectedGenerationCannotIssueIdentityCarrier",
+      "status": "executedScopedMacArm64Debug",
+      "check": "f04-storage-regressions"
+    },
+    {
+      "assertion": "F04_PRODUCER_011_noneDocumentsAndOriginKeepTheirSeparateDispositions",
+      "status": "executedScopedMacArm64Debug",
+      "check": "f04-storage-regressions"
+    },
+    {
+      "assertion": "F04_PRODUCER_012_smallStoredPairFitsStockReadPolicy",
+      "status": "executedScopedMacArm64Debug",
+      "check": "f04-storage-regressions"
+    },
+    {
+      "assertion": "F04_PRODUCER_013_reentryAtActualResidentKeyCannotIssuePartialRecords",
+      "status": "executedScopedMacArm64Debug",
+      "check": "f04-storage-regressions"
+    },
+    {
+      "assertion": "F04_PRODUCER_014_deliveredCapFailureDropsCompletedButUnpublishedCohort",
+      "status": "executedScopedMacArm64Debug",
+      "check": "f04-storage-regressions"
+    },
+    {
+      "assertion": "F04_CORE_015_sharedRegionKeepsEveryCarrierUntilLastAlias",
+      "status": "executedScopedMacArm64Debug",
+      "check": "f04-core-runtime"
+    },
+    {
+      "assertion": "F04_CORE_016_sharedRegionRejectsForeignAndSiblingReceivers",
+      "status": "executedScopedMacArm64Debug",
+      "check": "f04-core-runtime"
+    },
+    {
+      "assertion": "F04_CORE_017_sharedRegionRechecksTerminalHealth",
+      "status": "executedScopedMacArm64Debug",
+      "check": "f04-core-runtime"
+    },
+    {
+      "assertion": "F04_CORE_018_invalidSharedDependencyDoesNotReleaseEarlierCarrier",
+      "status": "executedScopedMacArm64Debug",
+      "check": "f04-core-runtime"
+    }
+  ],
+  "strengthenedExistingAssertion": {
+    "assertion": "CORE_009_incompleteMetadataRejected",
+    "status": "executedScopedMacArm64Debug",
+    "change": "Valid 4096-byte region reaches actual missing semantic metadata rejection; exact artifactIntegrityFailure, work and release assertions",
+    "check": "f04-core-runtime"
+  },
+  "expectedRegressionCounts": {
+    "privateCore": 88,
+    "privateStorage": 106,
+    "publicPortable": 14,
+    "optimizedCore": 11,
+    "digestPlan": 92,
+    "ordinaryCoreRefusals": 67,
+    "ordinaryStorageRefusals": 69,
+    "privilegedStorageConstructorRefusals": 12,
+    "privilegedCoreConstructorRefusals": 1
+  },
+  "sourceObservations": {
+    "storageDirectTypecheck": "Exit0, no diagnostics; source-only actual selected built dependencies; not linked runtime qualification",
+    "staticHarnessAssertions": "Eight Python scaffold assertions reached with exit0 in direct run",
+    "scaffold": "Exit0 bounded observation",
+    "lock": "Exit0 bounded observation; nine selected pins unchanged",
+    "syntax": "Initial changed-source parse exited0; final candidate syntax check is separately identified",
+    "runtime": "Private Storage106, Core88 and public Portable14 reached; exact source/build/tuple/reached IDs and final access controls are in the return."
+  },
+  "failedAttempts": [
+    {
+      "name": "producer-storage-build",
+      "childExit": null,
+      "capture": "ENOSPC in bounded capture; actual build logs report No space left on device"
+    },
+    {
+      "name": "storage-typecheck",
+      "childExit": null,
+      "capture": "ENOSPC writing final source-after snapshot; partial originals preserved"
+    },
+    {
+      "name": "source-audits",
+      "childExit": null,
+      "capture": "ENOSPC in bounded capture; later direct eight-assertion run exit0 is separate"
+    },
+    {
+      "name": "storage-build-low-overlap",
+      "childExit": null,
+      "capture": "ENOSPC writing logs, then waiting; one-job/no-index attempt failed capture; partial originals preserved"
+    },
+    {
+      "name": "module-direct",
+      "childExit": 1,
+      "capture": "Actual module-only compiler exit1 with empty diagnostics; partial generated files retained, never promoted to a successfully built module"
+    },
+    {
+      "name": "initial-producer-tests",
+      "childExit": 1,
+      "capture": "Complete compiler diagnostic: throwing prepareResident call in #require macro; split into explicit try and required optional. Exact failed source preserved in source-before/after."
+    }
+  ],
+  "blockers": [],
+  "graph": {
+    "products": 16,
+    "implementationTargets": 27,
+    "rootTests": 17,
+    "publicOwners": 239,
+    "CoreOwners": 95
+  },
+  "publicDelta": [],
+  "pinsChanged": false,
+  "persistentBytesChanged": false,
+  "immutablePacketsChanged": false,
+  "remaining": [
+    "Other actual producer families/owner services and full per-owner inherited qualification; only the closed physical artifact metadata lane is integrated here",
+    "Optimized producer-specific, sanitizer, other supported platform and representative scale qualification; debug evidence does not establish those lanes",
+    "Other production Schema/Compiler/value/manifest/seal/read/pin/store/activation/exposure/media gateways",
+    "Upstream JSON1.8/S04, native/rich-host/platform/sanitizer/scale/CLI/release gates"
+  ],
+  "fullF04Complete": false,
+  "fullM0Complete": false,
+  "fullRepositoryReady": false,
+  "releaseReady": false,
+  "qualificationAuthority": "Exact final source/build/reached records govern private scoped acceptance and public/constructor controls. No whole owner service, inherited row, optimized producer or release completion.",
+  "recoveredHostBlocker": "Owner freed disk; historical ENOSPC evidence/partial ZIP remain immutable. No limits, floors or pins lowered."
+}

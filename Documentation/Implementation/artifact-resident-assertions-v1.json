@@ -1,0 +1,188 @@
+{
+  "profile": "scc-artifact-resident-assertion-assignments-v1",
+  "status": "executedScopedMacArm64Debug",
+  "rows": [
+    {
+      "assertion": "F04_PRODUCER_001_allPairVectorsIssueExactResidentDescriptors",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S09:requirement:S09-R012",
+        "S09:requirement:S09-R013"
+      ],
+      "check": "f04-storage-regressions",
+      "coverage": "Only this private finite artifact-record metadata projection/lease expectation. No full inherited row, public owner service, semantic seal or production generation acceptance."
+    },
+    {
+      "assertion": "F04_PRODUCER_002_allIdentityVectorsUseExpectedTupleAndRealIssuer",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S09:requirement:S09-R012",
+        "S09:requirement:S09-R013"
+      ],
+      "check": "f04-storage-regressions",
+      "coverage": "Only this private finite artifact-record metadata projection/lease expectation. No full inherited row, public owner service, semantic seal or production generation acceptance."
+    },
+    {
+      "assertion": "F04_PRODUCER_003_admissionPrecedesFetchAndDeniesZeroHandles",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S09:requirement:S09-R029",
+        "S14:requirement:S14-R012"
+      ],
+      "check": "f04-storage-regressions",
+      "coverage": "Only this private finite artifact-record metadata projection/lease expectation. No full inherited row, public owner service, semantic seal or production generation acceptance."
+    },
+    {
+      "assertion": "F04_PRODUCER_004_exactCohortReservationIsLiveAndNotAHeaderClaim",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S09:requirement:S09-R029",
+        "S14:requirement:S14-R012"
+      ],
+      "check": "f04-storage-regressions",
+      "coverage": "Only this private finite artifact-record metadata projection/lease expectation. No full inherited row, public owner service, semantic seal or production generation acceptance."
+    },
+    {
+      "assertion": "F04_PRODUCER_005_currentClosureCorruptionCannotIssueCoreMetadata",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S09:requirement:S09-R012",
+        "S09:requirement:S09-R013"
+      ],
+      "check": "f04-storage-regressions",
+      "coverage": "Only this private finite artifact-record metadata projection/lease expectation. No full inherited row, public owner service, semantic seal or production generation acceptance."
+    },
+    {
+      "assertion": "F04_PRODUCER_006_residentKeysUseActualNativeOptionsAndFailedFullDebit",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S09:requirement:S09-R029",
+        "S14:requirement:S14-R012"
+      ],
+      "check": "f04-storage-regressions",
+      "coverage": "Only this private finite artifact-record metadata projection/lease expectation. No full inherited row, public owner service, semantic seal or production generation acceptance."
+    },
+    {
+      "assertion": "F04_PRODUCER_007_extractedSendableRecordOwnsWholeCohortAfterClose",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S09:requirement:S09-R029",
+        "S14:requirement:S14-R012"
+      ],
+      "check": "f04-storage-regressions",
+      "coverage": "Only this private finite artifact-record metadata projection/lease expectation. No full inherited row, public owner service, semantic seal or production generation acceptance."
+    },
+    {
+      "assertion": "F04_PRODUCER_008_finalRevocationDropsAllPartialCarriers",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S09:requirement:S09-R029",
+        "S14:requirement:S14-R012"
+      ],
+      "check": "f04-storage-regressions",
+      "coverage": "Only this private finite artifact-record metadata projection/lease expectation. No full inherited row, public owner service, semantic seal or production generation acceptance."
+    },
+    {
+      "assertion": "F04_PRODUCER_009_siblingsShareHandleAdmissionAndRetainedAncestry",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S09:requirement:S09-R029",
+        "S14:requirement:S14-R012"
+      ],
+      "check": "f04-storage-regressions",
+      "coverage": "Only this private finite artifact-record metadata projection/lease expectation. No full inherited row, public owner service, semantic seal or production generation acceptance."
+    },
+    {
+      "assertion": "F04_PRODUCER_010_foreignExpectedGenerationCannotIssueIdentityCarrier",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S09:requirement:S09-R012",
+        "S09:requirement:S09-R013"
+      ],
+      "check": "f04-storage-regressions",
+      "coverage": "Only this private finite artifact-record metadata projection/lease expectation. No full inherited row, public owner service, semantic seal or production generation acceptance."
+    },
+    {
+      "assertion": "F04_PRODUCER_011_noneDocumentsAndOriginKeepTheirSeparateDispositions",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S09:requirement:S09-R012",
+        "S09:requirement:S09-R013"
+      ],
+      "check": "f04-storage-regressions",
+      "coverage": "Only this private finite artifact-record metadata projection/lease expectation. No full inherited row, public owner service, semantic seal or production generation acceptance."
+    },
+    {
+      "assertion": "F04_PRODUCER_012_smallStoredPairFitsStockReadPolicy",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S09:requirement:S09-R029",
+        "S14:requirement:S14-R012"
+      ],
+      "check": "f04-storage-regressions",
+      "coverage": "Only this private finite artifact-record metadata projection/lease expectation. No full inherited row, public owner service, semantic seal or production generation acceptance."
+    },
+    {
+      "assertion": "F04_PRODUCER_013_reentryAtActualResidentKeyCannotIssuePartialRecords",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S09:requirement:S09-R029",
+        "S14:requirement:S14-R012"
+      ],
+      "check": "f04-storage-regressions",
+      "coverage": "Only this private finite artifact-record metadata projection/lease expectation. No full inherited row, public owner service, semantic seal or production generation acceptance."
+    },
+    {
+      "assertion": "F04_PRODUCER_014_deliveredCapFailureDropsCompletedButUnpublishedCohort",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S09:requirement:S09-R029",
+        "S14:requirement:S14-R012"
+      ],
+      "check": "f04-storage-regressions",
+      "coverage": "Only this private finite artifact-record metadata projection/lease expectation. No full inherited row, public owner service, semantic seal or production generation acceptance."
+    },
+    {
+      "assertion": "F04_CORE_015_sharedRegionKeepsEveryCarrierUntilLastAlias",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S09:requirement:S09-R029",
+        "S14:requirement:S14-R012"
+      ],
+      "check": "f04-core-runtime",
+      "coverage": "Only this private finite artifact-record metadata projection/lease expectation. No full inherited row, public owner service, semantic seal or production generation acceptance."
+    },
+    {
+      "assertion": "F04_CORE_016_sharedRegionRejectsForeignAndSiblingReceivers",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S09:requirement:S09-R029",
+        "S14:requirement:S14-R012"
+      ],
+      "check": "f04-core-runtime",
+      "coverage": "Only this private finite artifact-record metadata projection/lease expectation. No full inherited row, public owner service, semantic seal or production generation acceptance."
+    },
+    {
+      "assertion": "F04_CORE_017_sharedRegionRechecksTerminalHealth",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S09:requirement:S09-R029",
+        "S14:requirement:S14-R012"
+      ],
+      "check": "f04-core-runtime",
+      "coverage": "Only this private finite artifact-record metadata projection/lease expectation. No full inherited row, public owner service, semantic seal or production generation acceptance."
+    },
+    {
+      "assertion": "F04_CORE_018_invalidSharedDependencyDoesNotReleaseEarlierCarrier",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S09:requirement:S09-R029",
+        "S14:requirement:S14-R012"
+      ],
+      "check": "f04-core-runtime",
+      "coverage": "Only this private finite artifact-record metadata projection/lease expectation. No full inherited row, public owner service, semantic seal or production generation acceptance."
+    }
+  ],
+  "acceptedObligationDelta": [],
+  "qualification": "Only the listed local producer/ownership expectations executed; inherited rows remain incomplete. Exact identities/results in final return."
+}

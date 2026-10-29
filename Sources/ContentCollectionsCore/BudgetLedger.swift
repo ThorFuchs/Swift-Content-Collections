@@ -390,6 +390,15 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
             for n in ancestors() { n.live[lease.metric, default: 0] -= lease.amount }
         }
     }
+    fileprivate func checkTransferred(_ lease: ContentBudgetLease) throws {
+        try domain.health.withLock { health in
+            try check(&health)
+            guard lease.ledger.domain === domain, lease.ledger.node === node,
+                  lease.metric == .retainedBytes, lease.transferred, !lease.released else {
+                throw health.observe(.accountingFailure, phase: phase)
+            }
+        }
+    }
     fileprivate func consume(_ allowance: ContentBudgetAllowance) {
         domain.health.withLock { _ in
             guard allowance.state == .pending || allowance.state == .running else { return }
@@ -566,6 +575,12 @@ public final class ContentBudgetLease: Sendable {
 package final class _ContentRetainedLease: Sendable {
     private let lease: ContentBudgetLease
     fileprivate init(_ lease: ContentBudgetLease) { self.lease = lease }
+    package func check(budget: any ContentBudgetContext) throws {
+        guard let receiving = budget as? _ContentBudgetLedger else {
+            throw ContentFailure(code: .accountingFailure, phase: .reading)
+        }
+        try receiving.checkTransferred(lease)
+    }
     deinit { lease.ledger.releaseTransferred(lease) }
 }
 public final class ContentBudgetAllowance: Sendable {

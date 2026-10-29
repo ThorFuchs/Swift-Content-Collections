@@ -333,5 +333,15 @@
     "member": "_SCCIdentityIndexEngine",
     "reason": "has no member named",
     "module": "ContentCollectionsStorage"
+  },
+  "_SCCArtifactResidentAdmission": {
+    "member": "_SCCArtifactResidentAdmission",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
+  },
+  "_SCCResidentArtifactRecords": {
+    "member": "_SCCResidentArtifactRecords",
+    "reason": "has no member named",
+    "module": "ContentCollectionsStorage"
   }
 }

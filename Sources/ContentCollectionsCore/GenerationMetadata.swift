@@ -45,6 +45,17 @@ public struct ContentArtifactRecord: Sendable {
         // region before loading it and keeps the full conservative reservation.
         // This is not artifact revision/payload/semantic validation authority.
         let region = try _ContentResidentRegion(lease: retention, lifetime: lifetime, budget: budget)
+        try self.init(verifiedRevision: verifiedRevision, blobID: blobID, kind: kind, format: format,
+                      byteLength: byteLength, context: context, dependencies: dependencies,
+                      admittedRegion: region, budget: budget)
+    }
+    /// A production issuer can share its pre-admitted cohort region. That
+    /// issuer owns the complete bound and verified descriptor; this gate only
+    /// verifies region provenance and immutable carrier invariants.
+    package init(verifiedRevision: ContentRevisionID, blobID: ContentBlobID, kind: ContentArtifactKind,
+                 format: JSONKey, byteLength: UInt64, context: JSON, dependencies: [Dependency],
+                 admittedRegion region: _ContentResidentRegion, budget: any ContentBudgetContext) throws {
+        try region.check(budget: budget)
         var prior: Dependency?
         for dependency in dependencies {
             try budget.checkCancellation(); try budget.charge(.workUnits, amount: 1)

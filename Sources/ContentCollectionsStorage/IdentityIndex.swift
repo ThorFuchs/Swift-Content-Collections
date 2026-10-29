@@ -3,14 +3,14 @@ import JSON
 
 /// Declared physical projection, never Compiler's public identity policy or a
 /// semantic/origin-evidence receipt. Constructing this request grants no authority.
-package enum _SCCIdentityPolicy {case none,optional([ContentPathSegment]),required([ContentPathSegment]),origin}
+package enum _SCCIdentityPolicy: Sendable {case none,optional([ContentPathSegment]),required([ContentPathSegment]),origin}
 package struct _SCCIdentityRequest {
     package let generation:ContentGenerationID
     package let collection:ContentCollectionID
     package let rootMode:ContentRootMode
     package let policy:_SCCIdentityPolicy
 }
-package struct _SCCIdentityContext {
+package struct _SCCIdentityContext: Sendable {
     package let anonymous:UInt64
     package let tree:_SCCArtifactTree
     package let collection:String
@@ -246,53 +246,55 @@ package final class _SCCIdentityIndexEngine {
         return true
     }
     package func produce(_ request:_SCCIdentityRequest,pair:_SCCRootArtifactPair,source:any _SCCKFetch,stage:any _SCCKStage,split:UInt64=1)throws->_SCCIdentityOutcome {
-        try step {
-            let c=try admit(request)
-            if case .none=c.request.policy {return .noIndex}
-            guard c.request.rootMode == .records else {throw owner.fail(.wrongRootMode)}
-            guard split>0 else {throw owner.fail(.invalidProfileConfiguration)}
-            let window=_SCCIdentityFetch(source,engine:self)
-            let verified=try pairEngine.validate(root:pair.root.wire.bytes,rootRevision:pair.root.revision,directory:pair.directory.wire.bytes,directoryRevision:pair.directory.revision,source:window)
-            try event(.pair);try census(c,pair:verified,source:window)
-            let output=_SCCTStageWindow(_SCCIdentityStage(stage,engine:self),owner:owner)
-            let writer=try _SCCTBuilder(owner:owner,total:UInt64(c.entries.count),stage:output),rowCodec=try _SCCIdentityCodec(owner:owner)
-            for (i,n) in c.order.enumerated() {
-                if UInt64(i)%split==0 {try writer.checkpoint()}
-                let e=c.entries[n],payload=try rowCodec.stage(e.ordinal,into:output)
-                #if DEBUG
-                try _rowProbe?(e.key,e.ordinal,payload)
-                #endif
-                try check();try writer.append(key:e.key,payload:payload)
-            }
-            let layout=try writer.finish(),d=layout.descriptor,a=layout.payload.anchor
-            let table=try verifyTable(a,expected:.init(height:UInt64(d.height),root:d.root,rows:d.rows),census:c,source:window)
-            let context=_SCCIdentityContext(anonymous:c.anonymous,tree:.init(length:a.total,root:a.root),collection:c.request.collection.exact.string,generation:c.request.generation,identified:UInt64(c.entries.count),policy:c.request.policy,records:c.records,rootArtifact:verified.root.revision,table:.init(height:UInt64(d.height),root:d.root,rows:d.rows))
-            let artifact=try codec().encode(.init(blob:a.blob,length:a.total,context:.identity(context),dependencies:[.init(ordinal:0,revision:verified.root.revision,role:"root")]))
-            try event(.artifact)
-            return .index(.init(pair:verified,artifact:artifact,table:table,payload:a,census:c,produced:layout))
+        try step {try produceAdmitted(request,pair:pair,source:source,stage:stage,split:split)}
+    }
+    private func produceAdmitted(_ request:_SCCIdentityRequest,pair:_SCCRootArtifactPair,source:any _SCCKFetch,stage:any _SCCKStage,split:UInt64=1)throws->_SCCIdentityOutcome {
+        let c=try admit(request)
+        if case .none=c.request.policy {return .noIndex}
+        guard c.request.rootMode == .records else {throw owner.fail(.wrongRootMode)}
+        guard split>0 else {throw owner.fail(.invalidProfileConfiguration)}
+        let window=_SCCIdentityFetch(source,engine:self)
+        let verified=try pairEngine.validate(root:pair.root.wire.bytes,rootRevision:pair.root.revision,directory:pair.directory.wire.bytes,directoryRevision:pair.directory.revision,source:window)
+        try event(.pair);try census(c,pair:verified,source:window)
+        let output=_SCCTStageWindow(_SCCIdentityStage(stage,engine:self),owner:owner)
+        let writer=try _SCCTBuilder(owner:owner,total:UInt64(c.entries.count),stage:output),rowCodec=try _SCCIdentityCodec(owner:owner)
+        for (i,n) in c.order.enumerated() {
+            if UInt64(i)%split==0 {try writer.checkpoint()}
+            let e=c.entries[n],payload=try rowCodec.stage(e.ordinal,into:output)
+            #if DEBUG
+            try _rowProbe?(e.key,e.ordinal,payload)
+            #endif
+            try check();try writer.append(key:e.key,payload:payload)
         }
+        let layout=try writer.finish(),d=layout.descriptor,a=layout.payload.anchor
+        let table=try verifyTable(a,expected:.init(height:UInt64(d.height),root:d.root,rows:d.rows),census:c,source:window)
+        let context=_SCCIdentityContext(anonymous:c.anonymous,tree:.init(length:a.total,root:a.root),collection:c.request.collection.exact.string,generation:c.request.generation,identified:UInt64(c.entries.count),policy:c.request.policy,records:c.records,rootArtifact:verified.root.revision,table:.init(height:UInt64(d.height),root:d.root,rows:d.rows))
+        let artifact=try codec().encode(.init(blob:a.blob,length:a.total,context:.identity(context),dependencies:[.init(ordinal:0,revision:verified.root.revision,role:"root")]))
+        try event(.artifact)
+        return .index(.init(pair:verified,artifact:artifact,table:table,payload:a,census:c,produced:layout))
     }
     package func validate(_ request:_SCCIdentityRequest,index:[UInt8],revision:ContentRevisionID,root:[UInt8],rootRevision:ContentRevisionID,directory:[UInt8],directoryRevision:ContentRevisionID,source:any _SCCKFetch)throws->_SCCIdentityIndex {
-        try step {
-            let c=try admit(request)
-            if case .none=c.request.policy {throw owner.fail(.unsupportedRequiredProfile)}
-            guard c.request.rootMode == .records else {throw owner.fail(.wrongRootMode)}
-            let recordCodec=try codec(),record=try recordCodec.decode(index,claimed:revision)
-            guard case .identity(let i)=record.descriptor.context else {throw owner.fail(.unsupportedRequiredProfile)}
-            guard i.generation==c.request.generation else {throw owner.fail(.generationMismatch)}
-            guard try recordCodec.compare(i.collection,c.request.collection.exact.string)==0,try samePolicy(i.policy,c.request.policy) else {throw owner.fail(.physicalIndexMismatch)}
-            let window=_SCCIdentityFetch(source,engine:self)
-            let pair=try pairEngine.validate(root:root,rootRevision:rootRevision,directory:directory,directoryRevision:directoryRevision,source:window)
-            try event(.pair)
-            guard i.rootArtifact==pair.root.revision,record.descriptor.dependencies.count==1 else {throw owner.fail(.physicalIndexMismatch)}
-            let dep=record.descriptor.dependencies[0]
-            guard dep.ordinal==0,dep.revision==pair.root.revision,try recordCodec.compare(dep.role,"root")==0,i.tree.length==record.descriptor.length else {throw owner.fail(.physicalIndexMismatch)}
-            try census(c,pair:pair,source:window)
-            guard i.records==c.records,i.identified==UInt64(c.entries.count),i.anonymous==c.anonymous,i.table.rows==i.identified else {throw owner.fail(.physicalIndexMismatch)}
-            let payload=_SCCKAnchor(blob:record.descriptor.blob,total:record.descriptor.length,root:i.tree.root,height:_SCCKShape(total:record.descriptor.length).height)
-            let table=try verifyTable(payload,expected:i.table,census:c,source:window)
-            try event(.artifact);return .init(pair:pair,artifact:record,table:table,payload:payload,census:c)
-        }
+        try step {try validateAdmitted(request,index:index,revision:revision,root:root,rootRevision:rootRevision,directory:directory,directoryRevision:directoryRevision,source:source)}
+    }
+    private func validateAdmitted(_ request:_SCCIdentityRequest,index:[UInt8],revision:ContentRevisionID,root:[UInt8],rootRevision:ContentRevisionID,directory:[UInt8],directoryRevision:ContentRevisionID,source:any _SCCKFetch)throws->_SCCIdentityIndex {
+        let c=try admit(request)
+        if case .none=c.request.policy {throw owner.fail(.unsupportedRequiredProfile)}
+        guard c.request.rootMode == .records else {throw owner.fail(.wrongRootMode)}
+        let recordCodec=try codec(),record=try recordCodec.decode(index,claimed:revision)
+        guard case .identity(let i)=record.descriptor.context else {throw owner.fail(.unsupportedRequiredProfile)}
+        guard i.generation==c.request.generation else {throw owner.fail(.generationMismatch)}
+        guard try recordCodec.compare(i.collection,c.request.collection.exact.string)==0,try samePolicy(i.policy,c.request.policy) else {throw owner.fail(.physicalIndexMismatch)}
+        let window=_SCCIdentityFetch(source,engine:self)
+        let pair=try pairEngine.validate(root:root,rootRevision:rootRevision,directory:directory,directoryRevision:directoryRevision,source:window)
+        try event(.pair)
+        guard i.rootArtifact==pair.root.revision,record.descriptor.dependencies.count==1 else {throw owner.fail(.physicalIndexMismatch)}
+        let dep=record.descriptor.dependencies[0]
+        guard dep.ordinal==0,dep.revision==pair.root.revision,try recordCodec.compare(dep.role,"root")==0,i.tree.length==record.descriptor.length else {throw owner.fail(.physicalIndexMismatch)}
+        try census(c,pair:pair,source:window)
+        guard i.records==c.records,i.identified==UInt64(c.entries.count),i.anonymous==c.anonymous,i.table.rows==i.identified else {throw owner.fail(.physicalIndexMismatch)}
+        let payload=_SCCKAnchor(blob:record.descriptor.blob,total:record.descriptor.length,root:i.tree.root,height:_SCCKShape(total:record.descriptor.length).height)
+        let table=try verifyTable(payload,expected:i.table,census:c,source:window)
+        try event(.artifact);return .init(pair:pair,artifact:record,table:table,payload:payload,census:c)
     }
     package func lookup(_ index:_SCCIdentityIndex,id:String,source:any _SCCKFetch)throws->_SCCIdentityLookup {
         try step {
@@ -305,4 +307,28 @@ package final class _SCCIdentityIndexEngine {
             return .init(ordinal,binding:index,lease:lease)
         }
     }
+    package func prepareResident(_ request:_SCCIdentityRequest,pair:_SCCRootArtifactPair,source:any _SCCKFetch,stage:any _SCCKStage,split:UInt64=1)throws->_SCCResidentArtifactRecords? {
+        try step {
+            if case .none=request.policy {
+                _=try produceAdmitted(request,pair:pair,source:source,stage:stage,split:split)
+                return nil
+            }
+            if case .origin=request.policy {throw owner.fail(.unsupportedRequiredProfile)}
+            guard request.rootMode == .records else {throw owner.fail(.wrongRootMode)}
+            let admission=try pairEngine.residentAdmission(records:3);defer{admission.close()}
+            guard case .index(let index)=try produceAdmitted(request,pair:pair,source:source,stage:stage,split:split) else {throw owner.fail(.accountingFailure)}
+            return try admission.issue(pair:index.pair,index:index,codec:codec())
+        }
+    }
+    package func prepareResident(_ request:_SCCIdentityRequest,index:[UInt8],revision:ContentRevisionID,root:[UInt8],rootRevision:ContentRevisionID,directory:[UInt8],directoryRevision:ContentRevisionID,source:any _SCCKFetch)throws->_SCCResidentArtifactRecords {
+        try step {
+            if case .none=request.policy {throw owner.fail(.unsupportedRequiredProfile)}
+            if case .origin=request.policy {throw owner.fail(.unsupportedRequiredProfile)}
+            guard request.rootMode == .records else {throw owner.fail(.wrongRootMode)}
+            let admission=try pairEngine.residentAdmission(records:3);defer{admission.close()}
+            let verified=try validateAdmitted(request,index:index,revision:revision,root:root,rootRevision:rootRevision,directory:directory,directoryRevision:directoryRevision,source:source)
+            return try admission.issue(pair:verified.pair,index:verified,codec:codec())
+        }
+    }
+
 }

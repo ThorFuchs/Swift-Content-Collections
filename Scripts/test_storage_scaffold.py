@@ -34,5 +34,5 @@ class StorageScaffoldChecks(unittest.TestCase):
   for p in files:
    self.assertNotRegex(p.read_text(),r'(?m)^\s*public\s+(?:struct|class|enum|func|protocol)\b')
    self.assertNotIn('import ContentCollectionsCompiler',p.read_text())
-  self.assertEqual(len(list((ROOT/'Examples/PublicStorageCodecConsumer/Negative').glob('*.swift'))),67)
+  self.assertEqual(len(list((ROOT/'Examples/PublicStorageCodecConsumer/Negative').glob('*.swift'))),69)
 if __name__=='__main__':unittest.main(verbosity=2)

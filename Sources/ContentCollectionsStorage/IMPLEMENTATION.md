@@ -61,8 +61,12 @@ value-directory-status-v1.json / value-directory-owner-accounting-v1.json under
 Documentation/Implementation. No public semantic handles, store/pin/seal/native
 service or full-repository/release readiness follows.
 
-## Current CC08 private scope
+## CC08 private physical scope
 
 The current navigation registers are [CC08 notes](../../Documentation/Implementation/CC08-NOTES.md), [identity status](../../Documentation/Implementation/identity-index-status-v1.json), [ownership accounting](../../Documentation/Implementation/identity-index-owner-accounting-v1.json) and [progress](../../Documentation/Implementation/progress-v1.json). The completed CC07 physical root/directory pair remains the prerequisite; its historical scope is in [CC07 notes](../../Documentation/Implementation/CC07-NOTES.md).
 
 CC08 adds one private complete finite resident identity-index producer/stored validator and bounded lookup. None emits no index; optional admits absence only. Stored validation binds an independently supplied generation/collection/rootMode/concrete policy and revalidates complete current pair/table/source correspondence. Private row observation grants no layout/completion authority. All thirty public services, public Compiler policy/origin/semantic qualification, manifests/seals/stores/pins and native services remain pending.
+
+## Current RC1 private artifact metadata issuer
+
+[The resident-record profile](../../Documentation/Contracts/artifact-resident-records-v1.json) adds actual cohort/handle admission before reads, complete current pair/index validation, public bounded JSON key construction and shared immutable Core carrier lifetimes. See [current status](../../Documentation/Implementation/artifact-resident-records-status-v1.json) and [notes](../../Documentation/Implementation/RC1-ARTIFACT-RESIDENT-NOTES.md) for exact Mac debug evidence. All thirty public Storage services and other semantic/generation/manifest/seal/store/read/pin/native/host/platform/release gates remain open.

@@ -18,7 +18,7 @@ package struct _SCCVLimits: Sendable {
     package var quantum: UInt64 = 1024
     package init() {}
 }
-package enum _SCCVJSONCall: String { case admission, numberParse, numberRender, objectBuild, ordinalInteger }
+package enum _SCCVJSONCall: String { case admission, numberParse, numberRender, objectBuild, ordinalInteger, residentKey }
 /// Selected before any call. No retry escalation or change to the old schedule.
 package enum _SCCVCallPolicy:String { case standard = "sccv-owner-logical-v1", residentRoot = "sccv-json-resident-root-v1" }
 package enum _SCCVEvent: Equatable {
@@ -29,12 +29,12 @@ package enum _SCCVEvent: Equatable {
 /// Trusted owning callers MUST retain the bundle for the lifetime of every
 /// extracted copyable JSON/byte alias. Swift's copyable carriers cannot enforce
 /// that protocol. No public value/handle or accepted artifact is returned here.
-package final class _SCCVBytes {
+package final class _SCCVBytes: Sendable {
     package let bytes: [UInt8]
     fileprivate let region: ContentBudgetLease
     init(_ bytes: [UInt8], region: ContentBudgetLease) { self.bytes = bytes; self.region = region }
 }
-package final class _SCCVDecoded {
+package final class _SCCVDecoded: Sendable {
     package let value: JSON
     private let region: ContentBudgetLease
     init(_ value: JSON, region: ContentBudgetLease) { self.value = value; self.region = region }
@@ -142,7 +142,8 @@ package final class _SCCVCodec {
         }
         return fail(.upstreamFailure)
     }
-    func json<T>(_ call: _SCCVJSONCall, _ body: (JSONLimits) throws -> T) throws -> T {
+    func json<T>(_ call: _SCCVJSONCall, keyBytes: UInt64? = nil, _ body: (JSONLimits) throws -> T) throws -> T {
+        guard keyBytes == nil || (call == .residentKey && keyBytes! <= 1024) else { throw fail(.invalidProfileConfiguration) }
         try budget.charge(.operations, amount: 1)
         let requested: UInt64 = callPolicy == .residentRoot && (call == .admission || call == .objectBuild) ? 1048576 : 65536
         let attempt = try budget.admitUnreportedCall(work: requested, numeric: 4096, live: min(16777216, regionBytes))
@@ -153,7 +154,7 @@ package final class _SCCVCodec {
             native[.retainedBytes] = attempt.live; native[.maxDepth] = min(limits.depth, budget.snapshot().caps[.valueDepth]!)
             native[.nodes] = limits.nodes; native[.arrayItems] = limits.items; native[.objectMembers] = limits.items
             native[.inputBytes] = limits.wireBytes; native[.outputBytes] = limits.wireBytes
-            native[.keyBytes] = min(limits.keyBytes, budget.snapshot().caps[.persistedJSONKeyBytes]!)
+            native[.keyBytes] = min(keyBytes ?? limits.keyBytes, budget.snapshot().caps[.persistedJSONKeyBytes]!)
             native[.stringBytes] = limits.stringBytes; native[.aggregateTextBytes] = limits.textBytes
             native[.numberTokenBytes] = limits.numberTokenBytes; native[.numberDigits] = limits.numberDigits
             native[.absoluteExponent] = limits.absoluteExponent; native[.cancellationQuantum] = quantum

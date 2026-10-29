@@ -13,7 +13,7 @@ package struct _SCCKLimits {
     package var depth: UInt64 = 6
     package init() {}
 }
-package struct _SCCKID: Equatable, Hashable {
+package struct _SCCKID: Equatable, Hashable, Sendable {
     package let bytes: [UInt8]
     package var description: String { "o1-" + bytes.map { String(formatByte: $0) }.joined() }
     init(_ bytes: [UInt8]) throws {

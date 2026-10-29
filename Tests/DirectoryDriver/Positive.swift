@@ -28,3 +28,5 @@ let identityObservation5 = _SCCIdentityOutcome.self
 let identityObservation6 = _SCCIdentityLookup.self
 let identityObservation7 = _SCCIdentityEvent.self
 let identityObservation8 = _SCCIdentityIndexEngine.self
+let residentAdmission = _SCCArtifactResidentAdmission.self
+let residentRecords = _SCCResidentArtifactRecords.self

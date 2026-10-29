@@ -107,10 +107,13 @@ private func value(_ json: JSON, path: ContentValuePath = .init(), ledger: _Cont
     }
     @Test func CORE_009_incompleteMetadataRejected() throws {
         let ledger = _ContentBudgetLedger(policy: .defaults(for: .read), phase: .reading)
-        #expect(throws: ContentFailure.self) {
-            try ContentValue.prepare(verifiedJSON: .null, address: .init(generationID: generation(), collectionID: .init(exact: "c"), path: .init()),
-                                     metadata: [:], retention: ledger.reserve(.retainedBytes, amount: 100), generationLifetime: .init(onRelease: {}), budget: ledger)
-        }
+        do {
+            _=try ContentValue.prepare(verifiedJSON: .null, address: .init(generationID: generation(), collectionID: .init(exact: "c"), path: .init()),
+                metadata: [:], retention: ledger.reserve(.retainedBytes, amount: 4096), generationLifetime: .init(onRelease: {}), budget: ledger)
+            Issue.record("missing metadata accepted")
+        } catch let failure as ContentFailure { #expect(failure.code == .artifactIntegrityFailure) }
+        #expect(ledger.snapshot().live[.retainedBytes] == 0)
+        #expect(ledger.snapshot().spent[.workUnits,default:0] > 0)
     }
     @Test func CORE_010_unknownRepresentationThrows() throws {
         let root = try value(.null)

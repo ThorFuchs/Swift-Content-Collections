@@ -3,15 +3,15 @@
   "contract": "Documentation/Contracts/resident-handoff-v1.json",
   "implementationState": "implementedIndependentCoreSlice",
   "qualificationAuthority": "Exact final source/lock/fixture/tuple/build/reached assertion records, not this expected-check index",
-  "evidenceBase": "Evidence/runs/rc1-m0-f04-2026-10-29",
+  "evidenceBase": "Evidence/runs/rc1-m0-f04-producers-qualified-2026-10-29",
   "expectedChecks": {
-    "privateCore": 84,
-    "privateStorage": 92,
+    "privateCore": 88,
+    "privateStorage": 106,
     "publicPortable": 14,
     "optimizedCore": 11,
     "ordinaryCoreRefusals": 67,
-    "ordinaryStorageRefusals": 67,
-    "privilegedStorageConstructorRefusals": 10,
+    "ordinaryStorageRefusals": 69,
+    "privilegedStorageConstructorRefusals": 12,
     "privilegedCoreConstructorRefusals": 1,
     "evidenceAdmission": 6
   },
@@ -43,5 +43,11 @@
   "fullM0Complete": false,
   "wholeT01T02Complete": false,
   "fullRepositoryReady": false,
-  "releaseReady": false
+  "releaseReady": false,
+  "historicalIndependentCoreEvidenceBase": "Evidence/runs/rc1-m0-f04-2026-10-29",
+  "executingArtifactProducer": {
+    "status": "artifact-resident-records-status-v1.json",
+    "contract": "Documentation/Contracts/artifact-resident-records-v1.json",
+    "qualification": "Closed private finite physical pair/index metadata with actual cohort admission and retained decoded owners. Debug Mac arm64; separate exact-source public/constructor results in final return. Other producers and full M0 remain open."
+  }
 }

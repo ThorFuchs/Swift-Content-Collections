@@ -65,6 +65,12 @@
     "profile": "scc-resident-handoff-v1",
     "scope": "Exclusive concrete-ledger lease handoff, public artifact-record/publication-map retention, manifest/seal/receipt and extracted resident metadata lifetime, exact-pin sequential public harness and current claim indexes",
     "evidence": "core-resident-ownership-status-v1.json and exact final return records",
-    "productionOwnerAcceptance": "Still pending real Schema/Storage/Compiler producer gates; a private carrier fixture cannot mint an accepted generation"
+    "productionOwnerAcceptance": "Closed physical artifact metadata lane integrated privately. Other Schema/Compiler/Storage producer families and accepted semantic generation/read/pin/seal services remain open.",
+    "artifactMetadataProducer": {
+      "state": "implementedPrivateFiniteIssuer",
+      "profile": "scc-artifact-resident-records-v1",
+      "status": "artifact-resident-records-status-v1.json",
+      "scope": "Complete current private pair/index to pre-admitted shared resident Core artifact metadata; exact Mac debug execution and separate public/constructor evidence only"
+    }
   }
 }

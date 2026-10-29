@@ -1267,7 +1267,8 @@
         "T15"
       ],
       "productionAcceptedValueReadbackQualified": false,
-      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control",
+      "artifactMetadataProducerIntegration": "Private complete pair/index gateways pre-admit full cohort + handles, retain actual decoded observations and recheck shared-region provenance; Mac arm64 debug only. Other accepted generation/readback services remain deferred; no public issuer or completion constructor."
     },
     {
       "type": "ContentGenerationManifest",

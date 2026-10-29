@@ -7249,7 +7249,22 @@
         "CC08_405_freshlyRehashedRowsProfilesPackingAndNonissuingObservations",
         "CC08_405_currentPairAndIndexPhysicalClosureOnBothRoutes",
         "CC08_406_selectedProofAvoidsUnrelatedLeafButFullAuditReachesIt"
-      ]
+      ],
+      "artifactResidentSubscope": {
+        "profile": "scc-artifact-resident-records-v1",
+        "state": "executedScopedMacArm64Debug",
+        "checks": [
+          "f04-storage-regressions"
+        ],
+        "assertions": [
+          "F04_PRODUCER_001_allPairVectorsIssueExactResidentDescriptors",
+          "F04_PRODUCER_002_allIdentityVectorsUseExpectedTupleAndRealIssuer",
+          "F04_PRODUCER_005_currentClosureCorruptionCannotIssueCoreMetadata",
+          "F04_PRODUCER_010_foreignExpectedGenerationCannotIssueIdentityCarrier",
+          "F04_PRODUCER_011_noneDocumentsAndOriginKeepTheirSeparateDispositions"
+        ],
+        "scope": "Private complete current physical pair/index metadata admission and retained carrier ownership only; inherited row and public/semantic owner services remain incomplete. Exact final evidence in artifact-resident-records-status-v1.json return."
+      }
     },
     {
       "key": "S09:requirement:S09-R013",
@@ -7325,7 +7340,22 @@
         "CC08_405_currentPairAndIndexPhysicalClosureOnBothRoutes",
         "CC08_406_selectedProofAvoidsUnrelatedLeafButFullAuditReachesIt"
       ],
-      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion"
+      "scope": "Private closed target/directory artifact-record SCCV codecs, streamed artifact revisions and complete physical pair only; Mac arm64 debug; no public semantic artifact/service/manifest/seal/backend completion",
+      "artifactResidentSubscope": {
+        "profile": "scc-artifact-resident-records-v1",
+        "state": "executedScopedMacArm64Debug",
+        "checks": [
+          "f04-storage-regressions"
+        ],
+        "assertions": [
+          "F04_PRODUCER_001_allPairVectorsIssueExactResidentDescriptors",
+          "F04_PRODUCER_002_allIdentityVectorsUseExpectedTupleAndRealIssuer",
+          "F04_PRODUCER_005_currentClosureCorruptionCannotIssueCoreMetadata",
+          "F04_PRODUCER_010_foreignExpectedGenerationCannotIssueIdentityCarrier",
+          "F04_PRODUCER_011_noneDocumentsAndOriginKeepTheirSeparateDispositions"
+        ],
+        "scope": "Private complete current physical pair/index metadata admission and retained carrier ownership only; inherited row and public/semantic owner services remain incomplete. Exact final evidence in artifact-resident-records-status-v1.json return."
+      }
     },
     {
       "key": "S09:requirement:S09-R014",
@@ -7565,7 +7595,31 @@
       ],
       "state": "notRun",
       "checks": [],
-      "blocker": null
+      "blocker": null,
+      "artifactResidentSubscope": {
+        "profile": "scc-artifact-resident-records-v1",
+        "state": "executedScopedMacArm64Debug",
+        "checks": [
+          "f04-core-runtime",
+          "f04-storage-regressions"
+        ],
+        "assertions": [
+          "F04_PRODUCER_003_admissionPrecedesFetchAndDeniesZeroHandles",
+          "F04_PRODUCER_004_exactCohortReservationIsLiveAndNotAHeaderClaim",
+          "F04_PRODUCER_006_residentKeysUseActualNativeOptionsAndFailedFullDebit",
+          "F04_PRODUCER_007_extractedSendableRecordOwnsWholeCohortAfterClose",
+          "F04_PRODUCER_008_finalRevocationDropsAllPartialCarriers",
+          "F04_PRODUCER_009_siblingsShareHandleAdmissionAndRetainedAncestry",
+          "F04_PRODUCER_012_smallStoredPairFitsStockReadPolicy",
+          "F04_PRODUCER_013_reentryAtActualResidentKeyCannotIssuePartialRecords",
+          "F04_PRODUCER_014_deliveredCapFailureDropsCompletedButUnpublishedCohort",
+          "F04_CORE_015_sharedRegionKeepsEveryCarrierUntilLastAlias",
+          "F04_CORE_016_sharedRegionRejectsForeignAndSiblingReceivers",
+          "F04_CORE_017_sharedRegionRechecksTerminalHealth",
+          "F04_CORE_018_invalidSharedDependencyDoesNotReleaseEarlierCarrier"
+        ],
+        "scope": "Private complete current physical pair/index metadata admission and retained carrier ownership only; inherited row and public/semantic owner services remain incomplete. Exact final evidence in artifact-resident-records-status-v1.json return."
+      }
     },
     {
       "key": "S09:requirement:S09-R030",
@@ -15163,7 +15217,31 @@
         "CC01_001_residentProductsStrictUTF8LengthAndSharedLifetime",
         "CC01_002_pagesKeepOriginalPositionsAndTokenBinding",
         "CC03_012_outputBundlesRetainLeaseAfterCloseAndAliases"
-      ]
+      ],
+      "artifactResidentSubscope": {
+        "profile": "scc-artifact-resident-records-v1",
+        "state": "executedScopedMacArm64Debug",
+        "checks": [
+          "f04-core-runtime",
+          "f04-storage-regressions"
+        ],
+        "assertions": [
+          "F04_PRODUCER_003_admissionPrecedesFetchAndDeniesZeroHandles",
+          "F04_PRODUCER_004_exactCohortReservationIsLiveAndNotAHeaderClaim",
+          "F04_PRODUCER_006_residentKeysUseActualNativeOptionsAndFailedFullDebit",
+          "F04_PRODUCER_007_extractedSendableRecordOwnsWholeCohortAfterClose",
+          "F04_PRODUCER_008_finalRevocationDropsAllPartialCarriers",
+          "F04_PRODUCER_009_siblingsShareHandleAdmissionAndRetainedAncestry",
+          "F04_PRODUCER_012_smallStoredPairFitsStockReadPolicy",
+          "F04_PRODUCER_013_reentryAtActualResidentKeyCannotIssuePartialRecords",
+          "F04_PRODUCER_014_deliveredCapFailureDropsCompletedButUnpublishedCohort",
+          "F04_CORE_015_sharedRegionKeepsEveryCarrierUntilLastAlias",
+          "F04_CORE_016_sharedRegionRejectsForeignAndSiblingReceivers",
+          "F04_CORE_017_sharedRegionRechecksTerminalHealth",
+          "F04_CORE_018_invalidSharedDependencyDoesNotReleaseEarlierCarrier"
+        ],
+        "scope": "Private complete current physical pair/index metadata admission and retained carrier ownership only; inherited row and public/semantic owner services remain incomplete. Exact final evidence in artifact-resident-records-status-v1.json return."
+      }
     },
     {
       "key": "S14:requirement:S14-R013",

@@ -20,6 +20,8 @@ package final class _ContentResidentRegion: Sendable {
         return try .init(lease: budget.reserve(.retainedBytes, amount: amount), lifetime: lifetime,
                          minimumBytes: amount, budget: budget)
     }
+    /// Share an already owned region only with its exact executing ledger.
+    package func check(budget: any ContentBudgetContext) throws { try lease.check(budget: budget) }
 }
 
 /// Complete resident qualified text. Receipt verification/conversion remains the

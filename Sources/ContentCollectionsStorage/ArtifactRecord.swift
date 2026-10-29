@@ -3,16 +3,16 @@ import JSON
 import _ContentDigestSupport
 
 /// Closed typed observations. Neither a descriptor nor a digest grants completion.
-package struct _SCCArtifactTree { package let length:UInt64; package let root:_SCCKID }
-package struct _SCCArtifactSource { package let blob:ContentBlobID; package let length:UInt64; package let tree:_SCCArtifactTree }
-package struct _SCCArtifactTable { package let height:UInt64; package let root:_SCCKID; package let rows:UInt64 }
-package enum _SCCArtifactContext {
+package struct _SCCArtifactTree: Sendable { package let length:UInt64; package let root:_SCCKID }
+package struct _SCCArtifactSource: Sendable { package let blob:ContentBlobID; package let length:UInt64; package let tree:_SCCArtifactTree }
+package struct _SCCArtifactTable: Sendable { package let height:UInt64; package let root:_SCCKID; package let rows:UInt64 }
+package enum _SCCArtifactContext: Sendable {
     case target(_SCCArtifactTree)
     case directory(tree:_SCCArtifactTree,nodes:UInt64,source:_SCCArtifactSource,table:_SCCArtifactTable)
     case identity(_SCCIdentityContext)
 }
-package struct _SCCArtifactDependency { package let ordinal:UInt64; package let revision:ContentRevisionID; package let role:String }
-package struct _SCCArtifactDescriptor {
+package struct _SCCArtifactDependency: Sendable { package let ordinal:UInt64; package let revision:ContentRevisionID; package let role:String }
+package struct _SCCArtifactDescriptor: Sendable {
     package let blob:ContentBlobID
     package let length:UInt64
     package let context:_SCCArtifactContext
@@ -26,14 +26,16 @@ package struct _SCCArtifactLimits {
 package enum _SCCArtifactEvent:Equatable {
     case entry,result,hashAdmission,hashAdmitted,hashBegin,hashBytes(UInt64),hashUpdated(Int),hashFinalize,hashResult
 }
-package final class _SCCArtifactRecordObservation {
+package final class _SCCArtifactRecordObservation: Sendable {
     package let descriptor:_SCCArtifactDescriptor
     package let wire:_SCCVBytes
     package let revision:ContentRevisionID
     // These owners travel with every observation alias, including after close.
-    private let decoded:_SCCVDecoded
+    fileprivate let decoded:_SCCVDecoded
     private let auxiliary:ContentBudgetLease
-    fileprivate init(_ descriptor:_SCCArtifactDescriptor,wire:_SCCVBytes,revision:ContentRevisionID,decoded:_SCCVDecoded,auxiliary:ContentBudgetLease){self.descriptor=descriptor;self.wire=wire;self.revision=revision;self.decoded=decoded;self.auxiliary=auxiliary}
+    private let receivingBudget:_ContentBudgetLedger
+    fileprivate init(_ descriptor:_SCCArtifactDescriptor,wire:_SCCVBytes,revision:ContentRevisionID,decoded:_SCCVDecoded,auxiliary:ContentBudgetLease,budget:_ContentBudgetLedger){self.descriptor=descriptor;self.wire=wire;self.revision=revision;self.decoded=decoded;self.auxiliary=auxiliary;receivingBudget=budget}
+    package func belongs(to budget:_ContentBudgetLedger)->Bool {receivingBudget === budget}
 }
 private final class _SCCArtifactRecordState {
     let owner:_SCCTOwner
@@ -261,6 +263,41 @@ package final class _SCCArtifactRecordCodec {
         try context!.endPart();let bytes=try context!.finalize();try check()
         return try ContentRevisionID(verifiedBytes:bytes)
     }
+    /// Closed authenticated metadata projection only. A resident admission is
+    /// created by the full pair/index issuer before loading or projecting data.
+    /// This helper grants no physical completion, seal or semantic authority.
+    package func residentRecord(_ record:_SCCArtifactRecordObservation,
+                                admission:_SCCArtifactResidentAdmission,
+                                region:_ContentResidentRegion)throws->ContentArtifactRecord {
+        try admission.check(owner.budget)
+        guard record.belongs(to:owner.budget) else {throw owner.fail(.accountingFailure)}
+        try owner.cap(UInt64(record.wire.bytes.count),limits.wireBytes)
+        try owner.cap(UInt64(record.descriptor.dependencies.count),limits.dependencies)
+        guard case .object(let object)=record.decoded.value,object.count==6 else {throw owner.fail(.artifactIntegrityFailure)}
+        func key(_ text:String)throws->JSONKey {
+            try value.json(.residentKey,keyBytes:limits.roleBytes){options in
+                let object=try JSONObject.build(limits:options){try $0.append(text,value:.null)}
+                return object[0].key
+            }
+        }
+        let kind:ContentArtifactKind,format:String
+        switch record.descriptor.context {
+        case .target:kind = .exactRoot;format="sccv-1"
+        case .directory:kind = .semanticMetadata;format="scct-1"
+        case .identity:kind = .identityIndex;format="scct-1"
+        }
+        let admittedFormat=try key(format)
+        var dependencies:[ContentArtifactRecord.Dependency]=[]
+        dependencies.reserveCapacity(record.descriptor.dependencies.count)
+        for d in record.descriptor.dependencies {
+            try owner.work(1);try admission.check(owner.budget)
+            dependencies.append(try .init(role:key(d.role),ordinal:d.ordinal,revision:d.revision))
+        }
+        try check();try admission.check(owner.budget)
+        return try .init(verifiedRevision:record.revision,blobID:record.descriptor.blob,kind:kind,
+            format:admittedFormat,byteLength:record.descriptor.length,context:object[2].value,
+            dependencies:dependencies,admittedRegion:region,budget:owner.budget)
+    }
     package func encode(_ descriptor:_SCCArtifactDescriptor)throws->_SCCArtifactRecordObservation {
         try step {
             // Count guards precede any projection/copy; the region owns typed IDs,
@@ -270,7 +307,7 @@ package final class _SCCArtifactRecordCodec {
             let projection=try owner.budget.reserve(.retainedBytes,amount:value.regionBytes);defer{projection.release()}
             let json=try project(descriptor),encoded=try value.encode(json),decoded=try value.decode(encoded.wire.bytes)
             let parsed=try parse(decoded.value),revision=try hash(encoded.wire)
-            return .init(parsed,wire:encoded.wire,revision:revision,decoded:decoded,auxiliary:aux)
+            return .init(parsed,wire:encoded.wire,revision:revision,decoded:decoded,auxiliary:aux,budget:owner.budget)
         }
     }
     package func decode(_ input:[UInt8],claimed:ContentRevisionID?=nil)throws->_SCCArtifactRecordObservation {
@@ -282,7 +319,7 @@ package final class _SCCArtifactRecordCodec {
             let decoded=try value.decode(bytes),descriptor=try parse(decoded.value)
             let wire=_SCCVBytes(bytes,region:aux),revision=try hash(wire)
             if let claimed,revision != claimed{throw owner.fail(.artifactIntegrityFailure)}
-            return .init(descriptor,wire:wire,revision:revision,decoded:decoded,auxiliary:aux)
+            return .init(descriptor,wire:wire,revision:revision,decoded:decoded,auxiliary:aux,budget:owner.budget)
         }
     }
 }

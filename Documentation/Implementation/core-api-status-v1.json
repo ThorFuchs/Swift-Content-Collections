@@ -2082,7 +2082,15 @@
       ],
       "currentOwnershipContract": "Documentation/Contracts/resident-handoff-v1.json",
       "currentQualificationIndex": "Documentation/Implementation/core-resident-ownership-status-v1.json",
-      "producerGate": "Production owner pre-admits full conservative region and verifies semantics; private carrier fixture is not accepted service authority"
+      "producerGate": "Production owner pre-admits full conservative region and verifies semantics; private carrier fixture is not accepted service authority",
+      "artifactMetadataProducerIntegration": {
+        "source": "Sources/ContentCollectionsStorage/ArtifactPair.swift; ArtifactRecord.swift; IdentityIndex.swift",
+        "profile": "scc-artifact-resident-records-v1",
+        "status": "implementedPrivateFiniteIssuer",
+        "assertionIndex": "artifact-resident-records-status-v1.json",
+        "publicDeclarationChanged": false,
+        "qualifiedProductionReadback": false
+      }
     },
     {
       "type": "ContentGenerationManifest",

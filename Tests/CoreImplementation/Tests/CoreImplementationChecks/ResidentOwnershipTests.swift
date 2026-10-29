@@ -196,4 +196,57 @@ private enum ResidentFixture {
         #expect(b.snapshot().live[.retainedBytes]==0)
     }
 
+    @Test func F04_CORE_015_sharedRegionKeepsEveryCarrierUntilLastAlias() throws {
+        let b=try ResidentFixture.ledger(),released=Mutex(0),r=try ResidentFixture.revision()
+        var first:ContentArtifactRecord?,second:ContentArtifactRecord?
+        do {
+            let region=try _ContentResidentRegion(lease:b.reserve(.retainedBytes,amount:4096),lifetime:.init{released.withLock{$0 += 1}},minimumBytes:4096,budget:b)
+            first=try .init(verifiedRevision:r,blobID:.init(verifiedBytes:Array(repeating:4,count:32)),kind:.exactRoot,format:"sccv-1",byteLength:0,context:.null,dependencies:[],admittedRegion:region,budget:b)
+            second=try .init(verifiedRevision:r,blobID:first!.blobID,kind:.identityIndex,format:"scct-1",byteLength:0,context:.null,dependencies:[],admittedRegion:region,budget:b)
+        }
+        b.close();#expect(first?.context == .null && second?.context == .null)
+        withExtendedLifetime(first){};first=nil
+        #expect(b.snapshot().live[.retainedBytes]==4096 && released.withLock{$0}==0)
+        withExtendedLifetime(second){};second=nil
+        #expect(b.snapshot().live[.retainedBytes]==0 && released.withLock{$0}==1)
+    }
+    @Test func F04_CORE_016_sharedRegionRejectsForeignAndSiblingReceivers() throws {
+        for sibling in [false,true] {
+            let parent=try ResidentFixture.ledger(),donor=sibling ? try parent.child([:]) : parent
+            let receiving=sibling ? try parent.child([:]) : try ResidentFixture.ledger()
+            var region:_ContentResidentRegion?=try .init(lease:donor.reserve(.retainedBytes,amount:4096),lifetime:.init(onRelease:{}),budget:donor)
+            #expect(throws:ContentFailure.self){try region!.check(budget:receiving)}
+            #expect(receiving.snapshot().primary?.code == .accountingFailure)
+            #expect(donor.snapshot().live[.retainedBytes]==(sibling ? 12288:4096))
+            if !sibling {#expect(donor.snapshot().primary==nil)}
+            withExtendedLifetime(region){};region=nil
+            #expect(donor.snapshot().live[.retainedBytes]==(sibling ? 8192:0))
+        }
+    }
+    @Test func F04_CORE_017_sharedRegionRechecksTerminalHealth() throws {
+        for closed in [false,true] {
+            let b=try ResidentFixture.ledger()
+            var region:_ContentResidentRegion?=try .init(lease:b.reserve(.retainedBytes,amount:4096),lifetime:.init(onRelease:{}),budget:b)
+            if closed {b.close()} else {b.observe(.cancelled)}
+            #expect(throws:ContentFailure.self){try region!.check(budget:b)}
+            #expect(b.snapshot().primary?.code == (closed ? .readScopeClosed:.cancelled))
+            #expect(b.snapshot().live[.retainedBytes]==4096)
+            withExtendedLifetime(region){};region=nil;#expect(b.snapshot().live[.retainedBytes]==0)
+        }
+    }
+    @Test func F04_CORE_018_invalidSharedDependencyDoesNotReleaseEarlierCarrier() throws {
+        let b=try ResidentFixture.ledger(),r=try ResidentFixture.revision()
+        var valid:ContentArtifactRecord?
+        do {
+            let region=try _ContentResidentRegion(lease:b.reserve(.retainedBytes,amount:4096),lifetime:.init(onRelease:{}),budget:b)
+            valid=try .init(verifiedRevision:r,blobID:.init(verifiedBytes:Array(repeating:4,count:32)),kind:.exactRoot,format:"sccv-1",byteLength:0,context:.null,dependencies:[],admittedRegion:region,budget:b)
+            do {
+                _=try ContentArtifactRecord(verifiedRevision:r,blobID:valid!.blobID,kind:.exactRoot,format:"sccv-1",byteLength:0,context:.null,dependencies:[.init(role:"root",ordinal:0,revision:r),.init(role:"root",ordinal:0,revision:r)],admittedRegion:region,budget:b)
+                Issue.record("duplicate dependency issued")
+            } catch let failure as ContentFailure {#expect(failure.code == .artifactEncodingInvalid)}
+        }
+        #expect(valid?.kind == .exactRoot && b.snapshot().live[.retainedBytes]==4096)
+        withExtendedLifetime(valid){};valid=nil;#expect(b.snapshot().live[.retainedBytes]==0)
+    }
+
 }
