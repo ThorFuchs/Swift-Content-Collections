@@ -1,7 +1,7 @@
 {
   "profile": "scc-schema-authored-root-status-v1",
   "base": "4df69ee2a7f5f9cf92d12dff1fde4c83a2d0a0f7",
-  "state": "private11AndCore100ExecutedPublicPending",
+  "state": "qualifiedPartialAuthoredAtomicRootMacArm64Debug",
   "contract": "Documentation/Contracts/schema-authored-root-v1.json",
   "scope": "Five existing partial Schema owners, real authored atomic-root public JSONSchema compile/evaluate/root inspection and private Core pure report port",
   "assignments": [
@@ -127,14 +127,29 @@
   "runtime": {
     "schemaTests": 11,
     "coreRegressions": 100,
-    "sourceBeforeAfterEquivalenceReview": "pending"
+    "sourceBeforeAfterEquivalenceReview": "Final relevant Swift/package inputs match; exact original execution revisions and changed documentation remain separate in final-source-binding.json"
   },
   "public": {
-    "state": "assignedNotExecuted",
+    "state": "executedScopedMacArm64Debug",
     "runtimeMarkers": 5,
     "ordinarySchemaRefusals": 4,
     "ordinaryCoreRefusals": 72,
-    "privateSchemaConstructorRefusals": 2
+    "privateSchemaConstructorRefusals": 2,
+    "actualSourceRevision": "46249604e8c1a961dcec0712a1e2da7de9e3f503",
+    "actualOwningPackageName": "scc_schema_authored_qualified",
+    "markersReached": [
+      "EXT_SCHEMA_001",
+      "EXT_SCHEMA_002",
+      "EXT_SCHEMA_003",
+      "EXT_SCHEMA_004",
+      "EXT_SCHEMA_005"
+    ],
+    "constructorAssertions": [
+      "SCH_AUTHORITY_Compiled",
+      "SCH_AUTHORITY_Evaluation"
+    ],
+    "ordinaryRefusalsDistinctFromConstructors": true,
+    "pinStatesMatch": true
   },
   "gates": [
     "Full Content schema/registry/semantic/policy identities and canonical codecs",
@@ -142,7 +157,8 @@
     "Inference/declaration/freeze/evolution and S13 lowering",
     "Real generation/store/read/pins/seals/SCCC/complete exposure/publication and placement/lifetime owners",
     "Actual upstream S04 interface and separately distributed rich adapter/Vapor parity and coordinated migration; no implicit pin change",
-    "Native/all-platform/optimized/sanitizer/scale/full RC1 and release qualification"
+    "Native/all-platform/optimized/sanitizer/scale/full RC1 and release qualification",
+    "Schema in-flight native cancellation/deadline, resource-overlap/concurrent-call and broader malformed-input/profile fault qualification beyond the11 assigned tests remains; no full P01 qualification"
   ],
   "graph": {
     "products": 16,

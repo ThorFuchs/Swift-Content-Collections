@@ -41,3 +41,12 @@ from the existing ContentSchemaTests target. Only test-target dependencies grow;
 16 products/27 ordinary implementation targets/17 root tests/239 owners and all
 nine selected pins stay fixed. Compiler/native/full root guards remain visible.
 Exact final source, compiler options, reached IDs and binaries govern acceptance.
+
+Qualified scope:11 private Schema and100 Core regression methods; independent
+public Schema5 runtime markers/4 ordinary refusals, public Core8 markers/72
+ordinary refusals, and2 separate actual same-package Schema constructor refusals.
+Initial static and public-driver failures are preserved and corrected. The latter
+reached runtime but never satisfied its negative controls. Current exact receipts,
+source equivalence and original binaries/logs live under Evidence/runs/schema-
+authored-producer-2026-10-29. Full P01/Schema/in-flight native fault and RC1 gates
+remain explicitly open; these assertions do not qualify every inherited scenario.

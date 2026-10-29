@@ -878,7 +878,7 @@
         "schema-authored-root-status-v1.json",
         "SCHEMA-AUTHORED-ROOT-NOTES.md"
       ],
-      "signatureState": "actual declarations; final independent public/access qualification pending; full S05 owner incomplete",
+      "signatureState": "actual partial authored-root signatures compiled by independent public consumer;5runtime/4ordinary refusals/2same-package constructors; full S05 signature and owner remain incomplete",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -898,7 +898,7 @@
         "schema-authored-root-status-v1.json",
         "SCHEMA-AUTHORED-ROOT-NOTES.md"
       ],
-      "signatureState": "actual declarations; final independent public/access qualification pending; full S05 owner incomplete",
+      "signatureState": "actual partial authored-root signatures compiled by independent public consumer;5runtime/4ordinary refusals/2same-package constructors; full S05 signature and owner remain incomplete",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -2004,7 +2004,7 @@
         "schema-authored-root-status-v1.json",
         "SCHEMA-AUTHORED-ROOT-NOTES.md"
       ],
-      "signatureState": "actual declarations; final independent public/access qualification pending; full S05 owner incomplete",
+      "signatureState": "actual partial authored-root signatures compiled by independent public consumer;5runtime/4ordinary refusals/2same-package constructors; full S05 signature and owner remain incomplete",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -2024,7 +2024,7 @@
         "schema-authored-root-status-v1.json",
         "SCHEMA-AUTHORED-ROOT-NOTES.md"
       ],
-      "signatureState": "actual declarations; final independent public/access qualification pending; full S05 owner incomplete",
+      "signatureState": "actual partial authored-root signatures compiled by independent public consumer;5runtime/4ordinary refusals/2same-package constructors; full S05 signature and owner remain incomplete",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -2044,7 +2044,7 @@
         "schema-authored-root-status-v1.json",
         "SCHEMA-AUTHORED-ROOT-NOTES.md"
       ],
-      "signatureState": "actual declarations; final independent public/access qualification pending; full S05 owner incomplete",
+      "signatureState": "actual partial authored-root signatures compiled by independent public consumer;5runtime/4ordinary refusals/2same-package constructors; full S05 signature and owner remain incomplete",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
