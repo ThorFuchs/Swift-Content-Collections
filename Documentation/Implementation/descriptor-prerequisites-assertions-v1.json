@@ -1,0 +1,115 @@
+{
+  "profile": "scc-descriptor-prerequisite-assertions-v1",
+  "rows": [
+    {
+      "assertion": "DESC_001_noneAndAdmittedEmptyAreDistinct",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S12:requirement:S12-R008"
+      ],
+      "check": "descriptor-private-core",
+      "coverage": "Native prerequisite only; full inherited owner/service/other lanes remain unqualified"
+    },
+    {
+      "assertion": "DESC_002_knownFalseEmptyAndDeclaredOrderSurvive",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S12:requirement:S12-R008"
+      ],
+      "check": "descriptor-private-core",
+      "coverage": "Native prerequisite only; full inherited owner/service/other lanes remain unqualified"
+    },
+    {
+      "assertion": "DESC_003_unknownAndInapplicableAreOmittedWithReasons",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S12:requirement:S12-R008"
+      ],
+      "check": "descriptor-private-core",
+      "coverage": "Native prerequisite only; full inherited owner/service/other lanes remain unqualified"
+    },
+    {
+      "assertion": "DESC_004_inclusiveTextFieldReportAndOccurrenceCaps",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S12:requirement:S12-R010"
+      ],
+      "check": "descriptor-private-core",
+      "coverage": "Native prerequisite only; full inherited owner/service/other lanes remain unqualified"
+    },
+    {
+      "assertion": "DESC_005_repeatedAliasesPayCumulativeOccurrenceCost",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S12:requirement:S12-R010"
+      ],
+      "check": "descriptor-private-core",
+      "coverage": "Native prerequisite only; full inherited owner/service/other lanes remain unqualified"
+    },
+    {
+      "assertion": "DESC_006_siblingsChargeRealAncestorReportAdmission",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S12:requirement:S12-R010"
+      ],
+      "check": "descriptor-private-core",
+      "coverage": "Native prerequisite only; full inherited owner/service/other lanes remain unqualified"
+    },
+    {
+      "assertion": "DESC_007_extractedViewAndReportKeepLeaseAfterClose",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S12:requirement:S12-R003"
+      ],
+      "check": "descriptor-private-core",
+      "coverage": "Native prerequisite only; full inherited owner/service/other lanes remain unqualified"
+    },
+    {
+      "assertion": "DESC_008_exactRetainedBoundaryAndOneShort",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S12:requirement:S12-R010"
+      ],
+      "check": "descriptor-private-core",
+      "coverage": "Native prerequisite only; full inherited owner/service/other lanes remain unqualified"
+    },
+    {
+      "assertion": "DESC_009_cancelDuringOwnedBytesDropsPartialResult",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S12:requirement:S12-R011"
+      ],
+      "check": "descriptor-private-core",
+      "coverage": "Native prerequisite only; full inherited owner/service/other lanes remain unqualified"
+    },
+    {
+      "assertion": "DESC_010_reentryAndFirstCauseAreTerminal",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S12:requirement:S12-R011"
+      ],
+      "check": "descriptor-private-core",
+      "coverage": "Native prerequisite only; full inherited owner/service/other lanes remain unqualified"
+    },
+    {
+      "assertion": "DESC_011_correspondenceRequiresRealOwnerAndSharedProjection",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S12:requirement:S12-R008",
+        "S12:requirement:S12-R039"
+      ],
+      "check": "descriptor-private-core",
+      "coverage": "Native prerequisite only; full inherited owner/service/other lanes remain unqualified"
+    },
+    {
+      "assertion": "DESC_012_reportCannotUnderstateProducedFactsOrDuplicateOwners",
+      "state": "executedScopedMacArm64Debug",
+      "obligations": [
+        "S12:requirement:S12-R010",
+        "S12:requirement:S12-R039"
+      ],
+      "check": "descriptor-private-core",
+      "coverage": "Native prerequisite only; full inherited owner/service/other lanes remain unqualified"
+    }
+  ]
+}

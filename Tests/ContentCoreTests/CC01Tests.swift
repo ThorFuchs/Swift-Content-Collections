@@ -141,16 +141,20 @@ private enum CC01 {
         #expect(try limits.tightened([.bindings: 1000]).caps[.bindings] == 64)
         #expect(throws: ContentFailure.self) { try ContentExposureLimits(caps: [:]) }
         #expect(throws: ContentFailure.self) { try PreparedContentBinding.Descriptor(address: value.address, fields: [.title: .text("private")], visibility: .none) }
-        let descriptor = try PreparedContentBinding.Descriptor(address: value.address, fields: [.title: .text("")], visibility: .publicDescriptor(fields: [.title], policyRevision: revision))
+        let projection = try _ContentDescriptorProjection(limits:limits,budget:ledger)
+        var facts = _ContentDescriptorFacts(); facts.title = .known("")
+        let projected = try projection.prepare(owner:value.address,facts:facts,visibility:.publicDescriptor(fields:[.title],policyRevision:revision))
+        let descriptor = try #require(projected.value)
         let binding = try PreparedContentBinding(name: "item", generationID: CC01.gen(), selection: .value(value), descriptors: [descriptor], representations: [], resources: [], pageInfo: nil, limits: limits, budget: ledger)
         let missingAddress = ContentValueAddress(generationID: try CC01.gen(), collectionID: CC01.collection,path: .init(segments: [.property("absent")]))
-        let absent = try PreparedContentBinding.Descriptor(address: missingAddress, fields: [:], visibility: .none)
+        let absent = try PreparedContentBinding.Descriptor(address: missingAddress, fields: [:], visibility: .publicDescriptor(fields:[],policyRevision:revision))
         #expect(throws: ContentFailure.self) { try PreparedContentBinding(name: "item",generationID: CC01.gen(),selection: .value(value),descriptors: [absent],representations: [],resources: [],pageInfo: nil,limits: limits,budget: ledger) }
         var counters = Dictionary(uniqueKeysWithValues: ContentExposureLimits.Metric.allCases.map { ($0,UInt64(0)) })
-        counters[.bindings] = 2; counters[.reportEntries] = 3; counters[.representationSlots] = 1
+        counters[.bindings] = 2; counters[.reportEntries] = 11; counters[.representationSlots] = 1; counters[.descriptorFields] = 1
+        counters[.descriptorTextUTF8Bytes] = 5
         let slot = try ContentExposureReport.Binding.Representation(owner: value.address,name: .init(exact: "text"),availability: .notRequested)
         let report = try ContentExposureReport(storeID: CC01.store(), generationID: CC01.gen(), planRevision: revision, policyRevision: revision,
-            bindings: [.init(name: "omitted",outcome: .omittedMissing,selectedAddresses: [],pageInfo: nil),.init(name: "item",outcome: .present,selectedAddresses: [value.address],pageInfo: nil,representations: [slot])],
+            bindings: [.init(name: "omitted",outcome: .omittedMissing,selectedAddresses: [],pageInfo: nil),.init(name: "item",outcome: .present,selectedAddresses: [value.address],pageInfo: nil,representations: [slot],descriptors:[projected.report])],
             counters: counters,limitations: [.logicalAccountingOnly],limits: limits,budget: ledger)
         let exposure = try PreparedContentExposure(bindings: [binding],verifiedReport: report,limits: limits,
             retention: ledger.reserve(.retainedBytes,amount: 4096),lifetime: .init(onRelease: {}),budget: ledger)

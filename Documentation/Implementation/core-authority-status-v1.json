@@ -1451,7 +1451,17 @@
         "T20"
       ],
       "productionAcceptedValueReadbackQualified": false,
-      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control",
+      "descriptorPrerequisiteDelta": {
+        "scope": "Native descriptor presence/allowlist/omission reports with real ancestry/live ownership; no accepted exposure, Schema, Liquid or publication issuance",
+        "checks": [
+          "descriptor-private-core",
+          "descriptor-module-access"
+        ],
+        "publicFreshStaging": "blocked by existing2GiB threshold; built-module typechecks only",
+        "constructorAuthority": "Report initializer fileprivate; projector/facts package-only; no accepted exposure issuer",
+        "statusRegister": "descriptor-prerequisites-status-v1.json"
+      }
     },
     {
       "type": "PreparedContentExposure",
@@ -1472,7 +1482,17 @@
         "T20"
       ],
       "productionAcceptedValueReadbackQualified": false,
-      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control",
+      "descriptorPrerequisiteDelta": {
+        "scope": "Native descriptor presence/allowlist/omission reports with real ancestry/live ownership; no accepted exposure, Schema, Liquid or publication issuance",
+        "checks": [
+          "descriptor-private-core",
+          "descriptor-module-access"
+        ],
+        "publicFreshStaging": "blocked by existing2GiB threshold; built-module typechecks only",
+        "constructorAuthority": "Report initializer fileprivate; projector/facts package-only; no accepted exposure issuer",
+        "statusRegister": "descriptor-prerequisites-status-v1.json"
+      }
     },
     {
       "type": "PreparedContentBinding",
@@ -1493,7 +1513,17 @@
         "T20"
       ],
       "productionAcceptedValueReadbackQualified": false,
-      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control",
+      "descriptorPrerequisiteDelta": {
+        "scope": "Native descriptor presence/allowlist/omission reports with real ancestry/live ownership; no accepted exposure, Schema, Liquid or publication issuance",
+        "checks": [
+          "descriptor-private-core",
+          "descriptor-module-access"
+        ],
+        "publicFreshStaging": "blocked by existing2GiB threshold; built-module typechecks only",
+        "constructorAuthority": "Report initializer fileprivate; projector/facts package-only; no accepted exposure issuer",
+        "statusRegister": "descriptor-prerequisites-status-v1.json"
+      }
     },
     {
       "type": "ContentExposurePageInfo",
@@ -1535,7 +1565,17 @@
         "T20"
       ],
       "productionAcceptedValueReadbackQualified": false,
-      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control"
+      "negativeCheck": "cc01-external; 62 exact access/member rejections and shared public positive control",
+      "descriptorPrerequisiteDelta": {
+        "scope": "Native descriptor presence/allowlist/omission reports with real ancestry/live ownership; no accepted exposure, Schema, Liquid or publication issuance",
+        "checks": [
+          "descriptor-private-core",
+          "descriptor-module-access"
+        ],
+        "publicFreshStaging": "blocked by existing2GiB threshold; built-module typechecks only",
+        "constructorAuthority": "Report initializer fileprivate; projector/facts package-only; no accepted exposure issuer",
+        "statusRegister": "descriptor-prerequisites-status-v1.json"
+      }
     },
     {
       "type": "ContentPublicationMap",

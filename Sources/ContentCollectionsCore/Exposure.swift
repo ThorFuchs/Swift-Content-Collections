@@ -60,22 +60,29 @@ public struct PreparedContentBinding: Sendable {
         }
         public let address: ContentValueAddress
         public let fields: [ContentDescriptorVisibility.Field: Value]
+        package let policyRevision: ContentRevisionID
+        private var residentOwner: _ContentResidentRegion? = nil
+        package func owns(_ region: _ContentResidentRegion) -> Bool { residentOwner === region }
+        package func retaining(_ owner: _ContentResidentRegion) -> Self {
+            var result = self; result.residentOwner = owner; return result
+        }
         package init(address: ContentValueAddress, fields: [ContentDescriptorVisibility.Field: Value], visibility: ContentDescriptorVisibility) throws {
             switch visibility {
-            case .none: guard fields.isEmpty else { throw ContentFailure(code: .invalidExposurePlan, phase: .exposure) }
+            case .none: throw ContentFailure(code: .invalidExposurePlan, phase: .exposure)
             case .publicDescriptor(let permitted, _):
                 guard Set(fields.keys).isSubset(of: permitted) else { throw ContentFailure(code: .invalidExposurePlan, phase: .exposure) }
             }
+            guard case .publicDescriptor(_, let revision) = visibility else { preconditionFailure() }
             for (field, value) in fields {
                 let valid: Bool
                 switch (field, value) {
                 case (.title, .text), (.description, .text), (.format, .text), (.type, .types),
-                     (.required, .constraint), (.nullable, .constraint), (.deprecated, .constraint): valid = true
+                     (.required, .constraint(.known)), (.nullable, .constraint(.known)), (.deprecated, .constraint(.known)): valid = true
                 default: valid = false
                 }
                 guard valid else { throw ContentFailure(code: .invalidExposurePlan, phase: .exposure) }
             }
-            self.address = address; self.fields = fields
+            self.address = address; self.fields = fields; self.policyRevision = revision
         }
     }
     public let name: JSONKey
@@ -180,9 +187,10 @@ public struct ContentExposureReport: Sendable {
         public let selectedAddresses: [ContentValueAddress]
         public let pageInfo: ContentExposurePageInfo?
         public let representations: [Representation]
-        package init(name: JSONKey, outcome: Outcome, selectedAddresses: [ContentValueAddress], pageInfo: ContentExposurePageInfo?, representations: [Representation] = []) {
+        public let descriptors: [Descriptor]
+        package init(name: JSONKey, outcome: Outcome, selectedAddresses: [ContentValueAddress], pageInfo: ContentExposurePageInfo?, representations: [Representation] = [], descriptors: [Descriptor] = []) {
             self.name = name; self.outcome = outcome; self.selectedAddresses = selectedAddresses; self.pageInfo = pageInfo
-            self.representations = representations
+            self.representations = representations; self.descriptors = descriptors
         }
     }
     public enum Limitation: String, Sendable { case logicalAccountingOnly, selectedPage, descriptorsRestricted }
@@ -201,14 +209,30 @@ public struct ContentExposureReport: Sendable {
         }
         var names = Set<JSONKey>()
         guard ContentExposureLimits.Metric.allCases.allSatisfy({ counters[$0] != nil }) else { throw ContentFailure(code: .evidenceMismatch, phase: .exposure) }
-        var slotCount: UInt64 = 0
+        var slotCount: UInt64 = 0, descriptorFields: UInt64 = 0, descriptorReports: UInt64 = 0, descriptorText: UInt64 = 0
         for binding in bindings {
             try budget.checkCancellation(); try budget.charge(.workUnits, amount: 1)
             guard !binding.name.string.isEmpty, UInt64(binding.name.string.utf8.count) <= limits.caps[.bindingNameUTF8Bytes]!,
                   names.insert(binding.name).inserted, binding.selectedAddresses.allSatisfy({ $0.generationID == generationID }),
                   binding.pageInfo.map({ $0.generationID == generationID }) ?? true,
-                  binding.outcome != .omittedMissing || (binding.selectedAddresses.isEmpty && binding.pageInfo == nil && binding.representations.isEmpty) else {
+                  binding.outcome != .omittedMissing || (binding.selectedAddresses.isEmpty && binding.pageInfo == nil && binding.representations.isEmpty && binding.descriptors.isEmpty) else {
                 throw ContentFailure(code: .evidenceMismatch, phase: .exposure)
+            }
+            var descriptorOwners = Set<ContentValueAddress>()
+            for descriptor in binding.descriptors {
+                try budget.checkCancellation(); try budget.charge(.workUnits, amount: 1)
+                guard descriptor.owner.generationID == generationID else {
+                    throw ContentFailure(code: .evidenceMismatch, phase: .exposure)
+                }
+                let (nextReports, reportOverflow) = descriptorReports.addingReportingOverflow(descriptor.reportEntries)
+                let (nextFields, fieldOverflow) = descriptorFields.addingReportingOverflow(descriptor.exposedFields)
+                let (nextText, textOverflow) = descriptorText.addingReportingOverflow(descriptor.textUTF8Bytes)
+                guard !reportOverflow, !fieldOverflow, !textOverflow else { throw ContentFailure(code: .counterOverflow, phase: .exposure) }
+                guard nextReports <= limits.caps[.reportEntries]!, nextFields <= limits.caps[.descriptorFields]!, nextText <= limits.caps[.descriptorTextUTF8Bytes]! else {
+                    throw ContentFailure(code: .exposureLimitExceeded, phase: .exposure)
+                }
+                guard descriptorOwners.insert(descriptor.owner).inserted else { throw ContentFailure(code: .evidenceMismatch, phase: .exposure) }
+                descriptorReports = nextReports; descriptorFields = nextFields; descriptorText = nextText
             }
             var slots: [ContentValueAddress: Set<ContentRepresentationName>] = [:]
             for slot in binding.representations {
@@ -219,8 +243,12 @@ public struct ContentExposureReport: Sendable {
                 slotCount = next
             }
         }
+        let (bindingReports, reportOverflow) = UInt64(bindings.count).addingReportingOverflow(descriptorReports)
+        let (minimumReports, slotOverflow) = bindingReports.addingReportingOverflow(slotCount)
+        guard !reportOverflow, !slotOverflow else { throw ContentFailure(code: .counterOverflow, phase: .exposure) }
         guard counters[.bindings]! == UInt64(bindings.count), counters[.representationSlots]! >= slotCount,
-              counters[.reportEntries]! >= UInt64(bindings.count) else { throw ContentFailure(code: .evidenceMismatch, phase: .exposure) }
+              counters[.descriptorFields]! >= descriptorFields, counters[.descriptorTextUTF8Bytes]! >= descriptorText,
+              counters[.reportEntries]! >= minimumReports else { throw ContentFailure(code: .evidenceMismatch, phase: .exposure) }
         for (metric, count) in counters where count > limits.caps[metric]! { throw ContentFailure(code: .exposureLimitExceeded, phase: .exposure) }
         self.storeID = storeID; self.generationID = generationID; self.planRevision = planRevision; self.policyRevision = policyRevision
         self.bindings = bindings; self.counters = counters; self.limitations = limitations
@@ -251,6 +279,7 @@ public struct PreparedContentExposure: Sendable {
                   result.pageInfo?.continuation?.bytes == binding.pageInfo?.continuation?.bytes else {
                 throw ContentFailure(code: .evidenceMismatch, phase: .exposure)
             }
+            try _ContentDescriptorProjection.checkCorrespondence(binding.descriptors, reports: result.descriptors, selected: values, budget: budget)
             var qualifiedCount = 0
             var payloadMap: [ContentValueAddress: [ContentRepresentationName: PreparedContentRepresentation]] = [:]
             for payload in binding.representations {

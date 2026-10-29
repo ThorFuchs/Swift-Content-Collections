@@ -18,7 +18,7 @@ class CoreScaffoldChecks(unittest.TestCase):
   manifest=(ROOT/'Tests/CoreImplementation/Package.swift').read_text()
   self.assertIn('.package(name: "Swift-Content-Collections", path: "../..")',manifest)
   self.assertIn('.product(name: "ContentCollectionsCore", package: "Swift-Content-Collections")',manifest)
-  pairs=[('ContentCoreTests/SemanticTests.swift','SemanticTests.swift'),('ContentCoreTests/ResidentOwnershipTests.swift','ResidentOwnershipTests.swift'),
+  pairs=[('ContentCoreTests/SemanticTests.swift','SemanticTests.swift'),('ContentCoreTests/ResidentOwnershipTests.swift','ResidentOwnershipTests.swift'),('ContentCoreTests/DescriptorExposureTests.swift','DescriptorExposureTests.swift'),
          ('ContentCoreTests/CC01Tests.swift','CC01Tests.swift'),('ContentCoreTests/CC02CleanupTests.swift','CC02CleanupTests.swift'),('ContentBudgetContractTests/BudgetTests.swift','BudgetTests.swift'),('ContentBudgetContractTests/TopologyTests.swift','TopologyTests.swift'),('ContentBudgetContractTests/QuantumTests.swift','QuantumTests.swift')]
   for source,copy in pairs:
    self.assertEqual((ROOT/'Tests'/source).read_bytes(),(ROOT/'Tests/CoreImplementation/Tests/CoreImplementationChecks'/copy).read_bytes())

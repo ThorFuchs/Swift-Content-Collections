@@ -1,5 +1,11 @@
 # Specification authority and scope
 
+The [native descriptor prerequisite refinement](../Contracts/descriptor-native-prerequisites-v1.json)
+records none/admitted-empty distinction, omission statuses and retained private
+projection accounting. It changes no historical S12/S13 bytes or public ownership
+and grants no semantic/exposure/publication/Liquid issuance authority. See
+Implementation/descriptor-prerequisites-status-v1.json and exact return records.
+
 RC1-D07 records the [private resident handoff profile](../Contracts/resident-handoff-v1.json). It preserves public owners/persistent bytes and certifies no future producer footprint, semantic or native service. Current scope is in Implementation/core-resident-ownership-status-v1.json; exact final records govern qualification.
 
 The full specification corpus is preserved in Documentation/Specification, grouped by milestone. Each directory is an unchanged packet reading copy, including its evidence, checksum manifest and original verifier. Historical verification establishes that historical packet's scope only. Fixture copies in Fixtures are convenience copies bound by fixture-inventory-v1.json; edit expectations only through an explicit reviewed fixture change.

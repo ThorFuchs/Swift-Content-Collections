@@ -60,6 +60,7 @@ func exposure(_ value: PreparedContentExposure, binding: PreparedContentBinding,
     let _: ContentExposurePageInfo? = binding.pageInfo
     let _: [ContentExposureReport.Binding] = report.bindings
     let _: [[ContentExposureReport.Binding.Representation]] = report.bindings.map(\.representations)
+    let _: [[ContentExposureReport.Binding.Descriptor]] = report.bindings.map(\.descriptors)
     let _: [ContentExposureLimits.Metric: UInt64] = report.counters
     let _: ContentPublicationPolicy = publication.policy
     let _: [ContentPublicationResource] = publication.resources
@@ -69,4 +70,11 @@ func exposure(_ value: PreparedContentExposure, binding: PreparedContentBinding,
     let _: ContentRevisionID = resource.publicationPolicyRevision
     let _: ContentRevisionID = resource.deliveryProfileRevision
     let _: Bool = info.hasMore
+}
+func descriptorOmission(_ report: ContentExposureReport.Binding.Descriptor) {
+    let _: ContentValueAddress = report.owner
+    let _: ContentExposureReport.Binding.Descriptor.Availability = report.availability
+    let _: ContentRevisionID? = report.policyRevision
+    let _: [ContentDescriptorVisibility.Field: ContentExposureReport.Binding.Descriptor.Status] = report.fields
+    let _: UInt64 = report.textUTF8Bytes
 }

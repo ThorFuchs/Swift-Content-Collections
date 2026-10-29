@@ -2386,7 +2386,17 @@
       "checks": [
         "cc01-external",
         "cc01-private"
-      ]
+      ],
+      "descriptorPrerequisiteDelta": {
+        "scope": "Native descriptor presence/allowlist/omission reports with real ancestry/live ownership; no accepted exposure, Schema, Liquid or publication issuance",
+        "checks": [
+          "descriptor-private-core",
+          "descriptor-module-access"
+        ],
+        "publicFreshStaging": "blocked by existing2GiB threshold; built-module typechecks only",
+        "constructorAuthority": "Report initializer fileprivate; projector/facts package-only; no accepted exposure issuer",
+        "statusRegister": "descriptor-prerequisites-status-v1.json"
+      }
     },
     {
       "type": "PreparedContentExposure",
@@ -2421,7 +2431,17 @@
       ],
       "currentOwnershipContract": "Documentation/Contracts/resident-handoff-v1.json",
       "currentQualificationIndex": "Documentation/Implementation/core-resident-ownership-status-v1.json",
-      "producerGate": "Production owner pre-admits full conservative region and verifies semantics; private carrier fixture is not accepted service authority"
+      "producerGate": "Production owner pre-admits full conservative region and verifies semantics; private carrier fixture is not accepted service authority",
+      "descriptorPrerequisiteDelta": {
+        "scope": "Native descriptor presence/allowlist/omission reports with real ancestry/live ownership; no accepted exposure, Schema, Liquid or publication issuance",
+        "checks": [
+          "descriptor-private-core",
+          "descriptor-module-access"
+        ],
+        "publicFreshStaging": "blocked by existing2GiB threshold; built-module typechecks only",
+        "constructorAuthority": "Report initializer fileprivate; projector/facts package-only; no accepted exposure issuer",
+        "statusRegister": "descriptor-prerequisites-status-v1.json"
+      }
     },
     {
       "type": "PreparedContentBinding",
@@ -2453,7 +2473,17 @@
       "checks": [
         "cc01-external",
         "cc01-private"
-      ]
+      ],
+      "descriptorPrerequisiteDelta": {
+        "scope": "Native descriptor presence/allowlist/omission reports with real ancestry/live ownership; no accepted exposure, Schema, Liquid or publication issuance",
+        "checks": [
+          "descriptor-private-core",
+          "descriptor-module-access"
+        ],
+        "publicFreshStaging": "blocked by existing2GiB threshold; built-module typechecks only",
+        "constructorAuthority": "Report initializer fileprivate; projector/facts package-only; no accepted exposure issuer",
+        "statusRegister": "descriptor-prerequisites-status-v1.json"
+      }
     },
     {
       "type": "ContentExposurePageInfo",
@@ -2517,7 +2547,17 @@
       "checks": [
         "cc01-external",
         "cc01-private"
-      ]
+      ],
+      "descriptorPrerequisiteDelta": {
+        "scope": "Native descriptor presence/allowlist/omission reports with real ancestry/live ownership; no accepted exposure, Schema, Liquid or publication issuance",
+        "checks": [
+          "descriptor-private-core",
+          "descriptor-module-access"
+        ],
+        "publicFreshStaging": "blocked by existing2GiB threshold; built-module typechecks only",
+        "constructorAuthority": "Report initializer fileprivate; projector/facts package-only; no accepted exposure issuer",
+        "statusRegister": "descriptor-prerequisites-status-v1.json"
+      }
     },
     {
       "type": "ContentPublicationMap",

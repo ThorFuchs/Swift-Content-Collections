@@ -1,0 +1,69 @@
+{
+  "profile": "scc-descriptor-prerequisites-status-v1",
+  "sourceBase": "219508baee5c956026a214b4894cb0d0a106aa04",
+  "contract": "Documentation/Contracts/descriptor-native-prerequisites-v1.json",
+  "state": "privateFinitePrerequisitesImplemented",
+  "evidenceBase": "Evidence/runs/descriptor-prerequisites-2026-10-29",
+  "scope": "Native descriptor presence/allowlist/omission reports with real ancestry/live ownership; no accepted exposure, Schema, Liquid or publication issuance",
+  "runtime": {
+    "privateCoreTests": 100,
+    "newReachedAssertions": [
+      "DESC_001_noneAndAdmittedEmptyAreDistinct",
+      "DESC_002_knownFalseEmptyAndDeclaredOrderSurvive",
+      "DESC_003_unknownAndInapplicableAreOmittedWithReasons",
+      "DESC_004_inclusiveTextFieldReportAndOccurrenceCaps",
+      "DESC_005_repeatedAliasesPayCumulativeOccurrenceCost",
+      "DESC_006_siblingsChargeRealAncestorReportAdmission",
+      "DESC_007_extractedViewAndReportKeepLeaseAfterClose",
+      "DESC_008_exactRetainedBoundaryAndOneShort",
+      "DESC_009_cancelDuringOwnedBytesDropsPartialResult",
+      "DESC_010_reentryAndFirstCauseAreTerminal",
+      "DESC_011_correspondenceRequiresRealOwnerAndSharedProjection",
+      "DESC_012_reportCannotUnderstateProducedFactsOrDuplicateOwners"
+    ],
+    "check": "descriptor-private-core",
+    "tuple": "Full Xcode Swift6.4.2/language6, SDK27.2, arm64 macOS27.0 floor; no floor/global developer selection change"
+  },
+  "access": {
+    "ordinaryNewRefusals": 4,
+    "distinctSamePackageReportConstructorRefusals": 1,
+    "positiveControls": "Actual PreparedSurface before/after against built Core/JSON; typecheck only",
+    "check": "descriptor-module-access"
+  },
+  "graph": {
+    "products": 16,
+    "implementationTargets": 27,
+    "rootTestTargets": 17,
+    "publicOwners": 239,
+    "coreOwners": 95
+  },
+  "publicDelta": [
+    "ContentExposureReport.Binding.descriptors: [Descriptor]",
+    "Nested ContentExposureReport.Binding.Descriptor read-only owner/availability/policyRevision/fields/textUTF8Bytes, fileprivate initializer"
+  ],
+  "constructorDelta": "Package view constructor rejects none and non-known bools; correspondence requires matching owner, policy and shared live region",
+  "persistentBytesChanged": false,
+  "pinsChanged": false,
+  "immutablePacketsChanged": false,
+  "failedAttempts": [
+    "Nested SwiftPM sandbox refusal before compilation, separately preserved",
+    "ENOSPC before root build capture directory: build process not launched",
+    "ENOSPC during documentation/status write attempts; interrupted writes retried safely"
+  ],
+  "pendingQualification": [
+    "Clean staged external Core package with71 ordinary refusals (67 inherited+4 new); existing2GiB capacity guard denied admission",
+    "Fresh public Portable/standalone root-Core/optimized/sanitizer/platform/scale lanes; historical baselines are not reruns",
+    "Actual verbose compiler invocation/filemaps for this new build were not retained; raw SwiftPM command, source hashes, actual compiler/SDK and binary/module bytes are retained"
+  ],
+  "remaining": [
+    "Declared schema type vocabulary including integer; six-case ContentValueKind is not runtime inference",
+    "S13 descriptorFields empty-array wire meaning; no persistent codec/schema changes here",
+    "Schema/Compiler semantic descriptor producers and complete Storage exposure admission/issuer",
+    "Actual rich environment/adapter, opaque identity transport, recursive decoration behavior, exact templates/render/publication/upstream qualification",
+    "Full F04/M0/store/manifest/seal/native/CLI/RC1 gates"
+  ],
+  "fullF04Complete": false,
+  "fullM0Complete": false,
+  "fullRepositoryReady": false,
+  "releaseReady": false
+}

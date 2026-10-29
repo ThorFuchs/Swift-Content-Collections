@@ -400,5 +400,29 @@
     "member": "transferToResident",
     "reason": "inaccessible",
     "positiveControl": "OwnershipSurface.swift and positive-after-negatives"
+  },
+  "descriptor-report-init": {
+    "type": "Descriptor",
+    "member": "init",
+    "reason": "inaccessible",
+    "positiveControl": "descriptorOmission read signatures and positive-after-negatives"
+  },
+  "descriptor-report-immutable": {
+    "type": "Descriptor",
+    "member": "textUTF8Bytes",
+    "reason": "cannot assign",
+    "positiveControl": "descriptorOmission read signatures and positive-after-negatives"
+  },
+  "descriptor-projection-hidden": {
+    "type": "ContentCollectionsCore",
+    "member": "_ContentDescriptorProjection",
+    "reason": "has no member named",
+    "positiveControl": "descriptorOmission read signatures and positive-after-negatives"
+  },
+  "descriptor-facts-hidden": {
+    "type": "ContentCollectionsCore",
+    "member": "_ContentDescriptorFacts",
+    "reason": "has no member named",
+    "positiveControl": "descriptorOmission read signatures and positive-after-negatives"
   }
 }

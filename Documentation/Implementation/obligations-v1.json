@@ -11512,10 +11512,14 @@
         "T17",
         "T19"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null,
-      "assertions": []
+      "state": "inProgress",
+      "checks": [
+        "descriptor-private-core"
+      ],
+      "blocker": "Only finite native descriptor prerequisite assertions qualify; actual semantic/exposure/host owners and full inherited obligation remain unqualified.",
+      "assertions": [
+        "DESC_007_extractedViewAndReportKeepLeaseAfterClose"
+      ]
     },
     {
       "key": "S12:requirement:S12-R004",
@@ -11597,10 +11601,17 @@
         "T17",
         "T19"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null,
-      "assertions": []
+      "state": "inProgress",
+      "checks": [
+        "descriptor-private-core"
+      ],
+      "blocker": "Only finite native descriptor prerequisite assertions qualify; actual semantic/exposure/host owners and full inherited obligation remain unqualified.",
+      "assertions": [
+        "DESC_001_noneAndAdmittedEmptyAreDistinct",
+        "DESC_002_knownFalseEmptyAndDeclaredOrderSurvive",
+        "DESC_003_unknownAndInapplicableAreOmittedWithReasons",
+        "DESC_011_correspondenceRequiresRealOwnerAndSharedProjection"
+      ]
     },
     {
       "key": "S12:requirement:S12-R009",
@@ -11631,10 +11642,18 @@
         "T17",
         "T19"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null,
-      "assertions": []
+      "state": "inProgress",
+      "checks": [
+        "descriptor-private-core"
+      ],
+      "blocker": "Only finite native descriptor prerequisite assertions qualify; actual semantic/exposure/host owners and full inherited obligation remain unqualified.",
+      "assertions": [
+        "DESC_004_inclusiveTextFieldReportAndOccurrenceCaps",
+        "DESC_005_repeatedAliasesPayCumulativeOccurrenceCost",
+        "DESC_006_siblingsChargeRealAncestorReportAdmission",
+        "DESC_008_exactRetainedBoundaryAndOneShort",
+        "DESC_012_reportCannotUnderstateProducedFactsOrDuplicateOwners"
+      ]
     },
     {
       "key": "S12:requirement:S12-R011",
@@ -11648,10 +11667,15 @@
         "T17",
         "T19"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null,
-      "assertions": []
+      "state": "inProgress",
+      "checks": [
+        "descriptor-private-core"
+      ],
+      "blocker": "Only finite native descriptor prerequisite assertions qualify; actual semantic/exposure/host owners and full inherited obligation remain unqualified.",
+      "assertions": [
+        "DESC_009_cancelDuringOwnedBytesDropsPartialResult",
+        "DESC_010_reentryAndFirstCauseAreTerminal"
+      ]
     },
     {
       "key": "S12:requirement:S12-R012",
@@ -12124,10 +12148,15 @@
         "T17",
         "T19"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null,
-      "assertions": []
+      "state": "inProgress",
+      "checks": [
+        "descriptor-private-core"
+      ],
+      "blocker": "Only finite native descriptor prerequisite assertions qualify; actual semantic/exposure/host owners and full inherited obligation remain unqualified.",
+      "assertions": [
+        "DESC_011_correspondenceRequiresRealOwnerAndSharedProjection",
+        "DESC_012_reportCannotUnderstateProducedFactsOrDuplicateOwners"
+      ]
     },
     {
       "key": "S12:requirement:S12-R040",
