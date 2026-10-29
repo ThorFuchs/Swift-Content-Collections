@@ -19,7 +19,7 @@ class SchemaScaffoldChecks(unittest.TestCase):
  def test_SCH_AUD_002_actual_root_harness_source_parity(self):
   folder=ROOT/'Tests/SchemaImplementation'
   self.assertFalse((folder/'Sources').exists())
-  self.assertIn('.product(name: "ContentCollectionsSchema", package: "Swift-Content-Collections")',(folder/'Package.swift').read_text())
+  self.assertIn('.product(name:"ContentCollectionsSchema",package:"Swift-Content-Collections")',re.sub(r'\s+','',(folder/'Package.swift').read_text()))
   original=ROOT/'Tests/ContentSchemaTests/AuthoredRootTests.swift'
   self.assertEqual(original.read_bytes(),(folder/'Tests/ContentSchemaImplementationChecks/AuthoredRootTests.swift').read_bytes())
   self.assertEqual(len(re.findall(r'@Test func SCH_',original.read_text())),11)
