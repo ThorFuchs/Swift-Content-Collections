@@ -29,14 +29,14 @@ def main():
     result['requiredAssertions']=reached
     result['assertionsReached']=all(x in (a.output/'stdout.log').read_text() for x in reached)
     expected=json.loads((staged/'negative-expectations.json').read_text());negative=[]
-    for name,spec in expected.items():
+    for probeName,spec in expected.items():
      probe=staged/'Sources/PublicSchemaConsumer/Probe.swift'
-     probe.write_bytes((staged/'Negative'/(name+'.swift')).read_bytes())
-     out=a.output/('negative-'+name);out.mkdir();r=bounded_run(['swift','build','--force-resolved-versions'],staged,out)
+     probe.write_bytes((staged/'Negative'/(probeName+'.swift')).read_bytes())
+     out=a.output/('negative-'+probeName);out.mkdir();r=bounded_run(['swift','build','--force-resolved-versions'],staged,out)
      diagnostic=(out/'stdout.log').read_text()+(out/'stderr.log').read_text()
      errors=sorted(set(line for line in diagnostic.splitlines() if re.search(r'Probe.swift:\d+:\d+: error:',line)))
      valid=r['exitCode']!=0 and not r['captureFailure'] and len(errors)==1 and spec['reason'] in errors[0] and spec['member'] in errors[0]
-     r.update(assertion='EXT_SCHEMA_NEG_'+name,reached=valid,diagnostics=errors)
+     r.update(assertion='EXT_SCHEMA_NEG_'+probeName,reached=valid,diagnostics=errors)
      (out/'observation.json').write_text(json.dumps(r,indent=2)+'\n');negative.append(r);probe.unlink()
     out=a.output/'positive-after-negatives';out.mkdir();control=bounded_run(['swift','build','--force-resolved-versions'],staged,out)
     (out/'observation.json').write_text(json.dumps(control,indent=2)+'\n')
