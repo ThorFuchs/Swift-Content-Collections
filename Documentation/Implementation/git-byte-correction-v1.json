@@ -1,0 +1,245 @@
+{
+  "profile": "scc-git-byte-correction-v1",
+  "recordedOn": "2026-10-29",
+  "decision": "D02 / RCA-03 / F01",
+  "baselineRevision": "5407bbfd2845af8cd4d4123ab9b594c2d82ffedf",
+  "scope": "Git serialization correction; original physical/specification/fixture bytes and expectations unchanged",
+  "inventories": [
+    {
+      "path": "Documentation/Implementation/specification-inventory-v1.json",
+      "sha256": "158a2d56b1f5e9747a98648bb6f22b194d0b05871dc9ebbf6ba47381cf53fd67"
+    },
+    {
+      "path": "Fixtures/fixture-inventory-v1.json",
+      "sha256": "b839c19c6884068e385d8b25b51a163b931a7893b47a13e0acac149fd685f3be"
+    }
+  ],
+  "originalExpectedFiles": 1178,
+  "originalMatchedGitBlobs": 1158,
+  "correctedBlobCount": 20,
+  "rows": [
+    {
+      "path": "Documentation/Specification/S13/fixtures/byte-vectors/header-only-csv.expected",
+      "oldGitBlob": "1b0397f5378e9debb84e8fc424d6d84c0a50678a",
+      "oldBytes": 13,
+      "oldSHA256": "8e187e2360fcc61fb5c8b6a88b112d5d13edca1d74e65bf5070822743dff9149",
+      "correctedGitBlob": "7af91f042cf58ff72316cacab3653525772984af",
+      "originalBytes": 14,
+      "originalSHA256": "4a0dd68675905a3ca7a0650dc9bf55b4fbe5c48e88716f73bbe6a7bf8c2054dc",
+      "correction": "restoreRetainedOriginalCRLFBytes",
+      "onlyOldCRLFNormalization": true
+    },
+    {
+      "path": "Documentation/Specification/S13/fixtures/byte-vectors/quoted-csv.expected",
+      "oldGitBlob": "4c97ce224e28a4673aee14e3873c652dc335f268",
+      "oldBytes": 50,
+      "oldSHA256": "2600c5dd9ee32bd703b80cf2d649e320e14c8488bf6b851b8bbc58e6183c2675",
+      "correctedGitBlob": "96f23ff01aa52724ce7a0f47777be58ab25591de",
+      "originalBytes": 52,
+      "originalSHA256": "ae023320673968daee63d3537b9f2fab75eedb7e5d138dd96e5541bae1bdf098",
+      "correction": "restoreRetainedOriginalCRLFBytes",
+      "onlyOldCRLFNormalization": true
+    },
+    {
+      "path": "Documentation/Specification/S13/fixtures/byte-vectors/quoted-tsv.expected",
+      "oldGitBlob": "82abe46119c5027f4cc86b7553d36bb8da694d4c",
+      "oldBytes": 21,
+      "oldSHA256": "8d4a5f1f066b5459e0fb176e4383e8ae9830d8a8dc9ee82c7251cd874f196ccb",
+      "correctedGitBlob": "7c90823783bf1270b1c93ec39a020d7dfd8d0ee9",
+      "originalBytes": 23,
+      "originalSHA256": "3ee69792d985f751f971750557201df6d9a87cff83307f51532e96cc106da8b5",
+      "correction": "restoreRetainedOriginalCRLFBytes",
+      "onlyOldCRLFNormalization": true
+    },
+    {
+      "path": "Documentation/Specification/S15/fixtures/atlas/UC-01/late-invalid.csv",
+      "oldGitBlob": "1a69322fe2b0f8743e2b102df6c22be7daee2cf5",
+      "oldBytes": 52,
+      "oldSHA256": "14bf3cea82e5caf2c29609c7c009f004d46afdb995b876aff2cd3cf0ba5aadbd",
+      "correctedGitBlob": "b35f608d7e8f0320463b15e3ee35af8d6c46bb33",
+      "originalBytes": 54,
+      "originalSHA256": "d1fe3071be0ecde29ebeec9de0685b7e11031e8aa0249812ee204287adef16cc",
+      "correction": "restoreRetainedOriginalCRLFBytes",
+      "onlyOldCRLFNormalization": true
+    },
+    {
+      "path": "Documentation/Specification/S15/fixtures/atlas/UC-01/members.csv",
+      "oldGitBlob": "b5abd70ea7220bb46a8892e264714ef3d1492d2d",
+      "oldBytes": 57,
+      "oldSHA256": "03b198c8156decaeb0ef08a66ef49fd61e61b46d9dea302ed75f3e9c32a719da",
+      "correctedGitBlob": "d66603a455e6c327dd8dc34ea01314d5546c7a20",
+      "originalBytes": 60,
+      "originalSHA256": "2b3abf6021f81147fa72437b5f59dbf66ca44a2b5ee67e486b0048e25f025d6c",
+      "correction": "restoreRetainedOriginalCRLFBytes",
+      "onlyOldCRLFNormalization": true
+    },
+    {
+      "path": "Documentation/Specification/S15/fixtures/atlas/UC-02/duplicate.csv",
+      "oldGitBlob": "9fa40a617279ac734ba1176e2261981d2e1fa1ad",
+      "oldBytes": 55,
+      "oldSHA256": "375d6f7497e5c0994f31497373f6465684168d5c48fbf70426417850c3a33ca0",
+      "correctedGitBlob": "69a0c9d0339a761fb35e440b63f1c5122bcf684a",
+      "originalBytes": 58,
+      "originalSHA256": "d2e11406248da4fdfb61f95c20854ac505500f615f21f1f5ae83086b7fcda7a1",
+      "correction": "restoreRetainedOriginalCRLFBytes",
+      "onlyOldCRLFNormalization": true
+    },
+    {
+      "path": "Documentation/Specification/S15/fixtures/atlas/UC-02/products.csv",
+      "oldGitBlob": "aa41f76d29cb3e8325f004fead654264e61bd1df",
+      "oldBytes": 55,
+      "oldSHA256": "eb821b20aadd8827a666494c1d11449a4b3395c39ddff377f513bf7449d32026",
+      "correctedGitBlob": "e1f4beec00477d536eeb73bba182b4d7eaf551b8",
+      "originalBytes": 58,
+      "originalSHA256": "c9f76f9616230cc1dc4f192349c143c7b5a5ed4e16b1861dc3a71af60104087b",
+      "correction": "restoreRetainedOriginalCRLFBytes",
+      "onlyOldCRLFNormalization": true
+    },
+    {
+      "path": "Documentation/Specification/S15/fixtures/atlas/UC-09/articles.csv",
+      "oldGitBlob": "f9b30028dc00b555299f0f5aa43a84e8bd906e01",
+      "oldBytes": 30,
+      "oldSHA256": "c13b8b2ebe2db321085a83ee0e87082047b746fcbd6d53350626d443d18a3483",
+      "correctedGitBlob": "22f7fc6904f198e0bdaf7b9ed94f3a85a9744a30",
+      "originalBytes": 32,
+      "originalSHA256": "cf6fd7430fe5acd4c7df13a8d0dd6b998d7b6dab21334e7e3c218885611c4458",
+      "correction": "restoreRetainedOriginalCRLFBytes",
+      "onlyOldCRLFNormalization": true
+    },
+    {
+      "path": "Documentation/Specification/S15/fixtures/atlas/UC-12/empty.csv",
+      "oldGitBlob": "c582b445271c9b1682edf677004b9878b527eb35",
+      "oldBytes": 26,
+      "oldSHA256": "261205b601fff335de6434e30361aa3dcd1a5da579c03cbfbeb798ec915d718d",
+      "correctedGitBlob": "a446ad6a2be8c82ae5aaa0d33bdfa98cf61ff604",
+      "originalBytes": 27,
+      "originalSHA256": "1c9e5b92c4ce105e3b0af32cbc936f22af79e415252e167669f489b001641993",
+      "correction": "restoreRetainedOriginalCRLFBytes",
+      "onlyOldCRLFNormalization": true
+    },
+    {
+      "path": "Documentation/Specification/S15/fixtures/atlas/UC-12/later.csv",
+      "oldGitBlob": "2d6eb452ec8a74cdc64c2a69621eac4e5c154be3",
+      "oldBytes": 52,
+      "oldSHA256": "7e33368737c9b161458b03b584a6bfea6db27898f25e3e74aa21fb95bc6fb086",
+      "correctedGitBlob": "3c22fd8e7ef8cdabedba86fe02f2becb0a6fb911",
+      "originalBytes": 54,
+      "originalSHA256": "12839c17406c5caa28b9a22d807fcea665fd38e3eb8ef8c3632745fbcb3fcb42",
+      "correction": "restoreRetainedOriginalCRLFBytes",
+      "onlyOldCRLFNormalization": true
+    },
+    {
+      "path": "Fixtures/S13/byte-vectors/header-only-csv.expected",
+      "oldGitBlob": "1b0397f5378e9debb84e8fc424d6d84c0a50678a",
+      "oldBytes": 13,
+      "oldSHA256": "8e187e2360fcc61fb5c8b6a88b112d5d13edca1d74e65bf5070822743dff9149",
+      "correctedGitBlob": "7af91f042cf58ff72316cacab3653525772984af",
+      "originalBytes": 14,
+      "originalSHA256": "4a0dd68675905a3ca7a0650dc9bf55b4fbe5c48e88716f73bbe6a7bf8c2054dc",
+      "correction": "restoreRetainedOriginalCRLFBytes",
+      "onlyOldCRLFNormalization": true
+    },
+    {
+      "path": "Fixtures/S13/byte-vectors/quoted-csv.expected",
+      "oldGitBlob": "4c97ce224e28a4673aee14e3873c652dc335f268",
+      "oldBytes": 50,
+      "oldSHA256": "2600c5dd9ee32bd703b80cf2d649e320e14c8488bf6b851b8bbc58e6183c2675",
+      "correctedGitBlob": "96f23ff01aa52724ce7a0f47777be58ab25591de",
+      "originalBytes": 52,
+      "originalSHA256": "ae023320673968daee63d3537b9f2fab75eedb7e5d138dd96e5541bae1bdf098",
+      "correction": "restoreRetainedOriginalCRLFBytes",
+      "onlyOldCRLFNormalization": true
+    },
+    {
+      "path": "Fixtures/S13/byte-vectors/quoted-tsv.expected",
+      "oldGitBlob": "82abe46119c5027f4cc86b7553d36bb8da694d4c",
+      "oldBytes": 21,
+      "oldSHA256": "8d4a5f1f066b5459e0fb176e4383e8ae9830d8a8dc9ee82c7251cd874f196ccb",
+      "correctedGitBlob": "7c90823783bf1270b1c93ec39a020d7dfd8d0ee9",
+      "originalBytes": 23,
+      "originalSHA256": "3ee69792d985f751f971750557201df6d9a87cff83307f51532e96cc106da8b5",
+      "correction": "restoreRetainedOriginalCRLFBytes",
+      "onlyOldCRLFNormalization": true
+    },
+    {
+      "path": "Fixtures/S15/atlas/UC-01/late-invalid.csv",
+      "oldGitBlob": "1a69322fe2b0f8743e2b102df6c22be7daee2cf5",
+      "oldBytes": 52,
+      "oldSHA256": "14bf3cea82e5caf2c29609c7c009f004d46afdb995b876aff2cd3cf0ba5aadbd",
+      "correctedGitBlob": "b35f608d7e8f0320463b15e3ee35af8d6c46bb33",
+      "originalBytes": 54,
+      "originalSHA256": "d1fe3071be0ecde29ebeec9de0685b7e11031e8aa0249812ee204287adef16cc",
+      "correction": "restoreRetainedOriginalCRLFBytes",
+      "onlyOldCRLFNormalization": true
+    },
+    {
+      "path": "Fixtures/S15/atlas/UC-01/members.csv",
+      "oldGitBlob": "b5abd70ea7220bb46a8892e264714ef3d1492d2d",
+      "oldBytes": 57,
+      "oldSHA256": "03b198c8156decaeb0ef08a66ef49fd61e61b46d9dea302ed75f3e9c32a719da",
+      "correctedGitBlob": "d66603a455e6c327dd8dc34ea01314d5546c7a20",
+      "originalBytes": 60,
+      "originalSHA256": "2b3abf6021f81147fa72437b5f59dbf66ca44a2b5ee67e486b0048e25f025d6c",
+      "correction": "restoreRetainedOriginalCRLFBytes",
+      "onlyOldCRLFNormalization": true
+    },
+    {
+      "path": "Fixtures/S15/atlas/UC-02/duplicate.csv",
+      "oldGitBlob": "9fa40a617279ac734ba1176e2261981d2e1fa1ad",
+      "oldBytes": 55,
+      "oldSHA256": "375d6f7497e5c0994f31497373f6465684168d5c48fbf70426417850c3a33ca0",
+      "correctedGitBlob": "69a0c9d0339a761fb35e440b63f1c5122bcf684a",
+      "originalBytes": 58,
+      "originalSHA256": "d2e11406248da4fdfb61f95c20854ac505500f615f21f1f5ae83086b7fcda7a1",
+      "correction": "restoreRetainedOriginalCRLFBytes",
+      "onlyOldCRLFNormalization": true
+    },
+    {
+      "path": "Fixtures/S15/atlas/UC-02/products.csv",
+      "oldGitBlob": "aa41f76d29cb3e8325f004fead654264e61bd1df",
+      "oldBytes": 55,
+      "oldSHA256": "eb821b20aadd8827a666494c1d11449a4b3395c39ddff377f513bf7449d32026",
+      "correctedGitBlob": "e1f4beec00477d536eeb73bba182b4d7eaf551b8",
+      "originalBytes": 58,
+      "originalSHA256": "c9f76f9616230cc1dc4f192349c143c7b5a5ed4e16b1861dc3a71af60104087b",
+      "correction": "restoreRetainedOriginalCRLFBytes",
+      "onlyOldCRLFNormalization": true
+    },
+    {
+      "path": "Fixtures/S15/atlas/UC-09/articles.csv",
+      "oldGitBlob": "f9b30028dc00b555299f0f5aa43a84e8bd906e01",
+      "oldBytes": 30,
+      "oldSHA256": "c13b8b2ebe2db321085a83ee0e87082047b746fcbd6d53350626d443d18a3483",
+      "correctedGitBlob": "22f7fc6904f198e0bdaf7b9ed94f3a85a9744a30",
+      "originalBytes": 32,
+      "originalSHA256": "cf6fd7430fe5acd4c7df13a8d0dd6b998d7b6dab21334e7e3c218885611c4458",
+      "correction": "restoreRetainedOriginalCRLFBytes",
+      "onlyOldCRLFNormalization": true
+    },
+    {
+      "path": "Fixtures/S15/atlas/UC-12/empty.csv",
+      "oldGitBlob": "c582b445271c9b1682edf677004b9878b527eb35",
+      "oldBytes": 26,
+      "oldSHA256": "261205b601fff335de6434e30361aa3dcd1a5da579c03cbfbeb798ec915d718d",
+      "correctedGitBlob": "a446ad6a2be8c82ae5aaa0d33bdfa98cf61ff604",
+      "originalBytes": 27,
+      "originalSHA256": "1c9e5b92c4ce105e3b0af32cbc936f22af79e415252e167669f489b001641993",
+      "correction": "restoreRetainedOriginalCRLFBytes",
+      "onlyOldCRLFNormalization": true
+    },
+    {
+      "path": "Fixtures/S15/atlas/UC-12/later.csv",
+      "oldGitBlob": "2d6eb452ec8a74cdc64c2a69621eac4e5c154be3",
+      "oldBytes": 52,
+      "oldSHA256": "7e33368737c9b161458b03b584a6bfea6db27898f25e3e74aa21fb95bc6fb086",
+      "correctedGitBlob": "3c22fd8e7ef8cdabedba86fe02f2becb0a6fb911",
+      "originalBytes": 54,
+      "originalSHA256": "12839c17406c5caa28b9a22d807fcea665fd38e3eb8ef8c3632745fbcb3fcb42",
+      "correction": "restoreRetainedOriginalCRLFBytes",
+      "onlyOldCRLFNormalization": true
+    }
+  ],
+  "changedNormativeExpectations": [],
+  "changedPersistentFormats": [],
+  "SwiftRuntimeQualified": false
+}

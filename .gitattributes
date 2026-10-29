@@ -8,3 +8,9 @@
 *.gif -text
 *.webp -text
 *.avif -text
+
+# Immutable packet and fixture bytes are authoritative, including CRLF and
+# deliberately malformed inputs. These rules override extension normalization.
+/Documentation/Specification/** -text
+/Fixtures/** -text
+/Tests/**/Fixtures/** -text
