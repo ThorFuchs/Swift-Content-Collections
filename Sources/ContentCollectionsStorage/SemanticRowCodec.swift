@@ -55,6 +55,30 @@ package final class _SCCSchemaResourceObservation {
     private let decoded: _SCCVDecoded
     fileprivate init(row: _SCCSchemaResourceRow, decoded: _SCCVDecoded) { self.row = row; self.decoded = decoded }
 }
+package enum _SCCRootTextOrigin {
+    case fallback, absent, annotation(absoluteURI: String?)
+}
+/// This remains an unqualified row observation, including its typed provenance.
+package struct _SCCRootAnnotatedDescriptorRow {
+    package let descriptorID: UInt64
+    package let schemaRevision: ContentRevisionID
+    package let authorityRevision: ContentRevisionID
+    package let variantRevision: ContentRevisionID
+    package let title: String
+    package let description: String
+    package let titleOrigin: _SCCRootTextOrigin
+    package let descriptionOrigin: _SCCRootTextOrigin
+    package let allowsNull: ContentConstraintKnowledge<Bool>
+    private let decoded: _SCCVDecoded
+    private let region: _ContentResidentRegion
+    fileprivate init(id: UInt64, schema: ContentRevisionID, authority: ContentRevisionID, variant: ContentRevisionID,
+                     title: String, description: String, titleOrigin: _SCCRootTextOrigin, descriptionOrigin: _SCCRootTextOrigin,
+                     allowsNull: ContentConstraintKnowledge<Bool>, decoded: _SCCVDecoded, region: _ContentResidentRegion) {
+        descriptorID = id; schemaRevision = schema; authorityRevision = authority; variantRevision = variant
+        self.title = title; self.description = description; self.titleOrigin = titleOrigin
+        self.descriptionOrigin = descriptionOrigin; self.allowsNull = allowsNull; self.decoded = decoded; self.region = region
+    }
+}
 
 /// Closed wire codecs only. Empty facets/associations are valid wire data but
 /// never prove that the actual semantic plan requested none. Nonempty payloads
@@ -70,10 +94,10 @@ package final class _SCCSemanticRowCodec {
         var x = a.utf8.makeIterator(), y = b.utf8.makeIterator()
         while true { try owner.work(1); let l = x.next(), r = y.next(); if l != r { return false }; if l == nil { return true } }
     }
-    private func text(_ text: String, limit: UInt64) throws {
+    private func text(_ text: String, limit: UInt64, nonempty: Bool = true) throws {
         var count: UInt64 = 0
         for _ in text.utf8 { try owner.work(1); count = try owner.add(count, 1); try owner.cap(count, limit) }
-        guard count > 0 else { throw owner.fail(.artifactEncodingInvalid) }
+        guard !nonempty || count > 0 else { throw owner.fail(.artifactEncodingInvalid) }
     }
     private func object(_ fields: [(String, JSON)]) throws -> JSON {
         .object(try value.json(.objectBuild) { limits in try JSONObject.build(limits: limits) { builder in
@@ -221,5 +245,95 @@ package final class _SCCSemanticRowCodec {
         let row = try _SCCSchemaResourceRow(uri: uri, dialect: dialect, schemaDocument: revision(o[4].value),
             registryRevision: revision(o[2].value), formatPolicyRevision: revision(o[1].value), decoded: decoded, rowRegion: region)
         try owner.event(.result); return .init(row: row, decoded: decoded)
+    }
+    private func annotatedOrigin(_ keyword: String, uri: String?, schema: ContentRevisionID) throws -> JSON {
+        if let uri { try text(uri,limit:4096) }
+        try owner.work(64)
+        let path = try object([("key",.string(keyword)),("tag",.string("property"))])
+        let location = try object([("absoluteURI",uri.map(JSON.string) ?? .null), ("instancePath",.array([])),
+            ("keywordPath",.array([path])), ("schemaRevision",.string(schema.description))])
+        return try object([("contributors",.array([location])),("fallbackKey",.null),
+            ("kind",.string("schemaAnnotations")),("overrideRevision",.null)])
+    }
+    private func parseRootOrigin(_ json: JSON, keyword: String, schema: ContentRevisionID, value textValue: String,
+                                 fallback: String) throws -> _SCCRootTextOrigin {
+        let o = try fields(json,["contributors","fallbackKey","kind","overrideRevision"])
+        guard case .array(let contributors) = o[0].value, o[1].value == .null, o[3].value == .null else {
+            throw owner.fail(.artifactEncodingInvalid)
+        }
+        let kind = try string(o[2].value)
+        if try compare(kind,fallback) {
+            guard contributors.isEmpty, try compare(textValue,"") else { throw owner.fail(.artifactEncodingInvalid) }
+            return try compare(fallback,"absent") ? .absent : .fallback
+        }
+        guard try compare(kind,"schemaAnnotations") else { throw owner.fail(.unsupportedRequiredProfile) }
+        guard contributors.count == 1 else { throw owner.fail(.unsupportedRequiredProfile) }
+        let location = try fields(contributors[0],["absoluteURI","instancePath","keywordPath","schemaRevision"])
+        guard case .array(let instance) = location[1].value, instance.isEmpty,
+              case .array(let path) = location[2].value, path.count == 1 else { throw owner.fail(.unsupportedRequiredProfile) }
+        let segment = try fields(path[0],["key","tag"])
+        guard try compare(string(segment[0].value),keyword), try compare(string(segment[1].value),"property"),
+              try revision(location[3].value) == schema else { throw owner.fail(.artifactEncodingInvalid) }
+        let uri: String?
+        if case .null = location[0].value { uri = nil }
+        else { uri = try string(location[0].value); try text(uri!,limit:4096) }
+        return .annotation(absoluteURI:uri)
+    }
+    /// `facts` may come from the real Schema evidence owner, but this gateway
+    /// only encodes wire data. Caller-supplied authority/ID are not acceptance.
+    package func encodeRootAnnotatedDescriptor(facts: _ContentSchemaRootDescriptor, schema: ContentSchemaIdentity,
+            authority: ContentRevisionID, variant: ContentRevisionID, descriptorID: UInt64, key: [UInt8]) throws -> _SCCVEncoded {
+        try owner.call(); try owner.event(.row)
+        guard key.count == 8 else { throw owner.fail(.artifactEncodingInvalid) }
+        try owner.work(8); guard key == owner.physical.u64(descriptorID) else { throw owner.fail(.artifactEncodingInvalid) }
+        guard facts.annotations.count <= 2 else { throw owner.fail(.unsupportedRequiredProfile) }
+        if case .notApplicable = facts.allowsNull { throw owner.fail(.artifactEncodingInvalid) }
+        let scratch = try owner.budget.reserve(.retainedBytes,amount:value.regionBytes); defer { scratch.release() }
+        try text(facts.title,limit:65536,nonempty:false); try text(facts.description,limit:65536,nonempty:false)
+        var titleURI: String??, descriptionURI: String??
+        for annotation in facts.annotations {
+            guard case .string(let actual) = annotation.value else { throw owner.fail(.unsupportedRequiredProfile) }
+            if try compare(annotation.keyword.string,"title") {
+                guard titleURI == nil, facts.titleExplicit, try compare(actual,facts.title) else { throw owner.fail(.evidenceMismatch) }
+                titleURI = .some(annotation.absoluteURI)
+            } else if try compare(annotation.keyword.string,"description") {
+                guard descriptionURI == nil, facts.descriptionExplicit, try compare(actual,facts.description) else { throw owner.fail(.evidenceMismatch) }
+                descriptionURI = .some(annotation.absoluteURI)
+            } else { throw owner.fail(.unsupportedRequiredProfile) }
+        }
+        guard (titleURI != nil) == facts.titleExplicit, (descriptionURI != nil) == facts.descriptionExplicit else { throw owner.fail(.evidenceMismatch) }
+        if !facts.titleExplicit { guard try compare(facts.title,"") else { throw owner.fail(.evidenceMismatch) } }
+        if !facts.descriptionExplicit { guard try compare(facts.description,"") else { throw owner.fail(.evidenceMismatch) } }
+        let titleOrigin = try titleURI.map { try annotatedOrigin("title",uri:$0,schema:schema.documentRevision) } ?? rootOrigin("displayFallback")
+        let descriptionOrigin = try descriptionURI.map { try annotatedOrigin("description",uri:$0,schema:schema.documentRevision) } ?? rootOrigin("absent")
+        try owner.work(212); let id = JSON.number(JSONNumber(integer:descriptorID))
+        let json = try object([("allowsNull",knowledge(facts.allowsNull)),("annotationArtifacts",.array([])),
+            ("authorityRevision",.string(authority.description)),("description",.string(facts.description)),("descriptionOrigin",descriptionOrigin),
+            ("descriptorID",id),("requiredInParent",knowledge(.notApplicable)),("schemaRevision",.string(schema.documentRevision.description)),
+            ("title",.string(facts.title)),("titleOrigin",titleOrigin),("variantRevision",.string(variant.description))])
+        return try value.encode(json)
+    }
+    package func decodeRootAnnotatedDescriptor(_ bytes: [UInt8], key: [UInt8]) throws -> _SCCRootAnnotatedDescriptorRow {
+        try owner.call(); try owner.event(.row)
+        guard key.count == 8 else { throw owner.fail(.artifactEncodingInvalid) }
+        try owner.work(8); let keyID = key.reduce(UInt64(0)) { ($0 << 8) | UInt64($1) }
+        let decoded = try value.decode(bytes), o = try fields(decoded.value,["allowsNull","annotationArtifacts","authorityRevision",
+            "description","descriptionOrigin","descriptorID","requiredInParent","schemaRevision","title","titleOrigin","variantRevision"])
+        guard case .array(let annotations) = o[1].value else { throw owner.fail(.artifactEncodingInvalid) }
+        guard annotations.isEmpty else { throw owner.fail(.unsupportedRequiredProfile) }
+        guard case .notApplicable = try parseKnowledge(o[6].value), case .number(let number) = o[5].value else { throw owner.fail(.artifactEncodingInvalid) }
+        let descriptor = try value.json(.ordinalInteger) { try number.integer(as:UInt64.self,limits:$0) }
+        guard descriptor == keyID else { throw owner.fail(.artifactEncodingInvalid) }
+        let region = try _ContentResidentRegion.admit(bytes:4096,lifetime:.init(onRelease:{}),budget:owner.budget)
+        let schema = try revision(o[7].value), authority = try revision(o[2].value), variant = try revision(o[10].value)
+        let title = try string(o[8].value), description = try string(o[3].value)
+        try text(title,limit:65536,nonempty:false); try text(description,limit:65536,nonempty:false)
+        let titleOrigin = try parseRootOrigin(o[9].value,keyword:"title",schema:schema,value:title,fallback:"displayFallback")
+        let descriptionOrigin = try parseRootOrigin(o[4].value,keyword:"description",schema:schema,value:description,fallback:"absent")
+        let nullable = try parseKnowledge(o[0].value)
+        if case .notApplicable = nullable { throw owner.fail(.artifactEncodingInvalid) }
+        try owner.event(.result)
+        return .init(id:descriptor,schema:schema,authority:authority,variant:variant,title:title,description:description,
+                     titleOrigin:titleOrigin,descriptionOrigin:descriptionOrigin,allowsNull:nullable,decoded:decoded,region:region)
     }
 }
