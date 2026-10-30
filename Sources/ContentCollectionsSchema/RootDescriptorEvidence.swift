@@ -196,3 +196,42 @@ package final class _ContentRootNullabilityObservation: Sendable {
         } catch { throw SchemaCalls.map(error, budget: budget) }
     }
 }
+
+/// Retains actual Schema evidence and Storage's wire owner together. This
+/// proves only their invocation binding, not authority, generation or closure.
+package final class _ContentRootDescriptorWireEvidence: Sendable {
+    package var wire: [UInt8] { observation.wire }
+    package var rawBlob: ContentBlobID { observation.rawBlob }
+    package var schemaIdentity: ContentSchemaIdentity { evidence.schemaIdentity }
+    package var variantRevision: ContentRevisionID { evidence.variantRevision }
+    private let evidence: _ContentRootDescriptorEvidence
+    private let observation: any _ContentRootDescriptorRowObservation
+    private let region: _ContentResidentRegion
+    private init(evidence: _ContentRootDescriptorEvidence, observation: any _ContentRootDescriptorRowObservation,
+                 region: _ContentResidentRegion) {
+        self.evidence = evidence; self.observation = observation; self.region = region
+    }
+    fileprivate static func issue(evidence: _ContentRootDescriptorEvidence, authority: ContentRevisionID,
+                                  descriptorID: UInt64, codec: any _ContentRootDescriptorRowCodec,
+                                  budget: _ContentBudgetLedger) throws -> Self {
+        do {
+            try budget.charge(.operations, amount: 1)
+            let region = try _ContentResidentRegion.admit(bytes: 1024, lifetime: .init(onRelease: {}), budget: budget)
+            let request = _ContentRootDescriptorRowRequest(facts: evidence.facts, schema: evidence.schemaIdentity,
+                authority: authority, variant: evidence.variantRevision, descriptorID: descriptorID)
+            let observation = try codec.encode(request, budget: budget)
+            guard observation.request === request else { throw budget.observe(.evidenceMismatch, phase: .schema) }
+            try observation.check(budget: budget); try region.check(budget: budget); try budget.checkCancellation()
+            return .init(evidence: evidence, observation: observation, region: region)
+        } catch { throw SchemaCalls.map(error, budget: budget) }
+    }
+}
+
+extension _ContentRootDescriptorEvidence {
+    /// The authority and descriptor ID remain proposed, not owner-issued.
+    package func encodeDescriptorRow(authority: ContentRevisionID, descriptorID: UInt64,
+                                     using codec: any _ContentRootDescriptorRowCodec) throws -> _ContentRootDescriptorWireEvidence {
+        try _ContentRootDescriptorWireEvidence.issue(evidence: self, authority: authority, descriptorID: descriptorID,
+                                                     codec: codec, budget: bound.budget)
+    }
+}

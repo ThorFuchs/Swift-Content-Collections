@@ -337,3 +337,34 @@ package final class _SCCSemanticRowCodec {
                      titleOrigin:titleOrigin,descriptionOrigin:descriptionOrigin,allowsNull:nullable,decoded:decoded,region:region)
     }
 }
+
+/// Storage's actual canonical wire owner, without an acceptance constructor.
+package struct _SCCRootDescriptorRowCodec: _ContentRootDescriptorRowCodec {
+    package init() {}
+    package func encode(_ request: _ContentRootDescriptorRowRequest, budget: _ContentBudgetLedger) throws -> any _ContentRootDescriptorRowObservation {
+        let owner = try _SCCTOwner(budget: budget)
+        let control = try _ContentResidentRegion.admit(bytes: 1024, lifetime: .init(onRelease: {}), budget: budget)
+        let encoded = try _SCCSemanticRowCodec(owner: owner).encodeRootAnnotatedDescriptor(
+            facts: request.facts, schema: request.schema, authority: request.authority, variant: request.variant,
+            descriptorID: request.descriptorID, key: owner.physical.u64(request.descriptorID))
+        try control.check(budget: budget); try budget.checkCancellation()
+        return _SCCRootDescriptorWireObservation(request: request, bytes: encoded.wire, blob: encoded.blob.id,
+                                                  region: control, budget: budget)
+    }
+}
+private final class _SCCRootDescriptorWireObservation: _ContentRootDescriptorRowObservation {
+    let request: _ContentRootDescriptorRowRequest
+    var wire: [UInt8] { bytes.bytes }
+    let rawBlob: ContentBlobID
+    private let bytes: _SCCVBytes
+    private let region: _ContentResidentRegion
+    private let budget: _ContentBudgetLedger
+    init(request: _ContentRootDescriptorRowRequest, bytes: _SCCVBytes, blob: ContentBlobID,
+         region: _ContentResidentRegion, budget: _ContentBudgetLedger) {
+        self.request = request; self.bytes = bytes; rawBlob = blob; self.region = region; self.budget = budget
+    }
+    func check(budget receiving: _ContentBudgetLedger) throws {
+        guard budget === receiving else { throw receiving.observe(.evidenceMismatch, phase: .schema) }
+        try region.check(budget: receiving); try receiving.checkCancellation()
+    }
+}

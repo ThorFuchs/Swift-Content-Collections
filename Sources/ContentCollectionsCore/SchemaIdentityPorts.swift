@@ -72,3 +72,27 @@ package protocol _ContentSchemaCanonicalObservation: Sendable {
 package protocol _ContentSchemaCanonicalCodec: Sendable {
     func encode(_ request: _ContentSchemaCanonicalRequest, budget: _ContentBudgetLedger) throws -> any _ContentSchemaCanonicalObservation
 }
+
+/// Trusted package transport for a root descriptor wire observation. The
+/// caller-supplied authority and local ID are not semantic or seal authority.
+package final class _ContentRootDescriptorRowRequest: Sendable {
+    package let facts: _ContentSchemaRootDescriptor
+    package let schema: ContentSchemaIdentity
+    package let authority: ContentRevisionID
+    package let variant: ContentRevisionID
+    package let descriptorID: UInt64
+    package init(facts: _ContentSchemaRootDescriptor, schema: ContentSchemaIdentity,
+                 authority: ContentRevisionID, variant: ContentRevisionID, descriptorID: UInt64) {
+        self.facts = facts; self.schema = schema; self.authority = authority
+        self.variant = variant; self.descriptorID = descriptorID
+    }
+}
+package protocol _ContentRootDescriptorRowObservation: Sendable {
+    var request: _ContentRootDescriptorRowRequest { get }
+    var wire: [UInt8] { get }
+    var rawBlob: ContentBlobID { get }
+    func check(budget: _ContentBudgetLedger) throws
+}
+package protocol _ContentRootDescriptorRowCodec: Sendable {
+    func encode(_ request: _ContentRootDescriptorRowRequest, budget: _ContentBudgetLedger) throws -> any _ContentRootDescriptorRowObservation
+}

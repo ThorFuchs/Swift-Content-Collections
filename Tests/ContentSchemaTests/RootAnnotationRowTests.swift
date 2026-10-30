@@ -77,3 +77,79 @@ import JSON
     }
 
 }
+
+private struct RootRowReplay: _ContentRootDescriptorRowCodec {
+    let observation: any _ContentRootDescriptorRowObservation
+    func encode(_ request: _ContentRootDescriptorRowRequest, budget: _ContentBudgetLedger) throws -> any _ContentRootDescriptorRowObservation { observation }
+}
+private final class RootRowForeignLedgerObservation: _ContentRootDescriptorRowObservation {
+    let request: _ContentRootDescriptorRowRequest
+    let wrapped: any _ContentRootDescriptorRowObservation
+    init(request: _ContentRootDescriptorRowRequest, wrapped: any _ContentRootDescriptorRowObservation) { self.request = request; self.wrapped = wrapped }
+    var wire: [UInt8] { wrapped.wire }
+    var rawBlob: ContentBlobID { wrapped.rawBlob }
+    func check(budget: _ContentBudgetLedger) throws { try wrapped.check(budget: budget) }
+}
+private struct RootRowForeignLedger: _ContentRootDescriptorRowCodec {
+    let foreign: _ContentBudgetLedger
+    func encode(_ request: _ContentRootDescriptorRowRequest, budget: _ContentBudgetLedger) throws -> any _ContentRootDescriptorRowObservation {
+        RootRowForeignLedgerObservation(request: request, wrapped: try _SCCRootDescriptorRowCodec().encode(request, budget: foreign))
+    }
+}
+@Suite struct RootDescriptorWireEvidenceContracts {
+    private func budget() throws -> _ContentBudgetLedger {
+        .init(policy:try .init(caps:ContentOperationalPolicy.defaults(for:.build).caps,deadlineMilliseconds:300000,cancellationQuantum:7),phase:.schema)
+    }
+    @Test func ROOT_WIRE_001_realOwnerBindsNativeFactsAndRetainsAfterClose() throws {
+        let root = try budget()
+        func make() throws -> _ContentRootDescriptorWireEvidence {
+            let compiled = try ContentSchemaCompiler().compile(.init(authored: JSON.parse(#"{"title":"","description":"e\u0301"}"#)), budget:root)
+            let evidence = try compiled.bindIdentity(using:_SCCSchemaCanonicalCodec()).evaluateRoot(.null)
+            let wire = try evidence.encodeDescriptorRow(authority:evidence.schemaIdentity.profileRevision,descriptorID:7,using:_SCCRootDescriptorRowCodec())
+            let owner = try _SCCTOwner(budget:root)
+            let decoded = try _SCCSemanticRowCodec(owner:owner).decodeRootAnnotatedDescriptor(wire.wire,key:owner.physical.u64(7))
+            #expect(decoded.schemaRevision == evidence.schemaIdentity.documentRevision && decoded.variantRevision == evidence.variantRevision)
+            #expect(decoded.title.isEmpty && Array(decoded.description.utf8) == [101,204,129])
+            if case .annotation(let uri) = decoded.titleOrigin { #expect(uri == "urn:swift-json:root#/title") } else { Issue.record("missing origin") }
+            compiled.close(); return wire
+        }
+        var result: _ContentRootDescriptorWireEvidence? = try make()
+        root.close()
+        #expect(result!.wire.count > 6 && root.snapshot().live[.retainedBytes,default:0] > 0)
+        result = nil
+        #expect(root.snapshot().live[.retainedBytes,default:0] == 0)
+    }
+    @Test func ROOT_WIRE_002_replayAndForeignLedgerAreRejected() throws {
+        let b = try budget(), c = try ContentSchemaCompiler().compile(.init(authored:.boolean(true)),budget:b)
+        let evidence = try c.bindIdentity(using:_SCCSchemaCanonicalCodec()).evaluateRoot(.null)
+        let request = _ContentRootDescriptorRowRequest(facts:evidence.facts,schema:evidence.schemaIdentity,
+            authority:evidence.schemaIdentity.profileRevision,variant:evidence.variantRevision,descriptorID:0)
+        let old = try _SCCRootDescriptorRowCodec().encode(request,budget:b)
+        do { _ = try evidence.encodeDescriptorRow(authority:evidence.schemaIdentity.profileRevision,descriptorID:0,using:RootRowReplay(observation:old)); Issue.record("replay accepted") }
+        catch let failure as ContentFailure { #expect(failure.code == .evidenceMismatch) }
+        let q = try budget(), d = try ContentSchemaCompiler().compile(.init(authored:.boolean(true)),budget:q)
+        let e = try d.bindIdentity(using:_SCCSchemaCanonicalCodec()).evaluateRoot(.null), foreign = try budget()
+        do { _ = try e.encodeDescriptorRow(authority:e.schemaIdentity.profileRevision,descriptorID:0,using:RootRowForeignLedger(foreign:foreign)); Issue.record("foreign ledger accepted") }
+        catch let failure as ContentFailure { #expect(failure.code == .evidenceMismatch) }
+    }
+    @Test func ROOT_WIRE_003_unsupportedAnnotationsAndClosedLedgerFail() throws {
+        let b = try budget(), c = try ContentSchemaCompiler().compile(.init(authored:JSON.parse(#"{"default":3}"#)),budget:b)
+        let e = try c.bindIdentity(using:_SCCSchemaCanonicalCodec()).evaluateRoot(.null)
+        do { _ = try e.encodeDescriptorRow(authority:e.schemaIdentity.profileRevision,descriptorID:0,using:_SCCRootDescriptorRowCodec()); Issue.record("annotation discarded") }
+        catch let failure as ContentFailure { #expect(failure.code == .unsupportedRequiredProfile) }
+        let q = try budget(), d = try ContentSchemaCompiler().compile(.init(authored:.boolean(true)),budget:q)
+        let f = try d.bindIdentity(using:_SCCSchemaCanonicalCodec()).evaluateRoot(.null)
+        d.close()
+        do { _ = try f.encodeDescriptorRow(authority:f.schemaIdentity.profileRevision,descriptorID:0,using:_SCCRootDescriptorRowCodec()); Issue.record("closed ledger issued") }
+        catch let failure as ContentFailure { #expect(failure.code == .readScopeClosed) }
+    }
+    @Test func ROOT_WIRE_004_cancellationKeepsFirstCause() throws {
+        let b = try budget(), c = try ContentSchemaCompiler().compile(.init(authored:.boolean(true)),budget:b)
+        let e = try c.bindIdentity(using:_SCCSchemaCanonicalCodec()).evaluateRoot(.null)
+        _ = b.observe(.cancelled,phase:.schema,signal:.sigterm)
+        do { _ = try e.encodeDescriptorRow(authority:e.schemaIdentity.profileRevision,descriptorID:0,using:_SCCRootDescriptorRowCodec()); Issue.record("cancelled issuance") }
+        catch let failure as ContentFailure { #expect(failure.code == .cancelled) }
+        #expect(b.snapshot().primary?.signal == .sigterm)
+    }
+
+}

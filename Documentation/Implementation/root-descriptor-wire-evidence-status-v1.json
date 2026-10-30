@@ -1,0 +1,8 @@
+{
+  "scope": "Private retained authored atomic-root Schema evidence to Storage descriptor-wire observation; Mac arm64 debug only",
+  "implemented": ["Schema derives a single invocation request from actual successful root evidence", "Storage encodes with existing SCCV/JSON/Crypto owners under the actual receiving ledger", "Schema checks request identity and receiving ledger and retains both actual owners"],
+  "newAssertions": ["ROOT_WIRE_001", "ROOT_WIRE_002", "ROOT_WIRE_003", "ROOT_WIRE_004"],
+  "qualification": "Full private Schema and Core regression results and actual access controls are in the exact-source return; test IDs are not inherited obligation acceptance.",
+  "remaining": ["Compiler semantic authority and admitted plan", "Complete schema resource/descriptor provenance, references, dynamic/applicator and annotation artifacts", "Nonempty facets and associations", "Typed semantic tables, cross-bindings and artifact closure", "Seal, accepted generation, pinned reader and exposure", "Actual S04 and separately coordinated rich host integration", "Native and release qualification"],
+  "apiDelta": "Package-only pure transport, Schema evidence wrapper and Storage codec adapter; no public API or nominal ownership changes."
+}
