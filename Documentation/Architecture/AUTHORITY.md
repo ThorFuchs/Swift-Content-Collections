@@ -67,3 +67,5 @@ The [private memory byte pump profile](../Contracts/acquisition-memory-pump-v1.j
 The [restricted Acquisition byte-input profile](../Contracts/acquisition-byte-input-v1.json) adds the existing `ContentByteInput` and `ContentByteChunk` public carriers with private construction and a private bounded memory port. It does not issue a source session or establish decoder/extractor completion; see Implementation/ACQUISITION-BYTE-INPUT-NOTES.md.
 
 The [private strict JSON-document pull profile](../Contracts/json-document-pull-v1.json) uses the selected public JSONStreaming route and finite unreported-call ownership; it does not issue source completion, a public decoder or accepted content. See Implementation/JSON-DOCUMENT-PULL-NOTES.md.
+
+The [private byte-demand operation gate](../Contracts/acquisition-demand-token-v1.json) binds a finite memory-input pull to an active identity and rechecks it after suspension. It does not establish source/attempt authority or source completion; see Implementation/ACQUISITION-DEMAND-TOKEN-NOTES.md.
