@@ -2,10 +2,13 @@ import ContentCollectionsCore
 import ContentCollectionsAcquisition
 import JSON
 
+private final class RootRecordIdentity: Sendable {}
+
 /// A provisional root selection. The record, underlying native JSON region and
 /// local attempt stay live together; this cannot certify a source envelope.
 package final class _ContentMemoryJSONRootRecord: Sendable {
     private let decoded: _ContentJSONDocumentValue
+    fileprivate let identity = RootRecordIdentity()
     private let attempt: _ContentMemorySourceAttempt
     private let region: _ContentResidentRegion
     package var value: JSON { decoded.value }
@@ -17,12 +20,43 @@ package final class _ContentMemoryJSONRootRecord: Sendable {
     package func belongs(to other: _ContentMemorySourceAttempt) -> Bool { attempt === other }
 }
 
+/// A finite observation created only after this extractor has drained its one
+/// actual document and finalized its actual provider. It is not a source
+/// envelope, an authorization grant, or proof of cross-source consistency.
+package final class _ContentMemoryJSONRootCompletion: Sendable {
+    private let attempt: _ContentMemorySourceAttempt
+    private let identity: RootRecordIdentity
+    private let region: _ContentResidentRegion
+    private let budget: _ContentBudgetLedger
+    package let bytes: UInt64
+    package let units: UInt64
+    package var decodedDocuments: UInt64 { 1 }
+    package var selectedRecords: UInt64 { 1 }
+    fileprivate init(attempt: _ContentMemorySourceAttempt, identity: RootRecordIdentity, region: _ContentResidentRegion,
+                     budget: _ContentBudgetLedger, summary: _ContentMemoryByteSummary) {
+        self.attempt = attempt; self.identity = identity; self.region = region; self.budget = budget
+        self.bytes = summary.bytes; self.units = summary.units
+    }
+    /// Matching is an operation under the original ledger, not authority to
+    /// reissue the observation or turn it into a source envelope.
+    package func verify(record: _ContentMemoryJSONRootRecord, budget receiving: _ContentBudgetLedger) throws {
+        guard receiving === budget else { throw receiving.observe(.evidenceMismatch,phase:.acquisition) }
+        try region.check(budget:receiving); try receiving.checkCancellation()
+        try receiving.charge(.operations,amount:1); try receiving.charge(.workUnits,amount:1)
+        guard record.belongs(to:attempt) && record.identity === identity && record.sequence == 0 else {
+            throw receiving.observe(.evidenceMismatch,phase:.acquisition)
+        }
+        try receiving.checkCancellation()
+    }
+}
+
 /// A private one-root extractor over the actual named memory JSON read owner.
 /// Returning a record is provisional. Even local counts require decoder EOF and
-/// actual provider finalization. No grant, receipt or envelope is issued.
+/// actual provider finalization. No grant, public receipt or envelope is issued.
 package actor _ContentMemoryJSONRootExtractor {
     private enum State { case ready, reading, yielded, draining, exhausted, finishing, finished, aborted, failed(ContentFailure) }
     private var state: State = .ready
+    private var emittedIdentity: RootRecordIdentity?
     private let reader: _ContentMemoryJSONReadOwner
     private let attempt: _ContentMemorySourceAttempt
     private let region: _ContentResidentRegion
@@ -80,7 +114,7 @@ package actor _ContentMemoryJSONRootExtractor {
                 let owned = try _ContentResidentRegion.admit(bytes:512,lifetime:.init(onRelease:{}),budget:budget)
                 try owned.check(budget:budget); try check(expected)
                 let record = _ContentMemoryJSONRootRecord(decoded:decoded,attempt:attempt,region:owned)
-                state = .yielded; return record
+                emittedIdentity = record.identity; state = .yielded; return record
             }
             guard decoded == nil else { throw budget.observe(.invalidSourceReport,phase:.acquisition) }
             state = .exhausted; return nil
@@ -90,7 +124,7 @@ package actor _ContentMemoryJSONRootExtractor {
             let cause = map(error); state = .failed(cause); await reader.abort(); throw cause
         }
     }
-    package func finish() async throws -> _ContentMemoryByteSummary {
+    package func finish() async throws -> _ContentMemoryJSONRootCompletion {
         switch state {
         case .ready,.yielded: throw ContentFailure(code:.sourceNotExhausted,phase:.acquisition)
         case .reading,.draining,.finishing: throw ContentFailure(code:.concurrentSourceOperation,phase:.acquisition)
@@ -102,11 +136,16 @@ package actor _ContentMemoryJSONRootExtractor {
         state = .finishing
         do {
             try check(.finishing); try budget.charge(.operations,amount:1); try budget.charge(.workUnits,amount:1)
+            let owned = try _ContentResidentRegion.admit(bytes:512,lifetime:.init(onRelease:{}),budget:budget)
+            try owned.check(budget:budget); try check(.finishing)
             let result = try await reader.finish(); try check(.finishing)
             #if DEBUG
             if let hook = afterFinish { await hook(); try check(.finishing) }
             #endif
-            state = .finished; return result
+            try owned.check(budget:budget); try check(.finishing)
+            guard let identity = emittedIdentity else { throw budget.observe(.accountingFailure,phase:.acquisition) }
+            let completion = _ContentMemoryJSONRootCompletion(attempt:attempt,identity:identity,region:owned,budget:budget,summary:result)
+            state = .finished; return completion
         } catch {
             if case .aborted = state { throw ContentFailure(code:.sourceSessionAborted,phase:.acquisition) }
             if case .failed(let cause) = state { throw cause }

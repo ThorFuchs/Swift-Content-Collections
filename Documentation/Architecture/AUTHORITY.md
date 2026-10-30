@@ -77,3 +77,5 @@ Current bounded implementation observations: [source identity](../Implementation
 The [private named memory attempt](../Contracts/memory-source-attempt-v1.json) is an in-process prerequisite with no public attempt, grant or completed-source authority. See Implementation/MEMORY-SOURCE-ATTEMPT-NOTES.md.
 
 The [private memory JSON root extractor](../Contracts/memory-json-root-extractor-v1.json) retains provisional records under the actual local attempt and requires provider finalization for local counts. It issues no public record, completion receipt or source envelope; see Implementation/MEMORY-JSON-ROOT-EXTRACTOR-NOTES.md.
+
+The [private memory JSON root completion observation](../Contracts/memory-json-root-completion-v1.json) refines the prior local-count return with an actual attempt-bound retained owner. It confers no public source-envelope or generation authority; see Implementation/MEMORY-JSON-ROOT-COMPLETION-NOTES.md.
