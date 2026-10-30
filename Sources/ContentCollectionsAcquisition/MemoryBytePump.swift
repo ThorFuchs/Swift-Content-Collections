@@ -14,8 +14,8 @@ package actor _ContentMemoryBytePump {
     package func _setAfterClaim(_ hook: (@Sendable () async -> Void)?) { afterClaim = hook }
     package func _setAfterFinish(_ hook: (@Sendable () async -> Void)?) { afterFinish = hook }
     #endif
-    package init(bytes: [UInt8], budget: _ContentBudgetLedger) throws {
-        self.budget = budget; cursor = try _ContentMemoryByteCursor(bytes: bytes, budget: budget)
+    package init(bytes: [UInt8], budget: _ContentBudgetLedger, hashBytes: Bool = false) throws {
+        self.budget = budget; cursor = try _ContentMemoryByteCursor(bytes: bytes, budget: budget, hashBytes: hashBytes)
     }
     private func map(_ error: Error) -> ContentFailure {
         if let f = error as? ContentFailure { return budget.forward(f) }

@@ -1,4 +1,5 @@
 import ContentCollectionsCore
+import _ContentDigestSupport
 
 /// A private finite provider primitive, not a source session or completion
 /// certificate. The owner supplies the already authorized in-memory bytes and
@@ -16,6 +17,11 @@ package final class _ContentMemoryByteChunk: Sendable {
 package struct _ContentMemoryByteSummary: Sendable {
     package let units: UInt64
     package let bytes: UInt64
+    package let observedBlob: ContentBlobID?
+    private let digestRegion: _ContentResidentRegion?
+    fileprivate init(units: UInt64, bytes: UInt64, observedBlob: ContentBlobID?, digestRegion: _ContentResidentRegion?) {
+        self.units = units; self.bytes = bytes; self.observedBlob = observedBlob; self.digestRegion = digestRegion
+    }
 }
 
 package actor _ContentMemoryByteCursor {
@@ -24,6 +30,7 @@ package actor _ContentMemoryByteCursor {
     private var input: [UInt8]?
     private var inputLease: ContentBudgetLease?
     private let budget: _ContentBudgetLedger
+    private let hashBytes: Bool
     private var position = 0
     private var units: UInt64 = 0
     private var observedBytes: UInt64 = 0
@@ -33,10 +40,12 @@ package actor _ContentMemoryByteCursor {
     package static let maximumChunkBytes: UInt64 = 262_144
     #if DEBUG
     package var _beforePublication: (@Sendable () throws -> Void)?
+    private var _afterDigestUpdate: (@Sendable () throws -> Void)?
+    package func _setAfterDigestUpdate(_ hook: (@Sendable () throws -> Void)?) { _afterDigestUpdate = hook }
     package func _setBeforePublication(_ hook: (@Sendable () throws -> Void)?) { _beforePublication = hook }
     #endif
-    package init(bytes: [UInt8], budget: _ContentBudgetLedger) throws {
-        self.budget = budget
+    package init(bytes: [UInt8], budget: _ContentBudgetLedger, hashBytes: Bool = false) throws {
+        self.budget = budget; self.hashBytes = hashBytes
         let count = UInt64(bytes.count)
         guard count <= Self.maximumInputBytes else { throw budget.observe(.sourceLimitExceeded, phase: .acquisition) }
         let (amount, overflow) = count.addingReportingOverflow(512)
@@ -44,7 +53,8 @@ package actor _ContentMemoryByteCursor {
         try budget.checkCancellation(); try budget.charge(.operations, amount: 1)
         let lease = try budget.reserve(.retainedBytes, amount: amount)
         do {
-            try budget.checkCancellation(); input = bytes; inputLease = lease
+            try budget.checkCancellation()
+            input = bytes; inputLease = lease
         } catch { lease.release(); throw error }
     }
     private func failure(_ error: Error) -> ContentFailure {
@@ -111,8 +121,44 @@ package actor _ContentMemoryByteCursor {
         }
         do {
             try budget.checkCancellation(); try budget.charge(.operations, amount: 1)
-            let summary = _ContentMemoryByteSummary(units: units, bytes: observedBytes)
-            try budget.checkCancellation(); state = .finished; input = nil; inputLease = nil
+            var blob: ContentBlobID?
+            var digestRegion: _ContentResidentRegion?
+            if hashBytes {
+                guard let input, position == input.count, observedBytes == UInt64(input.count) else {
+                    throw budget.observe(.invalidSourceReport,phase:.acquisition)
+                }
+                let count = UInt64(input.count), quantum = min(budget.cancellationQuantum,1024)
+                let updates = count / quantum + (count % quantum == 0 ? 0 : 1)
+                let (scaled, overflow) = updates.multipliedReportingOverflow(by:128)
+                let (cost, extraOverflow) = scaled.addingReportingOverflow(256)
+                guard !overflow && !extraOverflow else { throw budget.observe(.counterOverflow,phase:.acquisition) }
+                let resultRegion = try _ContentResidentRegion.admit(bytes:512,lifetime:.init(onRelease:{}),budget:budget)
+                let call = try budget.admitUnreportedCall(work:cost,numeric:nil,live:5152,minimumWork:cost,minimumLive:5152)
+                var digest: SCCDigest?
+                defer { digest = nil; call.allowance.consumeRemaining(); call.retention.release() }
+                let limits = try SCCDigestLimits(frameBytes:count,parts:0,labelBytes:0,chunkBytes:quantum)
+                digest = try SCCDigest(rawByteCount:count,limits:limits) { [budget] event in
+                    try budget.checkCancellation()
+                    switch event {
+                    case .bytes(let n): try budget.charge(.workUnits,amount:n)
+                    case .begin,.finalize,.result: try budget.charge(.operations,amount:1)
+                    }
+                    try budget.checkCancellation()
+                }
+                for start in stride(from:0,to:input.count,by:Int(quantum)) {
+                    try budget.checkCancellation()
+                    try digest!.update(input[start..<min(start + Int(quantum),input.count)])
+                    #if DEBUG
+                    try _afterDigestUpdate?()
+                    #endif
+                }
+                blob = try ContentBlobID(verifiedBytes:digest!.finalize())
+                try resultRegion.check(budget:budget); try budget.checkCancellation()
+                digestRegion = resultRegion
+            }
+            try budget.checkCancellation()
+            let summary = _ContentMemoryByteSummary(units:units,bytes:observedBytes,observedBlob:blob,digestRegion:digestRegion)
+            state = .finished; input = nil; inputLease = nil
             return summary
         } catch { throw terminal(error) }
     }

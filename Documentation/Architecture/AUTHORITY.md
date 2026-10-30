@@ -81,3 +81,5 @@ The [private memory JSON root extractor](../Contracts/memory-json-root-extractor
 The [private memory JSON root completion observation](../Contracts/memory-json-root-completion-v1.json) refines the prior local-count return with an actual attempt-bound retained owner. It confers no public source-envelope or generation authority; see Implementation/MEMORY-JSON-ROOT-COMPLETION-NOTES.md.
 
 The [private memory JSON root coverage observation](../Contracts/memory-json-root-coverage-v1.json) checks actual consumed bytes against the local buffer captured at attempt creation and retains the exact selected record. It is not host-authorized source coverage or a completed envelope; see Implementation/MEMORY-JSON-ROOT-COVERAGE-NOTES.md.
+
+The [optional private memory-source digest](../Contracts/memory-source-digest-v1.json) hashes the actual retained input only after provider EOF under a full native-call allowance. It is an observation, not source authorization or an envelope; see Implementation/MEMORY-SOURCE-DIGEST-NOTES.md.

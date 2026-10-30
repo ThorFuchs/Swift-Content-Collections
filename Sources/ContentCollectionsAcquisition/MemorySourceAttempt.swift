@@ -20,13 +20,13 @@ package final class _ContentMemorySourceAttempt: Sendable {
     }
 
     package static func open(source: ContentSourceID, bytes: [UInt8], maxUnit: UInt64,
-                             budget: _ContentBudgetLedger) throws -> Self {
+                             budget: _ContentBudgetLedger, hashBytes: Bool = false) throws -> Self {
         do {
             try budget.checkCancellation()
             guard let count = UInt64(exactly: bytes.count) else { throw budget.observe(.counterOverflow, phase: .admission) }
             let name = try _ContentAdmittedSourceName.admit(source, budget: budget)
             let region = try _ContentResidentRegion.admit(bytes: 512, lifetime: .init(onRelease: {}), budget: budget)
-            let (input, gate, port) = try _ContentMemoryByteInputPort.operationBoundMemory(bytes: bytes, maxUnit: maxUnit, budget: budget)
+            let (input, gate, port) = try _ContentMemoryByteInputPort.operationBoundMemory(bytes: bytes, maxUnit: maxUnit, budget: budget, hashBytes: hashBytes)
             try region.check(budget: budget); try budget.checkCancellation()
             return .init(name: name, region: region, budget: budget, memoryByteCount: count, input: input, gate: gate, port: port)
         } catch {

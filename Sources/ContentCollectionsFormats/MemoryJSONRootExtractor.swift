@@ -28,15 +28,17 @@ package final class _ContentMemoryJSONRootCompletion: Sendable {
     private let identity: RootRecordIdentity
     private let region: _ContentResidentRegion
     private let budget: _ContentBudgetLedger
-    package let bytes: UInt64
-    package let units: UInt64
+    private let summary: _ContentMemoryByteSummary
+    package var bytes: UInt64 { summary.bytes }
+    package var units: UInt64 { summary.units }
+    package var observedBlob: ContentBlobID? { summary.observedBlob }
     fileprivate var expectedMemoryBytes: UInt64 { attempt.memoryByteCount }
     package var decodedDocuments: UInt64 { 1 }
     package var selectedRecords: UInt64 { 1 }
     fileprivate init(attempt: _ContentMemorySourceAttempt, identity: RootRecordIdentity, region: _ContentResidentRegion,
                      budget: _ContentBudgetLedger, summary: _ContentMemoryByteSummary) {
         self.attempt = attempt; self.identity = identity; self.region = region; self.budget = budget
-        self.bytes = summary.bytes; self.units = summary.units
+        self.summary = summary
     }
     /// Matching is an operation under the original ledger, not authority to
     /// reissue the observation or turn it into a source envelope.
@@ -65,6 +67,7 @@ package final class _ContentMemoryJSONRootCoverage: Sendable {
     private let record: _ContentMemoryJSONRootRecord
     private let region: _ContentResidentRegion
     private let budget: _ContentBudgetLedger
+    package var observedBlob: ContentBlobID? { completion.observedBlob }
     package var sourceBytes: UInt64 { completion.bytes }
     package var providerUnits: UInt64 { completion.units }
     package var visitedDocuments: UInt64 { completion.decodedDocuments }

@@ -63,16 +63,16 @@ package actor _ContentMemoryByteInputPort {
     private init(pump: _ContentMemoryBytePump, budget: _ContentBudgetLedger, region: _ContentResidentRegion, maxUnit: UInt64) {
         self.pump = pump; self.budget = budget; self.region = region; self.maxUnit = maxUnit
     }
-    package static func memory(bytes: [UInt8], maxUnit: UInt64, budget: _ContentBudgetLedger) throws -> (ContentByteInput, _ContentMemoryByteInputPort) {
+    package static func memory(bytes: [UInt8], maxUnit: UInt64, budget: _ContentBudgetLedger, hashBytes: Bool = false) throws -> (ContentByteInput, _ContentMemoryByteInputPort) {
         guard maxUnit > 0 else { throw budget.observe(.invalidProfileConfiguration, phase: .admission) }
         let region = try _ContentResidentRegion.admit(bytes: 1024, lifetime: .init(onRelease: {}), budget: budget)
-        let pump = try _ContentMemoryBytePump(bytes: bytes, budget: budget)
+        let pump = try _ContentMemoryBytePump(bytes: bytes, budget: budget, hashBytes: hashBytes)
         try region.check(budget: budget); try budget.checkCancellation()
         let port = _ContentMemoryByteInputPort(pump: pump, budget: budget, region: region, maxUnit: maxUnit)
         return (ContentByteInput(port: port), port)
     }
-    package static func operationBoundMemory(bytes: [UInt8], maxUnit: UInt64, budget: _ContentBudgetLedger) throws -> (ContentByteInput, _ContentByteDemandGate, _ContentMemoryByteInputPort) {
-        let (_, port) = try memory(bytes: bytes, maxUnit: maxUnit, budget: budget)
+    package static func operationBoundMemory(bytes: [UInt8], maxUnit: UInt64, budget: _ContentBudgetLedger, hashBytes: Bool = false) throws -> (ContentByteInput, _ContentByteDemandGate, _ContentMemoryByteInputPort) {
+        let (_, port) = try memory(bytes: bytes, maxUnit: maxUnit, budget: budget, hashBytes: hashBytes)
         let gate = try _ContentByteDemandGate(port: port, budget: budget)
         return (ContentByteInput(port: port, gate: gate), gate, port)
     }
