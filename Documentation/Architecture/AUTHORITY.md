@@ -63,3 +63,5 @@ The [private root descriptor evidence handoff](../Contracts/root-descriptor-wire
 The [private memory byte cursor profile](../Contracts/acquisition-memory-byte-cursor-v1.json) replaces the Acquisition compile guard with a finite accounted implementation primitive. It does not implement the public source service, completion envelope or Compiler semantic authority. See Implementation/ACQUISITION-MEMORY-BYTE-CURSOR-NOTES.md.
 
 The [private memory byte pump profile](../Contracts/acquisition-memory-pump-v1.json) adds an exclusive async ownership boundary over the private cursor; it cannot issue source completion. The separate S04 candidate observation is recorded in Implementation/S04-PUBLIC-CANDIDATE-NOTES.md and changes no selected pin or integration gate.
+
+The [restricted Acquisition byte-input profile](../Contracts/acquisition-byte-input-v1.json) adds the existing `ContentByteInput` and `ContentByteChunk` public carriers with private construction and a private bounded memory port. It does not issue a source session or establish decoder/extractor completion; see Implementation/ACQUISITION-BYTE-INPUT-NOTES.md.

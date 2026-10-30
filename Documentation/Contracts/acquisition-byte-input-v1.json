@@ -1,0 +1,13 @@
+{
+  "profile": "scc-acquisition-byte-input-v1",
+  "scope": "Public nonconstructible ContentByteInput and ContentByteChunk carriers, backed only by a private memory-input port for the actual existing byte cursor/pump. This does not issue a public source session, provider receipt, source envelope or accepted generation.",
+  "crosswalk": "Implements the single-iterator and owned byte carrier shapes in S03 and S10 using the existing Acquisition owner and unchanged target graph. The current memory port is a bounded prerequisite, not the future source-session operation token or complete JSONStreaming integration.",
+  "public": {
+    "ContentByteInput": "Sendable AsyncSequence of ContentByteChunk with one iterator claim shared by copies; a later iterator fails concurrentSourceOperation. Iterator is intentionally non-Sendable, and neither it nor the input exposes a public initializer.",
+    "ContentByteChunk": "Read-only sequence and count, plus a scoped withUnsafeBytes borrow. The chunk retains the actual chunk owner and lease; the borrowed pointer is valid only during the callback. Independent caller copies are caller-owned work. No public initializer exists."
+  },
+  "owner": "The private memory port creates the existing pump with the same concrete ledger, pre-admits 1024 control bytes, clamps per-unit size and revokes pending results before awaiting abort. Every suspension is followed by state and budget verification. Early finish does not imply exhaustion. The private summary is not a completion receipt. Source-session operation tokens, provider finalization and decoder/extractor terminal checks must still be implemented.",
+  "failures": "Concurrent demand and finish are refused without stealing the active operation. Second iterator failure is local to that iterator. A true ancestor quota or cancellation latches its original primary; it is never returned as EOF. Abort preserves a previously observed cause. Returned chunks retain their actual byte leases after abort and parent close.",
+  "unchanged": "No new product, target, ordinary dependency edge, type-owner relocation, selected pin or persistent encoding. Historical packets remain unchanged.",
+  "open": ["Actual source-session operation token and host registry/authorization/grants", "JSONStreaming mapping with independently accounted copies and real terminal checks", "Public source session, bounded cleanup and completed source envelope", "Compiler and Schema semantic authority, typed table/artifact closure, seal and pinned reader", "S04 selected-pin qualification and integration, rich host, native and release"]
+}
