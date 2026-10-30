@@ -4261,7 +4261,7 @@
         "schema-authored-private",
         "schema-identity-private"
       ],
-      "blocker": "Private authored document-root semantic revisions/root-only evidence subcases; full lifecycle, registries, child/semantic/generation/physical/public admission remain unqualified.",
+      "blocker": "Private authored document-root semantic revision/evidence and truthful local-cap subcases only; full inherited lifecycle/semantic/physical/public services remain unqualified.",
       "assertions": [
         "SCH_001_actualPublicBooleanCompileAndRootEvaluation",
         "SCH_008_nativeFailureFullDebitNoInferenceOrRetry",
@@ -4297,7 +4297,7 @@
         "schema-authored-private",
         "schema-identity-private"
       ],
-      "blocker": "Private authored document-root semantic revisions/root-only evidence subcases; full lifecycle, registries, child/semantic/generation/physical/public admission remain unqualified.",
+      "blocker": "Private authored document-root semantic revision/evidence and truthful local-cap subcases only; full inherited lifecycle/semantic/physical/public services remain unqualified.",
       "assertions": [
         "SCH_001_actualPublicBooleanCompileAndRootEvaluation",
         "SCH_002_falseVerdictSettlesActualBeforeTerminalRejection",
@@ -4318,7 +4318,8 @@
         "SCH_ID_009_closeAtHashReturnAndDuringPublicationCannotIssue",
         "SCH_ID_013_quotaCancellationAndWideInputNeverRetryOrIssuePartial",
         "SCH_ID_014_actualNativeCancellationAfterAdmissionConsumesWholeCall",
-        "SCH_ID_016_stockAdmitPolicySupportsPrivateIdentityWithoutOutputAuthority"
+        "SCH_ID_016_stockAdmitPolicySupportsPrivateIdentityWithoutOutputAuthority",
+        "SCH_ID_017_privateWireCeilingHasNoForgedSharedResourceDetail"
       ]
     },
     {
@@ -4468,7 +4469,7 @@
         "schema-authored-private",
         "schema-identity-private"
       ],
-      "blocker": "Private authored document-root semantic revisions/root-only evidence subcases; full lifecycle, registries, child/semantic/generation/physical/public admission remain unqualified.",
+      "blocker": "Private authored document-root semantic revision/evidence and truthful local-cap subcases only; full inherited lifecycle/semantic/physical/public services remain unqualified.",
       "assertions": [
         "SCH_002_falseVerdictSettlesActualBeforeTerminalRejection",
         "SCH_003_exactIntegerAndCompleteActualAnnotations",
@@ -4493,7 +4494,7 @@
       "checks": [
         "schema-identity-private"
       ],
-      "blocker": "Private authored document-root semantic revisions/root-only evidence subcases; full lifecycle, registries, child/semantic/generation/physical/public admission remain unqualified.",
+      "blocker": "Private authored document-root semantic revision/evidence and truthful local-cap subcases only; full inherited lifecycle/semantic/physical/public services remain unqualified.",
       "assertions": [
         "SCH_ID_002_actualBoundIdentityAndCompleteTrueNullEvidenceBytes",
         "SCH_ID_003_actualOriginsExplicitEmptyAndExactAnnotationContent"
@@ -4514,7 +4515,7 @@
         "schema-authored-private",
         "schema-identity-private"
       ],
-      "blocker": "Private authored document-root semantic revisions/root-only evidence subcases; full lifecycle, registries, child/semantic/generation/physical/public admission remain unqualified.",
+      "blocker": "Private authored document-root semantic revision/evidence and truthful local-cap subcases only; full inherited lifecycle/semantic/physical/public services remain unqualified.",
       "assertions": [
         "SCH_002_falseVerdictSettlesActualBeforeTerminalRejection",
         "SCH_ID_003_actualOriginsExplicitEmptyAndExactAnnotationContent",
@@ -4536,7 +4537,7 @@
       "checks": [
         "schema-identity-private"
       ],
-      "blocker": "Private authored document-root semantic revisions/root-only evidence subcases; full lifecycle, registries, child/semantic/generation/physical/public admission remain unqualified.",
+      "blocker": "Private authored document-root semantic revision/evidence and truthful local-cap subcases only; full inherited lifecycle/semantic/physical/public services remain unqualified.",
       "assertions": [
         "SCH_ID_010_aliasesRetainFullBoundAndEvidenceAncestryAfterClose",
         "SCH_ID_011_zeroReportsAndEvidenceCapsPreserveNativeFirstCause",
@@ -15585,9 +15586,10 @@
       "state": "inProgress",
       "checks": [
         "cc01-private",
-        "cc03-storage-private"
+        "cc03-storage-private",
+        "schema-identity-private"
       ],
-      "blocker": "CC03 SCCV/owner Mac debug scope only; full inherited services/production typed issuers and other required lanes remain unqualified.",
+      "blocker": "Private authored document-root semantic revision/evidence and truthful local-cap subcases only; full inherited lifecycle/semantic/physical/public services remain unqualified.",
       "assertions": [
         "BUD_019_actualResourceReportFailureKeepsStructuredCauseAndFullDebit",
         "CC01_019_budgetFailureProjectionPreservesOverflowWithoutNativeText",
@@ -15595,7 +15597,8 @@
         "CC03_010_actualJSONFailureAndNoncanonicalValidationFullDebit",
         "CC03_014_cancelEntryWorkSiblingCryptoAndResultFirstCause",
         "CC03_015_actualSiblingSeesTaskCancellationAndFullFailureDebit",
-        "CC03_016_numericCapsAndStructuredOverflow"
+        "CC03_016_numericCapsAndStructuredOverflow",
+        "SCH_ID_017_privateWireCeilingHasNoForgedSharedResourceDetail"
       ]
     },
     {
@@ -16117,12 +16120,14 @@
       ],
       "state": "inProgress",
       "checks": [
-        "cc01-private"
+        "cc01-private",
+        "schema-identity-private"
       ],
-      "blocker": "Full inherited owner context remains unqualified; listed assertions cover only local Core expectations.",
+      "blocker": "Private authored document-root semantic revision/evidence and truthful local-cap subcases only; full inherited lifecycle/semantic/physical/public services remain unqualified.",
       "assertions": [
         "BUD_020_diagnosticDoesNotRetainRejectedSource",
-        "CC01_013_diagnosticTripwireSafeProjectionAndTruncation"
+        "CC01_013_diagnosticTripwireSafeProjectionAndTruncation",
+        "SCH_ID_017_privateWireCeilingHasNoForgedSharedResourceDetail"
       ]
     },
     {

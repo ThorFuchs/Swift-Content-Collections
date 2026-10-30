@@ -17,8 +17,8 @@ def main():
  name={'ContentCollectionsCore':'PublicCoreConsumer','ContentCollectionsSchema':'PublicSchemaConsumer','ContentCollectionsStorage':'PublicStorageCodecConsumer'}[a.module];folder=ROOT/'Examples'/name
  a.output.mkdir(mode=0o700)
  def run(name,source):
-  p=a.output/name;p.mkdir();r=bounded_run(base+[str(source)],ROOT,p);(p/'observation.json').write_text(json.dumps(r,indent=2)+'\n');return r,p
- positive,_=run('positive',folder/'Sources'/name/(name+'.swift'));assert positive['exitCode']==0 and positive['captureFailure'] is None
+  p=a.output/name;p.mkdir();r=bounded_run(base+([str(x) for x in source] if isinstance(source,list) else [str(source)]),ROOT,p);(p/'observation.json').write_text(json.dumps(r,indent=2)+'\n');return r,p
+ positive,_=run('positive',sorted((folder/'Sources'/name).rglob('*.swift')));assert positive['exitCode']==0 and positive['captureFailure'] is None
  negatives=[]
  expected=json.loads((folder/'negative-expectations.json').read_text())
  for name,spec in expected.items():
@@ -29,7 +29,7 @@ def main():
   reached=r['exitCode']!=0 and r['captureFailure'] is None and bool(errors) and len(intended)==len(errors)
   r.update(assertion='ORDINARY_MODULE_NEG_'+name,reached=reached,diagnostics=errors)
   (p/'observation.json').write_text(json.dumps(r,indent=2)+'\n');negatives.append(r)
- control,_=run('positive-after',folder/'Sources'/folder.name/(folder.name+'.swift'))
+ control,_=run('positive-after',sorted((folder/'Sources'/folder.name).rglob('*.swift')))
  result=dict(scope='Ordinary distinct-package-name actual-module typechecks only. No independent SwiftPM staging/resolver/link/runtime qualification. Those lanes remain separately required.',codeRevision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),owningCompilerCommand=owning,argvBase=base,actualModule=dict(path=str(module),bytes=module.stat().st_size,sha256=hashlib.sha256(module.read_bytes()).hexdigest()),module=a.module,positive=positive,negative=negatives,control=control,allReached=len(negatives)==len(expected) and all(x['reached'] for x in negatives) and control['exitCode']==0 and control['captureFailure'] is None)
  (a.output/'observation.json').write_text(json.dumps(result,indent=2)+'\n');return 0 if result['allReached'] else 1
 if __name__=='__main__':sys.exit(main())

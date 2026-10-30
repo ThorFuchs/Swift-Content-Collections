@@ -52,3 +52,15 @@ separate conformance descendant of329b171. Only902 is reported to contain the ri
 APIs; no combined candidate or merge is assumed. That new branch relationship was
 reported by coordination, not source-verified in this slice. The prior902 source
 review remains its own recorded scope. No downstream pin or remote change occurs.
+
+The added SCH_ID017 boundary probe reached actual native trusted admission, then
+failed at the private65536-byte wire cap with an incorrect shared outputBytes
+detail. The new lane now selects a failure-only SCCV projection: private local
+ceilings have nullable detail, actual ancestor capacities/native violations retain
+structured detail. Inherited constructor defaults/call policies/bytes and their
+old observations remain. All28 Schema/117 Storage methods passed after this
+correction; the unchanged Core source has100 regression methods passed. The
+original failing probe and exact original source are retained. An ordinary module
+probe driver also initially omitted the Core consumer's names support file; it is
+corrected to typecheck the complete positive source set. Neither failed attempt
+is an accepted access or runtime qualification.

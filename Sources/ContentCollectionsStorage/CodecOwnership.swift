@@ -21,6 +21,9 @@ package struct _SCCVLimits: Sendable {
 package enum _SCCVJSONCall: String { case admission, numberParse, numberRender, objectBuild, ordinalInteger, residentKey }
 /// Selected before any call. No retry escalation or change to the old schedule.
 package enum _SCCVCallPolicy:String { case standard = "sccv-owner-logical-v1", residentRoot = "sccv-json-resident-root-v1" }
+/// Failure attribution only. Existing profiles retain their exact observations;
+/// the new schema lane must not call a private wire/node cap a shared quota.
+package enum _SCCVLocalCapProjection { case inherited, schemaIdentity }
 package enum _SCCVEvent: Equatable {
     case entry, work, jsonAdmitted(_SCCVJSONCall), jsonEntered(_SCCVJSONCall), jsonReturned(_SCCVJSONCall)
     case cryptoAdmitted, cryptoBegin, cryptoBytes, cryptoUpdated, cryptoFinalize, cryptoResult
@@ -58,6 +61,7 @@ package final class _SCCVCodec {
     let callPolicy: _SCCVCallPolicy
     let regionBytes: UInt64
     let quantum: UInt64
+    private let localCapProjection: _SCCVLocalCapProjection
     private let checkOwner: (() throws -> Void)?
     private var quantumWork: UInt64 = 0
     #if DEBUG
@@ -65,8 +69,10 @@ package final class _SCCVCodec {
     package private(set) var _lastNativeLimits: JSONLimits?
     package private(set) var _lastCryptoChunkBytes: UInt64?
     #endif
-    package init(budget: _ContentBudgetLedger, limits: _SCCVLimits = .init(), callPolicy: _SCCVCallPolicy = .standard, checkOwner: (() throws -> Void)? = nil) throws {
+    package init(budget: _ContentBudgetLedger, limits: _SCCVLimits = .init(), callPolicy: _SCCVCallPolicy = .standard,
+                 localCapProjection: _SCCVLocalCapProjection = .inherited, checkOwner: (() throws -> Void)? = nil) throws {
         self.budget = budget; self.limits = limits; self.callPolicy = callPolicy; self.checkOwner = checkOwner
+        self.localCapProjection = localCapProjection
         quantum = min(limits.quantum, budget.cancellationQuantum)
         let values = [limits.wireBytes, limits.nodes, limits.items, limits.stringBytes, limits.keyBytes, limits.textBytes,
                       limits.depth, limits.numberTokenBytes, limits.numberDigits, limits.absoluteExponent]
@@ -109,8 +115,15 @@ package final class _SCCVCodec {
     }
     func fail(_ code: ContentFailureCode = .artifactEncodingInvalid) -> ContentFailure { budget.snapshot().primary ?? budget.observe(code, phase: .decoding) }
     func cap(_ amount: UInt64, _ maximum: UInt64, _ metric: ContentBudgetMetric = .outputBytes) throws {
-        guard amount <= maximum else { throw budget.observe(.limitExceeded, phase: .decoding,
-            resource: .init(metric: metric, limit: maximum, attempted: amount, overflow: false)) }
+        guard amount <= maximum else {
+            if localCapProjection == .schemaIdentity {
+                let actualCapacity = metric.kind == .capacity && budget.snapshot().caps[metric] == maximum
+                throw budget.observe(.limitExceeded, phase: .schema,
+                    resource: actualCapacity ? .init(metric: metric, limit: maximum, attempted: amount, overflow: false) : nil)
+            }
+            throw budget.observe(.limitExceeded, phase: .decoding,
+                resource: .init(metric: metric, limit: maximum, attempted: amount, overflow: false))
+        }
     }
     func adding(_ a: UInt64, _ b: UInt64) throws -> UInt64 {
         let (result, overflow) = a.addingReportingOverflow(b)

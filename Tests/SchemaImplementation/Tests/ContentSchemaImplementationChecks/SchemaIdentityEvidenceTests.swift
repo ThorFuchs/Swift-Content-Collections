@@ -252,6 +252,24 @@ private struct ForeignCanonicalCodec: _ContentSchemaCanonicalCodec {
         #expect(c.snapshot().spent[.controlBytes, default: 0] > 0 && c.snapshot().spent[.evidenceBytes, default: 0] > 0)
     }
 
+    @Test func SCH_ID_017_privateWireCeilingHasNoForgedSharedResourceDetail() throws {
+        let b = try identityBudget(), admitted = Mutex(false)
+        let codec = _SCCSchemaCanonicalCodec(_nativeProbe: { event, _ in
+            if event == .jsonReturned(.admission) { admitted.withLock { $0 = true } }
+        })
+        do {
+            // SCCV string frame:6-byte header+tag+BE8 length+65522 bytes.
+            // Native trusted admission fits, but65537 wire bytes exceed64KiB.
+            _ = try codec.encode(.init(.document(.string(String(repeating: "x", count: 65522)))), budget: b)
+            Issue.record("private wire ceiling bypassed")
+        } catch let failure as ContentFailure {
+            #expect(failure.code == .limitExceeded)
+            #expect(failure.resource == nil)
+        }
+        #expect(admitted.withLock { $0 })
+        #expect(b.snapshot().pending[.workUnits, default: 0] == 0 && b.snapshot().live[.retainedBytes, default: 0] == 0)
+    }
+
 }
 private final class SchemaDigestGate: @unchecked Sendable {
     // DispatchSemaphore supplies the test-only synchronization; no ledger lock

@@ -46,7 +46,7 @@ package struct _SCCSchemaCanonicalCodec: _ContentSchemaCanonicalCodec {
         var limits = _SCCVLimits()
         limits.wireBytes = 65536; limits.nodes = 1024; limits.items = 1024
         limits.stringBytes = 65536; limits.keyBytes = 1024; limits.textBytes = 65536
-        let value = try _SCCVCodec(budget: budget, limits: limits)
+        let value = try _SCCVCodec(budget: budget, limits: limits, localCapProjection: .schemaIdentity)
         #if DEBUG
         value._probe = { e in _nativeProbe?(e, budget) }
         #endif

@@ -26,7 +26,7 @@ class SchemaScaffoldChecks(unittest.TestCase):
   self.assertEqual(len(re.findall(r'@Test func SCH_',original.read_text())),11)
   second=ROOT/'Tests/ContentSchemaTests/SchemaIdentityEvidenceTests.swift'
   self.assertEqual(second.read_bytes(),(folder/'Tests/ContentSchemaImplementationChecks/SchemaIdentityEvidenceTests.swift').read_bytes())
-  self.assertEqual(len(re.findall(r'@Test func SCH_ID_',second.read_text())),16)
+  self.assertEqual(len(re.findall(r'@Test func SCH_ID_',second.read_text())),17)
   fixture=ROOT/'Fixtures/schema-identity-evidence-v1.json'
   self.assertEqual(fixture.read_bytes(),(ROOT/'Tests/ContentSchemaTests/Fixtures'/fixture.name).read_bytes())
   self.assertEqual(fixture.read_bytes(),(folder/'Tests/ContentSchemaImplementationChecks/Fixtures'/fixture.name).read_bytes())

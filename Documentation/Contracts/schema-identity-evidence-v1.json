@@ -38,9 +38,9 @@
       "inspectionLimits",
       "output",
       "profile",
+      "rootMode",
       "schemaProfile",
-      "sidecar",
-      "rootMode"
+      "sidecar"
     ],
     "constants": {
       "authority": "authored",
@@ -67,12 +67,12 @@
       "instanceRevision",
       "profile",
       "requiredInParent",
+      "rootMode",
       "schema",
       "scope",
       "sidecar",
       "title",
-      "titleOrigin",
-      "rootMode"
+      "titleOrigin"
     ],
     "profile": "scc.authored-root-descriptor-evidence.v1",
     "scope": "root-only",
@@ -97,7 +97,7 @@
     "absoluteURIBytes": 4096,
     "ownerControlBytesPerBoundOrEvidence": 16384
   },
-  "accounting": "All work/native reservations join actual compiled ledger ancestors. Existing finite SCCV standard call schedule and legacy numeric full debit remain unchanged. Before projection/sort/encoding reserve the existing conservative SCCV region. Before Crypto reserve exact finite full opaque-call work plus context; retained observations/evidence own actual regions after close. Charge internal canonical frames as controlBytes, actual descriptor evidence as evidenceBytes, and actual report items; no silent retry or cumulative refund.",
+  "accounting": "All work/native reservations join actual compiled ledger ancestors. Existing finite SCCV standard call schedule and legacy numeric full debit remain unchanged. Before projection/sort/encoding reserve the existing conservative SCCV region. Before Crypto reserve exact finite full opaque-call work plus context; retained observations/evidence own actual regions after close. Charge internal canonical frames as controlBytes, actual descriptor evidence as evidenceBytes, and actual report items; no silent retry or cumulative refund. New failure-only local-cap projection omits resource detail for private wire/node/text ceilings; actual ancestor capacity and native JSON violations keep their truthful structured details. Default inherited SCCV profiles and all existing bytes/call policies retain their observations.",
   "authority": "No public API accepts these ports, requests, callbacks, bytes or reports. Package adapters are trusted audited code, not a sandbox against malicious same-package conformance. Compare exact request identity and receiving ledger, rejecting replay/foreign observations. Hash success alone does not issue root evidence: actual valid complete native evaluation and all cross-bindings must finish before the private constructor.",
   "gates": [
     "Real generation/collection/descriptor namespace and complete node semantics",
