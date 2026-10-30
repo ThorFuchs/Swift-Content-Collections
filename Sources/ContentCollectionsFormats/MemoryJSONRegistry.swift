@@ -10,13 +10,26 @@ package final class _ContentMemoryJSONRegistry: Sendable {
     private let budget: _ContentBudgetLedger
     package let providerRevision: [UInt8]
     package let formatRevision: [UInt8]
-    package init(budget: _ContentBudgetLedger) throws {
+    package let completeFormatRevision: [UInt8]
+    private let hostRegistry: ContentSourceRegistry?
+    package init(budget: _ContentBudgetLedger, hostRegistry: ContentSourceRegistry? = nil) throws {
         self.budget = budget
+        if let hostRegistry, !hostRegistry.contains(ContentJSONDecoder.memoryDocumentRegistration) {
+            throw budget.observe(.incompatibleAdapterProfile,phase:.admission)
+        }
         let region = try _ContentResidentRegion.admit(bytes:1024,lifetime:.init(onRelease:{}),budget:budget)
         let provider = try _ContentSourceProfileDigest.hash(descriptor:Self.providerDefinition,budget:budget)
         let format = try _ContentSourceProfileDigest.hash(descriptor:Self.formatDefinition,budget:budget)
+        let complete = try _ContentJSONDocumentProfile.revision(budget:budget)
+        if hostRegistry != nil {
+            let registration = ContentJSONDecoder.memoryDocumentRegistration
+            try budget.checkCancellation(); try budget.charge(.workUnits,amount:64)
+            guard provider == registration.providerDefinitionFingerprint, complete == registration.formatDefinitionFingerprint else {
+                throw budget.observe(.incompatibleAdapterProfile,phase:.admission)
+            }
+        }
         try region.check(budget:budget); try budget.checkCancellation()
-        self.region = region; providerRevision = provider; formatRevision = format
+        self.region = region; providerRevision = provider; formatRevision = format; completeFormatRevision = complete; self.hostRegistry = hostRegistry
     }
     package func check(budget receiving: _ContentBudgetLedger) throws {
         guard receiving === budget else { throw receiving.observe(.evidenceMismatch,phase:.admission) }
@@ -46,7 +59,7 @@ package final class _ContentMemoryJSONRegistry: Sendable {
         guard receiving === budget else { throw receiving.observe(.evidenceMismatch,phase:.admission) }
         try region.check(budget:budget); try budget.checkCancellation(); try budget.charge(.operations,amount:1)
         guard try same(provider,"memory-bytes-v1"), try same(format,"json-document-v1"),
-              try revisionMatches(providerRevision,self.providerRevision), try revisionMatches(formatRevision,self.formatRevision) else {
+              try revisionMatches(providerRevision,self.providerRevision), try revisionMatches(formatRevision,hostRegistry == nil ? self.formatRevision : self.completeFormatRevision) else {
             throw budget.observe(.incompatibleAdapterProfile,phase:.admission)
         }
         let openingRegion = try _ContentResidentRegion.admit(bytes:512,lifetime:.init(onRelease:{}),budget:budget)

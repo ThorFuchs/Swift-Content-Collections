@@ -63,6 +63,17 @@ package final class _ContentJSONDocumentValue: Sendable {
     fileprivate init(value:JSON,region:_ContentResidentRegion) { self.value = value; self.region = region }
 }
 
+/// One definition used by the real decoder and the profile identity codec.
+package enum _ContentJSONDocumentDefinition {
+    package static func limits(work: UInt64, numeric: UInt64, live: UInt64, quantum: UInt64) -> JSONLimits {
+        var limits = JSONLimits.balanced
+        limits[.workUnits] = work; limits[.numericWorkUnits] = numeric
+        limits[.retainedBytes] = live; limits[.chunkBytes] = 262_144
+        limits[.cancellationQuantum] = Swift.min(quantum,1024)
+        return limits
+    }
+}
+
 /// Private finite strict single-document JSONStreaming consumer. No source
 /// receipt or decoder report is issued. The owning source must still prove
 /// provider finalization and extraction completion.
@@ -89,10 +100,8 @@ package actor _ContentJSONDocumentDecoder {
         defer { call.allowance.consumeRemaining(); if !transferred { call.retention.release() } }
         let region = try _ContentResidentRegion(lease:call.retention,lifetime:.init(onRelease:{}),budget:budget)
         transferred = true
-        var limits = JSONLimits.balanced
-        limits[.workUnits] = call.work; limits[.numericWorkUnits] = call.numeric!
-        limits[.retainedBytes] = call.live; limits[.chunkBytes] = 262_144
-        limits[.cancellationQuantum] = Swift.min(budget.cancellationQuantum,1024)
+        let limits = _ContentJSONDocumentDefinition.limits(work:call.work,numeric:call.numeric!,live:call.live,
+                                                           quantum:budget.cancellationQuantum)
         self.region = region; nativeLimits = limits
         iterator = JSONIteratorOwner(Stream(JSONInput(input:input,budget:budget),options:.init(limits:limits,framing:.singleDocument)).makeAsyncIterator())
         try region.check(budget:budget); try budget.checkCancellation()
