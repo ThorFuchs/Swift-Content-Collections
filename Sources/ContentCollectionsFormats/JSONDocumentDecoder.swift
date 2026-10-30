@@ -59,8 +59,11 @@ private final class JSONIteratorOwner: @unchecked Sendable {
 /// source record or completion receipt; callers retain this owner for aliases.
 package final class _ContentJSONDocumentValue: Sendable {
     package let value: JSON
+    package let effectiveLimits: JSONLimits
     private let region: _ContentResidentRegion
-    fileprivate init(value:JSON,region:_ContentResidentRegion) { self.value = value; self.region = region }
+    fileprivate init(value:JSON,region:_ContentResidentRegion,effectiveLimits:JSONLimits) {
+        self.value = value; self.region = region; self.effectiveLimits = effectiveLimits
+    }
 }
 
 /// One definition used by the real decoder and the profile identity codec.
@@ -143,7 +146,7 @@ package actor _ContentJSONDocumentDecoder {
             iterator = current
             if let value {
                 guard !wasYielded else { throw budget.observe(.invalidSourceReport,phase:.decoding) }
-                state = .yielded; return .init(value:value,region:region)
+                state = .yielded; return .init(value:value,region:region,effectiveLimits:nativeLimits)
             }
             state = .terminal; iterator = nil; self.region = nil; return nil
         } catch {

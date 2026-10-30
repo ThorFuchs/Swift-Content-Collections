@@ -14,6 +14,7 @@ private final class RootRecordIdentity: Sendable {}
 package final class _ContentMemoryJSONRootRecord: Sendable {
     private let decoded: _ContentJSONDocumentValue
     package let profileRegistration: _ContentMemoryJSONRegistry?
+    package let effectiveOptionsRevision: [UInt8]?
     fileprivate let identity = RootRecordIdentity()
     private let attempt: _ContentMemorySourceAttempt
     private let region: _ContentResidentRegion
@@ -27,8 +28,9 @@ package final class _ContentMemoryJSONRootRecord: Sendable {
     package var providerProfile: _ContentMemoryProviderProfile { attempt.grant.profile }
     package var sequence: UInt64 { 0 }
     fileprivate init(decoded: _ContentJSONDocumentValue, attempt: _ContentMemorySourceAttempt,
-                     region: _ContentResidentRegion, registration: _ContentMemoryJSONRegistry?) {
+                     region: _ContentResidentRegion, registration: _ContentMemoryJSONRegistry?, effectiveOptionsRevision: [UInt8]?) {
         self.decoded = decoded; self.attempt = attempt; self.region = region; self.profileRegistration = registration
+        self.effectiveOptionsRevision = effectiveOptionsRevision
     }
     package func belongs(to other: _ContentMemorySourceAttempt) -> Bool { attempt === other }
 }
@@ -190,8 +192,12 @@ package actor _ContentMemoryJSONRootExtractor {
             if first {
                 guard let decoded else { throw budget.observe(.incompleteSourceInput,phase:.acquisition) }
                 let owned = try _ContentResidentRegion.admit(bytes:512,lifetime:.init(onRelease:{}),budget:budget)
+                let effective = try registration.map { _ in
+                    try _ContentJSONDocumentProfile.effectiveRevision(limits:decoded.effectiveLimits,budget:budget)
+                }
                 try owned.check(budget:budget); try check(expected)
-                let record = _ContentMemoryJSONRootRecord(decoded:decoded,attempt:attempt,region:owned,registration:registration)
+                let record = _ContentMemoryJSONRootRecord(decoded:decoded,attempt:attempt,region:owned,
+                                                          registration:registration,effectiveOptionsRevision:effective)
                 emittedIdentity = record.identity; state = .yielded; return record
             }
             guard decoded == nil else { throw budget.observe(.invalidSourceReport,phase:.acquisition) }

@@ -28,7 +28,9 @@ package enum _ContentSourceProfileDigest {
     }
     /// Version-two local definition: a fixed descriptor plus a finite ordered
     /// option table, separately framed. The executing caller owns detail bytes.
-    package static func hashOptions(descriptor: StaticString, detail: [UInt8], budget: _ContentBudgetLedger) throws -> [UInt8] {
+    package enum OptionScope: Sendable, Equatable { case definition, effective }
+    package static func hashOptions(descriptor: StaticString, detail: [UInt8], scope: OptionScope = .definition,
+                                    budget: _ContentBudgetLedger) throws -> [UInt8] {
         guard descriptor.utf8CodeUnitCount <= 512, detail.count <= 8192 else {
             throw budget.observe(.invalidProfileConfiguration,phase:.admission)
         }
@@ -40,7 +42,8 @@ package enum _ContentSourceProfileDigest {
         let call = try budget.admitUnreportedCall(work:work,numeric:nil,live:5152,minimumWork:work,minimumLive:5152)
         defer { call.allowance.consumeRemaining(); call.retention.release() }
         let limits = try SCCDigestLimits(frameBytes:total+128,parts:2,labelBytes:64,chunkBytes:quantum)
-        let digest = try SCCDigest(label:"scc.source-json-profile.v2",partCount:2,limits:limits) { event in
+        let label = scope == .definition ? "scc.source-json-profile.v2" : "scc.source-json-effective.v1"
+        let digest = try SCCDigest(label:label,partCount:2,limits:limits) { event in
             try budget.checkCancellation()
             switch event {
             case .bytes(let n): try budget.charge(.workUnits,amount:n)

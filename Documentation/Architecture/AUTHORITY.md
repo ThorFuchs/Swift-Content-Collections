@@ -99,3 +99,7 @@ The scoped document-root locator profile is recorded in [source-root-locator-v1.
 The [private memory JSON registry profile](../Contracts/memory-json-registry-v1.json) binds local definitions to the actual finite route and retained value handle; it does not issue a public registry, host permit or completion authority.
 
 The [public memory source registry profile](../Contracts/public-memory-source-registry-v1.json) adds one owner-issued host selection and v2 all-limit definition binding; it grants no I/O or source completion authority.
+
+The [effective JSON options observation](../Contracts/source-effective-json-options-v1.json) binds the actual private registered invocation to its provisional record; it does not attest a binary or issue source completion authority.
+
+The [named memory source registry extension](../Contracts/named-memory-source-registry-v1.json) expands the earlier single selection to finite host-named configurations of the same actual pair. Host claims do not register arbitrary code or grant I/O authority.

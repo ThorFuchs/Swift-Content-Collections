@@ -1,0 +1,5 @@
+# Actual effective JSON option observation
+
+The registered private memory JSON route now retains the effective limits that were actually passed to `JSONValueSequence`. A distinct, domain-separated fingerprint of all 49 effective limits is computed after real decoding and bound to the same provisional source record, attempt and registration before handoff. Numeric and cancellation clamps are therefore observable separately from the registered profile's ceilings. No prior fingerprint or persistent bytes change.
+
+This observation is not an attestation of the loaded executable, an accepted decoder report, a source envelope or a source grant. The actual non-memory providers are still scaffold guards; an extensible public registry and operation-bound host permits need the real public provider, cursor, authorizer and cleanup contracts. The general public source session, build/plan-bound attempt, completed envelope, semantic closure, generation, seal and pinned reader remain open. S04, rich-host, native and release qualification also remain open. See [the scoped contract](../Contracts/source-effective-json-options-v1.json).

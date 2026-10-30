@@ -12,28 +12,34 @@ package final class _ContentMemoryJSONRegistry: Sendable {
     package let formatRevision: [UInt8]
     package let completeFormatRevision: [UInt8]
     private let hostRegistry: ContentSourceRegistry?
-    package init(budget: _ContentBudgetLedger, hostRegistry: ContentSourceRegistry? = nil) throws {
+    private let hostRegion: _ContentResidentRegion?
+    package let selectedRegistration: ContentSourceRegistry.Registration?
+    package init(budget: _ContentBudgetLedger, hostRegistry: ContentSourceRegistry? = nil,
+                 selectedRegistration: ContentSourceRegistry.Registration? = nil) throws {
         self.budget = budget
-        if let hostRegistry, !hostRegistry.contains(ContentJSONDecoder.memoryDocumentRegistration) {
-            throw budget.observe(.incompatibleAdapterProfile,phase:.admission)
-        }
+        let selected = selectedRegistration ?? (hostRegistry == nil ? nil : ContentJSONDecoder.memoryDocumentRegistration)
+        if let hostRegistry {
+            guard let selected, try hostRegistry.contains(selected,budget:budget) else { throw budget.observe(.incompatibleAdapterProfile,phase:.admission) }
+        } else if selected != nil { throw budget.observe(.incompatibleAdapterProfile,phase:.admission) }
+        let hostRegion = try hostRegistry?.admit(budget:budget)
         let region = try _ContentResidentRegion.admit(bytes:1024,lifetime:.init(onRelease:{}),budget:budget)
         let provider = try _ContentSourceProfileDigest.hash(descriptor:Self.providerDefinition,budget:budget)
         let format = try _ContentSourceProfileDigest.hash(descriptor:Self.formatDefinition,budget:budget)
         let complete = try _ContentJSONDocumentProfile.revision(budget:budget)
         if hostRegistry != nil {
-            let registration = ContentJSONDecoder.memoryDocumentRegistration
+            let registration = selected!
             try budget.checkCancellation(); try budget.charge(.workUnits,amount:64)
             guard provider == registration.providerDefinitionFingerprint, complete == registration.formatDefinitionFingerprint else {
                 throw budget.observe(.incompatibleAdapterProfile,phase:.admission)
             }
         }
-        try region.check(budget:budget); try budget.checkCancellation()
-        self.region = region; providerRevision = provider; formatRevision = format; completeFormatRevision = complete; self.hostRegistry = hostRegistry
+        try region.check(budget:budget); try hostRegion?.check(budget:budget); try budget.checkCancellation()
+        self.region = region; providerRevision = provider; formatRevision = format; completeFormatRevision = complete
+        self.hostRegistry = hostRegistry; self.hostRegion = hostRegion; self.selectedRegistration = selected
     }
     package func check(budget receiving: _ContentBudgetLedger) throws {
         guard receiving === budget else { throw receiving.observe(.evidenceMismatch,phase:.admission) }
-        try region.check(budget:receiving); try receiving.checkCancellation()
+        try region.check(budget:receiving); try hostRegion?.check(budget:receiving); try receiving.checkCancellation()
     }
     private func same(_ left: String, _ right: StaticString) throws -> Bool {
         let expected = UnsafeBufferPointer(start:right.utf8Start,count:right.utf8CodeUnitCount)
@@ -57,7 +63,7 @@ package final class _ContentMemoryJSONRegistry: Sendable {
                       source: ContentSourceID, bytes: [UInt8], maxUnit: UInt64,
                       budget receiving: _ContentBudgetLedger) throws -> _ContentRegisteredMemoryJSONOpening {
         guard receiving === budget else { throw receiving.observe(.evidenceMismatch,phase:.admission) }
-        try region.check(budget:budget); try budget.checkCancellation(); try budget.charge(.operations,amount:1)
+        try check(budget:receiving); try budget.charge(.operations,amount:1)
         guard try same(provider,"memory-bytes-v1"), try same(format,"json-document-v1"),
               try revisionMatches(providerRevision,self.providerRevision), try revisionMatches(formatRevision,hostRegistry == nil ? self.formatRevision : self.completeFormatRevision) else {
             throw budget.observe(.incompatibleAdapterProfile,phase:.admission)
