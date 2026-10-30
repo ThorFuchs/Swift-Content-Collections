@@ -85,3 +85,5 @@ The [private memory JSON root coverage observation](../Contracts/memory-json-roo
 The [optional private memory-source digest](../Contracts/memory-source-digest-v1.json) hashes the actual retained input only after provider EOF under a full native-call allowance. It is an observation, not source authorization or an envelope; see Implementation/MEMORY-SOURCE-DIGEST-NOTES.md.
 
 The [private memory JSON coordinator](../Contracts/memory-json-coordinator-v1.json) connects Acquisition's single-operation owner to the actual Formats root/coverage route through a package-only typed driver. It issues no public session or source envelope; see Implementation/MEMORY-JSON-COORDINATOR-NOTES.md.
+
+The [live source-attempt identity](../Contracts/source-attempt-identity-v1.json) adds the existing public Acquisition owner as an opaque in-process observation only. It has no public constructor or durable encoding and issues no session or envelope; see Implementation/SOURCE-ATTEMPT-IDENTITY-NOTES.md.

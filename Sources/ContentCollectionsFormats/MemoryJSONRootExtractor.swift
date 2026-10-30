@@ -12,6 +12,7 @@ package final class _ContentMemoryJSONRootRecord: Sendable {
     private let attempt: _ContentMemorySourceAttempt
     private let region: _ContentResidentRegion
     package var value: JSON { decoded.value }
+    package var attemptID: ContentSourceAttemptID { attempt.attemptID }
     package var sequence: UInt64 { 0 }
     fileprivate init(decoded: _ContentJSONDocumentValue, attempt: _ContentMemorySourceAttempt,
                      region: _ContentResidentRegion) {
@@ -29,6 +30,7 @@ package final class _ContentMemoryJSONRootCompletion: Sendable {
     private let region: _ContentResidentRegion
     private let budget: _ContentBudgetLedger
     private let summary: _ContentMemoryByteSummary
+    package var attemptID: ContentSourceAttemptID { attempt.attemptID }
     package var bytes: UInt64 { summary.bytes }
     package var units: UInt64 { summary.units }
     package var observedBlob: ContentBlobID? { summary.observedBlob }
@@ -67,6 +69,7 @@ package final class _ContentMemoryJSONRootCoverage: Sendable {
     private let record: _ContentMemoryJSONRootRecord
     private let region: _ContentResidentRegion
     private let budget: _ContentBudgetLedger
+    package var attemptID: ContentSourceAttemptID { completion.attemptID }
     package var observedBlob: ContentBlobID? { completion.observedBlob }
     package var sourceBytes: UInt64 { completion.bytes }
     package var providerUnits: UInt64 { completion.units }
