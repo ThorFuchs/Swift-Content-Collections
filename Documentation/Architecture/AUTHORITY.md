@@ -65,3 +65,5 @@ The [private memory byte cursor profile](../Contracts/acquisition-memory-byte-cu
 The [private memory byte pump profile](../Contracts/acquisition-memory-pump-v1.json) adds an exclusive async ownership boundary over the private cursor; it cannot issue source completion. The separate S04 candidate observation is recorded in Implementation/S04-PUBLIC-CANDIDATE-NOTES.md and changes no selected pin or integration gate.
 
 The [restricted Acquisition byte-input profile](../Contracts/acquisition-byte-input-v1.json) adds the existing `ContentByteInput` and `ContentByteChunk` public carriers with private construction and a private bounded memory port. It does not issue a source session or establish decoder/extractor completion; see Implementation/ACQUISITION-BYTE-INPUT-NOTES.md.
+
+The [private strict JSON-document pull profile](../Contracts/json-document-pull-v1.json) uses the selected public JSONStreaming route and finite unreported-call ownership; it does not issue source completion, a public decoder or accepted content. See Implementation/JSON-DOCUMENT-PULL-NOTES.md.
