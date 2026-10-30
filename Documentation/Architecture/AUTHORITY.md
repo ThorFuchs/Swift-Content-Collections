@@ -73,3 +73,5 @@ The [private byte-demand operation gate](../Contracts/acquisition-demand-token-v
 The [private memory JSON operation owner](../Contracts/memory-json-read-owner-v1.json) composes the demand gate, actual JSONStreaming and provider finalization without issuing a source envelope. See Implementation/MEMORY-JSON-READ-OWNER-NOTES.md; the host grant, semantic closure, seal and reader gates remain open.
 
 Current bounded implementation observations: [source identity](../Implementation/SOURCE-IDENTITY-NOTES.md) and [rich-host readiness](../Implementation/RICH-HOST-READINESS-2026-10-30.md). These notes record scope and unresolved qualification; they do not supersede normative contracts.
+
+The [private named memory attempt](../Contracts/memory-source-attempt-v1.json) is an in-process prerequisite with no public attempt, grant or completed-source authority. See Implementation/MEMORY-SOURCE-ATTEMPT-NOTES.md.

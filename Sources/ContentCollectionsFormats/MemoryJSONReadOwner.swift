@@ -2,11 +2,12 @@ import ContentCollectionsCore
 import ContentCollectionsAcquisition
 
 /// A private operation owner joining the existing token-gated memory input and
-/// strict JSON decoder. It has no host grant, source/attempt identity, extractor,
+/// strict JSON decoder. It has no host grant, public source/attempt identity, extractor,
 /// coverage/consistency receipt, or source-envelope authority.
 package actor _ContentMemoryJSONReadOwner {
     private enum State { case ready, reading, exhausted, finishing, finished, aborted, failed(ContentFailure) }
     private var state: State = .ready
+    private let attempt: _ContentMemorySourceAttempt?
     private let gate: _ContentByteDemandGate
     private let port: _ContentMemoryByteInputPort
     private let decoder: _ContentJSONDocumentDecoder
@@ -18,13 +19,16 @@ package actor _ContentMemoryJSONReadOwner {
     package func _setAfterDecode(_ hook: (@Sendable () async -> Void)?) { afterDecode = hook }
     package func _setAfterProviderFinish(_ hook: (@Sendable () async -> Void)?) { afterProviderFinish = hook }
     #endif
-    package init(bytes: [UInt8], maxUnit: UInt64, budget: _ContentBudgetLedger) throws {
+    package init(bytes: [UInt8], maxUnit: UInt64, budget: _ContentBudgetLedger, source: ContentSourceID? = nil) throws {
         self.budget = budget
         let region = try _ContentResidentRegion.admit(bytes:1024,lifetime:.init(onRelease:{}),budget:budget)
-        let (input, gate, port) = try _ContentMemoryByteInputPort.operationBoundMemory(bytes:bytes,maxUnit:maxUnit,budget:budget)
+        let attempt = try source.map { try _ContentMemorySourceAttempt.open(source:$0,bytes:bytes,maxUnit:maxUnit,budget:budget) }
+        let (input, gate, port): (ContentByteInput, _ContentByteDemandGate, _ContentMemoryByteInputPort)
+        if let attempt { (input, gate, port) = (attempt.input, attempt.gate, attempt.port) }
+        else { (input, gate, port) = try _ContentMemoryByteInputPort.operationBoundMemory(bytes:bytes,maxUnit:maxUnit,budget:budget) }
         let decoder = try _ContentJSONDocumentDecoder(input:input,budget:budget)
         try region.check(budget:budget); try budget.checkCancellation()
-        self.gate = gate; self.port = port; self.decoder = decoder; self.region = region
+        self.attempt = attempt; self.gate = gate; self.port = port; self.decoder = decoder; self.region = region
     }
     private func map(_ error:Error) -> ContentFailure {
         if let f = error as? ContentFailure { return budget.forward(f) }
