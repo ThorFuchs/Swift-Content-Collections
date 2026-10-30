@@ -30,6 +30,7 @@ package final class _ContentMemoryJSONRootCompletion: Sendable {
     private let budget: _ContentBudgetLedger
     package let bytes: UInt64
     package let units: UInt64
+    fileprivate var expectedMemoryBytes: UInt64 { attempt.memoryByteCount }
     package var decodedDocuments: UInt64 { 1 }
     package var selectedRecords: UInt64 { 1 }
     fileprivate init(attempt: _ContentMemorySourceAttempt, identity: RootRecordIdentity, region: _ContentResidentRegion,
@@ -41,12 +42,70 @@ package final class _ContentMemoryJSONRootCompletion: Sendable {
     /// reissue the observation or turn it into a source envelope.
     package func verify(record: _ContentMemoryJSONRootRecord, budget receiving: _ContentBudgetLedger) throws {
         guard receiving === budget else { throw receiving.observe(.evidenceMismatch,phase:.acquisition) }
-        try region.check(budget:receiving); try receiving.checkCancellation()
-        try receiving.charge(.operations,amount:1); try receiving.charge(.workUnits,amount:1)
-        guard record.belongs(to:attempt) && record.identity === identity && record.sequence == 0 else {
-            throw receiving.observe(.evidenceMismatch,phase:.acquisition)
+        do {
+            try region.check(budget:receiving); try receiving.checkCancellation()
+            try receiving.charge(.operations,amount:1); try receiving.charge(.workUnits,amount:1)
+            guard record.belongs(to:attempt) && record.identity === identity && record.sequence == 0 else {
+                throw receiving.observe(.evidenceMismatch,phase:.acquisition)
+            }
+            try receiving.checkCancellation()
+        } catch {
+            if let f = error as? ContentFailure { throw receiving.forward(f) }
+            if let f = error as? ContentBudgetFailure { throw receiving.forward(f.failure) }
+            if error is CancellationError { throw receiving.observe(.cancelled,phase:.acquisition) }
+            throw receiving.observe(.upstreamFailure,phase:.acquisition)
         }
-        try receiving.checkCancellation()
+    }
+}
+
+/// Finite coverage of the exact memory buffer captured at attempt creation.
+/// This is not a public coverage receipt, source envelope or snapshot proof.
+package final class _ContentMemoryJSONRootCoverage: Sendable {
+    private let completion: _ContentMemoryJSONRootCompletion
+    private let record: _ContentMemoryJSONRootRecord
+    private let region: _ContentResidentRegion
+    private let budget: _ContentBudgetLedger
+    package var sourceBytes: UInt64 { completion.bytes }
+    package var providerUnits: UInt64 { completion.units }
+    package var visitedDocuments: UInt64 { completion.decodedDocuments }
+    package var selectedRecords: UInt64 { completion.selectedRecords }
+    private init(completion: _ContentMemoryJSONRootCompletion, record: _ContentMemoryJSONRootRecord,
+                 region: _ContentResidentRegion, budget: _ContentBudgetLedger) {
+        self.completion = completion; self.record = record; self.region = region; self.budget = budget
+    }
+    package static func validate(completion: _ContentMemoryJSONRootCompletion,
+                                 record: _ContentMemoryJSONRootRecord,
+                                 budget: _ContentBudgetLedger) throws -> Self {
+        do {
+            try completion.verify(record:record,budget:budget)
+            guard completion.bytes == completion.expectedMemoryBytes,
+                  completion.decodedDocuments == 1, completion.selectedRecords == 1 else {
+                throw budget.observe(.sourceCoverageUnsatisfied,phase:.acquisition)
+            }
+            let region = try _ContentResidentRegion.admit(bytes:512,lifetime:.init(onRelease:{}),budget:budget)
+            try region.check(budget:budget); try completion.verify(record:record,budget:budget)
+            try budget.checkCancellation()
+            return .init(completion:completion,record:record,region:region,budget:budget)
+        } catch {
+            if let f = error as? ContentFailure { throw budget.forward(f) }
+            if let f = error as? ContentBudgetFailure { throw budget.forward(f.failure) }
+            if error is CancellationError { throw budget.observe(.cancelled,phase:.acquisition) }
+            throw budget.observe(.upstreamFailure,phase:.acquisition)
+        }
+    }
+    package func verify(record: _ContentMemoryJSONRootRecord, budget receiving: _ContentBudgetLedger) throws {
+        guard receiving === budget else { throw receiving.observe(.evidenceMismatch,phase:.acquisition) }
+        do {
+            try region.check(budget:receiving)
+            try completion.verify(record:record,budget:receiving)
+            guard self.record === record else { throw receiving.observe(.evidenceMismatch,phase:.acquisition) }
+            try receiving.checkCancellation()
+        } catch {
+            if let f = error as? ContentFailure { throw receiving.forward(f) }
+            if let f = error as? ContentBudgetFailure { throw receiving.forward(f.failure) }
+            if error is CancellationError { throw receiving.observe(.cancelled,phase:.acquisition) }
+            throw receiving.observe(.upstreamFailure,phase:.acquisition)
+        }
     }
 }
 

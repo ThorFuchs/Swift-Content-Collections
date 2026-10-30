@@ -7,26 +7,28 @@ package final class _ContentMemorySourceAttempt: Sendable {
     private let name: _ContentAdmittedSourceName
     private let region: _ContentResidentRegion
     private let budget: _ContentBudgetLedger
+    package let memoryByteCount: UInt64
     package let input: ContentByteInput
     package let gate: _ContentByteDemandGate
     package let port: _ContentMemoryByteInputPort
 
     private init(name: _ContentAdmittedSourceName, region: _ContentResidentRegion,
-                 budget: _ContentBudgetLedger, input: ContentByteInput,
+                 budget: _ContentBudgetLedger, memoryByteCount: UInt64, input: ContentByteInput,
                  gate: _ContentByteDemandGate, port: _ContentMemoryByteInputPort) {
         self.name = name; self.region = region; self.budget = budget
-        self.input = input; self.gate = gate; self.port = port
+        self.memoryByteCount = memoryByteCount; self.input = input; self.gate = gate; self.port = port
     }
 
     package static func open(source: ContentSourceID, bytes: [UInt8], maxUnit: UInt64,
                              budget: _ContentBudgetLedger) throws -> Self {
         do {
             try budget.checkCancellation()
+            guard let count = UInt64(exactly: bytes.count) else { throw budget.observe(.counterOverflow, phase: .admission) }
             let name = try _ContentAdmittedSourceName.admit(source, budget: budget)
             let region = try _ContentResidentRegion.admit(bytes: 512, lifetime: .init(onRelease: {}), budget: budget)
             let (input, gate, port) = try _ContentMemoryByteInputPort.operationBoundMemory(bytes: bytes, maxUnit: maxUnit, budget: budget)
             try region.check(budget: budget); try budget.checkCancellation()
-            return .init(name: name, region: region, budget: budget, input: input, gate: gate, port: port)
+            return .init(name: name, region: region, budget: budget, memoryByteCount: count, input: input, gate: gate, port: port)
         } catch {
             if let f = error as? ContentFailure { throw budget.forward(f) }
             if let f = error as? ContentBudgetFailure { throw budget.forward(f.failure) }
