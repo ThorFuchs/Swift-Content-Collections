@@ -1,0 +1,11 @@
+{
+  "profile": "scc-private-memory-object-stage-v1",
+  "scope": "Finite single-owner process-resident physical-frame staging and post-finish fetching only. Not a store backend, accepted generation, seal, reader, activity session or generation pin.",
+  "extends": ["S09-BYTE-TREES-AND-TABLES", "S09-API-AND-BACKEND-PORTS", "S14-BUDGET-LEDGER"],
+  "ownership": "Pre-reserve bounded index capacity. Before copying each unique frame, reserve a distinct actual ledger lease. An extracted frame retains that lease after stage close or parent ledger close. No unmetered variable-size allocation is intentionally performed by this owner before its corresponding reservation.",
+  "limits": "At most 4096 objects and 33554432 aggregate frame bytes, with existing SCCK frame limit and actual ancestor work/operation/live/cancellation caps. Exact byte comparisons and copy quanta are charged. Local capacity denial is storeCapacityExceeded, with no invented shared resource detail.",
+  "state": "One synchronous non-Sendable owner. Puts only before finish; fetch only after finish. Same ID and identical bytes deduplicate; conflicting bytes fail and abort the incomplete stage. Staging failure clears provisional frames; failed reads preserve finished frames until owner release. Abort is idempotent. No concurrent or cross-process backend semantics are claimed.",
+  "trust": "A staged frame and ID are unqualified. The existing SCCK/SCCT verifier checks the appropriate domain, proof and independently supplied anchor. A completed private root/directory pair does not issue a seal, manifest, pin, exposure or accepted generation.",
+  "unchanged": "No public declaration, owner, product, target, lock pin, existing physical bytes or immutable specification packet changes.",
+  "remaining": ["Atomic generation selection and pin registration", "Complete manifest, seal, semantic metadata and authenticated read catalog", "Public memory backend, read scope, operation close/race handling and accepted exposure", "Actual S04 and separately distributed rich Liquid/Vapor contracts and coordinated migration", "Native, cross-platform, optimized, sanitizer and release qualification"]
+}

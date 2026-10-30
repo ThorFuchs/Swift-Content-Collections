@@ -1,5 +1,7 @@
 # Specification authority and scope
 
+[Private bounded physical staging](../Contracts/memory-object-stage-v1.json) owns process-resident frame copies under real ledger leases; it is not a generation store or pin. See Implementation/MEMORY-OBJECT-STAGE-NOTES.md.
+
 [The bounded private SCCC owner](../Contracts/continuation-owner-v1.json) preserves the S09 wire, binds independently supplied expected metadata and owns token retention without a pin. It does not establish a reader or accepted generation; see Implementation/CONTINUATION-OWNER-NOTES.md.
 
 [The private root nullability observation](../Contracts/root-nullability-observation-v1.json)
