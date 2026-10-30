@@ -9,3 +9,5 @@
 | QUAL-LANES | Nine target lanes specified; none qualified by S16 | Implement portable/native checks on suitable hosts | Actual compiler/SDK/OS/arch/store/peer/media/fault evidence per claimed capability |
 
 The JSON/Liquid head comparison above was observed for S16 and retains that historical scope. The current S04 update is an owner-reported upstream work status, not an independently qualified delivery. [RC1 foundation notes](RC1-M0-NOTES.md) and [current scoped status](rc1-foundations-status-v1.json) record the continuation. No candidate or selected pin was changed. Full rich-host/repository readiness remains false. S16 closes only scaffold materialization (READY-10); runtime gates are not reopened as design debates and not silently waived.
+
+On 30 October 2026, a separate public-only spike resolved Swift-JSON candidate `c9a5a4cd0c71a6c14fd743622d62026798b4b79d` and reached the bounded interface assertions recorded in [S04 public candidate notes](S04-PUBLIC-CANDIDATE-NOTES.md). This is a candidate observation, not release qualification, Content integration or a change to the selected pin.

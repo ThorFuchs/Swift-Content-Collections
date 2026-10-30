@@ -1,0 +1,6 @@
+{
+  "scope": "Private single-demand asynchronous memory byte pump, Mac arm64 debug",
+  "newAssertions": ["ACQ_PUMP_001", "ACQ_PUMP_002", "ACQ_PUMP_003", "ACQ_PUMP_004"],
+  "qualification": "Actual private Acquisition harness, deterministic actor suspension and finish checkpoints; these checks do not certify public source completion.",
+  "remaining": ["Source authorization, grant, public registry and source session", "Byte and structured decode/extract terminal receipts, coverage, consistency and cleanup", "Compiler and Schema semantic authority, typed table/artifact closure, seal and reader", "Actual S04 Content integration, selected-pin qualification and migration", "Rich host, native and release qualification"]
+}
