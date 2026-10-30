@@ -95,3 +95,5 @@ The [final memory-source cleanup profile](../Contracts/memory-source-final-clean
 The scoped document-root locator profile is recorded in [source-root-locator-v1.json](../Contracts/source-root-locator-v1.json); its public data value does not issue source or read authority.
 
 [Private invocation-owned memory grant and selected profiles](../Contracts/memory-source-grant-v1.json) bind the actual memory route only; host authorization and public source-session issuance remain open.
+
+The [private memory JSON registry profile](../Contracts/memory-json-registry-v1.json) binds local definitions to the actual finite route and retained value handle; it does not issue a public registry, host permit or completion authority.

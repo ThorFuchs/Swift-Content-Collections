@@ -18,11 +18,11 @@ package actor _ContentMemoryJSONSessionDriver: _ContentMemorySessionDriver {
     nonisolated private let claimed = Mutex(false)
     nonisolated private let budget: _ContentBudgetLedger
     nonisolated private let region: _ContentResidentRegion
-    package init(attempt: _ContentMemorySourceAttempt, budget: _ContentBudgetLedger) throws {
+    package init(attempt: _ContentMemorySourceAttempt, budget: _ContentBudgetLedger, registration: _ContentMemoryJSONRegistry? = nil) throws {
         self.budget = budget
-        try attempt.check(budget:budget)
+        try attempt.check(budget:budget); try registration?.check(budget:budget)
         region = try _ContentResidentRegion.admit(bytes:1024,lifetime:.init(onRelease:{}),budget:budget)
-        extractor = try _ContentMemoryJSONRootExtractor(attempt:attempt,budget:budget)
+        extractor = try _ContentMemoryJSONRootExtractor(attempt:attempt,budget:budget,registration:registration)
         try region.check(budget:budget); try budget.checkCancellation()
     }
     nonisolated package func claim(budget receiving: _ContentBudgetLedger) throws {

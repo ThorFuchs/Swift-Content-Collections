@@ -13,9 +13,13 @@ private final class RootRecordIdentity: Sendable {}
 /// local attempt stay live together; this cannot certify a source envelope.
 package final class _ContentMemoryJSONRootRecord: Sendable {
     private let decoded: _ContentJSONDocumentValue
+    package let profileRegistration: _ContentMemoryJSONRegistry?
     fileprivate let identity = RootRecordIdentity()
     private let attempt: _ContentMemorySourceAttempt
     private let region: _ContentResidentRegion
+    /// Copying this handle retains the actual admitted decoder region. A native
+    /// JSON value copied out of it is a plain host-owned value export.
+    package var retainedValue: _ContentJSONDocumentValue { decoded }
     package var value: JSON { decoded.value }
     package var attemptID: ContentSourceAttemptID { attempt.attemptID }
     package var locator: ContentSourceRecordLocator { .documentRoot }
@@ -23,8 +27,8 @@ package final class _ContentMemoryJSONRootRecord: Sendable {
     package var providerProfile: _ContentMemoryProviderProfile { attempt.grant.profile }
     package var sequence: UInt64 { 0 }
     fileprivate init(decoded: _ContentJSONDocumentValue, attempt: _ContentMemorySourceAttempt,
-                     region: _ContentResidentRegion) {
-        self.decoded = decoded; self.attempt = attempt; self.region = region
+                     region: _ContentResidentRegion, registration: _ContentMemoryJSONRegistry?) {
+        self.decoded = decoded; self.attempt = attempt; self.region = region; self.profileRegistration = registration
     }
     package func belongs(to other: _ContentMemorySourceAttempt) -> Bool { attempt === other }
 }
@@ -131,6 +135,7 @@ package actor _ContentMemoryJSONRootExtractor {
     private var state: State = .ready
     private var emittedIdentity: RootRecordIdentity?
     private let reader: _ContentMemoryJSONReadOwner
+    private let registration: _ContentMemoryJSONRegistry?
     private let attempt: _ContentMemorySourceAttempt
     private let region: _ContentResidentRegion
     private let budget: _ContentBudgetLedger
@@ -140,13 +145,13 @@ package actor _ContentMemoryJSONRootExtractor {
     package func _setAfterRead(_ hook: (@Sendable () async -> Void)?) { afterRead = hook }
     package func _setAfterFinish(_ hook: (@Sendable () async -> Void)?) { afterFinish = hook }
     #endif
-    package init(attempt: _ContentMemorySourceAttempt, budget: _ContentBudgetLedger) throws {
+    package init(attempt: _ContentMemorySourceAttempt, budget: _ContentBudgetLedger, registration: _ContentMemoryJSONRegistry? = nil) throws {
         self.budget = budget
-        try attempt.check(budget:budget)
+        try attempt.check(budget:budget); try registration?.check(budget:budget)
         let region = try _ContentResidentRegion.admit(bytes:1024,lifetime:.init(onRelease:{}),budget:budget)
         let reader = try _ContentMemoryJSONReadOwner(attempt:attempt,budget:budget)
         try region.check(budget:budget); try budget.checkCancellation()
-        self.attempt = attempt; self.reader = reader; self.region = region
+        self.attempt = attempt; self.reader = reader; self.region = region; self.registration = registration
     }
     private func map(_ error: Error) -> ContentFailure {
         if let f = error as? ContentFailure { return budget.forward(f) }
@@ -186,7 +191,7 @@ package actor _ContentMemoryJSONRootExtractor {
                 guard let decoded else { throw budget.observe(.incompleteSourceInput,phase:.acquisition) }
                 let owned = try _ContentResidentRegion.admit(bytes:512,lifetime:.init(onRelease:{}),budget:budget)
                 try owned.check(budget:budget); try check(expected)
-                let record = _ContentMemoryJSONRootRecord(decoded:decoded,attempt:attempt,region:owned)
+                let record = _ContentMemoryJSONRootRecord(decoded:decoded,attempt:attempt,region:owned,registration:registration)
                 emittedIdentity = record.identity; state = .yielded; return record
             }
             guard decoded == nil else { throw budget.observe(.invalidSourceReport,phase:.acquisition) }
