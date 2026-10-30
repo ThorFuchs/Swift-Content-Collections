@@ -69,3 +69,5 @@ The [restricted Acquisition byte-input profile](../Contracts/acquisition-byte-in
 The [private strict JSON-document pull profile](../Contracts/json-document-pull-v1.json) uses the selected public JSONStreaming route and finite unreported-call ownership; it does not issue source completion, a public decoder or accepted content. See Implementation/JSON-DOCUMENT-PULL-NOTES.md.
 
 The [private byte-demand operation gate](../Contracts/acquisition-demand-token-v1.json) binds a finite memory-input pull to an active identity and rechecks it after suspension. It does not establish source/attempt authority or source completion; see Implementation/ACQUISITION-DEMAND-TOKEN-NOTES.md.
+
+The [private memory JSON operation owner](../Contracts/memory-json-read-owner-v1.json) composes the demand gate, actual JSONStreaming and provider finalization without issuing a source envelope. See Implementation/MEMORY-JSON-READ-OWNER-NOTES.md; the host grant, semantic closure, seal and reader gates remain open.

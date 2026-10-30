@@ -1,0 +1,6 @@
+{
+  "scope": "Private token-gated memory JSON document operation and local provider finalization; Mac arm64 debug",
+  "assertions": ["JSON_OWNER_001", "JSON_OWNER_002", "JSON_OWNER_003", "JSON_OWNER_004", "JSON_OWNER_005", "JSON_OWNER_006", "JSON_OWNER_007"],
+  "implemented": ["Real selected JSONStreaming decoder over token-gated memory input", "Outer operation rechecks and exclusive demand", "Actual decoder EOF and memory provider finalization before unqualified counts", "Abort/failure/output lease boundaries"],
+  "remaining": ["Host source/attempt identity, registry, scoped grant and public session", "Extractor receipts, coverage/consistency, bounded cleanup report and completed source envelope", "Compiler/Schema semantics, typed closure, seal and pinned reader", "S04 selected-pin migration/integration, rich host, native and release"]
+}
