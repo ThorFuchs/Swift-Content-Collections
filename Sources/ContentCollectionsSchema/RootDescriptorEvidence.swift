@@ -33,6 +33,7 @@ package final class _ContentBoundAuthoredSchema: Sendable {
     }
     package func close() { compiled.close() }
     fileprivate var budget: _ContentBudgetLedger { compiled._identityBudget }
+    fileprivate var document: JSON { compiled._canonicalDocument }
     fileprivate func evaluate(_ instance: JSON) throws -> ContentSchemaEvaluation { try compiled.evaluate(instance) }
     fileprivate func canonical(_ input: _ContentSchemaCanonicalInput) throws -> any _ContentSchemaCanonicalObservation {
         try Self.canonical(input, codec: codec, budget: budget)
@@ -60,6 +61,11 @@ package final class _ContentRootDescriptorEvidence: Sendable {
     package var variantRevision: ContentRevisionID { canonical.revision }
     package var canonicalBytes: [UInt8] { canonical.wire }
     package var effectiveLimits: JSONLimits { evaluation.nativeLimits }
+    /// Separately scoped, nonpersistent constraint observation. It does not
+    /// change the historical root evidence bytes or issue a descriptor.
+    package func observeRootNullability() throws -> _ContentRootNullabilityObservation {
+        try _ContentRootNullabilityObservation.issue(evidence: self, document: bound.document, budget: bound.budget)
+    }
     private let bound: _ContentBoundAuthoredSchema
     private let evaluation: ContentSchemaEvaluation
     private let instance: any _ContentSchemaCanonicalObservation
@@ -131,5 +137,62 @@ package final class _ContentRootDescriptorEvidence: Sendable {
         if case .null = instance { allowsNull = .known(true) } else { allowsNull = .undetermined(.unsupportedSummary) }
         return .init(title: title, description: description, titleExplicit: titleExplicit,
                      descriptionExplicit: descriptionExplicit, allowsNull: allowsNull, annotations: annotations)
+    }
+}
+
+/// A proof under the already compiled, closed atomic-root profile. The retained
+/// evidence owns the actual successful native evaluation and its ancestry.
+package final class _ContentRootNullabilityObservation: Sendable {
+    package let allowsNull: ContentConstraintKnowledge<Bool>
+    private let evidence: _ContentRootDescriptorEvidence
+    private let region: _ContentResidentRegion
+    private init(evidence: _ContentRootDescriptorEvidence, value: ContentConstraintKnowledge<Bool>, region: _ContentResidentRegion) {
+        self.evidence = evidence; allowsNull = value; self.region = region
+    }
+    fileprivate static func issue(evidence: _ContentRootDescriptorEvidence, document: JSON,
+                                  budget: _ContentBudgetLedger) throws -> Self {
+        do {
+            try budget.checkCancellation(); try budget.charge(.operations, amount: 1)
+            try budget.charge(.reportItems, amount: 1)
+            let region = try _ContentResidentRegion.admit(bytes: 1024, lifetime: .init(onRelease: {}), budget: budget)
+            var value = evidence.facts.allowsNull
+            // Actual accepted null is already a proof. For a non-null instance,
+            // an explicit type excluding null is sufficient even with const or
+            // enum present. Inclusion of null is not sufficient: other keywords
+            // can still reject it. No instance kind is used as a schema type.
+            if case .undetermined = value, case .object(let object) = document {
+                for member in object {
+                    try budget.checkCancellation()
+                    guard try SchemaCalls.equal(member.key.string, "type", budget: budget) else { continue }
+                    let types: [JSON]?
+                    switch member.value {
+                    case .string: types = [member.value]
+                    case .array(let array):
+                        types = !array.isEmpty && array.count <= 7 ? Array(array) : nil
+                    default: types = nil
+                    }
+                    guard let types else { break }
+                    // Schema compilation is the authority for valid declarations;
+                    // this closed calculus declines any unfamiliar shape/token.
+                    var valid = true, hasNull = false
+                    for item in types {
+                        guard case .string(let name) = item else { valid = false; break }
+                        var recognized = false
+                        for candidate in ["null", "boolean", "object", "array", "number", "integer", "string"] {
+                            if try SchemaCalls.equal(name, candidate, budget: budget) {
+                                recognized = true
+                                if candidate == "null" { hasNull = true }
+                                break
+                            }
+                        }
+                        if !recognized { valid = false; break }
+                    }
+                    if valid && !hasNull { value = .known(false) }
+                    break
+                }
+            }
+            try region.check(budget: budget); try budget.checkCancellation()
+            return .init(evidence: evidence, value: value, region: region)
+        } catch { throw SchemaCalls.map(error, budget: budget) }
     }
 }

@@ -1,0 +1,10 @@
+{
+  "profile": "scc-authored-root-nullability-observation-v1",
+  "scope": "A private, nonpersistent observation derived only from an already issued valid complete root evaluation in the closed authored atomic-root document profile.",
+  "extends": ["S05-DESCRIPTORS: Constraint knowledge", "schema-identity-evidence-v1.json"],
+  "compatibility": "Additive observation; no changes to existing root evidence records, their canonical bytes, domains, profiles, identities, public owners or dependency graph. This does not change the historical root evidence knowledge field.",
+  "proof": "An actually valid null evaluation retains known(true). For an actual valid non-null evaluation, an explicitly declared root type string or finite array of recognized Draft 2020-12 types excluding null proves known(false). A type admitting null, absent type, boolean schema or unrecognized declaration remains undetermined; const and enum are never used to infer nullability. No instance kind is converted into a schema type. Actual native compilation and the closed root keyword inspection precede the observation.",
+  "ownership": "Schema owns a package-only observation with a private constructor. It retains the original bound root evidence and its real native/canonical ownership ancestry, plus an independently admitted 1024-byte live region. Each issue charges one operation, one report item and metered UTF8 comparisons; cancellation is checked during owned work and before return. No public issuer, accepted descriptor, generation, persisted artifact, plan or exposure follows.",
+  "limits": "Only one root type string or an array of at most seven recognized types is inspected. Any unfamiliar shape remains undetermined. No schema traversal, reference engine or inference engine is introduced.",
+  "gates": ["Complete effective descriptors, child locations and contributor context", "Semantic plan, descriptor IDs, physical metadata and validated generation/read/pin/seal issuance", "Actual S04 upstream delivery and qualified migration", "Rich Liquid host and separate adapter/Vapor migration", "Native and remaining platform, optimized, scale and release qualification"]
+}

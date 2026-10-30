@@ -1,5 +1,10 @@
 # Specification authority and scope
 
+[The private root nullability observation](../Contracts/root-nullability-observation-v1.json)
+adds a separately scoped proof for explicit root types in the existing closed
+authored profile. Existing evidence bytes and identities remain unchanged; no
+accepted descriptor or exposure is issued. See Implementation/ROOT-NULLABILITY-OBSERVATION-NOTES.md.
+
 [The private authored document-root identity/evidence lane](../Contracts/schema-identity-evidence-v1.json) adds real SCCV/Crypto semantic revisions and complete root annotation provenance through Core pure ports. It issues no persisted artifacts, generation-local ContentDescriptor, read scope or exposure. Its new private domains do not replace S08 artifact-record identity or any existing bytes. Current scope is Implementation/schema-identity-evidence-status-v1.json.
 
 
