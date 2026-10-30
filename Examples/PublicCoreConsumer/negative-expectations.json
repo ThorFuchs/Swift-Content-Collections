@@ -430,5 +430,20 @@
     "member": "_ContentSchemaReportRole",
     "reason": "has no member named",
     "positiveControl": "Public Core surface and positive-after-negatives"
+  },
+  "schema-canonical-codec": {
+    "member": "_ContentSchemaCanonicalCodec",
+    "reason": "has no member named",
+    "type": "_ContentSchemaCanonicalCodec"
+  },
+  "schema-canonical-request": {
+    "member": "_ContentSchemaCanonicalRequest",
+    "reason": "has no member named",
+    "type": "_ContentSchemaCanonicalRequest"
+  },
+  "schema-canonical-observation": {
+    "member": "_ContentSchemaCanonicalObservation",
+    "reason": "has no member named",
+    "type": "_ContentSchemaCanonicalObservation"
   }
 }

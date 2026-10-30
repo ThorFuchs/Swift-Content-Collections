@@ -1,5 +1,8 @@
 # Normative contract index
 
+The private [authored-root identity/evidence contract](schema-identity-evidence-v1.json) binds actual schema/empty-registry/requested-profile/instance revisions and root-only descriptor evidence. Current status and qualification are separate from the historical baseline.
+
+
 [Authored atomic-root Schema](schema-authored-root-v1.json) is the first native
 compile/evaluate/report lane. It is not full S05 or accepted descriptor authority;
 [current scope](../Implementation/schema-authored-root-status-v1.json) identifies

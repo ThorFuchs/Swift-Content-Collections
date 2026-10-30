@@ -64,7 +64,7 @@ let package = Package(
         .testTarget(name: "ContentArtifactCodecTests", dependencies: ["ContentCollectionsStorage", "ContentCollectionsCore", .product(name: "JSON", package: "Swift-JSON"), .product(name: "JSONSchema", package: "Swift-JSON")], exclude: ["README.md", "Fixtures"]),
         .testTarget(name: "ContentStorageTests", dependencies: ["ContentCollectionsStorage"], exclude: ["README.md"]),
         .testTarget(name: "ContentSQLiteStoreTests", dependencies: ["ContentCollectionsSQLiteStore"], exclude: ["README.md"]),
-        .testTarget(name: "ContentSchemaTests", dependencies: ["ContentCollectionsSchema", "ContentCollectionsCore", .product(name: "JSON", package: "Swift-JSON"), .product(name: "JSONSchema", package: "Swift-JSON")], exclude: ["README.md"]),
+        .testTarget(name: "ContentSchemaTests", dependencies: ["ContentCollectionsSchema", "ContentCollectionsCore", "ContentCollectionsStorage", .product(name: "JSON", package: "Swift-JSON"), .product(name: "JSONSchema", package: "Swift-JSON")], exclude: ["README.md", "Fixtures"]),
         .testTarget(name: "ContentAcquisitionTests", dependencies: ["ContentCollectionsAcquisition"], exclude: ["README.md"]),
         .testTarget(name: "ContentFormatTests", dependencies: ["ContentCollectionsFormats"], exclude: ["README.md"]),
         .testTarget(name: "ContentNativeFormatTests", dependencies: ["ContentCollectionsYAML", "ContentCollectionsTOML", "ContentCollectionsXML"], exclude: ["README.md"]),

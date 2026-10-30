@@ -1,0 +1,208 @@
+{
+  "profile": "scc-schema-identity-evidence-status-v1",
+  "base": "8b06e130b3caa9496e4c2aecc42b9b2328e349d8",
+  "scope": "Private actual authored document-root schema identities and complete root-only descriptor evidence, not public ContentDescriptor or accepted semantic artifact",
+  "state": "private27Core100Storage117ExecutedExternalQualificationPending",
+  "contract": "Documentation/Contracts/schema-identity-evidence-v1.json",
+  "assignments": [
+    {
+      "assertion": "SCH_ID_001_allIndependentDocumentRegistryInstanceAndProfileVectors",
+      "obligations": [
+        "S03-S05-S07:requirement:S05-R003"
+      ],
+      "state": "executedScopedMacArm64Debug",
+      "check": "schema-identity-private",
+      "coverage": "Closed document-root private identity/evidence subcase only; full inherited requirement remains incomplete"
+    },
+    {
+      "assertion": "SCH_ID_002_actualBoundIdentityAndCompleteTrueNullEvidenceBytes",
+      "obligations": [
+        "S03-S05-S07:requirement:S05-R003",
+        "S03-S05-S07:requirement:S05-R013",
+        "S03-S05-S07:requirement:S05-R014"
+      ],
+      "state": "executedScopedMacArm64Debug",
+      "check": "schema-identity-private",
+      "coverage": "Closed document-root private identity/evidence subcase only; full inherited requirement remains incomplete"
+    },
+    {
+      "assertion": "SCH_ID_003_actualOriginsExplicitEmptyAndExactAnnotationContent",
+      "obligations": [
+        "S03-S05-S07:requirement:S05-R013",
+        "S03-S05-S07:requirement:S05-R014",
+        "S03-S05-S07:requirement:S05-R015"
+      ],
+      "state": "executedScopedMacArm64Debug",
+      "check": "schema-identity-private",
+      "coverage": "Closed document-root private identity/evidence subcase only; full inherited requirement remains incomplete"
+    },
+    {
+      "assertion": "SCH_ID_004_conservativeObjectOrderUnicodeAndExactNumberIdentity",
+      "obligations": [
+        "S03-S05-S07:requirement:S05-R003"
+      ],
+      "state": "executedScopedMacArm64Debug",
+      "check": "schema-identity-private",
+      "coverage": "Closed document-root private identity/evidence subcase only; full inherited requirement remains incomplete"
+    },
+    {
+      "assertion": "SCH_ID_005_effectiveAncestorClampsDoNotRewriteRequestedSemanticProfile",
+      "obligations": [
+        "S03-S05-S07:requirement:S05-R003"
+      ],
+      "state": "executedScopedMacArm64Debug",
+      "check": "schema-identity-private",
+      "coverage": "Closed document-root private identity/evidence subcase only; full inherited requirement remains incomplete"
+    },
+    {
+      "assertion": "SCH_ID_006_wrongInvocationOrForeignLedgerObservationCannotBind",
+      "obligations": [
+        "S03-S05-S07:requirement:S05-R003"
+      ],
+      "state": "executedScopedMacArm64Debug",
+      "check": "schema-identity-private",
+      "coverage": "Closed document-root private identity/evidence subcase only; full inherited requirement remains incomplete"
+    },
+    {
+      "assertion": "SCH_ID_007_invalidVerdictSettlesAndNeverProducesDescriptorEvidence",
+      "obligations": [
+        "S03-S05-S07:requirement:S05-R013",
+        "S03-S05-S07:requirement:S05-R015"
+      ],
+      "state": "executedScopedMacArm64Debug",
+      "check": "schema-identity-private",
+      "coverage": "Closed document-root private identity/evidence subcase only; full inherited requirement remains incomplete"
+    },
+    {
+      "assertion": "SCH_ID_008_exactControlCapZeroAndFullHashFailureDebit",
+      "obligations": [
+        "S03-S05-S07:requirement:S05-R003"
+      ],
+      "state": "executedScopedMacArm64Debug",
+      "check": "schema-identity-private",
+      "coverage": "Closed document-root private identity/evidence subcase only; full inherited requirement remains incomplete"
+    },
+    {
+      "assertion": "SCH_ID_009_closeAtHashReturnAndDuringPublicationCannotIssue",
+      "obligations": [
+        "S03-S05-S07:requirement:S05-R003"
+      ],
+      "state": "executedScopedMacArm64Debug",
+      "check": "schema-identity-private",
+      "coverage": "Closed document-root private identity/evidence subcase only; full inherited requirement remains incomplete"
+    },
+    {
+      "assertion": "SCH_ID_010_aliasesRetainFullBoundAndEvidenceAncestryAfterClose",
+      "obligations": [
+        "S03-S05-S07:requirement:S05-R016"
+      ],
+      "state": "executedScopedMacArm64Debug",
+      "check": "schema-identity-private",
+      "coverage": "Closed document-root private identity/evidence subcase only; full inherited requirement remains incomplete"
+    },
+    {
+      "assertion": "SCH_ID_011_zeroReportsAndEvidenceCapsPreserveNativeFirstCause",
+      "obligations": [
+        "S03-S05-S07:requirement:S05-R016"
+      ],
+      "state": "executedScopedMacArm64Debug",
+      "check": "schema-identity-private",
+      "coverage": "Closed document-root private identity/evidence subcase only; full inherited requirement remains incomplete"
+    },
+    {
+      "assertion": "SCH_ID_012_instanceAndSchemaBindingsDifferWithoutInventedDescriptorIDs",
+      "obligations": [
+        "S03-S05-S07:requirement:S05-R013",
+        "S03-S05-S07:requirement:S05-R015"
+      ],
+      "state": "executedScopedMacArm64Debug",
+      "check": "schema-identity-private",
+      "coverage": "Closed document-root private identity/evidence subcase only; full inherited requirement remains incomplete"
+    },
+    {
+      "assertion": "SCH_ID_013_quotaCancellationAndWideInputNeverRetryOrIssuePartial",
+      "obligations": [
+        "S03-S05-S07:requirement:S05-R001",
+        "S03-S05-S07:requirement:S05-R003"
+      ],
+      "state": "executedScopedMacArm64Debug",
+      "check": "schema-identity-private",
+      "coverage": "Closed document-root private identity/evidence subcase only; full inherited requirement remains incomplete"
+    },
+    {
+      "assertion": "SCH_ID_014_actualNativeCancellationAfterAdmissionConsumesWholeCall",
+      "obligations": [
+        "S03-S05-S07:requirement:S05-R003"
+      ],
+      "state": "executedScopedMacArm64Debug",
+      "check": "schema-identity-private",
+      "coverage": "Closed document-root private identity/evidence subcase only; full inherited requirement remains incomplete"
+    },
+    {
+      "assertion": "SCH_ID_015_concurrentCanonicalOwnersRespectOneAncestorAdmission",
+      "obligations": [
+        "S03-S05-S07:requirement:S05-R016"
+      ],
+      "state": "executedScopedMacArm64Debug",
+      "check": "schema-identity-private",
+      "coverage": "Closed document-root private identity/evidence subcase only; full inherited requirement remains incomplete"
+    },
+    {
+      "assertion": "SCH_ID_016_stockAdmitPolicySupportsPrivateIdentityWithoutOutputAuthority",
+      "obligations": [
+        "S03-S05-S07:requirement:S05-R003",
+        "S03-S05-S07:requirement:S05-R013"
+      ],
+      "state": "executedScopedMacArm64Debug",
+      "check": "schema-identity-private",
+      "coverage": "Stock admission policy, private identities/evidence, no public output authority"
+    }
+  ],
+  "evidenceBase": "Evidence/runs/schema-identity-evidence-2026-10-30",
+  "baseline": {
+    "schemaTests": 11,
+    "coreRegressions": 100,
+    "scope": "Previous8b06e13 Mac arm64 debug evidence only; original return immutable"
+  },
+  "publicOwnerDelta": {
+    "newPublicTypes": [],
+    "ownersMoved": [],
+    "newPublicIdentityIssuer": false,
+    "acceptedDescriptorIssued": false,
+    "acceptedExposureIssued": false
+  },
+  "graph": {
+    "products": 16,
+    "implementationTargets": 27,
+    "rootTests": 17,
+    "publicOwners": 239
+  },
+  "qualification": {
+    "schemaHarnessExpected": 27,
+    "coreExpected": 100,
+    "storageRegressionExpected": 117,
+    "publicCoreOrdinaryRefusals": 75,
+    "publicSchemaOrdinaryRefusals": 6,
+    "publicStorageOrdinaryRefusals": 71,
+    "samePackageSchemaConstructors": 4,
+    "samePackageStorageConstructors": 14,
+    "state": "privateRuntimeExecutedExternalAccessPending",
+    "privateSchemaReached": 27,
+    "coreReached": 100,
+    "storageReached": 117
+  },
+  "gates": [
+    "Real generation/collection/descriptor namespace and complete node semantics",
+    "Full ContentDescriptor origins/variant/interning/semantic-plan identity and physical registered row/closure validation",
+    "Nonempty registry/resources, refs/applicators/child descriptors, semantic sidecars and declared type summaries",
+    "Inference/declaration/freeze, manifest/seals/store/read scopes/pins/SCCC/complete exposure",
+    "Actual S04 public delivery/qualification and separately coordinated rich-host/adapter/Vapor migration",
+    "Native, scale, other supported platforms, optimized/sanitizer and full RC1/release qualification"
+  ],
+  "fullT07Complete": false,
+  "fullP01Complete": false,
+  "fullRepositoryReady": false,
+  "releaseReady": false,
+  "selectedPinsChanged": false,
+  "persistentExistingBytesChanged": false
+}

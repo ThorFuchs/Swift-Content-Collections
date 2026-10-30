@@ -1,5 +1,10 @@
 # ContentCollectionsSchema
 
+The current private schema identity/root-evidence slice is documented in
+[its status register](../../Documentation/Implementation/schema-identity-evidence-status-v1.json).
+It adds no public issuer or persisted semantic artifact; historical scope below
+remains separately inspectable.
+
 Current partial scope: the genuine authored atomic-root compiler/evaluator in
 AuthoredRoot.swift, using public JSONSchema reports and actual Core ownership.
 Five existing owners are declared; no accepted descriptor/schema identity or

@@ -118,8 +118,9 @@
       ],
       "work": "Implement authored/declaration/bootstrap/frozen authority, inference and immutable descriptors using actual public JSONSchema reports/annotations.",
       "state": "inProgress",
-      "blocker": "Only authored atomic-root native producer; full Schema identity/registry/semantic/effective descriptor/inference/freeze and persistence remain. See schema-authored-root-status-v1.json.",
-      "acceptance": "Implemented contracts and positive/negative assertions with exact source/build/lock/fixture evidence; guard removal or empty/skip tests cannot complete a task."
+      "blocker": "Private authored document-root identities/root annotation evidence implemented; full descriptors, child/registry/semantic/inference/freeze/stored/public generation services remain. See schema-identity-evidence-status-v1.json.",
+      "acceptance": "Implemented contracts and positive/negative assertions with exact source/build/lock/fixture evidence; guard removal or empty/skip tests cannot complete a task.",
+      "currentScopeReference": "Documentation/Implementation/schema-identity-evidence-status-v1.json"
     },
     {
       "id": "T08",

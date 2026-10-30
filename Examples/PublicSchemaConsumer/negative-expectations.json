@@ -14,5 +14,13 @@
   "report-role": {
     "member": "_ContentSchemaReportRole",
     "reason": "has no member named"
+  },
+  "bound-schema": {
+    "member": "_ContentBoundAuthoredSchema",
+    "reason": "has no member named"
+  },
+  "root-evidence": {
+    "member": "_ContentRootDescriptorEvidence",
+    "reason": "has no member named"
   }
 }

@@ -1,0 +1,2 @@
+import ContentCollectionsCore
+let forbidden = ContentCollectionsCore._ContentSchemaCanonicalCodec.self

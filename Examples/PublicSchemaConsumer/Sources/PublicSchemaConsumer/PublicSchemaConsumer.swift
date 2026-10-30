@@ -27,3 +27,11 @@ import JSON
         print("EXT_SCHEMA_005 actual output retains its owned region after close")
     }
 }
+
+// Compile the existing public identity read surface; no public issuer is
+// fabricated to exercise the currently package-only identity pipeline.
+func schemaIdentityReadSurface(_ identity: ContentSchemaIdentity) {
+    let _: ContentRevisionID = identity.documentRevision
+    let _: ContentRevisionID = identity.registryRevision
+    let _: ContentRevisionID = identity.profileRevision
+}

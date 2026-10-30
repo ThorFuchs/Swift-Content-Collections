@@ -1,0 +1,2 @@
+import ContentCollectionsSchema
+let forbidden = ContentCollectionsSchema._ContentRootDescriptorEvidence.self

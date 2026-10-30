@@ -1,5 +1,10 @@
 # ContentCollectionsStorage
 
+The current private schema identity/root-evidence slice is documented in
+[its status register](../../Documentation/Implementation/schema-identity-evidence-status-v1.json).
+It adds no public issuer or persisted semantic artifact; historical scope below
+remains separately inspectable.
+
 Current native request declaration scope: ContentExposurePlan,
 ContentExposureBindingRequest and ContentExposureSelection now exist as trusted
 unadmitted input data, with a private finite request-shape gateway. See

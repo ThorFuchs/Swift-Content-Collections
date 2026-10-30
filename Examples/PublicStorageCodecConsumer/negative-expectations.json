@@ -348,5 +348,10 @@
     "member": "_ContentExposureRequestAdmission",
     "reason": "has no member named",
     "module": "ContentCollectionsStorage"
+  },
+  "schema-canonical": {
+    "member": "_SCCSchemaCanonicalCodec",
+    "reason": "has no member named",
+    "type": "_SCCSchemaCanonicalCodec"
   }
 }

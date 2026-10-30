@@ -78,6 +78,15 @@ public final class ContentCompiledSchema: Sendable {
     }
     public func snapshot() -> ContentBudgetSnapshot { budget.snapshot() }
     public func close() { budget.close() }
+    package var _canonicalDocument: JSON { definition.document }
+    package var _identityBudget: _ContentBudgetLedger { budget }
+    package var _requestedCallProfile: _ContentSchemaCallProfile {
+        .init(compilation: SchemaCalls.limits(.compilation), inspection: SchemaCalls.limits(.inspection),
+              evaluation: SchemaCalls.limits(.evaluation))
+    }
+    package func bindIdentity(using codec: any _ContentSchemaCanonicalCodec) throws -> _ContentBoundAuthoredSchema {
+        try _ContentBoundAuthoredSchema.issue(compiled: self, codec: codec)
+    }
     public func evaluate(_ instance: JSON) throws -> ContentSchemaEvaluation { try evaluate(instance,challenge:.none) }
     package func evaluate(_ instance: JSON, challenge: _ContentSchemaReportChallenge) throws -> ContentSchemaEvaluation {
         try budget.checkCancellation()
@@ -123,6 +132,7 @@ public final class ContentSchemaEvaluation: Sendable {
     package let descriptorFacts: _ContentDescriptorFacts?
     package let statistics: JSONOperationStatistics
     package let nativeLimits: JSONLimits
+    package var _actualRootAnnotations: [JSONEvaluationAnnotation] { native.annotations }
     fileprivate init(result:JSONValidationResult,failure:ContentFailure?,title:String,description:String,
                      facts:_ContentDescriptorFacts?,region:_ContentResidentRegion,statistics:JSONOperationStatistics,nativeLimits:JSONLimits) {
         native = result; self.failure = failure; isValid = result.isValid; diagnosticsComplete = result.diagnosticsComplete
@@ -130,7 +140,7 @@ public final class ContentSchemaEvaluation: Sendable {
         descriptorFacts = facts; self.region = region; self.statistics = statistics; self.nativeLimits = nativeLimits
     }
 }
-private enum SchemaCalls {
+enum SchemaCalls {
     static func options(_ limits:JSONLimits) -> JSONSchemaOptions {
         .init(limits:limits,formatAssertion:false,output:.basic,diagnosticPolicy:.complete,collectAnnotations:true)
     }

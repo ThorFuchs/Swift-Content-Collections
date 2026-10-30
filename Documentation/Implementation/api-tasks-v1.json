@@ -1265,10 +1265,13 @@
       "implementationState": "localImplementationPresentOwnerQualificationDeferred",
       "evidence": [
         "CC01-NOTES.md",
-        "core-api-status-v1.json"
+        "core-api-status-v1.json",
+        "schema-identity-evidence-status-v1.json",
+        "SCHEMA-IDENTITY-EVIDENCE-NOTES.md"
       ],
       "signatureState": "95 Core declarations present; final staged check required",
-      "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
+      "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance",
+      "currentPrivateScope": "Actual authored document-root identities and root-only descriptor evidence via package gateways;27Schema/100Core/117Storage methods executed; no public complete descriptor/identity issuer, generation or exposure"
     },
     {
       "type": "ContentDescriptorOrigin",
@@ -1286,10 +1289,13 @@
       "implementationState": "localImplementationPresentOwnerQualificationDeferred",
       "evidence": [
         "CC01-NOTES.md",
-        "core-api-status-v1.json"
+        "core-api-status-v1.json",
+        "schema-identity-evidence-status-v1.json",
+        "SCHEMA-IDENTITY-EVIDENCE-NOTES.md"
       ],
       "signatureState": "95 Core declarations present; final staged check required",
-      "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
+      "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance",
+      "currentPrivateScope": "Actual authored document-root identities and root-only descriptor evidence via package gateways;27Schema/100Core/117Storage methods executed; no public complete descriptor/identity issuer, generation or exposure"
     },
     {
       "type": "ContentResourceID",
@@ -2002,10 +2008,13 @@
       "implementationState": "authoredAtomicRootNativeProducerOnly",
       "evidence": [
         "schema-authored-root-status-v1.json",
-        "SCHEMA-AUTHORED-ROOT-NOTES.md"
+        "SCHEMA-AUTHORED-ROOT-NOTES.md",
+        "schema-identity-evidence-status-v1.json",
+        "SCHEMA-IDENTITY-EVIDENCE-NOTES.md"
       ],
       "signatureState": "actual partial authored-root signatures compiled by independent public consumer;5runtime/4ordinary refusals/2same-package constructors; full S05 signature and owner remain incomplete",
-      "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
+      "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance",
+      "currentPrivateScope": "Actual authored document-root identities and root-only descriptor evidence via package gateways;27Schema/100Core/117Storage methods executed; no public complete descriptor/identity issuer, generation or exposure"
     },
     {
       "type": "ContentCompiledSchema",
@@ -2022,10 +2031,13 @@
       "implementationState": "authoredAtomicRootNativeProducerOnly",
       "evidence": [
         "schema-authored-root-status-v1.json",
-        "SCHEMA-AUTHORED-ROOT-NOTES.md"
+        "SCHEMA-AUTHORED-ROOT-NOTES.md",
+        "schema-identity-evidence-status-v1.json",
+        "SCHEMA-IDENTITY-EVIDENCE-NOTES.md"
       ],
       "signatureState": "actual partial authored-root signatures compiled by independent public consumer;5runtime/4ordinary refusals/2same-package constructors; full S05 signature and owner remain incomplete",
-      "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
+      "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance",
+      "currentPrivateScope": "Actual authored document-root identities and root-only descriptor evidence via package gateways;27Schema/100Core/117Storage methods executed; no public complete descriptor/identity issuer, generation or exposure"
     },
     {
       "type": "ContentSchemaEvaluation",
@@ -2042,10 +2054,13 @@
       "implementationState": "authoredAtomicRootNativeProducerOnly",
       "evidence": [
         "schema-authored-root-status-v1.json",
-        "SCHEMA-AUTHORED-ROOT-NOTES.md"
+        "SCHEMA-AUTHORED-ROOT-NOTES.md",
+        "schema-identity-evidence-status-v1.json",
+        "SCHEMA-IDENTITY-EVIDENCE-NOTES.md"
       ],
       "signatureState": "actual partial authored-root signatures compiled by independent public consumer;5runtime/4ordinary refusals/2same-package constructors; full S05 signature and owner remain incomplete",
-      "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
+      "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance",
+      "currentPrivateScope": "Actual authored document-root identities and root-only descriptor evidence via package gateways;27Schema/100Core/117Storage methods executed; no public complete descriptor/identity issuer, generation or exposure"
     },
     {
       "type": "ContentInferenceProfile",

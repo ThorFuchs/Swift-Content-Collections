@@ -4258,12 +4258,14 @@
       ],
       "state": "inProgress",
       "checks": [
-        "schema-authored-private"
+        "schema-authored-private",
+        "schema-identity-private"
       ],
-      "blocker": "Closed authored atomic-root native report/ownership subcases only; full lifecycle/identity/registry/semantic/effective descriptor and other profiles remain unqualified.",
+      "blocker": "Private authored document-root semantic revisions/root-only evidence subcases; full lifecycle, registries, child/semantic/generation/physical/public admission remain unqualified.",
       "assertions": [
         "SCH_001_actualPublicBooleanCompileAndRootEvaluation",
-        "SCH_008_nativeFailureFullDebitNoInferenceOrRetry"
+        "SCH_008_nativeFailureFullDebitNoInferenceOrRetry",
+        "SCH_ID_013_quotaCancellationAndWideInputNeverRetryOrIssuePartial"
       ]
     },
     {
@@ -4292,9 +4294,10 @@
       ],
       "state": "inProgress",
       "checks": [
-        "schema-authored-private"
+        "schema-authored-private",
+        "schema-identity-private"
       ],
-      "blocker": "Closed authored atomic-root native report/ownership subcases only; full lifecycle/identity/registry/semantic/effective descriptor and other profiles remain unqualified.",
+      "blocker": "Private authored document-root semantic revisions/root-only evidence subcases; full lifecycle, registries, child/semantic/generation/physical/public admission remain unqualified.",
       "assertions": [
         "SCH_001_actualPublicBooleanCompileAndRootEvaluation",
         "SCH_002_falseVerdictSettlesActualBeforeTerminalRejection",
@@ -4305,7 +4308,17 @@
         "SCH_008_nativeFailureFullDebitNoInferenceOrRetry",
         "SCH_009_zeroOperationAndPriorCancellationDoNotIssue",
         "SCH_010_outputAliasesRetainActualRegionsAfterClose",
-        "SCH_011_realAncestorDepthAndKeyWidthsReachNativeOptions"
+        "SCH_011_realAncestorDepthAndKeyWidthsReachNativeOptions",
+        "SCH_ID_001_allIndependentDocumentRegistryInstanceAndProfileVectors",
+        "SCH_ID_002_actualBoundIdentityAndCompleteTrueNullEvidenceBytes",
+        "SCH_ID_004_conservativeObjectOrderUnicodeAndExactNumberIdentity",
+        "SCH_ID_005_effectiveAncestorClampsDoNotRewriteRequestedSemanticProfile",
+        "SCH_ID_006_wrongInvocationOrForeignLedgerObservationCannotBind",
+        "SCH_ID_008_exactControlCapZeroAndFullHashFailureDebit",
+        "SCH_ID_009_closeAtHashReturnAndDuringPublicationCannotIssue",
+        "SCH_ID_013_quotaCancellationAndWideInputNeverRetryOrIssuePartial",
+        "SCH_ID_014_actualNativeCancellationAfterAdmissionConsumesWholeCall",
+        "SCH_ID_016_stockAdmitPolicySupportsPrivateIdentityWithoutOutputAuthority"
       ]
     },
     {
@@ -4452,12 +4465,18 @@
       ],
       "state": "inProgress",
       "checks": [
-        "schema-authored-private"
+        "schema-authored-private",
+        "schema-identity-private"
       ],
-      "blocker": "Closed authored atomic-root native report/ownership subcases only; full lifecycle/identity/registry/semantic/effective descriptor and other profiles remain unqualified.",
+      "blocker": "Private authored document-root semantic revisions/root-only evidence subcases; full lifecycle, registries, child/semantic/generation/physical/public admission remain unqualified.",
       "assertions": [
         "SCH_002_falseVerdictSettlesActualBeforeTerminalRejection",
-        "SCH_003_exactIntegerAndCompleteActualAnnotations"
+        "SCH_003_exactIntegerAndCompleteActualAnnotations",
+        "SCH_ID_002_actualBoundIdentityAndCompleteTrueNullEvidenceBytes",
+        "SCH_ID_003_actualOriginsExplicitEmptyAndExactAnnotationContent",
+        "SCH_ID_007_invalidVerdictSettlesAndNeverProducesDescriptorEvidence",
+        "SCH_ID_012_instanceAndSchemaBindingsDifferWithoutInventedDescriptorIDs",
+        "SCH_ID_016_stockAdmitPolicySupportsPrivateIdentityWithoutOutputAuthority"
       ]
     },
     {
@@ -4470,9 +4489,15 @@
       "tasks": [
         "T07"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null
+      "state": "inProgress",
+      "checks": [
+        "schema-identity-private"
+      ],
+      "blocker": "Private authored document-root semantic revisions/root-only evidence subcases; full lifecycle, registries, child/semantic/generation/physical/public admission remain unqualified.",
+      "assertions": [
+        "SCH_ID_002_actualBoundIdentityAndCompleteTrueNullEvidenceBytes",
+        "SCH_ID_003_actualOriginsExplicitEmptyAndExactAnnotationContent"
+      ]
     },
     {
       "key": "S03-S05-S07:requirement:S05-R015",
@@ -4486,11 +4511,15 @@
       ],
       "state": "inProgress",
       "checks": [
-        "schema-authored-private"
+        "schema-authored-private",
+        "schema-identity-private"
       ],
-      "blocker": "Closed authored atomic-root native report/ownership subcases only; full lifecycle/identity/registry/semantic/effective descriptor and other profiles remain unqualified.",
+      "blocker": "Private authored document-root semantic revisions/root-only evidence subcases; full lifecycle, registries, child/semantic/generation/physical/public admission remain unqualified.",
       "assertions": [
-        "SCH_002_falseVerdictSettlesActualBeforeTerminalRejection"
+        "SCH_002_falseVerdictSettlesActualBeforeTerminalRejection",
+        "SCH_ID_003_actualOriginsExplicitEmptyAndExactAnnotationContent",
+        "SCH_ID_007_invalidVerdictSettlesAndNeverProducesDescriptorEvidence",
+        "SCH_ID_012_instanceAndSchemaBindingsDifferWithoutInventedDescriptorIDs"
       ]
     },
     {
@@ -4503,9 +4532,16 @@
       "tasks": [
         "T07"
       ],
-      "state": "notRun",
-      "checks": [],
-      "blocker": null
+      "state": "inProgress",
+      "checks": [
+        "schema-identity-private"
+      ],
+      "blocker": "Private authored document-root semantic revisions/root-only evidence subcases; full lifecycle, registries, child/semantic/generation/physical/public admission remain unqualified.",
+      "assertions": [
+        "SCH_ID_010_aliasesRetainFullBoundAndEvidenceAncestryAfterClose",
+        "SCH_ID_011_zeroReportsAndEvidenceCapsPreserveNativeFirstCause",
+        "SCH_ID_015_concurrentCanonicalOwnersRespectOneAncestorAdmission"
+      ]
     },
     {
       "key": "S03-S05-S07:requirement:S07-R001",

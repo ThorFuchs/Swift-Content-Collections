@@ -1,5 +1,8 @@
 # Specification authority and scope
 
+[The private authored document-root identity/evidence lane](../Contracts/schema-identity-evidence-v1.json) adds real SCCV/Crypto semantic revisions and complete root annotation provenance through Core pure ports. It issues no persisted artifacts, generation-local ContentDescriptor, read scope or exposure. Its new private domains do not replace S08 artifact-record identity or any existing bytes. Current scope is Implementation/schema-identity-evidence-status-v1.json.
+
+
 [The authored atomic-root Schema lane](../Contracts/schema-authored-root-v1.json)
 uses actual public JSONSchema report routes and private invocation-bound Core
 accounting. It produces no Content schema identity, accepted descriptor, generation

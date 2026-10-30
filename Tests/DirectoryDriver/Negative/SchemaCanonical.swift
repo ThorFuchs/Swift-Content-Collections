@@ -1,0 +1,2 @@
+import ContentCollectionsStorage
+let forbidden = _SCCSchemaCanonicalObservation.init

@@ -31,3 +31,4 @@ let identityObservation7 = _SCCIdentityEvent.self
 let identityObservation8 = _SCCIdentityIndexEngine.self
 let residentAdmission = _SCCArtifactResidentAdmission.self
 let residentRecords = _SCCResidentArtifactRecords.self
+let schemaObservationType = _SCCSchemaCanonicalObservation.self

@@ -41,7 +41,7 @@ def main():
     out=a.output/'positive-after-negatives';out.mkdir();control=bounded_run(['swift','build','--force-resolved-versions'],staged,out)
     (out/'observation.json').write_text(json.dumps(control,indent=2)+'\n')
     result['negativeProbes']=negative;result['positiveControl']=control
-    result['negativeAssertionsReached']=all(n['reached'] for n in negative) and len(negative)==4 and control['exitCode']==0 and not control['captureFailure']
+    result['negativeAssertionsReached']=all(n['reached'] for n in negative) and len(negative)==6 and control['exitCode']==0 and not control['captureFailure']
     if not result['assertionsReached'] or not result['negativeAssertionsReached']:result['exitCode']=1
    if a.consumer=='core' and result['exitCode']==0 and result['captureFailure'] is None:
     reached=['EXT_CORE_00'+str(i) for i in range(1,9)]
