@@ -352,6 +352,6 @@
   "schema-canonical": {
     "member": "_SCCSchemaCanonicalCodec",
     "reason": "has no member named",
-    "type": "_SCCSchemaCanonicalCodec"
+    "module": "ContentCollectionsStorage"
   }
 }
