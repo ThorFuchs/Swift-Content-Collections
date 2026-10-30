@@ -1271,7 +1271,7 @@
       ],
       "signatureState": "95 Core declarations present; final staged check required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance",
-      "currentPrivateScope": "Actual authored document-root identities and root-only descriptor evidence via package gateways;27Schema/100Core/117Storage methods executed; no public complete descriptor/identity issuer, generation or exposure"
+      "currentPrivateScope": "Actual authored document-root identities and root-only descriptor evidence via package gateways;28Schema/100Core/117Storage methods executed; no public complete descriptor/identity issuer, generation or exposure"
     },
     {
       "type": "ContentDescriptorOrigin",
@@ -1295,7 +1295,7 @@
       ],
       "signatureState": "95 Core declarations present; final staged check required",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance",
-      "currentPrivateScope": "Actual authored document-root identities and root-only descriptor evidence via package gateways;27Schema/100Core/117Storage methods executed; no public complete descriptor/identity issuer, generation or exposure"
+      "currentPrivateScope": "Full contributor URI/location evidence is held privately in Schema; complete public Core origin/descriptor context and issuance remain incomplete. No accepted public descriptor origins minted."
     },
     {
       "type": "ContentResourceID",
@@ -2014,7 +2014,7 @@
       ],
       "signatureState": "actual partial authored-root signatures compiled by independent public consumer;5runtime/4ordinary refusals/2same-package constructors; full S05 signature and owner remain incomplete",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance",
-      "currentPrivateScope": "Actual authored document-root identities and root-only descriptor evidence via package gateways;27Schema/100Core/117Storage methods executed; no public complete descriptor/identity issuer, generation or exposure"
+      "currentPrivateScope": "Actual authored document-root identities and root-only descriptor evidence via package gateways;28Schema/100Core/117Storage methods executed; no public complete descriptor/identity issuer, generation or exposure"
     },
     {
       "type": "ContentCompiledSchema",
@@ -2037,7 +2037,7 @@
       ],
       "signatureState": "actual partial authored-root signatures compiled by independent public consumer;5runtime/4ordinary refusals/2same-package constructors; full S05 signature and owner remain incomplete",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance",
-      "currentPrivateScope": "Actual authored document-root identities and root-only descriptor evidence via package gateways;27Schema/100Core/117Storage methods executed; no public complete descriptor/identity issuer, generation or exposure"
+      "currentPrivateScope": "Actual authored document-root identities and root-only descriptor evidence via package gateways;28Schema/100Core/117Storage methods executed; no public complete descriptor/identity issuer, generation or exposure"
     },
     {
       "type": "ContentSchemaEvaluation",
@@ -2060,7 +2060,7 @@
       ],
       "signatureState": "actual partial authored-root signatures compiled by independent public consumer;5runtime/4ordinary refusals/2same-package constructors; full S05 signature and owner remain incomplete",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance",
-      "currentPrivateScope": "Actual authored document-root identities and root-only descriptor evidence via package gateways;27Schema/100Core/117Storage methods executed; no public complete descriptor/identity issuer, generation or exposure"
+      "currentPrivateScope": "Actual authored document-root identities and root-only descriptor evidence via package gateways;28Schema/100Core/117Storage methods executed; no public complete descriptor/identity issuer, generation or exposure"
     },
     {
       "type": "ContentInferenceProfile",

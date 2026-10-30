@@ -64,3 +64,11 @@ original failing probe and exact original source are retained. An ordinary modul
 probe driver also initially omitted the Core consumer's names support file; it is
 corrected to typecheck the complete positive source set. Neither failed attempt
 is an accepted access or runtime qualification.
+
+Final public qualification:independent clean Schema consumer5 runtime markers/6
+ordinary refusals; Core8/75; Storage2/71, all with positive controls, exact nine
+pins and retained real binaries/modules. Privileged actual-module constructor
+checks are separately Schema4/Storage14/Core1. Root-bound identities/evidence
+remain package-only; public identity read signatures compile without a fabricated
+public issuer. All failed attempts remain original evidence. Full P01/RC1 and the
+listed physical/semantic/read/generation/exposure/upstream gates remain open.
