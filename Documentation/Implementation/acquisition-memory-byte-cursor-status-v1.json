@@ -1,0 +1,7 @@
+{
+  "scope": "Private finite in-memory byte cursor, Mac arm64 debug only",
+  "assertions": ["ACQ_MEM_001", "ACQ_MEM_002", "ACQ_MEM_003", "ACQ_MEM_004", "ACQ_MEM_005", "ACQ_MEM_006", "ACQ_MEM_007", "ACQ_MEM_008"],
+  "implemented": ["Finite source-byte demand with actual ancestor accounting", "Independent retained input/chunk leases", "Actual EOF, first failure, cancellation and idempotent abort state"],
+  "notImplemented": ["Public source API, grants, registry, session and envelope", "Complete source decoder/extractor, tail, coverage and consistency", "Compiler admission and semantic authority", "Typed table/artifact closure, seal, accepted generation, pin, reader and exposure", "Actual S04 and rich host integration", "Native and full release qualification"],
+  "apiDelta": "No public declarations or ownership changes. Acquisition's compile guard is replaced by private implementation only."
+}
