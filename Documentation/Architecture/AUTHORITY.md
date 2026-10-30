@@ -93,3 +93,5 @@ The [memory-source cleanup observation](../Contracts/memory-source-cleanup-v1.js
 The [final memory-source cleanup profile](../Contracts/memory-source-final-cleanup-v1.json) refines the earlier provisional snapshot with a Core-budgeted build-stopping deadline and cached final report. Its owned-async quarantine is not a native-worker claim; see Implementation/MEMORY-SOURCE-FINAL-CLEANUP-NOTES.md.
 
 The scoped document-root locator profile is recorded in [source-root-locator-v1.json](../Contracts/source-root-locator-v1.json); its public data value does not issue source or read authority.
+
+[Private invocation-owned memory grant and selected profiles](../Contracts/memory-source-grant-v1.json) bind the actual memory route only; host authorization and public source-session issuance remain open.

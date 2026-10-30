@@ -1,0 +1,7 @@
+# Private memory source grant and selected profiles
+
+The real finite supplied-byte attempt owns a private grant bound to its actual immutable memory port, exact admitted source-name owner, live attempt, concrete ledger and maximum byte unit. Grant admission retains the source and checks those facts before issuing exactly one gate; the gate rechecks on demand and return. Revocation stops demand, and retaining the grant retains its port and budget ancestry. It authorizes no I/O or new resource. This is the invocation-owned memory case in S11, not the host authorizer or a non-memory permit.
+
+The actual provider profile is `memory-bytes-v1`. Its actual private single-root JSON record identifies `json-document-v1`; neither string is evidence of a host registration or an implementation/configuration revision. The selected Swift-JSON revision remains in the existing lock. No public API owner is added.
+
+Public source header and record issuance still require a resolved ownership rule for independently escaping source names and JSON values: retaining a wrapper does not keep its lease alive after a caller copies out a native `String` or `JSON`. Registry, durable build/plan identity, host grants, stage reports and completed source envelope remain open. S04 and rich-host integration, native and release qualification remain open. See [the scoped contract](../Contracts/memory-source-grant-v1.json).

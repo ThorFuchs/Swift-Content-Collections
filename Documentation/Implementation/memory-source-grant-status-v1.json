@@ -1,0 +1,8 @@
+{
+  "scope": "Private finite supplied-byte memory route and private JSON document-root selection; macOS arm64 debug qualification only.",
+  "taskUpdates": [
+    {"id":"T08","state":"inProgress","delta":"Actual invocation-owned memory grant retains its source and port, binds live attempt/ledger/unit limit and admits a single demand gate. Host registry, authorizer and public source session remain open."},
+    {"id":"T09","state":"inProgress","delta":"The actual private root identifies memory-bytes-v1 and json-document-v1 selections; registered implementation/configuration revisions and completion receipts remain open."}
+  ],
+  "remaining": ["Independently escaping String/JSON values need a truthful public retention model.","Durable build/plan-bound attempt and host-authorized non-memory providers.","Completed source envelope, semantic closure, accepted generation, seal and pinned reader.","Actual S04 interface and rich-host integration, native and release qualification."]
+}

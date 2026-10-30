@@ -2,6 +2,11 @@ import ContentCollectionsCore
 import ContentCollectionsAcquisition
 import JSON
 
+/// Fixed format selection for this concrete private route. The identifier is
+/// not a registered implementation-revision or completed decoder receipt.
+package enum _ContentMemoryJSONProfile: String, Sendable {
+    case documentV1 = "json-document-v1"
+}
 private final class RootRecordIdentity: Sendable {}
 
 /// A provisional root selection. The record, underlying native JSON region and
@@ -14,6 +19,8 @@ package final class _ContentMemoryJSONRootRecord: Sendable {
     package var value: JSON { decoded.value }
     package var attemptID: ContentSourceAttemptID { attempt.attemptID }
     package var locator: ContentSourceRecordLocator { .documentRoot }
+    package var formatProfile: _ContentMemoryJSONProfile { .documentV1 }
+    package var providerProfile: _ContentMemoryProviderProfile { attempt.grant.profile }
     package var sequence: UInt64 { 0 }
     fileprivate init(decoded: _ContentJSONDocumentValue, attempt: _ContentMemorySourceAttempt,
                      region: _ContentResidentRegion) {

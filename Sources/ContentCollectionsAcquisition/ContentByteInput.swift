@@ -73,8 +73,15 @@ package actor _ContentMemoryByteInputPort {
     }
     package static func operationBoundMemory(bytes: [UInt8], maxUnit: UInt64, budget: _ContentBudgetLedger, hashBytes: Bool = false) throws -> (ContentByteInput, _ContentByteDemandGate, _ContentMemoryByteInputPort) {
         let (_, port) = try memory(bytes: bytes, maxUnit: maxUnit, budget: budget, hashBytes: hashBytes)
-        let gate = try _ContentByteDemandGate(port: port, budget: budget)
-        return (ContentByteInput(port: port, gate: gate), gate, port)
+        let gate = try _ContentByteDemandGate(port:port,budget:budget,grant:nil,attemptID:nil,maxUnit:maxUnit)
+        return (ContentByteInput(port:port,gate:gate),gate,port)
+    }
+    package static func bindMemory(port: _ContentMemoryByteInputPort, maxUnit: UInt64, budget: _ContentBudgetLedger,
+                                   grant: _ContentMemorySourceGrant, attemptID: ContentSourceAttemptID) throws -> (ContentByteInput, _ContentByteDemandGate) {
+        try grant.check(attemptID:attemptID,maximumUnitBytes:maxUnit,port:port,budget:budget)
+        let gate = try _ContentByteDemandGate(port:port,budget:budget,grant:grant,attemptID:attemptID,maxUnit:maxUnit)
+        try grant.claim(attemptID:attemptID,maximumUnitBytes:maxUnit,port:port,budget:budget)
+        return (ContentByteInput(port:port,gate:gate),gate)
     }
     private func map(_ error: Error) -> ContentFailure {
         if let f = error as? ContentFailure { return budget.forward(f) }
@@ -164,11 +171,19 @@ package actor _ContentByteDemandGate {
     private let port: _ContentMemoryByteInputPort
     private let budget: _ContentBudgetLedger
     private let region: _ContentResidentRegion
-    fileprivate init(port: _ContentMemoryByteInputPort, budget: _ContentBudgetLedger) throws {
-        self.port = port; self.budget = budget
+    private let grant: _ContentMemorySourceGrant?
+    private let attemptID: ContentSourceAttemptID?
+    private let maxUnit: UInt64
+    fileprivate init(port: _ContentMemoryByteInputPort, budget: _ContentBudgetLedger,
+                     grant: _ContentMemorySourceGrant?, attemptID: ContentSourceAttemptID?, maxUnit: UInt64) throws {
+        self.port = port; self.budget = budget; self.grant = grant; self.attemptID = attemptID; self.maxUnit = maxUnit
         region = try _ContentResidentRegion.admit(bytes: 1024, lifetime: .init(onRelease: {}), budget: budget)
     }
-    private func healthy() throws { try region.check(budget: budget); try budget.checkCancellation() }
+    private func healthy() throws {
+        try region.check(budget: budget)
+        if let grant, let attemptID { try grant.check(attemptID:attemptID,maximumUnitBytes:maxUnit,port:port,budget:budget) }
+        try budget.checkCancellation()
+    }
     private func map(_ error: Error) -> ContentFailure {
         if let f = error as? ContentFailure { return budget.forward(f) }
         if let f = error as? ContentBudgetFailure { return budget.forward(f.failure) }
