@@ -1,5 +1,16 @@
 import ContentCollectionsCore
 
+/// A bounded observation of cleanup for an Acquisition source operation.
+/// Pending is provisional; this carrier does not itself certify a source.
+public struct ContentCleanupReport: Sendable {
+    public let state: ContentOperationDisposition.Cleanup
+    public let primaryFailure: ContentFailure?
+    private let region: _ContentResidentRegion
+    fileprivate init(state: ContentOperationDisposition.Cleanup, primaryFailure: ContentFailure?, region: _ContentResidentRegion) {
+        self.state = state; self.primaryFailure = primaryFailure; self.region = region
+    }
+}
+
 /// Package-only typed route. Trusted implementation owners supply the actual
 /// driver; this protocol and its values are not public source evidence.
 package protocol _ContentMemorySessionDriver: Sendable {
@@ -16,6 +27,9 @@ package protocol _ContentMemorySessionDriver: Sendable {
 package actor _ContentMemorySourceCoordinator<Driver: _ContentMemorySessionDriver> {
     private enum State { case ready, reading, exhausted, finishing, finished, aborted, failed(ContentFailure) }
     private var state: State = .ready
+    private var operationInFlight = false
+    private var cleanupStarted = false
+    private var cleanupReturned = false
     private let driver: Driver
     private let budget: _ContentBudgetLedger
     private let region: _ContentResidentRegion
@@ -56,7 +70,8 @@ package actor _ContentMemorySourceCoordinator<Driver: _ContentMemorySessionDrive
             catch { let cause = map(error); state = .failed(cause); throw cause }
         case .ready: break
         }
-        state = .reading
+        state = .reading; operationInFlight = true
+        defer { operationInFlight = false }
         do {
             try check(true); try budget.charge(.operations,amount:1); try budget.charge(.workUnits,amount:1)
             let record = try await driver.next(); try check(true)
@@ -68,7 +83,7 @@ package actor _ContentMemorySourceCoordinator<Driver: _ContentMemorySessionDrive
         } catch {
             if case .aborted = state { throw ContentFailure(code:.sourceSessionAborted,phase:.acquisition) }
             if case .failed(let cause) = state { throw cause }
-            let cause = map(error); state = .failed(cause); await driver.abort(); throw cause
+            let cause = map(error); state = .failed(cause); await abortDriverOnce(); throw cause
         }
     }
     package func finish() async throws -> Driver.Completion {
@@ -80,7 +95,8 @@ package actor _ContentMemorySourceCoordinator<Driver: _ContentMemorySessionDrive
         case .failed(let cause): throw cause
         case .exhausted: break
         }
-        state = .finishing
+        state = .finishing; operationInFlight = true
+        defer { operationInFlight = false }
         do {
             try check(false); try budget.charge(.operations,amount:1); try budget.charge(.workUnits,amount:1)
             let completion = try await driver.finish(); try check(false)
@@ -91,16 +107,29 @@ package actor _ContentMemorySourceCoordinator<Driver: _ContentMemorySessionDrive
         } catch {
             if case .aborted = state { throw ContentFailure(code:.sourceSessionAborted,phase:.acquisition) }
             if case .failed(let cause) = state { throw cause }
-            let cause = map(error); state = .failed(cause); await driver.abort(); throw cause
+            let cause = map(error); state = .failed(cause); await abortDriverOnce(); throw cause
         }
     }
-    package func abort() async {
+    private func abortDriverOnce() async {
+        guard !cleanupStarted else { return }
+        cleanupStarted = true
+        await driver.abort()
+        cleanupReturned = true
+    }
+    private func cleanupReport(_ status: ContentOperationDisposition.Cleanup) -> ContentCleanupReport {
+        .init(state:status,primaryFailure:budget.snapshot().primary,region:region)
+    }
+    /// A pending snapshot is not a terminal cleanup report. In-flight work
+    /// retains its actual owners until it returns; repeated calls never reissue
+    /// driver abort. Full deadline/quarantine reporting remains a later gate.
+    @discardableResult package func abort() async -> ContentCleanupReport {
         switch state {
-        case .finished,.aborted: return
-        case .failed: await driver.abort()
+        case .finished: return cleanupReport(.notRequired)
+        case .aborted,.failed: break
         case .ready,.reading,.exhausted,.finishing:
             if let cause = budget.snapshot().primary { state = .failed(cause) } else { state = .aborted }
-            await driver.abort()
         }
+        await abortDriverOnce()
+        return cleanupReport(cleanupReturned && !operationInFlight ? .completed : .pending)
     }
 }

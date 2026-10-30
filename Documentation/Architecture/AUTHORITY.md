@@ -87,3 +87,5 @@ The [optional private memory-source digest](../Contracts/memory-source-digest-v1
 The [private memory JSON coordinator](../Contracts/memory-json-coordinator-v1.json) connects Acquisition's single-operation owner to the actual Formats root/coverage route through a package-only typed driver. It issues no public session or source envelope; see Implementation/MEMORY-JSON-COORDINATOR-NOTES.md.
 
 The [live source-attempt identity](../Contracts/source-attempt-identity-v1.json) adds the existing public Acquisition owner as an opaque in-process observation only. It has no public constructor or durable encoding and issues no session or envelope; see Implementation/SOURCE-ATTEMPT-IDENTITY-NOTES.md.
+
+The [memory-source cleanup observation](../Contracts/memory-source-cleanup-v1.json) adds the existing public Acquisition cleanup-report owner and a truthful private memory teardown snapshot. Pending is provisional; the public session, terminal cached report, deadline and native quarantine remain open. See Implementation/MEMORY-SOURCE-CLEANUP-NOTES.md.

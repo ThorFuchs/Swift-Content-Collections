@@ -10,6 +10,10 @@ package actor _ContentMemoryJSONSessionDriver: _ContentMemorySessionDriver {
     private enum State { case ready, reading, yielded, draining, exhausted, finishing, finished, aborted, failed(ContentFailure) }
     private var state: State = .ready
     private var record: Record?
+    #if DEBUG
+    private var beforeAbort: (@Sendable () async -> Void)?
+    package func _setBeforeAbort(_ hook: (@Sendable () async -> Void)?) { beforeAbort = hook }
+    #endif
     private let extractor: _ContentMemoryJSONRootExtractor
     nonisolated private let claimed = Mutex(false)
     nonisolated private let budget: _ContentBudgetLedger
@@ -101,7 +105,11 @@ package actor _ContentMemoryJSONSessionDriver: _ContentMemorySessionDriver {
         case .failed: record = nil; await extractor.abort()
         case .ready,.reading,.yielded,.draining,.exhausted,.finishing:
             if let cause = budget.snapshot().primary { state = .failed(cause) } else { state = .aborted }
-            record = nil; await extractor.abort()
+            record = nil
+            #if DEBUG
+            if let hook = beforeAbort { await hook() }
+            #endif
+            await extractor.abort()
         }
     }
 }
