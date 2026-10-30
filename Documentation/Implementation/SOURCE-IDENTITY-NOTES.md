@@ -1,0 +1,7 @@
+# Source identity: bounded initial slice
+
+`ContentSourceID` is an Acquisition-owned, host-supplied logical declaration name. Its public initializer constructs configuration only; it does not grant authority, establish an attempt, authenticate a provider or issue source evidence. Equality and hashing preserve exact UTF-8 spelling, including case and canonically distinct Unicode scalar sequences.
+
+The package-only admitted-name gateway checks a nonempty name against the effective `logicalIdentifierUTF8Bytes` cap, charges work and cancellation to the operation and retains a conservative resident-region lease. Comparisons through that gateway use the same ledger and are metered; another ledger cannot reuse the admitted owner. The private constructor prevents arbitrary construction of an admitted name. Public value construction and hashing are ordinary unmetered host configuration operations, not an operational admission route.
+
+The source-attempt identity, registry, host grant, actual provider session, completed extractor and coverage receipts, source envelope, semantic closure, accepted generation and pinned reader remain outstanding. This slice does not alter the dependency graph or confer issuance authority. The Swift Testing cases `SOURCE_ID_001` through `SOURCE_ID_004` cover spelling/hash, inclusive byte caps, ancestor clamps/ledger isolation, cancellation and retained lease after close. Their passing scope is the actual Mac arm64 debug implementation harness; consult the exact-source return for commands and identities.
