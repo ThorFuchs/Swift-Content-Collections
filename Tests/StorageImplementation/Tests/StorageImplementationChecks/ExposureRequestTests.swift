@@ -119,10 +119,10 @@ private enum ExposureRequestFixture {
     @Test func EXP_REQ_011_headerShapedContinuationCannotBypassMissingSCCC() throws {
         let rev = try ExposureRequestFixture.revision()
         let binding = _ContentPageBinding(storeID:try .init(verifiedBytes:Array(repeating:1,count:16)),generationID:try .init(verifiedBytes:Array(repeating:2,count:16)),scopeID:.init(exact:"s"),selection:.records(.init(exact:"c")),definitionRevision:rev,orderRevision:rev,readProfileRevision:rev)
-        let token = try ContentPageContinuation(verifiedBytes:[83,67,67,67,0,1],binding:binding,nextPosition:0,population:1)
         let b = try ExposureRequestFixture.ledger()
+        let token = try ContentPageContinuation(verifiedBytes:[83,67,67,67,0,1],binding:binding,nextPosition:0,population:1,retention:b.reserve(.retainedBytes,amount:1024),budget:b)
         ExposureRequestFixture.failure(.dependencyUnavailable) { _ = try _ContentExposureRequestAdmission.admit(ExposureRequestFixture.plan([ExposureRequestFixture.binding("x",.recordPage(collection:.init(exact:"c"),count:1,continuation:token))]),budget:b) }
-        #expect(b.snapshot().live[.retainedBytes] == 0)
+        #expect(b.snapshot().live[.retainedBytes] == 1024)
         #expect(b.snapshot().spent[.deliveredBytes,default:0] == 0)
     }
 }

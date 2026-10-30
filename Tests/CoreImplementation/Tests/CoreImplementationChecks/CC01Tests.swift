@@ -93,7 +93,8 @@ private enum CC01 {
     @Test func CC01_002_pagesKeepOriginalPositionsAndTokenBinding() throws {
         let ledger = try CC01.ledger(), binding = try CC01.binding(), entry = try CC01.entry(7, budget: ledger)
         // A package carrier fixture only. SCCC checksum/codec execution is T05.
-        let token = try ContentPageContinuation(verifiedBytes: [83,67,67,67,0,1], binding: binding, nextPosition: 9, population: 10)
+        let token = try ContentPageContinuation(verifiedBytes: [83,67,67,67,0,1], binding: binding, nextPosition: 9, population: 10,
+            retention: ledger.reserve(.retainedBytes, amount: 1024), budget: ledger)
         let page = try ContentRecordPage(entries: [entry], continuation: token, binding: binding, population: 10, limit: 1, lifetime: .init(onRelease: {}), budget: ledger)
         #expect(page.entries.first?.locator.ordinal == 7); #expect(!page.complete); #expect(page.continuation?.nextPosition == 9)
         #expect(throws: ContentFailure.self) { try ContentRecordPage(entries: [], continuation: token, binding: binding, population: 10, limit: 1, lifetime: .init(onRelease: {}), budget: ledger) }
@@ -113,6 +114,90 @@ private enum CC01 {
         #expect(throws: ContentFailure.self) { try ContentCollection(id: CC01.collection,definitionRevision: revision,rootMode: .records,
             schemaIdentity: collection.schemaIdentity,schemaAuthority: .authored,recordCount: nil) }
         ledger.close(); #expect(page.entries.first?.value.kind == .object)
+    }
+    @Test func PAGE_001_catalogOrderingUsesExactMeteredUTF8() throws {
+        let revision = try CC01.rev()
+        func collection(_ name: String) throws -> ContentCollection {
+            try .init(id: .init(exact: JSONKey(name)), definitionRevision: revision, rootMode: .document,
+                      schemaIdentity: .init(documentRevision: revision, registryRevision: revision, profileRevision: revision),
+                      schemaAuthority: .authored, recordCount: nil)
+        }
+        let prefix = String(repeating: "x", count: 1024)
+        let values = try [collection(prefix + "a"), collection(prefix + "b")]
+        func page(_ values: [ContentCollection], _ ledger: _ContentBudgetLedger) throws -> ContentCatalogPage {
+            try .init(collections: values, positions: [0,1], continuation: nil,
+                      binding: CC01.binding(.catalog), population: 2, limit: 2,
+                      lifetime: .init(onRelease: {}), budget: ledger)
+        }
+        let baseline = try CC01.ledger()
+        let result = try page(values, baseline)
+        let work = baseline.snapshot().spent[.workUnits, default: 0]
+        #expect(result.collections.count == 2 && work >= 1026)
+        let exact = try CC01.ledger([.workUnits: work, .retainedBytes: 256])
+        let exactResult = try page(values, exact)
+        #expect(exactResult.collections.count == 2 && exact.snapshot().live[.retainedBytes] == 256)
+        let insufficient = try CC01.ledger([.workUnits: work - 1])
+        #expect(throws: ContentFailure.self) { _ = try page(values, insufficient) }
+        #expect(insufficient.snapshot().live[.retainedBytes, default: 0] == 0)
+        let scalars = try [collection("e\u{301}"), collection("é")]
+        _ = try page(scalars, CC01.ledger())
+        #expect(throws: ContentFailure.self) { _ = try page(Array(scalars.reversed()), CC01.ledger()) }
+        #expect(throws: ContentFailure.self) { _ = try page([scalars[0], scalars[0]], CC01.ledger()) }
+    }
+    @Test func PAGE_002_catalogReservationAndCancellationDoNotIssue() throws {
+        let revision = try CC01.rev()
+        let value = try ContentCollection(id: .init(exact: "a"), definitionRevision: revision, rootMode: .document,
+            schemaIdentity: .init(documentRevision: revision, registryRevision: revision, profileRevision: revision),
+            schemaAuthority: .authored, recordCount: nil)
+        func page(_ ledger: _ContentBudgetLedger) throws -> ContentCatalogPage {
+            try .init(collections: [value], positions: [0], continuation: nil, binding: CC01.binding(.catalog),
+                      population: 1, limit: 1, lifetime: .init(onRelease: {}), budget: ledger)
+        }
+        let denied = try CC01.ledger([.retainedBytes: 0])
+        #expect(throws: ContentFailure.self) { _ = try page(denied) }
+        #expect(denied.snapshot().live[.retainedBytes, default: 0] == 0)
+        let exact = try CC01.ledger([.retainedBytes: 192])
+        let accepted = try page(exact)
+        #expect(exact.snapshot().live[.retainedBytes] == 192)
+        exact.close(); #expect(accepted.collections.count == 1)
+        let cancelled = try CC01.ledger()
+        _ = cancelled.observe(.cancelled, phase: .reading, signal: .sigterm)
+        #expect(throws: ContentFailure.self) { _ = try page(cancelled) }
+        #expect(cancelled.snapshot().primary?.code == .cancelled)
+        #expect(cancelled.snapshot().live[.retainedBytes, default: 0] == 0)
+    }
+    @Test func PAGE_003_tokenOwnsLedgerAfterCloseWithoutPagePin() throws {
+        let ledger = try CC01.ledger(), binding = try CC01.binding(), minimum: UInt64 = 6 + 512 + 5 + 7
+        var token: ContentPageContinuation? = try .init(verifiedBytes: [83,67,67,67,0,1], binding: binding,
+            nextPosition: 1, population: 2, retention: ledger.reserve(.retainedBytes, amount: minimum), budget: ledger)
+        var alias = token
+        #expect(ledger.snapshot().live[.retainedBytes] == minimum)
+        ledger.close(); token = nil
+        #expect(alias?.nextPosition == 1 && ledger.snapshot().live[.retainedBytes] == minimum)
+        alias = nil
+        #expect(ledger.snapshot().live[.retainedBytes] == 0)
+    }
+    @Test func PAGE_004_tokenRejectsUnderReservationAndForeignLedger() throws {
+        let binding = try CC01.binding(), a = try CC01.ledger(), foreign = try CC01.ledger()
+        #expect(throws: ContentFailure.self) {
+            _ = try ContentPageContinuation(verifiedBytes: [83,67,67,67,0,1], binding: binding, nextPosition: 1,
+                population: 2, retention: a.reserve(.retainedBytes, amount: 529), budget: a)
+        }
+        #expect(a.snapshot().live[.retainedBytes, default: 0] == 0)
+        let donor = try CC01.ledger()
+        #expect(throws: ContentFailure.self) {
+            _ = try ContentPageContinuation(verifiedBytes: [83,67,67,67,0,1], binding: binding, nextPosition: 1,
+                population: 2, retention: donor.reserve(.retainedBytes, amount: 1024), budget: foreign)
+        }
+        #expect(donor.snapshot().live[.retainedBytes, default: 0] == 0)
+        let cancelled = try CC01.ledger(), lease = try cancelled.reserve(.retainedBytes, amount: 1024)
+        _ = cancelled.observe(.cancelled, phase: .reading, signal: .sigterm)
+        do {
+            _ = try ContentPageContinuation(verifiedBytes: [], binding: binding, nextPosition: 0,
+                population: 1, retention: lease, budget: cancelled)
+            Issue.record("cancelled token issued")
+        } catch let f as ContentFailure { #expect(f.code == .cancelled && f.signal == .sigterm) }
+        lease.release()
     }
     @Test func CC01_003_generationCarrierBindingDoesNotCertifyClosure() throws {
         let ledger = try CC01.ledger(), revision = try CC01.rev(), manifest = try CC01.manifest(budget: ledger)

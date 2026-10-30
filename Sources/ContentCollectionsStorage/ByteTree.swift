@@ -212,6 +212,18 @@ package final class _SCCKOwner {
             return try _SCCKID(hash.finish())
         } catch { hash.close(); throw map(error) }
     }
+    /// A continuation checksum is not a physical-object identity or authority.
+    /// Reuses the same bounded, fully debited Crypto owner as the tree codec.
+    func continuationChecksum(_ bytes: [UInt8]) throws -> [UInt8] {
+        try cap(UInt64(bytes.count), 65536)
+        let hash = try _SCCKHash(owner: self, count: UInt64(bytes.count), node: true, domain: "scc.continuation.v1")
+        do {
+            for start in stride(from: 0, to: bytes.count, by: Int(quantum)) {
+                try hash.update(bytes[start..<min(start + Int(quantum), bytes.count)])
+            }
+            return try hash.finish()
+        } catch { hash.close(); throw map(error) }
+    }
 }
 /// Actual SCCDigest context + pending full opaque debit + scratch lease. Raw
 /// updates use the effective quantum within canonical leaves, independent of

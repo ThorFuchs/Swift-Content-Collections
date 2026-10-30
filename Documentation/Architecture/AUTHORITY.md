@@ -1,5 +1,7 @@
 # Specification authority and scope
 
+[The bounded private SCCC owner](../Contracts/continuation-owner-v1.json) preserves the S09 wire, binds independently supplied expected metadata and owns token retention without a pin. It does not establish a reader or accepted generation; see Implementation/CONTINUATION-OWNER-NOTES.md.
+
 [The private root nullability observation](../Contracts/root-nullability-observation-v1.json)
 adds a separately scoped proof for explicit root types in the existing closed
 authored profile. Existing evidence bytes and identities remain unchanged; no

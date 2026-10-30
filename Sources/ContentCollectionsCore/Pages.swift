@@ -15,15 +15,40 @@ public struct ContentPageContinuation: Sendable {
     public let orderRevision: ContentRevisionID
     public let readProfileRevision: ContentRevisionID
     public let nextPosition: UInt64
-    package init(verifiedBytes: [UInt8], binding: _ContentPageBinding, nextPosition: UInt64, population: UInt64) throws {
+    private let region: _ContentResidentRegion
+    package init(verifiedBytes: [UInt8], binding: _ContentPageBinding, nextPosition: UInt64, population: UInt64,
+                 retention: ContentBudgetLease, budget: any ContentBudgetContext) throws {
+        try budget.checkCancellation()
         guard verifiedBytes.count >= 6, verifiedBytes.count <= 65536,
               verifiedBytes.prefix(6).elementsEqual([83, 67, 67, 67, 0, 1]), nextPosition < population else {
             throw ContentFailure(code: .artifactEncodingInvalid, phase: .reading)
         }
+        // The Storage owner reserves before allocating/decoding; token ownership
+        // is separate from a generation/activity pin and survives scope close.
+        var minimum = UInt64(verifiedBytes.count) + 512
+        func addText(_ text: String) throws {
+            for _ in text.utf8 {
+                try budget.checkCancellation(); try budget.charge(.workUnits, amount: 1)
+                let (next, overflow) = minimum.addingReportingOverflow(1)
+                guard !overflow else { throw ContentFailure(code: .counterOverflow, phase: .reading) }
+                minimum = next
+            }
+        }
+        try addText(binding.scopeID.exact.string)
+        switch binding.selection {
+        case .catalog: break
+        case .records(let id): try addText(id.exact.string)
+        case .view(let id): try addText(id.exact.string)
+        }
+        let owned = try _ContentResidentRegion(lease: retention, lifetime: .init(onRelease: {}),
+                                               minimumBytes: minimum, budget: budget)
+        try budget.checkCancellation()
         bytes = verifiedBytes; storeID = binding.storeID; generationID = binding.generationID
         scopeID = binding.scopeID; selection = binding.selection; definitionRevision = binding.definitionRevision
         orderRevision = binding.orderRevision; readProfileRevision = binding.readProfileRevision; self.nextPosition = nextPosition
+        region = owned
     }
+    package func checkOwnership(budget: any ContentBudgetContext) throws { try region.check(budget: budget) }
 }
 package struct _ContentPageBinding: Sendable {
     package let storeID: ContentStoreID
@@ -39,8 +64,8 @@ package struct _ContentPageBinding: Sendable {
         self.storeID = storeID; self.generationID = generationID; self.scopeID = scopeID; self.selection = selection
         self.definitionRevision = definitionRevision; self.orderRevision = orderRevision; self.readProfileRevision = readProfileRevision
     }
-    package func check(_ token: ContentPageContinuation?, positions: [UInt64], population: UInt64,
-                       limit: UInt64, budget: any ContentBudgetContext) throws {
+    package func check<Positions: Collection>(_ token: ContentPageContinuation?, positions: Positions, population: UInt64,
+                       limit: UInt64, budget: any ContentBudgetContext) throws where Positions.Element == UInt64 {
         guard UInt64(positions.count) <= limit else { throw ContentFailure(code: .readLimitExceeded, phase: .reading) }
         var previous: UInt64?
         for position in positions {
@@ -51,6 +76,7 @@ package struct _ContentPageBinding: Sendable {
             previous = position
         }
         if let token {
+            try token.checkOwnership(budget: budget)
             guard token.storeID == storeID, token.generationID == generationID, token.scopeID == scopeID,
                   token.selection == selection, token.definitionRevision == definitionRevision,
                   token.orderRevision == orderRevision, token.readProfileRevision == readProfileRevision,
@@ -81,7 +107,7 @@ public struct ContentRecordPage: Sendable {
                 throw ContentFailure(code: .generationMismatch, phase: .reading)
             }
         }
-        try binding.check(continuation, positions: entries.map(\.locator.ordinal), population: population, limit: limit, budget: budget)
+        try binding.check(continuation, positions: entries.lazy.map(\.locator.ordinal), population: population, limit: limit, budget: budget)
         region = try binding.retain(count: entries.count, lifetime: lifetime, budget: budget)
         generationID = binding.generationID; self.collectionID = collectionID; self.entries = entries; self.continuation = continuation
     }
@@ -100,7 +126,7 @@ public struct ContentViewPage: Sendable {
             try budget.checkCancellation(); try budget.charge(.workUnits, amount: 1)
             guard item.entry.locator.generationID == binding.generationID else { throw ContentFailure(code: .generationMismatch, phase: .reading) }
         }
-        try binding.check(continuation, positions: items.map(\.viewOrdinal), population: population, limit: limit, budget: budget)
+        try binding.check(continuation, positions: items.lazy.map(\.viewOrdinal), population: population, limit: limit, budget: budget)
         region = try binding.retain(count: items.count, lifetime: lifetime, budget: budget)
         generationID = binding.generationID; self.viewID = viewID; self.items = items; self.continuation = continuation
     }
@@ -116,11 +142,22 @@ public struct ContentCatalogPage: Sendable {
                  binding: _ContentPageBinding, population: UInt64, limit: UInt64,
                  lifetime: _ContentLifetime, budget: any ContentBudgetContext) throws {
         guard binding.selection == .catalog, positions.count == collections.count else { throw ContentFailure(code: .artifactIntegrityFailure, phase: .reading) }
-        var previous: [UInt8]?
+        var previous: String?
         for collection in collections {
             try budget.checkCancellation(); try budget.charge(.workUnits, amount: 1)
-            let key = Array(collection.id.exact.string.utf8)
-            guard previous.map({ $0.lexicographicallyPrecedes(key) }) ?? true else { throw ContentFailure(code: .artifactIntegrityFailure, phase: .reading) }
+            let key = collection.id.exact.string
+            if let previous {
+                var left = previous.utf8.makeIterator(), right = key.utf8.makeIterator()
+                var ordered = false
+                while true {
+                    try budget.checkCancellation(); try budget.charge(.workUnits, amount: 1)
+                    let a = left.next(), b = right.next()
+                    if a == nil { ordered = b != nil; break }
+                    if b == nil { break }
+                    if a != b { ordered = a! < b!; break }
+                }
+                guard ordered else { throw ContentFailure(code: .artifactIntegrityFailure, phase: .reading) }
+            }
             previous = key
         }
         try binding.check(continuation, positions: positions, population: population, limit: limit, budget: budget)
