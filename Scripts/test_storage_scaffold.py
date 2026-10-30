@@ -30,7 +30,7 @@ class StorageScaffoldChecks(unittest.TestCase):
     p=root/parent;p.mkdir(parents=True);(p/'link').symlink_to('missing')
    self.assertEqual(sorted(authored_symlinks(root)),['Documentation/StorageImplementation/.build/link','Fixtures/.build/link'])
  def test_CC03_AUD_004_no_public_codec_or_constructor(self):
-  files=list((ROOT/'Sources/ContentCollectionsStorage').glob('*.swift'));self.assertEqual(len(files),12)
+  files=list((ROOT/'Sources/ContentCollectionsStorage').glob('*.swift'));self.assertEqual(len(files),15)
   for p in files:
    if p.name=='ExposureRequest.swift':
     self.assertEqual(re.findall(r'(?m)^public (?:struct|enum) (\w+)',p.read_text()),['ContentExposureSelection','ContentExposureBindingRequest','ContentExposurePlan'])

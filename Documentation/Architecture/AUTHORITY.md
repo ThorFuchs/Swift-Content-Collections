@@ -1,5 +1,7 @@
 # Specification authority and scope
 
+[Private semantic row subsets](../Contracts/semantic-row-subsets-v1.json) add strict unqualified schema-resource, empty node-semantics and root-fallback descriptor codecs. They do not establish complete metadata, an accepted generation or seal; see Implementation/SEMANTIC-ROW-SUBSETS-NOTES.md.
+
 [Private bounded physical staging](../Contracts/memory-object-stage-v1.json) owns process-resident frame copies under real ledger leases; it is not a generation store or pin. See Implementation/MEMORY-OBJECT-STAGE-NOTES.md.
 
 [The bounded private SCCC owner](../Contracts/continuation-owner-v1.json) preserves the S09 wire, binds independently supplied expected metadata and owns token retention without a pin. It does not establish a reader or accepted generation; see Implementation/CONTINUATION-OWNER-NOTES.md.
