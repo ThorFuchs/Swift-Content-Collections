@@ -1,0 +1,125 @@
+import ContentCollectionsCore
+import ContentCollectionsAcquisition
+import JSON
+
+/// A provisional root selection. The record, underlying native JSON region and
+/// local attempt stay live together; this cannot certify a source envelope.
+package final class _ContentMemoryJSONRootRecord: Sendable {
+    private let decoded: _ContentJSONDocumentValue
+    private let attempt: _ContentMemorySourceAttempt
+    private let region: _ContentResidentRegion
+    package var value: JSON { decoded.value }
+    package var sequence: UInt64 { 0 }
+    fileprivate init(decoded: _ContentJSONDocumentValue, attempt: _ContentMemorySourceAttempt,
+                     region: _ContentResidentRegion) {
+        self.decoded = decoded; self.attempt = attempt; self.region = region
+    }
+    package func belongs(to other: _ContentMemorySourceAttempt) -> Bool { attempt === other }
+}
+
+/// A private one-root extractor over the actual named memory JSON read owner.
+/// Returning a record is provisional. Even local counts require decoder EOF and
+/// actual provider finalization. No grant, receipt or envelope is issued.
+package actor _ContentMemoryJSONRootExtractor {
+    private enum State { case ready, reading, yielded, draining, exhausted, finishing, finished, aborted, failed(ContentFailure) }
+    private var state: State = .ready
+    private let reader: _ContentMemoryJSONReadOwner
+    private let attempt: _ContentMemorySourceAttempt
+    private let region: _ContentResidentRegion
+    private let budget: _ContentBudgetLedger
+    #if DEBUG
+    private var afterRead: (@Sendable () async -> Void)?
+    private var afterFinish: (@Sendable () async -> Void)?
+    package func _setAfterRead(_ hook: (@Sendable () async -> Void)?) { afterRead = hook }
+    package func _setAfterFinish(_ hook: (@Sendable () async -> Void)?) { afterFinish = hook }
+    #endif
+    package init(attempt: _ContentMemorySourceAttempt, budget: _ContentBudgetLedger) throws {
+        self.budget = budget
+        try attempt.check(budget:budget)
+        let region = try _ContentResidentRegion.admit(bytes:1024,lifetime:.init(onRelease:{}),budget:budget)
+        let reader = try _ContentMemoryJSONReadOwner(attempt:attempt,budget:budget)
+        try region.check(budget:budget); try budget.checkCancellation()
+        self.attempt = attempt; self.reader = reader; self.region = region
+    }
+    private func map(_ error: Error) -> ContentFailure {
+        if let f = error as? ContentFailure { return budget.forward(f) }
+        if let f = error as? ContentBudgetFailure { return budget.forward(f.failure) }
+        if error is CancellationError { return budget.observe(.cancelled,phase:.acquisition) }
+        return budget.observe(.upstreamFailure,phase:.acquisition)
+    }
+    private func check(_ expected: State) throws {
+        switch (state,expected) {
+        case (.reading,.reading),(.draining,.draining),(.finishing,.finishing):
+            try region.check(budget:budget); try attempt.check(budget:budget); try budget.checkCancellation()
+        case (.failed(let cause),_): throw cause
+        default: throw ContentFailure(code:.sourceSessionAborted,phase:.acquisition)
+        }
+    }
+    package func next() async throws -> _ContentMemoryJSONRootRecord? {
+        let first: Bool
+        switch state {
+        case .ready: first = true; state = .reading
+        case .yielded: first = false; state = .draining
+        case .reading,.draining,.finishing: throw ContentFailure(code:.concurrentSourceOperation,phase:.acquisition)
+        case .exhausted:
+            do { try region.check(budget:budget); try budget.checkCancellation(); try budget.charge(.workUnits,amount:1); return nil }
+            catch { let cause=map(error); state = .failed(cause); throw cause }
+        case .finished: throw ContentFailure(code:.sourceSessionFinished,phase:.acquisition)
+        case .aborted: throw ContentFailure(code:.sourceSessionAborted,phase:.acquisition)
+        case .failed(let cause): throw cause
+        }
+        let expected: State = first ? .reading : .draining
+        do {
+            try check(expected); try budget.charge(.operations,amount:1); try budget.charge(.workUnits,amount:1)
+            let decoded = try await reader.next(); try check(expected)
+            #if DEBUG
+            if let hook = afterRead { await hook(); try check(expected) }
+            #endif
+            if first {
+                guard let decoded else { throw budget.observe(.incompleteSourceInput,phase:.acquisition) }
+                let owned = try _ContentResidentRegion.admit(bytes:512,lifetime:.init(onRelease:{}),budget:budget)
+                try owned.check(budget:budget); try check(expected)
+                let record = _ContentMemoryJSONRootRecord(decoded:decoded,attempt:attempt,region:owned)
+                state = .yielded; return record
+            }
+            guard decoded == nil else { throw budget.observe(.invalidSourceReport,phase:.acquisition) }
+            state = .exhausted; return nil
+        } catch {
+            if case .aborted = state { throw ContentFailure(code:.sourceSessionAborted,phase:.acquisition) }
+            if case .failed(let cause) = state { throw cause }
+            let cause = map(error); state = .failed(cause); await reader.abort(); throw cause
+        }
+    }
+    package func finish() async throws -> _ContentMemoryByteSummary {
+        switch state {
+        case .ready,.yielded: throw ContentFailure(code:.sourceNotExhausted,phase:.acquisition)
+        case .reading,.draining,.finishing: throw ContentFailure(code:.concurrentSourceOperation,phase:.acquisition)
+        case .finished: throw ContentFailure(code:.sourceSessionFinished,phase:.acquisition)
+        case .aborted: throw ContentFailure(code:.sourceSessionAborted,phase:.acquisition)
+        case .failed(let cause): throw cause
+        case .exhausted: break
+        }
+        state = .finishing
+        do {
+            try check(.finishing); try budget.charge(.operations,amount:1); try budget.charge(.workUnits,amount:1)
+            let result = try await reader.finish(); try check(.finishing)
+            #if DEBUG
+            if let hook = afterFinish { await hook(); try check(.finishing) }
+            #endif
+            state = .finished; return result
+        } catch {
+            if case .aborted = state { throw ContentFailure(code:.sourceSessionAborted,phase:.acquisition) }
+            if case .failed(let cause) = state { throw cause }
+            let cause = map(error); state = .failed(cause); await reader.abort(); throw cause
+        }
+    }
+    package func abort() async {
+        switch state {
+        case .finished,.aborted: return
+        case .failed: await reader.abort()
+        case .ready,.reading,.yielded,.draining,.exhausted,.finishing:
+            if let cause = budget.snapshot().primary { state = .failed(cause) } else { state = .aborted }
+            await reader.abort()
+        }
+    }
+}

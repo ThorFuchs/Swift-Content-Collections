@@ -75,3 +75,5 @@ The [private memory JSON operation owner](../Contracts/memory-json-read-owner-v1
 Current bounded implementation observations: [source identity](../Implementation/SOURCE-IDENTITY-NOTES.md) and [rich-host readiness](../Implementation/RICH-HOST-READINESS-2026-10-30.md). These notes record scope and unresolved qualification; they do not supersede normative contracts.
 
 The [private named memory attempt](../Contracts/memory-source-attempt-v1.json) is an in-process prerequisite with no public attempt, grant or completed-source authority. See Implementation/MEMORY-SOURCE-ATTEMPT-NOTES.md.
+
+The [private memory JSON root extractor](../Contracts/memory-json-root-extractor-v1.json) retains provisional records under the actual local attempt and requires provider finalization for local counts. It issues no public record, completion receipt or source envelope; see Implementation/MEMORY-JSON-ROOT-EXTRACTOR-NOTES.md.

@@ -30,6 +30,15 @@ package actor _ContentMemoryJSONReadOwner {
         try region.check(budget:budget); try budget.checkCancellation()
         self.attempt = attempt; self.gate = gate; self.port = port; self.decoder = decoder; self.region = region
     }
+    package init(attempt: _ContentMemorySourceAttempt, budget: _ContentBudgetLedger) throws {
+        self.budget = budget
+        try attempt.check(budget: budget)
+        let region = try _ContentResidentRegion.admit(bytes:1024,lifetime:.init(onRelease:{}),budget:budget)
+        let decoder = try _ContentJSONDocumentDecoder(input:attempt.input,budget:budget)
+        try region.check(budget:budget); try budget.checkCancellation()
+        self.attempt = attempt; self.gate = attempt.gate; self.port = attempt.port
+        self.decoder = decoder; self.region = region
+    }
     private func map(_ error:Error) -> ContentFailure {
         if let f = error as? ContentFailure { return budget.forward(f) }
         if let f = error as? ContentBudgetFailure { return budget.forward(f.failure) }

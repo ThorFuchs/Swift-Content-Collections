@@ -35,6 +35,12 @@ package final class _ContentMemorySourceAttempt: Sendable {
         }
     }
 
+    package func check(budget receiving: _ContentBudgetLedger) throws {
+        guard receiving === budget else { throw receiving.observe(.evidenceMismatch, phase: .acquisition) }
+        try region.check(budget: receiving)
+        try receiving.checkCancellation()
+    }
+
     package func matches(source: ContentSourceID, budget receiving: _ContentBudgetLedger) throws -> Bool {
         guard receiving === budget else { throw receiving.observe(.evidenceMismatch, phase: .acquisition) }
         do {
