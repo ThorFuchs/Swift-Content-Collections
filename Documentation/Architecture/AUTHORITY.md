@@ -89,3 +89,7 @@ The [private memory JSON coordinator](../Contracts/memory-json-coordinator-v1.js
 The [live source-attempt identity](../Contracts/source-attempt-identity-v1.json) adds the existing public Acquisition owner as an opaque in-process observation only. It has no public constructor or durable encoding and issues no session or envelope; see Implementation/SOURCE-ATTEMPT-IDENTITY-NOTES.md.
 
 The [memory-source cleanup observation](../Contracts/memory-source-cleanup-v1.json) adds the existing public Acquisition cleanup-report owner and a truthful private memory teardown snapshot. Pending is provisional; the public session, terminal cached report, deadline and native quarantine remain open. See Implementation/MEMORY-SOURCE-CLEANUP-NOTES.md.
+
+The [final memory-source cleanup profile](../Contracts/memory-source-final-cleanup-v1.json) refines the earlier provisional snapshot with a Core-budgeted build-stopping deadline and cached final report. Its owned-async quarantine is not a native-worker claim; see Implementation/MEMORY-SOURCE-FINAL-CLEANUP-NOTES.md.
+
+The scoped document-root locator profile is recorded in [source-root-locator-v1.json](../Contracts/source-root-locator-v1.json); its public data value does not issue source or read authority.

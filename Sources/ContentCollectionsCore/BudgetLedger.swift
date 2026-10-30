@@ -335,11 +335,16 @@ package final class _ContentBudgetLedger: ContentBudgetContext, Sendable {
             return _ContentCleanupBudget(main: self, admitted: _ContentBudgetLedger(cleanupPolicy: cleanupPolicy, start: now))
         }
     }
-    fileprivate func finishCleanup(_ state: ContentOperationDisposition.Cleanup, pendingNative: Bool, resource: ContentFailure.Resource?) {
+    fileprivate func finishCleanup(_ state: ContentOperationDisposition.Cleanup, pendingWork: Bool, resource: ContentFailure.Resource?) {
         domain.health.withLock { health in
             guard health.control == .cleaning else { return }
             if state != .completed { _ = health.observe(state == .timedOut ? .deadlineExceeded : .cleanupFailed, phase: .cleanup, resource: resource) }
-            health.control = pendingNative ? .quarantined : .quiescent
+            health.control = pendingWork ? .quarantined : .quiescent
+        }
+    }
+    fileprivate func ownedCleanupWorkReturned() {
+        domain.health.withLock { health in
+            if health.control == .quarantined { health.control = .quiescent }
         }
     }
     @discardableResult package func observe(_ code: ContentFailureCode, phase: ContentOperationPhase? = nil,
@@ -546,6 +551,9 @@ package final class _ContentCleanupBudget: Sendable {
     private let main: _ContentBudgetLedger
     private let admitted: _ContentBudgetLedger
     private let completed = Mutex<ContentOperationDisposition.Cleanup?>(nil)
+    // Accessed only while completed is locked. It describes owned asynchronous
+    // work, not a native worker or a promise of preemption.
+    private nonisolated(unsafe) var awaitingOwnedWork = false
     fileprivate init(main: _ContentBudgetLedger, admitted: _ContentBudgetLedger) { self.main = main; self.admitted = admitted }
     // Linearization gate shared by admission and finalization. The body is
     // private, synchronous ledger work only: no host callback/await/native call.
@@ -597,14 +605,19 @@ package final class _ContentCleanupBudget: Sendable {
     /// The executing owner supplies its observed native completion fact. This
     /// state projection does not execute or prove any native close operation.
     @discardableResult package func finish(_ requested: ContentOperationDisposition.Cleanup,
-                                           pendingNative: Bool, at now: ContinuousClock.Instant = .now) -> ContentOperationDisposition.Cleanup {
+                                           pendingNative: Bool, pendingOwnedWork: Bool = false,
+                                           at now: ContinuousClock.Instant = .now) -> ContentOperationDisposition.Cleanup {
         completed.withLock { state in
             if let state { return state }
             // Completion itself is an owned checkpoint. Exact deadline is expired.
-            if requested == .completed && !pendingNative { try? admitted.checkpoint(at: now) }
+            if requested == .timedOut || (requested == .completed && !pendingNative && !pendingOwnedWork) {
+                try? admitted.checkpoint(at: now)
+            }
             let health = admitted.snapshot()
             let result: ContentOperationDisposition.Cleanup
             if pendingNative || requested == .timedOut || health.primary?.code == .deadlineExceeded { result = .timedOut }
+            else if requested == .failed { result = .failed }
+            else if pendingOwnedWork { result = .timedOut }
             else if requested == .completed && health.primary == nil { result = .completed }
             else { result = .failed }
             // An owner-observed timeout need not have a locally observed elapsed
@@ -613,8 +626,19 @@ package final class _ContentCleanupBudget: Sendable {
                 ? (health.primary?.code == .deadlineExceeded ? health.primary?.resource
                    : .init(deadlineMilliseconds: health.deadlineMilliseconds, elapsedMilliseconds: nil)) : nil
             state = result; admitted.close()
-            main.finishCleanup(result, pendingNative: pendingNative, resource: resource)
+            awaitingOwnedWork = pendingOwnedWork && !pendingNative
+            main.finishCleanup(result, pendingWork: pendingNative || pendingOwnedWork, resource: resource)
             return result
+        }
+    }
+    /// Only the actual owner calls this after every quarantined owned operation
+    /// has returned. The cached timeout remains unchanged; no native worker is
+    /// represented or released by this narrower handoff.
+    package func ownedWorkReturned() {
+        completed.withLock { _ in
+            guard awaitingOwnedWork else { return }
+            awaitingOwnedWork = false
+            main.ownedCleanupWorkReturned()
         }
     }
 }

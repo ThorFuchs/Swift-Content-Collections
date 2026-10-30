@@ -5,9 +5,13 @@ import ContentCollectionsCore
 public struct ContentCleanupReport: Sendable {
     public let state: ContentOperationDisposition.Cleanup
     public let primaryFailure: ContentFailure?
+    public let cleanupFailure: ContentFailure?
+    public let droppedSecondaryCount: UInt64
     private let region: _ContentResidentRegion
-    fileprivate init(state: ContentOperationDisposition.Cleanup, primaryFailure: ContentFailure?, region: _ContentResidentRegion) {
-        self.state = state; self.primaryFailure = primaryFailure; self.region = region
+    fileprivate init(state: ContentOperationDisposition.Cleanup, primaryFailure: ContentFailure?,
+                     cleanupFailure: ContentFailure?, droppedSecondaryCount: UInt64, region: _ContentResidentRegion) {
+        self.state = state; self.primaryFailure = primaryFailure; self.cleanupFailure = cleanupFailure
+        self.droppedSecondaryCount = droppedSecondaryCount; self.region = region
     }
 }
 
@@ -30,12 +34,30 @@ package actor _ContentMemorySourceCoordinator<Driver: _ContentMemorySessionDrive
     private var operationInFlight = false
     private var cleanupStarted = false
     private var cleanupReturned = false
+    private var finalCleanupStarted = false
+    private var finalReport: ContentCleanupReport?
+    private var cleanupBudget: _ContentCleanupBudget?
+    private var deadlineTask: Task<Void,Never>?
+    private var finalWaiters: [CheckedContinuation<ContentCleanupReport,Never>] = []
+    private static var maximumFinalWaiters: Int { 16 }
+    private let cleanupRegion: _ContentResidentRegion
+    private let cleanupMilliseconds: UInt64
     private let driver: Driver
     private let budget: _ContentBudgetLedger
     private let region: _ContentResidentRegion
     #if DEBUG
     private var afterRead: (@Sendable () async -> Void)?
     private var afterFinish: (@Sendable () async -> Void)?
+    private var drainWaiter: CheckedContinuation<Void,Never>?
+    private var countWaiter: (Int, CheckedContinuation<Void,Never>)?
+    package func _waitForOwnedCleanupReturn() async {
+        if cleanupReturned && !operationInFlight { return }
+        await withCheckedContinuation { drainWaiter = $0 }
+    }
+    package func _waitForFinalWaiters(_ count: Int) async {
+        if finalWaiters.count >= count { return }
+        await withCheckedContinuation { countWaiter = (count,$0) }
+    }
     package func _setAfterRead(_ hook: (@Sendable () async -> Void)?) { afterRead = hook }
     package func _setAfterFinish(_ hook: (@Sendable () async -> Void)?) { afterFinish = hook }
     #endif
@@ -43,7 +65,9 @@ package actor _ContentMemorySourceCoordinator<Driver: _ContentMemorySessionDrive
         self.driver = driver; self.budget = budget
         try driver.claim(budget:budget)
         region = try _ContentResidentRegion.admit(bytes:1024,lifetime:.init(onRelease:{}),budget:budget)
-        try region.check(budget:budget); try budget.checkCancellation()
+        cleanupRegion = try _ContentResidentRegion.admit(bytes:8192,lifetime:.init(onRelease:{}),budget:budget)
+        cleanupMilliseconds = ContentOperationalPolicy.defaults(for:.cleanup).deadlineMilliseconds
+        try region.check(budget:budget); try cleanupRegion.check(budget:budget); try budget.checkCancellation()
     }
     private func map(_ error: Error) -> ContentFailure {
         if let f = error as? ContentFailure { return budget.forward(f) }
@@ -71,7 +95,7 @@ package actor _ContentMemorySourceCoordinator<Driver: _ContentMemorySessionDrive
         case .ready: break
         }
         state = .reading; operationInFlight = true
-        defer { operationInFlight = false }
+        defer { operationInFlight = false; cleanupProgress() }
         do {
             try check(true); try budget.charge(.operations,amount:1); try budget.charge(.workUnits,amount:1)
             let record = try await driver.next(); try check(true)
@@ -81,7 +105,10 @@ package actor _ContentMemorySourceCoordinator<Driver: _ContentMemorySessionDrive
             state = record == nil ? .exhausted : .ready
             return record
         } catch {
-            if case .aborted = state { throw ContentFailure(code:.sourceSessionAborted,phase:.acquisition) }
+            if case .aborted = state {
+                if let cause = budget.snapshot().primary { throw cause }
+                throw ContentFailure(code:.sourceSessionAborted,phase:.acquisition)
+            }
             if case .failed(let cause) = state { throw cause }
             let cause = map(error); state = .failed(cause); await abortDriverOnce(); throw cause
         }
@@ -96,7 +123,7 @@ package actor _ContentMemorySourceCoordinator<Driver: _ContentMemorySessionDrive
         case .exhausted: break
         }
         state = .finishing; operationInFlight = true
-        defer { operationInFlight = false }
+        defer { operationInFlight = false; cleanupProgress() }
         do {
             try check(false); try budget.charge(.operations,amount:1); try budget.charge(.workUnits,amount:1)
             let completion = try await driver.finish(); try check(false)
@@ -105,7 +132,10 @@ package actor _ContentMemorySourceCoordinator<Driver: _ContentMemorySessionDrive
             #endif
             state = .finished; return completion
         } catch {
-            if case .aborted = state { throw ContentFailure(code:.sourceSessionAborted,phase:.acquisition) }
+            if case .aborted = state {
+                if let cause = budget.snapshot().primary { throw cause }
+                throw ContentFailure(code:.sourceSessionAborted,phase:.acquisition)
+            }
             if case .failed(let cause) = state { throw cause }
             let cause = map(error); state = .failed(cause); await abortDriverOnce(); throw cause
         }
@@ -115,9 +145,103 @@ package actor _ContentMemorySourceCoordinator<Driver: _ContentMemorySessionDrive
         cleanupStarted = true
         await driver.abort()
         cleanupReturned = true
+        cleanupProgress()
     }
     private func cleanupReport(_ status: ContentOperationDisposition.Cleanup) -> ContentCleanupReport {
-        .init(state:status,primaryFailure:budget.snapshot().primary,region:region)
+        let snapshot = budget.snapshot()
+        let failures = snapshot.secondary.reversed()
+        let secondary = failures.first { $0.phase == .cleanup && ($0.code == .deadlineExceeded || $0.code == .cleanupFailed) }
+        let cleanupFailure = secondary ?? (snapshot.primary?.phase == .cleanup ? snapshot.primary : nil)
+        return .init(state:status,primaryFailure:snapshot.primary,cleanupFailure:cleanupFailure,
+                     droppedSecondaryCount:snapshot.droppedSecondaryCount,region:cleanupRegion)
+    }
+    private func publishFinal(_ status: ContentOperationDisposition.Cleanup) {
+        guard finalReport == nil else { return }
+        let report = cleanupReport(status)
+        finalReport = report
+        deadlineTask?.cancel(); deadlineTask = nil
+        let waiters = finalWaiters; finalWaiters.removeAll(keepingCapacity:false)
+        for waiter in waiters { waiter.resume(returning:report) }
+    }
+    private func cleanupProgress() {
+        guard finalCleanupStarted else { return }
+        if cleanupReturned && !operationInFlight {
+            if finalReport != nil {
+                cleanupBudget?.ownedWorkReturned()
+                #if DEBUG
+                drainWaiter?.resume(); drainWaiter = nil
+                #endif
+                return
+            }
+            guard let cleanupBudget else { publishFinal(.failed); return }
+            publishFinal(cleanupBudget.finish(.completed,pendingNative:false))
+        }
+    }
+    private func cleanupTimedOut() {
+        guard finalCleanupStarted, finalReport == nil, let cleanupBudget else { return }
+        let pending = !cleanupReturned || operationInFlight
+        let status = cleanupBudget.finish(.timedOut,pendingNative:false,pendingOwnedWork:pending)
+        publishFinal(status)
+    }
+    /// Build-stopping finite memory cleanup. The shared Core ledger is moved to
+    /// cleanup, so this private route is not a per-branch cancellation API.
+    /// At most 16 admitted callers wait; excess callers fail without creating
+    /// another task. The cached terminal report never changes after timeout.
+    package func abortFinal() async throws -> ContentCleanupReport {
+        if let finalReport { return finalReport }
+        if case .finished = state { let report = cleanupReport(.notRequired); finalReport = report; return report }
+        if !finalCleanupStarted {
+            switch state {
+            case .ready,.reading,.exhausted,.finishing:
+                if let cause = budget.snapshot().primary { state = .failed(cause) } else { state = .aborted }
+            case .aborted,.failed,.finished: break
+            }
+            finalCleanupStarted = true
+            do {
+                let start = ContinuousClock.now
+                let cleanup = try budget.beginCleanup(at:start)
+                cleanupBudget = cleanup
+                try cleanup.charge(.operations,amount:1)
+                let deadline = start.advanced(by:.milliseconds(Int64(cleanupMilliseconds)))
+                deadlineTask = Task { [weak self] in
+                    do { try await ContinuousClock().sleep(until:deadline) } catch { return }
+                    await self?.cleanupTimedOut()
+                }
+                if !cleanupStarted { Task { await self.abortDriverOnce() } }
+                cleanupProgress()
+            } catch {
+                if let failure = error as? ContentFailure { _ = budget.forward(failure) }
+                else if let failure = error as? ContentBudgetFailure { _ = budget.forward(failure.failure) }
+                else { _ = budget.observe(.cleanupFailed,phase:.cleanup) }
+                if !cleanupStarted { Task { await self.abortDriverOnce() } }
+                if let cleanupBudget {
+                    let status = cleanupBudget.finish(.failed,pendingNative:false,
+                                                      pendingOwnedWork:!cleanupReturned || operationInFlight)
+                    publishFinal(status)
+                } else { publishFinal(.failed) }
+            }
+        }
+        if let finalReport { return finalReport }
+        guard finalWaiters.count < Self.maximumFinalWaiters else {
+            throw ContentFailure(code:.concurrentSourceOperation,phase:.cleanup)
+        }
+        do { try cleanupBudget?.charge(.operations,amount:1) }
+        catch {
+            if cleanupBudget?.snapshot().primary?.code == .deadlineExceeded { cleanupTimedOut() }
+            else if let cleanupBudget {
+                let status = cleanupBudget.finish(.failed,pendingNative:false,
+                                                  pendingOwnedWork:!cleanupReturned || operationInFlight)
+                publishFinal(status)
+            }
+            if let finalReport { return finalReport }
+            throw error
+        }
+        return await withCheckedContinuation { continuation in
+            finalWaiters.append(continuation)
+            #if DEBUG
+            if let (count,waiter) = countWaiter, finalWaiters.count >= count { countWaiter = nil; waiter.resume() }
+            #endif
+        }
     }
     /// A pending snapshot is not a terminal cleanup report. In-flight work
     /// retains its actual owners until it returns; repeated calls never reissue

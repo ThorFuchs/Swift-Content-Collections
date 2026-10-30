@@ -91,11 +91,11 @@ private actor SessionRendezvous {
         #expect(b.snapshot().primary == nil)
     }
     @Test func SOURCE_COORDINATOR_008_exactControlRetention() async throws {
-        for remaining: UInt64 in [1151,1152] {
+        for remaining: UInt64 in [9471,9472] {
             let b = try coordinatorBudget(), driver = try coordinatorDriver(b)
             let snapshot = b.snapshot(), cap = try #require(snapshot.caps[.retainedBytes])
             let held = try b.reserve(.retainedBytes,amount:cap-snapshot.live[.retainedBytes,default:0]-remaining)
-            if remaining == 1151 {
+            if remaining == 9471 {
                 do { _ = try _ContentMemorySourceCoordinator(driver:driver,budget:b); Issue.record("one-below admitted") }
                 catch let f as ContentFailure { #expect(f.code == .limitExceeded && f.resource?.metric == "retainedBytes") }
             } else {

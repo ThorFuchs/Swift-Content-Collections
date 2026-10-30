@@ -13,6 +13,7 @@ package final class _ContentMemoryJSONRootRecord: Sendable {
     private let region: _ContentResidentRegion
     package var value: JSON { decoded.value }
     package var attemptID: ContentSourceAttemptID { attempt.attemptID }
+    package var locator: ContentSourceRecordLocator { .documentRoot }
     package var sequence: UInt64 { 0 }
     fileprivate init(decoded: _ContentJSONDocumentValue, attempt: _ContentMemorySourceAttempt,
                      region: _ContentResidentRegion) {
