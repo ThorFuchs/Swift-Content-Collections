@@ -43,9 +43,39 @@ public struct ContentLoader: Sendable {
             throw run.collector.failure()
         }
         try Task.checkCancellation()
+
+        // References: checked for every collection whose own data and target loaded.
+        var targets: [String: ContentRecords] = [:]
+        for (name, value) in stored { if case .records(let records) = value { targets[name] = records } }
+        for definition in configuration.collections {
+            guard let collection = stored[definition.name] else { continue }
+            let entries: [ContentEntry] = switch collection { case .records(let r): Array(r); case .document(let d): [d] }
+            let checks = definition.references.compactMap { reference -> (ContentReference, ReferencePattern, ContentRecords)? in
+                guard let target = targets[reference.collection], let pattern = ReferencePattern(reference.pattern) else { return nil }
+                return (reference, pattern, target)
+            }
+            for entry in entries {   // entry-major, so errors stay in file order
+                for (reference, pattern, target) in checks {
+                    for error in ReferenceChecker.check(entry, pattern: pattern, reference: reference, target: target) {
+                        run.collector.add(error)
+                    }
+                }
+            }
+        }
+
+        // Views: evaluated only when their source collection loaded.
+        var views: [String: ContentView] = [:]
+        for view in configuration.views {
+            guard case .records(let records)? = stored[view.from] else { continue }
+            do { views[view.name] = try ViewEvaluator.evaluate(view, records: records) } catch { run.collector.add(error) }
+        }
+
         guard run.collector.isEmpty else { throw run.collector.failure() }
+        var referenceMap: [String: [ContentReference]] = [:]
+        for definition in configuration.collections { referenceMap[definition.name] = definition.references.references }
         return ContentSnapshot(generation: run.generation(), loadedAt: Date(),
-                               collectionNames: configuration.collections.map(\.name), collections: stored)
+                               collectionNames: configuration.collections.map(\.name), collections: stored,
+                               references: referenceMap, views: views, viewNames: configuration.views.map(\.name))
     }
 }
 
@@ -143,9 +173,19 @@ private struct LoadRun {
     }
 
     /// Validates and identifies one decoded item. Returns nil after recording errors.
-    mutating func admit(_ item: ContentDecodedItem, location: ContentLocation, input: Input,
+    mutating func admit(_ original: ContentDecodedItem, location: ContentLocation, input: Input,
                         definition: ContentCollectionDefinition, schema: ContentSchema?) -> ContentEntry? {
         let name = definition.name
+        var item = original
+        if case .object(let defaults)? = definition.defaults, case .object(let data) = item.data {
+            let missing = defaults.members.filter { data.presence(of: $0.key) == .absent }
+            if !missing.isEmpty {
+                do { item.data = .object(try JSONObject(members: data.members + missing)) } catch {
+                    collector.add(ContentError(.limitExceeded, "applying defaults exceeded a JSON limit", collection: name, location: location))
+                    return nil
+                }
+            }
+        }
         if definition.mode == .records, case .object = item.data {} else if definition.mode == .records {
             collector.add(ContentError(.recordNotObject, "a record must be a JSON object, found \(ContentPointer.kindName(item.data))",
                                        collection: name, location: location, pointer: ""))
@@ -177,18 +217,9 @@ private struct LoadRun {
             switch try ContentPointer.lookup(pointer, in: data, collection: collection, location: location) {
             case .absent, .null:
                 throw ContentError(.missingID, "ID field is missing or null", collection: collection, location: location, pointer: pointer)
-            case .value(.string(let text)):
-                guard !text.isEmpty else {
-                    throw ContentError(.invalidID, "ID must not be an empty string", collection: collection, location: location, pointer: pointer)
-                }
-                return text
-            case .value(.number(let number)):
-                guard number.isInteger, let integer = try? number.integer(as: Int64.self) else {
-                    throw ContentError(.invalidID, "a numeric ID must be an integer in the 64-bit range", collection: collection, location: location, pointer: pointer)
-                }
-                return String(integer)
-            case .value(let other):
-                throw ContentError(.invalidID, "ID must be a string or an integer, found \(ContentPointer.kindName(other))",
+            case .value(let value):
+                if let text = idText(of: value) { return text }
+                throw ContentError(.invalidID, "ID must be a non-empty string or an integer in the 64-bit range, found \(ContentJSONText.excerpt(value))",
                                    collection: collection, location: location, pointer: pointer)
             }
         }
@@ -315,4 +346,38 @@ extension ContentError {
         ContentError(code, message, collection: self.collection ?? collection, location: self.location ?? location,
                      pointer: pointer, schemaLocation: schemaLocation)
     }
+}
+
+enum ReferenceChecker {
+    static func check(_ entry: ContentEntry, pattern: ReferencePattern, reference: ContentReference,
+                      target: ContentRecords) -> [ContentError] {
+        var errors: [ContentError] = []
+        for match in pattern.matches(in: entry.data) {
+            switch match {
+            case .null(let pointer):
+                if !reference.nullable {
+                    errors.append(ContentError(.invalidReference, "reference to '\(reference.collection)' is null; declare it nullable to allow this",
+                                               collection: entry.collection, location: entry.location, pointer: pointer))
+                }
+            case .wrongKind(let pointer, let found):
+                errors.append(ContentError(.invalidReference, "reference pattern \(reference.pattern) cannot look inside a \(found) value",
+                                           collection: entry.collection, location: entry.location, pointer: pointer))
+            case .value(let pointer, let value):
+                guard let id = idText(of: value) else {
+                    errors.append(ContentError(.invalidReference, "reference must be a non-empty string or an integer ID, found \(ContentJSONText.excerpt(value))",
+                                               collection: entry.collection, location: entry.location, pointer: pointer))
+                    continue
+                }
+                if target[id: id] == nil {
+                    errors.append(ContentError(.danglingReference, "no entry with ID '\(LoadRunExcerpt.text(id))' in collection '\(reference.collection)'",
+                                               collection: entry.collection, location: entry.location, pointer: pointer))
+                }
+            }
+        }
+        return errors
+    }
+}
+
+enum LoadRunExcerpt {
+    static func text(_ text: String) -> String { text.count <= 80 ? text : String(text.prefix(77)) + "..." }
 }

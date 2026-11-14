@@ -67,3 +67,9 @@ extension ContentLoadFailure {
 }
 
 func json(_ text: String) throws -> JSON { try JSON.parse(text) }
+
+/// A JSON object literal for tests, in the given key order.
+func object(_ members: KeyValuePairs<String, JSON>) -> JSON {
+    // Test-only construction of a tiny object; cannot exceed JSON limits.
+    .object(try! JSONObject(members: members.map { JSONMember($0.key, value: $0.value) }))
+}

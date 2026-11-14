@@ -1,3 +1,5 @@
+import JSON
+
 /// Whether a collection holds an ordered list of object entries or exactly one document of any JSON kind.
 public enum ContentMode: String, Sendable, Hashable {
     case records
@@ -56,34 +58,70 @@ public struct ContentCollectionDefinition: Sendable {
     /// Path of the Draft 2020-12 JSON Schema file, relative to the content root.
     public var schema: String
     public var id: ContentIDStrategy
+    /// Records only: a JSON object whose members fill in keys that are *missing* from an entry
+    /// (never keys that are present, including `null`). Shallow; applied before validation.
+    public var defaults: JSON?
+    /// Fields whose values are IDs of entries in other records collections; checked at load time.
+    public var references: ContentReferences
 
     public init(name: String, mode: ContentMode, sources: [ContentSource], format: any ContentFormat,
-                schema: String, id: ContentIDStrategy) {
+                schema: String, id: ContentIDStrategy, defaults: JSON? = nil, references: ContentReferences = []) {
         self.name = name; self.mode = mode; self.sources = sources; self.format = format
-        self.schema = schema; self.id = id
+        self.schema = schema; self.id = id; self.defaults = defaults; self.references = references
     }
 
     /// An ordered list of entries. Every entry's data must be a JSON object.
     public static func records(_ name: String, sources: [ContentSource], format: any ContentFormat = .json,
-                               schema: String, id: ContentIDStrategy = .none) -> Self {
-        .init(name: name, mode: .records, sources: sources, format: format, schema: schema, id: id)
+                               schema: String, id: ContentIDStrategy = .none, defaults: JSON? = nil,
+                               references: ContentReferences = []) -> Self {
+        .init(name: name, mode: .records, sources: sources, format: format, schema: schema, id: id,
+              defaults: defaults, references: references)
     }
 
     /// Exactly one entry whose data may be any JSON value. Documents have no ID.
     public static func document(_ name: String, sources: [ContentSource], format: any ContentFormat = .json,
-                                schema: String) -> Self {
-        .init(name: name, mode: .document, sources: sources, format: format, schema: schema, id: .none)
+                                schema: String, references: ContentReferences = []) -> Self {
+        .init(name: name, mode: .document, sources: sources, format: format, schema: schema, id: .none,
+              references: references)
     }
+}
+
+/// One declared reference: values matching `pattern` are IDs in the records collection `collection`.
+public struct ContentReference: Sendable, Hashable {
+    /// A JSON Pointer in which a `*` segment stands for every element of an array, e.g. `/tags/*`.
+    public var pattern: String
+    public var collection: String
+    /// Whether an explicit `null` is allowed. A missing field is always allowed; use the schema to require it.
+    public var nullable: Bool
+
+    public init(_ pattern: String, to collection: String, nullable: Bool = false) {
+        self.pattern = pattern; self.collection = collection; self.nullable = nullable
+    }
+}
+
+/// An ordered list of references. Write it as a dictionary literal (`["/author": "authors"]`, order preserved)
+/// or as an array of `ContentReference` values.
+public struct ContentReferences: Sendable, Hashable, ExpressibleByDictionaryLiteral, ExpressibleByArrayLiteral, Sequence {
+    public var references: [ContentReference]
+
+    public init(_ references: [ContentReference]) { self.references = references }
+    public init(dictionaryLiteral elements: (String, String)...) {
+        references = elements.map { ContentReference($0.0, to: $0.1) }
+    }
+    public init(arrayLiteral elements: ContentReference...) { references = elements }
+    public func makeIterator() -> IndexingIterator<[ContentReference]> { references.makeIterator() }
 }
 
 /// The complete description of what to load.
 public struct ContentConfiguration: Sendable {
     /// Collections in snapshot order.
     public var collections: [ContentCollectionDefinition]
+    /// Views evaluated at load time, in declaration order.
+    public var views: [ContentViewDefinition]
     public var limits: ContentLimits
 
-    public init(collections: [ContentCollectionDefinition], limits: ContentLimits = .default) {
-        self.collections = collections; self.limits = limits
+    public init(collections: [ContentCollectionDefinition], views: [ContentViewDefinition] = [], limits: ContentLimits = .default) {
+        self.collections = collections; self.views = views; self.limits = limits
     }
 
     /// Checks names, strategies and paths that can be checked without touching the file system.
@@ -131,6 +169,35 @@ public struct ContentConfiguration: Sendable {
                     }
                 }
             }
+            if let defaults = collection.defaults {
+                if collection.mode != .records {
+                    errors.append(ContentError(.configuration, "defaults are only supported for records collections", collection: name))
+                } else if case .object = defaults {} else {
+                    errors.append(ContentError(.configuration, "defaults must be a JSON object", collection: name))
+                }
+            }
+            for reference in collection.references {
+                if ReferencePattern(reference.pattern) == nil {
+                    errors.append(ContentError(.invalidPointer, "reference pattern is not a valid JSON Pointer", collection: name, pointer: reference.pattern))
+                }
+                guard let target = collections.first(where: { $0.name == reference.collection }) else {
+                    errors.append(ContentError(.configuration, "reference at \(reference.pattern) names unknown collection '\(reference.collection)'", collection: name))
+                    continue
+                }
+                if target.mode != .records || target.id == .none {
+                    errors.append(ContentError(.configuration, "reference target '\(target.name)' must be a records collection with an ID strategy", collection: name))
+                }
+            }
+            if Set(collection.references.map(\.pattern)).count != collection.references.references.count {
+                errors.append(ContentError(.configuration, "a reference pattern is declared more than once", collection: name))
+            }
+        }
+        var viewNames = Set<String>()
+        for view in views {
+            errors += view.validate(collections: collections)
+            if !viewNames.insert(view.name).inserted {
+                errors.append(ContentError(.configuration, "view '\(view.name)' is declared more than once"))
+            }
         }
         return errors
     }
@@ -147,7 +214,10 @@ public struct ContentConfiguration: Sendable {
         for c in collections {
             lines.append("collection \(c.name) \(c.mode.rawValue) format=\(c.format.identity) schema=\(c.schema) id=\(c.id)")
             for source in c.sources { lines.append("  source \(source)") }
+            if let defaults = c.defaults { lines.append("  defaults \(ContentJSONText.render(defaults))") }
+            for r in c.references { lines.append("  reference \(r.pattern) -> \(r.collection)\(r.nullable ? " nullable" : "")") }
         }
+        for view in views { lines.append("view \(view.identityDescription)") }
         return lines.joined(separator: "\n")
     }
 }

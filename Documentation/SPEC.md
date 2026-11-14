@@ -56,7 +56,7 @@ The first consumers are:
 | **Source** | Where the bytes come from: a file, a directory with a glob, or inline bytes supplied from Swift. |
 | **Format** | How bytes become JSON values. Formats are JSON, Markdown with frontmatter, YAML, TOML and CSV. |
 | **Reference** | A declared field whose value is the ID of an entry in another collection. References are checked at load time. |
-| **View** | A declared, named, ordered selection over one records collection: filter, sort, limit, group. Views are computed at load time. |
+| **View** | A declared, named, ordered selection over one records collection: filter, sort, limit, group. Views are computed at load time. Names match `[A-Za-z][A-Za-z0-9_-]*`, so `recentPosts` works in Liquid. |
 | **Snapshot** | The immutable result of a successful load. It is `Sendable` and thread-safe. |
 | **Store** | An actor that holds the current snapshot and replaces it atomically on a successful reload. |
 
@@ -115,7 +115,7 @@ let configuration = ContentConfiguration(
       "sources": [{ "directory": "posts", "matching": "**/*.md" }],
       "format": { "markdown": { "frontmatter": "yaml" } },
       "schema": "schemas/post.schema.json",
-      "id": { "relativePathWithoutExtension": true },
+      "id": "relativePathWithoutExtension",
       "references": { "/author": "authors", "/tags/*": "tags" }
     }
   },
@@ -134,6 +134,12 @@ let configuration = ContentConfiguration(
 ### 3.3 Manifest decoding rules
 
 - Unknown keys are an error. Duplicate keys are an error, which is checked by the Swift-JSON parser.
+- Every error carries the manifest file, the JSON Pointer of the offending key and its line. All errors are reported together.
+- `format` is a registered name (`"json"`) or an object with exactly one name and its options (`{ "json": { "layout": "array" } }`). Format targets register their names in a `ContentFormatRegistry`.
+- `id` is `"none"`, `"fileStem"`, `"relativePathWithoutExtension"` or `{ "field": "/pointer" }`.
+- A reference is a collection name, or `{ "collection": "authors", "nullable": true }`.
+- Sources are `{ "file": … }` or `{ "directory": …, "matching": … }`, each with optional `"optional": true`. Inline sources exist only in Swift.
+- `ContentStore(root:manifest:)` re-reads the manifest on every reload; a broken manifest fails the reload and keeps the previous snapshot.
 - `version` is required and must be `1`.
 - A mistyped option is always an error. It never falls back to a default.
 - Collection order in the manifest is preserved. It defines collection order in the snapshot and in exports.
@@ -292,7 +298,7 @@ The new parser packages must satisfy these rules.
   - Swift-JSON's `JSONSchemaValidator` validates each entry.
 - `$ref` may point inside the same file. It may also point to another schema file listed under `schemas` in the configuration; those files are registered offline. Remote references are an error.
 - Validation errors are reported with the entry location, the instance JSON Pointer, the schema keyword location and a message. Annotations never change data.
-- **Defaults:** a records collection may declare `defaults`, a JSON object.
+- **Defaults:** a records collection may declare `defaults`, a JSON object. Defaulted keys are appended after the author's keys, in the order of `defaults`.
   - A default is applied **only where a key is missing**. A key that is present, including one set to `null`, is never overwritten.
   - Merging is shallow. It is applied before validation.
   - Schema `default` keywords are **not** applied automatically.
@@ -303,7 +309,7 @@ The new parser packages must satisfy these rules.
 
 ### 9.1 References
 
-- `references` maps a JSON Pointer pattern to a target collection.
+- `references` maps a JSON Pointer pattern to a target collection. The target must be a records collection with an ID strategy. A reference value is an ID in the same form as §7: a non-empty string or a 64-bit integer.
   - A trailing `/*` means each element of an array.
   - Patterns may use `*` only as a whole segment.
 - At load time:
@@ -311,7 +317,8 @@ The new parser packages must satisfy these rules.
   - A missing field is allowed. Whether it is required is the schema's job.
   - `null` is an error unless the pattern is declared `nullable`.
 - A dangling reference is a load error that names the source entry, the pointer and the missing ID.
-- The snapshot exposes `snapshot.resolve(entry, at: "/author") -> ContentEntry` and `snapshot.resolveAll(entry, at: "/tags/*") -> [ContentEntry]`.
+- The snapshot exposes `snapshot.resolve(entry, at: "/author") -> ContentEntry?` (nil when the field is missing or a nullable `null`) and `snapshot.resolveAll(entry, at: "/tags/*") -> [ContentEntry]`. Resolving a pointer that no declared reference covers throws `invalidPointer`.
+- Reference errors are reported in entry order (file, then position), then by declared reference.
 
 ### 9.2 Views
 
@@ -319,10 +326,10 @@ A view is declared over one records collection.
 
 | Operation | Behavior |
 |---|---|
-| `filter` | `equals(pointer, value)`, `notEquals`, `exists(pointer)`, `missing(pointer)`, `in(pointer, values)`, combined with `all`/`any`/`not`. `ifMissing: .include/.exclude` must be stated for comparisons. Value comparison is exact JSON equality. |
-| `sort` | A list of `(pointer, ascending/descending)`. Numbers compare numerically and exactly. Strings compare by Unicode scalar values. Booleans sort `false` before `true`. If the kinds differ between entries, or a value is not a scalar, loading fails. Missing values sort last, unless `missing: .first` is set. Ties keep collection order, so the sort is stable. |
+| `filter` | `equals(pointer, value)`, `notEquals`, `oneOf(pointer, values)`, `exists(pointer)`, `missing(pointer)`, combined with `all`/`any`/`not`. `ifMissing: .include/.exclude` must be stated for comparisons. Value comparison is exact JSON equality; `null` is a value. `exists` is true for `null`. |
+| `sort` | A list of `(pointer, ascending/descending)`. Numbers compare numerically and exactly. Strings compare by Unicode scalar values. Booleans sort `false` before `true`. If the kinds differ between entries, or a value is `null`, an array or an object, loading fails with `viewEvaluation`. Missing values sort last, unless `missing: .first` is set; placement does not depend on the order. Ties keep collection order, so the sort is stable. |
 | `limit` / `offset` | Applied after the sort. |
-| `groupBy` | A pointer to a scalar, or with `/*` to an array of scalars. Produces an ordered list of `(key, entries)`. Groups are ordered by first appearance, or by key if `groupOrder: .key`. |
+| `groupBy` | A pointer to a scalar, or with `/*` to an array of scalars. Produces an ordered list of `(key, entries)`; an entry joins each group once. Entries without the value join no group; a `null` key fails. Groups are ordered by first appearance, or by key if `groupOrder: .key`. Grouping applies after `offset` and `limit`. |
 
 Views are evaluated at load time, so a broken view fails the load and never fails a render. A view holds references to entries; it does not copy them. Arbitrary queries remain available to Swift code through ordinary collection APIs on the snapshot.
 
@@ -338,11 +345,13 @@ public final class ContentSnapshot: Sendable {
     public func document(_ collection: String) throws -> ContentEntry
     public func entry(_ collection: String, id: String) throws -> ContentEntry?
     public func view(_ name: String) throws -> ContentView
-    public func resolve(_ entry: ContentEntry, at pointer: String) throws -> ContentEntry
+    public func resolve(_ entry: ContentEntry, at pointer: String) throws -> ContentEntry?
+    public func resolveAll(_ entry: ContentEntry, at pattern: String) throws -> [ContentEntry]
 }
 
 public actor ContentStore {
     public init(root: URL, configuration: ContentConfiguration)
+    public init(root: URL, manifest: String = "content.json", formats: ContentFormatRegistry = .standard)
     public var current: ContentSnapshot? { get }
     /// Loads a new snapshot. On success it replaces `current` atomically and returns it.
     /// On failure it throws and `current` stays unchanged.
@@ -409,7 +418,10 @@ public struct ContentLoadFailure: Error, Sendable { public let errors: [ContentE
 | `invalidPointer` | A malformed JSON Pointer, or a non-canonical array index |
 | `wrongKind` | A lookup traversed through a scalar or `null` |
 
-S2 adds `danglingReference`, `viewEvaluation` and `unknownView`.
+| `danglingReference` | A reference names an ID that does not exist in the target collection |
+| `invalidReference` | A reference value is not an ID, is `null` where not nullable, or the pattern reaches the wrong container kind |
+| `viewEvaluation` | A view cannot be evaluated: unsortable or mixed-kind values, wrong kinds along its pointers |
+| `unknownView` | Snapshot lookup of a view that does not exist |
 
 - Messages never contain absolute paths or environment details. They may quote short value excerpts, up to 80 characters.
 - `ContentLoadFailure` has a readable multi-line `description`, suitable for a terminal or a development error page.

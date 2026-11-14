@@ -18,6 +18,7 @@ Swift Content Collections loads JSON, Markdown, YAML, TOML and CSV files into na
 ```bash
 swift build
 swift test
+swift test -c release   # same tests, about 100x faster: Swift-JSON's schema compiler is slow unoptimized
 ```
 
 That is the evidence. A change is done when the relevant tests exist, `swift test` passes and CI is green on macOS and Linux.

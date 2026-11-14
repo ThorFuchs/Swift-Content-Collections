@@ -25,3 +25,4 @@ jobs:
       - run: swift build
       - run: swift test
       - run: swift build --package-path Examples/Basics
+      - run: swift build --package-path Examples/Blog

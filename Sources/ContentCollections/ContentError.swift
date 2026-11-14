@@ -54,6 +54,14 @@ public struct ContentError: Error, Sendable, Hashable, CustomStringConvertible {
         case invalidPointer
         /// A lookup traversed through a value of the wrong kind.
         case wrongKind
+        /// A reference names an ID that does not exist in the target collection.
+        case danglingReference
+        /// A reference value is not an ID (string or integer), is `null` where not allowed, or sits inside the wrong kind.
+        case invalidReference
+        /// A view could not be evaluated (unsortable or mixed-kind values, wrong kinds on its pointers).
+        case viewEvaluation
+        /// A snapshot lookup named a view that does not exist.
+        case unknownView
     }
 
     public let code: Code

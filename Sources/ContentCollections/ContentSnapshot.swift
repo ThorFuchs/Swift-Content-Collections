@@ -35,11 +35,54 @@ public final class ContentSnapshot: Sendable {
     public let loadedAt: Date
     /// Collection names in configuration order.
     public let collectionNames: [String]
+    /// View names in configuration order.
+    public let viewNames: [String]
     private let collections: [String: Stored]
+    private let references: [String: [ContentReference]]
+    private let views: [String: ContentView]
 
-    init(generation: ContentGeneration, loadedAt: Date, collectionNames: [String], collections: [String: Stored]) {
+    init(generation: ContentGeneration, loadedAt: Date, collectionNames: [String], collections: [String: Stored],
+         references: [String: [ContentReference]], views: [String: ContentView], viewNames: [String]) {
         self.generation = generation; self.loadedAt = loadedAt
         self.collectionNames = collectionNames; self.collections = collections
+        self.references = references; self.views = views; self.viewNames = viewNames
+    }
+
+    /// A view evaluated at load time.
+    public func view(_ name: String) throws(ContentError) -> ContentView {
+        guard let view = views[name] else { throw ContentError(.unknownView, "no view named '\(name)'") }
+        return view
+    }
+
+    /// Resolves the reference at a concrete pointer (e.g. `/author` or `/tags/0`) of an entry.
+    ///
+    /// - Returns: The referenced entry, or nil when the field is missing or (for nullable references) `null`.
+    /// - Throws: `invalidPointer` when no declared reference covers the pointer.
+    public func resolve(_ entry: ContentEntry, at pointer: String) throws(ContentError) -> ContentEntry? {
+        guard let parsed = ContentPointer.parse(pointer) else {
+            throw ContentError(.invalidPointer, "malformed JSON Pointer", collection: entry.collection, pointer: pointer)
+        }
+        guard let reference = references[entry.collection]?.first(where: { ReferencePattern($0.pattern)?.covers(parsed) == true }) else {
+            throw ContentError(.invalidPointer, "no reference is declared at this pointer", collection: entry.collection, pointer: pointer)
+        }
+        switch try entry.value(at: pointer) {
+        case .absent, .null: return nil
+        case .value(let value):
+            // References were checked at load time, so the ID and the target exist.
+            return idText(of: value).flatMap { try? records(reference.collection)[id: $0] }
+        }
+    }
+
+    /// Resolves every reference a declared pattern reaches (e.g. `/tags/*`), in document order. `null`s are skipped.
+    public func resolveAll(_ entry: ContentEntry, at pattern: String) throws(ContentError) -> [ContentEntry] {
+        guard let reference = references[entry.collection]?.first(where: { $0.pattern == pattern }),
+              let compiled = ReferencePattern(pattern), let target = try? records(reference.collection) else {
+            throw ContentError(.invalidPointer, "no reference is declared with this pattern", collection: entry.collection, pointer: pattern)
+        }
+        return compiled.matches(in: entry.data).compactMap { match in
+            guard case .value(_, let value) = match, let id = idText(of: value) else { return nil }
+            return target[id: id]
+        }
     }
 
     /// The entries of a records collection, in collection order.
@@ -68,13 +111,23 @@ public final class ContentSnapshot: Sendable {
 
 /// Holds the current snapshot and replaces it atomically on a successful reload.
 public actor ContentStore {
-    private let loader: ContentLoader
+    private enum Source: Sendable {
+        case fixed(ContentConfiguration)
+        case manifest(path: String, formats: ContentFormatRegistry)
+    }
+    private let root: URL
+    private let source: Source
     public private(set) var current: ContentSnapshot?
     private var started = 0
     private var committed = 0
 
     public init(root: URL, configuration: ContentConfiguration) {
-        loader = ContentLoader(root: root, configuration: configuration)
+        self.root = root; source = .fixed(configuration)
+    }
+
+    /// A store whose configuration is the manifest at `manifest` (relative to the root), re-read on every reload.
+    public init(root: URL, manifest: String = "content.json", formats: ContentFormatRegistry = .standard) {
+        self.root = root; source = .manifest(path: manifest, formats: formats)
     }
 
     /// Loads a new snapshot. On success it becomes `current` and is returned.
@@ -86,7 +139,11 @@ public actor ContentStore {
     public func reload() async throws -> ContentSnapshot {
         started += 1
         let ticket = started
-        let snapshot = try await loader.load()
+        let configuration = switch source {
+        case .fixed(let configuration): configuration
+        case .manifest(let path, let formats): try ContentConfiguration.manifest(path, root: root, formats: formats)
+        }
+        let snapshot = try await ContentLoader(root: root, configuration: configuration).load()
         if ticket > committed {
             committed = ticket
             current = snapshot
