@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "collections": {
+    "posts": {
+      "mode": "records",
+      "sources": [{ "directory": "posts", "matching": "*.json" }],
+      "schema": "schemas/post.schema.json",
+      "id": "fileStem",
+      "defaults": { "draft": false, "tags": [] },
+      "references": { "/author": "authors", "/tags/*": "tags" }
+    },
+    "authors": {
+      "mode": "records",
+      "sources": [{ "directory": "authors", "matching": "*.json" }],
+      "schema": "schemas/author.schema.json",
+      "id": { "field": "/slug" }
+    },
+    "tags": {
+      "mode": "records",
+      "sources": [{ "file": "tags/tags.json" }],
+      "format": { "json": { "layout": "array" } },
+      "schema": "schemas/tag.schema.json",
+      "id": { "field": "/slug" }
+    }
+  },
+  "views": {
+    "recentPosts": {
+      "from": "posts",
+      "filter": { "equals": { "pointer": "/draft", "value": false, "ifMissing": "exclude" } },
+      "sort": [{ "pointer": "/date", "order": "descending" }],
+      "limit": 5
+    },
+    "postsByTag": {
+      "from": "posts",
+      "filter": { "equals": { "pointer": "/draft", "value": false, "ifMissing": "exclude" } },
+      "sort": [{ "pointer": "/date", "order": "descending" }],
+      "groupBy": "/tags/*",
+      "groupOrder": "key"
+    }
+  }
+}

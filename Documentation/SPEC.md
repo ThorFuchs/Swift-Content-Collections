@@ -434,8 +434,10 @@ The adapter is a separate package under `Integrations/Swift-Content-Collections-
 
 ```swift
 let liquid = try ContentLiquid(snapshot: snapshot, options: .init(numbers: .lossless))
-let context = liquid.context            // [String: LiquidValue]
-let filters = liquid.filters            // content_ref, content_refs, content_entry
+let context = liquid.context            // LiquidObject: collections, views
+let filters = liquid.filters            // content_ref, content_refs
+let engine = try liquid.engine()        // a LiquidEngine with those filters (plus your own)
+liquid.entry("posts", id: "hello")      // a projected entry, for routes
 ```
 
 ### Context shape
@@ -446,26 +448,32 @@ let filters = liquid.filters            // content_ref, content_refs, content_en
 | `views.<name>` | An array of entries, or for grouped views an array of `{ key, entries }`. |
 
 Each entry is projected to Liquid as:
-- the entry's data fields, at the top level;
-- `id`;
+- `id`, if the collection has IDs;
 - `content`: the HTML body, if any;
-- `source`: the relative file path.
+- `source`: the relative file path;
+- the entry's data fields, at the top level, in source order.
 
-A data field named `id` or `content` is an error unless the collection sets `liquidProjection: .nested`. In that case the data goes under `data` instead.
+A data field named `id`, `content` or `source` is a projection error. So is a document whose data is not an object. Either is resolved by choosing `.nested` projection in the adapter options, for all collections or per collection; the data then goes under `data`. This is an adapter option because the core knows nothing about Liquid.
 
 ### Numbers
 
 Liquid uses `Int` and `Double`, so the adapter needs an explicit policy:
-- `.lossless` (the default): an integer that fits `Int` becomes an `Int`. A decimal becomes a `Double` only if it round-trips exactly. Anything else is a projection error that names the field.
+- `.lossless` (the default): an integer that fits `Int` becomes an `Int`. A decimal becomes a `Double` if Swift's shortest text for that `Double` denotes the same decimal value (`0.1` does, `0.10000000000000000001` does not). Anything else is a `ContentLiquidError` that names the collection, file and pointer.
 - `.string`: numbers that are not losslessly representable are passed as their exact decimal text.
+
+`null` stays `null`; a missing field stays missing.
 
 ### Filters
 
-`{{ post.author | content_ref: "authors" }}` looks up an entry in the captured snapshot. It does no I/O and never touches another generation.
+- `{{ post.author | content_ref: "authors" }}` returns the referenced entry from the captured snapshot. `nil` input returns `nil`.
+- `{{ post.tags | content_refs: "tags" }}` maps an array of IDs to entries.
+- An unknown collection or ID is a `LiquidFilterFailure`; references were already checked at load time.
 
-Projection happens once per snapshot and is cached. HTML bodies are trusted author content, already rendered. Templates still escape data fields as usual.
+Projection happens once per snapshot. Rendering does no I/O and never touches another generation. HTML bodies are trusted author content, already rendered. Templates still escape data fields as usual.
 
----
+### Vapor
+
+`Examples/Website` shows a Vapor 4 site: one `ContentStore`, a `ContentLiquid` per successful reload, a development watcher that polls the content tree and a banner with the collected errors while a broken edit keeps the previous snapshot online. It uses Vapor and Swift-Liquid directly; Swift-Liquid-Vapor can take over rendering once it is released.
 
 ## 14. CLI
 

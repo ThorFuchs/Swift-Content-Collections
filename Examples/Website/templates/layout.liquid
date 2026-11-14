@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>{{ page_title | escape }}</title>
+<style>body{font:16px/1.5 system-ui;max-width:42rem;margin:2rem auto;padding:0 1rem}
+.error{background:#fee;border:1px solid #c33;padding:.75rem;white-space:pre-wrap;font:13px ui-monospace,monospace}
+.meta{color:#666}</style></head>
+<body>
+{% if content_error %}<div class="error"><strong>Content reload failed — still serving the previous snapshot.</strong>
+{{ content_error | escape }}</div>{% endif %}
+<p><a href="/">Home</a> · generation {{ generation }}</p>

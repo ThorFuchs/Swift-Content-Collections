@@ -6,3 +6,4 @@ Evidence/runs/
 __pycache__/
 *.pyc
 Examples/*/Package.resolved
+Integrations/*/Package.resolved

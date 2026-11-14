@@ -26,3 +26,5 @@ jobs:
       - run: swift test
       - run: swift build --package-path Examples/Basics
       - run: swift build --package-path Examples/Blog
+      - run: swift test --package-path Integrations/Swift-Content-Collections-Liquid
+      - run: swift build --package-path Examples/Website

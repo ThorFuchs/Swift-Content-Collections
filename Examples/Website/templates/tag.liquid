@@ -1,0 +1,6 @@
+{% render "layout", page_title: tag.label, content_error: content_error, generation: generation %}
+<h1>{{ tag.label | escape }}</h1>
+<ul>
+{% for post in posts %}<li><a href="/posts/{{ post.id | url_encode }}">{{ post.title | escape }}</a></li>{% endfor %}
+</ul>
+{% render "footer" %}
