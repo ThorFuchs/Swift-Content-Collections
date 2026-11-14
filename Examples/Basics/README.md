@@ -1,0 +1,10 @@
+# Basics example
+
+Loads a records collection (`authors`, one JSON file per author, ID from the `slug` field) and a document collection (`site`) with JSON Schema validation.
+
+```bash
+swift run Basics                 # uses ./content
+swift run Basics /path/to/root   # any other content root
+```
+
+Break a file (for example set `"name": 7` in `content/authors/ada.json`) to see the collected errors with file, line, JSON Pointer and schema location. No snapshot is produced while any error remains.

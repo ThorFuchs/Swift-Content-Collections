@@ -1,8 +1,0 @@
-{
-  "scope": "Private finite memory-byte/single-document registration and decoded-value handle; macOS arm64 debug only.",
-  "taskUpdates": [
-    {"id":"T08","state":"inProgress","delta":"One closed internal registry checks names and local profile-definition fingerprints before input opening, and the actual provisional record retains that registration."},
-    {"id":"T09","state":"inProgress","delta":"The selected private JSON route exposes an independently retained decoded-value owner; observed option and lock checks qualify the local definition only."}
-  ],
-  "remaining": ["General public host registry, actual implementation/configuration provenance including all balanced JSON limits, and host authorizer.","Operation-bound non-memory permits, durable build/plan identity and public session.","Complete source envelope, semantic closure, accepted generation, seal and pinned reader.","Actual S04 and rich-host integration, native and release qualification."]
-}

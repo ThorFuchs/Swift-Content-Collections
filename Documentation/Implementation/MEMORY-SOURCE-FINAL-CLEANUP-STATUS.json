@@ -1,9 +1,0 @@
-{
-  "scope": "Private finite in-memory JSON source cleanup and logical document-root locator; macOS arm64 debug qualification only.",
-  "tasks": [
-    {"id":"T02", "state":"inProgress", "delta":"Cleanup now distinguishes outstanding owned asynchronous work from native-worker quarantine and retains first cause; broad Core qualification unchanged."},
-    {"id":"T08", "state":"inProgress", "delta":"A build-stopping private coordinator has one cached final report, actual finite deadline and bounded waiters; a public logical-root locator is data only. A public source session and completed source envelope are not issued."},
-    {"id":"T09", "state":"inProgress", "delta":"The real private memory JSON root record carries its logical root locator. Other extraction formats and complete provider/profile registration remain open."}
-  ],
-  "qualifiers": ["Actual status and assertions are in this tranche's evidence; no inherited task or obligation is promoted wholesale.", "Public source header requires registered identities and escaping-value lifetime ownership.", "S04 transform, rich host, complete semantic closure, accepted generation, seal, pinned reader, native and release qualification remain open."]
-}

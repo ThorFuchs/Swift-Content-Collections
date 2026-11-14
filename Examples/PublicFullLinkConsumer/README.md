@@ -1,1 +1,0 @@
-Link every root library product outside root/sibling source trees; verify the facade aliases preserve the owner types and exercise actual public format/provider/store factories. Do not include Liquid/Vapor in the root or import private C targets. Stage/run with Scripts/run_external.py after actual implementation. This consumer has not compiled or executed in S16.

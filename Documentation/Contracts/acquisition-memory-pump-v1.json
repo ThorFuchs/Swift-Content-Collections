@@ -1,9 +1,0 @@
-{
-  "profile": "scc-private-memory-byte-pump-v1",
-  "scope": "Package-private single-demand async owner over the actual bounded memory byte cursor. It is not the public source session, decoder/extractor pump, grant, cleanup report or source completion envelope.",
-  "relationship": "Adds an actor ownership boundary to acquisition-memory-byte-cursor-v1. It creates the cursor with the identical receiving ledger and retains it. Existing cursor byte, limit and accounting profiles are unchanged.",
-  "state": "The actor claims reading or finishing before suspension. A competing next or finish fails concurrentSourceOperation without revoking the owner. Before publishing a returned chunk or final local count observation, it rechecks its state and actual ledger health. Abort revokes the state before awaiting cursor cleanup; a late callback cannot publish. Aborting a failed operation preserves its first causal failure. Completion requires real cursor EOF but does not establish parser, extractor, consistency, coverage or authorization completion.",
-  "ownership": "The actual cursor and independently emitted chunk leases retain the same ancestor ledger; abort does not revoke a previously returned chunk. Package callers must keep the owner of an extracted byte alias alive. Test-only deterministic suspension hooks occur after operation claim and after real cursor finish, and are absent from optimized builds.",
-  "unchanged": "No public declarations, nominal owners, products, targets, dependency edges, pins, canonical bytes or immutable packets change.",
-  "open": ["Public authorizer, registry, grant and source session", "Full byte/structured decoder and extractor pump, tail verification, coverage and cleanup", "Complete Compiler and Schema semantic ownership, table/artifact closure, seal and pinned read", "Selected-pin S04 migration and public qualification", "Rich host and native/release gates"]
-}

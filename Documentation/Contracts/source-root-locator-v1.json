@@ -1,7 +1,0 @@
-{
-  "profile": "scc-source-document-root-locator-v1",
-  "scope": "ContentCollectionsAcquisition owns a public typed logical locator for a single document root. The actual private memory JSON extractor attaches it to its observed root record.",
-  "semantics": "The documentRoot factory returns precision exactLogical and coordinate documentRoot. Equality identifies only the logical coordinate; it is not a source, an attempt, a byte extent, a grant or evidence. A locator can be constructed without observing any input and cannot issue an accepted record or completion.",
-  "authority": "The actual extracted record retains its separately issued source and attempt identities. The locator does not grant access and cannot create a session, source completion, artifact or seal.",
-  "limits": "Other location kinds and range profiles are not implemented. A public source header and session remain blocked on complete provider/profile identity and lifetime ownership; this profile does not claim those capabilities. S04 and rich-host gates remain open."
-}

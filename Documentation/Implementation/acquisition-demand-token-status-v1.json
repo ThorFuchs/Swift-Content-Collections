@@ -1,6 +1,0 @@
-{
-  "scope": "Private memory input active-operation gate and real JSONStreaming composition; Mac arm64 debug",
-  "assertions": ["ACQ_TOKEN_001", "ACQ_TOKEN_002", "ACQ_TOKEN_003", "ACQ_TOKEN_004", "ACQ_TOKEN_005", "ACQ_TOKEN_006", "ACQ_TOKEN_007", "ACQ_TOKEN_008", "ACQ_TOKEN_009"],
-  "implemented": ["Single active operation and exclusive pull checks", "Actual token identity, retained region and shared ledger", "Revocation and first-cause checks around actual input suspension", "Real selected JSONStreaming path under one active demand"],
-  "remaining": ["Public source session, attempt/source identity and scoped host grant", "Provider/decoder/extractor receipts, coverage, consistency, bounded cleanup and source envelope", "Compiler/Schema semantics, artifact closure, seal and pinned reader", "S04 pin migration/integration, rich host, native and release"]
-}

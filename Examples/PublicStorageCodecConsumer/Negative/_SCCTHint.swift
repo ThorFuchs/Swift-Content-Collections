@@ -1,2 +1,0 @@
-import ContentCollectionsStorage
-let forbidden = ContentCollectionsStorage._SCCTHint.self

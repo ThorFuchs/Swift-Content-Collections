@@ -1,7 +1,0 @@
-# Current package boundaries
-
-The exact edges, external products and aliases are in Implementation/module-graph.json and api-ownership.json. Package.swift materializes all available root edges. JSONTransform's pending edge is recorded in the contract graph but is intentionally absent from the manifest until it exists publicly. No alternative evaluator fills that edge. Compiler has an explicit source guard; Core-only target compilation does not require Compiler/native targets.
-
-The facade uses explicit aliases and forwarding; it owns no duplicate public model types. Storage implements the canonical codec gateway and never imports Compiler. Source and Store share one private CSQLite target. Compiler owns private media qualification through CContentMedia. YAML/TOML/XML/Markdown/HTML engines are private native boundaries, with WebURL and Crypto in private support modules. The root's optional products still carry root resolver cost; product-specific compilation is the accepted boundary.
-
-Root test targets are additional to the 27 implementation targets. The early Tests/Portable package and external consumer products depend on Core only. The benchmark, Liquid adapter and Vapor consumer are separate SwiftPM packages and add no root public product. Their local-checkout references are an explicit unpublished-root development mechanism; separate integration repositories get reviewed exact remote root revisions before publication.

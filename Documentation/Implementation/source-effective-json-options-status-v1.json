@@ -1,8 +1,0 @@
-{
-  "scope":"Actual private registered memory JSON invocation and provisional record; Mac arm64 debug only.",
-  "tasks":[
-    {"id":"T08","state":"inProgress","delta":"A registered provisional record retains a separately domain-separated observation of the actual decoder options and source attempt; this is not a report or envelope."},
-    {"id":"T09","state":"inProgress","delta":"Actual JSONValueSequence effective limits are retained with the decoded value, and all 49 fields are hashed under the actual operation ledger."}
-  ],
-  "remaining":["Public extensible host provider registration with actual factories and typed cursor/cleanup semantics.","Actual host authorizer, operation-bound non-memory permits and concrete non-memory providers.","Verified implementation/build provenance, durable build/plan-bound attempts, public source session and completion envelope.","S04, rich-host, semantic closure, generation, seal, reader, native and release qualification."]
-}

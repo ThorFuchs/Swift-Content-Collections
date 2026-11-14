@@ -64,13 +64,9 @@ There are no evidence folders, status JSONs, return manifests or obligation regi
   - duplicate keys and duplicate IDs;
   - limit overflow;
   - a failed reload keeping the previous snapshot.
-- Fixtures live in `Tests/<Target>Tests/Fixtures/` as small, readable files. The old atlas cases under `Fixtures/` are inspiration and can be copied.
+- Prefer small content trees written by the test itself (see `TempContent` in the tests). Larger fixtures go in `Tests/<Target>Tests/Fixtures/`.
 - No placeholder tests, no skipped tests, no tests that only assert that code compiles.
 
-## Legacy code
+## Earlier implementation
 
-Everything under `Sources/`, `Tests/`, `Examples/`, `Scripts/`, `Benchmarks/`, `Fixtures/` and `.github/workflows/` is from the spec-v0 implementation until slice S1 replaces the package graph.
-
-- Do not extend it.
-- Reuse ideas or code from it deliberately. Good candidates are the value, presence and path types and the schema-validation path.
-- S1 removes what is not carried over, and git history keeps it.
+The spec-v0 implementation was removed in slice S1. Its code, tests, fixtures and process documents are preserved at tag `archive/spec-v0-implementation`. Reuse ideas from it deliberately. The atlas fixtures under `Documentation/Specification/*/fixtures/` remain available as test inspiration.

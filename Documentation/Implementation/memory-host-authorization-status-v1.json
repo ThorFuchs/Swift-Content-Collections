@@ -1,9 +1,0 @@
-{
-  "profile": "scc-memory-host-authorization-status-v1",
-  "task": "T08",
-  "state": "inProgress",
-  "actualScope": "Private host callback, pre-input bounded attempt and one-use permit for the actual selected registered memory/JSON route; no public API or completed envelope.",
-  "assertions": ["MEMORY_HOST_AUTH_001_actualDecisionBindsAttemptAndRealJSONRoute", "MEMORY_HOST_AUTH_002_denialAndUnknownErrorNeverOpenInput", "MEMORY_HOST_AUTH_003_reentryAndLateCancellationCannotIssue", "MEMORY_HOST_AUTH_004_foreignSelectionAndLedgerCannotConsume", "MEMORY_HOST_AUTH_005_zeroExactOverflowAndOneShot", "MEMORY_HOST_AUTH_006_escapedRequestAndPermitRetainRegionsAfterClose", "MEMORY_HOST_AUTH_007_simultaneousOpenConsumesPermitOnce", "MEMORY_HOST_AUTH_008_ancestorClampsAndInvalidCapsPrecedeHost"],
-  "qualification": "Actual private Mac arm64 Debug harness on selected legacy and isolated JSON 1.9 graphs; external module access typechecks only. No release qualification.",
-  "remaining": ["Public source specification, authorizer and operation-bound grants", "Public source session, typed transport and cleanup", "Complete provider, decoder and extractor evidence and consistency policy", "Completed source envelope, semantic closure, seal and pinned reader", "S04, rich-host, native/backend and release gates"]
-}

@@ -1,7 +1,0 @@
-# CI runner admission
-
-scaffold-audit runs static Python checks on ubuntu-latest and records no Swift/native claim. Checkout and upload actions are pinned to GitHub-observed immutable commits recorded in Dependencies/ci-actions-v1.json. A hosted runner label is infrastructure selection, not a reproducible OS/native qualification tuple.
-
-qualification.yml is manual and selects exactly one fixed self-hosted native job: scc-macos27-arm64-swift64, scc-linux-x64-swift64 or scc-linux-arm64-swift64. Those labels are prerequisites to provision and attest, not machines this packet created. Preflight must establish the real Swift 6.4/compiler/SDK/OS/arch/native source/config tuple. Never attach these labels to a generic host and infer support from the name. Unprovisioned jobs can stay queued; implemented-but-unqualified runs remain explicit failures/unqualified observations.
-
-iOS device/simulator, WASI Core, Intel discovery and separate Liquid/Vapor lanes remain in S15's nine-lane register with notRun/blocked states. Their exact SDK/destination and driver commands must be derived from the installed qualified toolchain. No guessed cross-compilation flags, emulation performance or browser support claim is supplied. Complete native qualification adds all required suites/consumers/media/fault witnesses and independent return review; the initial manual workflow's execution observations alone cannot satisfy every acceptance gate. Progress flags and check paths are review indexes, not cryptographic attestations of behavior.

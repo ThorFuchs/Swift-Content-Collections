@@ -1,2 +1,0 @@
-import ContentCollectionsStorage
-let privateObservation: _SCCPlanDigestObservation.Type = _SCCPlanDigestObservation.self

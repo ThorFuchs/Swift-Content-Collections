@@ -1,2 +1,0 @@
-import ContentCollectionsCore
-let forbidden = ContentCollectionsCore._ContentSchemaCanonicalObservation.self

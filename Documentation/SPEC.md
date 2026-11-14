@@ -148,6 +148,7 @@ let configuration = ContentConfiguration(
 2. **Discover.** Expand directories and globs.
    - Files are ordered by their relative path, compared as UTF-8 bytes.
    - Hidden files and directories (names starting with `.`) are skipped unless the glob names them explicitly.
+   - Symlinked directories are not followed. A symlinked file is read only if its target is inside the root.
    - A source that matches no files is an error unless it is declared `optional`.
 3. **Read.** Read each file within the limits (§11).
 4. **Decode.** The format turns bytes into one or more decoded items (§6). Each item carries its data, an optional body and a location.
@@ -165,7 +166,7 @@ let configuration = ContentConfiguration(
 - Phases 3–8 **collect** errors instead of stopping at the first one, up to `limits.maxErrors` (default 100).
 - If any error was collected, loading throws a single `ContentLoadFailure` containing all of them in deterministic order: by collection, then file, then position.
 - **No partial snapshot is ever returned.**
-- Cancellation is checked between files and every 1,024 entries. A cancelled load throws `CancellationError` and returns nothing.
+- Cancellation is checked between files and every 1,024 entries. A cancelled load throws `CancellationError` and returns nothing. It is never reported as a content error.
 
 ---
 
@@ -199,8 +200,10 @@ public struct ContentLocation: Sendable, Hashable {
   - Inside a file, the order of the items it contains.
   - The order is never re-sorted implicitly. Use a view to sort.
 - Lookups distinguish three outcomes:
-  - `entry.value(at: "/subtitle")` returns `.missing`, `.null` or `.value(JSON)`.
-  - Typed accessors throw an error if the kind is wrong. They never return a fallback.
+  - `entry.value(at: "/subtitle")` returns Swift-JSON's `JSONPresence`: `.absent`, `.null` or `.value(JSON)`.
+  - A key or array index that does not exist is `.absent`.
+  - Traversing *through* a scalar or `null` throws `wrongKind`; it is never reported as missing.
+  - Array indices must be canonical decimal (`0`, `12`, not `01` or `-`), otherwise `invalidPointer`.
 - The `ContentEntry` projection is the only place where this package adds fields: `id`, `body` and `location`.
   - The author's `data` is never modified.
   - The one exception is collection defaults, which are explicit configuration.
@@ -213,8 +216,11 @@ Each format implements one internal protocol:
 
 ```swift
 public protocol ContentFormat: Sendable {
-    /// Decodes one file into zero or more items. Must respect `limits` and report positions where possible.
-    func decode(_ bytes: [UInt8], file: String, mode: ContentMode, limits: ContentLimits) throws -> [ContentDecodedItem]
+    /// Stable identity included in the snapshot generation; change it when decoding behavior changes.
+    var identity: String { get }
+    /// Decodes one file into zero or more items. Must respect `context.limits` and report positions where possible.
+    /// Throws `ContentError` (`decode` or `limitExceeded`).
+    func decode(_ bytes: [UInt8], context: ContentFormatContext) throws -> [ContentDecodedItem]
 }
 ```
 
@@ -345,6 +351,7 @@ public actor ContentStore {
 ```
 
 - Readers hold a `ContentSnapshot` reference for as long as they need it. A render that started on generation A finishes on generation A.
+- Overlapping reloads are allowed. A reload that started earlier never replaces the result of one that started later.
 - Unknown collection or view names throw `ContentError.unknownCollection` or `.unknownView`.
 - The generation ID is stable across machines for identical inputs.
 - File watching is the host's job. The Vapor example shows a development-mode watcher that calls `reload()`.
@@ -373,17 +380,36 @@ Exceeding a limit is an error with the code `limitExceeded` that names the limit
 
 ```swift
 public struct ContentError: Error, Sendable, Hashable {
-    public let code: Code              // configuration, fileNotFound, pathOutsideRoot, decode, schema,
-                                       // recordNotObject, duplicateID, missingID, danglingReference,
-                                       // viewEvaluation, limitExceeded, unknownCollection, unknownView, ...
+    public let code: Code
     public let collection: String?
     public let location: ContentLocation?
     public let pointer: String?        // instance JSON Pointer
-    public let schemaLocation: String?
+    public let schemaLocation: String? // schema keyword location, for schema violations
     public let message: String         // human-readable, stable wording
 }
 public struct ContentLoadFailure: Error, Sendable { public let errors: [ContentError]; public let truncated: Bool }
 ```
+
+| Code | Meaning |
+|---|---|
+| `configuration` | Invalid configuration: names, duplicates, strategies, empty sources, limits below 1 |
+| `fileNotFound` | Missing root, file or directory, or a required source matched no files |
+| `pathOutsideRoot` | Absolute path, `..`, or a symlink resolving outside the root |
+| `readFailed` | The file exists but cannot be read |
+| `decode` | The bytes are invalid for the format, including duplicate keys |
+| `invalidSchema` | The schema file is not JSON or not a valid Draft 2020-12 schema |
+| `schemaViolation` | An entry fails its schema; one error per failing leaf keyword |
+| `recordNotObject` | A records item is not an object |
+| `documentCardinality` | A document collection did not yield exactly one item |
+| `missingID` | The ID field is missing or `null` |
+| `invalidID` | The ID is an empty string, a non-integer, out of 64-bit range or the wrong kind |
+| `duplicateID` | The ID is already used; the message names the first location |
+| `limitExceeded` | A `ContentLimits` bound was exceeded |
+| `unknownCollection` | Snapshot lookup of a missing name or the wrong mode |
+| `invalidPointer` | A malformed JSON Pointer, or a non-canonical array index |
+| `wrongKind` | A lookup traversed through a scalar or `null` |
+
+S2 adds `danglingReference`, `viewEvaluation` and `unknownView`.
 
 - Messages never contain absolute paths or environment details. They may quote short value excerpts, up to 80 characters.
 - `ContentLoadFailure` has a readable multi-line `description`, suitable for a terminal or a development error page.
@@ -459,7 +485,7 @@ The executable is `swift-content`. It uses a `content.json` manifest.
 ### Platforms and tooling
 
 - Swift tools 6.4, Swift 6 language mode.
-- macOS 14+, iOS 17+ and Linux. Linux is required for Vapor deployment.
+- macOS 27+, iOS 27+ (the floors declared by Swift-JSON 1.9) and Linux. Linux is required for Vapor deployment.
 - CI runs `swift build` and `swift test` on macOS and Linux.
 
 ---

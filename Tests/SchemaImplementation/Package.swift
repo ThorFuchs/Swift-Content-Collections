@@ -1,3 +1,0 @@
-// swift-tools-version: 6.4
-import PackageDescription
-let package = Package(name:"ContentSchemaImplementationChecks",platforms:[.macOS("27.0"),.iOS("27.0")],dependencies:[.package(url:"https://github.com/ThorFuchs/Swift-JSON.git",exact: "1.9.0"),.package(name:"Swift-Content-Collections",path:"../..")],targets:[.testTarget(name:"ContentSchemaImplementationChecks",dependencies:[.product(name:"ContentCollectionsSchema",package:"Swift-Content-Collections"),.product(name:"ContentCollectionsStorage",package:"Swift-Content-Collections"),.product(name:"ContentCollectionsCore",package:"Swift-Content-Collections"),.product(name:"JSON",package:"Swift-JSON"),.product(name:"JSONSchema",package:"Swift-JSON")],exclude:["Fixtures"])],swiftLanguageModes:[.v6])
