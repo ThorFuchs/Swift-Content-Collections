@@ -25,7 +25,7 @@ let package = Package(
         .executable(name: "swift-content", targets: ["ContentCLI"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", revision: "1a0306d076a08c8c43281f91412a11cd744ff3f6"),
+        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.9.0"),
         .package(url: "https://github.com/apple/swift-nio.git", exact: "2.104.0"),
         .package(url: "https://github.com/apple/swift-nio-ssl.git", revision: "15e0b9e495786807272dd4891fa4bac76aa43034"),
         .package(url: "https://github.com/apple/swift-crypto.git", exact: "5.0.1"),

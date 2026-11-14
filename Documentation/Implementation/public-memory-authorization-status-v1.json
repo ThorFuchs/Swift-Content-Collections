@@ -1,0 +1,28 @@
+{
+  "profile": "scc-public-memory-authorization-status-v1",
+  "task": "T08",
+  "state": "inProgress",
+  "actualScope": "Public finite memory-source specification, host decision and opaque one-use grant; actual private authorized memory/JSON coordinator and same-attempt coverage. No public coordinator, session or envelope.",
+  "assertions": [
+    "PUBLIC_AUTH_001_admittedPublicPortBindsRealSessionAndCoverage",
+    "PUBLIC_AUTH_002_denialIsTerminalAndConsumesAdmission",
+    "PUBLIC_AUTH_003_foreignSelectionRefusedBeforeAttempt",
+    "PUBLIC_AUTH_004_ancestorAdmissionCapsBeforeCallback",
+    "PUBLIC_AUTH_005_latePublicHostReturnPreservesCancellation",
+    "PUBLIC_AUTH_006_configurationBoundariesAndZeroAreExplicit",
+    "PUBLIC_AUTH_007_hostRetainedSpecificationOwnsAdmittedAliases",
+    "PUBLIC_AUTH_008_stageAndRecordAncestorsDenyBeforePublication",
+    "PUBLIC_AUTH_009_publicGrantCopiesShareOneConsumption",
+    "PUBLIC_AUTH_010_grantRetainsItsAttemptAndAuthorityUntilLastAlias",
+    "PUBLIC_AUTH_011_cancelAfterPrivatePermitPreventsPublicGrant",
+    "EXT_PUBLIC_AUTH_001",
+    "EXT_PUBLIC_AUTH_002"
+  ],
+  "remaining": [
+    "Public acquisition coordinator and source session",
+    "Build and plan context binding and non-memory host-grant contract",
+    "Public source record transport and complete stage receipts",
+    "Declared consistency/coverage and issuer-controlled completed envelope",
+    "S04, rich-host, native/backend, semantic seal, reader and release gates"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "profile": "scc-json19-production-selection-v1",
+  "state": "selectedQualificationInProgress",
+  "decision": "Documentation/Decisions/0004-json19-production-selection.md",
+  "repository": "https://github.com/ThorFuchs/Swift-JSON.git",
+  "version": "1.9.0",
+  "revision": "f2a0d12da7028edfbcb0cb307f19a921a3a12d03",
+  "engineProfile": "json19",
+  "preservedHistoricalProfile": "legacy verification only; do not claim old-engine execution",
+  "qualification": "Selection is not evidence of successful resolution, binary identity, transitive compatibility or release readiness."
+}

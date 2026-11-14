@@ -1,0 +1,3 @@
+import ContentCollectionsAcquisition
+
+let unavailableOuterOperation = _ContentSourceOuterOperation.self

@@ -1,5 +1,7 @@
 # Normative contract index
 
+The partial [provisional memory source header](source-header-v1.json) has a restricted issuer and actual retained identities; it is not a public session or completion envelope. [Current scope](../Implementation/SOURCE-HEADER-NOTES-2026-11-12.md) remains separate from the inherited S03 contract.
+
 The private [authored-root identity/evidence contract](schema-identity-evidence-v1.json) binds actual schema/empty-registry/requested-profile/instance revisions and root-only descriptor evidence. Current status and qualification are separate from the historical baseline.
 
 
@@ -51,3 +53,15 @@ CC08's additive private complete identity projection/context contract is [identi
 RC1-D03/D04's [Core control refinement](core-ledger-control-v2.json) defines the explicit descendant metadata schedule, bounded ancestry and effective quantum propagation. It corrects implementation defects without changing the S14 aggregate defaults, any persistent encoding or issuer authority. New snapshot fields are read-only observations; qualification remains source/profile/tuple bound.
 
 RC1-D07 executing-owner integration is [artifact-resident-records-v1.json](artifact-resident-records-v1.json): pre-admitted complete finite root/directory and identity-index metadata to retained Core artifact carriers, using actual JSON/Crypto and real full validation. Its current private Mac debug scope and remaining owner/lane gates are in Implementation/artifact-resident-records-status-v1.json; final source/build/fixture evidence governs acceptance. No public service or accepted semantic generation is issued.
+
+The [public memory authorization profile](public-memory-authorization-v1.json) records the initial finite configuration, scoped host decision, opaque one-use grant and actual ancestor accounting. It does not claim a public session, completed envelope or general provider authority.
+
+[Decision 0004](../Decisions/0004-json19-production-selection.md) selects the existing [JSON 1.9 profile](json19-selection-v1.json) in the production manifest. The historical candidate, original inventory and old profile bytes remain preserved; actual resolver and qualification evidence remain separate.
+
+The [memory-session observation profile](memory-session-observation-v1.json) records the bounded provisional session actor, explicit single-captured-input policy and owner-bound private observation. It does not issue a public source envelope or claim a multi-source snapshot.
+
+The [private session final-cleanup profile](session-private-final-cleanup-v1.json) delegates idle-session final cleanup to the actual memory coordinator. It does not establish the public concurrent abort lifecycle or source completion.
+
+The [v2 private final-cleanup profile](session-private-final-cleanup-v2.json) supersedes v1's idle-only precondition for the authorized memory/JSON route, while preserving v1 and its historical evidence. It includes the outer session operation in the coordinator-owned deadline and cached report; it still does not establish a public abort or source completion.
+
+The [private plan-digest observation](plan-digest-observation-v1.json) hashes caller-owned bytes under the existing S13 plan domain. It does not validate a plan or issue an admitted revision.

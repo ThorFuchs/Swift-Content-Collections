@@ -922,7 +922,7 @@
       "type": "ContentSourceSpecification",
       "owner": "ContentCollectionsAcquisition",
       "facade_alias": false,
-      "status": "contract_specified_implementation_pending",
+      "status": "partialImplementation",
       "tasks": [
         "T08"
       ],
@@ -930,16 +930,19 @@
       "contractDocuments": [
         "Documentation/Specification/S03-S05-S07/specification/S03-API-AND-STATES.md"
       ],
-      "implementationState": "notImplemented",
-      "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "implementationState": "finiteMemoryHostAuthorizationOnly",
+      "evidence": [
+        "public-memory-authorization-status-v1.json",
+        "PUBLIC-MEMORY-AUTHORIZATION-2026-11-12.md"
+      ],
+      "signatureState": "partial public finite memory configuration including singleCapturedInput consistency; host allow/deny and private session path tested; build/plan binding and general providers remain incomplete",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
       "type": "ContentSourceSession",
       "owner": "ContentCollectionsAcquisition",
       "facade_alias": false,
-      "status": "contract_specified_implementation_pending",
+      "status": "partialImplementation",
       "tasks": [
         "T08"
       ],
@@ -948,9 +951,12 @@
         "Documentation/Specification/S10/specification/S10-ADMISSION-AND-DRIVING.md",
         "Documentation/Specification/S03-S05-S07/specification/S03-API-AND-STATES.md"
       ],
-      "implementationState": "notImplemented",
-      "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "implementationState": "provisionalAuthorizedMemoryActorOnly",
+      "evidence": [
+        "public-session-actor-status-v1.json",
+        "PUBLIC-SESSION-ACTOR-2026-11-12.md"
+      ],
+      "signatureState": "public actor header and provisional next, restricted package issuer; public opener, finish, final cleanup and completed envelope remain incomplete",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -1610,7 +1616,7 @@
       "type": "ContentSourceHeader",
       "owner": "ContentCollectionsAcquisition",
       "facade_alias": false,
-      "status": "contract_specified_implementation_pending",
+      "status": "partialImplementation",
       "tasks": [
         "T08"
       ],
@@ -1618,16 +1624,19 @@
       "contractDocuments": [
         "Documentation/Specification/S03-S05-S07/specification/S03-API-AND-STATES.md"
       ],
-      "implementationState": "notImplemented",
-      "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "implementationState": "provisionalRegisteredMemoryHeaderOnly",
+      "evidence": [
+        "source-header-status-v1.json",
+        "SOURCE-HEADER-NOTES-2026-11-12.md"
+      ],
+      "signatureState": "partial public header inspection signatures and private constructor checked by staged consumers; full S03 header and public session remain incomplete",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
       "type": "ContentSourceRecord",
       "owner": "ContentCollectionsAcquisition",
       "facade_alias": false,
-      "status": "contract_specified_implementation_pending",
+      "status": "partialImplementation",
       "tasks": [
         "T08"
       ],
@@ -1638,9 +1647,12 @@
         "Documentation/Specification/S03-S05-S07/specification/S03-ACQUISITION.md",
         "Documentation/Specification/S03-S05-S07/specification/S03-API-AND-STATES.md"
       ],
-      "implementationState": "notImplemented",
-      "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "implementationState": "provisionalAuthorizedMemoryRootOnly",
+      "evidence": [
+        "provisional-memory-record-status-v1.json",
+        "JSON19-PRODUCTION-AND-RECORD-NOTES-2026-11-12.md"
+      ],
+      "signatureState": "public identity and Formats JSON projection, private actual owner and package-only issuer; general source facts and public session remain incomplete",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
@@ -1682,7 +1694,7 @@
       "type": "ContentSourceAuthorizer",
       "owner": "ContentCollectionsAcquisition",
       "facade_alias": false,
-      "status": "contract_specified_implementation_pending",
+      "status": "partialImplementation",
       "tasks": [
         "T08"
       ],
@@ -1690,16 +1702,19 @@
       "contractDocuments": [
         "Documentation/Specification/S03-S05-S07/specification/S03-AUTHORITY-AND-BUDGETS.md"
       ],
-      "implementationState": "notImplemented",
-      "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "implementationState": "finiteMemoryHostAuthorizationOnly",
+      "evidence": [
+        "public-memory-authorization-status-v1.json",
+        "PUBLIC-MEMORY-AUTHORIZATION-2026-11-12.md"
+      ],
+      "signatureState": "partial public finite memory configuration and explicit host allow/deny; actual private callback tested; build/plan context and public coordinator/session remain incomplete",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {
       "type": "ContentSourceGrant",
       "owner": "ContentCollectionsAcquisition",
       "facade_alias": false,
-      "status": "contract_specified_implementation_pending",
+      "status": "partialImplementation",
       "tasks": [
         "T08"
       ],
@@ -1708,9 +1723,12 @@
         "Documentation/Specification/S11/specification/S11-ROSTER-AND-AUTHORITY.md",
         "Documentation/Specification/S03-S05-S07/specification/S03-AUTHORITY-AND-BUDGETS.md"
       ],
-      "implementationState": "notImplemented",
-      "evidence": [],
-      "signatureState": "semantic_contract_target_actual_Swift_declaration_and_external_compile_pending",
+      "implementationState": "finiteMemoryHostGrantOnly",
+      "evidence": [
+        "public-memory-authorization-status-v1.json",
+        "PUBLIC-MEMORY-AUTHORIZATION-2026-11-12.md"
+      ],
+      "signatureState": "opaque public one-use memory grant; private issuer, no public opening; general host capabilities and build/plan context remain incomplete",
       "contractReferenceKind": "name_occurrence_navigation_not_signature_conformance"
     },
     {

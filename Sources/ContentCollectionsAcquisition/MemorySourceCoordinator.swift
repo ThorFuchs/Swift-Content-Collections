@@ -13,6 +13,17 @@ public struct ContentCleanupReport: Sendable {
         self.state = state; self.primaryFailure = primaryFailure; self.cleanupFailure = cleanupFailure
         self.droppedSecondaryCount = droppedSecondaryCount; self.region = region
     }
+    /// An outer owner can still hold work after the inner coordinator returns.
+    /// Only downgrade a success-like snapshot; retain actual failure details
+    /// and the existing report's real lease. This is never a terminal report.
+    package func pendingForOuterOperation() -> Self {
+        switch state {
+        case .completed, .notRequired:
+            return .init(state:.pending,primaryFailure:primaryFailure,cleanupFailure:cleanupFailure,
+                         droppedSecondaryCount:droppedSecondaryCount,region:region)
+        default: return self
+        }
+    }
 }
 
 /// Package-only typed route. Trusted implementation owners supply the actual
@@ -39,6 +50,8 @@ package actor _ContentMemorySourceCoordinator<Driver: _ContentMemorySessionDrive
     private var cleanupBudget: _ContentCleanupBudget?
     private var deadlineTask: Task<Void,Never>?
     private var finalWaiters: [CheckedContinuation<ContentCleanupReport,Never>] = []
+    private var outerOperation: _ContentSourceOuterOperation?
+    private var outerPending: Bool { outerOperation?.pending ?? false }
     private static var maximumFinalWaiters: Int { 16 }
     private let cleanupRegion: _ContentResidentRegion
     private let cleanupMilliseconds: UInt64
@@ -51,7 +64,8 @@ package actor _ContentMemorySourceCoordinator<Driver: _ContentMemorySessionDrive
     private var drainWaiter: CheckedContinuation<Void,Never>?
     private var countWaiter: (Int, CheckedContinuation<Void,Never>)?
     package func _waitForOwnedCleanupReturn() async {
-        if cleanupReturned && !operationInFlight { return }
+        cleanupProgress()
+        if cleanupReturned && !operationInFlight && !outerPending { return }
         await withCheckedContinuation { drainWaiter = $0 }
     }
     package func _waitForFinalWaiters(_ count: Int) async {
@@ -165,9 +179,10 @@ package actor _ContentMemorySourceCoordinator<Driver: _ContentMemorySessionDrive
     }
     private func cleanupProgress() {
         guard finalCleanupStarted else { return }
-        if cleanupReturned && !operationInFlight {
+        if cleanupReturned && !operationInFlight && !outerPending {
             if finalReport != nil {
                 cleanupBudget?.ownedWorkReturned()
+                outerOperation = nil
                 #if DEBUG
                 drainWaiter?.resume(); drainWaiter = nil
                 #endif
@@ -175,11 +190,12 @@ package actor _ContentMemorySourceCoordinator<Driver: _ContentMemorySessionDrive
             }
             guard let cleanupBudget else { publishFinal(.failed); return }
             publishFinal(cleanupBudget.finish(.completed,pendingNative:false))
+            outerOperation = nil
         }
     }
     private func cleanupTimedOut() {
         guard finalCleanupStarted, finalReport == nil, let cleanupBudget else { return }
-        let pending = !cleanupReturned || operationInFlight
+        let pending = !cleanupReturned || operationInFlight || outerPending
         let status = cleanupBudget.finish(.timedOut,pendingNative:false,pendingOwnedWork:pending)
         publishFinal(status)
     }
@@ -187,18 +203,40 @@ package actor _ContentMemorySourceCoordinator<Driver: _ContentMemorySessionDrive
     /// cleanup, so this private route is not a per-branch cancellation API.
     /// At most 16 admitted callers wait; excess callers fail without creating
     /// another task. The cached terminal report never changes after timeout.
-    package func abortFinal() async throws -> ContentCleanupReport {
-        if let finalReport { return finalReport }
-        if case .finished = state { let report = cleanupReport(.notRequired); finalReport = report; return report }
+    package func abortFinal(waitingFor outer: _ContentSourceOuterOperation? = nil,
+                            startedAt: ContinuousClock.Instant? = nil) async throws -> ContentCleanupReport {
+        if let finalReport {
+            if let outer, outer.pending {
+                guard let existing = outerOperation, existing === outer else {
+                    throw ContentFailure(code:.concurrentSourceOperation,phase:.cleanup)
+                }
+            }
+            return finalReport
+        }
+        if let outer {
+            if let existing = outerOperation, existing !== outer {
+                throw ContentFailure(code:.concurrentSourceOperation,phase:.cleanup)
+            }
+            if outerOperation == nil {
+                outerOperation = outer
+                outer.notifyWhenReturned { [weak self] in
+                    Task { await self?.outerDidReturn() }
+                }
+            }
+        }
+        if !finalCleanupStarted, case .finished = state, !outerPending { let report = cleanupReport(.notRequired); finalReport = report; return report }
         if !finalCleanupStarted {
+            let innerFinished: Bool
+            if case .finished = state { innerFinished = true } else { innerFinished = false }
             switch state {
             case .ready,.reading,.exhausted,.finishing:
                 if let cause = budget.snapshot().primary { state = .failed(cause) } else { state = .aborted }
             case .aborted,.failed,.finished: break
             }
             finalCleanupStarted = true
+            if innerFinished { cleanupStarted = true; cleanupReturned = true }
             do {
-                let start = ContinuousClock.now
+                let start = startedAt ?? ContinuousClock.now
                 let cleanup = try budget.beginCleanup(at:start)
                 cleanupBudget = cleanup
                 try cleanup.charge(.operations,amount:1)
@@ -216,7 +254,7 @@ package actor _ContentMemorySourceCoordinator<Driver: _ContentMemorySessionDrive
                 if !cleanupStarted { Task { await self.abortDriverOnce() } }
                 if let cleanupBudget {
                     let status = cleanupBudget.finish(.failed,pendingNative:false,
-                                                      pendingOwnedWork:!cleanupReturned || operationInFlight)
+                                                      pendingOwnedWork:!cleanupReturned || operationInFlight || outerPending)
                     publishFinal(status)
                 } else { publishFinal(.failed) }
             }
@@ -230,7 +268,7 @@ package actor _ContentMemorySourceCoordinator<Driver: _ContentMemorySessionDrive
             if cleanupBudget?.snapshot().primary?.code == .deadlineExceeded { cleanupTimedOut() }
             else if let cleanupBudget {
                 let status = cleanupBudget.finish(.failed,pendingNative:false,
-                                                  pendingOwnedWork:!cleanupReturned || operationInFlight)
+                                                  pendingOwnedWork:!cleanupReturned || operationInFlight || outerPending)
                 publishFinal(status)
             }
             if let finalReport { return finalReport }
@@ -243,6 +281,7 @@ package actor _ContentMemorySourceCoordinator<Driver: _ContentMemorySessionDrive
             #endif
         }
     }
+    private func outerDidReturn() { cleanupProgress() }
     /// A pending snapshot is not a terminal cleanup report. In-flight work
     /// retains its actual owners until it returns; repeated calls never reissue
     /// driver abort. Full deadline/quarantine reporting remains a later gate.

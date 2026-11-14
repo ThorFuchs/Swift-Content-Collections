@@ -1,0 +1,1 @@
+This independent public-only witness selects the released Swift-Liquid 2.0.0 product. It exercises selected S12-relevant upstream behavior only. Its fixtures are caller assertions, not Content-issued exposure, representation, provenance or placement receipts; this package does not qualify the Content adapter, Vapor host or RC1.

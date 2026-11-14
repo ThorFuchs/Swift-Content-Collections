@@ -1,0 +1,195 @@
+{
+  "revision": "5407bbfd2845af8cd4d4123ab9b594c2d82ffedf",
+  "steps": [
+    {
+      "argv": [
+        "git",
+        "clone",
+        "--no-hardlinks",
+        "--no-checkout",
+        "/Users/thorfuchs/Projects/Swift-Content-Collections",
+        "/private/tmp/scc-rc1-fresh-5407bbf"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "Cloning into '/private/tmp/scc-rc1-fresh-5407bbf'...\ndone.\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/private/tmp/scc-rc1-fresh-5407bbf",
+        "checkout",
+        "--detach",
+        "5407bbfd2845af8cd4d4123ab9b594c2d82ffedf"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "HEAD is now at 5407bbf Implement private complete identity index projection and validation\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/private/tmp/scc-rc1-fresh-5407bbf",
+        "status",
+        "--porcelain"
+      ],
+      "exitCode": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/private/tmp/scc-rc1-fresh-5407bbf/Scripts/audit_scaffold.py"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "Scaffold audit failed: \n"
+    }
+  ],
+  "rows": [
+    {
+      "path": "Documentation/Specification/S13/fixtures/byte-vectors/header-only-csv.expected",
+      "currentWorkingSHA256": "4a0dd68675905a3ca7a0650dc9bf55b4fbe5c48e88716f73bbe6a7bf8c2054dc",
+      "freshCheckoutSHA256": "8e187e2360fcc61fb5c8b6a88b112d5d13edca1d74e65bf5070822743dff9149",
+      "originalBytesPreserved": true,
+      "gitNormalized": true
+    },
+    {
+      "path": "Documentation/Specification/S13/fixtures/byte-vectors/quoted-csv.expected",
+      "currentWorkingSHA256": "ae023320673968daee63d3537b9f2fab75eedb7e5d138dd96e5541bae1bdf098",
+      "freshCheckoutSHA256": "2600c5dd9ee32bd703b80cf2d649e320e14c8488bf6b851b8bbc58e6183c2675",
+      "originalBytesPreserved": true,
+      "gitNormalized": true
+    },
+    {
+      "path": "Documentation/Specification/S13/fixtures/byte-vectors/quoted-tsv.expected",
+      "currentWorkingSHA256": "3ee69792d985f751f971750557201df6d9a87cff83307f51532e96cc106da8b5",
+      "freshCheckoutSHA256": "8d4a5f1f066b5459e0fb176e4383e8ae9830d8a8dc9ee82c7251cd874f196ccb",
+      "originalBytesPreserved": true,
+      "gitNormalized": true
+    },
+    {
+      "path": "Documentation/Specification/S15/fixtures/atlas/UC-01/late-invalid.csv",
+      "currentWorkingSHA256": "d1fe3071be0ecde29ebeec9de0685b7e11031e8aa0249812ee204287adef16cc",
+      "freshCheckoutSHA256": "14bf3cea82e5caf2c29609c7c009f004d46afdb995b876aff2cd3cf0ba5aadbd",
+      "originalBytesPreserved": true,
+      "gitNormalized": true
+    },
+    {
+      "path": "Documentation/Specification/S15/fixtures/atlas/UC-01/members.csv",
+      "currentWorkingSHA256": "2b3abf6021f81147fa72437b5f59dbf66ca44a2b5ee67e486b0048e25f025d6c",
+      "freshCheckoutSHA256": "03b198c8156decaeb0ef08a66ef49fd61e61b46d9dea302ed75f3e9c32a719da",
+      "originalBytesPreserved": true,
+      "gitNormalized": true
+    },
+    {
+      "path": "Documentation/Specification/S15/fixtures/atlas/UC-02/duplicate.csv",
+      "currentWorkingSHA256": "d2e11406248da4fdfb61f95c20854ac505500f615f21f1f5ae83086b7fcda7a1",
+      "freshCheckoutSHA256": "375d6f7497e5c0994f31497373f6465684168d5c48fbf70426417850c3a33ca0",
+      "originalBytesPreserved": true,
+      "gitNormalized": true
+    },
+    {
+      "path": "Documentation/Specification/S15/fixtures/atlas/UC-02/products.csv",
+      "currentWorkingSHA256": "c9f76f9616230cc1dc4f192349c143c7b5a5ed4e16b1861dc3a71af60104087b",
+      "freshCheckoutSHA256": "eb821b20aadd8827a666494c1d11449a4b3395c39ddff377f513bf7449d32026",
+      "originalBytesPreserved": true,
+      "gitNormalized": true
+    },
+    {
+      "path": "Documentation/Specification/S15/fixtures/atlas/UC-09/articles.csv",
+      "currentWorkingSHA256": "cf6fd7430fe5acd4c7df13a8d0dd6b998d7b6dab21334e7e3c218885611c4458",
+      "freshCheckoutSHA256": "c13b8b2ebe2db321085a83ee0e87082047b746fcbd6d53350626d443d18a3483",
+      "originalBytesPreserved": true,
+      "gitNormalized": true
+    },
+    {
+      "path": "Documentation/Specification/S15/fixtures/atlas/UC-12/empty.csv",
+      "currentWorkingSHA256": "1c9e5b92c4ce105e3b0af32cbc936f22af79e415252e167669f489b001641993",
+      "freshCheckoutSHA256": "261205b601fff335de6434e30361aa3dcd1a5da579c03cbfbeb798ec915d718d",
+      "originalBytesPreserved": true,
+      "gitNormalized": true
+    },
+    {
+      "path": "Documentation/Specification/S15/fixtures/atlas/UC-12/later.csv",
+      "currentWorkingSHA256": "12839c17406c5caa28b9a22d807fcea665fd38e3eb8ef8c3632745fbcb3fcb42",
+      "freshCheckoutSHA256": "7e33368737c9b161458b03b584a6bfea6db27898f25e3e74aa21fb95bc6fb086",
+      "originalBytesPreserved": true,
+      "gitNormalized": true
+    },
+    {
+      "path": "Fixtures/S13/byte-vectors/header-only-csv.expected",
+      "currentWorkingSHA256": "4a0dd68675905a3ca7a0650dc9bf55b4fbe5c48e88716f73bbe6a7bf8c2054dc",
+      "freshCheckoutSHA256": "8e187e2360fcc61fb5c8b6a88b112d5d13edca1d74e65bf5070822743dff9149",
+      "originalBytesPreserved": true,
+      "gitNormalized": true
+    },
+    {
+      "path": "Fixtures/S13/byte-vectors/quoted-csv.expected",
+      "currentWorkingSHA256": "ae023320673968daee63d3537b9f2fab75eedb7e5d138dd96e5541bae1bdf098",
+      "freshCheckoutSHA256": "2600c5dd9ee32bd703b80cf2d649e320e14c8488bf6b851b8bbc58e6183c2675",
+      "originalBytesPreserved": true,
+      "gitNormalized": true
+    },
+    {
+      "path": "Fixtures/S13/byte-vectors/quoted-tsv.expected",
+      "currentWorkingSHA256": "3ee69792d985f751f971750557201df6d9a87cff83307f51532e96cc106da8b5",
+      "freshCheckoutSHA256": "8d4a5f1f066b5459e0fb176e4383e8ae9830d8a8dc9ee82c7251cd874f196ccb",
+      "originalBytesPreserved": true,
+      "gitNormalized": true
+    },
+    {
+      "path": "Fixtures/S15/atlas/UC-01/late-invalid.csv",
+      "currentWorkingSHA256": "d1fe3071be0ecde29ebeec9de0685b7e11031e8aa0249812ee204287adef16cc",
+      "freshCheckoutSHA256": "14bf3cea82e5caf2c29609c7c009f004d46afdb995b876aff2cd3cf0ba5aadbd",
+      "originalBytesPreserved": true,
+      "gitNormalized": true
+    },
+    {
+      "path": "Fixtures/S15/atlas/UC-01/members.csv",
+      "currentWorkingSHA256": "2b3abf6021f81147fa72437b5f59dbf66ca44a2b5ee67e486b0048e25f025d6c",
+      "freshCheckoutSHA256": "03b198c8156decaeb0ef08a66ef49fd61e61b46d9dea302ed75f3e9c32a719da",
+      "originalBytesPreserved": true,
+      "gitNormalized": true
+    },
+    {
+      "path": "Fixtures/S15/atlas/UC-02/duplicate.csv",
+      "currentWorkingSHA256": "d2e11406248da4fdfb61f95c20854ac505500f615f21f1f5ae83086b7fcda7a1",
+      "freshCheckoutSHA256": "375d6f7497e5c0994f31497373f6465684168d5c48fbf70426417850c3a33ca0",
+      "originalBytesPreserved": true,
+      "gitNormalized": true
+    },
+    {
+      "path": "Fixtures/S15/atlas/UC-02/products.csv",
+      "currentWorkingSHA256": "c9f76f9616230cc1dc4f192349c143c7b5a5ed4e16b1861dc3a71af60104087b",
+      "freshCheckoutSHA256": "eb821b20aadd8827a666494c1d11449a4b3395c39ddff377f513bf7449d32026",
+      "originalBytesPreserved": true,
+      "gitNormalized": true
+    },
+    {
+      "path": "Fixtures/S15/atlas/UC-09/articles.csv",
+      "currentWorkingSHA256": "cf6fd7430fe5acd4c7df13a8d0dd6b998d7b6dab21334e7e3c218885611c4458",
+      "freshCheckoutSHA256": "c13b8b2ebe2db321085a83ee0e87082047b746fcbd6d53350626d443d18a3483",
+      "originalBytesPreserved": true,
+      "gitNormalized": true
+    },
+    {
+      "path": "Fixtures/S15/atlas/UC-12/empty.csv",
+      "currentWorkingSHA256": "1c9e5b92c4ce105e3b0af32cbc936f22af79e415252e167669f489b001641993",
+      "freshCheckoutSHA256": "261205b601fff335de6434e30361aa3dcd1a5da579c03cbfbeb798ec915d718d",
+      "originalBytesPreserved": true,
+      "gitNormalized": true
+    },
+    {
+      "path": "Fixtures/S15/atlas/UC-12/later.csv",
+      "currentWorkingSHA256": "12839c17406c5caa28b9a22d807fcea665fd38e3eb8ef8c3632745fbcb3fcb42",
+      "freshCheckoutSHA256": "7e33368737c9b161458b03b584a6bfea6db27898f25e3e74aa21fb95bc6fb086",
+      "originalBytesPreserved": true,
+      "gitNormalized": true
+    }
+  ],
+  "scope": "Actual fresh checkout reproduces existing20 Git-normalized CRLF fixture defects; original working bytes unchanged. No normative hash/fixture/attribute edits."
+}

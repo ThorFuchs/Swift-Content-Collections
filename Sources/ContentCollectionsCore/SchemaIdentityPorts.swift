@@ -1,5 +1,32 @@
 import JSON
 
+/// Declared source selection shared by the private JSON and schema profiles.
+/// This is build configuration, not a runtime attestation of a linked binary.
+/// A dependency migration must update this selector and independently verify
+/// the actual consumer lock before issuing an engine-bound profile.
+package enum _ContentJSONEngineProfile: Sendable {
+    case legacy, json19
+    package static let selected: Self = .json19
+    package var engineRevision: String {
+        switch self {
+        case .legacy: "1a0306d076a08c8c43281f91412a11cd744ff3f6"
+        case .json19: "f2a0d12da7028edfbcb0cb307f19a921a3a12d03"
+        }
+    }
+    package var wireProfile: String {
+        switch self {
+        case .legacy: "scc.authored-atomic-root-identity.v1"
+        case .json19: "scc.authored-atomic-root-identity.v2"
+        }
+    }
+    package var sourceProfile: String {
+        switch self {
+        case .legacy: "json-document-v1"
+        case .json19: "json-document-v2"
+        }
+    }
+}
+
 // Pure, package-only transport. These requests/results are observations, not
 // accepted descriptors, artifact records, stage receipts or generation authority.
 // Only the audited Storage adapter supplies canonical bytes/hash observations;

@@ -251,6 +251,54 @@ private enum CC01 {
         let pageInfo = try ContentExposurePageInfo(binding: CC01.binding(),positions: [],continuation: nil,population: 0,limit: 0,budget: ledger)
         #expect(!pageInfo.hasMore); #expect(pageInfo.positions.isEmpty)
     }
+    @Test func EXPOSURE_CARRIER_001_recordLimitDoesNotRejectValueSubtrees() throws {
+        let ledger = try CC01.ledger(), value = try CC01.value(.null, budget: ledger)
+        let zero = try ContentExposureLimits.defaults.tightened([.recordsPerBinding: 0])
+        let valueBinding = try PreparedContentBinding(name: "item", generationID: CC01.gen(), selection: .value(value),
+            descriptors: [], representations: [], resources: [], pageInfo: nil, limits: zero, budget: ledger)
+        if case .value(let actual) = valueBinding.selection { #expect(actual.kind == .null) }
+        else { Issue.record("value binding changed selection") }
+
+        let entry = try CC01.entry(0, budget: ledger), binding = try CC01.binding()
+        let page = try ContentRecordPage(entries: [entry], continuation: nil, binding: binding, population: 1, limit: 1,
+            lifetime: .init(onRelease: {}), budget: ledger)
+        do {
+            _ = try PreparedContentBinding(name: "records", generationID: CC01.gen(), selection: .records(page),
+                descriptors: [], representations: [], resources: [], pageInfo: nil, limits: zero, budget: ledger)
+            Issue.record("zero record limit admitted a record")
+        } catch let failure as ContentFailure { #expect(failure.code == .exposureLimitExceeded) }
+        let exact = try ContentExposureLimits.defaults.tightened([.recordsPerBinding: 1])
+        let accepted = try PreparedContentBinding(name: "records", generationID: CC01.gen(), selection: .records(page),
+            descriptors: [], representations: [], resources: [], pageInfo: nil, limits: exact, budget: ledger)
+        if case .records(let selected) = accepted.selection { #expect(selected.entries.count == 1) }
+        else { Issue.record("record binding changed selection") }
+    }
+    @Test func EXPOSURE_CARRIER_002_pageReportMustMatchSelection() throws {
+        let ledger = try CC01.ledger(), revision = try CC01.rev(), limits = ContentExposureLimits.defaults
+        let entry = try CC01.entry(0, budget: ledger), records = try CC01.binding()
+        let page = try ContentRecordPage(entries: [entry], continuation: nil, binding: records, population: 1, limit: 1,
+            lifetime: .init(onRelease: {}), budget: ledger)
+        let actualInfo = try ContentExposurePageInfo(binding: records, positions: [0], continuation: nil, population: 1, limit: 1, budget: ledger)
+        let otherInfo = try ContentExposurePageInfo(binding: CC01.binding(.view(.init(exact: "other"))), positions: [0],
+            continuation: nil, population: 1, limit: 1, budget: ledger)
+        let selected = try PreparedContentBinding(name: "items", generationID: CC01.gen(), selection: .records(page),
+            descriptors: [], representations: [], resources: [], pageInfo: actualInfo, limits: limits, budget: ledger)
+        var counters = Dictionary(uniqueKeysWithValues: ContentExposureLimits.Metric.allCases.map { ($0, UInt64(0)) })
+        counters[.bindings] = 1; counters[.reportEntries] = 1
+        func report(_ info: ContentExposurePageInfo) throws -> ContentExposureReport {
+            try .init(storeID: CC01.store(), generationID: CC01.gen(), planRevision: revision, policyRevision: revision,
+                bindings: [.init(name: "items", outcome: .present, selectedAddresses: [entry.value.address], pageInfo: info)],
+                counters: counters, limitations: [.selectedPage], limits: limits, budget: ledger)
+        }
+        func exposure(_ report: ContentExposureReport) throws -> PreparedContentExposure {
+            try .init(bindings: [selected], verifiedReport: report, limits: limits,
+                retention: ledger.reserve(.retainedBytes, amount: 4096), lifetime: .init(onRelease: {}), budget: ledger)
+        }
+        let accepted = try exposure(report(actualInfo))
+        #expect(accepted.report.bindings[0].pageInfo?.selection == .records(CC01.collection))
+        do { _ = try exposure(report(otherInfo)); Issue.record("foreign page selection admitted") }
+        catch let failure as ContentFailure { #expect(failure.code == .evidenceMismatch) }
+    }
     @Test func CC01_005_publicationDescriptorCollisionAndMediaGate() throws {
         let ledger = try CC01.ledger(), revision = try CC01.rev(), resource = try CC01.resource()
         let policy = ContentPublicationPolicy(verifiedRevision: revision,canonicalBaseOrigin: "https://example.invalid",canonicalPathScope: "/content/",

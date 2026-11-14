@@ -6,12 +6,13 @@ import JSON
 /// not a registered implementation-revision or completed decoder receipt.
 package enum _ContentMemoryJSONProfile: String, Sendable {
     case documentV1 = "json-document-v1"
+    case documentV2 = "json-document-v2"
 }
 private final class RootRecordIdentity: Sendable {}
 
 /// A provisional root selection. The record, underlying native JSON region and
 /// local attempt stay live together; this cannot certify a source envelope.
-package final class _ContentMemoryJSONRootRecord: Sendable {
+package final class _ContentMemoryJSONRootRecord: _ContentMemoryRecordOwner {
     private let decoded: _ContentJSONDocumentValue
     package let profileRegistration: _ContentMemoryJSONRegistry?
     package let effectiveOptionsRevision: [UInt8]?
@@ -24,7 +25,9 @@ package final class _ContentMemoryJSONRootRecord: Sendable {
     package var value: JSON { decoded.value }
     package var attemptID: ContentSourceAttemptID { attempt.attemptID }
     package var locator: ContentSourceRecordLocator { .documentRoot }
-    package var formatProfile: _ContentMemoryJSONProfile { .documentV1 }
+    package var formatProfile: _ContentMemoryJSONProfile {
+        _ContentJSONEngineProfile.selected == .legacy ? .documentV1 : .documentV2
+    }
     package var providerProfile: _ContentMemoryProviderProfile { attempt.grant.profile }
     package var sequence: UInt64 { 0 }
     fileprivate init(decoded: _ContentJSONDocumentValue, attempt: _ContentMemorySourceAttempt,
@@ -44,6 +47,7 @@ package final class _ContentMemoryJSONRootCompletion: Sendable {
     private let region: _ContentResidentRegion
     private let budget: _ContentBudgetLedger
     private let summary: _ContentMemoryByteSummary
+    private let terminalEvidence: _ContentMemoryReadTerminalEvidence?
     package var attemptID: ContentSourceAttemptID { attempt.attemptID }
     package var bytes: UInt64 { summary.bytes }
     package var units: UInt64 { summary.units }
@@ -51,10 +55,13 @@ package final class _ContentMemoryJSONRootCompletion: Sendable {
     fileprivate var expectedMemoryBytes: UInt64 { attempt.memoryByteCount }
     package var decodedDocuments: UInt64 { 1 }
     package var selectedRecords: UInt64 { 1 }
+    package var declaredConsistency: ContentSourceSpecification.ConsistencyRequirement? { attempt.consistency }
+    package var hasTerminalStageEvidence: Bool { terminalEvidence != nil }
     fileprivate init(attempt: _ContentMemorySourceAttempt, identity: RootRecordIdentity, region: _ContentResidentRegion,
-                     budget: _ContentBudgetLedger, summary: _ContentMemoryByteSummary) {
+                     budget: _ContentBudgetLedger, summary: _ContentMemoryByteSummary,
+                     terminalEvidence: _ContentMemoryReadTerminalEvidence?) {
         self.attempt = attempt; self.identity = identity; self.region = region; self.budget = budget
-        self.summary = summary
+        self.summary = summary; self.terminalEvidence = terminalEvidence
     }
     /// Matching is an operation under the original ledger, not authority to
     /// reissue the observation or turn it into a source envelope.
@@ -65,6 +72,14 @@ package final class _ContentMemoryJSONRootCompletion: Sendable {
             try receiving.charge(.operations,amount:1); try receiving.charge(.workUnits,amount:1)
             guard record.belongs(to:attempt) && record.identity === identity && record.sequence == 0 else {
                 throw receiving.observe(.evidenceMismatch,phase:.acquisition)
+            }
+            if let terminalEvidence {
+                try terminalEvidence.provider.verify(attempt:attempt,budget:receiving)
+                try terminalEvidence.decoder.verify(attemptID:attempt.attemptID,budget:receiving)
+                try receiving.charge(.workUnits,amount:32); try receiving.checkCancellation()
+                guard record.effectiveOptionsRevision == terminalEvidence.decoder.effectiveOptionsRevision else {
+                    throw receiving.observe(.evidenceMismatch,phase:.acquisition)
+                }
             }
             try receiving.checkCancellation()
         } catch {
@@ -78,7 +93,7 @@ package final class _ContentMemoryJSONRootCompletion: Sendable {
 
 /// Finite coverage of the exact memory buffer captured at attempt creation.
 /// This is not a public coverage receipt, source envelope or snapshot proof.
-package final class _ContentMemoryJSONRootCoverage: Sendable {
+package final class _ContentMemoryJSONRootCoverage: _ContentSourceSessionObservation {
     private let completion: _ContentMemoryJSONRootCompletion
     private let record: _ContentMemoryJSONRootRecord
     private let region: _ContentResidentRegion
@@ -89,6 +104,8 @@ package final class _ContentMemoryJSONRootCoverage: Sendable {
     package var providerUnits: UInt64 { completion.units }
     package var visitedDocuments: UInt64 { completion.decodedDocuments }
     package var selectedRecords: UInt64 { completion.selectedRecords }
+    package var declaredConsistency: ContentSourceSpecification.ConsistencyRequirement? { completion.declaredConsistency }
+    package var hasTerminalStageEvidence: Bool { completion.hasTerminalStageEvidence }
     private init(completion: _ContentMemoryJSONRootCompletion, record: _ContentMemoryJSONRootRecord,
                  region: _ContentResidentRegion, budget: _ContentBudgetLedger) {
         self.completion = completion; self.record = record; self.region = region; self.budget = budget
@@ -127,6 +144,14 @@ package final class _ContentMemoryJSONRootCoverage: Sendable {
             throw receiving.observe(.upstreamFailure,phase:.acquisition)
         }
     }
+    /// A session handoff checks the actual retained completion and record,
+    /// including their attempt and terminal-stage owners, before accepting it.
+    package func verify(header: ContentSourceHeader, budget receiving: _ContentBudgetLedger) throws {
+        guard receiving === budget, header.attemptID == completion.attemptID else {
+            throw receiving.observe(.evidenceMismatch,phase:.acquisition)
+        }
+        try verify(record:record,budget:receiving)
+    }
 }
 
 /// A private one-root extractor over the actual named memory JSON read owner.
@@ -141,17 +166,21 @@ package actor _ContentMemoryJSONRootExtractor {
     private let attempt: _ContentMemorySourceAttempt
     private let region: _ContentResidentRegion
     private let budget: _ContentBudgetLedger
+    private let evidenceRequired: Bool
     #if DEBUG
     private var afterRead: (@Sendable () async -> Void)?
     private var afterFinish: (@Sendable () async -> Void)?
     package func _setAfterRead(_ hook: (@Sendable () async -> Void)?) { afterRead = hook }
     package func _setAfterFinish(_ hook: (@Sendable () async -> Void)?) { afterFinish = hook }
     #endif
-    package init(attempt: _ContentMemorySourceAttempt, budget: _ContentBudgetLedger, registration: _ContentMemoryJSONRegistry? = nil) throws {
+    package init(attempt: _ContentMemorySourceAttempt, budget: _ContentBudgetLedger, registration: _ContentMemoryJSONRegistry? = nil,
+                 accountStages: Bool = false) throws {
         self.budget = budget
+        self.evidenceRequired = accountStages
         try attempt.check(budget:budget); try registration?.check(budget:budget)
         let region = try _ContentResidentRegion.admit(bytes:1024,lifetime:.init(onRelease:{}),budget:budget)
-        let reader = try _ContentMemoryJSONReadOwner(attempt:attempt,budget:budget)
+        if accountStages { try budget.charge(.stages,amount:1) } // actual decoder stage
+        let reader = try _ContentMemoryJSONReadOwner(attempt:attempt,budget:budget,evidenceRequired:accountStages)
         try region.check(budget:budget); try budget.checkCancellation()
         self.attempt = attempt; self.reader = reader; self.region = region; self.registration = registration
     }
@@ -223,12 +252,16 @@ package actor _ContentMemoryJSONRootExtractor {
             let owned = try _ContentResidentRegion.admit(bytes:512,lifetime:.init(onRelease:{}),budget:budget)
             try owned.check(budget:budget); try check(.finishing)
             let result = try await reader.finish(); try check(.finishing)
+            let terminalEvidence: _ContentMemoryReadTerminalEvidence?
+            if evidenceRequired { terminalEvidence = try await reader.takeTerminalEvidence(); try check(.finishing) }
+            else { terminalEvidence = nil }
             #if DEBUG
             if let hook = afterFinish { await hook(); try check(.finishing) }
             #endif
             try owned.check(budget:budget); try check(.finishing)
             guard let identity = emittedIdentity else { throw budget.observe(.accountingFailure,phase:.acquisition) }
-            let completion = _ContentMemoryJSONRootCompletion(attempt:attempt,identity:identity,region:owned,budget:budget,summary:result)
+            let completion = _ContentMemoryJSONRootCompletion(attempt:attempt,identity:identity,region:owned,budget:budget,
+                                                              summary:result,terminalEvidence:terminalEvidence)
             state = .finished; return completion
         } catch {
             if case .aborted = state { throw ContentFailure(code:.sourceSessionAborted,phase:.acquisition) }

@@ -1,0 +1,15 @@
+{
+  "profile": "scc-public-memory-authorization-v1",
+  "scope": "Finite registered memory bytes with one JSON document, currently connected through package-private admission and session owners only.",
+  "specification": {
+    "sourceID": "Exact host logical source name, admitted before the host callback.",
+    "registration": "Exact admitted host-selected memory/JSON registration and selected implementation profile.",
+    "maximumInputBytes": "Inclusive, zero through 8388608; empty input does not imply a valid JSON document.",
+    "maximumUnitBytes": "Inclusive nonzero ceiling, additionally clamped by the provider's 262144-byte chunk maximum.",
+    "hashesInput": "When true, compute the optional observation from the actual completed provider bytes."
+  },
+  "decision": "Trusted host receives the admitted specification and actual attempt identity and explicitly allows or denies this attempt. Denial is a library-issued sourcePermissionDenied; other callback failures and cancellation remain distinct.",
+  "grant": "The library-issued opaque ContentSourceGrant owns a private one-use permit. Copies share the use and retain its actual ledger, source, registry and attempt owners. Only the matching selection and ledger may consume it; successful issuance is not completion evidence.",
+  "accounting": "The specification route charges sources and attempts before the callback, actual provider/decoder/extractor stages before their work and records before publication, with all ordinary ancestor limits. Input is retained only after an allow.",
+  "remaining": "Public coordinator and session, build/plan binding, non-memory authority, complete typed terminal receipts and policy-qualified envelope remain unimplemented."
+}

@@ -60,7 +60,9 @@ import JSON
         let admitted = Mutex<[_ContentUnreportedCall]>([]), errors = Mutex<Int>(0), group = DispatchGroup()
         let start = DispatchSemaphore(value: 0)
         for _ in 0..<2 {
-            group.enter(); DispatchQueue.global().async {
+            // Dedicated threads keep this concurrency check runnable while
+            // other tests occupy the shared cooperative/global worker pool.
+            group.enter(); Thread.detachNewThread {
                 defer { group.leave() }
                 #expect(start.wait(timeout: .now() + 10) == .success)
                 do { let call = try root.admitUnreportedCall(work:80,numeric:50,live:70); admitted.withLock { $0.append(call) } }
@@ -101,20 +103,22 @@ import JSON
     @Test func CC03_011_exactWorkNumericLiveAndPrecallDenial() throws {
         let null = CC03.bytes("53434356000100")
         let template = try _SCCVCodec(budget: CC03.root()), region = template.regionBytes
-        for (work,numeric,live,passes) in [(UInt64(9),UInt64(1),region+32,true),(8,1,region+32,false),(0,1,region+32,false),(9,0,region+32,false),(9,1,region+31,false),(9,1,region-1,false)] {
+        let workMinimum: UInt64 = _ContentJSONEngineProfile.selected == .legacy ? 9 : 59
+        let nativeLive: UInt64 = _ContentJSONEngineProfile.selected == .legacy ? 32 : 456
+        for (work,numeric,live,passes) in [(workMinimum,UInt64(1),region+nativeLive,true),(workMinimum-1,1,region+nativeLive,false),(0,1,region+nativeLive,false),(workMinimum,0,region+nativeLive,false),(workMinimum,1,region+nativeLive-1,false),(workMinimum,1,region-1,false)] {
             let root = try CC03.root([.workUnits:work,.numericWorkUnits:numeric,.retainedBytes:live]), codec = try _SCCVCodec(budget:root)
             var calls = 0
             codec._probe = { if case .jsonEntered = $0 { calls += 1 } }
             if passes {
                 let result = try codec.decode(null)
                 #expect(result.value == .null); #expect(calls == 1)
-                #expect(root.snapshot().spent[.workUnits] == 9); #expect(root.snapshot().spent[.numericWorkUnits] == 1)
+                #expect(root.snapshot().spent[.workUnits] == workMinimum); #expect(root.snapshot().spent[.numericWorkUnits] == 1)
                 #expect(root.snapshot().live[.retainedBytes] == region)
                 withExtendedLifetime(result) {}
             } else {
                 _ = try CC03.failure(.limitExceeded) { _ = try codec.decode(null) }
                 #expect(root.snapshot().live[.retainedBytes,default:0] == 0)
-                if work < 9 || numeric == 0 || live < region { #expect(calls == 0) }
+                if work < workMinimum || numeric == 0 || live < region { #expect(calls == 0) }
             }
             try CC03.emit("CC03_SHARED_CAP_\(work)_\(numeric)_\(live)",["accepted":passes,"actualCalls":calls,"snapshot":CC03.snapshot(root),"effectiveNativeLimits":codec._lastNativeLimits.map { options in Dictionary(uniqueKeysWithValues: JSONResourceMetric.allCases.map { ($0.rawValue,options[$0]) }) } as Any? ?? NSNull()])
         }

@@ -12,13 +12,23 @@ public struct ContentSourceRegistry: Sendable {
         fileprivate let kind: Kind
         public let name: String
         public let configurationRevision: [UInt8]
+        private let retainedRegion: _ContentResidentRegion?
         private static let providerFingerprint: [UInt8] = [0xa1,0x1e,0xc8,0x37,0xda,0x66,0x0c,0x43,0xeb,0xbe,0x4e,0xbe,0x4f,0xef,0x8f,0x9c,0x30,0xef,0x6e,0xc2,0x0d,0x28,0x4e,0xca,0xbd,0x8b,0x77,0x98,0x0a,0x97,0x6d,0xd2]
         private static let formatFingerprint: [UInt8] = [0xd8,0xfb,0xaf,0x39,0xa5,0x3b,0x3f,0x97,0x14,0xf2,0xaf,0x3e,0xfe,0x71,0xae,0x88,0x21,0x07,0xc3,0x39,0x46,0xac,0x50,0xd0,0x71,0x1a,0x69,0xc8,0x1a,0xaa,0x0f,0x01]
-        fileprivate init(kind: Kind, name: String, configurationRevision: [UInt8]) {
-            self.kind = kind; self.name = name; self.configurationRevision = configurationRevision
+        private static let formatFingerprintJSON19: [UInt8] = [0x7a,0x88,0xb7,0x60,0x20,0xb3,0x1c,0x5d,0x7c,0xfc,0xcb,0x61,0xb2,0xe0,0x7d,0xcb,0xdd,0xd3,0xe6,0x66,0xd0,0xf8,0xb1,0x67,0x7b,0x93,0xab,0xcf,0x67,0xfb,0x3e,0xa9]
+        private static var selectedFormatFingerprint: [UInt8] {
+            _ContentJSONEngineProfile.selected == .legacy ? formatFingerprint : formatFingerprintJSON19
+        }
+        fileprivate init(kind: Kind, name: String, configurationRevision: [UInt8], retainedRegion: _ContentResidentRegion? = nil) {
+            self.kind = kind; self.name = name; self.configurationRevision = configurationRevision; self.retainedRegion = retainedRegion
+        }
+        package func retaining(_ region: _ContentResidentRegion) -> Self {
+            .init(kind:kind,name:name,configurationRevision:configurationRevision,retainedRegion:region)
         }
         package static var memoryBytesJSONDocument: Self {
-            .init(kind:.memoryBytesJSONDocument,name:"memory-bytes-json-document-v1",configurationRevision:formatFingerprint)
+            .init(kind:.memoryBytesJSONDocument,
+                  name:_ContentJSONEngineProfile.selected == .legacy ? "memory-bytes-json-document-v1" : "memory-bytes-json-document-v2",
+                  configurationRevision:selectedFormatFingerprint)
         }
         package static func memoryBytesJSONDocument(name: String, configurationRevision: [UInt8]) throws -> Self {
             let n = name.utf8.prefix(257).count
@@ -28,9 +38,9 @@ public struct ContentSourceRegistry: Sendable {
             return .init(kind:.memoryBytesJSONDocument,name:name,configurationRevision:configurationRevision)
         }
         public var providerProfile: String { "memory-bytes-v1" }
-        public var formatProfile: String { "json-document-v1" }
+        public var formatProfile: String { _ContentJSONEngineProfile.selected.sourceProfile }
         public var providerDefinitionFingerprint: [UInt8] { Self.providerFingerprint }
-        public var formatDefinitionFingerprint: [UInt8] { Self.formatFingerprint }
+        public var formatDefinitionFingerprint: [UInt8] { Self.selectedFormatFingerprint }
         public static func == (lhs: Self, rhs: Self) -> Bool {
             lhs.kind == rhs.kind && lhs.name.utf8.elementsEqual(rhs.name.utf8) && lhs.configurationRevision == rhs.configurationRevision
         }
@@ -90,5 +100,32 @@ public struct ContentSourceRegistry: Sendable {
             bytes += 512 + count * 4
         }
         return try _ContentResidentRegion.admit(bytes:bytes,lifetime:.init(onRelease:{}),budget:budget)
+    }
+
+    /// Pair the actual registered selection and its retained host region. A
+    /// public configuration value alone is not an admitted selection.
+    package func admitSelection(_ wanted: Registration, budget: _ContentBudgetLedger) throws -> _ContentAdmittedSourceRegistration {
+        guard try contains(wanted,budget:budget) else { throw budget.observe(.incompatibleAdapterProfile,phase:.admission) }
+        let region = try admit(budget:budget)
+        try region.check(budget:budget); try budget.checkCancellation()
+        return .init(registration:wanted,region:region,budget:budget)
+    }
+}
+
+package final class _ContentAdmittedSourceRegistration: Sendable {
+    private let registration: ContentSourceRegistry.Registration
+    private let region: _ContentResidentRegion
+    private let budget: _ContentBudgetLedger
+    fileprivate init(registration: ContentSourceRegistry.Registration, region: _ContentResidentRegion, budget: _ContentBudgetLedger) {
+        self.registration = registration; self.region = region; self.budget = budget
+    }
+    package func check(budget receiving: _ContentBudgetLedger) throws {
+        guard receiving === budget else { throw receiving.observe(.evidenceMismatch,phase:.admission) }
+        try region.check(budget:receiving); try receiving.checkCancellation()
+    }
+    package var retainedRegistration: ContentSourceRegistry.Registration { registration.retaining(region) }
+    package func matches(_ wanted: ContentSourceRegistry.Registration, budget receiving: _ContentBudgetLedger) throws -> Bool {
+        try check(budget:receiving)
+        return try ContentSourceRegistry(registrations:[registration]).contains(wanted,budget:receiving)
     }
 }

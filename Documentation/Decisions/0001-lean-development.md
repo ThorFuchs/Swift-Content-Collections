@@ -1,0 +1,12 @@
+# 0001 — Lean development for Content Collections
+
+Status: adopted for ongoing work, 2026-11-11. This adapts the process used by Swift-MCP-Server-Core ADR-0001 to the existing Content repository; it does not replace Content's specifications or alter its release scope.
+
+- Keep the existing repository, history, immutable specification and fixtures. Preserve the 16-product/27-target ownership graph, S14 safety semantics and the agreed full RC1 scope. The current scaffold is not yet releasable; green static CI alone does not make it so.
+- Work in focused, reviewable branches, preserve concurrent changes, and use normal Git review and CI as checks become available. Do not push, merge, tag or publish without the applicable owner authorization. This existing work remains on its current branch until safely integrated.
+- Use short decision records only when public API, dependency, platform, security, persisted-profile or release scope changes. State the actual behavior and compatibility impact; do not rewrite old decisions or historical evidence. Implementation choices stay with the owning code and tests.
+- Prefer a small set of meaningful tests near the behavior: real boundary, failure, cancellation, concurrency, lifetime and wire tests as applicable. Run affected checks during development and the full relevant qualification matrix before release. An empty suite, unrun CI lane or static-only workflow is never a runtime pass.
+- Keep current status concise and source-bound. Preserve existing evidence and record the command, source/lock/toolchain and material failure when needed to reproduce or qualify a change. Avoid redundant milestone packets and claims. Existing repository return and qualification requirements remain in force until explicitly superseded by an authorized decision and equivalent working checks.
+- Public dependencies are external and versioned; verify the actual resolved graph and downstream compatibility before selecting a new version. Do not duplicate sibling engines or weaken ownership, budget or platform contracts for convenience.
+
+The existing `scaffold-audit` workflow covers static structure only; native, external-consumer, WASI and other release gates require their actual lanes. A later process change may simplify the return machinery after those workflows demonstrably carry the required evidence; this decision does not pretend that migration has already happened.

@@ -1,0 +1,123 @@
+{
+  "profile": "scc-rc1-audit-findings-v0.1",
+  "findings": [
+    {
+      "id": "RCA-01",
+      "title": "Ledger topology outside admission",
+      "priority": "P1",
+      "kind": "implementationDefect",
+      "state": "open",
+      "previousFinding": "AUDIT-01",
+      "source": "Sources/ContentCollectionsCore/BudgetLedger.swift",
+      "sourceSHA256": "13d21b7f462accd9addd685407377fc262b7887a651cec1bfb59b6524b68e761",
+      "description": "AUDIT-DRAFT.md section RCA-01; exact scope, evidence and proposed correction in that section",
+      "currentDisposition": {
+        "state": "correctedScopedMacArm64",
+        "revision": "728a05f5dfc5b6f67208a4078e8881e0f9a3529e",
+        "evidence": "Documentation/Implementation/rc1-foundations-status-v1.json and exact F01/F02/F03 return records",
+        "scope": "Original28October finding/source hash preserved; full inherited owner/lane acceptance remains separate"
+      }
+    },
+    {
+      "id": "RCA-02",
+      "title": "Lost effective cancellation quantum",
+      "priority": "P2",
+      "kind": "implementationDefect",
+      "state": "open",
+      "previousFinding": "AUDIT-02",
+      "source": "Sources/ContentCollectionsCore/BudgetContracts.swift",
+      "sourceSHA256": "90d11db7bdfec9511c86a199aaf5fe5c74d7c9b20fb459db115327d2e7d91a29",
+      "description": "AUDIT-DRAFT.md section RCA-02; exact scope, evidence and proposed correction in that section",
+      "currentDisposition": {
+        "state": "correctedScopedMacArm64",
+        "revision": "728a05f5dfc5b6f67208a4078e8881e0f9a3529e",
+        "evidence": "Documentation/Implementation/rc1-foundations-status-v1.json and exact F01/F02/F03 return records",
+        "scope": "Original28October finding/source hash preserved; full inherited owner/lane acceptance remains separate"
+      }
+    },
+    {
+      "id": "RCA-03",
+      "title": "Git-normalized exact fixture bytes",
+      "priority": "P1",
+      "kind": "provenanceDefect",
+      "state": "open",
+      "previousFinding": "AUDIT-06",
+      "source": ".gitattributes",
+      "sourceSHA256": "3e497045513ba2a61bb1dafafe6940d9af16d17e06d2759007af0928f258a825",
+      "description": "AUDIT-DRAFT.md section RCA-03; exact scope, evidence and proposed correction in that section",
+      "currentDisposition": {
+        "state": "completedStaticReproducibility",
+        "revision": "728a05f5dfc5b6f67208a4078e8881e0f9a3529e",
+        "evidence": "Documentation/Implementation/rc1-foundations-status-v1.json and exact F01/F02/F03 return records",
+        "scope": "Original28October finding/source hash preserved; full inherited owner/lane acceptance remains separate"
+      }
+    },
+    {
+      "id": "RCA-04",
+      "title": "Coarse task order hides compile prerequisites",
+      "priority": "P2",
+      "kind": "coordinationGap",
+      "state": "open",
+      "previousFinding": null,
+      "source": "Documentation/Implementation/tasks-v1.json",
+      "sourceSHA256": "44d6a1e062af74765bebd4b8cff117fc4f4120dfe1ff89ad2763e826552f1803",
+      "description": "AUDIT-DRAFT.md section RCA-04; exact scope, evidence and proposed correction in that section"
+    },
+    {
+      "id": "RCA-05",
+      "title": "Upstream availability differs from selected contract",
+      "priority": "P2",
+      "kind": "contractAndMigrationGap",
+      "state": "open",
+      "previousFinding": null,
+      "source": "Documentation/Implementation/UPSTREAM-GATES.md",
+      "sourceSHA256": "e4fe790e4ab6c87e1a55d64605f99565ae033cd3347d8ce2a6f33468d00b9ab0",
+      "description": "AUDIT-DRAFT.md section RCA-05; exact scope, evidence and proposed correction in that section"
+    },
+    {
+      "id": "RCA-06",
+      "title": "Default-policy usability/scale not qualified",
+      "priority": "P2",
+      "kind": "qualificationGap",
+      "state": "open",
+      "previousFinding": null,
+      "source": "Tests/ContentArtifactCodecTests/CC08IdentityTests.swift",
+      "sourceSHA256": "5296178c1dcf95d0dda4f70df268110dbef5e62be2095aefccd683f4a77f2ab3",
+      "description": "AUDIT-DRAFT.md section RCA-06; exact scope, evidence and proposed correction in that section"
+    },
+    {
+      "id": "RCA-07",
+      "title": "Public carrier retained ownership incomplete",
+      "priority": "P1-before-public-issuance",
+      "kind": "releaseIntegrationGate",
+      "state": "open",
+      "previousFinding": null,
+      "source": "Sources/ContentCollectionsCore/GenerationMetadata.swift",
+      "sourceSHA256": "9fc1267d529c8382abbf29fa460138eb48678446ade1e447df8b71d74e31fd40",
+      "description": "AUDIT-DRAFT.md section RCA-07; exact scope, evidence and proposed correction in that section"
+    },
+    {
+      "id": "RCA-08",
+      "title": "Stale principal documentation/test indexes",
+      "priority": "P3",
+      "kind": "coordinationGap",
+      "state": "open",
+      "previousFinding": "AUDIT-03/AUDIT-04/AUDIT-05",
+      "source": "Documentation/Implementation/test-suites-v1.json",
+      "sourceSHA256": "779995f52775a5fe6f121366b138884cf8a8c0472f348482ab6e74af3f8ec284",
+      "description": "AUDIT-DRAFT.md section RCA-08; exact scope, evidence and proposed correction in that section"
+    },
+    {
+      "id": "RCA-09",
+      "title": "Build/evidence infrastructure and tuple drift",
+      "priority": "P2",
+      "kind": "qualificationInfrastructureGap",
+      "state": "open",
+      "previousFinding": null,
+      "source": ".github/workflows/qualification.yml",
+      "sourceSHA256": "22767ffef3643d45676cf721c1c8823465b22885ea81bde2eed467a3bec0cc70",
+      "description": "AUDIT-DRAFT.md section RCA-09; exact scope, evidence and proposed correction in that section"
+    }
+  ],
+  "interpretation": "Expected unfinished services are release gaps, not reported as newly discovered implementation defects. Existing accepted private scope remains bounded."
+}

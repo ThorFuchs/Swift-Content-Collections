@@ -5,7 +5,14 @@ import ContentCollectionsCore
 /// into an operation validates its finite bound under the actual ledger.
 public struct ContentSourceID: Sendable, Hashable {
     public let exact: String
-    public init(exact: String) { self.exact = exact }
+    private let retainedRegion: _ContentResidentRegion?
+    public init(exact: String) { self.exact = exact; retainedRegion = nil }
+    private init(exact: String, retainedRegion: _ContentResidentRegion) {
+        self.exact = exact; self.retainedRegion = retainedRegion
+    }
+    package func retaining(_ region: _ContentResidentRegion) -> Self {
+        .init(exact:exact,retainedRegion:region)
+    }
     public static func == (lhs: Self, rhs: Self) -> Bool {
         lhs.exact.utf8.elementsEqual(rhs.exact.utf8)
     }
@@ -24,6 +31,7 @@ package final class _ContentAdmittedSourceName: Sendable {
     private init(id: ContentSourceID, region: _ContentResidentRegion, budget: _ContentBudgetLedger) {
         self.id = id; self.region = region; self.budget = budget
     }
+    package var retainedID: ContentSourceID { id.retaining(region) }
     package static func admit(_ id: ContentSourceID, budget: _ContentBudgetLedger) throws -> Self {
         do {
             try budget.checkCancellation(); try budget.charge(.operations, amount: 1)

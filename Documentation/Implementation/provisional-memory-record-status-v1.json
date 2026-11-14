@@ -1,0 +1,31 @@
+{
+  "profile": "scc-provisional-memory-record-status-v1",
+  "task": "T08",
+  "state": "inProgress",
+  "scope": "Restricted public provisional record carrier and Formats JSON projection, issued by an authorized private memory coordinator bridge; private actual provider and decoder terminal witnesses and extractor completion.",
+  "assertions": [
+    "RECORD_BRIDGE_001_realAuthorizedRootAndPrivateCoverage",
+    "RECORD_BRIDGE_002_unregisteredAuthorizationAndDuplicateBridgeRefused",
+    "RECORD_BRIDGE_003_cancelAfterReadSuppressesRecordAndPreservesCause",
+    "RECORD_BRIDGE_004_recordRetainsActualDecodedRegionAfterClose",
+    "RECORD_BRIDGE_005_malformedTailCannotPublishRecordOrCoverage",
+    "RECORD_BRIDGE_006_foreignAttemptHeaderCannotIssueRecord",
+    "TERMINAL_EVIDENCE_001_decoderRequiresRealEOFAndIssuesOnce",
+    "TERMINAL_EVIDENCE_002_readOwnerPairsActualStagesOnce",
+    "TERMINAL_EVIDENCE_003_foreignAttemptRejected",
+    "TERMINAL_EVIDENCE_004_cancelAfterProviderReturnIssuesNoPair",
+    "TERMINAL_EVIDENCE_005_foreignLedgerCannotValidateDecoderOrProvider",
+    "TERMINAL_EVIDENCE_006_foreignAttemptCannotValidateDecoder",
+    "TERMINAL_EVIDENCE_007_pairRetainsActualOwnersUntilLastRelease",
+    "TERMINAL_EVIDENCE_008_decoderFailureRemainsPrimary",
+    "EXT_RECORD_001"
+  ],
+  "remaining": [
+    "Public acquisition coordinator and source session",
+    "Build and plan context binding",
+    "Complete public record facts and lifecycle",
+    "Complete typed stage receipts and declared coverage/consistency",
+    "Issuer-controlled source envelope and semantic generation closure",
+    "S04, rich-host, native/backend, seal, reader and release gates"
+  ]
+}

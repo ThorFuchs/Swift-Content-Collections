@@ -15,19 +15,19 @@ private func profileHex(_ bytes:[UInt8]) -> String { bytes.map { String(format:"
         let empty = try ContentSourceRegistry(registrations:[])
         let host = try ContentSourceRegistry(registrations:[registration])
         #expect(!empty.contains(registration) && host.contains(registration))
-        #expect(registration.providerProfile == "memory-bytes-v1" && registration.formatProfile == "json-document-v1")
+        #expect(registration.providerProfile == "memory-bytes-v1" && registration.formatProfile == _ContentJSONEngineProfile.selected.sourceProfile)
         do { _ = try ContentSourceRegistry(registrations:[registration,registration]); Issue.record("duplicate accepted") }
         catch let f as ContentFailure { #expect(f.code == .invalidProfileConfiguration) }
     }
     @Test func PUBLIC_REGISTRY_002_realRouteUsesHostSelectionAndFullRevision() async throws {
         let b = try publicRegistryBudget(), host = try ContentSourceRegistry(registrations:[ContentJSONDecoder.memoryDocumentRegistration])
         let selected = try _ContentMemoryJSONRegistry(budget:b,hostRegistry:host)
-        #expect(profileHex(selected.completeFormatRevision) == "d8fbaf39a53b3f9714f2af3efe71ae882107c33946ac50d0711a69c81aaa0f01")
+        #expect(profileHex(selected.completeFormatRevision) == (_ContentJSONEngineProfile.selected == .legacy ? "d8fbaf39a53b3f9714f2af3efe71ae882107c33946ac50d0711a69c81aaa0f01" : "7a88b76020b31c5d7cfccb61b2e07dcbddd3e666d0f8b1677b93abcf67fb3ea9"))
         #expect(selected.completeFormatRevision != selected.formatRevision)
         #expect(selected.providerRevision == ContentJSONDecoder.memoryDocumentRegistration.providerDefinitionFingerprint)
         #expect(selected.completeFormatRevision == ContentJSONDecoder.memoryDocumentRegistration.formatDefinitionFingerprint)
         let opening = try selected.open(provider:"memory-bytes-v1",providerRevision:selected.providerRevision,
-            format:"json-document-v1",formatRevision:selected.completeFormatRevision,
+            format:_ContentJSONEngineProfile.selected.sourceProfile,formatRevision:selected.completeFormatRevision,
             source:.init(exact:"s"),bytes:Array("null".utf8),maxUnit:2,budget:b)
         let record = try #require(try await opening.coordinator.next())
         #expect(record.profileRegistration === selected && record.value == .null)
@@ -44,7 +44,7 @@ private func profileHex(_ bytes:[UInt8]) -> String { bytes.map { String(format:"
         let before = c.snapshot().live[.retainedBytes,default:0]
         do {
             _ = try selected.open(provider:"memory-bytes-v1",providerRevision:selected.providerRevision,
-                format:"json-document-v1",formatRevision:selected.formatRevision,source:.init(exact:"s"),bytes:[48],maxUnit:1,budget:c)
+                format:_ContentJSONEngineProfile.selected.sourceProfile,formatRevision:selected.formatRevision,source:.init(exact:"s"),bytes:[48],maxUnit:1,budget:c)
             Issue.record("partial revision accepted by host route")
         } catch let f as ContentFailure { #expect(f.code == .incompatibleAdapterProfile) }
         #expect(c.snapshot().live[.retainedBytes,default:0] == before && c.snapshot().spent[.sourceBytes,default:0] == 0)

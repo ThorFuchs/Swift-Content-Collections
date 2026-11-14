@@ -48,7 +48,7 @@ class SchemaScaffoldChecks(unittest.TestCase):
  def test_SCH_ID_AUD_005_selected_engine_and_new_fixture_inventory(self):
   lock=json.loads((ROOT/'Package.resolved').read_text())
   selected=next(p for p in lock['pins'] if p['identity']=='swift-json')['state']['revision']
-  self.assertEqual(selected,'1a0306d076a08c8c43281f91412a11cd744ff3f6')
+  self.assertEqual(selected,'f2a0d12da7028edfbcb0cb307f19a921a3a12d03')
   inventory=json.loads((ROOT/'Documentation/Implementation/schema-identity-fixtures-v1.json').read_text())
   for row in inventory['files']:
    p=ROOT/row['path']

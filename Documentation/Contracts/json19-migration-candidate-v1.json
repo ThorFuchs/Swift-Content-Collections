@@ -1,0 +1,35 @@
+{
+  "profile": "scc-json19-migration-candidate-v1",
+  "state": "implementationCandidateNotSelected",
+  "scope": "Unselected package-only JSON 1.9 provenance and SCCV composition-accounting candidate, with historical non-issuing schema-profile byte verification. No root dependency migration, public source session, envelope, seal or generation issuance.",
+  "selected": {
+    "swiftJSONRevision": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+    "compositionAccounting": "sccv-composition-inherited-v1",
+    "schemaProfile": "scc.authored-atomic-root-identity.v1",
+    "currentLockRemainsAuthoritative": true
+  },
+  "candidate": {
+    "swiftJSONVersion": "1.9.0",
+    "swiftJSONRevision": "f2a0d12da7028edfbcb0cb307f19a921a3a12d03",
+    "compositionAccounting": "sccv-composition-json19-candidate-v1",
+    "selector": "The package-only engine selector is compiled as legacy in the root; a scratch checkout selecting json19 is tested against its independently resolved published lock. It is a declaration, not linked-binary attestation.",
+    "call": "Only _SCCVJSONCall.admission through JSON.withComposition. Other calls and both existing requested-work schedules are unchanged.",
+    "minimumNativeWork": 51,
+    "minimumNativeRetainedBytes": 456,
+    "qualification": "These are the observed smallest null-admission boundary only; larger values can fail under larger finite requirements. An insufficient actual ancestor fails before entering JSON. Admitted calls consume their entire unreported work/numeric escrow on success or failure; live reservation releases with its owner. No top-up or retry.",
+    "underlyingChange": "Swift-JSON 1.9 adds a 424-byte composition statistics reservation and charges counter-copy work. No RSS or native interrupt guarantee follows.",
+    "schemaOwner": "The selected json19 engine profile emits scc.authored-atomic-root-identity.v2 with the exact JSON 1.9 revision. Mismatched accounting refuses profile issuance. Historical v1 verification is non-issuing.",
+    "sourceProfile": "json-document-v2; selected source format and registration definitions carry the JSON 1.9 revision and have distinct fingerprints."
+  },
+  "legacyVerification": {
+    "scope": "Compare historical v1 schema-profile frame against a profile reconstructed from independently supplied expected limits, its SCCD revision and raw blob hash, under the actual operation ledger.",
+    "limitation": "Verification returns no schema identity, semantic artifact, valid verdict, source receipt, accepted seal or generation. It does not execute the historical JSONSchema engine or attest a binary. Callers must independently own and qualify the expected profile and the input frame.",
+    "preserved": "The existing v1 record and historical fixture bytes, r1 domain and SHA-256 remain unchanged. This does not permit issuing a v1 engine claim from the 1.9 engine."
+  },
+  "remainingMigration": [
+    "Review and select the new profile and actual production lock together; prove the actual resolved source and build provenance rather than relying on the selector.",
+    "Complete full affected historical/new fixture, private, portable and independent clean-checkout public consumer qualification at the migrated lock.",
+    "Qualify other native APIs, supported platform tuples and release configurations; preserve actual resource refusals and full unreported debit.",
+    "Implement actual host-authorized public source sessions, stage completion receipts and envelope, then semantic closure, sealing and pinned reading; retain S04, rich-host and native gates."
+  ]
+}

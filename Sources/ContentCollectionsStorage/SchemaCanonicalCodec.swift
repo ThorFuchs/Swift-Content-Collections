@@ -31,26 +31,55 @@ package final class _SCCSchemaCanonicalObservation: _ContentSchemaCanonicalObser
 /// A stateless trusted package adapter. Each invocation joins the exact supplied
 /// ledger. SCCV/JSON construction and Crypto remain in their existing owners.
 package struct _SCCSchemaCanonicalCodec: _ContentSchemaCanonicalCodec {
+    private let compositionAccounting: _SCCVCompositionAccounting
+    private let legacyVerificationOnly: Bool
+    private static var selectedAccounting: _SCCVCompositionAccounting {
+        _ContentJSONEngineProfile.selected == .json19 ? .json19Candidate : .inherited
+    }
     #if DEBUG
     package let _probe: (@Sendable (_SCCSchemaCanonicalEvent, _ContentBudgetLedger) throws -> Void)?
     package let _nativeProbe: (@Sendable (_SCCVEvent, _ContentBudgetLedger) -> Void)?
-    package init(_probe: (@Sendable (_SCCSchemaCanonicalEvent, _ContentBudgetLedger) throws -> Void)? = nil,
+    package init(compositionAccounting: _SCCVCompositionAccounting? = nil,
+                 _probe: (@Sendable (_SCCSchemaCanonicalEvent, _ContentBudgetLedger) throws -> Void)? = nil,
                  _nativeProbe: (@Sendable (_SCCVEvent, _ContentBudgetLedger) -> Void)? = nil) {
-        self._probe = _probe; self._nativeProbe = _nativeProbe
+        self.compositionAccounting = compositionAccounting ?? Self.selectedAccounting
+        self.legacyVerificationOnly = false; self._probe = _probe; self._nativeProbe = _nativeProbe
     }
     #else
-    package init() {}
+    package init(compositionAccounting: _SCCVCompositionAccounting? = nil) {
+        self.compositionAccounting = compositionAccounting ?? Self.selectedAccounting
+        self.legacyVerificationOnly = false
+    }
     #endif
+    /// Only the verifier in this file can request the historical projection.
+    fileprivate init(legacyVerification: Void) {
+        self.compositionAccounting = Self.selectedAccounting
+        self.legacyVerificationOnly = true
+        #if DEBUG
+        self._probe = nil; self._nativeProbe = nil
+        #endif
+    }
     package func encode(_ request: _ContentSchemaCanonicalRequest,
                         budget: _ContentBudgetLedger) throws -> any _ContentSchemaCanonicalObservation {
+        // An issuing route must use the selected engine's accounting profile.
+        // Historical projection is available only to this file's verifier.
+        try budget.checkCancellation()
+        if case .profile = request.input {
+            guard legacyVerificationOnly || compositionAccounting == Self.selectedAccounting else {
+                throw budget.observe(.unsupportedRequiredProfile, phase: .schema)
+            }
+        } else if legacyVerificationOnly {
+            throw budget.observe(.unsupportedRequiredProfile, phase: .schema)
+        }
         var limits = _SCCVLimits()
         limits.wireBytes = 65536; limits.nodes = 1024; limits.items = 1024
         limits.stringBytes = 65536; limits.keyBytes = 1024; limits.textBytes = 65536
-        let value = try _SCCVCodec(budget: budget, limits: limits, localCapProjection: .schemaIdentity)
+        let value = try _SCCVCodec(budget: budget, limits: limits, compositionAccounting: compositionAccounting,
+                                   localCapProjection: .schemaIdentity)
         #if DEBUG
         value._probe = { e in _nativeProbe?(e, budget) }
         #endif
-        let owner = SchemaCanonicalOwner(value: value)
+        let owner = SchemaCanonicalOwner(value: value, engine: legacyVerificationOnly ? .legacy : .selected)
         func event(_ e: _SCCSchemaCanonicalEvent) throws {
             try budget.checkCancellation()
             #if DEBUG
@@ -105,8 +134,33 @@ package struct _SCCSchemaCanonicalCodec: _ContentSchemaCanonicalCodec {
     }
 }
 
+/// Checks the exact historical authored-root profile frame against its
+/// independently supplied identity. This is byte/profile verification only:
+/// it neither invokes the historical JSONSchema engine nor issues schema,
+/// descriptor, source or generation authority.
+package enum _SCCSchemaLegacyProfileVerifier {
+    package static func verify(frame: [UInt8], revision: ContentRevisionID, blob: ContentBlobID,
+                               profile: _ContentSchemaCallProfile, budget: _ContentBudgetLedger) throws {
+        try budget.checkCancellation()
+        guard frame.count <= 65536 else { throw budget.observe(.limitExceeded, phase: .verification) }
+        let request = _ContentSchemaCanonicalRequest(.profile(profile))
+        let expected = try _SCCSchemaCanonicalCodec(legacyVerification: ()).encode(request, budget: budget)
+        try expected.check(budget: budget)
+        guard expected.revision == revision, expected.rawBlob == blob, expected.wire.count == frame.count else {
+            throw budget.observe(.evidenceMismatch, phase: .verification)
+        }
+        let bytes = expected.wire
+        for i in bytes.indices {
+            try budget.checkCancellation(); try budget.charge(.workUnits, amount: 1)
+            guard bytes[i] == frame[i] else { throw budget.observe(.evidenceMismatch, phase: .verification) }
+        }
+        try budget.checkCancellation()
+    }
+}
+
 private struct SchemaCanonicalOwner {
     let value: _SCCVCodec
+    let engine: _ContentJSONEngineProfile
     func compare(_ a: String, _ b: String) throws -> Int {
         var x = a.utf8.makeIterator(), y = b.utf8.makeIterator()
         while true {
@@ -168,8 +222,8 @@ private struct SchemaCanonicalOwner {
         case .emptyRegistry:
             return try object([("profile", .string("scc.schema-empty-registry.v1")), ("resources", .array([]))])
         case .profile(let p):
-            return try object([("profile", .string("scc.authored-atomic-root-identity.v1")), ("authority", .string("authored")),
-                ("engine", .string("Swift-JSON/JSONSchema")), ("engineRevision", .string("1a0306d076a08c8c43281f91412a11cd744ff3f6")),
+            return try object([("profile", .string(engine.wireProfile)), ("authority", .string("authored")),
+                ("engine", .string("Swift-JSON/JSONSchema")), ("engineRevision", .string(engine.engineRevision)),
                 ("schemaProfile", .string("scc-authored-atomic-root-v1")), ("sidecar", .string("none")), ("rootMode", .string("document")),
                 ("formatAssertion", .boolean(false)), ("collectAnnotations", .boolean(true)),
                 ("diagnosticPolicy", .string("complete")), ("output", .string("basic")),

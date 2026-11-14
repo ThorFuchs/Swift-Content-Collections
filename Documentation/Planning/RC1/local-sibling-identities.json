@@ -1,0 +1,161 @@
+[
+  {
+    "revision": {
+      "argv": [
+        "git",
+        "-C",
+        "/Users/thorfuchs/Projects/Swift-JSON",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stdout": "15aa7e432cbb7173aa94b91e32badd1ab2695068\n",
+      "stderr": ""
+    },
+    "branch": {
+      "argv": [
+        "git",
+        "-C",
+        "/Users/thorfuchs/Projects/Swift-JSON",
+        "branch",
+        "--show-current"
+      ],
+      "exitCode": 0,
+      "stdout": "main\n",
+      "stderr": ""
+    },
+    "status": {
+      "argv": [
+        "git",
+        "-C",
+        "/Users/thorfuchs/Projects/Swift-JSON",
+        "status",
+        "--porcelain"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "originMain": {
+      "argv": [
+        "git",
+        "-C",
+        "/Users/thorfuchs/Projects/Swift-JSON",
+        "rev-parse",
+        "refs/remotes/origin/main"
+      ],
+      "exitCode": 0,
+      "stdout": "8557badef562cf2f059e964c113d4a7f60ecbe6c\n",
+      "stderr": ""
+    },
+    "manifestSHA256": "4e4415b9a631bf029c8994debccc0d09ec116347034f569ded32c7c241b343f4",
+    "path": "/Users/thorfuchs/Projects/Swift-JSON",
+    "name": "Swift-JSON"
+  },
+  {
+    "revision": {
+      "argv": [
+        "git",
+        "-C",
+        "/Users/thorfuchs/Projects/Swift-Liquid",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stdout": "f1626c3617188d9ea2f368f249d9bfb70d254b8d\n",
+      "stderr": ""
+    },
+    "branch": {
+      "argv": [
+        "git",
+        "-C",
+        "/Users/thorfuchs/Projects/Swift-Liquid",
+        "branch",
+        "--show-current"
+      ],
+      "exitCode": 0,
+      "stdout": "main\n",
+      "stderr": ""
+    },
+    "status": {
+      "argv": [
+        "git",
+        "-C",
+        "/Users/thorfuchs/Projects/Swift-Liquid",
+        "status",
+        "--porcelain"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "originMain": {
+      "argv": [
+        "git",
+        "-C",
+        "/Users/thorfuchs/Projects/Swift-Liquid",
+        "rev-parse",
+        "refs/remotes/origin/main"
+      ],
+      "exitCode": 0,
+      "stdout": "80fc06cfe3ab4bda764c088df489b14d3a7882a7\n",
+      "stderr": ""
+    },
+    "manifestSHA256": "80db8ae2799f10a12c7d6d0c4fab8799c3ad1d73b1e9c3b9e2972ee086a14e63",
+    "path": "/Users/thorfuchs/Projects/Swift-Liquid",
+    "name": "Swift-Liquid"
+  },
+  {
+    "revision": {
+      "argv": [
+        "git",
+        "-C",
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stdout": "d64691cc8625c0599cc614ab849894815ca85782\n",
+      "stderr": ""
+    },
+    "branch": {
+      "argv": [
+        "git",
+        "-C",
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor",
+        "branch",
+        "--show-current"
+      ],
+      "exitCode": 0,
+      "stdout": "main\n",
+      "stderr": ""
+    },
+    "status": {
+      "argv": [
+        "git",
+        "-C",
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor",
+        "status",
+        "--porcelain"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "originMain": {
+      "argv": [
+        "git",
+        "-C",
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor",
+        "rev-parse",
+        "refs/remotes/origin/main"
+      ],
+      "exitCode": 0,
+      "stdout": "2bdfb66df1884d36050aedf62b06209983d43436\n",
+      "stderr": ""
+    },
+    "manifestSHA256": "528d76f08a1da88fd57371a9872e441684d36ffff89ce3bbd6f551d22f0e308f",
+    "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor",
+    "name": "Swift-Liquid-Vapor"
+  }
+]

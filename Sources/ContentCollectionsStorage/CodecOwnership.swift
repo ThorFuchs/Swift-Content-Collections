@@ -21,6 +21,13 @@ package struct _SCCVLimits: Sendable {
 package enum _SCCVJSONCall: String { case admission, numberParse, numberRender, objectBuild, ordinalInteger, residentKey }
 /// Selected before any call. No retry escalation or change to the old schedule.
 package enum _SCCVCallPolicy:String { case standard = "sccv-owner-logical-v1", residentRoot = "sccv-json-resident-root-v1" }
+/// Candidate call admission only. Selecting this does not attest the loaded
+/// JSON binary or change the persisted codec/semantic profile. The existing
+/// selected dependency continues to use the inherited schedule by default.
+package enum _SCCVCompositionAccounting: String, Sendable {
+    case inherited = "sccv-composition-inherited-v1"
+    case json19Candidate = "sccv-composition-json19-candidate-v1"
+}
 /// Failure attribution only. Existing profiles retain their exact observations;
 /// the new schema lane must not call a private wire/node cap a shared quota.
 package enum _SCCVLocalCapProjection { case inherited, schemaIdentity }
@@ -59,6 +66,7 @@ package final class _SCCVCodec {
     let budget: _ContentBudgetLedger
     let limits: _SCCVLimits
     let callPolicy: _SCCVCallPolicy
+    let compositionAccounting: _SCCVCompositionAccounting
     let regionBytes: UInt64
     let quantum: UInt64
     private let localCapProjection: _SCCVLocalCapProjection
@@ -70,8 +78,11 @@ package final class _SCCVCodec {
     package private(set) var _lastCryptoChunkBytes: UInt64?
     #endif
     package init(budget: _ContentBudgetLedger, limits: _SCCVLimits = .init(), callPolicy: _SCCVCallPolicy = .standard,
+                 compositionAccounting: _SCCVCompositionAccounting? = nil,
                  localCapProjection: _SCCVLocalCapProjection = .inherited, checkOwner: (() throws -> Void)? = nil) throws {
-        self.budget = budget; self.limits = limits; self.callPolicy = callPolicy; self.checkOwner = checkOwner
+        self.budget = budget; self.limits = limits; self.callPolicy = callPolicy
+        self.compositionAccounting = compositionAccounting ?? (_ContentJSONEngineProfile.selected == .json19 ? .json19Candidate : .inherited)
+        self.checkOwner = checkOwner
         self.localCapProjection = localCapProjection
         quantum = min(limits.quantum, budget.cancellationQuantum)
         let values = [limits.wireBytes, limits.nodes, limits.items, limits.stringBytes, limits.keyBytes, limits.textBytes,
@@ -159,7 +170,13 @@ package final class _SCCVCodec {
         guard keyBytes == nil || (call == .residentKey && keyBytes! <= 1024) else { throw fail(.invalidProfileConfiguration) }
         try budget.charge(.operations, amount: 1)
         let requested: UInt64 = callPolicy == .residentRoot && (call == .admission || call == .objectBuild) ? 1048576 : 65536
-        let attempt = try budget.admitUnreportedCall(work: requested, numeric: 4096, live: min(16777216, regionBytes))
+        // JSON 1.9's composition completion retains a 424-byte statistics
+        // report and charges work for all 49 counters. These are minimums for
+        // the smallest actual admission, not a promise that larger values fit.
+        // Clamp against every real ancestor; never top up or retry a failed call.
+        let candidateComposition = compositionAccounting == .json19Candidate && call == .admission
+        let attempt = try budget.admitUnreportedCall(work: requested, numeric: 4096, live: min(16777216, regionBytes),
+            minimumWork: candidateComposition ? 51 : 1, minimumLive: candidateComposition ? 456 : 1)
         defer { attempt.allowance.consumeRemaining(); attempt.retention.release() }
         do {
             var native = JSONLimits.balanced // exact selected 49-value base

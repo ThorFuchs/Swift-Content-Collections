@@ -1,0 +1,10 @@
+{
+  "profile": "scc-session-private-final-cleanup-v2",
+  "supersession": "Supersedes only the idle-only precondition and remaining concurrent-cleanup statement of scc-session-private-final-cleanup-v1 for the private authorized memory/JSON session. The v1 file and historical observations remain unchanged.",
+  "scope": "Package-only build-stopping final cleanup through the actual authorized memory/JSON bridge and coordinator. The coordinator observes the enclosing session operation as well as its own driver work.",
+  "ownership": "The outer-operation tracker has a separately admitted retained lease. No lock is held over its return notification. The actual coordinator alone owns the cleanup budget, bounded waiter set, single deadline, terminal report and cache.",
+  "concurrency": "A suspended read or unpublished finish is invalidated before final cleanup starts. A final completed report waits for both outer and inner work to return. Timed-out work remains quarantined until both owners return; it does not consume or release a native-worker slot. An already issued observation is not revoked.",
+  "deadline": "The monotonic reference starts at the session's final-cleanup entry and is passed to the coordinator without resetting it. The first final report remains cached after timeout and after late owned work returns.",
+  "authority": "No public abort(reason), source envelope, admitted plan, generation, seal, read scope or exposure is issued. An unsupported private driver refuses the concurrent handoff instead of fabricating completion.",
+  "remaining": "Public nonthrowing abort(reason), public opening, complete stage/coverage/consistency evidence and plan/build-bound source-envelope issuance remain open. Native, S04, Liquid and Vapor gates remain independent."
+}

@@ -24,13 +24,13 @@ private actor OptionsRendezvous {
         let b = try optionsBudget(), host = try ContentSourceRegistry(registrations:[ContentJSONDecoder.memoryDocumentRegistration])
         let registry = try _ContentMemoryJSONRegistry(budget:b,hostRegistry:host)
         let opening = try registry.open(provider:"memory-bytes-v1",providerRevision:registry.providerRevision,
-            format:"json-document-v1",formatRevision:registry.completeFormatRevision,source:.init(exact:"s"),
+            format:_ContentJSONEngineProfile.selected.sourceProfile,formatRevision:registry.completeFormatRevision,source:.init(exact:"s"),
             bytes:Array("null".utf8),maxUnit:1,budget:b)
         let record = try #require(try await opening.coordinator.next())
         #expect(record.profileRegistration === registry && record.attemptID == opening.attempt.attemptID)
         #expect(record.retainedValue.effectiveLimits[.numericWorkUnits] == 31)
         #expect(record.retainedValue.effectiveLimits[.cancellationQuantum] == 7)
-        #expect(optionsHex(try #require(record.effectiveOptionsRevision)) == "473362d546c43bbe41712ac2d66fcf9b90c85da0c10064e95908e8c5dcb91594")
+        #expect(optionsHex(try #require(record.effectiveOptionsRevision)) == (_ContentJSONEngineProfile.selected == .legacy ? "473362d546c43bbe41712ac2d66fcf9b90c85da0c10064e95908e8c5dcb91594" : "ee00caf1298bc4b9d35729b63e9bd248ace850561dd85369f4d8b2740e369878"))
         #expect(record.effectiveOptionsRevision != registry.completeFormatRevision)
         #expect(b.snapshot().spent[.numericWorkUnits,default:0] == 31)
         #expect(try await opening.coordinator.next() == nil)
@@ -40,11 +40,11 @@ private actor OptionsRendezvous {
         let b = try optionsBudget(quantum:13), host = try ContentSourceRegistry(registrations:[ContentJSONDecoder.memoryDocumentRegistration])
         let registry = try _ContentMemoryJSONRegistry(budget:b,hostRegistry:host)
         let opening = try registry.open(provider:"memory-bytes-v1",providerRevision:registry.providerRevision,
-            format:"json-document-v1",formatRevision:registry.completeFormatRevision,source:.init(exact:"s"),
+            format:_ContentJSONEngineProfile.selected.sourceProfile,formatRevision:registry.completeFormatRevision,source:.init(exact:"s"),
             bytes:Array("null".utf8),maxUnit:2,budget:b)
         let record = try #require(try await opening.coordinator.next())
         #expect(record.retainedValue.effectiveLimits[.cancellationQuantum] == 13)
-        #expect(optionsHex(try #require(record.effectiveOptionsRevision)) == "86ef5bef803009704eea0964440cf509381bf98340c0c5d52083f081c191c8ff")
+        #expect(optionsHex(try #require(record.effectiveOptionsRevision)) == (_ContentJSONEngineProfile.selected == .legacy ? "86ef5bef803009704eea0964440cf509381bf98340c0c5d52083f081c191c8ff" : "737388f0c18dd633fe4bea52546109a31483243c96bdf91cca26f964750a1372"))
         #expect(try await opening.coordinator.next() == nil); _ = try await opening.coordinator.finish()
     }
     @Test func SOURCE_OPTIONS_003_unregisteredLegacyPathIssuesNoObservation() async throws {
@@ -60,7 +60,7 @@ private actor OptionsRendezvous {
             let host = try ContentSourceRegistry(registrations:[ContentJSONDecoder.memoryDocumentRegistration])
             let registry = try _ContentMemoryJSONRegistry(budget:b,hostRegistry:host)
             let opening = try registry.open(provider:"memory-bytes-v1",providerRevision:registry.providerRevision,
-                format:"json-document-v1",formatRevision:registry.completeFormatRevision,source:.init(exact:"s"),
+                format:_ContentJSONEngineProfile.selected.sourceProfile,formatRevision:registry.completeFormatRevision,source:.init(exact:"s"),
                 bytes:Array("null".utf8),maxUnit:2,budget:b)
             let record = try #require(try await opening.coordinator.next())
             #expect(try await opening.coordinator.next() == nil); _ = try await opening.coordinator.finish(); return record

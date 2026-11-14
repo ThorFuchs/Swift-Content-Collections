@@ -18,11 +18,15 @@ package actor _ContentMemoryJSONSessionDriver: _ContentMemorySessionDriver {
     nonisolated private let claimed = Mutex(false)
     nonisolated private let budget: _ContentBudgetLedger
     nonisolated private let region: _ContentResidentRegion
-    package init(attempt: _ContentMemorySourceAttempt, budget: _ContentBudgetLedger, registration: _ContentMemoryJSONRegistry? = nil) throws {
+    private let accountRecords: Bool
+    package init(attempt: _ContentMemorySourceAttempt, budget: _ContentBudgetLedger, registration: _ContentMemoryJSONRegistry? = nil,
+                 accountSession: Bool = false) throws {
         self.budget = budget
+        self.accountRecords = accountSession
         try attempt.check(budget:budget); try registration?.check(budget:budget)
         region = try _ContentResidentRegion.admit(bytes:1024,lifetime:.init(onRelease:{}),budget:budget)
-        extractor = try _ContentMemoryJSONRootExtractor(attempt:attempt,budget:budget,registration:registration)
+        if accountSession { try budget.charge(.stages,amount:1) } // actual extractor stage
+        extractor = try _ContentMemoryJSONRootExtractor(attempt:attempt,budget:budget,registration:registration,accountStages:accountSession)
         try region.check(budget:budget); try budget.checkCancellation()
     }
     nonisolated package func claim(budget receiving: _ContentBudgetLedger) throws {
@@ -67,6 +71,7 @@ package actor _ContentMemoryJSONSessionDriver: _ContentMemorySessionDriver {
             let value = try await extractor.next(); try check(expected)
             if first {
                 guard let value else { throw budget.observe(.incompleteSourceInput,phase:.acquisition) }
+                if accountRecords { try budget.charge(.records,amount:1); try check(expected) }
                 record = value; state = .yielded; return value
             }
             guard value == nil else { throw budget.observe(.invalidSourceReport,phase:.acquisition) }

@@ -66,6 +66,24 @@ package final class _ContentJSONDocumentValue: Sendable {
     }
 }
 
+/// Issued only by the actual decoder after its strict grammar reaches EOF.
+/// This is a private stage witness, not a completed source envelope.
+package final class _ContentJSONTerminalEvidence: Sendable {
+    private let attemptID: ContentSourceAttemptID
+    private let region: _ContentResidentRegion
+    private let budget: _ContentBudgetLedger
+    package let effectiveOptionsRevision: [UInt8]
+    fileprivate init(attemptID: ContentSourceAttemptID, region: _ContentResidentRegion,
+                     budget: _ContentBudgetLedger, effectiveOptionsRevision: [UInt8]) {
+        self.attemptID = attemptID; self.region = region; self.budget = budget
+        self.effectiveOptionsRevision = effectiveOptionsRevision
+    }
+    package func verify(attemptID actual: ContentSourceAttemptID, budget receiving: _ContentBudgetLedger) throws {
+        guard receiving === budget, actual == attemptID else { throw receiving.observe(.evidenceMismatch,phase:.acquisition) }
+        try region.check(budget:receiving); try receiving.checkCancellation()
+    }
+}
+
 /// One definition used by the real decoder and the profile identity codec.
 package enum _ContentJSONDocumentDefinition {
     package static func limits(work: UInt64, numeric: UInt64, live: UInt64, quantum: UInt64) -> JSONLimits {
@@ -88,12 +106,15 @@ package actor _ContentJSONDocumentDecoder {
     private let budget: _ContentBudgetLedger
     private var region: _ContentResidentRegion?
     package let nativeLimits: JSONLimits
+    private let evidenceAttemptID: ContentSourceAttemptID?
+    private var evidenceIssued = false
     #if DEBUG
     private var afterNative: (@Sendable () async -> Void)?
     package func _setAfterNative(_ hook: (@Sendable () async -> Void)?) { afterNative = hook }
     #endif
-    package init(input:ContentByteInput,budget:_ContentBudgetLedger) throws {
+    package init(input:ContentByteInput,budget:_ContentBudgetLedger, evidenceAttemptID: ContentSourceAttemptID? = nil) throws {
         self.budget = budget
+        self.evidenceAttemptID = evidenceAttemptID
         // No public JSONStreaming work report exists at this selected pin. The
         // whole admitted iterator-lifetime allowance is consumed once, even if
         // the native operation later fails. Region is retained by output owners.
@@ -108,6 +129,26 @@ package actor _ContentJSONDocumentDecoder {
         self.region = region; nativeLimits = limits
         iterator = JSONIteratorOwner(Stream(JSONInput(input:input,budget:budget),options:.init(limits:limits,framing:.singleDocument)).makeAsyncIterator())
         try region.check(budget:budget); try budget.checkCancellation()
+    }
+    /// A nil result from another object or a public report cannot invoke this
+    /// gateway: its own iterator must have reached its terminal state.
+    package func terminalEvidence() throws -> _ContentJSONTerminalEvidence {
+        switch state {
+        case .failed(let failure): throw failure
+        case .aborted: throw budget.snapshot().primary ?? ContentFailure(code:.sourceSessionAborted,phase:.decoding)
+        case .terminal: break
+        case .ready,.reading,.yielded: throw ContentFailure(code:.sourceNotExhausted,phase:.decoding)
+        }
+        guard let attemptID = evidenceAttemptID else {
+            throw ContentFailure(code:.sourceNotExhausted,phase:.decoding)
+        }
+        guard !evidenceIssued else { throw ContentFailure(code:.concurrentSourceOperation,phase:.decoding) }
+        try budget.checkCancellation()
+        let revision = try _ContentJSONDocumentProfile.effectiveRevision(limits:nativeLimits,budget:budget)
+        let owned = try _ContentResidentRegion.admit(bytes:512,lifetime:.init(onRelease:{}),budget:budget)
+        try owned.check(budget:budget); try budget.checkCancellation()
+        evidenceIssued = true
+        return .init(attemptID:attemptID,region:owned,budget:budget,effectiveOptionsRevision:revision)
     }
     private func map(_ error:Error) -> ContentFailure {
         if let f = error as? ContentFailure { return budget.forward(f) }

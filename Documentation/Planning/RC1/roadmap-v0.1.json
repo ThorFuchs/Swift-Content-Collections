@@ -1,0 +1,396 @@
+{
+  "profile": "scc-rc1-roadmap-draft-v0.1",
+  "date": "2026-10-28",
+  "state": "discussionDraftM0ActiveUpstreamPending",
+  "codeBasis": "5407bbfd2845af8cd4d4123ab9b594c2d82ffedf",
+  "workPackages": [
+    {
+      "id": "F01",
+      "title": "Correct Git serialization of exact fixtures and preserve original byte inventories",
+      "dependsOn": [],
+      "canonicalTasks": [
+        "T00",
+        "T20"
+      ],
+      "milestone": "M0",
+      "state": "completedStaticReproducibility",
+      "exitWitness": "New committed-blob crosswalk and actual fresh clone passing the immutable audit."
+    },
+    {
+      "id": "F02",
+      "title": "Core topology/metadata admission and bounded locked traversal",
+      "dependsOn": [],
+      "canonicalTasks": [
+        "T02"
+      ],
+      "milestone": "M0",
+      "state": "completedScopedMacArm64",
+      "exitWitness": "Root/child/descendant zero/exact/overflow/deep/concurrent/close/release tests; no unbounded locked allocation.",
+      "implementationRevision": "728a05f5dfc5b6f67208a4078e8881e0f9a3529e",
+      "evidence": "Evidence/runs/rc1-m0-core-2026-10-29/Swift-Content-Collections-RC1-M0-Core-Control-Return.zip",
+      "qualification": "Exact selected-root-lock Mac arm64 debug Core/Storage/Portable, optimized Core control driver and separately staged ordinary public/negative consumers; no full M0/T02/release promotion"
+    },
+    {
+      "id": "F03",
+      "title": "Effective quantum inheritance, snapshots/bridges and cost-profile impact",
+      "dependsOn": [
+        "F02"
+      ],
+      "canonicalTasks": [
+        "T02"
+      ],
+      "milestone": "M0",
+      "state": "completedScopedMacArm64",
+      "exitWitness": "Actual JSON/Crypto/native options and checks at requested tighter quantum; failed-call full debit and first cause preserved.",
+      "implementationRevision": "728a05f5dfc5b6f67208a4078e8881e0f9a3529e",
+      "evidence": "Evidence/runs/rc1-m0-core-2026-10-29/Swift-Content-Collections-RC1-M0-Core-Control-Return.zip",
+      "qualification": "Exact selected-root-lock Mac arm64 debug Core/Storage/Portable, optimized Core control driver and separately staged ordinary public/negative consumers; no full M0/T02/release promotion"
+    },
+    {
+      "id": "F04",
+      "title": "Public carrier retained regions, claim/index cleanup and evidence infrastructure",
+      "dependsOn": [
+        "F01",
+        "F02",
+        "F03"
+      ],
+      "canonicalTasks": [
+        "T01",
+        "T02",
+        "T20"
+      ],
+      "milestone": "M0",
+      "state": "independentCoreSliceQualifiedProductionIssuersPending",
+      "exitWitness": "Public/negative constructor checks; actual owner lifetime; source-bound nonempty discovery; bounded per-run artifacts/disk admission.",
+      "implementationRevision": "36970c6d71201374106bd6eb0a78060fbfcea271",
+      "evidence": "Evidence/runs/rc1-m0-f04-2026-10-29/Swift-Content-Collections-RC1-M0-F04-Return.zip",
+      "remaining": "Actual producer full-region/semantic/pin/service acceptance remains open; minimum header is not footprint certification"
+    },
+    {
+      "id": "U01",
+      "title": "S04 public-contract spike against a fixed inspected public JSON revision",
+      "dependsOn": [],
+      "canonicalTasks": [
+        "T14",
+        "T15"
+      ],
+      "milestone": "M1",
+      "state": "proposedNotCommitted",
+      "exitWitness": "Compile/evaluate/report/cancel/output lifetime; canonical program encoding and owner ordinal/token channel resolved explicitly. Preserve one evaluator."
+    },
+    {
+      "id": "U02",
+      "title": "Liquid exact/rich contract and coordinated adapter migration plan",
+      "dependsOn": [],
+      "canonicalTasks": [
+        "T19"
+      ],
+      "milestone": "M1",
+      "state": "proposedNotCommitted",
+      "exitWitness": "Exact-registry failure reconciliation; seven missing rich capabilities; public environment/render/propagation API; actual selected published candidate and independent consumers before migration."
+    },
+    {
+      "id": "N01",
+      "title": "Private filesystem + generated/prefixed SQLite closure",
+      "dependsOn": [
+        "F02",
+        "F03"
+      ],
+      "canonicalTasks": [
+        "T03"
+      ],
+      "milestone": "M1",
+      "state": "proposedNotCommitted",
+      "exitWitness": "Source/config/generator/license/symbol/allocator identities and real OS/SQLite smoke tests."
+    },
+    {
+      "id": "N02",
+      "title": "Early WebURL, Lexbor HTML and media build-owner implementation",
+      "dependsOn": [
+        "F02",
+        "F03"
+      ],
+      "canonicalTasks": [
+        "T03",
+        "T13",
+        "T16",
+        "T17"
+      ],
+      "milestone": "M1",
+      "state": "proposedNotCommitted",
+      "exitWitness": "Real private URL/HTML/media APIs and shims through existing graph; no guard removal for an empty shell."
+    },
+    {
+      "id": "N03",
+      "title": "Remaining YAML/TOML/XML/cmark and complete media native profiles",
+      "dependsOn": [
+        "F02",
+        "F03"
+      ],
+      "canonicalTasks": [
+        "T03",
+        "T10",
+        "T16",
+        "T17"
+      ],
+      "milestone": "M5",
+      "state": "proposedNotCommitted",
+      "exitWitness": "All declared backend flags/limits/namespace/notice closures and real error/terminal tests."
+    },
+    {
+      "id": "P01",
+      "title": "Schema/descriptor authority and actual public JSONSchema reports",
+      "dependsOn": [
+        "F02",
+        "F03"
+      ],
+      "canonicalTasks": [
+        "T07"
+      ],
+      "milestone": "M2",
+      "state": "proposedNotCommitted",
+      "exitWitness": "Authored schema first; then inference, applicable annotations, empty/sparse/heterogeneous cases, bootstrap/frozen authority and false-verdict report settlement."
+    },
+    {
+      "id": "P02",
+      "title": "Acquisition single-owner coordinator and direct/native input routes",
+      "dependsOn": [
+        "F02",
+        "F03"
+      ],
+      "canonicalTasks": [
+        "T08"
+      ],
+      "milestone": "M2",
+      "state": "proposedNotCommitted",
+      "exitWitness": "Explicit grants/session/attempt identities, matching triad/tails, fanout/backpressure/staging/replay and complete terminal receipts."
+    },
+    {
+      "id": "P03",
+      "title": "Independent Storage row/context codecs and public store/read contracts",
+      "dependsOn": [
+        "F04"
+      ],
+      "canonicalTasks": [
+        "T04",
+        "T05"
+      ],
+      "milestone": "M2",
+      "state": "proposedNotCommitted",
+      "exitWitness": "Complete independent typed codecs and metadata/lease contracts; owner-dependent payload/acceptance stays with C01/C02. No arbitrary backend rows/reports mint completion."
+    },
+    {
+      "id": "P04",
+      "title": "Memory backend, read lifetime and seal/read transport implementation",
+      "dependsOn": [
+        "P03"
+      ],
+      "canonicalTasks": [
+        "T05"
+      ],
+      "milestone": "M2",
+      "state": "proposedNotCommitted",
+      "exitWitness": "Real process-resident storage, verification and pin/continuation ownership. Integrated public acceptance is witnessed with C01, rather than minted by test reports."
+    },
+    {
+      "id": "C01",
+      "title": "Compiler primitives and complete supported primitive-plan path",
+      "dependsOn": [
+        "P01",
+        "P02",
+        "N02",
+        "P03",
+        "P04"
+      ],
+      "canonicalTasks": [
+        "T14"
+      ],
+      "milestone": "M2",
+      "state": "proposedNotCommitted",
+      "exitWitness": "Public document/records workflow with complete supported plan sections and accepted receipts/closure; explicit refusal of unsupported required profiles."
+    },
+    {
+      "id": "C02",
+      "title": "Full S04 materialization and semantic plans/derivations/references/views/reuse",
+      "dependsOn": [
+        "U01",
+        "C01",
+        "P03"
+      ],
+      "canonicalTasks": [
+        "T05",
+        "T07",
+        "T14",
+        "T15"
+      ],
+      "milestone": "M3",
+      "state": "proposedNotCommitted",
+      "exitWitness": "Full public S04 consumer, exact ownership/membership, acyclic stages, absence/population dependencies and all required late failures."
+    },
+    {
+      "id": "S01",
+      "title": "Persistent backend protocol and native source",
+      "dependsOn": [
+        "N01",
+        "P04",
+        "C01"
+      ],
+      "canonicalTasks": [
+        "T06"
+      ],
+      "milestone": "M4",
+      "state": "proposedNotCommitted",
+      "exitWitness": "Crash/reopen/journal/CAS/pins/GC, actual durability disposition and true concurrent writers/readers."
+    },
+    {
+      "id": "A01",
+      "title": "Source/format roster and branch semantics",
+      "dependsOn": [
+        "P02",
+        "N01",
+        "N03"
+      ],
+      "canonicalTasks": [
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T16"
+      ],
+      "milestone": "M5",
+      "state": "proposedNotCommitted",
+      "exitWitness": "Real files/TLS/SQLite/native formats, exact projections, consistency/inventory/peer policy, no tail omissions or fallback parsers."
+    },
+    {
+      "id": "R01",
+      "title": "Representations/media/resource qualification",
+      "dependsOn": [
+        "C01",
+        "N02",
+        "N03",
+        "P01",
+        "P03"
+      ],
+      "canonicalTasks": [
+        "T14",
+        "T16",
+        "T17"
+      ],
+      "milestone": "M6",
+      "state": "proposedNotCommitted",
+      "exitWitness": "Actual five media decoders, Markdown/HTML two-pass/resource mapping, fixed policy/time identities and qualified association/placement behavior."
+    },
+    {
+      "id": "H01",
+      "title": "Exposure/publication and separate rich hosts",
+      "dependsOn": [
+        "F04",
+        "P04",
+        "R01",
+        "U02"
+      ],
+      "canonicalTasks": [
+        "T01",
+        "T05",
+        "T19"
+      ],
+      "milestone": "M7",
+      "state": "proposedNotCommitted",
+      "exitWitness": "Finite native projection, trusted-host placement, exact registry/availability/propagation, real resource delivery, no Encodable flattening of rich values."
+    },
+    {
+      "id": "L01",
+      "title": "Facade and all CLI/config/export operations",
+      "dependsOn": [
+        "C02",
+        "S01",
+        "A01",
+        "R01"
+      ],
+      "canonicalTasks": [
+        "T18"
+      ],
+      "milestone": "M7",
+      "state": "proposedNotCommitted",
+      "exitWitness": "Public aliases only; all eleven commands and adverse output/operation/activation/signal contracts. CLI parsing/output preparation may begin earlier."
+    },
+    {
+      "id": "Q01",
+      "title": "Continuous obligation/public/native/lane coverage",
+      "dependsOn": [
+        "F04"
+      ],
+      "canonicalTasks": [
+        "T00",
+        "T04",
+        "T20"
+      ],
+      "milestone": "M8",
+      "state": "proposedNotCommitted",
+      "exitWitness": "Exact reached assertions and applicability, root-link/symbol/negative consumers, debug/optimized/sanitizer and source-to-seal faults."
+    },
+    {
+      "id": "Q02",
+      "title": "Benchmark and distribution qualification, RC1 review",
+      "dependsOn": [
+        "Q01",
+        "C02",
+        "S01",
+        "A01",
+        "R01",
+        "H01",
+        "L01"
+      ],
+      "canonicalTasks": [
+        "T21",
+        "T22"
+      ],
+      "milestone": "M8",
+      "state": "proposedNotCommitted",
+      "exitWitness": "Repeated correctness-gated measurements, default-profile workloads, source/license/security/compatibility reconciliation and reviewed claim matrix."
+    }
+  ],
+  "topologicalOrder": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "U01",
+    "U02",
+    "N01",
+    "N02",
+    "N03",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "C01",
+    "C02",
+    "S01",
+    "A01",
+    "R01",
+    "H01",
+    "L01",
+    "Q01",
+    "Q02"
+  ],
+  "currentReadyForDiscussion": [
+    "F04",
+    "U01",
+    "U02"
+  ],
+  "scopeDecision": "Agreed2026-10-29: full original CAP01-CAP15/S15 RC1 scope, with an earlier explicitly scoped Mac preview. The preview waives no RC1 gate.",
+  "publicOwnerChanges": [],
+  "targetChanges": [],
+  "normativeChangesAdopted": [],
+  "pinChanges": [],
+  "calendarCommitment": null,
+  "publicationAuthorized": false,
+  "updatedOn": "2026-10-29",
+  "discussionRevision": 6,
+  "discussionDocument": "INPUT-SCALE-AND-S04.md",
+  "implementationStarted": true,
+  "implementationStartScope": "F01/F02/F03 and independent F04 Core ownership/evidence repairs are scoped-qualified; actual public production owner gates, full M0, scale/schedule adoption and RC1 remain open.",
+  "currentImplementationStatus": "Documentation/Implementation/rc1-foundations-status-v1.json"
+}

@@ -1,1 +1,1 @@
-#error("SCC_SCAFFOLD: T19 upstream closed Liquid system/exact registry contract absent; ordinary object projection cannot complete the rich adapter.")
+#error("SCC_SCAFFOLD: T19 Content-owned rich adapter and qualified exposure projection are not implemented; the selected Liquid system API alone is not completion.")

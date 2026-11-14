@@ -310,7 +310,7 @@ final class CC05FalseHint: _SCCTHint {
         let root=try CC04.root([.retainedBytes:9437184]),entered=DispatchSemaphore(value:0),start=DispatchSemaphore(value:0),arrived=DispatchSemaphore(value:0),release=DispatchSemaphore(value:0),group=DispatchGroup()
         let counts=Mutex<[String:Int]>(["issued":0,"failed":0])
         for _ in 0..<2 {
-            group.enter();DispatchQueue.global().async {
+            group.enter();Thread.detachNewThread {
                 defer{group.leave()}
                 do {
                     let owner=try _SCCTOwner(budget:root)

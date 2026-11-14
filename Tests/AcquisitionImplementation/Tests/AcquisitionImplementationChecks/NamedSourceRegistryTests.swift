@@ -39,7 +39,7 @@ private func named(_ name:String,_ value:UInt8) throws -> ContentSourceRegistry.
         let registry = try _ContentMemoryJSONRegistry(budget:b,hostRegistry:host,selectedRegistration:selected)
         #expect(registry.selectedRegistration == selected)
         let opening = try registry.open(provider:"memory-bytes-v1",providerRevision:registry.providerRevision,
-            format:"json-document-v1",formatRevision:registry.completeFormatRevision,source:.init(exact:"s"),
+            format:_ContentJSONEngineProfile.selected.sourceProfile,formatRevision:registry.completeFormatRevision,source:.init(exact:"s"),
             bytes:Array("null".utf8),maxUnit:2,budget:b)
         let record = try #require(try await opening.coordinator.next())
         #expect(record.profileRegistration?.selectedRegistration == selected && record.effectiveOptionsRevision?.count == 32)
@@ -62,7 +62,7 @@ private func named(_ name:String,_ value:UInt8) throws -> ContentSourceRegistry.
             let selected = try named("host",9), host = try ContentSourceRegistry(registrations:[selected])
             let registry = try _ContentMemoryJSONRegistry(budget:b,hostRegistry:host,selectedRegistration:selected)
             let opening = try registry.open(provider:"memory-bytes-v1",providerRevision:registry.providerRevision,
-                format:"json-document-v1",formatRevision:registry.completeFormatRevision,source:.init(exact:"s"),
+                format:_ContentJSONEngineProfile.selected.sourceProfile,formatRevision:registry.completeFormatRevision,source:.init(exact:"s"),
                 bytes:Array("null".utf8),maxUnit:2,budget:b)
             let record = try #require(try await opening.coordinator.next()); #expect(try await opening.coordinator.next() == nil)
             _ = try await opening.coordinator.finish(); return record
@@ -70,5 +70,59 @@ private func named(_ name:String,_ value:UInt8) throws -> ContentSourceRegistry.
         var record: _ContentMemoryJSONRootRecord? = try await obtain(); b.close()
         #expect(record?.profileRegistration?.selectedRegistration?.name == "host" && b.snapshot().live[.retainedBytes,default:0] >= 33_554_432)
         record = nil; #expect(b.snapshot().live[.retainedBytes,default:0] == 0)
+    }
+    @Test func NAMED_REGISTRY_006_optionalDigestBindsCompletedRegisteredBytes() async throws {
+        for enabled in [false, true] {
+            let b = try namedBudget(), selected = try named("host", 1)
+            let host = try ContentSourceRegistry(registrations:[selected])
+            let registry = try _ContentMemoryJSONRegistry(budget:b,hostRegistry:host,selectedRegistration:selected)
+            var bytes = Array("null".utf8)
+            let opening = try registry.open(provider:"memory-bytes-v1",providerRevision:registry.providerRevision,
+                format:_ContentJSONEngineProfile.selected.sourceProfile,formatRevision:registry.completeFormatRevision,source:.init(exact:"s"),
+                bytes:bytes,maxUnit:2,budget:b,hashBytes:enabled)
+            bytes[0] = 0x21
+            let record = try #require(try await opening.coordinator.next())
+            #expect(record.value == .null)
+            #expect(try await opening.coordinator.next() == nil)
+            let coverage = try await opening.coordinator.finish()
+            try coverage.verify(record:record,budget:b)
+            #expect(coverage.sourceBytes == 4 && coverage.attemptID == opening.attempt.attemptID)
+            if enabled {
+                #expect(coverage.observedBlob?.description == "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b")
+            } else { #expect(coverage.observedBlob == nil) }
+        }
+    }
+    @Test func NAMED_REGISTRY_007_invalidTailCannotCompleteDigest() async throws {
+        let b = try namedBudget(), selected = try named("host", 1)
+        let host = try ContentSourceRegistry(registrations:[selected])
+        let registry = try _ContentMemoryJSONRegistry(budget:b,hostRegistry:host,selectedRegistration:selected)
+        let opening = try registry.open(provider:"memory-bytes-v1",providerRevision:registry.providerRevision,
+            format:_ContentJSONEngineProfile.selected.sourceProfile,formatRevision:registry.completeFormatRevision,source:.init(exact:"s"),
+            bytes:Array("null !".utf8),maxUnit:2,budget:b,hashBytes:true)
+        do { _ = try await opening.coordinator.next(); Issue.record("invalid tail produced a record") }
+        catch let f as ContentFailure { #expect(f.code == .sourceDataRejected) }
+        do { _ = try await opening.coordinator.finish(); Issue.record("invalid tail produced completion") }
+        catch let f as ContentFailure { #expect(f.code == .sourceDataRejected) }
+        do { _ = try await opening.attempt.port.finish(); Issue.record("invalid tail produced a digest") }
+        catch let f as ContentFailure { #expect(f.code == .sourceDataRejected) }
+    }
+    @Test func NAMED_REGISTRY_008_digestCoverageRejectsForeignRecord() async throws {
+        let b = try namedBudget(), selected = try named("host", 1)
+        let host = try ContentSourceRegistry(registrations:[selected])
+        let registry = try _ContentMemoryJSONRegistry(budget:b,hostRegistry:host,selectedRegistration:selected)
+        func open() throws -> _ContentRegisteredMemoryJSONOpening {
+            try registry.open(provider:"memory-bytes-v1",providerRevision:registry.providerRevision,
+                format:_ContentJSONEngineProfile.selected.sourceProfile,formatRevision:registry.completeFormatRevision,source:.init(exact:"s"),
+                bytes:Array("null".utf8),maxUnit:2,budget:b,hashBytes:true)
+        }
+        let first = try open(), second = try open()
+        let record = try #require(try await first.coordinator.next())
+        #expect(try await first.coordinator.next() == nil)
+        let coverage = try await first.coordinator.finish()
+        let foreign = try #require(try await second.coordinator.next())
+        do { try coverage.verify(record:foreign,budget:b); Issue.record("foreign record accepted") }
+        catch let f as ContentFailure { #expect(f.code == .evidenceMismatch) }
+        #expect(record.attemptID != foreign.attemptID)
+        _ = await second.coordinator.abort()
     }
 }

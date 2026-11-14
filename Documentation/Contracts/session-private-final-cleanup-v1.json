@@ -1,0 +1,8 @@
+{
+  "profile": "scc-session-private-final-cleanup-v1",
+  "scope": "Package-only, build-stopping final cleanup on an idle provisional memory JSON source session, delegated through the actual bridge to the existing coordinator's bounded, deadline-aware final cleanup and cached report.",
+  "preconditions": "An active session read or unpublished finish, including their failure cleanup, is rejected with concurrentSourceOperation; retry only after the operation actually returns. This restricted interim route does not claim concurrent public abort semantics.",
+  "state": "A ready or exhausted session becomes aborted, or retains the real latched first cause, before the driver is called. A finished session retains its completion observation. The coordinator owns terminal state, cleanup budget, deadline, waiter bound and cached report.",
+  "authority": "No public initializer, public abort, source envelope, admitted plan, generation, seal or read authority is issued. Reports remain cleanup observations; no adapter-supplied statistics are trusted as settlement authority.",
+  "remaining": "Public nonthrowing abort(reason), final cached cleanup including concurrent reads and finish, complete stage evidence, plan/build binding and actual source envelope remain open. The existing provisional abort snapshot remains separate."
+}

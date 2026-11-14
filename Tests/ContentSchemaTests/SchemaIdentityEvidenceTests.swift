@@ -31,6 +31,20 @@ private func fixtureVectors() throws -> [JSON] {
 }
 private func vector(_ id: String) throws -> JSON { try fixtureVectors().first(where: { text(field($0, "id")) == id })! }
 private func hex(_ bytes: [UInt8]) -> String { bytes.map { String(format: "%02x", $0) }.joined() }
+private func selectedProfileVector(_ legacy: JSON) -> (wire: String, revision: String, blob: String) {
+    let wire = text(field(legacy,"wireHex"))
+    guard _ContentJSONEngineProfile.selected == .json19 else {
+        return (wire,text(field(legacy,"revision")),text(field(legacy,"rawBlob")))
+    }
+    let oldEngine = hex(Array("1a0306d076a08c8c43281f91412a11cd744ff3f6".utf8))
+    let newEngine = hex(Array("f2a0d12da7028edfbcb0cb307f19a921a3a12d03".utf8))
+    let oldProfile = hex(Array("scc.authored-atomic-root-identity.v1".utf8))
+    let newProfile = hex(Array("scc.authored-atomic-root-identity.v2".utf8))
+    #expect(wire.components(separatedBy:oldEngine).count == 2 && wire.components(separatedBy:oldProfile).count == 2)
+    return (wire.replacingOccurrences(of:oldEngine,with:newEngine).replacingOccurrences(of:oldProfile,with:newProfile),
+            "r1-ff2c6622d31c8b51d6d10fa98b05dda3d13af1f5794606c59ac5c9c2dfad8fee",
+            "sha256:5a469675a1af58367def7e805567e67b88397431af9d6c114548c8891a4416fb")
+}
 private struct ForeignCanonicalCodec: _ContentSchemaCanonicalCodec {
     let observation: any _ContentSchemaCanonicalObservation
     func encode(_ request: _ContentSchemaCanonicalRequest, budget: _ContentBudgetLedger) throws -> any _ContentSchemaCanonicalObservation { observation }
@@ -50,20 +64,114 @@ private struct ForeignCanonicalCodec: _ContentSchemaCanonicalCodec {
             }
             let request = _ContentSchemaCanonicalRequest(input), result = try codec.encode(request, budget: b)
             #expect(result.request === request)
-            #expect(hex(result.wire) == text(field(v, "wireHex")))
-            #expect(result.revision.description == text(field(v, "revision")))
-            #expect(result.rawBlob.description == text(field(v, "rawBlob")))
+            let expected = text(field(v,"kind")) == "profile" ? selectedProfileVector(v) : (text(field(v,"wireHex")),text(field(v,"revision")),text(field(v,"rawBlob")))
+            #expect(hex(result.wire) == expected.0)
+            #expect(result.revision.description == expected.1)
+            #expect(result.rawBlob.description == expected.2)
         }
         #expect(b.snapshot().pending[.workUnits, default: 0] == 0)
+    }
+    @Test func SCH_LEGACY_PROFILE_001_historicalBytesAndIdentityRemainVerifiable() throws {
+        func unhex(_ text: String) throws -> [UInt8] {
+            let bytes = Array(text.utf8)
+            guard bytes.count.isMultiple(of: 2) else { throw ContentFailure(code:.artifactEncodingInvalid,phase:.verification) }
+            return try stride(from:0,to:bytes.count,by:2).map { index in
+                guard let value = UInt8(String(decoding:bytes[index..<index+2],as:UTF8.self),radix:16) else {
+                    throw ContentFailure(code:.artifactEncodingInvalid,phase:.verification)
+                }
+                return value
+            }
+        }
+        let fixture = try vector("PROFILE_FIXED")
+        let frame = try unhex(text(field(fixture,"wireHex")))
+        let revision = try ContentRevisionID(verifiedBytes:unhex(String(text(field(fixture,"revision")).dropFirst(3))))
+        let blob = try ContentBlobID(verifiedBytes:unhex(String(text(field(fixture,"rawBlob")).dropFirst(7))))
+        let source = try identityBudget()
+        let compiled = try ContentSchemaCompiler().compile(.init(authored:.boolean(true)),budget:source)
+        let profile = compiled._requestedCallProfile
+        try _SCCSchemaLegacyProfileVerifier.verify(frame:frame,revision:revision,blob:blob,profile:profile,budget:source)
+        var altered = frame; altered[altered.count-1] ^= 1
+        identityFailure(.evidenceMismatch) {
+            try _SCCSchemaLegacyProfileVerifier.verify(frame:altered,revision:revision,blob:blob,profile:profile,budget:try identityBudget())
+        }
+        let foreign = try ContentRevisionID(verifiedBytes:Array(repeating:0,count:32))
+        identityFailure(.evidenceMismatch) {
+            try _SCCSchemaLegacyProfileVerifier.verify(frame:frame,revision:foreign,blob:blob,profile:profile,budget:try identityBudget())
+        }
+        let foreignBlob = try ContentBlobID(verifiedBytes:Array(repeating:0,count:32))
+        identityFailure(.evidenceMismatch) {
+            try _SCCSchemaLegacyProfileVerifier.verify(frame:frame,revision:revision,blob:foreignBlob,profile:profile,budget:try identityBudget())
+        }
+        identityFailure(.limitExceeded) {
+            try _SCCSchemaLegacyProfileVerifier.verify(frame:Array(repeating:0,count:65537),revision:revision,blob:blob,profile:profile,budget:try identityBudget())
+        }
+    }
+    @Test func SCH_JSON19_PROFILE_001_mismatchedAccountingCannotIssue() throws {
+        let source = try identityBudget()
+        let compiled = try ContentSchemaCompiler().compile(.init(authored:.boolean(true)),budget:source)
+        let budget = try identityBudget()
+        let wrong: _SCCVCompositionAccounting = _ContentJSONEngineProfile.selected == .legacy ? .json19Candidate : .inherited
+        let candidate = _SCCSchemaCanonicalCodec(compositionAccounting:wrong)
+        let document = try candidate.encode(.init(.document(.boolean(true))),budget:budget)
+        #expect(document.revision.description == text(field(try vector("DOC_TRUE"),"revision")))
+        let before = budget.snapshot()
+        identityFailure(.unsupportedRequiredProfile) {
+            _ = try candidate.encode(.init(.profile(compiled._requestedCallProfile)),budget:budget)
+        }
+        #expect(budget.snapshot().spent == before.spent && budget.snapshot().pending[.workUnits,default:0] == 0)
+        let boundBudget = try identityBudget()
+        let other = try ContentSchemaCompiler().compile(.init(authored:.boolean(true)),budget:boundBudget)
+        identityFailure(.unsupportedRequiredProfile) { _ = try other.bindIdentity(using:candidate) }
+        #expect(boundBudget.snapshot().primary?.code == .unsupportedRequiredProfile)
+    }
+    @Test func SCH_JSON19_PROFILE_002_selectedEngineBindsActualSchemaIdentity() throws {
+        let budget = try identityBudget(), codec = _SCCSchemaCanonicalCodec()
+        let compiled = try ContentSchemaCompiler().compile(.init(authored:.boolean(true)),budget:budget)
+        let observed = try codec.encode(.init(.profile(compiled._requestedCallProfile)),budget:budget)
+        let historical = try vector("PROFILE_FIXED")
+        let legacyHex = text(field(historical,"wireHex"))
+        let expectedWire: String, expectedRevision: String, expectedBlob: String
+        switch _ContentJSONEngineProfile.selected {
+        case .legacy:
+            expectedWire = legacyHex
+            expectedRevision = text(field(historical,"revision"))
+            expectedBlob = text(field(historical,"rawBlob"))
+        case .json19:
+            let oldEngine = hex(Array("1a0306d076a08c8c43281f91412a11cd744ff3f6".utf8))
+            let newEngine = hex(Array("f2a0d12da7028edfbcb0cb307f19a921a3a12d03".utf8))
+            let oldProfile = hex(Array("scc.authored-atomic-root-identity.v1".utf8))
+            let newProfile = hex(Array("scc.authored-atomic-root-identity.v2".utf8))
+            #expect(legacyHex.components(separatedBy:oldEngine).count == 2)
+            #expect(legacyHex.components(separatedBy:oldProfile).count == 2)
+            expectedWire = legacyHex.replacingOccurrences(of:oldEngine,with:newEngine).replacingOccurrences(of:oldProfile,with:newProfile)
+            expectedRevision = "r1-ff2c6622d31c8b51d6d10fa98b05dda3d13af1f5794606c59ac5c9c2dfad8fee"
+            expectedBlob = "sha256:5a469675a1af58367def7e805567e67b88397431af9d6c114548c8891a4416fb"
+        }
+        #expect(hex(observed.wire) == expectedWire && observed.revision.description == expectedRevision && observed.rawBlob.description == expectedBlob)
+        let bound = try compiled.bindIdentity(using:codec)
+        #expect(bound.identity.profileRevision == observed.revision)
     }
     @Test func SCH_ID_002_actualBoundIdentityAndCompleteTrueNullEvidenceBytes() throws {
         let b = try identityBudget(), c = try ContentSchemaCompiler().compile(.init(authored: .boolean(true)), budget: b)
         let bound = try c.bindIdentity(using: _SCCSchemaCanonicalCodec()), e = try bound.evaluateRoot(.null)
         #expect(bound.identity.documentRevision.description == text(field(try vector("DOC_TRUE"), "revision")))
         #expect(bound.identity.registryRevision.description == text(field(try vector("REGISTRY_EMPTY"), "revision")))
-        #expect(bound.identity.profileRevision.description == text(field(try vector("PROFILE_FIXED"), "revision")))
-        #expect(e.variantRevision.description == text(field(try vector("EVIDENCE_TRUE_NULL"), "revision")))
-        #expect(hex(e.canonicalBytes) == text(field(try vector("EVIDENCE_TRUE_NULL"), "wireHex")))
+        let profile = selectedProfileVector(try vector("PROFILE_FIXED"))
+        #expect(bound.identity.profileRevision.description == profile.revision)
+        let legacyEvidence = try vector("EVIDENCE_TRUE_NULL")
+        let legacyWire = text(field(legacyEvidence,"wireHex"))
+        let expectedWire: String, expectedRevision: String
+        if _ContentJSONEngineProfile.selected == .legacy {
+            expectedWire = legacyWire; expectedRevision = text(field(legacyEvidence,"revision"))
+        } else {
+            let old = hex(Array(text(field(try vector("PROFILE_FIXED"),"revision")).utf8))
+            let new = hex(Array(profile.revision.utf8))
+            #expect(legacyWire.components(separatedBy:old).count == 2)
+            expectedWire = legacyWire.replacingOccurrences(of:old,with:new)
+            expectedRevision = "r1-e578de2337a31939cb9799b1645cefc71c9a9e7645b90aadb1bd006f3d5da0a8"
+        }
+        #expect(e.variantRevision.description == expectedRevision)
+        #expect(hex(e.canonicalBytes) == expectedWire)
         #expect(e.facts.title == "" && !e.facts.titleExplicit && !e.facts.descriptionExplicit)
         #expect(e.facts.allowsNull == .known(true))
         #expect(b.snapshot().spent[.evidenceBytes, default: 0] == UInt64(e.canonicalBytes.count))
@@ -258,15 +366,40 @@ private struct ForeignCanonicalCodec: _ContentSchemaCanonicalCodec {
             if event == .jsonReturned(.admission) { admitted.withLock { $0 = true } }
         })
         do {
-            // SCCV string frame:6-byte header+tag+BE8 length+65522 bytes.
-            // Native trusted admission fits, but65537 wire bytes exceed64KiB.
-            _ = try codec.encode(.init(.document(.string(String(repeating: "x", count: 65522)))), budget: b)
+            // The historical string frame is 65,537 bytes. JSON 1.9 charges
+            // more native work for that input, so use many shorter strings to
+            // reach the same SCCV ceiling within the unchanged native cap.
+            let value: JSON = _ContentJSONEngineProfile.selected == .legacy
+                ? .string(String(repeating: "x", count: 65522))
+                : .array(Array(repeating: .string(String(repeating: "x", count: 57)), count: 1000))
+            _ = try codec.encode(.init(.document(value)), budget: b)
             Issue.record("private wire ceiling bypassed")
         } catch let failure as ContentFailure {
             #expect(failure.code == .limitExceeded)
             #expect(failure.resource == nil)
         }
         #expect(admitted.withLock { $0 })
+        #expect(b.snapshot().pending[.workUnits, default: 0] == 0 && b.snapshot().live[.retainedBytes, default: 0] == 0)
+    }
+
+    @Test func SCH_JSON19_PROFILE_003_largeStringKeepsNativeWorkCap() throws {
+        let b = try identityBudget(), admitted = Mutex(false)
+        let codec = _SCCSchemaCanonicalCodec(_nativeProbe: { event, _ in
+            if event == .jsonReturned(.admission) { admitted.withLock { $0 = true } }
+        })
+        do {
+            _ = try codec.encode(.init(.document(.string(String(repeating: "x", count: 65522)))), budget: b)
+            Issue.record("JSON 1.9 native work cap bypassed")
+        } catch let failure as ContentFailure {
+            #expect(failure.code == .limitExceeded)
+            if _ContentJSONEngineProfile.selected == .json19 {
+                #expect(failure.resource?.metric == "workUnits")
+                #expect(failure.resource?.limit == 65536)
+            } else {
+                #expect(failure.resource == nil)
+            }
+        }
+        #expect(admitted.withLock { $0 } == (_ContentJSONEngineProfile.selected == .legacy))
         #expect(b.snapshot().pending[.workUnits, default: 0] == 0 && b.snapshot().live[.retainedBytes, default: 0] == 0)
     }
 

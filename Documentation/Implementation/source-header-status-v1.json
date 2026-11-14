@@ -1,0 +1,11 @@
+{
+  "profile": "scc-source-header-status-v1",
+  "owner": "ContentCollectionsAcquisition.ContentSourceHeader",
+  "task": "T08",
+  "state": "inProgress",
+  "actualScope": "Provisional header created by actual private registered memory/JSON opening; no public session, grant or completion envelope.",
+  "implementation": ["Sources/ContentCollectionsAcquisition/ContentSourceHeader.swift", "Sources/ContentCollectionsAcquisition/SourceIdentity.swift", "Sources/ContentCollectionsAcquisition/ContentSourceRegistry.swift", "Sources/ContentCollectionsAcquisition/MemorySourceAttempt.swift", "Sources/ContentCollectionsFormats/MemoryJSONRegistry.swift"],
+  "assertions": ["SOURCE_HEADER_001_actualRegisteredOpeningBindsProvisionalIdentities", "SOURCE_HEADER_002_escapingAliasesRetainTheirOwnRealRegionsAfterClose", "SOURCE_HEADER_003_crossLedgerSelectionCannotIssue", "SOURCE_HEADER_004_privateUnregisteredOpeningDoesNotIssueHeader", "SOURCE_HEADER_005_cancellationBeforeIssuancePreservesFirstCause", "SOURCE_HEADER_006_headerDoesNotRetainMemorySourceBuffer", "EXT_SOURCE_HEADER_001", "EXT_SOURCE_HEADER_002"],
+  "qualification": "Scoped macOS arm64 Debug observations on the actual legacy and isolated JSON 1.9 test graphs; staged external constructor refusal and positive signatures are separately recorded. No release qualification.",
+  "remaining": ["Header media, route and preliminary revision facts", "Host authorizer and operation-bound public permits", "Public session, record transport and abort/cleanup contract", "Qualified provider, decoder and extractor completion receipts", "Declared coverage/consistency predicates and completed envelope", "S04, semantic closure, seal, pinned reader, rich host, native and release gates"]
+}

@@ -1,0 +1,8 @@
+{
+  "profile": "scc-plan-digest-observation-v1",
+  "scope": "Package-only observation of SHA256(SCCD-1 domain scc.plan.v1 with exactly one borrowed byte-string part), using the existing bounded Crypto and ancestor-ledger owner.",
+  "input": "The caller owns and accounts the borrowed input for the entire synchronous call. A finite inclusive owner totalBytes limit is enforced, including zero; arbitrary bytes are allowed and not admitted or parsed by this primitive.",
+  "ownership": "A real 128-byte logical retained lease is reserved before Crypto and follows the returned fixed 32-byte digest observation. Crypto work is admitted before invocation, failed/unreported work is fully debited, and byte updates and cancellation follow the inherited effective quantum. A failed invocation releases the result lease and returns no observation.",
+  "authority": "The result is raw digest bytes, not a ContentRevisionID, admitted plan, source receipt, artifact, seal or reader. Actual plan identity requires Compiler-owned validation, metadata/content classification and all eleven sections before issuance.",
+  "compatibility": "Preserves SCCV-1 and SCCD-1 framing, all historical fixture bytes, public owners and target graph. This adds no new public surface or alternate value/hash engine."
+}

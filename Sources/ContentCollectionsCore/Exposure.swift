@@ -157,7 +157,16 @@ public struct PreparedContentBinding: Sendable {
                 throw ContentFailure(code: .generationMismatch, phase: .exposure)
             }
         }
-        guard UInt64(roots.count) <= limits.caps[.recordsPerBinding]!, UInt64(representations.count) <= limits.caps[.representationSlots]!,
+        // A single value subtree is not itself a record page. The preparer must
+        // count an entry selection as a record from its request, even if its
+        // returned carrier uses .value; this carrier has no such request context.
+        let recordCount: UInt64
+        switch selection {
+        case .value: recordCount = 0
+        case .records(let page): recordCount = UInt64(page.entries.count)
+        case .view(let page): recordCount = UInt64(page.items.count)
+        }
+        guard recordCount <= limits.caps[.recordsPerBinding]!, UInt64(representations.count) <= limits.caps[.representationSlots]!,
               UInt64(resources.count) <= limits.caps[.resourceMapEntries]! else { throw ContentFailure(code: .exposureLimitExceeded, phase: .exposure) }
         self.name = name; self.generationID = generationID; self.selection = selection; self.descriptors = descriptors
         self.representations = representations; self.resources = resources; self.pageInfo = pageInfo
@@ -275,7 +284,9 @@ public struct PreparedContentExposure: Sendable {
             case .view(let page): values = page.items.map(\.entry.value)
             }
             let addresses = values.map(\.address)
-            guard result.selectedAddresses == addresses, result.pageInfo?.positions == binding.pageInfo?.positions,
+            guard result.selectedAddresses == addresses, result.pageInfo?.selection == binding.pageInfo?.selection,
+                  result.pageInfo?.generationID == binding.pageInfo?.generationID,
+                  result.pageInfo?.positions == binding.pageInfo?.positions,
                   result.pageInfo?.continuation?.bytes == binding.pageInfo?.continuation?.bytes else {
                 throw ContentFailure(code: .evidenceMismatch, phase: .exposure)
             }

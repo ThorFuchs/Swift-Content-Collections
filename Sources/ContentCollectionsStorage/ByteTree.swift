@@ -103,6 +103,28 @@ package final class _SCCKPrepared {
     private let lease: ContentBudgetLease
     fileprivate init(_ bytes: [UInt8], full: Bool, lease: ContentBudgetLease) { self.bytes = bytes; fullRawVerified = full; self.lease = lease }
 }
+/// A bounded byte observation, not a plan revision or an admission receipt.
+/// The returned digest remains charged to the actual receiving ledger.
+package final class _SCCPlanDigestObservation {
+    package let bytes: [UInt8]
+    private let lease: ContentBudgetLease
+    fileprivate init(bytes: [UInt8], lease: ContentBudgetLease) {
+        self.bytes = bytes; self.lease = lease
+    }
+}
+/// Fixed S13 section names and their associated payload profiles. Selecting a
+/// name here does not validate the supplied payload or admit a plan section.
+package enum _SCCPlanSection: String, CaseIterable {
+    case resources, decoders, sources, targets, stages, semantics, views
+    case publications, exposures, policies, registrations
+    package var payloadProfile: String { "plan-\(rawValue)-v1" }
+}
+/// A section-domain byte observation, never a section revision or receipt.
+package final class _SCCPlanSectionDigestObservation {
+    package let bytes: [UInt8]
+    private let lease: ContentBudgetLease
+    fileprivate init(bytes: [UInt8], lease: ContentBudgetLease) { self.bytes = bytes; self.lease = lease }
+}
 package enum _SCCKEvent: String {
     case entry, work, rawAdmitted, rawBegin, rawBytes, rawUpdated, rawFinalize, rawResult
     case nodeAdmitted, nodeBegin, nodeBytes, nodeUpdated, nodeFinalize, nodeResult
@@ -223,6 +245,75 @@ package final class _SCCKOwner {
             }
             return try hash.finish()
         } catch { hash.close(); throw map(error) }
+    }
+    /// Hash borrowed, already owned bytes using S13's one-part plan domain.
+    /// This primitive validates neither SCCV nor plan sections. Its caller must
+    /// retain/account the input throughout the call; arbitrary bytes can never
+    /// become an admitted plan, ContentRevisionID or completion authority here.
+    package func planDigestObservation(_ bytes: [UInt8]) throws -> _SCCPlanDigestObservation {
+        try budget.checkCancellation()
+        try cap(UInt64(bytes.count), limits.totalBytes)
+        let lease = try budget.reserve(.retainedBytes, amount: 128)
+        let hash: _SCCKHash
+        do { hash = try _SCCKHash(owner: self, count: UInt64(bytes.count), node: true, domain: "scc.plan.v1") }
+        catch { lease.release(); throw map(error) }
+        do {
+            for start in stride(from: 0, to: bytes.count, by: Int(quantum)) {
+                try hash.update(bytes[start..<min(start + Int(quantum), bytes.count)])
+            }
+            let digest = try hash.finish()
+            try event(.result)
+            return _SCCPlanDigestObservation(bytes: digest, lease: lease)
+        } catch { hash.close(); lease.release(); throw map(error) }
+    }
+    /// Hash borrowed bytes using S13's exact three-part section domain. The
+    /// caller owns the input during this synchronous operation. Payload parsing,
+    /// typed classification and admission belong to their respective owners.
+    package func planSectionDigestObservation(_ section: _SCCPlanSection, bytes: [UInt8]) throws -> _SCCPlanSectionDigestObservation {
+        let label = "scc.plan-section.v1"
+        try event(.entry); try cap(UInt64(bytes.count), limits.totalBytes)
+        let resultLease = try budget.reserve(.retainedBytes, amount: 128)
+        var transferred = false
+        defer { if !transferred { resultLease.release() } }
+        do {
+            let scratch = try budget.reserve(.retainedBytes, amount:512)
+            defer { scratch.release() }
+            let name = Array(section.rawValue.utf8), profile = Array(section.payloadProfile.utf8)
+            let counts = [UInt64(name.count), UInt64(profile.count), UInt64(bytes.count)]
+            var payload: UInt64 = 0, updates = _SCCKShape.ceil(6,quantum) + 5 * _SCCKShape.ceil(8,quantum)
+            updates = try add(updates, _SCCKShape.ceil(UInt64(label.utf8.count),quantum))
+            for count in counts {
+                payload = try add(payload,count); updates = try add(updates,_SCCKShape.ceil(count,quantum))
+            }
+            let (scaled, overflow) = updates.multipliedReportingOverflow(by:128)
+            guard !overflow else { throw fail(.counterOverflow) }
+            let cost = try add(256,scaled), frame = try add(payload,try add(46,UInt64(label.utf8.count)))
+            try invocation()
+            let call = try budget.admitUnreportedCall(work:cost,numeric:nil,live:5152,minimumWork:cost,minimumLive:5152)
+            defer { call.allowance.consumeRemaining(); call.retention.release() }
+            try event(.nodeAdmitted)
+            let limits = try SCCDigestLimits(frameBytes:frame,parts:3,labelBytes:UInt64(label.utf8.count),chunkBytes:quantum)
+            let digest = try SCCDigest(label:label,partCount:3,limits:limits) { [self] boundary in
+                switch boundary {
+                case .begin: try event(.nodeBegin)
+                case .bytes(let count): try work(count); try event(.nodeBytes)
+                case .finalize: try event(.nodeFinalize)
+                case .result: try event(.nodeResult)
+                }
+            }
+            for part in [name,profile,bytes] {
+                try budget.checkCancellation(); try digest.beginPart(byteCount:UInt64(part.count))
+                for start in stride(from:0,to:part.count,by:Int(quantum)) {
+                    try budget.checkCancellation()
+                    try digest.update(part[start..<min(start + Int(quantum),part.count)])
+                    try event(.nodeUpdated)
+                }
+                try digest.endPart()
+            }
+            let result = try digest.finalize(); try event(.result)
+            transferred = true
+            return _SCCPlanSectionDigestObservation(bytes:result,lease:resultLease)
+        } catch { throw map(error) }
     }
 }
 /// Actual SCCDigest context + pending full opaque debit + scratch lease. Raw

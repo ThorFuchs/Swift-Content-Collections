@@ -133,8 +133,8 @@
         "ContentCollectionsAcquisition"
       ],
       "work": "Implement admission, issuer-bound sessions/grants and all route-specific terminal receipts, lifetime/backpressure and direct-value routes.",
-      "state": "notStarted",
-      "blocker": null,
+      "state": "inProgress",
+      "blocker": "Public source opener, concurrent final cleanup, build/admitted-plan binding and complete source envelope remain unimplemented.",
       "acceptance": "Implemented contracts and positive/negative assertions with exact source/build/lock/fixture evidence; guard removal or empty/skip tests cannot complete a task."
     },
     {
@@ -226,7 +226,7 @@
       ],
       "work": "Implement dependency-independent Compiler plan/admission/receipt/coverage/seal primitives; do not certify unfinished plan codecs or transforms.",
       "state": "notStarted",
-      "blocker": null,
+      "blocker": "Compiler target and complete typed plan admission remain unimplemented; the fixed graph includes guarded URL/HTML/native media dependencies. Storage has only a private plan-domain digest observation.",
       "acceptance": "Implemented contracts and positive/negative assertions with exact source/build/lock/fixture evidence; guard removal or empty/skip tests cannot complete a task."
     },
     {
@@ -240,7 +240,7 @@
       ],
       "work": "Integrate actual public S04 JSONTransform program codec/evaluator and token/ordinal membership; implement stage DAG, views/references, derivation and reuse.",
       "state": "blocked",
-      "blocker": "UPSTREAM-S04: public JSONTransform program codec/evaluator and token/ordinal channel absent at selected JSON pin.",
+      "blocker": "Content whole-plan admission, JSONTransform integration, shared accounting and owner-bound selection qualification remain incomplete; selected Swift-JSON 1.9.0 exposes the upstream public interfaces.",
       "acceptance": "Implemented contracts and positive/negative assertions with exact source/build/lock/fixture evidence; guard removal or empty/skip tests cannot complete a task."
     },
     {
@@ -309,7 +309,7 @@
       ],
       "work": "Create separate adapter package and external rich Liquid/Vapor consumers only after actual upstream closed system/exact registry and coordinated pins exist.",
       "state": "blocked",
-      "blocker": "UPSTREAM-SYSTEM: rich closed Liquid system/exact registry absent and Vapor uses a different exact Liquid pin.",
+      "blocker": "Content rich projector and actual issued exposure are not implemented; Swift-Liquid 2.0.0 is available, while the coordinated Vapor migration and public host graph require qualification.",
       "acceptance": "Implemented contracts and positive/negative assertions with exact source/build/lock/fixture evidence; guard removal or empty/skip tests cannot complete a task."
     },
     {
@@ -361,5 +361,5 @@
       "acceptance": "Implemented contracts and positive/negative assertions with exact source/build/lock/fixture evidence; guard removal or empty/skip tests cannot complete a task."
     }
   ],
-  "executionStatusRegister": "Documentation/Implementation/progress-v1.json; current bounded tranche: identity-index-status-v1.json. Historical task assignment does not establish execution."
+  "executionStatusRegister": "Documentation/Implementation/CURRENT-STATUS.md; detailed scoped evidence in Documentation/Implementation/progress-v1.json and dated implementation status files. Task assignment is not execution evidence."
 }

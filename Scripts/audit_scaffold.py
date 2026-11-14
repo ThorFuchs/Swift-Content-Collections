@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Static repository topology, provenance-copy and work-map audit. No Swift claim."""
 from pathlib import Path
-import json, hashlib, re, collections, sys, os
+import json, hashlib, re, collections, sys, os, argparse
+from dependency_profiles import swift_candidates
 ROOT=Path(__file__).resolve().parents[1]
 def load(p):return json.loads((ROOT/p).read_text())
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -23,7 +24,7 @@ def authored_symlinks(root):
     continue
    if path.is_symlink():result.append(relative)
  return result
-def audit():
+def audit(profile='json19-selected'):
  g=load('Documentation/Implementation/module-graph.json')
  a=load('Documentation/Implementation/api-tasks-v1.json')['types']
  tasks=load('Documentation/Implementation/tasks-v1.json')['tasks']; tids={x['id'] for x in tasks}
@@ -56,7 +57,7 @@ def audit():
  for forbidden in ['Swift-Liquid.git','Swift-Liquid-Vapor.git','vapor/vapor.git']:
   assert forbidden not in manifest,('root dependency forbidden',forbidden)
  assert not re.search(r'\.product\(name: "JSONTransform"',manifest)
- deps=load('Dependencies/candidates-v1.json')['swift']
+ deps=swift_candidates(ROOT,profile)
  assert len(re.findall(r'\.package\(url:',manifest))==5
  for d in deps:
   if d['kind']=='direct':
@@ -91,7 +92,8 @@ def audit():
  assert not authored_symlinks(ROOT),('authored symlinks',authored_symlinks(ROOT))
  for f in ['AGENTS.md','CODEX_KICKOFF.md','LICENSE','Documentation/Implementation/RETURN-CONTRACT.md','Tests/Portable/Package.swift','Benchmarks/Package.swift','Integrations/Swift-Content-Collections-Liquid/Package.swift']:
   assert (ROOT/f).is_file(),f
- return {'scope':'static scaffold only','products':16,'implementationTargets':27,'rootTestTargets':17,'publicOwnershipRows':239,'obligations':1126,'fixtureFiles':len(inv),'historicalFilesVerified':len(src),'SwiftRuntimeQualified':False}
+ return {'scope':'static scaffold only','dependencyAuditProfile':profile,'products':16,'implementationTargets':27,'rootTestTargets':17,'publicOwnershipRows':239,'obligations':1126,'fixtureFiles':len(inv),'historicalFilesVerified':len(src),'SwiftRuntimeQualified':False}
 if __name__=='__main__':
- try:print(json.dumps(audit(),indent=2))
- except (AssertionError,KeyError,ValueError,StopIteration) as e:print('Scaffold audit failed: '+str(e),file=sys.stderr);sys.exit(1)
+ parser=argparse.ArgumentParser();parser.add_argument('--profile',choices=['baseline','json19-candidate','json19-selected'],default='json19-selected');args=parser.parse_args()
+ try:print(json.dumps(audit(args.profile),indent=2))
+ except (AssertionError,KeyError,ValueError,StopIteration,OSError) as e:print('Scaffold audit failed: '+str(e),file=sys.stderr);sys.exit(1)

@@ -28,7 +28,7 @@ private actor GrantRendezvous {
         let driver = try _ContentMemoryJSONSessionDriver(attempt:attempt,budget:b)
         let coordinator = try _ContentMemorySourceCoordinator(driver:driver,budget:b)
         let record = try #require(try await coordinator.next())
-        #expect(record.providerProfile == .bytesV1 && record.formatProfile.rawValue == "json-document-v1")
+        #expect(record.providerProfile == .bytesV1 && record.formatProfile.rawValue == _ContentJSONEngineProfile.selected.sourceProfile)
         #expect(record.attemptID == attempt.attemptID)
         #expect(try await coordinator.next() == nil)
         let coverage = try await coordinator.finish(); try coverage.verify(record:record,budget:b)
