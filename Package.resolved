@@ -1,5 +1,5 @@
 {
-  "originHash" : "13fffdea525d22cedb86940e4388ed6142e17ca3b158ef645da4916de3bd2fe8",
+  "originHash" : "dade3969600fed37709586dfd90a87322ca2234325887636b6e8172ab4250561",
   "pins" : [
     {
       "identity" : "swift-asn1",
@@ -17,6 +17,14 @@
       "state" : {
         "revision" : "1c80d3aff53fedc445b60692980cb4f19a618657",
         "version" : "5.0.1"
+      }
+    },
+    {
+      "identity" : "swift-gfm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-GFM.git",
+      "state" : {
+        "revision" : "1b60885c06be4fcfea5a447aff23eab40001448a"
       }
     },
     {

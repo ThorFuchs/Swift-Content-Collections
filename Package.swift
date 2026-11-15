@@ -7,10 +7,13 @@ let package = Package(
     platforms: [.macOS("27.0"), .iOS("27.0")],
     products: [
         .library(name: "ContentCollections", targets: ["ContentCollections"]),
+        .library(name: "ContentCollectionsMarkdown", targets: ["ContentCollectionsMarkdown"]),
     ],
     dependencies: [
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.9.0"),
         .package(url: "https://github.com/apple/swift-crypto.git", "4.0.0"..<"6.0.0"),
+        // Swift-GFM has no release tag yet; pinned to main. Needs a tagged release before Content 1.0.
+        .package(url: "https://github.com/ThorFuchs/Swift-GFM.git", revision: "1b60885c06be4fcfea5a447aff23eab40001448a"),
     ],
     targets: [
         .target(
@@ -19,6 +22,22 @@ let package = Package(
                 .product(name: "JSON", package: "Swift-JSON"),
                 .product(name: "JSONSchema", package: "Swift-JSON"),
                 .product(name: "Crypto", package: "swift-crypto"),
+            ]
+        ),
+        .target(
+            name: "ContentCollectionsMarkdown",
+            dependencies: [
+                "ContentCollections",
+                .product(name: "JSON", package: "Swift-JSON"),
+                .product(name: "SwiftGFM", package: "Swift-GFM"),
+            ]
+        ),
+        .testTarget(
+            name: "ContentCollectionsMarkdownTests",
+            dependencies: [
+                "ContentCollectionsMarkdown",
+                "ContentCollections",
+                .product(name: "JSON", package: "Swift-JSON"),
             ]
         ),
         .testTarget(

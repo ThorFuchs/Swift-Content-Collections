@@ -268,7 +268,13 @@ The new parser packages must satisfy these rules.
 - `typing: .schema` converts a cell to an integer, number or boolean only when that property's schema has exactly one such `type`. A failed conversion is an error. It never falls back to keeping the string.
 
 **Markdown**
-- Frontmatter is fenced by `---` lines at the very start of the file.
+- Frontmatter starts with a `---` line at the very start of the file (after an optional UTF-8 BOM) and ends at the next `---` or `...` line. Trailing spaces and CRLF line endings are allowed on fence lines. An unclosed fence is a `decode` error.
+- The frontmatter text goes to a `ContentFrontmatterDecoder`. That protocol lives in the core, so the YAML target can provide `.yaml` without depending on Markdown. Empty frontmatter, or a file without frontmatter, has data `{}`; `requireFrontmatter` makes a missing block a `decode` error.
+- The body keeps its exact source text (`ContentBody.markdown`) and is rendered by Swift-GFM with GFM extensions (`ContentBody.html`).
+- Raw HTML in Markdown is **filtered by default**. `allowRawHTML` turns it on explicitly. Neither mode is a full HTML sanitizer.
+- Manifest: `{ "markdown": { "frontmatter": "yaml", "rawHTML": false, "requireFrontmatter": false } }`. The host registers frontmatter decoders by name with `ContentFormatRegistry.registeringMarkdown(frontmatter:)`.
+
+---` lines at the very start of the file.
 - The body is rendered by Swift-GFM. Rendering options belong to the collection configuration.
 - Raw HTML in Markdown is **disabled by default**. Turning it on is an explicit option.
 
@@ -495,8 +501,8 @@ The executable is `swift-content`. It uses a `content.json` manifest.
 | Product / target | Depends on | Contents |
 |---|---|---|
 | `ContentCollections` | Swift-JSON (`JSON`, `JSONSchema`), swift-crypto | Configuration, loader, JSON format, schemas, identity, references, views, snapshot, store, errors |
-| `ContentCollectionsMarkdown` | ContentCollections, Swift-GFM, ContentCollectionsYAML | Markdown + frontmatter format |
-| `ContentCollectionsYAML` | ContentCollections, Swift-YAML | YAML format |
+| `ContentCollectionsMarkdown` | ContentCollections, Swift-GFM | Markdown + frontmatter format; the frontmatter decoder is injected |
+| `ContentCollectionsYAML` | ContentCollections, Swift-YAML | YAML format and the `.yaml` frontmatter decoder |
 | `ContentCollectionsTOML` | ContentCollections, Swift-TOML | TOML format |
 | `ContentCollectionsCSV` | ContentCollections, Swift-CSV | CSV format |
 | `swift-content` (executable) | all of the above | CLI |
@@ -507,6 +513,7 @@ The executable is `swift-content`. It uses a `content.json` manifest.
 - Swift tools 6.4, Swift 6 language mode.
 - macOS 27+, iOS 27+ (the floors declared by Swift-JSON 1.9) and Linux. Linux is required for Vapor deployment.
 - CI runs `swift build` and `swift test` on macOS and Linux.
+- Swift-GFM has no release tag yet and is pinned to a `main` revision. It needs a tagged release before Content 1.0.
 
 ---
 
