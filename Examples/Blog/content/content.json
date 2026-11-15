@@ -3,7 +3,8 @@
   "collections": {
     "posts": {
       "mode": "records",
-      "sources": [{ "directory": "posts", "matching": "*.json" }],
+      "sources": [{ "directory": "posts", "matching": "*.md" }],
+      "format": { "markdown": { "frontmatter": "yaml" } },
       "schema": "schemas/post.schema.json",
       "id": "fileStem",
       "defaults": { "draft": false, "tags": [] },
@@ -11,7 +12,8 @@
     },
     "authors": {
       "mode": "records",
-      "sources": [{ "directory": "authors", "matching": "*.json" }],
+      "sources": [{ "directory": "authors", "matching": "*.yaml" }],
+      "format": "yaml",
       "schema": "schemas/author.schema.json",
       "id": { "field": "/slug" }
     },

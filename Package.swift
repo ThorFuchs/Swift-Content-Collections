@@ -8,12 +8,14 @@ let package = Package(
     products: [
         .library(name: "ContentCollections", targets: ["ContentCollections"]),
         .library(name: "ContentCollectionsMarkdown", targets: ["ContentCollectionsMarkdown"]),
+        .library(name: "ContentCollectionsYAML", targets: ["ContentCollectionsYAML"]),
     ],
     dependencies: [
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.9.0"),
         .package(url: "https://github.com/apple/swift-crypto.git", "4.0.0"..<"6.0.0"),
         // Swift-GFM has no release tag yet; pinned to main. Needs a tagged release before Content 1.0.
         .package(url: "https://github.com/ThorFuchs/Swift-GFM.git", revision: "1b60885c06be4fcfea5a447aff23eab40001448a"),
+        .package(url: "https://github.com/ThorFuchs/Swift-YAML.git", .upToNextMinor(from: "0.1.0")),
     ],
     targets: [
         .target(
@@ -30,6 +32,23 @@ let package = Package(
                 "ContentCollections",
                 .product(name: "JSON", package: "Swift-JSON"),
                 .product(name: "SwiftGFM", package: "Swift-GFM"),
+            ]
+        ),
+        .target(
+            name: "ContentCollectionsYAML",
+            dependencies: [
+                "ContentCollections",
+                .product(name: "JSON", package: "Swift-JSON"),
+                .product(name: "YAML", package: "Swift-YAML"),
+            ]
+        ),
+        .testTarget(
+            name: "ContentCollectionsYAMLTests",
+            dependencies: [
+                "ContentCollectionsYAML",
+                "ContentCollectionsMarkdown",
+                "ContentCollections",
+                .product(name: "JSON", package: "Swift-JSON"),
             ]
         ),
         .testTarget(

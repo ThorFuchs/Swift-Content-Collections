@@ -150,6 +150,12 @@ struct ErrorTests {
             .document("doc", sources: [.file("none.json", optional: true)], schema: "schema.json"),
         ])))
         #expect(zero.codes == [.documentCardinality])
+
+        // A document whose only file is broken reports the decode error, not an extra cardinality error.
+        let broken = try #require(await content.failure(ContentConfiguration(collections: [
+            .document("doc", sources: [.inline(name: "doc.json", bytes: Array("{".utf8))], schema: "schema.json"),
+        ])))
+        #expect(broken.codes == [.decode])
     }
 
     @Test("missingID, invalidID and duplicateID")

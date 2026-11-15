@@ -6,5 +6,6 @@
 {% assign tags = post.tags | content_refs: "tags" %}
 {% for tag in tags %}<a href="/tags/{{ tag.slug | url_encode }}">{{ tag.label | escape }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
 </p>
+<article>{{ post.content }}</article>
 <p class="meta">Source: {{ post.source }}</p>
 {% render "footer" %}

@@ -236,7 +236,7 @@ A parser package is wrapped by a thin adapter in its own target. The core target
 |---|---|---|
 | JSON | Swift-JSON | **Records:** one object per file, or the elements of a top-level array of objects (`layout: .array`). **Document:** the root value. |
 | Markdown with frontmatter | Swift-GFM; Swift-YAML for frontmatter | One record. Frontmatter is the data and the rest is the body. A file without frontmatter has data `{}`. |
-| YAML | Swift-YAML (new portfolio package) | Same as JSON. Multi-document streams (`---`) yield one record per document, in records mode only. |
+| YAML | Swift-YAML 0.1 | **Records:** every document of a `---` stream is one record (`layout: perFile`), or the elements of a top-level sequence (`layout: array`). **Document:** exactly one YAML document. |
 | TOML | Swift-TOML (new portfolio package) | Records: one table per file, or an array of tables named by `arrayKey`. Document: the root table. |
 | CSV | Swift-CSV (new portfolio package) | One record per row. Records mode only. |
 
@@ -249,7 +249,9 @@ The new parser packages must satisfy these rules.
 - Non-finite numbers are an error.
 - Key order is source order.
 
-**YAML**
+**YAML** (implemented by Swift-YAML 0.1, which passes the YAML Test Suite for everything JSON can represent)
+- `ContentLimits.maxFileBytes` and `maxDepth` map to Swift-YAML's input and depth limits; Swift-YAML's limit errors become `limitExceeded`, all other YAML errors `decode` with file and line.
+- Manifest: `"yaml"` or `{ "yaml": { "layout": "array" } }`, after `ContentFormatRegistry.registeringYAML()`. Frontmatter: `.markdown(frontmatter: .yaml)`, or `registeringMarkdown(frontmatter: ["yaml": .yaml])` for manifests.
 - Uses the YAML 1.2 core schema.
 - Mapping keys must be strings.
 - Anchors and aliases are expanded, subject to a limit on expansion size.
@@ -526,11 +528,11 @@ Every slice ends with:
 
 | Slice | Scope | Done when |
 |---|---|---|
-| **S1** | New package graph; configuration (Swift); JSON format; schema validation; identity; limits; error collection; snapshot and store | `Examples/Basics` loads a JSON records collection and a document collection, and a broken file produces a precise `ContentLoadFailure` |
-| **S2** | References, defaults, views; `content.json` manifest | The atlas-style blog/authors/tags fixture loads; dangling references and bad sorts fail |
-| **S3** | Liquid adapter package; Vapor example with development reload | A Vapor page renders posts and authors; a broken edit keeps the old snapshot and shows the error |
-| **S4** | Markdown + YAML frontmatter (needs Swift-YAML) | A blog fixture with Markdown posts renders bodies |
-| **S5** | YAML, TOML, CSV formats (need the parser packages) | Product-catalog (CSV) and site-config (TOML) fixtures load with exact values |
+| **S1** ✓ | New package graph; configuration (Swift); JSON format; schema validation; identity; limits; error collection; snapshot and store | `Examples/Basics` loads a JSON records collection and a document collection, and a broken file produces a precise `ContentLoadFailure` |
+| **S2** ✓ | References, defaults, views; `content.json` manifest | The atlas-style blog/authors/tags fixture loads; dangling references and bad sorts fail |
+| **S3** ✓ | Liquid adapter package; Vapor example with development reload | A Vapor page renders posts and authors; a broken edit keeps the old snapshot and shows the error |
+| **S4** ✓ | Markdown + YAML frontmatter, YAML data files | `Examples/Blog` and `Examples/Website` use Markdown posts with YAML frontmatter and YAML authors |
+| **S5** | TOML and CSV formats (need Swift-TOML and Swift-CSV) | Product-catalog (CSV) and site-config (TOML) fixtures load with exact values |
 | **S6** | CLI `check` / `export` | CLI tests for exit codes, stdout/stderr separation and atomic output |
 | **v1.0** | API review, DocC, README, tag | The public API is frozen for 1.x |
 

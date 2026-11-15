@@ -1,4 +1,6 @@
 import ContentCollections
+import ContentCollectionsMarkdown
+import ContentCollectionsYAML
 import Foundation
 
 // Usage: swift run Blog [content-root]   (the root must contain content.json)
@@ -11,7 +13,9 @@ func text(_ entry: ContentEntry, _ pointer: String) throws -> String {
     return "?"
 }
 
-let store = ContentStore(root: root)   // configuration comes from content.json, re-read on every reload
+// content.json may use the json, yaml and markdown (with yaml frontmatter) formats.
+let formats = ContentFormatRegistry.standard.registeringYAML().registeringMarkdown(frontmatter: ["yaml": .yaml])
+let store = ContentStore(root: root, formats: formats)   // configuration from content.json, re-read on every reload
 do {
     let snapshot = try await store.reload()
     print("Recent posts:")
@@ -19,6 +23,7 @@ do {
         let author = try snapshot.resolve(post, at: "/author").map { try text($0, "/name") } ?? "?"
         let tags = try snapshot.resolveAll(post, at: "/tags/*").map { try text($0, "/label") }
         print("  \(try text(post, "/date"))  \(try text(post, "/title")) — \(author) [\(tags.joined(separator: ", "))]")
+        print("    \(post.body?.html.split(separator: "\n").first ?? "")")
     }
     print("By tag:")
     for group in try snapshot.view("postsByTag").groups ?? [] {

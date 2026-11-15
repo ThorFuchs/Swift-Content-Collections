@@ -8,6 +8,8 @@ let package = Package(
     targets: [
         .executableTarget(name: "Blog", dependencies: [
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+            .product(name: "ContentCollectionsMarkdown", package: "Swift-Content-Collections"),
+            .product(name: "ContentCollectionsYAML", package: "Swift-Content-Collections"),
         ]),
     ]
 )

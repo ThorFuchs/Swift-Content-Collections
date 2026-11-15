@@ -116,6 +116,7 @@ private struct LoadRun {
 
     mutating func load(_ definition: ContentCollectionDefinition) throws -> ContentSnapshot.Stored? {
         let name = definition.name
+        let errorsBefore = collector.errors.count
         let schema = try loadSchema(definition.schema, collection: name)
         var entries: [ContentEntry] = []
         var firstLocationByID: [String: ContentLocation] = [:]
@@ -159,10 +160,12 @@ private struct LoadRun {
             }
         }
 
-        if definition.mode == .document && itemCount != 1 {
+        // Only report cardinality when nothing else failed: a file that cannot be read or decoded already explains it.
+        if definition.mode == .document && itemCount != 1 && collector.errors.count == errorsBefore && !collector.truncated {
             collector.add(ContentError(.documentCardinality, "a document collection needs exactly one item, found \(itemCount)", collection: name))
             return nil
         }
+        if definition.mode == .document && itemCount != 1 { return nil }
         guard !failed else { return nil }
         switch definition.mode {
         case .document: return .document(entries[0])

@@ -1,4 +1,6 @@
 import ContentCollections
+import ContentCollectionsMarkdown
+import ContentCollectionsYAML
 import ContentCollectionsLiquid
 import Foundation
 import Liquid
@@ -22,7 +24,11 @@ actor Site {
     private(set) var liquid: ContentLiquid?
     private(set) var failure: String?
 
-    init(root: URL) { store = ContentStore(root: root) }   // configuration from content.json, re-read on reload
+    init(root: URL) {
+        // content.json, re-read on reload, may use json, yaml and markdown (with yaml frontmatter).
+        let formats = ContentFormatRegistry.standard.registeringYAML().registeringMarkdown(frontmatter: ["yaml": .yaml])
+        store = ContentStore(root: root, formats: formats)
+    }
 
     func reload() async {
         do {

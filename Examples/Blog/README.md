@@ -1,6 +1,6 @@
 # Blog example
 
-A `content.json` manifest declares three collections (posts, authors, tags), references from posts to authors and tags, collection defaults (`draft: false`, `tags: []`) and two views (recent published posts, posts grouped by tag).
+A `content.json` manifest declares three collections (Markdown posts with YAML frontmatter, YAML authors, JSON tags), references from posts to authors and tags, collection defaults (`draft: false`, `tags: []`) and two views (recent published posts, posts grouped by tag).
 
 ```bash
 swift run Blog
