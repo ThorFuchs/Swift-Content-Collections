@@ -170,7 +170,8 @@ let configuration = ContentConfiguration(
 ### Error handling
 
 - Phases 3–8 **collect** errors instead of stopping at the first one, up to `limits.maxErrors` (default 100).
-- If any error was collected, loading throws a single `ContentLoadFailure` containing all of them in deterministic order: by collection, then file, then position.
+- If any error was collected, loading throws a single `ContentLoadFailure` containing all of them in deterministic order: configuration errors first, then by collection (configuration order), file (UTF-8 path order), line and item index.
+- References of entries that passed their own checks are verified even when other entries of the same collection failed, as long as the target collection loaded completely. One run therefore shows reference problems next to schema or decode problems.
 - **No partial snapshot is ever returned.**
 - Cancellation is checked between files and every 1,024 entries. A cancelled load throws `CancellationError` and returns nothing. It is never reported as a content error.
 
@@ -490,18 +491,20 @@ Projection happens once per snapshot. Rendering does no I/O and never touches an
 
 ## 14. CLI
 
-The executable is `swift-content`. It uses a `content.json` manifest.
+The executable is `swift-content` (target `ContentCLI` holds the logic; ADR 0006 adds swift-argument-parser). It reads a `content.json` manifest and knows every format: `json`, `yaml`, `toml`, `csv` and `markdown` with `yaml` frontmatter.
 
 | Command | Behavior |
 |---|---|
-| `swift-content check [--root DIR] [--config FILE]` | Loads and validates everything. Prints a summary or all errors. |
-| `swift-content export [--root DIR] [--config FILE] [--collection NAME] [--view NAME] [--output FILE]` | Writes deterministic JSON: data, ID and body HTML per entry. |
+| `swift-content check [--root DIR] [--config FILE] [--format text\|json]` | Loads and validates everything and reports every problem. |
+| `swift-content export [--root DIR] [--config FILE] [--collection NAME \| --view NAME] [-o FILE] [--pretty]` | Writes deterministic JSON of the whole snapshot, one collection or one view. |
 
-- Exit codes: `0` success, `1` content errors, `2` usage or configuration errors.
-- stdout carries only the result. Diagnostics go to stderr.
-- `--output` writes to a temporary file in the same directory and renames it atomically.
-
----
+- **Exit codes:** `0` success, `1` content errors (or an output file that cannot be written), `2` usage, manifest or configuration errors (including a missing root, an unknown collection or view for export), `130` interrupted.
+- **Streams:** stdout carries only the result. `check --format text` prints a summary on success; errors go to stderr as `path:line: error: message [code; collection …; at /pointer; schema …]` lines, which editors and Xcode turn into links, followed by a `✗ N errors in M files` summary. Paths are shown as `--root` + the root-relative path. `check --format json` writes one report object to stdout in both cases (`{"valid": true, "generation", "collections", "views"}` or `{"valid": false, "errors": […], "truncated"}`).
+- **Colors** only on a terminal and only when `NO_COLOR` is unset and `TERM` is not `dumb`.
+- **Export shape:** `{"generation", "collections": {name: [entry…] or entry}, "views": {name: [entry…] or [{"key", "entries"}]}}`; each entry is `{"id", "source", "data", "html"}` with `id` and `html` only when present. Numbers keep their exact spelling, keys their source order. Strings are escaped by Swift-JSON's writer (control characters as `\u00XX`).
+- **`--output`** writes a temporary sibling file and renames it over the target, so readers never see a partial file. On any content error nothing is written and an earlier export stays in place.
+- **Ctrl-C** cancels the load cooperatively and exits `130`; a second Ctrl-C terminates immediately.
+- `--help`, `help <command>` and `--version` print to stdout and exit `0`.
 
 ## 15. Package layout
 
@@ -512,7 +515,7 @@ The executable is `swift-content`. It uses a `content.json` manifest.
 | `ContentCollectionsYAML` | ContentCollections, Swift-YAML | YAML format and the `.yaml` frontmatter decoder |
 | `ContentCollectionsTOML` | ContentCollections, Swift-TOML | TOML format |
 | `ContentCollectionsCSV` | ContentCollections, Swift-CSV (`CSV` product only) | CSV format with empty-cell policy and schema-directed typing |
-| `swift-content` (executable) | all of the above | CLI |
+| `swift-content` (executable) | `ContentCLI` (all format targets, swift-argument-parser) | CLI |
 | *Separate package* `Swift-Content-Collections-Liquid` | ContentCollections, Swift-Liquid | Liquid adapter |
 
 ### Platforms and tooling
@@ -538,7 +541,7 @@ Every slice ends with:
 | **S3** ✓ | Liquid adapter package; Vapor example with development reload | A Vapor page renders posts and authors; a broken edit keeps the old snapshot and shows the error |
 | **S4** ✓ | Markdown + YAML frontmatter, YAML data files | `Examples/Blog` and `Examples/Website` use Markdown posts with YAML frontmatter and YAML authors |
 | **S5** ✓ | TOML and CSV formats on Swift-TOML 0.1 and Swift-CSV 0.1 | Product-catalog (CSV) and site-config (TOML) fixtures load with exact values |
-| **S6** | CLI `check` / `export` | CLI tests for exit codes, stdout/stderr separation and atomic output |
+| **S6** ✓ | CLI `check` / `export` | CLI tests for exit codes, stdout/stderr separation and atomic output |
 | **v1.0** | API review, DocC, README, tag | The public API is frozen for 1.x |
 
 Swift-YAML, Swift-TOML and Swift-CSV are developed as separate portfolio packages, in parallel with S1–S3. The mapping rules in §6 are their acceptance criteria.

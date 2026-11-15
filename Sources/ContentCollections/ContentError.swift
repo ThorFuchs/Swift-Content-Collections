@@ -127,3 +127,24 @@ struct ErrorCollector {
 
     func failure() -> ContentLoadFailure { ContentLoadFailure(errors: errors, truncated: truncated) }
 }
+
+extension ContentLoadFailure {
+    /// Errors in reading order: configuration errors first, then by collection (configuration order),
+    /// file (UTF-8 path order), line and item index. The sort is stable, so ties keep the order they were found in.
+    func sorted(collectionOrder: [String]) -> ContentLoadFailure {
+        let rank = Dictionary(uniqueKeysWithValues: collectionOrder.enumerated().map { ($1, $0) })
+        func key(_ error: ContentError) -> (Int, [UInt8], Int, Int) {
+            (error.collection.flatMap { rank[$0] } ?? -1, Array((error.location?.file ?? "").utf8),
+             error.location?.line ?? 0, error.location?.index ?? -1)
+        }
+        let ordered = errors.enumerated().sorted { a, b in
+            let x = key(a.element), y = key(b.element)
+            if x.0 != y.0 { return x.0 < y.0 }
+            if x.1 != y.1 { return x.1.lexicographicallyPrecedes(y.1) }
+            if x.2 != y.2 { return x.2 < y.2 }
+            if x.3 != y.3 { return x.3 < y.3 }
+            return a.offset < b.offset
+        }.map(\.element)
+        return ContentLoadFailure(errors: ordered, truncated: truncated)
+    }
+}

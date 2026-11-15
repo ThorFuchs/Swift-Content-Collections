@@ -11,6 +11,7 @@ let package = Package(
         .library(name: "ContentCollectionsYAML", targets: ["ContentCollectionsYAML"]),
         .library(name: "ContentCollectionsTOML", targets: ["ContentCollectionsTOML"]),
         .library(name: "ContentCollectionsCSV", targets: ["ContentCollectionsCSV"]),
+        .executable(name: "swift-content", targets: ["swift-content"]),
     ],
     dependencies: [
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.9.0"),
@@ -20,6 +21,7 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-YAML.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-TOML.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-CSV.git", .upToNextMinor(from: "0.1.0")),
+        .package(url: "https://github.com/apple/swift-argument-parser.git", "1.6.0"..<"2.0.0"),
     ],
     targets: [
         .target(
@@ -61,6 +63,21 @@ let package = Package(
                 .product(name: "JSON", package: "Swift-JSON"),
                 .product(name: "CSV", package: "Swift-CSV"),
             ]
+        ),
+        // The CLI logic lives in a library target so tests can run commands in-process.
+        .target(
+            name: "ContentCLI",
+            dependencies: [
+                "ContentCollections", "ContentCollectionsMarkdown", "ContentCollectionsYAML",
+                "ContentCollectionsTOML", "ContentCollectionsCSV",
+                .product(name: "JSON", package: "Swift-JSON"),
+                .product(name: "ArgumentParser", package: "swift-argument-parser"),
+            ]
+        ),
+        .executableTarget(name: "swift-content", dependencies: ["ContentCLI"]),
+        .testTarget(
+            name: "ContentCLITests",
+            dependencies: ["ContentCLI", .product(name: "JSON", package: "Swift-JSON")]
         ),
         .testTarget(
             name: "ContentCollectionsTOMLCSVTests",

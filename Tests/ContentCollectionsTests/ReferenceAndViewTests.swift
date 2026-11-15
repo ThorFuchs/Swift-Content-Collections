@@ -109,6 +109,19 @@ struct ReferenceTests {
         #expect(failure.errors[1].pointer == "/tags/1")
     }
 
+    @Test("references of valid entries are checked even when another entry of the collection failed; errors sort by file")
+    func referencesNextToOtherErrors() async throws {
+        let content = try blogContent(extraPosts: [
+            "posts/0-broken.json": #"{"title":"No author"}"#,                         // schema violation
+            "posts/z.json": #"{"title":"Z","author":"linus","date":"2026-01-01"}"#,   // dangling reference
+        ])
+        let failure = try #require(await content.failure(blogConfiguration()))
+        #expect(failure.errors.map { "\($0.code.rawValue) \($0.location?.file ?? "")" } == [
+            "schemaViolation posts/0-broken.json",
+            "danglingReference posts/z.json",
+        ])
+    }
+
     @Test("invalidReference: null where not nullable, wrong value kind, wrong container kind")
     func invalid() async throws {
         let content = try TempContent([

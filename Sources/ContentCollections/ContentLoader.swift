@@ -34,22 +34,27 @@ public struct ContentLoader: Sendable {
         var run = LoadRun(root: contentRoot, limits: limits, collector: collector)
         run.hash("configuration", configuration.identityDescription.utf8)
         var stored: [String: ContentSnapshot.Stored] = [:]
+        // Entries that passed their own checks, also for collections that failed elsewhere,
+        // so their references are still reported in the same run.
+        var validEntries: [String: [ContentEntry]] = [:]
         do {
             for definition in configuration.collections {
-                if let collection = try run.load(definition) { stored[definition.name] = collection }
+                let result = try run.load(definition)
+                validEntries[definition.name] = result.validEntries
+                if let collection = result.stored { stored[definition.name] = collection }
             }
         } catch is LoadRun.Abort {
             try Task.checkCancellation()
-            throw run.collector.failure()
+            throw run.collector.failure().sorted(collectionOrder: configuration.collections.map(\.name))
         }
         try Task.checkCancellation()
 
-        // References: checked for every collection whose own data and target loaded.
+        // References: checked for every valid entry whose target collection loaded completely
+        // (a partly failed target could make a correct reference look dangling).
         var targets: [String: ContentRecords] = [:]
         for (name, value) in stored { if case .records(let records) = value { targets[name] = records } }
         for definition in configuration.collections {
-            guard let collection = stored[definition.name] else { continue }
-            let entries: [ContentEntry] = switch collection { case .records(let r): Array(r); case .document(let d): [d] }
+            let entries = validEntries[definition.name] ?? []
             let checks = definition.references.compactMap { reference -> (ContentReference, ReferencePattern, ContentRecords)? in
                 guard let target = targets[reference.collection], let pattern = ReferencePattern(reference.pattern) else { return nil }
                 return (reference, pattern, target)
@@ -70,7 +75,7 @@ public struct ContentLoader: Sendable {
             do { views[view.name] = try ViewEvaluator.evaluate(view, records: records) } catch { run.collector.add(error) }
         }
 
-        guard run.collector.isEmpty else { throw run.collector.failure() }
+        guard run.collector.isEmpty else { throw run.collector.failure().sorted(collectionOrder: configuration.collections.map(\.name)) }
         var referenceMap: [String: [ContentReference]] = [:]
         for definition in configuration.collections { referenceMap[definition.name] = definition.references.references }
         return ContentSnapshot(generation: run.generation(), loadedAt: Date(),
@@ -114,7 +119,8 @@ private struct LoadRun {
 
     // MARK: Collections
 
-    mutating func load(_ definition: ContentCollectionDefinition) throws -> ContentSnapshot.Stored? {
+    /// Loads one collection. `stored` is nil when anything failed; `validEntries` holds every entry that passed.
+    mutating func load(_ definition: ContentCollectionDefinition) throws -> (stored: ContentSnapshot.Stored?, validEntries: [ContentEntry]) {
         let name = definition.name
         let errorsBefore = collector.errors.count
         let schema = try loadSchema(definition.schema, collection: name)
@@ -163,15 +169,15 @@ private struct LoadRun {
         // Only report cardinality when nothing else failed: a file that cannot be read or decoded already explains it.
         if definition.mode == .document && itemCount != 1 && collector.errors.count == errorsBefore && !collector.truncated {
             collector.add(ContentError(.documentCardinality, "a document collection needs exactly one item, found \(itemCount)", collection: name))
-            return nil
+            return (nil, entries)
         }
-        if definition.mode == .document && itemCount != 1 { return nil }
-        guard !failed else { return nil }
+        if definition.mode == .document && itemCount != 1 { return (nil, entries) }
+        guard !failed else { return (nil, entries) }
         switch definition.mode {
-        case .document: return .document(entries[0])
+        case .document: return (.document(entries[0]), entries)
         case .records:
             let index = Dictionary(uniqueKeysWithValues: entries.enumerated().compactMap { offset, entry in entry.id.map { ($0, offset) } })
-            return .records(ContentRecords(collection: name, entries: entries, idIndex: index))
+            return (.records(ContentRecords(collection: name, entries: entries, idIndex: index)), entries)
         }
     }
 

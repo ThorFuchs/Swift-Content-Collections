@@ -27,6 +27,15 @@ for author in try snapshot.records("authors") {
 }
 ```
 
+## Command line
+
+```bash
+swift run swift-content check --root Examples/Blog/content
+swift run swift-content export --root Examples/Blog/content --view recentPosts --pretty
+```
+
+`check` reports every problem as `file:line: error: …` and exits 1; `export` writes deterministic JSON (to stdout or atomically to `--output`). See `swift run swift-content --help`.
+
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
