@@ -1,5 +1,6 @@
 import ContentCollections
 import ContentCollectionsMarkdown
+import ContentCollectionsTOML
 import ContentCollectionsYAML
 import Foundation
 
@@ -13,11 +14,13 @@ func text(_ entry: ContentEntry, _ pointer: String) throws -> String {
     return "?"
 }
 
-// content.json may use the json, yaml and markdown (with yaml frontmatter) formats.
-let formats = ContentFormatRegistry.standard.registeringYAML().registeringMarkdown(frontmatter: ["yaml": .yaml])
+// content.json may use the json, yaml, toml and markdown (with yaml frontmatter) formats.
+let formats = ContentFormatRegistry.standard.registeringYAML().registeringTOML()
+    .registeringMarkdown(frontmatter: ["yaml": .yaml])
 let store = ContentStore(root: root, formats: formats)   // configuration from content.json, re-read on every reload
 do {
     let snapshot = try await store.reload()
+    print("# \(try text(try snapshot.document("site"), "/title"))")
     print("Recent posts:")
     for post in try snapshot.view("recentPosts").entries {
         let author = try snapshot.resolve(post, at: "/author").map { try text($0, "/name") } ?? "?"

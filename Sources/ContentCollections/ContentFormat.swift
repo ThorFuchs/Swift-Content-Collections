@@ -18,6 +18,9 @@ public struct ContentFormatContext: Sendable {
     /// File path relative to the content root (or the inline source name).
     public let file: String
     public let limits: ContentLimits
+    /// The collection's authored JSON Schema document, for formats whose decoding is schema-directed
+    /// (e.g. CSV cell typing). Nil when the schema failed to load.
+    public let schema: JSON?
 }
 
 /// One decoded item, before schema validation and identification.

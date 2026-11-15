@@ -10,6 +10,7 @@ let package = Package(
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
             .product(name: "ContentCollectionsMarkdown", package: "Swift-Content-Collections"),
             .product(name: "ContentCollectionsYAML", package: "Swift-Content-Collections"),
+            .product(name: "ContentCollectionsTOML", package: "Swift-Content-Collections"),
         ]),
     ]
 )

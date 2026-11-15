@@ -237,8 +237,8 @@ A parser package is wrapped by a thin adapter in its own target. The core target
 | JSON | Swift-JSON | **Records:** one object per file, or the elements of a top-level array of objects (`layout: .array`). **Document:** the root value. |
 | Markdown with frontmatter | Swift-GFM; Swift-YAML for frontmatter | One record. Frontmatter is the data and the rest is the body. A file without frontmatter has data `{}`. |
 | YAML | Swift-YAML 0.1 | **Records:** every document of a `---` stream is one record (`layout: perFile`), or the elements of a top-level sequence (`layout: array`). **Document:** exactly one YAML document. |
-| TOML | Swift-TOML (new portfolio package) | Records: one table per file, or an array of tables named by `arrayKey`. Document: the root table. |
-| CSV | Swift-CSV (new portfolio package) | One record per row. Records mode only. |
+| TOML | Swift-TOML 0.1 | Records: one table per file, or an array of tables named by `arrayKey`. Document: the root table. |
+| CSV | Swift-CSV 0.1 | One record per row. Records mode only (a document collection is a `configuration` error). |
 
 ### Mapping rules into exact JSON
 
@@ -259,12 +259,17 @@ The new parser packages must satisfy these rules.
 - Timestamps, and anything else that is not a core-schema scalar, stay **strings** with their exact source text.
 - Numbers keep their exact decimal text.
 
-**TOML (1.0)**
+**TOML (1.0)** (Swift-TOML 0.1, which passes all 679 TOML 1.0 cases of toml-test)
+- Manifest: `"toml"` or `{ "toml": { "arrayKey": "products" } }`, after `ContentFormatRegistry.registeringTOML()`.
 - Integers and floats are exact JSON numbers. `inf` and `nan` are an error.
 - Date-time values become strings with their exact source text.
 - Tables keep source order.
 
-**CSV (RFC 4180)**
+**CSV (RFC 4180)** (Swift-CSV 0.1)
+- The header row is required; duplicate or empty header names and rows with a different field count are `decode` errors.
+- `typing: .schema` reads `properties.<column>.type` at the root of the collection's schema (formats receive the authored schema document in `ContentFormatContext.schema`). `$ref` and nested schemas are not followed. A type list with one entry counts; with more entries the cell stays a string.
+- Conversion uses the strict JSON number grammar (no `+`, no separators). The first cell of a file that does not convert is a `decode` error naming the column; the rest of that file is not reported until it is fixed.
+- Manifest: `{ "csv": { "delimiter": "semicolon", "emptyCell": "null", "typing": "schema" } }` (delimiters `comma`, `semicolon`, `tab`, `pipe`), after `ContentFormatRegistry.registeringCSV()`.
 - Header row required by default. Cells are UTF-8 strings.
 - `emptyCell` decides what an empty cell becomes: `missing` (the default, which omits the key), `null` or `emptyString`.
 - `typing: .schema` converts a cell to an integer, number or boolean only when that property's schema has exactly one such `type`. A failed conversion is an error. It never falls back to keeping the string.
@@ -506,7 +511,7 @@ The executable is `swift-content`. It uses a `content.json` manifest.
 | `ContentCollectionsMarkdown` | ContentCollections, Swift-GFM | Markdown + frontmatter format; the frontmatter decoder is injected |
 | `ContentCollectionsYAML` | ContentCollections, Swift-YAML | YAML format and the `.yaml` frontmatter decoder |
 | `ContentCollectionsTOML` | ContentCollections, Swift-TOML | TOML format |
-| `ContentCollectionsCSV` | ContentCollections, Swift-CSV | CSV format |
+| `ContentCollectionsCSV` | ContentCollections, Swift-CSV (`CSV` product only) | CSV format with empty-cell policy and schema-directed typing |
 | `swift-content` (executable) | all of the above | CLI |
 | *Separate package* `Swift-Content-Collections-Liquid` | ContentCollections, Swift-Liquid | Liquid adapter |
 
@@ -532,7 +537,7 @@ Every slice ends with:
 | **S2** ✓ | References, defaults, views; `content.json` manifest | The atlas-style blog/authors/tags fixture loads; dangling references and bad sorts fail |
 | **S3** ✓ | Liquid adapter package; Vapor example with development reload | A Vapor page renders posts and authors; a broken edit keeps the old snapshot and shows the error |
 | **S4** ✓ | Markdown + YAML frontmatter, YAML data files | `Examples/Blog` and `Examples/Website` use Markdown posts with YAML frontmatter and YAML authors |
-| **S5** | TOML and CSV formats (need Swift-TOML and Swift-CSV) | Product-catalog (CSV) and site-config (TOML) fixtures load with exact values |
+| **S5** ✓ | TOML and CSV formats on Swift-TOML 0.1 and Swift-CSV 0.1 | Product-catalog (CSV) and site-config (TOML) fixtures load with exact values |
 | **S6** | CLI `check` / `export` | CLI tests for exit codes, stdout/stderr separation and atomic output |
 | **v1.0** | API review, DocC, README, tag | The public API is frozen for 1.x |
 

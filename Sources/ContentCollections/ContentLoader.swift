@@ -129,7 +129,7 @@ private struct LoadRun {
                 let items: [ContentDecodedItem]
                 do {
                     items = try definition.format.decode(input.bytes, context: ContentFormatContext(
-                        collection: name, mode: definition.mode, file: input.file, limits: limits))
+                        collection: name, mode: definition.mode, file: input.file, limits: limits, schema: schema?.compiled.document.raw))
                 } catch let error as ContentError {
                     collector.add(error.filling(collection: name, location: ContentLocation(file: input.file)))
                     failed = true; continue

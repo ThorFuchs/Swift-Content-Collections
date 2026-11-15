@@ -1,6 +1,12 @@
 {
   "version": 1,
   "collections": {
+    "site": {
+      "mode": "document",
+      "sources": [{ "file": "site.toml" }],
+      "format": "toml",
+      "schema": "schemas/site.schema.json"
+    },
     "posts": {
       "mode": "records",
       "sources": [{ "directory": "posts", "matching": "*.md" }],
