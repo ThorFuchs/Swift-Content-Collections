@@ -1,4 +1,9 @@
 import ContentCollections
+#if canImport(Glibc)
+import Glibc
+#elseif canImport(Darwin)
+import Darwin
+#endif
 import Foundation
 import JSON
 import Testing
@@ -72,14 +77,25 @@ struct ErrorTests {
         #expect(viaFile.codes == [.pathOutsideRoot])
     }
 
-    @Test("readFailed: unreadable file")
+    @Test("readFailed: an entry that exists but cannot be read (a Unix socket named like a file)")
     func readFailed() async throws {
-        let content = try TempContent(["schema.json": objectSchema, "items/a.json": "{}"])
-        let file = content.url.appendingPathComponent("items/a.json")
-        try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: file.path)
-        defer { try? FileManager.default.setAttributes([.posixPermissions: 0o644], ofItemAtPath: file.path) }
-        let failure = try #require(await content.failure(records()))
-        #expect(failure.codes == [.readFailed])
+        // A socket cannot be opened for reading, not even by root (CI containers run as root,
+        // where file permissions would not stop a read). The short /tmp path keeps the socket
+        // path under the platform's sockaddr_un limit.
+        let root = URL(fileURLWithPath: "/tmp/scc-\(UUID().uuidString.prefix(8))")
+        defer { try? FileManager.default.removeItem(at: root) }
+        try FileManager.default.createDirectory(at: root.appendingPathComponent("items"), withIntermediateDirectories: true)
+        try Data(objectSchema.utf8).write(to: root.appendingPathComponent("schema.json"))
+        let socketFD = try makeUnixSocket(at: root.appendingPathComponent("items/a.json").path)
+        defer { close(socketFD) }
+
+        do {
+            _ = try await ContentLoader(root: root, configuration: records()).load()
+            Issue.record("expected the load to fail")
+        } catch let failure as ContentLoadFailure {
+            #expect(failure.codes == [.readFailed])
+            #expect(failure.errors.first?.location?.file == "items/a.json")
+        }
     }
 
     @Test("decode: invalid JSON and duplicate keys report file and line")
@@ -235,4 +251,27 @@ struct ErrorTests {
         let wrongMode2 = try #require(throws: ContentError.self) { try snapshot.document("items") }
         #expect(wrongMode2.code == .unknownCollection)
     }
+}
+
+/// Binds a Unix domain socket at `path` and returns its descriptor.
+func makeUnixSocket(at path: String) throws -> Int32 {
+    #if canImport(Glibc)
+    let fd = socket(AF_UNIX, Int32(SOCK_STREAM.rawValue), 0)
+    #else
+    let fd = socket(AF_UNIX, SOCK_STREAM, 0)
+    #endif
+    guard fd >= 0 else { throw POSIXError(.EIO) }
+    var address = sockaddr_un()
+    address.sun_family = sa_family_t(AF_UNIX)
+    let bytes = Array(path.utf8)
+    guard bytes.count < MemoryLayout.size(ofValue: address.sun_path) else { close(fd); throw POSIXError(.ENAMETOOLONG) }
+    withUnsafeMutableBytes(of: &address.sun_path) { buffer in
+        buffer.copyBytes(from: bytes)
+        buffer[bytes.count] = 0
+    }
+    let result = withUnsafePointer(to: &address) {
+        $0.withMemoryRebound(to: sockaddr.self, capacity: 1) { bind(fd, $0, socklen_t(MemoryLayout<sockaddr_un>.size)) }
+    }
+    guard result == 0 else { close(fd); throw POSIXError(.EADDRINUSE) }
+    return fd
 }
