@@ -1,1 +1,0 @@
-T05/T06 must replace the guard with actual public memory-store/pinned-reader construction, complete record/document read and continuation/error/lease assertions. T20 adds private durable backend and activation/reopen evidence through public factories. Never import Compiler or package-only codecs to manufacture accepted handles.

@@ -1,0 +1,6 @@
+title = "Swift Content Collections Blog"
+language = "en"
+postsPerPage = 5
+
+[owner]
+name = "Example Owner"

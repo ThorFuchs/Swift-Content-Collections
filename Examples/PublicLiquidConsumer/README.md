@@ -1,1 +1,0 @@
-Separate public rich adapter consumer scaffold. T19 must use the actual public closed system/descriptor/representation/resource, numeric, placement, finite-limit and explicit-reference-time contract after upstream delivery. The initial candidate is genuinely missing that surface. This guard is not a skipped or passed test.

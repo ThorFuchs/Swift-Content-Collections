@@ -1,7 +1,0 @@
-{
-  "scope": "Public nonconstructible byte input/chunk carriers backed by private finite memory port; Mac arm64 debug",
-  "apiOwners": {"ContentByteInput": "ContentCollectionsAcquisition", "ContentByteChunk": "ContentCollectionsAcquisition"},
-  "api": ["ContentByteInput: Sendable AsyncSequence, one non-Sendable Iterator", "ContentByteChunk: sequence, count, callback-scoped withUnsafeBytes"],
-  "assertions": ["ACQ_INPUT_001", "ACQ_INPUT_002", "ACQ_INPUT_003", "ACQ_INPUT_004", "ACQ_INPUT_005", "ACQ_INPUT_006"],
-  "remaining": ["Public session and operation token, source authorizer, registry, grant and providers", "Actual JSONStreaming/decoder/extractor terminal completion and source envelope", "Compiler and schema semantic ownership and artifact closure", "Seal, accepted generation, reader and exposure", "S04 pin qualification/integration, rich host, native and release"]
-}

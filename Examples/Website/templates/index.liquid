@@ -1,0 +1,17 @@
+{% render "layout", page_title: "Recent posts", content_error: content_error, generation: generation %}
+<h1>Recent posts</h1>
+<ul>
+{% for post in views.recentPosts %}
+  {% assign author = post.author | content_ref: "authors" %}
+  <li><a href="/posts/{{ post.id | url_encode }}">{{ post.title | escape }}</a>
+      <span class="meta">{{ post.date }} · {{ author.name | escape }}</span></li>
+{% endfor %}
+</ul>
+<h2>Tags</h2>
+<ul>
+{% for group in views.postsByTag %}
+  {% assign tag = group.key | content_ref: "tags" %}
+  <li><a href="/tags/{{ group.key | url_encode }}">{{ tag.label | escape }}</a> ({{ group.entries | size }})</li>
+{% endfor %}
+</ul>
+{% render "footer" %}

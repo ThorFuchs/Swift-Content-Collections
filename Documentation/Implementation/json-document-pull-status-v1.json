@@ -1,6 +1,0 @@
-{
-  "scope": "Private strict JSON document pull via selected public JSONStreaming, Mac arm64 debug",
-  "assertions": ["JSON_DOC_001", "JSON_DOC_002", "JSON_DOC_003", "JSON_DOC_004", "JSON_DOC_005", "JSON_DOC_006", "JSON_DOC_007", "JSON_DOC_008", "JSON_DOC_009"],
-  "implemented": ["Actual single-document public JSONStreaming pull and strict trailing EOF", "Finite unreported native-call debit and retained output/copy ownership", "Exclusive iterator ownership, cancellation and late-abort suppression"],
-  "remaining": ["Public decoder, source-session operation token, provider finalization and source envelope", "Extractor, coverage, consistency and bounded cleanup", "Array/NDJSON and remaining format profiles", "Compiler/Schema semantic authority, typed artifacts, seal and pinned reader", "S04 selected-pin migration and full integration", "Rich host, native, platform and release qualification"]
-}

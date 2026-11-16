@@ -1,0 +1,563 @@
+# Swift Content Collections — Specification v1
+
+**Status:** Draft for owner review, 14 November 2026.
+
+This is the single, living specification for v1. It changes by pull request. It supersedes the S00–S15 packets under `Documentation/Specification/`. Those packets stay in the repository as background material only and are no longer binding. The reasons are in the [zero-based audit](Reviews/2026-11-14-ZERO-BASED-AUDIT.md).
+
+---
+
+## 1. Purpose
+
+Swift Content Collections loads structured content from files into **named collections**. It validates every entry against a **JSON Schema** and produces an **immutable, fully validated snapshot**. Websites, static-site builds and apps read content from that snapshot.
+
+Think "Astro content collections for Swift", built on the portfolio's exact JSON model.
+
+The first consumers are:
+
+1. A Vapor website rendering Liquid templates. The snapshot is reloaded atomically when content changes.
+2. A static-site build. A separate publisher package renders and writes files from a snapshot.
+
+### Principles
+
+- **P1 – Load before render.** Templates and request handlers never read files, parse content or resolve references. They receive a finished snapshot.
+- **P2 – All or nothing.** A snapshot exists only if every collection loaded and validated completely. A failed reload leaves the previous snapshot in place.
+- **P3 – Exact values.** Content is represented as Swift-JSON `JSON`:
+  - Numbers keep their exact decimal value.
+  - Object key order is preserved.
+  - Missing, `null` and a value of the wrong kind are always distinguishable. Nothing is silently defaulted or coerced, except where a rule in this spec says so explicitly.
+- **P4 – Every collection has an authored schema.** Validation errors name the file, the JSON Pointer and the reason.
+- **P5 – No invented data.** We never generate IDs, wrapper objects or fields that the author did not write. The only exception is the documented entry projection: `id`, `body` and source location.
+- **P6 – Deterministic.** The same configuration and the same input bytes produce the same snapshot, the same order and the same exports.
+- **P7 – Bounded.** Explicit limits on file size, total size, entry count and nesting depth. When a limit is exceeded, loading fails with a clear error instead of degrading.
+- **P8 – Reuse, don't reimplement.** JSON, JSON Schema, Markdown, YAML, TOML and CSV come from portfolio packages. This package owns only the content semantics.
+- **P9 – Optional consumers.** The core package has no dependency on Liquid, Vapor, NIO or any web framework.
+
+### Non-goals for v1
+
+- No site generator, router, template engine or HTTP server.
+- No CMS, database or persistent store. The snapshot lives in memory.
+- No network sources: HTTP and databases come later, if needed.
+- No schema inference or freezing. An authored schema is required.
+- No JSONTransform pipelines. Views are declared and evaluated in Swift (§9).
+- No image processing or media metadata.
+- No custom Liquid syntax. The adapter uses ordinary Liquid 2.0 values.
+
+---
+
+## 2. Concepts
+
+| Term | Meaning |
+|---|---|
+| **Collection** | A named set of entries. Each collection has one mode, one or more sources, one format and one schema. Names match `[a-z][a-z0-9_-]*`. |
+| **Mode** | Either `records` or `document`. |
+| **Records collection** | An ordered list of entries. Each entry's data must be a JSON **object**. |
+| **Document collection** | Exactly one entry whose data may be **any** JSON value: object, array or scalar. |
+| **Entry** | One validated item: its data, an optional ID, an optional Markdown body and the source location it came from. |
+| **Source** | Where the bytes come from: a file, a directory with a glob, or inline bytes supplied from Swift. |
+| **Format** | How bytes become JSON values. Formats are JSON, Markdown with frontmatter, YAML, TOML and CSV. |
+| **Reference** | A declared field whose value is the ID of an entry in another collection. References are checked at load time. |
+| **View** | A declared, named, ordered selection over one records collection: filter, sort, limit, group. Views are computed at load time. Names match `[A-Za-z][A-Za-z0-9_-]*`, so `recentPosts` works in Liquid. |
+| **Snapshot** | The immutable result of a successful load. It is `Sendable` and thread-safe. |
+| **Store** | An actor that holds the current snapshot and replaces it atomically on a successful reload. |
+
+---
+
+## 3. Configuration
+
+Configuration can be written in Swift or as a `content.json` manifest. Both have the same structure, and the manifest decodes into the Swift value.
+
+All paths are **relative to the content root**. A path must not escape the root: `..`, absolute paths and symlinks pointing outside the root are rejected.
+
+### 3.1 Swift
+
+```swift
+let configuration = ContentConfiguration(
+    collections: [
+        .records("posts",
+                 sources: [.directory("posts", matching: "**/*.md")],
+                 format: .markdown(frontmatter: .yaml),
+                 schema: "schemas/post.schema.json",
+                 id: .relativePathWithoutExtension,
+                 references: ["/author": "authors", "/tags/*": "tags"]),
+        .records("authors",
+                 sources: [.directory("authors", matching: "*.yaml")],
+                 format: .yaml,
+                 schema: "schemas/author.schema.json",
+                 id: .field("/slug")),
+        .records("products",
+                 sources: [.file("data/products.csv")],
+                 format: .csv(.init(header: .required, emptyCell: .missing, typing: .schema)),
+                 schema: "schemas/product.schema.json",
+                 id: .field("/sku")),
+        .document("site",
+                  sources: [.file("site.toml")],
+                  format: .toml,
+                  schema: "schemas/site.schema.json"),
+    ],
+    views: [
+        .init("recentPosts", from: "posts",
+              filter: .equals("/draft", false, ifMissing: .include),
+              sort: [.descending("/date")],
+              limit: 5),
+        .init("postsByTag", from: "posts", sort: [.descending("/date")], groupBy: "/tags/*"),
+    ],
+    limits: .default)
+```
+
+### 3.2 Manifest (`content.json`)
+
+```json
+{
+  "version": 1,
+  "collections": {
+    "posts": {
+      "mode": "records",
+      "sources": [{ "directory": "posts", "matching": "**/*.md" }],
+      "format": { "markdown": { "frontmatter": "yaml" } },
+      "schema": "schemas/post.schema.json",
+      "id": "relativePathWithoutExtension",
+      "references": { "/author": "authors", "/tags/*": "tags" }
+    }
+  },
+  "views": {
+    "recentPosts": {
+      "from": "posts",
+      "filter": { "equals": { "pointer": "/draft", "value": false, "ifMissing": "include" } },
+      "sort": [{ "pointer": "/date", "order": "descending" }],
+      "limit": 5
+    }
+  },
+  "limits": { "maxFileBytes": 8388608 }
+}
+```
+
+### 3.3 Manifest decoding rules
+
+- Unknown keys are an error. Duplicate keys are an error, which is checked by the Swift-JSON parser.
+- Every error carries the manifest file, the JSON Pointer of the offending key and its line. All errors are reported together.
+- `format` is a registered name (`"json"`) or an object with exactly one name and its options (`{ "json": { "layout": "array" } }`). Format targets register their names in a `ContentFormatRegistry`.
+- `id` is `"none"`, `"fileStem"`, `"relativePathWithoutExtension"` or `{ "field": "/pointer" }`.
+- A reference is a collection name, or `{ "collection": "authors", "nullable": true }`.
+- Sources are `{ "file": … }` or `{ "directory": …, "matching": … }`, each with optional `"optional": true`. Inline sources exist only in Swift.
+- `ContentStore(root:manifest:)` re-reads the manifest on every reload; a broken manifest fails the reload and keeps the previous snapshot.
+- `version` is required and must be `1`.
+- A mistyped option is always an error. It never falls back to a default.
+- Collection order in the manifest is preserved. It defines collection order in the snapshot and in exports.
+
+---
+
+## 4. Loading pipeline
+
+`ContentLoader.load(configuration:root:)` runs these phases.
+
+1. **Validate configuration.** Check names, paths, referenced collections, view sources and schema files.
+2. **Discover.** Expand directories and globs.
+   - Files are ordered by their relative path, compared as UTF-8 bytes.
+   - Hidden files and directories (names starting with `.`) are skipped unless the glob names them explicitly.
+   - Symlinked directories are not followed. A symlinked file is read only if its target is inside the root.
+   - A source that matches no files is an error unless it is declared `optional`.
+3. **Read.** Read each file within the limits (§11).
+4. **Decode.** The format turns bytes into one or more decoded items (§6). Each item carries its data, an optional body and a location.
+5. **Apply defaults.** Collection-level `defaults` (§8) are applied.
+6. **Validate.**
+   - Each entry's data is validated against the collection's compiled schema.
+   - The records/object rule is checked.
+7. **Identify.** IDs are extracted according to the ID strategy (§7). Duplicate IDs are an error.
+8. **Resolve references.** Every declared reference must point to an existing entry in the target collection.
+9. **Build views.** Declared views are evaluated (§9).
+10. **Seal.** The immutable `ContentSnapshot` is assembled with its generation ID (§10).
+
+### Error handling
+
+- Phases 3–8 **collect** errors instead of stopping at the first one, up to `limits.maxErrors` (default 100).
+- If any error was collected, loading throws a single `ContentLoadFailure` containing all of them in deterministic order: configuration errors first, then by collection (configuration order), file (UTF-8 path order), line and item index.
+- References of entries that passed their own checks are verified even when other entries of the same collection failed, as long as the target collection loaded completely. One run therefore shows reference problems next to schema or decode problems.
+- **No partial snapshot is ever returned.**
+- Cancellation is checked between files and every 1,024 entries. A cancelled load throws `CancellationError` and returns nothing. It is never reported as a content error.
+
+---
+
+## 5. Values and entries
+
+```swift
+public struct ContentEntry: Sendable {
+    public let collection: String
+    public let id: String?              // nil only when the collection declares no ID strategy
+    public let data: JSON               // exact, schema-validated
+    public let body: ContentBody?       // Markdown collections only
+    public let location: ContentLocation
+}
+
+public struct ContentBody: Sendable {
+    public let markdown: String         // exact source text after the frontmatter
+    public let html: String             // rendered by Swift-GFM with the configured options
+}
+
+public struct ContentLocation: Sendable, Hashable {
+    public let file: String             // relative to the content root
+    public let line: Int?               // 1-based, where the format can provide it
+    public let index: Int?              // item index inside a multi-record file (CSV row, JSON array element)
+}
+```
+
+### Rules
+
+- A records collection preserves order:
+  - Files in discovery order.
+  - Inside a file, the order of the items it contains.
+  - The order is never re-sorted implicitly. Use a view to sort.
+- Lookups distinguish three outcomes:
+  - `entry.value(at: "/subtitle")` returns Swift-JSON's `JSONPresence`: `.absent`, `.null` or `.value(JSON)`.
+  - A key or array index that does not exist is `.absent`.
+  - Traversing *through* a scalar or `null` throws `wrongKind`; it is never reported as missing.
+  - Array indices must be canonical decimal (`0`, `12`, not `01` or `-`), otherwise `invalidPointer`.
+- The `ContentEntry` projection is the only place where this package adds fields: `id`, `body` and `location`.
+  - The author's `data` is never modified.
+  - The one exception is collection defaults, which are explicit configuration.
+
+---
+
+## 6. Formats
+
+Each format implements one internal protocol:
+
+```swift
+public protocol ContentFormat: Sendable {
+    /// Stable identity included in the snapshot generation; change it when decoding behavior changes.
+    var identity: String { get }
+    /// Decodes one file into zero or more items. Must respect `context.limits` and report positions where possible.
+    /// Throws `ContentError` (`decode` or `limitExceeded`).
+    func decode(_ bytes: [UInt8], context: ContentFormatContext) throws -> [ContentDecodedItem]
+}
+```
+
+A parser package is wrapped by a thin adapter in its own target. The core target does not depend on YAML, TOML, CSV or Markdown.
+
+| Format | Parser package | One file yields |
+|---|---|---|
+| JSON | Swift-JSON | **Records:** one object per file, or the elements of a top-level array of objects (`layout: .array`). **Document:** the root value. |
+| Markdown with frontmatter | Swift-GFM; Swift-YAML for frontmatter | One record. Frontmatter is the data and the rest is the body. A file without frontmatter has data `{}`. |
+| YAML | Swift-YAML 0.1 | **Records:** every document of a `---` stream is one record (`layout: perFile`), or the elements of a top-level sequence (`layout: array`). **Document:** exactly one YAML document. |
+| TOML | Swift-TOML 0.1 | Records: one table per file, or an array of tables named by `arrayKey`. Document: the root table. |
+| CSV | Swift-CSV 0.1 | One record per row. Records mode only (a document collection is a `configuration` error). |
+
+### Mapping rules into exact JSON
+
+The new parser packages must satisfy these rules.
+
+**All formats**
+- Duplicate keys are an error.
+- Non-finite numbers are an error.
+- Key order is source order.
+
+**YAML** (implemented by Swift-YAML 0.1, which passes the YAML Test Suite for everything JSON can represent)
+- `ContentLimits.maxFileBytes` and `maxDepth` map to Swift-YAML's input and depth limits; Swift-YAML's limit errors become `limitExceeded`, all other YAML errors `decode` with file and line.
+- Manifest: `"yaml"` or `{ "yaml": { "layout": "array" } }`, after `ContentFormatRegistry.registeringYAML()`. Frontmatter: `.markdown(frontmatter: .yaml)`, or `registeringMarkdown(frontmatter: ["yaml": .yaml])` for manifests.
+- Uses the YAML 1.2 core schema.
+- Mapping keys must be strings.
+- Anchors and aliases are expanded, subject to a limit on expansion size.
+- Custom tags are an error.
+- Timestamps, and anything else that is not a core-schema scalar, stay **strings** with their exact source text.
+- Numbers keep their exact decimal text.
+
+**TOML (1.0)** (Swift-TOML 0.1, which passes all 679 TOML 1.0 cases of toml-test)
+- Manifest: `"toml"` or `{ "toml": { "arrayKey": "products" } }`, after `ContentFormatRegistry.registeringTOML()`.
+- Integers and floats are exact JSON numbers. `inf` and `nan` are an error.
+- Date-time values become strings with their exact source text.
+- Tables keep source order.
+
+**CSV (RFC 4180)** (Swift-CSV 0.1)
+- The header row is required; duplicate or empty header names and rows with a different field count are `decode` errors.
+- `typing: .schema` reads `properties.<column>.type` at the root of the collection's schema (formats receive the authored schema document in `ContentFormatContext.schema`). `$ref` and nested schemas are not followed. A type list with one entry counts; with more entries the cell stays a string.
+- Conversion uses the strict JSON number grammar (no `+`, no separators). The first cell of a file that does not convert is a `decode` error naming the column; the rest of that file is not reported until it is fixed.
+- Manifest: `{ "csv": { "delimiter": "semicolon", "emptyCell": "null", "typing": "schema" } }` (delimiters `comma`, `semicolon`, `tab`, `pipe`), after `ContentFormatRegistry.registeringCSV()`.
+- Header row required by default. Cells are UTF-8 strings.
+- `emptyCell` decides what an empty cell becomes: `missing` (the default, which omits the key), `null` or `emptyString`.
+- `typing: .schema` converts a cell to an integer, number or boolean only when that property's schema has exactly one such `type`. A failed conversion is an error. It never falls back to keeping the string.
+
+**Markdown**
+- Frontmatter starts with a `---` line at the very start of the file (after an optional UTF-8 BOM) and ends at the next `---` or `...` line. Trailing spaces and CRLF line endings are allowed on fence lines. An unclosed fence is a `decode` error.
+- The frontmatter text goes to a `ContentFrontmatterDecoder`. That protocol lives in the core, so the YAML target can provide `.yaml` without depending on Markdown. Empty frontmatter, or a file without frontmatter, has data `{}`; `requireFrontmatter` makes a missing block a `decode` error.
+- The body keeps its exact source text (`ContentBody.markdown`) and is rendered by Swift-GFM with GFM extensions (`ContentBody.html`).
+- Raw HTML in Markdown is **filtered by default**. `allowRawHTML` turns it on explicitly. Neither mode is a full HTML sanitizer.
+- Manifest: `{ "markdown": { "frontmatter": "yaml", "rawHTML": false, "requireFrontmatter": false } }`. The host registers frontmatter decoders by name with `ContentFormatRegistry.registeringMarkdown(frontmatter:)`.
+
+---` lines at the very start of the file.
+- The body is rendered by Swift-GFM. Rendering options belong to the collection configuration.
+- Raw HTML in Markdown is **disabled by default**. Turning it on is an explicit option.
+
+---
+
+## 7. Identity
+
+| Strategy | ID value |
+|---|---|
+| `.none` | No ID. References to this collection are not allowed. Entries are addressed by position only. |
+| `.fileStem` | File name without extension, for example `hello-world`. |
+| `.relativePathWithoutExtension` | Relative path inside the source directory without extension, for example `2026/hello-world`. |
+| `.field("/slug")` | The value at a JSON Pointer. It must be a string, or an integer, which is converted to its exact decimal text. |
+
+### Rules
+
+- IDs are exact strings, compared byte for byte. There is no case folding and no Unicode normalization.
+- A duplicate ID within a collection is an error that names both locations.
+- Document collections have no ID. They are addressed by collection name.
+
+---
+
+## 8. Schemas and defaults
+
+- Every collection names exactly one JSON Schema file using **Draft 2020-12**.
+  - Swift-JSON's `JSONSchemaCompiler` compiles it once per load.
+  - Swift-JSON's `JSONSchemaValidator` validates each entry.
+- `$ref` may point inside the same file. It may also point to another schema file listed under `schemas` in the configuration; those files are registered offline. Remote references are an error.
+- Validation errors are reported with the entry location, the instance JSON Pointer, the schema keyword location and a message. Annotations never change data.
+- **Defaults:** a records collection may declare `defaults`, a JSON object. Defaulted keys are appended after the author's keys, in the order of `defaults`.
+  - A default is applied **only where a key is missing**. A key that is present, including one set to `null`, is never overwritten.
+  - Merging is shallow. It is applied before validation.
+  - Schema `default` keywords are **not** applied automatically.
+
+---
+
+## 9. References and views
+
+### 9.1 References
+
+- `references` maps a JSON Pointer pattern to a target collection. The target must be a records collection with an ID strategy. A reference value is an ID in the same form as §7: a non-empty string or a 64-bit integer.
+  - A trailing `/*` means each element of an array.
+  - Patterns may use `*` only as a whole segment.
+- At load time:
+  - Every matched value must be a string or an integer and must identify an existing entry in the target collection.
+  - A missing field is allowed. Whether it is required is the schema's job.
+  - `null` is an error unless the pattern is declared `nullable`.
+- A dangling reference is a load error that names the source entry, the pointer and the missing ID.
+- The snapshot exposes `snapshot.resolve(entry, at: "/author") -> ContentEntry?` (nil when the field is missing or a nullable `null`) and `snapshot.resolveAll(entry, at: "/tags/*") -> [ContentEntry]`. Resolving a pointer that no declared reference covers throws `invalidPointer`.
+- Reference errors are reported in entry order (file, then position), then by declared reference.
+
+### 9.2 Views
+
+A view is declared over one records collection.
+
+| Operation | Behavior |
+|---|---|
+| `filter` | `equals(pointer, value)`, `notEquals`, `oneOf(pointer, values)`, `exists(pointer)`, `missing(pointer)`, combined with `all`/`any`/`not`. `ifMissing: .include/.exclude` must be stated for comparisons. Value comparison is exact JSON equality; `null` is a value. `exists` is true for `null`. |
+| `sort` | A list of `(pointer, ascending/descending)`. Numbers compare numerically and exactly. Strings compare by Unicode scalar values. Booleans sort `false` before `true`. If the kinds differ between entries, or a value is `null`, an array or an object, loading fails with `viewEvaluation`. Missing values sort last, unless `missing: .first` is set; placement does not depend on the order. Ties keep collection order, so the sort is stable. |
+| `limit` / `offset` | Applied after the sort. |
+| `groupBy` | A pointer to a scalar, or with `/*` to an array of scalars. Produces an ordered list of `(key, entries)`; an entry joins each group once. Entries without the value join no group; a `null` key fails. Groups are ordered by first appearance, or by key if `groupOrder: .key`. Grouping applies after `offset` and `limit`. |
+
+Views are evaluated at load time, so a broken view fails the load and never fails a render. A view holds references to entries; it does not copy them. Arbitrary queries remain available to Swift code through ordinary collection APIs on the snapshot.
+
+---
+
+## 10. Snapshot and store
+
+```swift
+public final class ContentSnapshot: Sendable {
+    public let generation: ContentGeneration          // SHA-256 over configuration + every input file's path and bytes
+    public let loadedAt: Date                         // informational only; not part of identity
+    public func records(_ collection: String) throws -> ContentRecords      // ordered, RandomAccessCollection
+    public func document(_ collection: String) throws -> ContentEntry
+    public func entry(_ collection: String, id: String) throws -> ContentEntry?
+    public func view(_ name: String) throws -> ContentView
+    public func resolve(_ entry: ContentEntry, at pointer: String) throws -> ContentEntry?
+    public func resolveAll(_ entry: ContentEntry, at pattern: String) throws -> [ContentEntry]
+}
+
+public actor ContentStore {
+    public init(root: URL, configuration: ContentConfiguration)
+    public init(root: URL, manifest: String = "content.json", formats: ContentFormatRegistry = .standard)
+    public var current: ContentSnapshot? { get }
+    /// Loads a new snapshot. On success it replaces `current` atomically and returns it.
+    /// On failure it throws and `current` stays unchanged.
+    public func reload() async throws -> ContentSnapshot
+}
+```
+
+- Readers hold a `ContentSnapshot` reference for as long as they need it. A render that started on generation A finishes on generation A.
+- Overlapping reloads are allowed. A reload that started earlier never replaces the result of one that started later.
+- Unknown collection or view names throw `ContentError.unknownCollection` or `.unknownView`.
+- The generation ID is stable across machines for identical inputs.
+- File watching is the host's job. The Vapor example shows a development-mode watcher that calls `reload()`.
+
+---
+
+## 11. Limits
+
+```swift
+public struct ContentLimits: Sendable {
+    public var maxFileBytes = 8 << 20          // 8 MiB per file
+    public var maxTotalBytes = 256 << 20       // 256 MiB per load
+    public var maxFiles = 50_000
+    public var maxEntries = 200_000
+    public var maxDepth = 128                  // JSON nesting depth, also enforced by the parsers
+    public var maxErrors = 100
+    public static let `default` = ContentLimits()
+}
+```
+
+Exceeding a limit is an error with the code `limitExceeded` that names the limit and the location. These are logical limits, not hard memory guarantees.
+
+---
+
+## 12. Errors
+
+```swift
+public struct ContentError: Error, Sendable, Hashable {
+    public let code: Code
+    public let collection: String?
+    public let location: ContentLocation?
+    public let pointer: String?        // instance JSON Pointer
+    public let schemaLocation: String? // schema keyword location, for schema violations
+    public let message: String         // human-readable, stable wording
+}
+public struct ContentLoadFailure: Error, Sendable { public let errors: [ContentError]; public let truncated: Bool }
+```
+
+| Code | Meaning |
+|---|---|
+| `configuration` | Invalid configuration: names, duplicates, strategies, empty sources, limits below 1 |
+| `fileNotFound` | Missing root, file or directory, or a required source matched no files |
+| `pathOutsideRoot` | Absolute path, `..`, or a symlink resolving outside the root |
+| `readFailed` | The file exists but cannot be read |
+| `decode` | The bytes are invalid for the format, including duplicate keys |
+| `invalidSchema` | The schema file is not JSON or not a valid Draft 2020-12 schema |
+| `schemaViolation` | An entry fails its schema; one error per failing leaf keyword |
+| `recordNotObject` | A records item is not an object |
+| `documentCardinality` | A document collection did not yield exactly one item |
+| `missingID` | The ID field is missing or `null` |
+| `invalidID` | The ID is an empty string, a non-integer, out of 64-bit range or the wrong kind |
+| `duplicateID` | The ID is already used; the message names the first location |
+| `limitExceeded` | A `ContentLimits` bound was exceeded |
+| `unknownCollection` | Snapshot lookup of a missing name or the wrong mode |
+| `invalidPointer` | A malformed JSON Pointer, or a non-canonical array index |
+| `wrongKind` | A lookup traversed through a scalar or `null` |
+
+| `danglingReference` | A reference names an ID that does not exist in the target collection |
+| `invalidReference` | A reference value is not an ID, is `null` where not nullable, or the pattern reaches the wrong container kind |
+| `viewEvaluation` | A view cannot be evaluated: unsortable or mixed-kind values, wrong kinds along its pointers |
+| `unknownView` | Snapshot lookup of a view that does not exist |
+
+- Messages never contain absolute paths or environment details. They may quote short value excerpts, up to 80 characters.
+- `ContentLoadFailure` has a readable multi-line `description`, suitable for a terminal or a development error page.
+
+---
+
+## 13. Liquid adapter
+
+The adapter is a separate package under `Integrations/Swift-Content-Collections-Liquid`. It depends on Swift-Liquid 2.x and this package.
+
+```swift
+let liquid = try ContentLiquid(snapshot: snapshot, options: .init(numbers: .lossless))
+let context = liquid.context            // LiquidObject: collections, views
+let filters = liquid.filters            // content_ref, content_refs
+let engine = try liquid.engine()        // a LiquidEngine with those filters (plus your own)
+liquid.entry("posts", id: "hello")      // a projected entry, for routes
+```
+
+### Context shape
+
+| Key | Contents |
+|---|---|
+| `collections.<name>` | An array of entries for records collections. The entry value for document collections. |
+| `views.<name>` | An array of entries, or for grouped views an array of `{ key, entries }`. |
+
+Each entry is projected to Liquid as:
+- `id`, if the collection has IDs;
+- `content`: the HTML body, if any;
+- `source`: the relative file path;
+- the entry's data fields, at the top level, in source order.
+
+A data field named `id`, `content` or `source` is a projection error. So is a document whose data is not an object. Either is resolved by choosing `.nested` projection in the adapter options, for all collections or per collection; the data then goes under `data`. This is an adapter option because the core knows nothing about Liquid.
+
+### Numbers
+
+Liquid uses `Int` and `Double`, so the adapter needs an explicit policy:
+- `.lossless` (the default): an integer that fits `Int` becomes an `Int`. A decimal becomes a `Double` if Swift's shortest text for that `Double` denotes the same decimal value (`0.1` does, `0.10000000000000000001` does not). Anything else is a `ContentLiquidError` that names the collection, file and pointer.
+- `.string`: numbers that are not losslessly representable are passed as their exact decimal text.
+
+`null` stays `null`; a missing field stays missing.
+
+### Filters
+
+- `{{ post.author | content_ref: "authors" }}` returns the referenced entry from the captured snapshot. `nil` input returns `nil`.
+- `{{ post.tags | content_refs: "tags" }}` maps an array of IDs to entries.
+- An unknown collection or ID is a `LiquidFilterFailure`; references were already checked at load time.
+
+Projection happens once per snapshot. Rendering does no I/O and never touches another generation. HTML bodies are trusted author content, already rendered. Templates still escape data fields as usual.
+
+### Vapor
+
+`Examples/Website` shows a Vapor 4 site: one `ContentStore`, a `ContentLiquid` per successful reload, a development watcher that polls the content tree and a banner with the collected errors while a broken edit keeps the previous snapshot online. It uses Vapor and Swift-Liquid directly; Swift-Liquid-Vapor can take over rendering once it is released.
+
+## 14. CLI
+
+The executable is `swift-content` (target `ContentCLI` holds the logic; ADR 0006 adds swift-argument-parser). It reads a `content.json` manifest and knows every format: `json`, `yaml`, `toml`, `csv` and `markdown` with `yaml` frontmatter.
+
+| Command | Behavior |
+|---|---|
+| `swift-content check [--root DIR] [--config FILE] [--format text\|json]` | Loads and validates everything and reports every problem. |
+| `swift-content export [--root DIR] [--config FILE] [--collection NAME \| --view NAME] [-o FILE] [--pretty]` | Writes deterministic JSON of the whole snapshot, one collection or one view. |
+
+- **Exit codes:** `0` success, `1` content errors (or an output file that cannot be written), `2` usage, manifest or configuration errors (including a missing root, an unknown collection or view for export), `130` interrupted.
+- **Streams:** stdout carries only the result. `check --format text` prints a summary on success; errors go to stderr as `path:line: error: message [code; collection …; at /pointer; schema …]` lines, which editors and Xcode turn into links, followed by a `✗ N errors in M files` summary. Paths are shown as `--root` + the root-relative path. `check --format json` writes one report object to stdout in both cases (`{"valid": true, "generation", "collections", "views"}` or `{"valid": false, "errors": […], "truncated"}`).
+- **Colors** only on a terminal and only when `NO_COLOR` is unset and `TERM` is not `dumb`.
+- **Export shape:** `{"generation", "collections": {name: [entry…] or entry}, "views": {name: [entry…] or [{"key", "entries"}]}}`; each entry is `{"id", "source", "data", "html"}` with `id` and `html` only when present. Numbers keep their exact spelling, keys their source order. Strings are escaped by Swift-JSON's writer (control characters as `\u00XX`).
+- **`--output`** writes a temporary sibling file and renames it over the target, so readers never see a partial file. On any content error nothing is written and an earlier export stays in place.
+- **Ctrl-C** cancels the load cooperatively and exits `130`; a second Ctrl-C terminates immediately.
+- `--help`, `help <command>` and `--version` print to stdout and exit `0`.
+
+## 15. Package layout
+
+| Product / target | Depends on | Contents |
+|---|---|---|
+| `ContentCollections` | Swift-JSON (`JSON`, `JSONSchema`), swift-crypto | Configuration, loader, JSON format, schemas, identity, references, views, snapshot, store, errors |
+| `ContentCollectionsMarkdown` | ContentCollections, Swift-GFM | Markdown + frontmatter format; the frontmatter decoder is injected |
+| `ContentCollectionsYAML` | ContentCollections, Swift-YAML | YAML format and the `.yaml` frontmatter decoder |
+| `ContentCollectionsTOML` | ContentCollections, Swift-TOML | TOML format |
+| `ContentCollectionsCSV` | ContentCollections, Swift-CSV (`CSV` product only) | CSV format with empty-cell policy and schema-directed typing |
+| `swift-content` (executable) | `ContentCLI` (all format targets, swift-argument-parser) | CLI |
+| *Separate package* `Swift-Content-Collections-Liquid` | ContentCollections, Swift-Liquid | Liquid adapter |
+
+### Platforms and tooling
+
+- Swift tools 6.4, Swift 6 language mode.
+- macOS 27+, iOS 27+ (the floors declared by Swift-JSON 1.9) and Linux. Linux is required for Vapor deployment.
+- CI runs `swift build` and `swift test` on macOS and Linux.
+- Swift-GFM has no release tag yet and is pinned to a `main` revision. It needs a tagged release before Content 1.0.
+
+---
+
+## 16. Milestones
+
+Every slice ends with:
+- green `swift test` on macOS and Linux;
+- a runnable example under `Examples/`;
+- a merged PR.
+
+| Slice | Scope | Done when |
+|---|---|---|
+| **S1** ✓ | New package graph; configuration (Swift); JSON format; schema validation; identity; limits; error collection; snapshot and store | `Examples/Basics` loads a JSON records collection and a document collection, and a broken file produces a precise `ContentLoadFailure` |
+| **S2** ✓ | References, defaults, views; `content.json` manifest | The atlas-style blog/authors/tags fixture loads; dangling references and bad sorts fail |
+| **S3** ✓ | Liquid adapter package; Vapor example with development reload | A Vapor page renders posts and authors; a broken edit keeps the old snapshot and shows the error |
+| **S4** ✓ | Markdown + YAML frontmatter, YAML data files | `Examples/Blog` and `Examples/Website` use Markdown posts with YAML frontmatter and YAML authors |
+| **S5** ✓ | TOML and CSV formats on Swift-TOML 0.1 and Swift-CSV 0.1 | Product-catalog (CSV) and site-config (TOML) fixtures load with exact values |
+| **S6** ✓ | CLI `check` / `export` | CLI tests for exit codes, stdout/stderr separation and atomic output |
+| **v1.0** | API review, DocC, README, tag | The public API is frozen for 1.x |
+
+Swift-YAML, Swift-TOML and Swift-CSV are developed as separate portfolio packages, in parallel with S1–S3. The mapping rules in §6 are their acceptance criteria.
+
+---
+
+## 17. Later (explicitly not v1)
+
+- Schema inference and freezing
+- JSONTransform-based views
+- HTTP and SQLite sources
+- A persistent snapshot cache
+- Incremental reload
+- Dot-dollar Liquid syntax
+- Image metadata
+- XML
+- A static publisher package. This is the next package after v1.
+
+Each of these gets a short ADR before work starts.

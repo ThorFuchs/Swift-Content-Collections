@@ -1,2 +1,0 @@
-import ContentCollectionsStorage
-let forbidden = ContentCollectionsStorage._SCCDirectoryEngine.self

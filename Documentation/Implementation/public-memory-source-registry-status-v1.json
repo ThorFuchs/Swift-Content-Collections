@@ -1,8 +1,0 @@
-{
-  "scope":"Host-constructed public frozen selection with one implemented private memory JSON pair; Mac arm64 debug qualification only.",
-  "tasks":[
-    {"id":"T08","state":"inProgress","delta":"Public registry and opaque owner-issued built-in registration; actual private opening checks host selection and v2 profile-definition identity. No public session or non-memory host permits."},
-    {"id":"T09","state":"inProgress","delta":"Formats supplies the real memory JSON registration. V2 binds all 49 public JSON limits, framing and expected pin; actual build/source attestation and other profiles remain open."}
-  ],
-  "remaining":["Extensible trusted host provider/decoder/extractor registry and concrete non-memory operation-bound host authorizer and permits.","Complete source/build/plan and implementation provenance, typed terminal receipts and public session/envelope.","Semantic closure, accepted generation, seal, pinned reader, S04 and rich-host integration, native and release qualification."]
-}

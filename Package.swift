@@ -1,83 +1,116 @@
 // swift-tools-version: 6.4
 import PackageDescription
 
-// Source-inspected S15 candidates; Package.resolved must be produced by SwiftPM.
-// JSONTransform is gated. No fictional product dependency is declared.
 let package = Package(
     name: "Swift-Content-Collections",
+    // Floors follow Swift-JSON 1.9, which declares macOS 27 / iOS 27.
     platforms: [.macOS("27.0"), .iOS("27.0")],
     products: [
-        .library(name: "ContentCollectionsCore", targets: ["ContentCollectionsCore"]),
-        .library(name: "ContentCollectionsSchema", targets: ["ContentCollectionsSchema"]),
-        .library(name: "ContentCollectionsAcquisition", targets: ["ContentCollectionsAcquisition"]),
-        .library(name: "ContentCollectionsStorage", targets: ["ContentCollectionsStorage"]),
-        .library(name: "ContentCollectionsCompiler", targets: ["ContentCollectionsCompiler"]),
         .library(name: "ContentCollections", targets: ["ContentCollections"]),
-        .library(name: "ContentCollectionsFormats", targets: ["ContentCollectionsFormats"]),
-        .library(name: "ContentCollectionsFilesystem", targets: ["ContentCollectionsFilesystem"]),
-        .library(name: "ContentCollectionsHTTP", targets: ["ContentCollectionsHTTP"]),
-        .library(name: "ContentCollectionsSQLiteSource", targets: ["ContentCollectionsSQLiteSource"]),
-        .library(name: "ContentCollectionsSQLiteStore", targets: ["ContentCollectionsSQLiteStore"]),
         .library(name: "ContentCollectionsMarkdown", targets: ["ContentCollectionsMarkdown"]),
         .library(name: "ContentCollectionsYAML", targets: ["ContentCollectionsYAML"]),
         .library(name: "ContentCollectionsTOML", targets: ["ContentCollectionsTOML"]),
-        .library(name: "ContentCollectionsXML", targets: ["ContentCollectionsXML"]),
-        .executable(name: "swift-content", targets: ["ContentCLI"]),
+        .library(name: "ContentCollectionsCSV", targets: ["ContentCollectionsCSV"]),
+        .executable(name: "swift-content", targets: ["swift-content"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", revision: "1a0306d076a08c8c43281f91412a11cd744ff3f6"),
-        .package(url: "https://github.com/apple/swift-nio.git", exact: "2.104.0"),
-        .package(url: "https://github.com/apple/swift-nio-ssl.git", revision: "15e0b9e495786807272dd4891fa4bac76aa43034"),
-        .package(url: "https://github.com/apple/swift-crypto.git", exact: "5.0.1"),
-        .package(url: "https://github.com/karwa/swift-url.git", revision: "9306a962396a50d7d88e924afcd7ec67226763db"),
+        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.9.0"),
+        .package(url: "https://github.com/apple/swift-crypto.git", "4.0.0"..<"6.0.0"),
+        // Swift-GFM has no release tag yet; pinned to main. Needs a tagged release before Content 1.0.
+        .package(url: "https://github.com/ThorFuchs/Swift-GFM.git", revision: "1b60885c06be4fcfea5a447aff23eab40001448a"),
+        .package(url: "https://github.com/ThorFuchs/Swift-YAML.git", .upToNextMinor(from: "0.1.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-TOML.git", .upToNextMinor(from: "0.1.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-CSV.git", .upToNextMinor(from: "0.1.0")),
+        .package(url: "https://github.com/apple/swift-argument-parser.git", "1.6.0"..<"2.0.0"),
     ],
     targets: [
-        .target(name: "ContentCollectionsCore", dependencies: [.product(name: "JSON", package: "Swift-JSON")], exclude: ["IMPLEMENTATION.md"]),
-        .target(name: "ContentCollectionsSchema", dependencies: ["ContentCollectionsCore", .product(name: "JSON", package: "Swift-JSON"), .product(name: "JSONSchema", package: "Swift-JSON")], exclude: ["IMPLEMENTATION.md"]),
-        .target(name: "ContentCollectionsAcquisition", dependencies: ["ContentCollectionsCore", "_ContentDigestSupport"], exclude: ["IMPLEMENTATION.md"]),
-        .target(name: "ContentCollectionsStorage", dependencies: ["ContentCollectionsCore", "_ContentDigestSupport", .product(name: "JSON", package: "Swift-JSON")], exclude: ["IMPLEMENTATION.md"]),
-        .target(name: "ContentCollectionsCompiler", dependencies: ["ContentCollectionsCore", "ContentCollectionsSchema", "ContentCollectionsAcquisition", "ContentCollectionsStorage", "_ContentURLSupport", "_ContentHTMLSupport", "CContentMedia", .product(name: "JSON", package: "Swift-JSON"), .product(name: "JSONSchema", package: "Swift-JSON")], exclude: ["IMPLEMENTATION.md"]),
-        .target(name: "ContentCollections", dependencies: ["ContentCollectionsCore", "ContentCollectionsSchema", "ContentCollectionsAcquisition", "ContentCollectionsStorage", "ContentCollectionsCompiler"], exclude: ["IMPLEMENTATION.md"]),
-        .target(name: "ContentCollectionsFormats", dependencies: ["ContentCollectionsCore", "ContentCollectionsAcquisition", .product(name: "JSON", package: "Swift-JSON"), .product(name: "JSONStreaming", package: "Swift-JSON")], exclude: ["IMPLEMENTATION.md"]),
-        .target(name: "ContentCollectionsFilesystem", dependencies: ["ContentCollectionsCore", "ContentCollectionsAcquisition", "CContentFilesystem"], exclude: ["IMPLEMENTATION.md"]),
-        .target(name: "ContentCollectionsHTTP", dependencies: ["ContentCollectionsCore", "ContentCollectionsAcquisition", "_ContentURLSupport", .product(name: "NIOCore", package: "swift-nio"), .product(name: "NIOPosix", package: "swift-nio"), .product(name: "NIOHTTP1", package: "swift-nio"), .product(name: "NIOSSL", package: "swift-nio-ssl")], exclude: ["IMPLEMENTATION.md"]),
-        .target(name: "CSQLite", dependencies: [], exclude: ["IMPLEMENTATION.md"], publicHeadersPath: "include"),
-        .target(name: "ContentCollectionsSQLiteSource", dependencies: ["ContentCollectionsCore", "ContentCollectionsAcquisition", "CSQLite"], exclude: ["IMPLEMENTATION.md"]),
-        .target(name: "ContentCollectionsSQLiteStore", dependencies: ["ContentCollectionsCore", "ContentCollectionsStorage", "CSQLite"], exclude: ["IMPLEMENTATION.md"]),
-        .target(name: "ContentCollectionsMarkdown", dependencies: ["ContentCollectionsCore", "ContentCollectionsAcquisition", "CContentMarkdown", "ContentCollectionsCompiler"], exclude: ["IMPLEMENTATION.md"]),
-        .target(name: "ContentCollectionsYAML", dependencies: ["ContentCollectionsCore", "ContentCollectionsAcquisition", "CContentYAML"], exclude: ["IMPLEMENTATION.md"]),
-        .target(name: "ContentCollectionsTOML", dependencies: ["ContentCollectionsCore", "ContentCollectionsAcquisition", "CContentTOML"], exclude: ["IMPLEMENTATION.md"]),
-        .target(name: "ContentCollectionsXML", dependencies: ["ContentCollectionsCore", "ContentCollectionsAcquisition", "CContentXML"], exclude: ["IMPLEMENTATION.md"]),
-        .executableTarget(name: "ContentCLI", dependencies: ["ContentCollections", "ContentCollectionsFormats", "ContentCollectionsFilesystem", "ContentCollectionsHTTP", "ContentCollectionsSQLiteSource", "ContentCollectionsSQLiteStore", "ContentCollectionsMarkdown", "ContentCollectionsYAML", "ContentCollectionsTOML", "ContentCollectionsXML"], exclude: ["IMPLEMENTATION.md"]),
-        .target(name: "CContentYAML", dependencies: [], exclude: ["IMPLEMENTATION.md"], publicHeadersPath: "include"),
-        .target(name: "CContentTOML", dependencies: [], exclude: ["IMPLEMENTATION.md"], publicHeadersPath: "include"),
-        .target(name: "CContentXML", dependencies: [], exclude: ["IMPLEMENTATION.md"], publicHeadersPath: "include"),
-        .target(name: "CContentMarkdown", dependencies: [], exclude: ["IMPLEMENTATION.md"], publicHeadersPath: "include"),
-        .target(name: "CContentHTML", dependencies: [], exclude: ["IMPLEMENTATION.md"], publicHeadersPath: "include"),
-        .target(name: "_ContentURLSupport", dependencies: ["ContentCollectionsCore", .product(name: "WebURL", package: "swift-url")], exclude: ["IMPLEMENTATION.md"]),
-        .target(name: "_ContentHTMLSupport", dependencies: ["ContentCollectionsCore", "_ContentURLSupport", "CContentHTML"], exclude: ["IMPLEMENTATION.md"]),
-        .target(name: "_ContentDigestSupport", dependencies: [.product(name: "Crypto", package: "swift-crypto")], exclude: ["IMPLEMENTATION.md"]),
-        .target(name: "CContentFilesystem", dependencies: [], exclude: ["IMPLEMENTATION.md"], publicHeadersPath: "include"),
-        .target(name: "CContentMedia", dependencies: [], exclude: ["IMPLEMENTATION.md"], publicHeadersPath: "include"),
-        .testTarget(name: "ContentCoreTests", dependencies: ["ContentCollectionsCore", .product(name: "JSON", package: "Swift-JSON")], exclude: ["README.md"]),
-        .testTarget(name: "ContentBudgetContractTests", dependencies: ["ContentCollectionsCore", .product(name: "JSON", package: "Swift-JSON")], exclude: ["README.md"]),
-        .testTarget(name: "ContentArtifactCodecTests", dependencies: ["ContentCollectionsStorage", "ContentCollectionsCore", .product(name: "JSON", package: "Swift-JSON"), .product(name: "JSONSchema", package: "Swift-JSON")], exclude: ["README.md", "Fixtures"]),
-        .testTarget(name: "ContentStorageTests", dependencies: ["ContentCollectionsStorage"], exclude: ["README.md"]),
-        .testTarget(name: "ContentSQLiteStoreTests", dependencies: ["ContentCollectionsSQLiteStore"], exclude: ["README.md"]),
-        .testTarget(name: "ContentSchemaTests", dependencies: ["ContentCollectionsSchema", "ContentCollectionsCore", "ContentCollectionsStorage", .product(name: "JSON", package: "Swift-JSON"), .product(name: "JSONSchema", package: "Swift-JSON")], exclude: ["README.md", "Fixtures"]),
-        .testTarget(name: "ContentAcquisitionTests", dependencies: ["ContentCollectionsAcquisition", "ContentCollectionsCore", "ContentCollectionsFormats", .product(name: "JSON", package: "Swift-JSON")], exclude: ["README.md"]),
-        .testTarget(name: "ContentFormatTests", dependencies: ["ContentCollectionsFormats", "ContentCollectionsAcquisition", "ContentCollectionsCore", .product(name: "JSON", package: "Swift-JSON")], exclude: ["README.md"]),
-        .testTarget(name: "ContentNativeFormatTests", dependencies: ["ContentCollectionsYAML", "ContentCollectionsTOML", "ContentCollectionsXML"], exclude: ["README.md"]),
-        .testTarget(name: "ContentFilesystemTests", dependencies: ["ContentCollectionsFilesystem"], exclude: ["README.md"]),
-        .testTarget(name: "ContentSQLiteSourceTests", dependencies: ["ContentCollectionsSQLiteSource"], exclude: ["README.md"]),
-        .testTarget(name: "ContentHTTPTests", dependencies: ["ContentCollectionsHTTP"], exclude: ["README.md"]),
-        .testTarget(name: "ContentCompilerTests", dependencies: ["ContentCollectionsCompiler"], exclude: ["README.md"]),
-        .testTarget(name: "SourceToSealAtlasTests", dependencies: ["ContentCollections"], exclude: ["README.md"]),
-        .testTarget(name: "ContentRepresentationTests", dependencies: ["ContentCollectionsMarkdown"], exclude: ["README.md"]),
-        .testTarget(name: "ContentMediaQualificationTests", dependencies: ["ContentCollectionsCompiler"], exclude: ["README.md"]),
-        .testTarget(name: "ContentCLITests", dependencies: ["ContentCollections"], exclude: ["README.md"]),
-    ],
-    swiftLanguageModes: [.v6],
-    cLanguageStandard: .c11,
-    cxxLanguageStandard: .cxx17
+        .target(
+            name: "ContentCollections",
+            dependencies: [
+                .product(name: "JSON", package: "Swift-JSON"),
+                .product(name: "JSONSchema", package: "Swift-JSON"),
+                .product(name: "Crypto", package: "swift-crypto"),
+            ]
+        ),
+        .target(
+            name: "ContentCollectionsMarkdown",
+            dependencies: [
+                "ContentCollections",
+                .product(name: "JSON", package: "Swift-JSON"),
+                .product(name: "SwiftGFM", package: "Swift-GFM"),
+            ]
+        ),
+        .target(
+            name: "ContentCollectionsYAML",
+            dependencies: [
+                "ContentCollections",
+                .product(name: "JSON", package: "Swift-JSON"),
+                .product(name: "YAML", package: "Swift-YAML"),
+            ]
+        ),
+        .target(
+            name: "ContentCollectionsTOML",
+            dependencies: [
+                "ContentCollections",
+                .product(name: "JSON", package: "Swift-JSON"),
+                .product(name: "TOML", package: "Swift-TOML"),
+            ]
+        ),
+        .target(
+            name: "ContentCollectionsCSV",
+            dependencies: [
+                "ContentCollections",
+                .product(name: "JSON", package: "Swift-JSON"),
+                .product(name: "CSV", package: "Swift-CSV"),
+            ]
+        ),
+        // The CLI logic lives in a library target so tests can run commands in-process.
+        .target(
+            name: "ContentCLI",
+            dependencies: [
+                "ContentCollections", "ContentCollectionsMarkdown", "ContentCollectionsYAML",
+                "ContentCollectionsTOML", "ContentCollectionsCSV",
+                .product(name: "JSON", package: "Swift-JSON"),
+                .product(name: "ArgumentParser", package: "swift-argument-parser"),
+            ]
+        ),
+        .executableTarget(name: "swift-content", dependencies: ["ContentCLI"]),
+        .testTarget(
+            name: "ContentCLITests",
+            dependencies: ["ContentCLI", .product(name: "JSON", package: "Swift-JSON")]
+        ),
+        .testTarget(
+            name: "ContentCollectionsTOMLCSVTests",
+            dependencies: [
+                "ContentCollectionsTOML",
+                "ContentCollectionsCSV",
+                "ContentCollections",
+                .product(name: "JSON", package: "Swift-JSON"),
+            ]
+        ),
+        .testTarget(
+            name: "ContentCollectionsYAMLTests",
+            dependencies: [
+                "ContentCollectionsYAML",
+                "ContentCollectionsMarkdown",
+                "ContentCollections",
+                .product(name: "JSON", package: "Swift-JSON"),
+            ]
+        ),
+        .testTarget(
+            name: "ContentCollectionsMarkdownTests",
+            dependencies: [
+                "ContentCollectionsMarkdown",
+                "ContentCollections",
+                .product(name: "JSON", package: "Swift-JSON"),
+            ]
+        ),
+        .testTarget(
+            name: "ContentCollectionsTests",
+            dependencies: [
+                "ContentCollections",
+                .product(name: "JSON", package: "Swift-JSON"),
+            ]
+        ),
+    ]
 )

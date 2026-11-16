@@ -1,5 +1,0 @@
-# Memory source cleanup observation
-
-`ContentCleanupReport` is an opaque public Acquisition-owned carrier with a cleanup state and optional typed primary failure; callers cannot construct it. The private memory coordinator now invokes driver abort at most once and returns a pending snapshot while teardown or a read/finish remains in flight. Once both return, a later snapshot reports completed for that local memory route. A finished route reports notRequired without revoking its previously returned coverage. Retained reports keep their actual control-region lease after the session closes.
-
-This is a partial public carrier and private memory cleanup path, not the complete public session's final cached cleanup contract. A 2000 ms cleanup deadline, bounded secondary diagnostics, native quarantine and all other provider cleanup remain open. The report does not issue a source envelope or accepted generation. See [the profile](../Contracts/memory-source-cleanup-v1.json) and the exact-source test evidence.

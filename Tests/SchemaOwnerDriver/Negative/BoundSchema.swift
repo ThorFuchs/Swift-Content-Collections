@@ -1,2 +1,0 @@
-import ContentCollectionsSchema
-let forbidden = _ContentBoundAuthoredSchema.init
