@@ -4,27 +4,70 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   linux:
-    runs-on: ubuntu-latest
-    container: swift:6.4
+    name: Linux ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    container:
+      # Official swift:6.4.2-noble OCI index (amd64 and arm64), same image as Swift-YAML.
+      image: swift@sha256:23d9b28ad97fb1cf1999edc3a0cb265ee915ed42299a9344e7173d5a6d2b05f4
     steps:
-      - uses: actions/checkout@v4
-      - run: swift build
-      - run: swift test
-
-  macos:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
       - run: swift --version
       - run: swift build
+      - run: swift test -c release
       - run: swift test
-      - run: swift build --package-path Examples/Basics
-      - run: swift build --package-path Examples/Blog
-      - run: swift test --package-path Integrations/Swift-Content-Collections-Liquid
-      - run: swift build --package-path Examples/Website
+      - name: Liquid adapter
+        run: swift test -c release --package-path Integrations/Swift-Content-Collections-Liquid
+      - name: CLI on the Blog example
+        run: swift run -c release swift-content check --root Examples/Blog/content
+      - name: Examples
+        run: |
+          swift build --package-path Examples/Basics
+          swift build --package-path Examples/Blog
+          swift build --package-path Examples/Website
+
+  macos:
+    name: macOS
+    # Swift 6.4 and the macOS 27 SDK ship with Xcode 27; macos-latest still has Swift 6.3.
+    runs-on: xcode-27
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: swift --version
+      - run: swift build
+      - run: swift test -c release
+      - run: swift test
+      - name: Liquid adapter
+        run: swift test -c release --package-path Integrations/Swift-Content-Collections-Liquid
+      - name: CLI on the Blog example
+        run: swift run -c release swift-content check --root Examples/Blog/content
+      - name: Examples
+        run: |
+          swift build --package-path Examples/Basics
+          swift build --package-path Examples/Blog
+          swift build --package-path Examples/Website
