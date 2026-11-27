@@ -108,6 +108,20 @@ public struct ContentLiquid: Sendable {
     /// The projected entry with this ID, or nil.
     public func entry(_ collection: String, id: String) -> LiquidValue? { byID[collection]?[id] }
 
+    /// Admits the existing projection as resident values for Liquid's closed-system profile.
+    ///
+    /// Each present value is decorated, so ordinary access and `.$value` use the same
+    /// primary value. No descriptors or representations are prepared. Swift-Liquid
+    /// validates the complete environment against `limits` before returning it.
+    /// Values returned by custom filters are ordinary Liquid values.
+    /// - Throws: `CancellationError` or `LiquidSystemEnvironment.AdmissionError`.
+    public func residentEnvironment(limits: LiquidSystemEnvironment.Limits = .default) throws -> LiquidSystemEnvironment {
+        let entries = try context.entries.map { entry in
+            LiquidSystemValue.Entry(entry.key, try residentValue(entry.value))
+        }
+        return try LiquidSystemEnvironment(entries, limits: limits)
+    }
+
     /// Lookup filters bound to this snapshot:
     /// - `{{ post.author | content_ref: "authors" }}` → the referenced entry (`nil` input → `nil`)
     /// - `{{ post.tags | content_refs: "tags" }}` → an array of entries
@@ -146,6 +160,20 @@ public struct ContentLiquid: Sendable {
     public func engine(filters extra: [LiquidFilter] = [], limits: LiquidLimits = .default) throws -> LiquidEngine {
         try LiquidEngine(filters: filters + extra, limits: limits)
     }
+}
+
+private func residentValue(_ value: LiquidValue) throws -> LiquidSystemValue {
+    try Task.checkCancellation()
+    let primary: LiquidSystemValue
+    switch value {
+    case .array(let values):
+        primary = .array(try values.map { try residentValue($0) })
+    case .object(let object):
+        primary = .object(try object.entries.map { .init($0.key, try residentValue($0.value)) })
+    default:
+        primary = .ordinary(value)
+    }
+    return .decorated(.init(primary: primary))
 }
 
 /// Converts entries and JSON values to Liquid values.

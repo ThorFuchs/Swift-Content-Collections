@@ -40,7 +40,7 @@ The first consumers are:
 - No schema inference or freezing. An authored schema is required.
 - No JSONTransform pipelines. Views are declared and evaluated in Swift (§9).
 - No image processing or media metadata.
-- No custom Liquid syntax. The adapter uses ordinary Liquid 2.0 values.
+- No custom Liquid grammar or preprocessing. The optional adapter supports ordinary Liquid 2.0 values and Swift-Liquid's released closed-system profile.
 
 ---
 
@@ -454,6 +454,27 @@ let engine = try liquid.engine()        // a LiquidEngine with those filters (pl
 liquid.entry("posts", id: "hello")      // a projected entry, for routes
 ```
 
+For resident system-value rendering, explicitly prepare an environment and use
+Swift-Liquid's closed-system rendering entry point:
+
+```swift
+let environment = try liquid.residentEnvironment() // accepts LiquidSystemEnvironment.Limits
+let template = try LiquidTemplate("{{ collections.site.title.$value }}", extensionProfile: .closedSystemV1)
+let registry = try LiquidTemplateRegistry([])
+let output = try await engine.render(template, environment: environment, registry: registry)
+```
+
+The resident environment decorates every present value in the existing projection;
+ordinary access and `.$value` use that value. Order, identity, source, null,
+missing fields, number policy and reserved-field rules are the same as in the
+ordinary context. Admission and rendering limits are Swift-Liquid's own limits;
+admission errors and cancellation propagate. Construction is in memory and
+rendering does not read the filesystem. Extracting `.$value` removes decorations
+from its subtree, and custom filter results are ordinary Liquid values. No
+descriptors or representations are prepared in this slice: requesting one fails
+with Swift-Liquid's typed unavailable error. The plain context and rendering API
+remain available unchanged.
+
 ### Context shape
 
 | Key | Contents |
@@ -542,6 +563,7 @@ Every slice ends with:
 | **S4** ✓ | Markdown + YAML frontmatter, YAML data files | `Examples/Blog` and `Examples/Website` use Markdown posts with YAML frontmatter and YAML authors |
 | **S5** ✓ | TOML and CSV formats on Swift-TOML 0.1 and Swift-CSV 0.1 | Product-catalog (CSV) and site-config (TOML) fixtures load with exact values |
 | **S6** ✓ | CLI `check` / `export` | CLI tests for exit codes, stdout/stderr separation and atomic output |
+| **CC02.1** | Resident Liquid value projection | A validated snapshot renders using Swift-Liquid's closed-system profile |
 | **v1.0** | API review, DocC, README, tag | The public API is frozen for 1.x |
 
 Swift-YAML, Swift-TOML and Swift-CSV are developed as separate portfolio packages, in parallel with S1–S3. The mapping rules in §6 are their acceptance criteria.
@@ -555,7 +577,7 @@ Swift-YAML, Swift-TOML and Swift-CSV are developed as separate portfolio package
 - HTTP and SQLite sources
 - A persistent snapshot cache
 - Incremental reload
-- Dot-dollar Liquid syntax
+- Resident HTML representations and authored descriptors (separate future slices)
 - Image metadata
 - XML
 - A static publisher package. This is the next package after v1.

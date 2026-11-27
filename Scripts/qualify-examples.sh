@@ -18,6 +18,7 @@ swift run -c release --skip-build swift-content export --root Examples/Blog/cont
 cmp "$tmp_dir/first.json" "$tmp_dir/second.json"
 
 swift run --package-path Examples/Basics Basics
+swift run --package-path Examples/Basics ResidentLiquid
 swift run --package-path Examples/Blog Blog
 swift build --package-path Examples/Website
 swift run --package-path Examples/Website --skip-build Website serve --hostname 127.0.0.1 --port 18081 > "$tmp_dir/website.log" 2>&1 &
