@@ -5,5 +5,3 @@ Evidence/runs/
 .build-logs/
 __pycache__/
 *.pyc
-Examples/*/Package.resolved
-Integrations/*/Package.resolved

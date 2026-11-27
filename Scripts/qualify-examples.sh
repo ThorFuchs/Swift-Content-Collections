@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+tmp_dir=$(mktemp -d)
+website_pid=
+cleanup() {
+  if [[ -n "$website_pid" ]]; then
+    kill "$website_pid" 2>/dev/null || true
+    wait "$website_pid" 2>/dev/null || true
+  fi
+  rm -rf "$tmp_dir"
+}
+trap cleanup EXIT
+
+swift run -c release --skip-build swift-content check --root Examples/Blog/content
+swift run -c release --skip-build swift-content export --root Examples/Blog/content > "$tmp_dir/first.json"
+swift run -c release --skip-build swift-content export --root Examples/Blog/content > "$tmp_dir/second.json"
+cmp "$tmp_dir/first.json" "$tmp_dir/second.json"
+
+swift run --package-path Examples/Basics Basics
+swift run --package-path Examples/Blog Blog
+swift build --package-path Examples/Website
+swift run --package-path Examples/Website --skip-build Website serve --hostname 127.0.0.1 --port 18081 > "$tmp_dir/website.log" 2>&1 &
+website_pid=$!
+for attempt in {1..30}; do
+  if { exec 3<>/dev/tcp/127.0.0.1/18081; } 2>/dev/null; then
+    printf 'GET / HTTP/1.0\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3
+    cat <&3 > "$tmp_dir/response"
+    exec 3>&-
+    break
+  fi
+  if ! kill -0 "$website_pid" 2>/dev/null; then
+    cat "$tmp_dir/website.log" >&2
+    exit 1
+  fi
+  sleep 1
+done
+if [[ ! -f "$tmp_dir/response" ]] ||
+   ! head -n 1 "$tmp_dir/response" | grep -Eq '^HTTP/1\.[01] 200' ||
+   ! grep -q 'Hello, collections' "$tmp_dir/response"; then
+  cat "$tmp_dir/website.log" >&2
+  if [[ -f "$tmp_dir/response" ]]; then cat "$tmp_dir/response" >&2; fi
+  echo 'Website did not render the expected post' >&2
+  exit 1
+fi
