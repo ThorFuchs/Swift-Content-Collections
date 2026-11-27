@@ -469,7 +469,9 @@ ordinary access and `.$value` use that value. Order, identity, source, null,
 missing fields, number policy and reserved-field rules are the same as in the
 ordinary context. Admission and rendering limits are Swift-Liquid's own limits;
 admission errors and cancellation propagate. Construction is in memory and
-rendering does not read the filesystem. Extracting `.$value` removes decorations
+rendering does not read the filesystem. The adapter constructs the resident tree
+before Liquid admits it, so those admission limits do not cap temporary projection
+allocations. Extracting `.$value` removes decorations
 from its subtree, and custom filter results are ordinary Liquid values. No
 descriptors or representations are prepared in this slice: requesting one fails
 with Swift-Liquid's typed unavailable error. The plain context and rendering API

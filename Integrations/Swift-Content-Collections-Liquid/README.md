@@ -20,7 +20,8 @@ Each present value supports `.$value`, which extracts an ordinary value and remo
 decorations from its subtree. Custom filter results are ordinary values. No descriptor
 or representation is prepared; requesting one reports Swift-Liquid's unavailable
 error. Swift-Liquid admits the environment under its own limits. Neither projection
-consumption nor rendering reads files.
+consumption nor rendering reads files. The resident tree is built in memory before
+admission, so Liquid's admission limits do not cap that temporary construction.
 
 - `collections.<name>`: array of entries (records) or one entry (document); `views.<name>`: entries, or `{ key, entries }` groups.
 - Entries are their data fields plus `id`, `content` (Markdown HTML) and `source`; use `.nested` projection to put data under `data`.
