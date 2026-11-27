@@ -16,8 +16,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.9.0"),
         .package(url: "https://github.com/apple/swift-crypto.git", "4.0.0"..<"6.0.0"),
-        // Swift-GFM has no release tag yet; pinned to main. Needs a tagged release before Content 1.0.
-        .package(url: "https://github.com/ThorFuchs/Swift-GFM.git", revision: "1b60885c06be4fcfea5a447aff23eab40001448a"),
+        .package(url: "https://github.com/ThorFuchs/Swift-GFM.git", exact: "1.1.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-YAML.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-TOML.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-CSV.git", .upToNextMinor(from: "0.1.0")),

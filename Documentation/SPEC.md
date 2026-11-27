@@ -523,7 +523,7 @@ The executable is `swift-content` (target `ContentCLI` holds the logic; ADR 0006
 - Swift tools 6.4, Swift 6 language mode.
 - macOS 27+, iOS 27+ (the floors declared by Swift-JSON 1.9) and Linux. Linux is required for Vapor deployment.
 - CI runs `swift build` and `swift test` on macOS and Linux.
-- Swift-GFM has no release tag yet and is pinned to a `main` revision. It needs a tagged release before Content 1.0.
+- Swift-GFM is pinned to release 1.1.0.
 
 ---
 
