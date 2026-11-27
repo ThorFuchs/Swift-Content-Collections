@@ -1,6 +1,6 @@
 # 0005 — Lean v1 rescope
 
-Status: proposed, 14 November 2026, pending owner approval of [SPEC.md](../SPEC.md).
+Status: accepted; the Liquid projection decision is superseded by [0008](0008-resident-liquid-values.md), 27 November 2026.
 
 **Context.** The S00–S15 specification grew into a full content database and compiler:
 - 239 public types and 27 targets
@@ -16,7 +16,7 @@ After four weeks there was no usable load-validate-read path, and the remaining 
 - **Process:** Replace the old process with the one-page [AGENTS.md](../../AGENTS.md). Green `swift test` in CI is the evidence. No evidence packets, registers or return contracts.
 - **v1 scope** (the owner's decisions from §13 of the audit):
   - The snapshot lives in memory and is replaced atomically on reload. No SQLite store.
-  - The Liquid adapter uses plain Liquid 2.0 values.
+  - The Liquid adapter uses plain Liquid 2.0 values (later extended by decision 0008).
   - An authored JSON Schema is required for every collection.
   - Views are implemented in Swift.
   - Configuration is a Swift API plus an optional `content.json`.

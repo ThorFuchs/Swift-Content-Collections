@@ -5,6 +5,7 @@ Loads a records collection (`authors`, one JSON file per author, ID from the `sl
 ```bash
 swift run Basics                 # uses ./content
 swift run Basics /path/to/root   # any other content root
+swift run ResidentLiquid         # the same validated data in Liquid's closed-system profile
 ```
 
 Break a file (for example set `"name": 7` in `content/authors/ada.json`) to see the collected errors with file, line, JSON Pointer and schema location. No snapshot is produced while any error remains.

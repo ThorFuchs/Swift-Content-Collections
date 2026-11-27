@@ -9,7 +9,7 @@ Load JSON, Markdown, YAML, TOML and CSV content into named, schema-validated col
 > - How to work in this repository: [AGENTS.md](AGENTS.md)
 >
 > The earlier S00–S15 implementation is preserved at tag `archive/spec-v0-implementation`.
-> Decisions 0001–0004 describe that earlier implementation and are historical; SPEC.md is authoritative for v1. Decision 0005 still records a proposed status even though the repository now follows the v1 specification.
+> Decisions 0001–0004 describe that earlier implementation and are historical; SPEC.md is authoritative for v1. Decision 0005 is accepted, with its plain-only Liquid decision superseded by decision 0008.
 
 ## What it will look like
 
