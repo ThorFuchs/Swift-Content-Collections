@@ -23,7 +23,10 @@ swift build --package-path Examples/Website
 swift run --package-path Examples/Website --skip-build Website serve --hostname 127.0.0.1 --port 18081 > "$tmp_dir/website.log" 2>&1 &
 website_pid=$!
 for attempt in {1..30}; do
-  if curl -fsS http://127.0.0.1:18081/ > "$tmp_dir/index.html" 2>/dev/null; then
+  if { exec 3<>/dev/tcp/127.0.0.1/18081; } 2>/dev/null; then
+    printf 'GET / HTTP/1.0\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3
+    cat <&3 > "$tmp_dir/response"
+    exec 3>&-
     break
   fi
   if ! kill -0 "$website_pid" 2>/dev/null; then
@@ -32,8 +35,11 @@ for attempt in {1..30}; do
   fi
   sleep 1
 done
-if ! grep -q 'Hello, collections' "$tmp_dir/index.html"; then
+if [[ ! -f "$tmp_dir/response" ]] ||
+   ! head -n 1 "$tmp_dir/response" | grep -Eq '^HTTP/1\.[01] 200' ||
+   ! grep -q 'Hello, collections' "$tmp_dir/response"; then
   cat "$tmp_dir/website.log" >&2
+  if [[ -f "$tmp_dir/response" ]]; then cat "$tmp_dir/response" >&2; fi
   echo 'Website did not render the expected post' >&2
   exit 1
 fi
