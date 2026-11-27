@@ -23,6 +23,8 @@ let package = Package(
         .testTarget(name: "ContentCollectionsLiquidTests", dependencies: [
             "ContentCollectionsLiquid",
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+            .product(name: "ContentCollectionsMarkdown", package: "Swift-Content-Collections"),
+            .product(name: "ContentCollectionsYAML", package: "Swift-Content-Collections"),
             .product(name: "Liquid", package: "Swift-Liquid"),
             .product(name: "JSON", package: "Swift-JSON"),
         ]),
