@@ -1,7 +1,7 @@
-# 0007 — Select Swift-GFM 1.1.0
+# 0007 — Align portfolio dependency ranges
 
-**Context.** The Markdown format used an unreleased Swift-GFM revision. A published 1.1.0 release is now available.
+**Context.** Exact JSON and GFM requirements restricted composition with other packages. The format packages now admit JSON 1.9 and 1.10, and GFM has a published 1.1.0 release.
 
-**Decision.** Select Swift-GFM 1.1.0 exactly in the root package. The adapter and examples inherit this dependency through the root package. The supported platform floors and Markdown API remain unchanged.
+**Decision.** Require Swift-JSON 1.10.0, Swift-GFM 1.1.0 and Swift-Liquid 2.0.0 or compatible later releases within their major versions; require Swift-YAML, Swift-TOML and Swift-CSV 0.1.1 within the 0.1 minor line. Keep the existing platform floors and APIs.
 
-**Consequences.** SwiftPM resolves the release tag and records its commit in the root lockfile. Existing Markdown and end-to-end tests qualify the selected version. Swift-JSON remains at 1.9.0: the published Swift-YAML, Swift-TOML and Swift-CSV 0.1.0 releases require it exactly, so selecting 1.10.0 requires compatible releases of those packages first.
+**Consequences.** SwiftPM lockfiles record the selected graph, while library consumers may resolve other compatible versions. CI and semantic tests qualify the concrete revisions; accepting a range does not claim that every future version has already been tested.

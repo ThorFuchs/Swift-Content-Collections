@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "Swift-Content-Collections",
-    // Floors follow Swift-JSON 1.9, which declares macOS 27 / iOS 27.
+    // Retain the established deployment floors for the supported format packages.
     platforms: [.macOS("27.0"), .iOS("27.0")],
     products: [
         .library(name: "ContentCollections", targets: ["ContentCollections"]),
@@ -14,12 +14,12 @@ let package = Package(
         .executable(name: "swift-content", targets: ["swift-content"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.9.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "1.10.0"),
         .package(url: "https://github.com/apple/swift-crypto.git", "4.0.0"..<"6.0.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-GFM.git", exact: "1.1.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-YAML.git", .upToNextMinor(from: "0.1.0")),
-        .package(url: "https://github.com/ThorFuchs/Swift-TOML.git", .upToNextMinor(from: "0.1.0")),
-        .package(url: "https://github.com/ThorFuchs/Swift-CSV.git", .upToNextMinor(from: "0.1.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-GFM.git", from: "1.1.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-YAML.git", .upToNextMinor(from: "0.1.1")),
+        .package(url: "https://github.com/ThorFuchs/Swift-TOML.git", .upToNextMinor(from: "0.1.1")),
+        .package(url: "https://github.com/ThorFuchs/Swift-CSV.git", .upToNextMinor(from: "0.1.1")),
         .package(url: "https://github.com/apple/swift-argument-parser.git", "1.6.0"..<"2.0.0"),
     ],
     targets: [

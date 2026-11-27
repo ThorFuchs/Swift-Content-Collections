@@ -7,7 +7,7 @@ let package = Package(
     dependencies: [
         .package(name: "Swift-Content-Collections", path: "../.."),
         .package(name: "Swift-Content-Collections-Liquid", path: "../../Integrations/Swift-Content-Collections-Liquid"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", exact: "2.0.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "2.0.0"),
         .package(url: "https://github.com/vapor/vapor.git", from: "4.115.0"),
     ],
     targets: [
