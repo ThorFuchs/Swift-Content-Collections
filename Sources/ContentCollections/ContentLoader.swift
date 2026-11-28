@@ -120,7 +120,7 @@ private struct LoadRun {
     private var totalBytes = 0
     private var filesRead = 0
     private var entryCount = 0
-    private var schemas: [String: ContentSchema?] = [:]
+    private var schemas: [JSONKey: ContentSchema?] = [:]
     private var transformFiles: [JSONKey: [UInt8]] = [:]
     var annotationCatalog: [String: [JSONKey: ContentPropertyAnnotations]] = [:]
 
@@ -589,7 +589,8 @@ private struct LoadRun {
 
     /// Compiles a schema once per path. Returns nil after recording an error.
     mutating func loadSchema(_ text: String, collection: String) throws -> ContentSchema? {
-        if let cached = schemas[text] { return cached }
+        let key = JSONKey(text)
+        if let cached = schemas[key] { return cached }
         var compiled: ContentSchema?
         do {
             let path = try RelativePath(text)
@@ -600,7 +601,7 @@ private struct LoadRun {
         } catch let error as ContentError {
             collector.add(error.filling(collection: collection, location: nil))
         }
-        schemas[text] = .some(compiled)
+        schemas[key] = .some(compiled)
         return compiled
     }
 }
