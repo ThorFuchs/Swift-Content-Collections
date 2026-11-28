@@ -472,10 +472,42 @@ admission errors and cancellation propagate. Construction is in memory and
 rendering does not read the filesystem. The adapter constructs the resident tree
 before Liquid admits it, so those admission limits do not cap temporary projection
 allocations. Extracting `.$value` removes decorations
-from its subtree, and custom filter results are ordinary Liquid values. No
-descriptors or representations are prepared in this slice: requesting one fails
-with Swift-Liquid's typed unavailable error. The plain context and rendering API
-remain available unchanged.
+from its subtree, and custom filter results are ordinary Liquid values. The default
+resident environment prepares no descriptors or representations. The plain context
+and rendering API remain available unchanged.
+
+### Resident Markdown representations
+
+The host may explicitly authorize selected collections for reviewed HTML
+flow-fragment placement:
+
+```swift
+let policy = try ContentLiquid.MarkdownPolicy.trustedLocalAuthors(collections: ["posts"])
+let environment = try liquid.residentEnvironment(markdown: policy)
+// In a .closedSystemV1 template: {{ article.body.$html }}
+```
+
+The policy is a host assertion that the selected local authors and the insertion
+site are trusted. It is not inferred from schema validation, file format, body
+existence or the Markdown raw-HTML option. Its identity is versioned and bounded;
+custom policy identities must have nonempty bytes and the `htmlFlowFragmentV1`
+context. Neither this policy nor Swift-GFM is a general HTML sanitizer, and
+Liquid does not supply context-sensitive autoescaping.
+
+For an entry with a `ContentBody` in a selected collection, `body` and
+`body.$value` are the exact existing Markdown source, and `body.$html` is the
+existing prepared HTML, qualified for a reviewed DIV-flow fragment. No Markdown
+parsing, HTML regeneration or filesystem access occurs during projection or
+rendering. `body.$plain` and `body.$htmlText` remain unrequested and fail through
+Swift-Liquid's native unavailable errors; no descriptors are prepared. Entries
+without a body have no invented `body` field. Existing `content` remains the
+ordinary HTML string, including in the ordinary adapter.
+
+In a selected collection, flat projection reserves `body` even when an entry has
+no Markdown body. An authored field of that name is a `ContentLiquidError` with
+the collection, location and `/body` pointer. In nested projection authored data
+remains at `data.body`, independently of the prepared `body`. Collections not
+selected by the policy and the ordinary adapter do not reserve `body`.
 
 ### Context shape
 
@@ -506,7 +538,7 @@ Liquid uses `Int` and `Double`, so the adapter needs an explicit policy:
 - `{{ post.tags | content_refs: "tags" }}` maps an array of IDs to entries.
 - An unknown collection or ID is a `LiquidFilterFailure`; references were already checked at load time.
 
-Projection happens once per snapshot. Rendering does no I/O and never touches another generation. HTML bodies are trusted author content, already rendered. Templates still escape data fields as usual.
+Projection is in memory. Rendering does no I/O and never touches another generation. The host is responsible for escaping data fields and reviewing HTML placement.
 
 ### Vapor
 
@@ -565,8 +597,11 @@ Every slice ends with:
 | **S4** ✓ | Markdown + YAML frontmatter, YAML data files | `Examples/Blog` and `Examples/Website` use Markdown posts with YAML frontmatter and YAML authors |
 | **S5** ✓ | TOML and CSV formats on Swift-TOML 0.1 and Swift-CSV 0.1 | Product-catalog (CSV) and site-config (TOML) fixtures load with exact values |
 | **S6** ✓ | CLI `check` / `export` | CLI tests for exit codes, stdout/stderr separation and atomic output |
-| **CC02.1** | Resident Liquid value projection | A validated snapshot renders using Swift-Liquid's closed-system profile |
+| **CC02.1** ✓ | Resident Liquid value projection | A validated snapshot renders using Swift-Liquid's closed-system profile |
+| **CC02.2** | Resident Markdown representations | Explicitly trusted Markdown bodies render as prepared HTML flow fragments |
+| **CC02.3** | Authored schema descriptors | A small, explicitly authored annotation subset is exposed without schema inference |
 | **v1.0** | API review, DocC, README, tag | The public API is frozen for 1.x |
+| **CC05** (follow-up) | Bound resident construction before admission | Qualify a construction strategy that bounds temporary projection allocations without publishing a partial environment |
 
 Swift-YAML, Swift-TOML and Swift-CSV are developed as separate portfolio packages, in parallel with S1–S3. The mapping rules in §6 are their acceptance criteria.
 
@@ -579,7 +614,6 @@ Swift-YAML, Swift-TOML and Swift-CSV are developed as separate portfolio package
 - HTTP and SQLite sources
 - A persistent snapshot cache
 - Incremental reload
-- Resident HTML representations and authored descriptors (separate future slices)
 - Image metadata
 - XML
 - A static publisher package. This is the next package after v1.

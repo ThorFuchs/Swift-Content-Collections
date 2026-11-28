@@ -59,6 +59,38 @@ public struct ContentLiquid: Sendable {
         }
     }
 
+    /// A host assertion authorizing prepared Markdown HTML for selected collections.
+    /// The host is responsible for the selected authors, content and HTML placement.
+    public struct MarkdownPolicy: Sendable {
+        public let collections: Set<String>
+        public let identity: LiquidSystemPolicyIdentity
+
+        /// The identity must describe a reviewed HTML flow-fragment policy and carry
+        /// nonempty, versioned host policy bytes. It is not a safety certificate.
+        public init(collections: Set<String>, identity: LiquidSystemPolicyIdentity) throws {
+            try Task.checkCancellation()
+            guard identity.context == .htmlFlowFragmentV1 else {
+                throw LiquidSystemEnvironment.AdmissionError.invalidRepresentationContext
+            }
+            guard !identity.bytes.isEmpty else { throw MarkdownPolicyError.emptyIdentity }
+            self.collections = collections
+            self.identity = identity
+        }
+
+        /// Explicitly trust local authors for reviewed HTML flow-fragment placement.
+        /// This does not sanitize HTML or establish the provenance of a snapshot.
+        public static func trustedLocalAuthors(collections: Set<String>) throws -> Self {
+            let identity = try LiquidSystemPolicyIdentity(
+                role: "scc.markdown.trusted-local-authors.v1",
+                bytes: Array("content-body-html-flow-v1".utf8), context: .htmlFlowFragmentV1)
+            return try Self(collections: collections, identity: identity)
+        }
+    }
+
+    public enum MarkdownPolicyError: Error, Sendable, Equatable {
+        case emptyIdentity
+    }
+
     public let snapshot: ContentSnapshot
     public let options: Options
     /// The root context: `collections` and `views`.
@@ -70,7 +102,7 @@ public struct ContentLiquid: Sendable {
     /// - Throws: `ContentLiquidError` for the first value that cannot be projected.
     public init(snapshot: ContentSnapshot, options: Options = .init()) throws {
         self.snapshot = snapshot; self.options = options
-        var projector = Projector(options: options)
+        let projector = Projector(options: options)
         var collections: [LiquidObject.Entry] = []
         var byID: [String: [String: LiquidValue]] = [:]
         for name in snapshot.collectionNames {
@@ -122,6 +154,46 @@ public struct ContentLiquid: Sendable {
         return try LiquidSystemEnvironment(entries, limits: limits)
     }
 
+    /// Prepares selected entries' existing Markdown and HTML using a host policy.
+    ///
+    /// The source is the primary `body` value and the existing HTML is qualified
+    /// as a flow fragment. Flat authored `body` fields in selected collections
+    /// are errors; nested authored fields remain under `data.body`. The default
+    /// resident environment and the ordinary projection are unchanged.
+    public func residentEnvironment(markdown policy: MarkdownPolicy,
+                                    limits: LiquidSystemEnvironment.Limits = .default) throws -> LiquidSystemEnvironment {
+        let projector = Projector(options: options)
+        var collections: [LiquidSystemValue.Entry] = []
+        for name in snapshot.collectionNames {
+            try Task.checkCancellation()
+            if let records = try? snapshot.records(name) {
+                let entries = try records.map { try projector.residentEntry($0, policy: policy) }
+                collections.append(.init(name, residentArray(entries)))
+            } else {
+                collections.append(.init(name, try projector.residentEntry(snapshot.document(name), policy: policy)))
+            }
+        }
+        var views: [LiquidSystemValue.Entry] = []
+        for name in snapshot.viewNames {
+            try Task.checkCancellation()
+            let view = try snapshot.view(name)
+            if let groups = view.groups {
+                let items = try groups.map { group -> LiquidSystemValue in
+                    let key = try projector.value(group.key, collection: view.collection, location: nil, pointer: "")
+                    let entries = try group.entries.map { try projector.residentEntry($0, policy: policy) }
+                    return residentObject([.init("key", try residentValue(key)), .init("entries", residentArray(entries))])
+                }
+                views.append(.init(name, residentArray(items)))
+            } else {
+                views.append(.init(name, residentArray(try view.entries.map { try projector.residentEntry($0, policy: policy) })))
+            }
+        }
+        return try LiquidSystemEnvironment([
+            .init("collections", residentObject(collections)),
+            .init("views", residentObject(views)),
+        ], limits: limits)
+    }
+
     /// Lookup filters bound to this snapshot:
     /// - `{{ post.author | content_ref: "authors" }}` → the referenced entry (`nil` input → `nil`)
     /// - `{{ post.tags | content_refs: "tags" }}` → an array of entries
@@ -162,6 +234,14 @@ public struct ContentLiquid: Sendable {
     }
 }
 
+private func residentArray(_ entries: [LiquidSystemValue]) -> LiquidSystemValue {
+    .decorated(.init(primary: .array(entries)))
+}
+
+private func residentObject(_ entries: [LiquidSystemValue.Entry]) -> LiquidSystemValue {
+    .decorated(.init(primary: .object(entries)))
+}
+
 private func residentValue(_ value: LiquidValue) throws -> LiquidSystemValue {
     try Task.checkCancellation()
     let primary: LiquidSystemValue
@@ -181,7 +261,11 @@ struct Projector {
     let options: ContentLiquid.Options
     static let reserved: Set<String> = ["id", "content", "source"]
 
-    mutating func entry(_ entry: ContentEntry) throws -> LiquidValue {
+    func entry(_ entry: ContentEntry) throws -> LiquidValue {
+        .object(try entryObject(entry))
+    }
+
+    func entryObject(_ entry: ContentEntry) throws -> LiquidObject {
         let projection = options.projections[entry.collection] ?? options.projection
         var fields: [LiquidObject.Entry] = []
         if let id = entry.id { fields.append(.init("id", .string(id))) }
@@ -203,7 +287,26 @@ struct Projector {
         case (.nested, let data):
             fields.append(.init("data", try value(data, collection: entry.collection, location: entry.location, pointer: "")))
         }
-        return .object(LiquidObject(fields))
+        return LiquidObject(fields)
+    }
+
+    func residentEntry(_ entry: ContentEntry, policy: ContentLiquid.MarkdownPolicy) throws -> LiquidSystemValue {
+        try Task.checkCancellation()
+        let selected = policy.collections.contains(entry.collection)
+        let projection = options.projections[entry.collection] ?? options.projection
+        if selected, projection == .flat, case .object(let data) = entry.data,
+           data.members.contains(where: { $0.key.string == "body" }) {
+            throw ContentLiquidError(collection: entry.collection, location: entry.location, pointer: "/body",
+                                     message: "data field 'body' collides with the resident Markdown body; use nested projection for this collection")
+        }
+        let object = try entryObject(entry)
+        var fields = try object.entries.map { LiquidSystemValue.Entry($0.key, try residentValue($0.value)) }
+        if selected, let body = entry.body {
+            let value = LiquidSystemValue.decorated(.init(primary: .ordinary(.string(body.markdown)),
+                                                          html: .qualified(body.html, policy.identity)))
+            fields.append(.init("body", value))
+        }
+        return residentObject(fields)
     }
 
     func value(_ json: JSON, collection: String, location: ContentLocation?, pointer: String) throws -> LiquidValue {
