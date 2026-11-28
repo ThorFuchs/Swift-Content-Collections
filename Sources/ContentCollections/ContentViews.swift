@@ -96,7 +96,7 @@ public struct ContentViewDefinition: Sendable, Hashable {
         return scalars.allSatisfy { ("a"..."z").contains($0) || ("A"..."Z").contains($0) || ("0"..."9").contains($0) || $0 == "_" || $0 == "-" }
     }
 
-    func validate(collections: [ContentCollectionDefinition]) -> [ContentError] {
+    func validate(collections: [ContentCollectionDefinition], preparedNames: Set<String> = []) -> [ContentError] {
         var errors: [ContentError] = []
         let label = "view '\(name)'"
         if !Self.isValidName(name) {
@@ -104,7 +104,7 @@ public struct ContentViewDefinition: Sendable, Hashable {
         }
         if let source = collections.first(where: { $0.name == from }) {
             if source.mode != .records { errors.append(ContentError(.configuration, "\(label): source '\(from)' is not a records collection")) }
-        } else {
+        } else if !preparedNames.contains(from) {
             errors.append(ContentError(.configuration, "\(label): unknown collection '\(from)'"))
         }
         if offset < 0 { errors.append(ContentError(.configuration, "\(label): offset must not be negative")) }

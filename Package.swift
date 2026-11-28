@@ -28,6 +28,7 @@ let package = Package(
             dependencies: [
                 .product(name: "JSON", package: "Swift-JSON"),
                 .product(name: "JSONSchema", package: "Swift-JSON"),
+                .product(name: "JSONTransform", package: "Swift-JSON"),
                 .product(name: "Crypto", package: "swift-crypto"),
             ]
         ),
@@ -76,7 +77,7 @@ let package = Package(
         .executableTarget(name: "swift-content", dependencies: ["ContentCLI"]),
         .testTarget(
             name: "ContentCLITests",
-            dependencies: ["ContentCLI", .product(name: "JSON", package: "Swift-JSON")]
+            dependencies: ["ContentCLI", "ContentCollections", .product(name: "JSON", package: "Swift-JSON")]
         ),
         .testTarget(
             name: "ContentCollectionsTOMLCSVTests",
@@ -109,6 +110,7 @@ let package = Package(
             dependencies: [
                 "ContentCollections",
                 .product(name: "JSON", package: "Swift-JSON"),
+                .product(name: "JSONTransform", package: "Swift-JSON"),
             ]
         ),
     ]

@@ -24,6 +24,10 @@ swift run --package-path Examples/Blog ResidentMarkdown > "$tmp_dir/resident-fir
 swift run --package-path Examples/Blog --skip-build ResidentMarkdown > "$tmp_dir/resident-second.html"
 cmp "$tmp_dir/resident-first.html" "$tmp_dir/resident-second.html"
 cmp "$tmp_dir/resident-first.html" Examples/Blog/expected-resident.html
+swift run --package-path Examples/Blog MaterializedArticles > "$tmp_dir/materialized-first.html"
+swift run --package-path Examples/Blog --skip-build MaterializedArticles > "$tmp_dir/materialized-second.html"
+cmp "$tmp_dir/materialized-first.html" "$tmp_dir/materialized-second.html"
+cmp "$tmp_dir/materialized-first.html" Examples/Blog/expected-materialized.html
 swift build --package-path Examples/Website
 swift run --package-path Examples/Website --skip-build Website serve --hostname 127.0.0.1 --port 18081 > "$tmp_dir/website.log" 2>&1 &
 website_pid=$!

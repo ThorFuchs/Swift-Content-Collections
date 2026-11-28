@@ -48,6 +48,8 @@ public struct ContentError: Error, Sendable, Hashable, CustomStringConvertible {
         case duplicateID
         /// A configured limit was exceeded.
         case limitExceeded
+        /// A materialization could not produce exactly one object for a source entry.
+        case materialization
         /// A snapshot lookup named a collection that does not exist or has the other mode.
         case unknownCollection
         /// A JSON Pointer is malformed.

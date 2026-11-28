@@ -1,6 +1,7 @@
 import Crypto
 import Foundation
 import JSON
+import JSONTransform
 
 /// Loads a configuration into a snapshot: all or nothing.
 public struct ContentLoader: Sendable {
@@ -33,6 +34,7 @@ public struct ContentLoader: Sendable {
 
         var run = LoadRun(root: contentRoot, limits: limits, collector: collector)
         run.hash("configuration", configuration.identityDescription.utf8)
+        run.hashMaterializations(configuration)
         var stored: [String: ContentSnapshot.Stored] = [:]
         // Entries that passed their own checks, also for collections that failed elsewhere,
         // so their references are still reported in the same run.
@@ -60,11 +62,25 @@ public struct ContentLoader: Sendable {
                 return (reference, pattern, target)
             }
             for entry in entries {   // entry-major, so errors stay in file order
+                try Task.checkCancellation()
                 for (reference, pattern, target) in checks {
                     for error in ReferenceChecker.check(entry, pattern: pattern, reference: reference, target: target) {
                         run.collector.add(error)
                     }
                 }
+            }
+        }
+
+        if !configuration.materializations.isEmpty {
+            // Derivation is never started against an invalid or incomplete base.
+            guard run.collector.isEmpty else {
+                throw run.collector.failure().sorted(collectionOrder: configuration.collections.map(\.name))
+            }
+            do {
+                try run.materialize(configuration.materializations, limits: configuration.materializationLimits, stored: &stored)
+            } catch is LoadRun.Abort {
+                try Task.checkCancellation()
+                throw run.collector.failure().sorted(collectionOrder: configuration.collections.map(\.name) + configuration.materializations.map(\.name))
             }
         }
 
@@ -79,7 +95,7 @@ public struct ContentLoader: Sendable {
         var referenceMap: [String: [ContentReference]] = [:]
         for definition in configuration.collections { referenceMap[definition.name] = definition.references.references }
         return ContentSnapshot(generation: run.generation(), loadedAt: Date(),
-                               collectionNames: configuration.collections.map(\.name), collections: stored,
+                               collectionNames: configuration.collections.map(\.name) + configuration.materializations.map(\.name), collections: stored,
                                annotationCatalog: run.annotationCatalog,
                                references: referenceMap, views: views, viewNames: configuration.views.map(\.name))
     }
@@ -117,6 +133,134 @@ private struct LoadRun {
     mutating func abort(_ error: ContentError) throws -> Never {
         collector.add(error)
         throw Abort()
+    }
+
+    /// Hash the authored definitions and limits using length-delimited fields and fixed metric order.
+    mutating func hashMaterializations(_ configuration: ContentConfiguration) {
+        guard !configuration.materializations.isEmpty else { return }
+        func bytes(_ number: UInt64) -> [UInt8] {
+            var big = number.bigEndian
+            return withUnsafeBytes(of: &big) { Array($0) }
+        }
+        hash("materializations.count", bytes(UInt64(configuration.materializations.count)))
+        for value in configuration.materializationLimits.values { hash("materializations.limit", bytes(value)) }
+        for definition in configuration.materializations {
+            hash("materialization.name", definition.name.utf8)
+            hash("materialization.source", definition.source.utf8)
+            hash("materialization.transform", definition.transform.utf8)
+            hash("materialization.schema", definition.schema.utf8)
+            for policy in [definition.compilationLimits, definition.executionLimits] {
+                for metric in JSONTransformLimits.Metric.allCases {
+                    hash("materialization.transform-limit", metric.rawValue.utf8)
+                    hash("materialization.limit-value", bytes(policy[metric]))
+                }
+                for metric in JSONResourceMetric.allCases {
+                    hash("materialization.json-limit", metric.rawValue.utf8)
+                    hash("materialization.limit-value", bytes(policy.json[metric]))
+                }
+            }
+        }
+    }
+
+    mutating func materialize(_ definitions: [ContentMaterializationDefinition],
+                              limits policy: ContentMaterializationLimits,
+                              stored: inout [String: ContentSnapshot.Stored]) throws {
+        var work: UInt64 = 0
+        var inputs: UInt64 = 0
+        var outputs: UInt64 = 0
+        var retained: UInt64 = 0
+        func charge(_ counter: inout UInt64, _ amount: UInt64, maximum: UInt64,
+                    name: String, collection: String, location: ContentLocation? = nil) throws {
+            let (next, overflow) = counter.addingReportingOverflow(amount)
+            guard !overflow, next <= maximum else {
+                throw ContentError(.limitExceeded, "materialization exceeded \(name)", collection: collection, location: location)
+            }
+            counter = next
+        }
+        for definition in definitions {
+            try Task.checkCancellation()
+            var activeLocation: ContentLocation?
+            do {
+                guard case .records(let source)? = stored[definition.source] else {
+                    throw ContentError(.configuration, "materialization source is unavailable", collection: definition.name)
+                }
+                var compileLimits = definition.compilationLimits
+                compileLimits[.workUnits] = min(compileLimits[.workUnits], policy.maxWorkUnits - work)
+                let compiled = try JSONTransformProgram.compileWithReport(definition.transform, limits: compileLimits)
+                try charge(&work, compiled.statistics[.workUnits], maximum: policy.maxWorkUnits,
+                           name: "maxWorkUnits", collection: definition.name)
+                guard let schema = try loadSchema(definition.schema, collection: definition.name) else { throw Abort() }
+                annotationCatalog[definition.name] = schema.annotations
+                var entries: [ContentEntry] = []
+                for original in source {
+                    activeLocation = original.location
+                    try Task.checkCancellation()
+                    try charge(&inputs, 1, maximum: policy.maxInputRecords, name: "maxInputRecords", collection: definition.name, location: original.location)
+                    try charge(&outputs, 1, maximum: policy.maxOutputRecords, name: "maxOutputRecords", collection: definition.name, location: original.location)
+                    let (nextEntryCount, overflow) = entryCount.addingReportingOverflow(1)
+                    guard !overflow, nextEntryCount <= limits.maxEntries else {
+                        throw ContentError(.limitExceeded, "materialized entries exceed maxEntries", collection: definition.name, location: original.location)
+                    }
+                    entryCount = nextEntryCount
+                    var executionLimits = definition.executionLimits
+                    executionLimits[.workUnits] = min(executionLimits[.workUnits], policy.maxWorkUnits - work)
+                    let report = try compiled.result.withExecution(input: original.data, limits: executionLimits) { execution -> JSON in
+                        guard let first = try execution.next() else {
+                            throw ContentError(.materialization, "transform produced no output", collection: definition.name, location: original.location)
+                        }
+                        return try withExtendedLifetime(first) {
+                            if let _ = try execution.next() {
+                                throw ContentError(.materialization, "transform produced more than one output", collection: definition.name, location: original.location)
+                            }
+                            guard case .object = first.value else {
+                                throw ContentError(.materialization, "transform output must be an object", collection: definition.name, location: original.location)
+                            }
+                            return first.value
+                        }
+                    }
+                    try charge(&work, report.statistics[.workUnits], maximum: policy.maxWorkUnits,
+                               name: "maxWorkUnits", collection: definition.name, location: original.location)
+                    var admissionLimits = definition.executionLimits.json
+                    admissionLimits[.maxDepth] = min(admissionLimits[.maxDepth], UInt64(limits.maxDepth))
+                    admissionLimits[.retainedBytes] = min(admissionLimits[.retainedBytes], policy.maxRetainedOutputBytes - retained)
+                    let admission = try JSON.withComposition(limits: admissionLimits) { (scope: borrowing JSONCompositionScope) in
+                        _ = try scope.admitTrusted(report.result)
+                    }
+                    try charge(&retained, admission.statistics.peakLogicalRetainedBytes, maximum: policy.maxRetainedOutputBytes,
+                               name: "maxRetainedOutputBytes", collection: definition.name, location: original.location)
+                    let errors = schema.violations(of: ContentDecodedItem(data: report.result), collection: definition.name, location: original.location)
+                    try Task.checkCancellation()
+                    if !errors.isEmpty {
+                        errors.forEach { collector.add($0) }
+                        throw Abort()
+                    }
+                    entries.append(ContentEntry(collection: definition.name, id: original.id, data: report.result,
+                                                body: original.body, location: original.location))
+                }
+                let index = Dictionary(uniqueKeysWithValues: entries.enumerated().compactMap { offset, entry in entry.id.map { ($0, offset) } })
+                stored[definition.name] = .records(ContentRecords(collection: definition.name, entries: entries, idIndex: index))
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch let failure as JSONTransformFailure {
+                if failure.category == .cancelled { throw CancellationError() }
+                let code: ContentError.Code = switch failure.category {
+                case .resource: .limitExceeded
+                case .compilation, .configuration: .configuration
+                default: .materialization
+                }
+                // Native fixed identifiers carry no transform source or instance data.
+                var detail = failure.metric.map { " (\($0))" } ?? ""
+                if let limit = failure.limit { detail += " limit=\(limit)" }
+                if let offset = failure.byteOffset { detail += " at transform byte \(offset)" }
+                try abort(ContentError(code, "materialization transform failed: \(failure.code)\(detail)", collection: definition.name, location: activeLocation))
+            } catch let failure as JSONFailure {
+                let metric = failure.resource.map { " (\($0.metric.rawValue))" } ?? ""
+                try abort(ContentError(failure.category == .resource ? .limitExceeded : .materialization,
+                                       "materialization output admission failed: \(failure.code.rawValue)\(metric)", collection: definition.name, location: activeLocation))
+            } catch let error as ContentError {
+                try abort(error)
+            }
+        }
     }
 
     // MARK: Collections
@@ -203,13 +347,13 @@ private struct LoadRun {
                                        collection: name, location: location, pointer: ""))
             return nil
         }
-        if let schema {
-            let violations = schema.violations(of: item, collection: name, location: location)
-            if !violations.isEmpty { violations.forEach { collector.add($0) }; return nil }
-        }
         let id: String?
         do { id = try identify(item.data, strategy: definition.id, input: input, collection: name, location: location) } catch {
             collector.add(error); return nil
+        }
+        if let schema {
+            let violations = schema.violations(of: item, collection: name, location: location)
+            if !violations.isEmpty { violations.forEach { collector.add($0) }; return nil }
         }
         return ContentEntry(collection: name, id: id, data: item.data, body: item.body, location: location)
     }

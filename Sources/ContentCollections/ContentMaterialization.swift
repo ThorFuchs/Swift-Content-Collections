@@ -1,0 +1,61 @@
+import JSON
+import JSONTransform
+
+/// One records collection prepared from an already validated base records collection.
+public struct ContentMaterializationDefinition: Sendable {
+    public let name: String
+    public let source: String
+    /// Authored source in Swift-JSON's transformation language.
+    public let transform: String
+    /// Authored output schema path, relative to the content root.
+    public let schema: String
+    public let compilationLimits: JSONTransformLimits
+    public let executionLimits: JSONTransformLimits
+
+    public init(_ name: String, from source: String, transform: String, schema: String,
+                compilationLimits: JSONTransformLimits = .init(), executionLimits: JSONTransformLimits) {
+        self.name = name; self.source = source; self.transform = transform; self.schema = schema
+        self.compilationLimits = compilationLimits; self.executionLimits = executionLimits
+    }
+}
+
+/// Inclusive, load-wide ceilings in addition to the per-definition native transform limits.
+/// Retained output is a conservative sum of native logical admission peaks, not process memory.
+public struct ContentMaterializationLimits: Sendable {
+    public let maxDefinitions: UInt64
+    public let maxSourceBytes: UInt64
+    public let maxInputRecords: UInt64
+    public let maxOutputRecords: UInt64
+    public let maxWorkUnits: UInt64
+    public let maxRetainedOutputBytes: UInt64
+
+    public init(maxDefinitions: UInt64 = 64, maxSourceBytes: UInt64 = 1 << 20,
+                maxInputRecords: UInt64 = 200_000, maxOutputRecords: UInt64 = 200_000,
+                maxWorkUnits: UInt64 = 256_000_000, maxRetainedOutputBytes: UInt64 = 256 << 20) {
+        self.maxDefinitions = maxDefinitions; self.maxSourceBytes = maxSourceBytes
+        self.maxInputRecords = maxInputRecords; self.maxOutputRecords = maxOutputRecords
+        self.maxWorkUnits = maxWorkUnits; self.maxRetainedOutputBytes = maxRetainedOutputBytes
+    }
+
+    var values: [UInt64] {
+        [maxDefinitions, maxSourceBytes, maxInputRecords, maxOutputRecords, maxWorkUnits, maxRetainedOutputBytes]
+    }
+
+    var isValid: Bool { values.allSatisfy { $0 < UInt64.max } && maxRetainedOutputBytes < UInt64(Int.max) }
+}
+
+extension JSONTransformLimits {
+    var isFiniteContentPolicy: Bool {
+        guard (try? json.validate()) != nil else { return false }
+        for metric in Metric.allCases {
+            let value = self[metric]
+            switch metric {
+            case .inputValues, .results, .workUnits:
+                if value == .max { return false }
+            default:
+                if value >= UInt64(Int.max) { return false }
+            }
+        }
+        return true
+    }
+}
