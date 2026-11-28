@@ -31,7 +31,24 @@
       "id": { "field": "/slug" }
     }
   },
+  "materializations": {
+    "articles": {
+      "from": "posts",
+      "transform": "transforms/article.jq",
+      "schema": "schemas/article.schema.json",
+      "bindings": {
+        "author": { "reference": "/author" },
+        "tags": { "reference": "/tags/*" }
+      }
+    }
+  },
+  "materializationLimits": { "maxDefinitions": 4, "maxSourceBytes": 1048576 },
   "views": {
+    "publishedArticles": {
+      "from": "articles",
+      "filter": { "equals": { "pointer": "/draft", "value": false, "ifMissing": "exclude" } },
+      "sort": [{ "pointer": "/date", "order": "descending" }]
+    },
     "recentPosts": {
       "from": "posts",
       "filter": { "equals": { "pointer": "/draft", "value": false, "ifMissing": "exclude" } },

@@ -38,7 +38,7 @@ The first consumers are:
 - No CMS, database or persistent store. The snapshot lives in memory.
 - No network sources: HTTP and databases come later, if needed.
 - No schema inference or freezing. An authored schema is required.
-- No general transformation engine, implicit derivation, recursive materialization or manifest-defined pipelines. CC03.1 uses Swift-JSON’s released compiler for explicit single-source materializations (§9.3).
+- No custom transformation engine, implicit derivation, recursive materialization or arbitrary collection queries. Explicit materializations use Swift-JSON's released compiler (§9.3).
 - No image processing or media metadata.
 - No custom Liquid grammar or preprocessing. The optional adapter supports ordinary Liquid 2.0 values and Swift-Liquid's released closed-system profile.
 
@@ -116,9 +116,16 @@ let configuration = ContentConfiguration(
       "format": { "markdown": { "frontmatter": "yaml" } },
       "schema": "schemas/post.schema.json",
       "id": "relativePathWithoutExtension",
-      "references": { "/author": "authors", "/tags/*": "tags" }
-    }
+      "references": { "/author": "authors" }
+    },
+    "authors": { "mode": "records", "sources": [{ "directory": "authors" }],
+                 "format": "yaml", "schema": "schemas/author.schema.json", "id": { "field": "/slug" } }
   },
+  "materializations": {
+    "articles": { "from": "posts", "transform": "transforms/article.jq", "schema": "schemas/article.schema.json",
+                  "bindings": { "author": { "reference": "/author" } } }
+  },
+  "materializationLimits": { "maxSourceBytes": 1048576 },
   "views": {
     "recentPosts": {
       "from": "posts",
@@ -143,6 +150,9 @@ let configuration = ContentConfiguration(
 - `version` is required and must be `1`.
 - A mistyped option is always an error. It never falls back to a default.
 - Collection order in the manifest is preserved. It defines collection order in the snapshot and in exports.
+- `materializations` is an ordered object. Each declaration requires `from`, root-relative `transform` file and `schema`; its ordered `bindings` object maps ASCII variable names to `reference` and optional `ifMissing` (`error` or `null`). References must exactly match declarations on the base source.
+- Optional `materializationLimits` accepts the established load-wide limit names as finite nonnegative integers. Omitted values use the Swift defaults. Native per-definition metric configuration remains a Swift API.
+- Manifest decoding does not read transform files. Malformed declarations report manifest-relative locations and JSON Pointers.
 
 ---
 
@@ -390,8 +400,23 @@ Target values are the exact validated entry data, without entry wrappers, metada
 expansion. Resolution uses this load's base indexes; base references still target base
 collections only.
 
-Manifest syntax, external transform files, external input providers, derived-to-derived inputs,
-recursive derivation and arbitrary collection access are outside this slice.
+The version 1 manifest may specify a root-relative transform file. Swift callers may use the
+existing `transform: String` inline initializer or explicitly pass `transform: .file(path)`.
+The public `transform` property is now `ContentTransformSource` (`.inline` or `.file`), a pre-1.0
+source API migration; file-backed values never pretend to contain inline source. External input
+providers, derived-to-derived inputs, recursive derivation and arbitrary collection access remain
+outside this slice.
+
+A transform file is admitted during loading, not manifest decoding. Absolute paths, `..`, NUL,
+invalid paths and symlink escapes are rejected. The resolved path is compared to the root by exact
+UTF-8 components. The file is opened nonblocking, checked as a regular file, read with a finite
+allowance, strictly decoded as UTF-8 without trimming or BOM removal, and checked for cancellation.
+Compilation diagnostics identify the relative file and byte offset when available. A file path is
+read once per load and cached by its normalized relative path; aliases are separate physical reads.
+Each declaration still charges its own source bytes against `maxSourceBytes`. Physical reads count
+toward `maxFileBytes`, `maxTotalBytes` and `maxFiles`. The exact admitted bytes go to both the
+compiler and generation hash. This is a trusted-local-filesystem model: containment checks and open
+are not atomic against adversarial concurrent filesystem mutation; broader hardening is CC05.
 
 After the entire base passes schema, identity and reference checks, the loader compiles each
 transform once per load using the released Swift-JSON `JSONTransform` product and exactly its
@@ -407,7 +432,9 @@ snapshot lookups, exports and the resident adapter use the existing interfaces. 
 prevents publication; a failed reload retains the prior snapshot and its annotations.
 
 The generation includes definitions in declaration order, the exact source, output schema
-input and finite policies using length-delimited deterministic fields. Binding names, exact
+input and finite policies using length-delimited deterministic fields. File-backed definitions
+also include their source kind, relative path and admitted bytes. Existing inline-only encodings
+remain unchanged. Binding names, exact
 patterns, missing policies, declaration order, selected targets, nullability and binding limits
 are included when bindings are present. Configurations without materializations and definitions
 without bindings retain their established generation behavior. Referenced base input changes
@@ -480,6 +507,20 @@ conservative logical weight. Schema validation, input loading, caller-owned work
 Markdown bodies are not charged as transform work or generated JSON retention. These logical
 weights do not bound process RSS or allocator overhead. Checked arithmetic fails closed.
 Cancellation remains `CancellationError`; native resource failures map to `limitExceeded`.
+
+The manifest `materializationLimits` keys and defaults match the Swift policy:
+
+| Key | Default |
+|---|---:|
+| `maxDefinitions` | 64 |
+| `maxSourceBytes` | 1,048,576 |
+| `maxInputRecords`, `maxOutputRecords` | 200,000 each |
+| `maxWorkUnits` | 256,000,000 |
+| `maxRetainedOutputBytes` | 268,435,456 |
+| `maxBindingsPerDefinition` | 64 |
+| `maxBindingDeclarationBytes` | 1,048,576 |
+| `maxReferenceItemsPerEntry` | 10,000 |
+| `maxReferenceItems` | 1,000,000 |
 
 Caller-owned binding preparation also has finite defaults: 64 bindings per definition,
 1 MiB aggregate declaration bytes (UTF-8 names and patterns plus a policy byte per binding),
@@ -679,10 +720,10 @@ The executable is `swift-content` (target `ContentCLI` holds the logic; ADR 0006
 | `swift-content check [--root DIR] [--config FILE] [--format text\|json]` | Loads and validates everything and reports every problem. |
 | `swift-content export [--root DIR] [--config FILE] [--collection NAME \| --view NAME] [-o FILE] [--pretty]` | Writes deterministic JSON of the whole snapshot, one collection or one view. |
 
-- **Exit codes:** `0` success, `1` content errors (or an output file that cannot be written), `2` usage, manifest or configuration errors (including a missing root, an unknown collection or view for export), `130` interrupted.
+- **Exit codes:** `0` success; `1` content errors, missing/unreadable/invalid-UTF-8 transform files, transform runtime or output-schema failures, or an output file that cannot be written; `2` usage, malformed manifests, configuration or transform compilation errors (including a missing root and unknown export selection); `130` interrupted.
 - **Streams:** stdout carries only the result. `check --format text` prints a summary on success; errors go to stderr as `path:line: error: message [code; collection …; at /pointer; schema …]` lines, which editors and Xcode turn into links, followed by a `✗ N errors in M files` summary. Paths are shown as `--root` + the root-relative path. `check --format json` writes one report object to stdout in both cases (`{"valid": true, "generation", "collections", "views"}` or `{"valid": false, "errors": […], "truncated"}`).
 - **Colors** only on a terminal and only when `NO_COLOR` is unset and `TERM` is not `dumb`.
-- **Export shape:** `{"generation", "collections": {name: [entry…] or entry}, "views": {name: [entry…] or [{"key", "entries"}]}}`; each entry is `{"id", "source", "data", "html"}` with `id` and `html` only when present. Numbers keep their exact spelling, keys their source order. Strings are escaped by Swift-JSON's writer (control characters as `\u00XX`).
+- **Export shape:** `{"generation", "collections": {name: [entry…] or entry}, "views": {name: [entry…] or [{"key", "entries"}]}}`; each entry is `{"id", "source", "data", "html"}` with `id` and `html` only when present. Numbers retain exact values (computed values may use an equivalent exponent spelling), and keys keep source order. Strings are escaped by Swift-JSON's writer (control characters as `\u00XX`).
 - **`--output`** writes a temporary sibling file and renames it over the target, so readers never see a partial file. On any content error nothing is written and an earlier export stays in place.
 - **Ctrl-C** cancels the load cooperatively and exits `130`; a second Ctrl-C terminates immediately.
 - `--help`, `help <command>` and `--version` print to stdout and exit `0`.
@@ -691,7 +732,7 @@ The executable is `swift-content` (target `ContentCLI` holds the logic; ADR 0006
 
 | Product / target | Depends on | Contents |
 |---|---|---|
-| `ContentCollections` | Swift-JSON (`JSON`, `JSONSchema`), swift-crypto | Configuration, loader, JSON format, schemas, identity, references, views, snapshot, store, errors |
+| `ContentCollections` | Swift-JSON (`JSON`, `JSONSchema`, `JSONTransform`), swift-crypto | Configuration, loader, JSON format, schemas, identity, references, views, snapshot, store, errors |
 | `ContentCollectionsMarkdown` | ContentCollections, Swift-GFM | Markdown + frontmatter format; the frontmatter decoder is injected |
 | `ContentCollectionsYAML` | ContentCollections, Swift-YAML | YAML format and the `.yaml` frontmatter decoder |
 | `ContentCollectionsTOML` | ContentCollections, Swift-TOML | TOML format |
@@ -727,8 +768,8 @@ Every slice ends with:
 | **CC02.2** ✓ | Resident Markdown representations | Explicitly trusted Markdown bodies render as prepared HTML flow fragments |
 | **CC02.3** ✓ | Authored schema descriptors | A small, explicitly authored annotation subset is exposed without schema inference |
 | **CC03.1** ✓ | Single-collection native materialization | An authored transform produces schema-validated prepared records for resident Liquid |
-| **CC03.2** | Materialization reference bindings | Exact, bounded declared reference bindings prepare self-contained records |
-| **CC03.3** | Declarative materialization experience | Manifest declarations and file-based transform sources with explicit limits |
+| **CC03.2** ✓ | Materialization reference bindings | Exact, bounded declared reference bindings prepare self-contained records |
+| **CC03.3** | Declarative materialization | Version 1 manifests and bounded file-backed transforms produce prepared records |
 | **v1.0** | API review, DocC, README, tag | The public API is frozen for 1.x |
 | **CC05** (follow-up) | Bound resident construction before admission | Qualify a construction strategy that bounds temporary projection allocations without publishing a partial environment |
 

@@ -5,6 +5,7 @@ struct RelativePath: Hashable {
     let components: [String]
 
     init(_ text: String, allowRoot: Bool = false) throws(ContentError) {
+        if text.utf8.contains(0) { throw ContentError(.configuration, "path contains a NUL byte") }
         if text.hasPrefix("/") || text.hasPrefix("~") {
             throw ContentError(.pathOutsideRoot, "path must be relative to the content root")
         }
@@ -100,6 +101,11 @@ struct ContentRoot {
         path.components.reduce(url) { $0.appendingPathComponent($1) }
     }
 
+    static func contains(_ candidate: [String], root: [String], allowEqual: Bool) -> Bool {
+        guard candidate.count >= root.count, allowEqual || candidate.count > root.count else { return false }
+        return zip(candidate.prefix(root.count), root).allSatisfy { $0.0.utf8.elementsEqual($0.1.utf8) }
+    }
+
     /// Checks that `path` exists as a regular file whose real location is inside the root.
     func checkedFile(_ path: RelativePath) throws(ContentError) -> URL {
         let candidate = fileURL(path)
@@ -116,7 +122,7 @@ struct ContentRoot {
 
     func ensureInside(_ candidate: URL, _ path: RelativePath) throws(ContentError) {
         let real = candidate.resolvingSymlinksInPath().pathComponents
-        guard real.count > resolvedComponents.count, Array(real.prefix(resolvedComponents.count)) == resolvedComponents else {
+        guard Self.contains(real, root: resolvedComponents, allowEqual: false) else {
             throw ContentError(.pathOutsideRoot, "symbolic link points outside the content root", location: ContentLocation(file: path.string))
         }
     }
@@ -130,7 +136,7 @@ struct ContentRoot {
         }
         if !directory.components.isEmpty {
             let real = base.resolvingSymlinksInPath().pathComponents
-            guard Array(real.prefix(resolvedComponents.count)) == resolvedComponents else {
+            guard Self.contains(real, root: resolvedComponents, allowEqual: true) else {
                 throw ContentError(.pathOutsideRoot, "source directory resolves outside the content root", location: ContentLocation(file: directory.string))
             }
         }

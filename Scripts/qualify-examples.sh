@@ -16,6 +16,61 @@ swift run -c release --skip-build swift-content check --root Examples/Blog/conte
 swift run -c release --skip-build swift-content export --root Examples/Blog/content > "$tmp_dir/first.json"
 swift run -c release --skip-build swift-content export --root Examples/Blog/content > "$tmp_dir/second.json"
 cmp "$tmp_dir/first.json" "$tmp_dir/second.json"
+swift run -c release --skip-build swift-content export --root Examples/Blog/content --collection articles > "$tmp_dir/articles.json"
+swift run -c release --skip-build swift-content export --root Examples/Blog/content --view publishedArticles > "$tmp_dir/view.json"
+grep -q '"authorName":"Grace Hopper"' "$tmp_dir/articles.json"
+grep -q '"authorName":"Grace Hopper"' "$tmp_dir/view.json"
+swift run -c release --skip-build swift-content check --root Examples/Blog/content --config legacy-content.json --format json > "$tmp_dir/legacy.json"
+grep -q '60a015dfd2714b0892167025cad59e39ce00b0686832db205175ede872c31296' "$tmp_dir/legacy.json"
+
+# Exercise real CLI failure classification and output-file atomicity on a disposable content tree.
+cp -R Examples/Blog/content "$tmp_dir/broken"
+printf 'previous' > "$tmp_dir/output.json"
+printf '[' > "$tmp_dir/broken/transforms/article.jq"
+if swift run -c release --skip-build swift-content export --root "$tmp_dir/broken" -o "$tmp_dir/output.json" > "$tmp_dir/failed.out" 2> "$tmp_dir/failed.err"; then
+  echo 'invalid transform unexpectedly succeeded' >&2; exit 1
+else
+  status=$?
+fi
+[[ "$status" -eq 2 && ! -s "$tmp_dir/failed.out" && -s "$tmp_dir/failed.err" ]]
+[[ "$(cat "$tmp_dir/output.json")" == 'previous' ]]
+printf 'error("private")' > "$tmp_dir/broken/transforms/article.jq"
+if swift run -c release --skip-build swift-content export --root "$tmp_dir/broken" -o "$tmp_dir/output.json" > "$tmp_dir/failed.out" 2> "$tmp_dir/failed.err"; then
+  echo 'failing transform unexpectedly succeeded' >&2; exit 1
+else
+  status=$?
+fi
+[[ "$status" -eq 1 && ! -s "$tmp_dir/failed.out" && -s "$tmp_dir/failed.err" ]]
+[[ "$(cat "$tmp_dir/output.json")" == 'previous' ]]
+rm "$tmp_dir/broken/transforms/article.jq"
+if swift run -c release --skip-build swift-content check --root "$tmp_dir/broken" > "$tmp_dir/failed.out" 2> "$tmp_dir/failed.err"; then
+  echo 'missing transform unexpectedly succeeded' >&2; exit 1
+else
+  status=$?
+fi
+[[ "$status" -eq 1 && ! -s "$tmp_dir/failed.out" && -s "$tmp_dir/failed.err" ]]
+printf '\377' > "$tmp_dir/broken/transforms/article.jq"
+if swift run -c release --skip-build swift-content check --root "$tmp_dir/broken" > "$tmp_dir/failed.out" 2> "$tmp_dir/failed.err"; then
+  echo 'invalid UTF-8 unexpectedly succeeded' >&2; exit 1
+else
+  status=$?
+fi
+[[ "$status" -eq 1 && ! -s "$tmp_dir/failed.out" && -s "$tmp_dir/failed.err" ]]
+printf '.' > "$tmp_dir/broken/transforms/article.jq"
+if swift run -c release --skip-build swift-content export --root "$tmp_dir/broken" -o "$tmp_dir/output.json" > "$tmp_dir/failed.out" 2> "$tmp_dir/failed.err"; then
+  echo 'schema-invalid output unexpectedly succeeded' >&2; exit 1
+else
+  status=$?
+fi
+[[ "$status" -eq 1 && ! -s "$tmp_dir/failed.out" && -s "$tmp_dir/failed.err" ]]
+[[ "$(cat "$tmp_dir/output.json")" == 'previous' ]]
+printf '{"version":1,"collections":{},"materializations":{"bad":{"from":"x","transform":4}}}' > "$tmp_dir/broken/content.json"
+if swift run -c release --skip-build swift-content check --root "$tmp_dir/broken" > "$tmp_dir/failed.out" 2> "$tmp_dir/failed.err"; then
+  echo 'malformed manifest unexpectedly succeeded' >&2; exit 1
+else
+  status=$?
+fi
+[[ "$status" -eq 2 && ! -s "$tmp_dir/failed.out" && -s "$tmp_dir/failed.err" ]]
 
 swift run --package-path Examples/Basics Basics
 swift run --package-path Examples/Basics ResidentLiquid
