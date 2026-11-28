@@ -58,6 +58,7 @@ struct DeclarativeMaterializationTests {
             #"{"version":1,"collections":{},"materializations":{"a":{"from":"x","schema":"s","transform":7}}}"#,
             #"{"version":1,"collections":{},"materializations":{"a":{"from":"x","schema":"s","transform":"a","bindings":{"x":{"reference":"/a","ifMissing":"skip"}}}}}"#,
             #"{"version":1,"collections":{},"materializationLimits":{"maxSourceBytes":-1}}"#,
+            #"{"version":1,"collections":{},"materializationLimits":{"maxWorkUnits":18446744073709551615}}"#,
             #"{"version":1,"collections":{},"materializations":{"a":{},"a":{}}}"#,
         ] { #expect(throws: ContentLoadFailure.self) { try ContentConfiguration(manifest: Array(text.utf8)) } }
     }
@@ -207,9 +208,22 @@ struct DeclarativeMaterializationTests {
         let parsed = try ContentConfiguration(manifest: Array(text.utf8))
         #expect(parsed.materializations.map(\.name) == ["second", "first"])
         #expect(parsed.materializations[0].bindings.map(\.name) == ["b", "a"])
+        let limits = #"{"maxDefinitions":3,"maxSourceBytes":101,"maxInputRecords":102,"maxOutputRecords":103,"maxWorkUnits":104,"maxRetainedOutputBytes":105,"maxBindingsPerDefinition":6,"maxBindingDeclarationBytes":107,"maxReferenceItemsPerEntry":108,"maxReferenceItems":109}"#
+        let withLimits = text.replacingOccurrences(of: #""version":1,"#, with: #""version":1,"materializationLimits":"# + limits + ",")
+        let policy = try ContentConfiguration(manifest: Array(withLimits.utf8)).materializationLimits
+        #expect(policy.maxDefinitions == 3 && policy.maxSourceBytes == 101 && policy.maxInputRecords == 102)
+        #expect(policy.maxOutputRecords == 103 && policy.maxWorkUnits == 104 && policy.maxRetainedOutputBytes == 105)
+        #expect(policy.maxBindingsPerDefinition == 6 && policy.maxBindingDeclarationBytes == 107)
+        #expect(policy.maxReferenceItemsPerEntry == 108 && policy.maxReferenceItems == 109)
         let invalid = text.replacingOccurrences(of: "\"reference\":\"/b\"", with: "\"reference\":\"/missing\"")
         let failure = try #require(throws: ContentLoadFailure.self) { try ContentConfiguration(manifest: Array(invalid.utf8)) }
         #expect(failure.errors.contains { $0.location?.file == "content.json" && $0.pointer == "/materializations/second/bindings/b/reference" })
+        let badSource = declarativeManifest.replacingOccurrences(of: #""from":"posts""#, with: #""from":"unknown""#)
+        let sourceFailure = try #require(throws: ContentLoadFailure.self) { try ContentConfiguration(manifest: Array(badSource.utf8)) }
+        #expect(sourceFailure.errors.contains { $0.location?.file == "content.json" && $0.pointer == "/materializations/articles/from" })
+        let badView = declarativeManifest.replacingOccurrences(of: #""from":"articles""#, with: #""from":"unknown""#)
+        let viewFailure = try #require(throws: ContentLoadFailure.self) { try ContentConfiguration(manifest: Array(badView.utf8)) }
+        #expect(viewFailure.errors.contains { $0.location?.file == "content.json" && $0.pointer == "/views/publishedArticles/from" })
     }
 
     @Test("file and aggregate limits include transform reads")
@@ -290,5 +304,26 @@ struct DeclarativeMaterializationTests {
         }
     }
     #endif
+
+    @Test("manifest missing policy and load-wide limits change file-backed generation")
+    func bindingAndLimitIdentity() async throws {
+        let root = try TempContent(declarativeFiles)
+        let normal = try ContentConfiguration(manifest: Array(declarativeManifest.utf8))
+        let optionalText = declarativeManifest.replacingOccurrences(of: #"{"reference":"/author"}"#,
+            with: #"{"reference":"/author","ifMissing":"null"}"#)
+        let optional = try ContentConfiguration(manifest: Array(optionalText.utf8))
+        let limitedText = declarativeManifest.replacingOccurrences(of: #""views":{"publishedArticles"#,
+            with: #""materializationLimits":{"maxSourceBytes":65536},"views":{"publishedArticles"#)
+        let limited = try ContentConfiguration(manifest: Array(limitedText.utf8))
+        let first = try await root.load(normal)
+        let second = try await root.load(optional)
+        let third = try await root.load(limited)
+        #expect(first.generation != second.generation)
+        #expect(first.generation != third.generation)
+        #expect(try first.records("articles")[0].data == second.records("articles")[0].data)
+        try root.write("post.json", #"{"title":"Hello"}"#)
+        let missing = try await root.load(optional)
+        #expect(try missing.records("articles")[0].value(at: "/author") == .null)
+    }
 
 }

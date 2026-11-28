@@ -260,6 +260,16 @@ private struct ManifestReader {
                 }
             }
         }
+        if !configuration.materializations.isEmpty {
+            let preparedNames = Set(configuration.materializations.map(\.name))
+            for view in configuration.views {
+                if let source = configuration.collections.first(where: { $0.name == view.from }) {
+                    if source.mode != .records { fail("view source must be a records collection", at: ["views", view.name, "from"]) }
+                } else if !preparedNames.contains(view.from) {
+                    fail("view source must name a base or prepared records collection", at: ["views", view.name, "from"])
+                }
+            }
+        }
     }
 
     mutating func materialization(_ name: String, _ value: JSON, at path: [String]) -> ContentMaterializationDefinition? {
