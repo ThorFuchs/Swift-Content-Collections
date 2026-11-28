@@ -57,6 +57,14 @@ struct ExactIdentityTests {
         }
     }
 
+    @Test("reference value equality preserves exact property-name identity")
+    func exactReferenceEquality() {
+        let first = ContentReference("/\u{00E9}", to: "authors")
+        let second = ContentReference("/e\u{0301}", to: "authors")
+        #expect(first != second)
+        #expect(Set([first, second]).count == 2)
+    }
+
     @Test("canonically equivalent reference property names remain separate declarations and selections")
     func exactReferencePatterns() async throws {
         let root = try TempContent([
