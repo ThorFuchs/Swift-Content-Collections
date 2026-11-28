@@ -19,5 +19,9 @@ let package = Package(
             .product(name: "Liquid", package: "Swift-Liquid"),
             .product(name: "Vapor", package: "vapor"),
         ]),
+        .testTarget(name: "WebsiteTests", dependencies: [
+            "Website",
+            .product(name: "Liquid", package: "Swift-Liquid"),
+        ]),
     ]
 )
