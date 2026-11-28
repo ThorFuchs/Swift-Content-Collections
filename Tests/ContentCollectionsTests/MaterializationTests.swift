@@ -1,5 +1,6 @@
 @testable import ContentCollections
 import Foundation
+import Dispatch
 import JSON
 import JSONTransform
 import Testing
@@ -44,6 +45,10 @@ struct MaterializationTests {
         #expect(try articles[1].value(at: "/total") == .value(try JSON.parse("0.2")))
         #expect(try articles[0].value(at: "/composed") == .value(1))
         #expect(try articles[0].value(at: "/decomposed") == .value(2))
+        guard case .object(let transformed) = articles[0].data else {
+            Issue.record("Expected an object"); return
+        }
+        #expect(transformed.members.map(\.key) == ["headline", "total", "composed", "decomposed"])
         #expect(try snapshot.entry("articles", id: "b")?.id == "b")
         #expect(try snapshot.view("recent").entries.map(\.id) == ["b", "a"])
         #expect(try snapshot.annotations(in: "articles")["headline"]?.title == "Output headline")
@@ -62,6 +67,11 @@ struct MaterializationTests {
         #expect(try records[0].value(at: "/nullable") == .null)
         #expect(try records[1].value(at: "/nullable") == .absent)
         #expect(try records[0].data == snapshot.records("posts")[0].data)
+        let source = try snapshot.records("posts")[0].data
+        guard case .object(let sourceObject) = source, case .object(let copiedObject) = records[0].data else {
+            Issue.record("Expected objects"); return
+        }
+        #expect(copiedObject.members.map(\.key) == sourceObject.members.map(\.key))
         let duplicateFiles = ["generic.schema.json": genericSchema, "posts/a.json": #"{"x":1}"#, "posts/b.json": #"{"x":1}"#]
         let duplicateRoot = try TempContent(duplicateFiles)
         let config = ContentConfiguration(collections: [.records("posts", sources: [.directory("posts")], schema: "generic.schema.json", id: .none)],
@@ -258,10 +268,10 @@ struct MaterializationResourceTests {
 
 private struct SignallingFormat: ContentFormat {
     let value: JSON
-    let decoded: AsyncStream<Void>.Continuation
+    let decoded: DispatchSemaphore
     var identity: String { "cancellation-test" }
     func decode(_ bytes: [UInt8], context: ContentFormatContext) throws -> [ContentDecodedItem] {
-        decoded.yield(())
+        decoded.signal()
         return [ContentDecodedItem(data: value)]
     }
 }
@@ -270,52 +280,59 @@ private struct SignallingFormat: ContentFormat {
 struct MaterializationCancellationTests {
     @Test("native execution reports cancellation during materialization")
     func nativeExecutionCancellation() async throws {
-        let stream = AsyncStream<Void>.makeStream()
+        let started = DispatchSemaphore(value: 0)
         let array: [JSON] = Array(repeating: 1, count: 500_000)
         let value = JSON.object(try JSONObject(members: [.init("work", value: .array(array))], limits: .offline))
         let program = try JSONTransformProgram.compile("reduce .work[] as $n (0; . + $n) | {sum: .}")
         var limits = JSONTransformLimits(profile: .offline)
         limits[.workUnits] = 1_000_000_000
         limits.json[.workUnits] = 1_000_000_000
+        limits.json[.numericWorkUnits] = 1_000_000_000
         let executionLimits = limits
         let task = Task.detached {
-            stream.continuation.yield(())
+            started.signal()
             return try materializationOutput(program, input: value, limits: executionLimits,
                                              collection: "prepared", location: ContentLocation(file: "input.json"))
         }
-        for await _ in stream.stream { break }
-        try await Task.sleep(for: .milliseconds(300))
-        task.cancel()
+        // A dedicated dispatch thread sends cancellation even when concurrent debug
+        // schema tests saturate the cooperative executor.
+        DispatchQueue.global(qos: .userInteractive).async {
+            started.wait()
+            Thread.sleep(forTimeInterval: 0.1)
+            task.cancel()
+        }
         do {
             _ = try await task.value
             Issue.record("A cancelled native invocation returned output")
         } catch let failure as JSONTransformFailure {
-            #expect(failure.category == .cancelled)
+            #expect(failure.category == .cancelled, "native failure \(failure.code), metric \(failure.metric ?? "none")")
         } catch {
             Issue.record("Expected native transform cancellation, got \(error)")
         }
-        stream.continuation.finish()
     }
 
     @Test("cancelling a large transformation propagates cancellation without a snapshot")
     func cancellation() async throws {
         let root = try TempContent(["schema.json": genericSchema])
-        let stream = AsyncStream<Void>.makeStream()
+        let decoded = DispatchSemaphore(value: 0)
         let array: [JSON] = Array(repeating: 1, count: 500_000)
         let value = JSON.object(try JSONObject(members: [.init("work", value: .array(array))], limits: .offline))
-        let format = SignallingFormat(value: value, decoded: stream.continuation)
+        let format = SignallingFormat(value: value, decoded: decoded)
         var execution = JSONTransformLimits(profile: .offline)
         execution[.workUnits] = 1_000_000_000
         execution.json[.workUnits] = 1_000_000_000
+        execution.json[.numericWorkUnits] = 1_000_000_000
         let config = ContentConfiguration(collections: [.records("items", sources: [.inline(name: "input.json", bytes: [])], format: format, schema: "schema.json")],
             materializations: [.init("prepared", from: "items", transform: "reduce .work[] as $n (0; . + $n) | {sum: .}",
                                      schema: "schema.json", executionLimits: execution)],
             materializationLimits: .init(maxWorkUnits: 1_000_000_000))
         let rootURL = root.url
         let task = Task.detached { try await ContentLoader(root: rootURL, configuration: config).load() }
-        for await _ in stream.stream { break }
-        try await Task.sleep(for: .milliseconds(300))
-        task.cancel()
+        DispatchQueue.global(qos: .userInteractive).async {
+            decoded.wait()
+            Thread.sleep(forTimeInterval: 0.3)
+            task.cancel()
+        }
         do {
             _ = try await task.value
             Issue.record("A cancelled load returned a snapshot")
@@ -324,6 +341,5 @@ struct MaterializationCancellationTests {
         } catch {
             Issue.record("Expected cancellation, got \(error)")
         }
-        stream.continuation.finish()
     }
 }
