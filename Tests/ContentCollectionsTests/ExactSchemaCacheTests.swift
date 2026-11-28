@@ -37,6 +37,13 @@ struct ExactSchemaCacheTests {
         let snapshot = try await root.load(configuration)
         #expect(try snapshot.annotations(in: "first")[JSONKey("value")]?.title == "First")
         #expect(try snapshot.annotations(in: "second")[JSONKey("value")]?.title == "Second")
+        let identical = try await root.load(configuration)
+        #expect(snapshot.generation == identical.generation)
+        try root.write(decomposed, #"{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"value":{"type":"string","title":"Revised"}}}"#)
+        let changed = try await root.load(configuration)
+        #expect(snapshot.generation != changed.generation)
+        #expect(try snapshot.annotations(in: "second")[JSONKey("value")]?.title == "Second")
+        #expect(try changed.annotations(in: "second")[JSONKey("value")]?.title == "Revised")
     }
 }
 #endif

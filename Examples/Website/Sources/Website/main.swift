@@ -36,6 +36,14 @@ func admittedAuthorURL(_ text: String) -> String? {
           parts.port.map({ (1...65_535).contains($0) }) ?? true,
           let authority = text.components(separatedBy: "://").dropFirst().first?.split(whereSeparator: { "/?#".contains($0) }).first,
           !authority.hasSuffix(":"), parts.url != nil else { return nil }
+    let hasPort: Bool
+    if authority.hasPrefix("[") {
+        guard let close = authority.firstIndex(of: "]") else { return nil }
+        hasPort = authority.index(after: close) != authority.endIndex
+    } else {
+        hasPort = authority.contains(":")
+    }
+    guard !hasPort || parts.port != nil else { return nil }
     return text
 }
 
@@ -175,6 +183,10 @@ func escape(_ text: String) -> String {
     text.replacingOccurrences(of: "&", with: "&amp;").replacingOccurrences(of: "<", with: "&lt;").replacingOccurrences(of: ">", with: "&gt;")
 }
 
+func visibleDiagnostic(_ failure: String?, development: Bool) -> String? {
+    development ? failure : nil
+}
+
 let templates = try loadTemplates()
 let site = Site(root: contentRoot, templates: templates)
 await site.reload()
@@ -189,11 +201,11 @@ let isDevelopment = app.environment == .development
 
 /// Renders one page template with the snapshot context plus page variables.
 func page(_ name: String, generation: PreparedGeneration?, failure: String?, _ variables: [LiquidObject.Entry] = []) async throws -> Response {
+    let diagnostic = visibleDiagnostic(failure ?? (generation == nil ? "no content loaded" : nil), development: isDevelopment)
     guard let generation else {
-        let failure = failure ?? "no content loaded"
-        return html("<h1>Content failed to load</h1><pre>\(isDevelopment ? escape(failure) : "")</pre>", status: .internalServerError)
+        return html("<h1>Content failed to load</h1><pre>\(diagnostic.map(escape) ?? "")</pre>", status: .internalServerError)
     }
-    return html(try await generation.render(name, variables: variables, diagnostic: isDevelopment ? failure : nil))
+    return html(try await generation.render(name, variables: variables, diagnostic: diagnostic))
 }
 
 app.get { _ in

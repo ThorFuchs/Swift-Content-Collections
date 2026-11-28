@@ -320,6 +320,7 @@ The new parser packages must satisfy these rules.
 - Every collection names exactly one JSON Schema file using **Draft 2020-12**.
   - Swift-JSON's `JSONSchemaCompiler` compiles it once per load.
   - Swift-JSON's `JSONSchemaValidator` validates each entry.
+  - Schema-cache paths use exact UTF-8 identity: canonically equivalent but byte-distinct paths never share a validator or annotation catalogue.
 - `$ref` may point inside the same file. It may also point to another schema file listed under `schemas` in the configuration; those files are registered offline. Remote references are an error.
 - Validation errors are reported with the entry location, the instance JSON Pointer, the schema keyword location and a message. Annotations never change data.
 - Each successful snapshot retains a compact per-collection catalogue of direct
@@ -709,7 +710,9 @@ Projection is in memory. Rendering does no I/O and never touches another generat
 
 ### Vapor
 
-`Examples/Website` shows a Vapor 4 site: one `ContentStore`, a `ContentLiquid` per successful reload, a development watcher that polls the content tree and a banner with the collected errors while a broken edit keeps the previous snapshot online. It uses Vapor and Swift-Liquid directly; Swift-Liquid-Vapor can take over rendering once it is released.
+`Examples/Website` shows a Vapor 4 site using the Blog's declarative content. Each request captures one immutable host generation containing its snapshot, ordinary projection, resident environment, templates and rendering policy. Lookups and rendering use that captured generation. A candidate is published only after content loading and resident admission succeed; a later admitted reload cannot be replaced by an earlier completion. Development diagnostics are separate from generation identity and are not sent in production responses.
+
+The `/articles` route and the static rendering witness use the same closed-system template, authored output descriptors and explicitly trusted local-author Markdown policy. Their complete HTML bytes agree. External author links must be absolute HTTP or HTTPS URLs admitted by the reference host; malformed or unsupported URLs are omitted. HTML escaping is separate and neither this URL policy nor Markdown trust is a general sanitizer. The host uses Vapor and Swift-Liquid directly, without the unreleased Swift-Liquid-Vapor adapter.
 
 ## 14. CLI
 
@@ -769,9 +772,17 @@ Every slice ends with:
 | **CC02.3** ✓ | Authored schema descriptors | A small, explicitly authored annotation subset is exposed without schema inference |
 | **CC03.1** ✓ | Single-collection native materialization | An authored transform produces schema-validated prepared records for resident Liquid |
 | **CC03.2** ✓ | Materialization reference bindings | Exact, bounded declared reference bindings prepare self-contained records |
-| **CC03.3** | Declarative materialization | Version 1 manifests and bounded file-backed transforms produce prepared records |
-| **v1.0** | API review, DocC, README, tag | The public API is frozen for 1.x |
-| **CC05** (follow-up) | Bound resident construction before admission | Qualify a construction strategy that bounds temporary projection allocations without publishing a partial environment |
+| **CC03.3** ✓ | Declarative materialization | Version 1 manifests and bounded file-backed transforms produce prepared records |
+| **CC04** | Reference consumer and API qualification | One-generation host, static/live rendering equivalence, API review and distribution recommendation |
+| **CC05** | Operational correctness and resource hardening | Qualify the bounds and publication contracts listed below without a new resource framework |
+| **CC06** | Distribution, documentation and API freeze | Resolve adapter distribution, document and freeze the 1.x API |
+| **RC1** | Release-candidate qualification | Qualify the actual release candidates across supported platforms and consumers |
+| **v1.0** | Publication | Publish the approved, qualified 1.0.0 release |
+
+CC05 must review bounded file and manifest admission, filesystem trust and confinement,
+base-reference traversal bounds, temporary resident-tree construction, cancellation
+immediately before publication, overlapping core reloads, and deterministic generation
+identity. The static publisher remains a separate post-v1 package.
 
 Swift-YAML, Swift-TOML and Swift-CSV are developed as separate portfolio packages, in parallel with S1–S3. The mapping rules in §6 are their acceptance criteria.
 

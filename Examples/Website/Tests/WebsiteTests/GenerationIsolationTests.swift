@@ -105,15 +105,22 @@ struct GenerationIsolationTests {
 
     @Test("author URL policy admits only absolute HTTP and HTTPS links")
     func authorURLs() {
-        for value in ["https://example.org/grace", "http://example.org/a?x=1&y=2", "HTTPS://example.org/"] {
+        for value in ["https://example.org/grace", "http://example.org/a?x=1&y=2", "HTTPS://example.org/", "http://[::1]:8080/"] {
             #expect(admittedAuthorURL(value) == value)
         }
         for value in ["javascript:alert(1)", "data:text/html,x", "//example.org", "https:example.org",
                       "https://user@example.org/", "https://example.org/a b", "https://example.org/\nhi",
                       "https://example.org\\@evil.example/", "https://", "https://example.org:bad/",
-                      "https://example.org/%ZZ", "https://example.org:65536/", "https://example.org:/"] {
+                      "https://example.org/%ZZ", "https://example.org:65536/", "https://example.org:/",
+                      "https://example.org:999999999999999999999999999999/"] {
             #expect(admittedAuthorURL(value) == nil)
         }
+    }
+
+    @Test("production rendering does not expose development diagnostics")
+    func diagnostics() {
+        #expect(visibleDiagnostic("private path", development: false) == nil)
+        #expect(visibleDiagnostic("private path", development: true) == "private path")
     }
 
     @Test("resident prepared articles match the Blog fixture and refuse hostile author links")
@@ -130,14 +137,34 @@ struct GenerationIsolationTests {
         #expect(try await generation.renderArticles() == expected)
         let author = root.appendingPathComponent("authors/grace.yaml")
         let authored = try String(contentsOf: author, encoding: .utf8)
-        try authored.replacingOccurrences(of: "Grace Hopper", with: "<Grace>")
-            .replacingOccurrences(of: "https://example.org/grace", with: "javascript:alert(1)")
+        try authored.replacingOccurrences(of: "https://example.org/grace", with: "javascript:alert(1)")
             .write(to: author, atomically: true, encoding: .utf8)
         await site.reload()
         let changed = try #require(await site.current)
         let html = try await changed.renderArticles()
-        #expect(html.contains("&lt;Grace&gt;"))
+        #expect(html.contains("Grace Hopper"))
         #expect(!html.contains("javascript:"))
-        #expect(!html.contains("<Grace>"))
+        #expect(!html.contains("<a href="))
+        try FileManager.default.removeItem(at: root)
+        #expect(try await changed.renderArticles() == html)
+    }
+
+    @Test("accepted author links and authored text are HTML-escaped")
+    func htmlEscaping() async throws {
+        let base = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../..").standardizedFileURL
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("website-escape-\(UUID().uuidString)")
+        try FileManager.default.copyItem(at: base.appendingPathComponent("Blog/content"), to: root)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let author = root.appendingPathComponent("authors/grace.yaml")
+        let text = try String(contentsOf: author, encoding: .utf8)
+        try text.replacingOccurrences(of: "Grace Hopper", with: "<Grace>")
+            .replacingOccurrences(of: "https://example.org/grace", with: "https://example.org/?x=1&y=2")
+            .write(to: author, atomically: true, encoding: .utf8)
+        let site = Site(root: root)
+        await site.reload()
+        let generation = try #require(await site.current)
+        let html = try await generation.renderArticles()
+        #expect(html.contains("&lt;Grace&gt;"))
+        #expect(html.contains("href=\"https://example.org/?x=1&amp;y=2\""))
     }
 }
