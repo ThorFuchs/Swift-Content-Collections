@@ -1,10 +1,16 @@
 import ContentCollections
 import ContentCollectionsMarkdown
 import ContentCollectionsYAML
+import ContentCollectionsTOML
 import ContentCollectionsLiquid
 import Foundation
 import Liquid
 import Vapor
+#if canImport(Darwin)
+import Darwin
+#else
+import Glibc
+#endif
 
 // A small Vapor site rendering Liquid templates from a content snapshot.
 //
@@ -15,8 +21,33 @@ import Vapor
 
 let exampleRoot = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../..").standardizedFileURL
 let contentRoot = ProcessInfo.processInfo.environment["CONTENT_ROOT"].map { URL(fileURLWithPath: $0) }
-    ?? exampleRoot.appendingPathComponent("content")
+    ?? exampleRoot.deletingLastPathComponent().appendingPathComponent("Blog/content")
 let templateRoot = exampleRoot.appendingPathComponent("templates")
+
+/// Reference-host URL admission, separate from HTML escaping and Markdown trust.
+func admittedAuthorURL(_ text: String) -> String? {
+    guard !text.unicodeScalars.contains(where: { CharacterSet.whitespacesAndNewlines.contains($0) || CharacterSet.controlCharacters.contains($0) }),
+          !text.contains("\\"),
+          let parts = URLComponents(string: text),
+          let scheme = parts.scheme?.lowercased(), ["http", "https"].contains(scheme),
+          let host = parts.host, !host.isEmpty, parts.user == nil, parts.password == nil,
+          !host.unicodeScalars.contains(where: { CharacterSet.whitespacesAndNewlines.contains($0) || CharacterSet.controlCharacters.contains($0) }),
+          parts.string?.utf8.elementsEqual(text.utf8) == true,
+          parts.port.map({ (1...65_535).contains($0) }) ?? true,
+          let authority = text.components(separatedBy: "://").dropFirst().first?.split(whereSeparator: { "/?#".contains($0) }).first,
+          !authority.hasSuffix(":"), parts.url != nil else { return nil }
+    return text
+}
+
+private enum PreparedArticleTemplates {
+    static let source = "{% for article in views.publishedArticles %}{% render 'card' with article as article %}{% endfor %}"
+    static let partial = """
+<article><h2>{{ article.headline | escape }}</h2>
+<p>{{ article.headline.$descriptor.title | escape }}; {{ article.date }}; by {{ article.authorName | escape }}{% assign author_link = article.authorURL | author_url %}{% if author_link %} (<a href="{{ author_link | escape }}">site</a>){% endif %}; tags={{ article.tagLabels | join: ", " | escape }}; count={{ article.tagCount }}</p>
+{{ article.body.$html }}</article>
+
+"""
+}
 
 /// One fully admitted, immutable set of values used for an entire request.
 struct PreparedGeneration: Sendable {
@@ -24,13 +55,28 @@ struct PreparedGeneration: Sendable {
     let liquid: ContentLiquid
     let resident: LiquidSystemEnvironment
     let templates: [String: String]
+    let articleEngine: LiquidEngine
+    let articleTemplate: LiquidTemplate
+    let articleRegistry: LiquidTemplateRegistry
 
     init(snapshot: ContentSnapshot, templates: [String: String]) throws {
         self.snapshot = snapshot
         let liquid = try ContentLiquid(snapshot: snapshot)
         self.liquid = liquid
-        self.resident = try liquid.residentEnvironment()
+        if snapshot.collectionNames.contains("articles") {
+            let markdown = try ContentLiquid.MarkdownPolicy.trustedLocalAuthors(collections: ["articles"])
+            self.resident = try liquid.residentEnvironment(descriptors: ["articles"], markdown: markdown)
+        } else {
+            self.resident = try liquid.residentEnvironment()
+        }
         self.templates = templates
+        let urlFilter = LiquidFilter("author_url") { value, _, _ in
+            guard case .string(let text) = value, let safe = admittedAuthorURL(text) else { return .null }
+            return .string(safe)
+        }
+        self.articleEngine = try liquid.engine(filters: [urlFilter])
+        self.articleTemplate = try LiquidTemplate(PreparedArticleTemplates.source, extensionProfile: .closedSystemV1)
+        self.articleRegistry = try LiquidTemplateRegistry([.init("card", .raw(PreparedArticleTemplates.partial))])
     }
 
     func render(_ name: String, variables: [LiquidObject.Entry] = [], diagnostic: String? = nil) async throws -> String {
@@ -40,6 +86,10 @@ struct PreparedGeneration: Sendable {
         entries += variables
         guard let source = templates[name] else { throw Abort(.internalServerError) }
         return try await liquid.engine().render(template: source, context: LiquidObject(entries), templates: templates)
+    }
+
+    func renderArticles() async throws -> String {
+        try await articleEngine.render(articleTemplate, environment: resident, registry: articleRegistry)
     }
 }
 
@@ -56,7 +106,7 @@ actor Site {
 
     init(root: URL, templates: [String: String] = [:]) {
         // content.json, re-read on reload, may use json, yaml and markdown (with yaml frontmatter).
-        let formats = ContentFormatRegistry.standard.registeringYAML().registeringMarkdown(frontmatter: ["yaml": .yaml])
+        let formats = ContentFormatRegistry.standard.registeringYAML().registeringTOML().registeringMarkdown(frontmatter: ["yaml": .yaml])
         let store = ContentStore(root: root, formats: formats)
         self.load = { try await store.reload() }
         self.prepare = { snapshot in try PreparedGeneration(snapshot: snapshot, templates: templates) }
@@ -125,11 +175,16 @@ func escape(_ text: String) -> String {
     text.replacingOccurrences(of: "&", with: "&amp;").replacingOccurrences(of: "<", with: "&lt;").replacingOccurrences(of: ">", with: "&gt;")
 }
 
-let environment = try Environment.detect()
-let app = try await Application.make(environment)
 let templates = try loadTemplates()
 let site = Site(root: contentRoot, templates: templates)
 await site.reload()
+if CommandLine.arguments.contains("--render-static") {
+    guard let generation = await site.current else { throw Abort(.internalServerError) }
+    print(try await generation.renderArticles(), terminator: "")
+    exit(0)
+}
+let environment = try Environment.detect()
+let app = try await Application.make(environment)
 let isDevelopment = app.environment == .development
 
 /// Renders one page template with the snapshot context plus page variables.
@@ -144,6 +199,12 @@ func page(_ name: String, generation: PreparedGeneration?, failure: String?, _ v
 app.get { _ in
     let (generation, failure) = await site.capture()
     return try await page("index", generation: generation, failure: failure)
+}
+
+app.get("articles") { _ in
+    let (generation, _) = await site.capture()
+    guard let generation else { throw Abort(.serviceUnavailable) }
+    return html(try await generation.renderArticles())
 }
 
 app.get("posts", ":id") { request in

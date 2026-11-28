@@ -15,6 +15,7 @@ let package = Package(
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
             .product(name: "ContentCollectionsMarkdown", package: "Swift-Content-Collections"),
             .product(name: "ContentCollectionsYAML", package: "Swift-Content-Collections"),
+            .product(name: "ContentCollectionsTOML", package: "Swift-Content-Collections"),
             .product(name: "ContentCollectionsLiquid", package: "Swift-Content-Collections-Liquid"),
             .product(name: "Liquid", package: "Swift-Liquid"),
             .product(name: "Vapor", package: "vapor"),

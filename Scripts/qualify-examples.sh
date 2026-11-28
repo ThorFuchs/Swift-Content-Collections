@@ -84,6 +84,9 @@ swift run --package-path Examples/Blog --skip-build MaterializedArticles > "$tmp
 cmp "$tmp_dir/materialized-first.html" "$tmp_dir/materialized-second.html"
 cmp "$tmp_dir/materialized-first.html" Examples/Blog/expected-materialized.html
 swift build --package-path Examples/Website
+swift test --package-path Examples/Website
+swift run --package-path Examples/Website --skip-build Website --render-static > "$tmp_dir/static.html"
+cmp "$tmp_dir/static.html" Examples/Blog/expected-materialized.html
 swift run --package-path Examples/Website --skip-build Website serve --hostname 127.0.0.1 --port 18081 > "$tmp_dir/website.log" 2>&1 &
 website_pid=$!
 for attempt in {1..30}; do
@@ -107,3 +110,5 @@ if [[ ! -f "$tmp_dir/response" ]] ||
   echo 'Website did not render the expected post' >&2
   exit 1
 fi
+curl --fail --silent --show-error 'http://127.0.0.1:18081/articles' > "$tmp_dir/http-articles.html"
+cmp "$tmp_dir/static.html" "$tmp_dir/http-articles.html"

@@ -102,4 +102,42 @@ struct GenerationIsolationTests {
         await older.value
         #expect(await site.current?.snapshot === second)
     }
+
+    @Test("author URL policy admits only absolute HTTP and HTTPS links")
+    func authorURLs() {
+        for value in ["https://example.org/grace", "http://example.org/a?x=1&y=2", "HTTPS://example.org/"] {
+            #expect(admittedAuthorURL(value) == value)
+        }
+        for value in ["javascript:alert(1)", "data:text/html,x", "//example.org", "https:example.org",
+                      "https://user@example.org/", "https://example.org/a b", "https://example.org/\nhi",
+                      "https://example.org\\@evil.example/", "https://", "https://example.org:bad/",
+                      "https://example.org/%ZZ", "https://example.org:65536/", "https://example.org:/"] {
+            #expect(admittedAuthorURL(value) == nil)
+        }
+    }
+
+    @Test("resident prepared articles match the Blog fixture and refuse hostile author links")
+    func preparedArticles() async throws {
+        let base = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../..").standardizedFileURL
+        let fixture = base.appendingPathComponent("Blog/content")
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("website-blog-\(UUID().uuidString)")
+        try FileManager.default.copyItem(at: fixture, to: root)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let site = Site(root: root)
+        await site.reload()
+        let generation = try #require(await site.current)
+        let expected = try String(contentsOf: base.appendingPathComponent("Blog/expected-materialized.html"), encoding: .utf8)
+        #expect(try await generation.renderArticles() == expected)
+        let author = root.appendingPathComponent("authors/grace.yaml")
+        let authored = try String(contentsOf: author, encoding: .utf8)
+        try authored.replacingOccurrences(of: "Grace Hopper", with: "<Grace>")
+            .replacingOccurrences(of: "https://example.org/grace", with: "javascript:alert(1)")
+            .write(to: author, atomically: true, encoding: .utf8)
+        await site.reload()
+        let changed = try #require(await site.current)
+        let html = try await changed.renderArticles()
+        #expect(html.contains("&lt;Grace&gt;"))
+        #expect(!html.contains("javascript:"))
+        #expect(!html.contains("<Grace>"))
+    }
 }
