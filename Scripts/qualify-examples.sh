@@ -110,5 +110,16 @@ if [[ ! -f "$tmp_dir/response" ]] ||
   echo 'Website did not render the expected post' >&2
   exit 1
 fi
-curl --fail --silent --show-error 'http://127.0.0.1:18081/articles' > "$tmp_dir/http-articles.html"
+exec 4<>/dev/tcp/127.0.0.1/18081
+printf 'GET /articles HTTP/1.0\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&4
+IFS= read -r response_status <&4
+if [[ ! "$response_status" =~ ^HTTP/1\.[01][[:space:]]200 ]]; then
+  echo "Unexpected articles response: $response_status" >&2
+  exit 1
+fi
+while IFS= read -r response_header <&4; do
+  [[ "$response_header" == $'\r' ]] && break
+done
+cat <&4 > "$tmp_dir/http-articles.html"
+exec 4>&-
 cmp "$tmp_dir/static.html" "$tmp_dir/http-articles.html"
