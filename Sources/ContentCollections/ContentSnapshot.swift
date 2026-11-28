@@ -23,6 +23,14 @@ public struct ContentRecords: RandomAccessCollection, Sendable {
     public subscript(id id: String) -> ContentEntry? { idIndex[id].map { entries[$0] } }
 }
 
+/// Direct annotations authored on one top-level schema property.
+/// A nil member means that annotation was not authored.
+public struct ContentPropertyAnnotations: Sendable {
+    public let title: String?
+    public let description: String?
+    public let deprecated: Bool?
+}
+
 /// An immutable, fully validated result of one successful load.
 public final class ContentSnapshot: Sendable {
     enum Stored: Sendable {
@@ -38,14 +46,27 @@ public final class ContentSnapshot: Sendable {
     /// View names in configuration order.
     public let viewNames: [String]
     private let collections: [String: Stored]
+    private let annotationCatalog: [String: [JSONKey: ContentPropertyAnnotations]]
     private let references: [String: [ContentReference]]
     private let views: [String: ContentView]
 
     init(generation: ContentGeneration, loadedAt: Date, collectionNames: [String], collections: [String: Stored],
+         annotationCatalog: [String: [JSONKey: ContentPropertyAnnotations]],
          references: [String: [ContentReference]], views: [String: ContentView], viewNames: [String]) {
         self.generation = generation; self.loadedAt = loadedAt
         self.collectionNames = collectionNames; self.collections = collections
+        self.annotationCatalog = annotationCatalog
         self.references = references; self.views = views; self.viewNames = viewNames
+    }
+
+    /// Directly authored top-level property annotations for this collection.
+    /// Keys use JSON's exact Unicode-scalar identity. Properties without a supported
+    /// annotation are absent; this catalogue does not describe an effective schema.
+    public func annotations(in collection: String) throws(ContentError) -> [JSONKey: ContentPropertyAnnotations] {
+        guard collections[collection] != nil else {
+            throw ContentError(.unknownCollection, "no collection with this name", collection: collection)
+        }
+        return annotationCatalog[collection] ?? [:]
     }
 
     /// A view evaluated at load time.

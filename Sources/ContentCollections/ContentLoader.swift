@@ -80,6 +80,7 @@ public struct ContentLoader: Sendable {
         for definition in configuration.collections { referenceMap[definition.name] = definition.references.references }
         return ContentSnapshot(generation: run.generation(), loadedAt: Date(),
                                collectionNames: configuration.collections.map(\.name), collections: stored,
+                               annotationCatalog: run.annotationCatalog,
                                references: referenceMap, views: views, viewNames: configuration.views.map(\.name))
     }
 }
@@ -96,6 +97,7 @@ private struct LoadRun {
     private var filesRead = 0
     private var entryCount = 0
     private var schemas: [String: ContentSchema?] = [:]
+    var annotationCatalog: [String: [JSONKey: ContentPropertyAnnotations]] = [:]
 
     init(root: ContentRoot, limits: ContentLimits, collector: ErrorCollector) {
         self.root = root; self.limits = limits; self.collector = collector
@@ -124,6 +126,7 @@ private struct LoadRun {
         let name = definition.name
         let errorsBefore = collector.errors.count
         let schema = try loadSchema(definition.schema, collection: name)
+        if let schema { annotationCatalog[name] = schema.annotations }
         var entries: [ContentEntry] = []
         var firstLocationByID: [String: ContentLocation] = [:]
         var itemCount = 0

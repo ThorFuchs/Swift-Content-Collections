@@ -45,6 +45,30 @@ policy nor Markdown rendering is a general sanitizer or context-sensitive escapi
 Custom identities must use `htmlFlowFragmentV1` and nonempty, versioned policy
 bytes. The example under `Examples/Blog` renders a partial using this opt-in.
 
+To expose direct authored property annotations, select the collections explicitly:
+
+```swift
+let environment = try liquid.residentEnvironment(descriptors: ["posts"], markdown: policy)
+// {{ article.title.$descriptor.title | escape }}
+// {{ article.body.$html }}
+```
+
+The snapshot owns a compact catalogue extracted from the schema used for
+validation. It includes only direct top-level property `title`, `description`
+and `deprecated` declarations, preserving empty strings, explicit false and exact
+Unicode keys. Missing fields acquire no descriptor; present nulls and values added
+by collection defaults can. In flat projection descriptors follow authored fields;
+in nested projection they follow `data` fields. Synthetic entry metadata and the
+prepared Markdown body do not receive property descriptors. Unknown collection
+selections fail with `ContentError.unknownCollection`.
+
+This is not effective-schema introspection: references, composition, conditionals,
+nested properties, array items and inferred types or requiredness are not exposed.
+Malformed supported annotations are rejected as `invalidSchema`. Descriptor text
+is ordinary author text, not trusted HTML; templates must escape it for HTML.
+Swift-Liquid's per-descriptor and aggregate environment limits and cancellation
+apply without truncation. As above, they do not cap temporary tree construction.
+
 - `collections.<name>`: array of entries (records) or one entry (document); `views.<name>`: entries, or `{ key, entries }` groups.
 - Entries are their data fields plus `id`, `content` (Markdown HTML) and `source`; use `.nested` projection to put data under `data`.
 - `{{ post.author | content_ref: "authors" }}` and `{{ post.tags | content_refs: "tags" }}` look up entries in the same snapshot.

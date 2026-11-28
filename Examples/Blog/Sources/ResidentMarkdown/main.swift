@@ -16,10 +16,15 @@ let snapshot = try await ContentStore(root: root, formats: formats).reload()
 let projection = try ContentLiquid(snapshot: snapshot)
 // The host explicitly trusts these local authors and the HTML flow-fragment placement.
 let policy = try ContentLiquid.MarkdownPolicy.trustedLocalAuthors(collections: ["posts"])
-let environment = try projection.residentEnvironment(markdown: policy)
+let environment = try projection.residentEnvironment(descriptors: ["posts"], markdown: policy)
 let template = try LiquidTemplate("{% for article in views.recentPosts %}{% render 'article' with article as article %}{% endfor %}",
                                   extensionProfile: .closedSystemV1)
-let partial = "<article><h2>{{ article.title | escape }}</h2>\n{{ article.body.$html }}</article>\n"
+let partial = """
+<article><h2>{{ article.title | escape }}</h2>
+<p class="annotation">{{ article.title.$descriptor.title | escape }}: {{ article.title.$descriptor.description | escape }} (deprecated={% if article.title.$descriptor.deprecated %}true{% else %}false{% endif %})</p>
+{{ article.body.$html }}</article>
+
+"""
 let registry = try LiquidTemplateRegistry([.init("article", .raw(partial))])
 let engine = try projection.engine()
 let html = try await engine.render(template, environment: environment, registry: registry)

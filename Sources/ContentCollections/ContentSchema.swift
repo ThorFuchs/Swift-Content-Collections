@@ -5,26 +5,66 @@ import JSONSchema
 struct ContentSchema: Sendable {
     let path: String
     let compiled: CompiledJSONSchema
+    let annotations: [JSONKey: ContentPropertyAnnotations]
 
     /// Compiles a schema file's bytes. Failures are reported as `invalidSchema`.
-    static func compile(_ bytes: [UInt8], path: String, limits: ContentLimits) throws(ContentError) -> ContentSchema {
+    static func compile(_ bytes: [UInt8], path: String, limits: ContentLimits) throws -> ContentSchema {
         let document: JSONDocument
         do { document = try JSONContentFormat.parse(bytes, file: path, limits: limits) } catch {
             throw ContentError(error.code == .limitExceeded ? .limitExceeded : .invalidSchema,
                                "schema file is not valid JSON: \(error.message)", location: error.location)
         }
         let lines = document.sourceMap.map { ContentLineMap(sourceMap: $0, bytes: bytes) }
+        let compiled: CompiledJSONSchema
         do {
             let schemaDocument = try JSONSchemaDocument(document.root)
-            return ContentSchema(path: path, compiled: try JSONSchemaCompiler().compile(schemaDocument))
+            compiled = try JSONSchemaCompiler().compile(schemaDocument)
         } catch let failure as JSONSchemaCompilationFailure {
             let pointer = failure.location
             let line = pointer.flatMap { p in lines?.line(for: Self.components(p.tokens, in: document.root)) }
             throw ContentError(.invalidSchema, "not a valid Draft 2020-12 schema (\(failure.category.rawValue))",
                                location: ContentLocation(file: path, line: line), pointer: pointer?.string)
         } catch {
+            try Task.checkCancellation()
             throw ContentError(.invalidSchema, "not a valid Draft 2020-12 schema", location: ContentLocation(file: path))
         }
+        let annotations = try authoredAnnotations(compiled.document.raw, path: path)
+        return ContentSchema(path: path, compiled: compiled, annotations: annotations)
+    }
+
+    /// Reads only direct, authored property annotations from the same schema document.
+    private static func authoredAnnotations(_ schema: JSON, path: String) throws -> [JSONKey: ContentPropertyAnnotations] {
+        try Task.checkCancellation()
+        guard case .object(let root) = schema, case .object(let properties)? = root["properties"] else { return [:] }
+        var result: [JSONKey: ContentPropertyAnnotations] = [:]
+        for member in properties.members {
+            try Task.checkCancellation()
+            guard case .object(let property) = member.value else { continue }
+            func malformed(_ keyword: String, expected: String) -> ContentError {
+                ContentError(.invalidSchema, "authored annotation '\(keyword)' must be \(expected)",
+                             location: ContentLocation(file: path),
+                             pointer: "/properties/\(ContentPointer.escape(member.key.string))/\(keyword)")
+            }
+            func text(_ keyword: String) throws -> String? {
+                guard let value = property[keyword] else { return nil }
+                guard case .string(let text) = value else { throw malformed(keyword, expected: "a string") }
+                return text
+            }
+            let title = try text("title")
+            let description = try text("description")
+            let deprecated: Bool?
+            if let value = property["deprecated"] {
+                guard case .boolean(let flag) = value else { throw malformed("deprecated", expected: "a boolean") }
+                deprecated = flag
+            } else {
+                deprecated = nil
+            }
+            if title != nil || description != nil || deprecated != nil {
+                result[member.key] = ContentPropertyAnnotations(title: title, description: description, deprecated: deprecated)
+            }
+        }
+        try Task.checkCancellation()
+        return result
     }
 
     /// Validates one item. Returns one error per failing leaf keyword; empty when valid.
