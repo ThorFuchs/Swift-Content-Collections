@@ -26,8 +26,8 @@ let environment = try projection.residentEnvironment(descriptors: ["articles"], 
 let template = try LiquidTemplate("{% for article in views.publishedArticles %}{% render 'card' with article as article %}{% endfor %}",
                                   extensionProfile: .closedSystemV1)
 let partial = """
-<article><h2>{{ article.headline }}</h2>
-<p>{{ article.headline.$descriptor.title }}; tags={{ article.tagCount }}</p>
+<article><h2>{{ article.headline | escape }}</h2>
+<p>{{ article.headline.$descriptor.title | escape }}; tags={{ article.tagCount }}</p>
 {{ article.body.$html }}</article>
 
 """
