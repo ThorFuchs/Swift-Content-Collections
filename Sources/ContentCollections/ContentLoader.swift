@@ -91,7 +91,9 @@ public struct ContentLoader: Sendable {
             do { views[view.name] = try ViewEvaluator.evaluate(view, records: records) } catch { run.collector.add(error) }
         }
 
-        guard run.collector.isEmpty else { throw run.collector.failure().sorted(collectionOrder: configuration.collections.map(\.name)) }
+        guard run.collector.isEmpty else {
+            throw run.collector.failure().sorted(collectionOrder: configuration.collections.map(\.name) + configuration.materializations.map(\.name))
+        }
         var referenceMap: [String: [ContentReference]] = [:]
         for definition in configuration.collections { referenceMap[definition.name] = definition.references.references }
         return ContentSnapshot(generation: run.generation(), loadedAt: Date(),
@@ -204,20 +206,8 @@ private struct LoadRun {
                     entryCount = nextEntryCount
                     var executionLimits = definition.executionLimits
                     executionLimits[.workUnits] = min(executionLimits[.workUnits], policy.maxWorkUnits - work)
-                    let report = try compiled.result.withExecution(input: original.data, limits: executionLimits) { execution -> JSON in
-                        guard let first = try execution.next() else {
-                            throw ContentError(.materialization, "transform produced no output", collection: definition.name, location: original.location)
-                        }
-                        return try withExtendedLifetime(first) {
-                            if let _ = try execution.next() {
-                                throw ContentError(.materialization, "transform produced more than one output", collection: definition.name, location: original.location)
-                            }
-                            guard case .object = first.value else {
-                                throw ContentError(.materialization, "transform output must be an object", collection: definition.name, location: original.location)
-                            }
-                            return first.value
-                        }
-                    }
+                    let report = try materializationOutput(compiled.result, input: original.data, limits: executionLimits,
+                                                           collection: definition.name, location: original.location)
                     try charge(&work, report.statistics[.workUnits], maximum: policy.maxWorkUnits,
                                name: "maxWorkUnits", collection: definition.name, location: original.location)
                     var admissionLimits = definition.executionLimits.json

@@ -1,4 +1,4 @@
-import ContentCollections
+@testable import ContentCollections
 import Foundation
 import JSON
 import JSONTransform
@@ -199,6 +199,20 @@ struct MaterializationTests {
         #expect(noMaterialization.generation == unusedPolicy.generation)
     }
 
+    @Test("view errors over prepared collections follow collection declaration order")
+    func preparedViewErrors() async throws {
+        let root = try TempContent(tree)
+        let definitions = [definition("alpha", transform: ".", schema: "generic.schema.json"),
+                           definition("beta", transform: ".", schema: "generic.schema.json")]
+        let views: [ContentViewDefinition] = [
+            .init("second", from: "beta", sort: [.ascending("/nullable")]),
+            .init("first", from: "alpha", sort: [.ascending("/nullable")])
+        ]
+        let failure = try #require(await root.failure(configuration(definitions, views: views)))
+        #expect(failure.errors.map(\.collection) == ["alpha", "beta"])
+        #expect(failure.errors.allSatisfy { $0.code == .viewEvaluation })
+    }
+
     @Test("late materialization failure leaves the previous snapshot intact")
     func atomicReload() async throws {
         let root = try TempContent(tree)
@@ -254,6 +268,35 @@ private struct SignallingFormat: ContentFormat {
 
 @Suite("Materialization cancellation")
 struct MaterializationCancellationTests {
+    @Test("native execution reports cancellation during materialization")
+    func nativeExecutionCancellation() async throws {
+        let stream = AsyncStream<Void>.makeStream()
+        let array: [JSON] = Array(repeating: 1, count: 500_000)
+        let value = JSON.object(try JSONObject(members: [.init("work", value: .array(array))], limits: .offline))
+        let program = try JSONTransformProgram.compile("reduce .work[] as $n (0; . + $n) | {sum: .}")
+        var limits = JSONTransformLimits(profile: .offline)
+        limits[.workUnits] = 1_000_000_000
+        limits.json[.workUnits] = 1_000_000_000
+        let executionLimits = limits
+        let task = Task.detached {
+            stream.continuation.yield(())
+            return try materializationOutput(program, input: value, limits: executionLimits,
+                                             collection: "prepared", location: ContentLocation(file: "input.json"))
+        }
+        for await _ in stream.stream { break }
+        try await Task.sleep(for: .milliseconds(300))
+        task.cancel()
+        do {
+            _ = try await task.value
+            Issue.record("A cancelled native invocation returned output")
+        } catch let failure as JSONTransformFailure {
+            #expect(failure.category == .cancelled)
+        } catch {
+            Issue.record("Expected native transform cancellation, got \(error)")
+        }
+        stream.continuation.finish()
+    }
+
     @Test("cancelling a large transformation propagates cancellation without a snapshot")
     func cancellation() async throws {
         let root = try TempContent(["schema.json": genericSchema])

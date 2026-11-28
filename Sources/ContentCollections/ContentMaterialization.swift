@@ -59,3 +59,22 @@ extension JSONTransformLimits {
         return true
     }
 }
+
+/// Pulls one exact object and confirms that execution has reached EOF.
+func materializationOutput(_ program: JSONTransformProgram, input: JSON, limits: JSONTransformLimits,
+                           collection: String, location: ContentLocation) throws -> JSONOperationReport<JSON> {
+    try program.withExecution(input: input, limits: limits) { execution in
+        guard let first = try execution.next() else {
+            throw ContentError(.materialization, "transform produced no output", collection: collection, location: location)
+        }
+        return try withExtendedLifetime(first) {
+            if let _ = try execution.next() {
+                throw ContentError(.materialization, "transform produced more than one output", collection: collection, location: location)
+            }
+            guard case .object = first.value else {
+                throw ContentError(.materialization, "transform output must be an object", collection: collection, location: location)
+            }
+            return first.value
+        }
+    }
+}
