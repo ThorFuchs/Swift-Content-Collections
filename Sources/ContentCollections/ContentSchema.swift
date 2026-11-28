@@ -34,6 +34,7 @@ struct ContentSchema: Sendable {
 
     /// Reads only direct, authored property annotations from the same schema document.
     private static func authoredAnnotations(_ schema: JSON, path: String) throws -> [JSONKey: ContentPropertyAnnotations] {
+        try Task.checkCancellation()
         guard case .object(let root) = schema, case .object(let properties)? = root["properties"] else { return [:] }
         var result: [JSONKey: ContentPropertyAnnotations] = [:]
         for member in properties.members {

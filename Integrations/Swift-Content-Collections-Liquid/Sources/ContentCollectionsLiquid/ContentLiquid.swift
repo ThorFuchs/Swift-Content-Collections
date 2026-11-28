@@ -171,6 +171,7 @@ public struct ContentLiquid: Sendable {
     public func residentEnvironment(descriptors collections: Set<String>, markdown: MarkdownPolicy? = nil,
                                     descriptorLimits: LiquidSystemDescriptor.Limits = .default,
                                     limits: LiquidSystemEnvironment.Limits = .default) throws -> LiquidSystemEnvironment {
+        try Task.checkCancellation()
         var catalog: [String: [JSONKey: ContentPropertyAnnotations]] = [:]
         for name in collections.sorted(by: { $0.utf8.lexicographicallyPrecedes($1.utf8) }) {
             try Task.checkCancellation()

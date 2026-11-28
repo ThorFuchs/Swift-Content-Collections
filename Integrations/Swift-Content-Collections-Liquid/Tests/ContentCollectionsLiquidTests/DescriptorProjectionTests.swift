@@ -158,5 +158,10 @@ struct DescriptorProjectionTests {
             return try projection.residentEnvironment(descriptors: ["items"])
         }
         await #expect(throws: CancellationError.self) { try await task.value }
+        let emptySelection = Task {
+            withUnsafeCurrentTask { $0?.cancel() }
+            return try projection.residentEnvironment(descriptors: [])
+        }
+        await #expect(throws: CancellationError.self) { try await emptySelection.value }
     }
 }
