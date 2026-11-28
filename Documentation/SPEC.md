@@ -370,19 +370,33 @@ limits. For example:
 
 ```swift
 let articles = ContentMaterializationDefinition(
-    "articles", from: "posts", transform: #"{headline: .title}"#,
-    schema: "schemas/article.schema.json", executionLimits: .init()
+    "articles", from: "posts", transform: #"{headline: .title, author: $author.name}"#,
+    schema: "schemas/article.schema.json",
+    bindings: [.reference("author", at: "/author")], executionLimits: .init()
 )
 let configuration = ContentConfiguration(collections: baseCollections, materializations: [articles])
 ```
 
-Manifest syntax, external transform files, external bindings, derived-to-derived inputs,
-recursive derivation and arbitrary collection access are outside this slice. Base references
-continue to target base collections only.
+A binding names an ASCII transform variable and selects exactly one reference declared on
+its base source collection, by exact parsed pointer segments. The source declaration alone
+selects the target collection and controls explicit-null acceptance. Concrete pointers and
+one terminal `/*` are supported; nested or nonterminal wildcards and selections based only on
+an overlapping pattern are rejected. Variable names are unique within a definition. A missing
+field fails by default; `ifMissing: .null` explicitly supplies JSON null. A nullable scalar
+reference preserves explicit null. A wildcard binds an array of target objects in source order,
+retaining duplicates and permitted null elements; an empty array stays empty, while a missing
+array follows the missing policy. A null or wrong-kind array container remains an error.
+Target values are the exact validated entry data, without entry wrappers, metadata or recursive
+expansion. Resolution uses this load's base indexes; base references still target base
+collections only.
+
+Manifest syntax, external transform files, external input providers, derived-to-derived inputs,
+recursive derivation and arbitrary collection access are outside this slice.
 
 After the entire base passes schema, identity and reference checks, the loader compiles each
-transform once per load using the released Swift-JSON `JSONTransform` product. It runs the plan
-on each exact native `JSON` record in source order. Each invocation must yield exactly one object
+transform once per load using the released Swift-JSON `JSONTransform` product and exactly its
+declared variable names. It runs the plan with exact native `JSON` input and resolved bindings
+on each record in source order. Each invocation must yield exactly one object
 and then EOF: zero results, a second result, a scalar, array or null, and terminal failure after
 the first result all fail the load. No intermediate serialization or numeric coercion is used.
 Each generated entry keeps its source entry's optional ID, location and Markdown body; its
@@ -393,8 +407,11 @@ snapshot lookups, exports and the resident adapter use the existing interfaces. 
 prevents publication; a failed reload retains the prior snapshot and its annotations.
 
 The generation includes definitions in declaration order, the exact source, output schema
-input and finite policies using length-delimited deterministic fields. Configurations with no
-materializations retain their existing generation behavior. Source and schema files are not
+input and finite policies using length-delimited deterministic fields. Binding names, exact
+patterns, missing policies, declaration order, selected targets, nullability and binding limits
+are included when bindings are present. Configurations without materializations and definitions
+without bindings retain their established generation behavior. Referenced base input changes
+also change the generation through normal input hashing. Source and schema files are not
 accessed while consuming a completed snapshot.
 
 ## 10. Snapshot and store
@@ -463,6 +480,15 @@ conservative logical weight. Schema validation, input loading, caller-owned work
 Markdown bodies are not charged as transform work or generated JSON retention. These logical
 weights do not bound process RSS or allocator overhead. Checked arithmetic fails closed.
 Cancellation remains `CancellationError`; native resource failures map to `limitExceeded`.
+
+Caller-owned binding preparation also has finite defaults: 64 bindings per definition,
+1 MiB aggregate declaration bytes (UTF-8 names and patterns plus a policy byte per binding),
+10,000 reference-item occurrences per input entry, and 1,000,000 occurrences per load.
+Null elements and repeated IDs count as occurrences; missing fields and empty arrays count
+zero. Capacity is checked before a result array is allocated, and cancellation is checked at
+least every 1,024 elements. The native invocation separately admits all supplied binding values
+under its existing limits. These ceilings bound this preparation's counts, not RSS, prior base
+validation or every caller-owned operation.
 
 Exceeding a limit is an error with the code `limitExceeded` that names the limit and the location. These are logical limits, not hard memory guarantees.
 
@@ -700,9 +726,9 @@ Every slice ends with:
 | **CC02.1** ✓ | Resident Liquid value projection | A validated snapshot renders using Swift-Liquid's closed-system profile |
 | **CC02.2** ✓ | Resident Markdown representations | Explicitly trusted Markdown bodies render as prepared HTML flow fragments |
 | **CC02.3** ✓ | Authored schema descriptors | A small, explicitly authored annotation subset is exposed without schema inference |
-| **CC03.1** | Single-collection native materialization | An authored transform produces schema-validated prepared records for resident Liquid |
-| **CC03.2** | Materialization reference bindings | Explicit, bounded bindings to validated base references, subject to a separate design |
-| **CC03.3** | Further materialization integration | A separately reviewed, bounded slice based on demonstrated consumer needs |
+| **CC03.1** ✓ | Single-collection native materialization | An authored transform produces schema-validated prepared records for resident Liquid |
+| **CC03.2** | Materialization reference bindings | Exact, bounded declared reference bindings prepare self-contained records |
+| **CC03.3** | Declarative materialization experience | Manifest declarations and file-based transform sources with explicit limits |
 | **v1.0** | API review, DocC, README, tag | The public API is frozen for 1.x |
 | **CC05** (follow-up) | Bound resident construction before admission | Qualify a construction strategy that bounds temporary projection allocations without publishing a partial environment |
 

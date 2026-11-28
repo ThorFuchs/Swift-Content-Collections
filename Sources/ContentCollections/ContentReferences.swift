@@ -14,8 +14,8 @@ enum ContentJSONText {
 }
 
 /// A JSON Pointer whose `*` segments stand for every element of an array.
-struct ReferencePattern: Hashable {
-    enum Segment: Hashable { case key(JSONKey), any }
+struct ReferencePattern: Hashable, Sendable {
+    enum Segment: Hashable, Sendable { case key(JSONKey), any }
     let text: String
     let segments: [Segment]
 

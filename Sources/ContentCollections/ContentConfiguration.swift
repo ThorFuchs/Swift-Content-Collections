@@ -215,6 +215,7 @@ public struct ContentConfiguration: Sendable {
             errors.append(ContentError(.limitExceeded, "materialization count exceeds maxDefinitions"))
         }
         var sourceBytes: UInt64 = 0
+        var bindingBytes: UInt64 = 0
         for definition in materializations {
             let name = definition.name
             if !Self.isValidName(name) {
@@ -235,6 +236,46 @@ public struct ContentConfiguration: Sendable {
             }
             if !definition.compilationLimits.isFiniteContentPolicy || !definition.executionLimits.isFiniteContentPolicy {
                 errors.append(ContentError(.configuration, "materialization transform limits must be finite and valid", collection: name))
+            }
+            if UInt64(definition.bindings.count) > materializationLimits.maxBindingsPerDefinition {
+                errors.append(ContentError(.limitExceeded, "binding count exceeds maxBindingsPerDefinition", collection: name))
+                continue
+            }
+            var variables = Set<String>()
+            let source = collections.first { $0.name == definition.source && $0.mode == .records }
+            for binding in definition.bindings {
+                let (size, sizeOverflow) = UInt64(binding.name.utf8.count).addingReportingOverflow(UInt64(binding.pattern.utf8.count))
+                let (withPolicy, policyOverflow) = size.addingReportingOverflow(1)
+                let (next, totalOverflow) = bindingBytes.addingReportingOverflow(withPolicy)
+                if sizeOverflow || policyOverflow || totalOverflow || next > materializationLimits.maxBindingDeclarationBytes {
+                    errors.append(ContentError(.limitExceeded, "binding declarations exceed maxBindingDeclarationBytes", collection: name))
+                    continue
+                }
+                bindingBytes = next
+                let bytes = binding.name.utf8
+                func letter(_ byte: UInt8) -> Bool { byte == 95 || (65...90).contains(byte) || (97...122).contains(byte) }
+                if bytes.first.map(letter) != true || !bytes.dropFirst().allSatisfy({ letter($0) || (48...57).contains($0) }) {
+                    errors.append(ContentError(.configuration, "binding variable must be an ASCII identifier", collection: name))
+                } else if !variables.insert(binding.name).inserted {
+                    errors.append(ContentError(.configuration, "binding variable is declared more than once", collection: name))
+                }
+                guard let pattern = ReferencePattern(binding.pattern) else {
+                    errors.append(ContentError(.invalidPointer, "binding reference pattern is malformed", collection: name))
+                    continue
+                }
+                let wildcards = pattern.segments.enumerated().compactMap { index, segment in
+                    if case .any = segment { return index }; return nil
+                }
+                if wildcards.count > 1 || (wildcards.count == 1 && wildcards[0] != pattern.segments.count - 1) {
+                    errors.append(ContentError(.configuration, "binding supports only a single terminal wildcard", collection: name))
+                    continue
+                }
+                if let source {
+                    let matches = source.references.filter { ReferencePattern($0.pattern)?.segments == pattern.segments }
+                    if matches.count != 1 {
+                        errors.append(ContentError(.configuration, "binding must select exactly one declared source reference", collection: name))
+                    }
+                }
             }
             let (next, overflow) = sourceBytes.addingReportingOverflow(UInt64(definition.transform.utf8.count))
             if overflow || next > materializationLimits.maxSourceBytes {
