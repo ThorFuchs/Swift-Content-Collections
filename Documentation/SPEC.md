@@ -26,7 +26,7 @@ The first consumers are:
   - Object key order is preserved.
   - Missing, `null` and a value of the wrong kind are always distinguishable. Nothing is silently defaulted or coerced, except where a rule in this spec says so explicitly.
 - **P4 – Every collection has an authored schema.** Validation errors name the file, the JSON Pointer and the reason.
-- **P5 – No invented data.** We never generate IDs, wrapper objects or fields that the author did not write. The only exception is the documented entry projection: `id`, `body` and source location.
+- **P5 – No invented data.** We never generate IDs, wrapper objects or fields without an authored instruction. An explicitly authored materialization may produce fields in a prepared collection; it does not invent identities. The documented entry projection also exposes `id`, `body` and source location.
 - **P6 – Deterministic.** The same configuration and the same input bytes produce the same snapshot, the same order and the same exports.
 - **P7 – Bounded.** Explicit limits on file size, total size, entry count and nesting depth. When a limit is exceeded, loading fails with a clear error instead of degrading.
 - **P8 – Reuse, don't reimplement.** JSON, JSON Schema, Markdown, YAML, TOML and CSV come from portfolio packages. This package owns only the content semantics.
@@ -38,7 +38,7 @@ The first consumers are:
 - No CMS, database or persistent store. The snapshot lives in memory.
 - No network sources: HTTP and databases come later, if needed.
 - No schema inference or freezing. An authored schema is required.
-- No JSONTransform pipelines. Views are declared and evaluated in Swift (§9).
+- No general transformation engine, implicit derivation, recursive materialization or manifest-defined pipelines. CC03.1 uses Swift-JSON’s released compiler for explicit single-source materializations (§9.3).
 - No image processing or media metadata.
 - No custom Liquid grammar or preprocessing. The optional adapter supports ordinary Liquid 2.0 values and Swift-Liquid's released closed-system profile.
 
@@ -159,13 +159,12 @@ let configuration = ContentConfiguration(
 3. **Read.** Read each file within the limits (§11).
 4. **Decode.** The format turns bytes into one or more decoded items (§6). Each item carries its data, an optional body and a location.
 5. **Apply defaults.** Collection-level `defaults` (§8) are applied.
-6. **Validate.**
-   - Each entry's data is validated against the collection's compiled schema.
-   - The records/object rule is checked.
-7. **Identify.** IDs are extracted according to the ID strategy (§7). Duplicate IDs are an error.
+6. **Identify.** The records/object rule is checked and IDs are extracted according to the ID strategy (§7).
+7. **Validate.** Each entry's data is validated against the collection's compiled schema. Duplicate IDs among valid entries are an error.
 8. **Resolve references.** Every declared reference must point to an existing entry in the target collection.
-9. **Build views.** Declared views are evaluated (§9).
-10. **Seal.** The immutable `ContentSnapshot` is assembled with its generation ID (§10).
+9. **Materialize.** Only after all base collections and references are valid, execute each declared materialization over its base records and validate every output against its authored schema (§9.3).
+10. **Build views.** Declared views over base or prepared records are evaluated (§9).
+11. **Seal.** The immutable `ContentSnapshot` is assembled with its generation ID (§10).
 
 ### Error handling
 
@@ -360,6 +359,42 @@ Views are evaluated at load time, so a broken view fails the load and never fail
 
 ---
 
+### 9.3 Native single-collection materialization
+
+Swift configuration may declare `ContentMaterializationDefinition` values with a unique output
+name, one base records collection, authored transform source, an authored output schema path,
+and explicit finite `JSONTransformLimits` for each invocation. Compilation has its own finite
+limits. For example:
+
+```swift
+let articles = ContentMaterializationDefinition(
+    "articles", from: "posts", transform: #"{headline: .title}"#,
+    schema: "schemas/article.schema.json", executionLimits: .init()
+)
+let configuration = ContentConfiguration(collections: baseCollections, materializations: [articles])
+```
+
+Manifest syntax, external transform files, external bindings, derived-to-derived inputs,
+recursive derivation and arbitrary collection access are outside this slice. Base references
+continue to target base collections only.
+
+After the entire base passes schema, identity and reference checks, the loader compiles each
+transform once per load using the released Swift-JSON `JSONTransform` product. It runs the plan
+on each exact native `JSON` record in source order. Each invocation must yield exactly one object
+and then EOF: zero results, a second result, a scalar, array or null, and terminal failure after
+the first result all fail the load. No intermediate serialization or numeric coercion is used.
+Each generated entry keeps its source entry's optional ID, location and Markdown body; its
+collection and data are the new name and transformed object. The base remains unchanged.
+Every result is validated against the authored output schema. Direct authored property
+annotations come only from that output schema, including when the source is empty. Views,
+snapshot lookups, exports and the resident adapter use the existing interfaces. Any failure
+prevents publication; a failed reload retains the prior snapshot and its annotations.
+
+The generation includes definitions in declaration order, the exact source, output schema
+input and finite policies using length-delimited deterministic fields. Configurations with no
+materializations retain their existing generation behavior. Source and schema files are not
+accessed while consuming a completed snapshot.
+
 ## 10. Snapshot and store
 
 ```swift
@@ -416,6 +451,17 @@ public struct ContentLimits: Sendable {
 }
 ```
 
+Materializations additionally have finite load-wide ceilings for definition count, aggregate
+transform-source UTF-8 bytes, input and output record counts, native transform compilation and
+execution work, and conservative retained output logical bytes. Per-definition native
+compilation and per-invocation limits also apply. Generated records count toward `maxEntries`.
+Successful native `JSONOperationReport` statistics provide transform-owned work; a native JSON
+admission independently measures each retained output, with its per-output peak summed as a
+conservative logical weight. Schema validation, input loading, caller-owned work and retained
+Markdown bodies are not charged as transform work or generated JSON retention. These logical
+weights do not bound process RSS or allocator overhead. Checked arithmetic fails closed.
+Cancellation remains `CancellationError`; native resource failures map to `limitExceeded`.
+
 Exceeding a limit is an error with the code `limitExceeded` that names the limit and the location. These are logical limits, not hard memory guarantees.
 
 ---
@@ -448,7 +494,8 @@ public struct ContentLoadFailure: Error, Sendable { public let errors: [ContentE
 | `missingID` | The ID field is missing or `null` |
 | `invalidID` | The ID is an empty string, a non-integer, out of 64-bit range or the wrong kind |
 | `duplicateID` | The ID is already used; the message names the first location |
-| `limitExceeded` | A `ContentLimits` bound was exceeded |
+| `limitExceeded` | A content, materialization or native resource bound was exceeded |
+| `materialization` | A transform failed or did not yield exactly one object |
 | `unknownCollection` | Snapshot lookup of a missing name or the wrong mode |
 | `invalidPointer` | A malformed JSON Pointer, or a non-canonical array index |
 | `wrongKind` | A lookup traversed through a scalar or `null` |
@@ -650,7 +697,10 @@ Every slice ends with:
 | **S6** ✓ | CLI `check` / `export` | CLI tests for exit codes, stdout/stderr separation and atomic output |
 | **CC02.1** ✓ | Resident Liquid value projection | A validated snapshot renders using Swift-Liquid's closed-system profile |
 | **CC02.2** ✓ | Resident Markdown representations | Explicitly trusted Markdown bodies render as prepared HTML flow fragments |
-| **CC02.3** | Authored schema descriptors | A small, explicitly authored annotation subset is exposed without schema inference |
+| **CC02.3** ✓ | Authored schema descriptors | A small, explicitly authored annotation subset is exposed without schema inference |
+| **CC03.1** | Single-collection native materialization | An authored transform produces schema-validated prepared records for resident Liquid |
+| **CC03.2** | Materialization reference bindings | Explicit, bounded bindings to validated base references, subject to a separate design |
+| **CC03.3** | Further materialization integration | A separately reviewed, bounded slice based on demonstrated consumer needs |
 | **v1.0** | API review, DocC, README, tag | The public API is frozen for 1.x |
 | **CC05** (follow-up) | Bound resident construction before admission | Qualify a construction strategy that bounds temporary projection allocations without publishing a partial environment |
 

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["headline", "tagCount", "published"],
+  "properties": {
+    "headline": { "type": "string", "title": "Prepared headline" },
+    "tagCount": { "type": "integer", "minimum": 0 },
+    "published": { "type": "boolean" }
+  },
+  "additionalProperties": false
+}

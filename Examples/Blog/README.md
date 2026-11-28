@@ -5,6 +5,7 @@ A `content.json` manifest declares a TOML site document and three collections (M
 ```bash
 swift run Blog
 swift run ResidentMarkdown  # trusted local Markdown rendered through a Liquid partial
+swift run MaterializedArticles  # prepare and render articles from validated posts
 ```
 
 `ResidentMarkdown` combines the `posts` schema's authored field annotations with
@@ -12,5 +13,11 @@ an HTML flow-fragment policy for the local Markdown bodies. The partial escapes
 descriptor text explicitly. The host must trust the authors and review the HTML
 placement; the policy does not sanitize HTML. The expected output is checked byte
 for byte by `Scripts/qualify-examples.sh`.
+
+`MaterializedArticles` adds a Swift-configured, single-source transform without
+changing the manifest. It renames each post's title, counts tags and validates
+the result against `schemas/article.schema.json`. The published articles view
+renders the output schema's title descriptor and the inherited trusted Markdown
+body together. The exact output is checked against `expected-materialized.html`.
 
 Try breaking it: point a post's `author` at a missing slug (danglingReference), give a post `"date": 20261101` (schemaViolation), or add a `"sort"` on `/tags` to a view (viewEvaluation: arrays cannot be sorted).

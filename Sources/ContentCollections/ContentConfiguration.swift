@@ -116,12 +116,18 @@ public struct ContentReferences: Sendable, Hashable, ExpressibleByDictionaryLite
 public struct ContentConfiguration: Sendable {
     /// Collections in snapshot order.
     public var collections: [ContentCollectionDefinition]
+    /// Prepared records collections, evaluated in declaration order after base references.
+    public var materializations: [ContentMaterializationDefinition]
     /// Views evaluated at load time, in declaration order.
     public var views: [ContentViewDefinition]
     public var limits: ContentLimits
+    public var materializationLimits: ContentMaterializationLimits
 
-    public init(collections: [ContentCollectionDefinition], views: [ContentViewDefinition] = [], limits: ContentLimits = .default) {
-        self.collections = collections; self.views = views; self.limits = limits
+    public init(collections: [ContentCollectionDefinition], materializations: [ContentMaterializationDefinition] = [],
+                views: [ContentViewDefinition] = [], limits: ContentLimits = .default,
+                materializationLimits: ContentMaterializationLimits = .init()) {
+        self.collections = collections; self.materializations = materializations
+        self.views = views; self.limits = limits; self.materializationLimits = materializationLimits
     }
 
     /// Checks names, strategies and paths that can be checked without touching the file system.
@@ -192,9 +198,43 @@ public struct ContentConfiguration: Sendable {
                 errors.append(ContentError(.configuration, "a reference pattern is declared more than once", collection: name))
             }
         }
+        var preparedNames = Set<String>()
+        if !materializationLimits.isValid {
+            errors.append(ContentError(.configuration, "materialization limits must be finite and representable"))
+        }
+        if UInt64(materializations.count) > materializationLimits.maxDefinitions {
+            errors.append(ContentError(.limitExceeded, "materialization count exceeds maxDefinitions"))
+        }
+        var sourceBytes: UInt64 = 0
+        for definition in materializations {
+            let name = definition.name
+            if !Self.isValidName(name) {
+                errors.append(ContentError(.configuration, "materialization name must match [a-z][a-z0-9_-]*", collection: name))
+            }
+            if !preparedNames.insert(name).inserted || seen.contains(name) {
+                errors.append(ContentError(.configuration, "materialization output name is already declared", collection: name))
+            }
+            if let source = collections.first(where: { $0.name == definition.source }) {
+                if source.mode != .records {
+                    errors.append(ContentError(.configuration, "materialization source must be base records", collection: name))
+                }
+            } else {
+                errors.append(ContentError(.configuration, "materialization source must name a base records collection", collection: name))
+            }
+            do { _ = try RelativePath(definition.schema) } catch {
+                errors.append(ContentError(error.code, "output schema path: \(error.message)", collection: name))
+            }
+            if !definition.compilationLimits.isFiniteContentPolicy || !definition.executionLimits.isFiniteContentPolicy {
+                errors.append(ContentError(.configuration, "materialization transform limits must be finite and valid", collection: name))
+            }
+            let (next, overflow) = sourceBytes.addingReportingOverflow(UInt64(definition.transform.utf8.count))
+            if overflow || next > materializationLimits.maxSourceBytes {
+                errors.append(ContentError(.limitExceeded, "materialization transform source exceeds maxSourceBytes", collection: name))
+            } else { sourceBytes = next }
+        }
         var viewNames = Set<String>()
         for view in views {
-            errors += view.validate(collections: collections)
+            errors += view.validate(collections: collections, preparedNames: preparedNames)
             if !viewNames.insert(view.name).inserted {
                 errors.append(ContentError(.configuration, "view '\(view.name)' is declared more than once"))
             }
