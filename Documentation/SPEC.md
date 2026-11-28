@@ -312,6 +312,17 @@ The new parser packages must satisfy these rules.
   - Swift-JSON's `JSONSchemaValidator` validates each entry.
 - `$ref` may point inside the same file. It may also point to another schema file listed under `schemas` in the configuration; those files are registered offline. Remote references are an error.
 - Validation errors are reported with the entry location, the instance JSON Pointer, the schema keyword location and a message. Annotations never change data.
+- Each successful snapshot retains a compact per-collection catalogue of direct
+  authored `properties` annotations from the schema used for validation. Only
+  string `title`, string `description` and boolean `deprecated` are retained;
+  absent annotations stay absent, including distinct empty strings and `false`.
+  Malformed values are `invalidSchema` errors, never coerced. Swift-JSON's
+  standard vocabulary rejects these types during compilation; the catalogue
+  also checks them directly. Exact `JSONKey` identity is preserved.
+- The catalogue is authored metadata, not an effective schema: it does not follow
+  references, compositions, conditionals, nested properties or array items, and
+  does not infer type, requiredness or nullability. Validators are not retained
+  by the snapshot solely for this catalogue.
 - **Defaults:** a records collection may declare `defaults`, a JSON object. Defaulted keys are appended after the author's keys, in the order of `defaults`.
   - A default is applied **only where a key is missing**. A key that is present, including one set to `null`, is never overwritten.
   - Merging is shallow. It is applied before validation.
@@ -352,12 +363,19 @@ Views are evaluated at load time, so a broken view fails the load and never fail
 ## 10. Snapshot and store
 
 ```swift
+public struct ContentPropertyAnnotations: Sendable {
+    public let title: String?
+    public let description: String?
+    public let deprecated: Bool?
+}
+
 public final class ContentSnapshot: Sendable {
     public let generation: ContentGeneration          // SHA-256 over configuration + every input file's path and bytes
     public let loadedAt: Date                         // informational only; not part of identity
     public func records(_ collection: String) throws -> ContentRecords      // ordered, RandomAccessCollection
     public func document(_ collection: String) throws -> ContentEntry
     public func entry(_ collection: String, id: String) throws -> ContentEntry?
+    public func annotations(in collection: String) throws -> [JSONKey: ContentPropertyAnnotations]
     public func view(_ name: String) throws -> ContentView
     public func resolve(_ entry: ContentEntry, at pointer: String) throws -> ContentEntry?
     public func resolveAll(_ entry: ContentEntry, at pattern: String) throws -> [ContentEntry]
@@ -374,6 +392,9 @@ public actor ContentStore {
 ```
 
 - Readers hold a `ContentSnapshot` reference for as long as they need it. A render that started on generation A finishes on generation A.
+- Annotations are captured from the schema used for that successful generation,
+  once per shared schema during the load. A retained snapshot keeps its own
+  catalogue after files change or disappear; failed reloads do not publish one.
 - Overlapping reloads are allowed. A reload that started earlier never replaces the result of one that started later.
 - Unknown collection or view names throw `ContentError.unknownCollection` or `.unknownView`.
 - The generation ID is stable across machines for identical inputs.
@@ -499,7 +520,7 @@ For an entry with a `ContentBody` in a selected collection, `body` and
 existing prepared HTML, qualified for a reviewed DIV-flow fragment. No Markdown
 parsing, HTML regeneration or filesystem access occurs during projection or
 rendering. `body.$plain` and `body.$htmlText` remain unrequested and fail through
-Swift-Liquid's native unavailable errors; no descriptors are prepared. Entries
+Swift-Liquid's native unavailable errors. The Markdown-only overload prepares no descriptors. Entries
 without a body have no invented `body` field. Existing `content` remains the
 ordinary HTML string, including in the ordinary adapter.
 
@@ -508,6 +529,36 @@ no Markdown body. An authored field of that name is a `ContentLiquidError` with
 the collection, location and `/body` pointer. In nested projection authored data
 remains at `data.body`, independently of the prepared `body`. Collections not
 selected by the policy and the ordinary adapter do not reserve `body`.
+
+### Authored property descriptors
+
+Descriptor preparation is explicitly selected by collection and may be combined
+with the Markdown policy:
+
+```swift
+let environment = try liquid.residentEnvironment(descriptors: ["posts"], markdown: policy)
+// {{ article.title.$descriptor.title | escape }}
+// {{ article.body.$html }}
+```
+
+The adapter attaches a Swift-Liquid descriptor only to a present top-level
+authored data field with at least one retained annotation. This includes explicit
+null and fields supplied by collection defaults; it does not invent missing fields.
+In flat projection descriptors follow the top-level data fields; in nested
+projection they follow the fields under `data`. Synthetic `id`, `source`,
+`content` and prepared Markdown `body` never acquire property descriptors.
+Collections and ordered or grouped views use their originating entries and their
+collection's catalogue, including entries without IDs. An unknown selected
+collection throws `ContentError.unknownCollection`.
+
+No descriptor is admitted when no supported annotation was authored. Requesting
+one then produces Swift-Liquid's native unavailable error. Descriptor text is
+ordinary author text and must be escaped explicitly for HTML; it has no HTML
+representation authority. Native per-descriptor limits, aggregate environment
+limits and cancellation propagate without truncation or a partial environment.
+As above, Liquid admission occurs after temporary tree construction; CC05 covers
+that construction boundary. The catalogue describes direct declarations only,
+not effective or inferred type, requiredness or nullability.
 
 ### Context shape
 
@@ -598,7 +649,7 @@ Every slice ends with:
 | **S5** ✓ | TOML and CSV formats on Swift-TOML 0.1 and Swift-CSV 0.1 | Product-catalog (CSV) and site-config (TOML) fixtures load with exact values |
 | **S6** ✓ | CLI `check` / `export` | CLI tests for exit codes, stdout/stderr separation and atomic output |
 | **CC02.1** ✓ | Resident Liquid value projection | A validated snapshot renders using Swift-Liquid's closed-system profile |
-| **CC02.2** | Resident Markdown representations | Explicitly trusted Markdown bodies render as prepared HTML flow fragments |
+| **CC02.2** ✓ | Resident Markdown representations | Explicitly trusted Markdown bodies render as prepared HTML flow fragments |
 | **CC02.3** | Authored schema descriptors | A small, explicitly authored annotation subset is exposed without schema inference |
 | **v1.0** | API review, DocC, README, tag | The public API is frozen for 1.x |
 | **CC05** (follow-up) | Bound resident construction before admission | Qualify a construction strategy that bounds temporary projection allocations without publishing a partial environment |
