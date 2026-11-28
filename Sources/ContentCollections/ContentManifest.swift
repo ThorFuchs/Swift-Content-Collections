@@ -126,6 +126,14 @@ private struct ManifestReader {
         return integer
     }
 
+    mutating func uint(_ value: JSON?, at path: [String]) -> UInt64? {
+        guard let value else { return nil }
+        guard case .number(let number) = value, let integer = try? number.integer(as: UInt64.self), integer < UInt64.max else {
+            fail("expected a nonnegative integer", at: path); return nil
+        }
+        return integer
+    }
+
     mutating func array(_ value: JSON?, at path: [String]) -> [JSON]? {
         guard let value else { return nil }
         guard case .array(let items) = value else { fail("expected an array", at: path); return nil }
@@ -141,7 +149,7 @@ private struct ManifestReader {
     // MARK: Structure
 
     mutating func configuration(_ root: JSON) -> ContentConfiguration? {
-        guard let top = object(root, at: [], allowed: ["version", "collections", "views", "limits"]) else {
+        guard let top = object(root, at: [], allowed: ["version", "collections", "views", "limits", "materializations", "materializationLimits"]) else {
             fail("manifest must be a JSON object", at: []); return nil
         }
         if top["version"] == nil {
@@ -178,7 +186,109 @@ private struct ManifestReader {
             if let v = int(object["maxDepth"], at: ["limits", "maxDepth"]) { limits.maxDepth = v }
             if let v = int(object["maxErrors"], at: ["limits", "maxErrors"]) { limits.maxErrors = v }
         }
-        return ContentConfiguration(collections: collections, views: views, limits: limits)
+        var materializations: [ContentMaterializationDefinition] = []
+        if let members = object(top["materializations"], at: ["materializations"], allowed: Set(object(top["materializations"])?.members.map(\.key.string) ?? [])) {
+            for member in members.members {
+                if let definition = materialization(member.key.string, member.value, at: ["materializations", member.key.string]) {
+                    materializations.append(definition)
+                }
+            }
+        }
+        let defaults = ContentMaterializationLimits()
+        let names = ["maxDefinitions", "maxSourceBytes", "maxInputRecords", "maxOutputRecords", "maxWorkUnits", "maxRetainedOutputBytes", "maxBindingsPerDefinition", "maxBindingDeclarationBytes", "maxReferenceItemsPerEntry", "maxReferenceItems"]
+        var materializationLimits = defaults
+        if let values = object(top["materializationLimits"], at: ["materializationLimits"], allowed: Set(names)) {
+            func read(_ name: String, _ fallback: UInt64) -> UInt64 {
+                guard let value = uint(values[JSONKey(name)], at: ["materializationLimits", name]) else { return fallback }
+                let capacities = ["maxRetainedOutputBytes", "maxBindingsPerDefinition", "maxBindingDeclarationBytes", "maxReferenceItemsPerEntry"]
+                if capacities.contains(name), value >= UInt64(Int.max) {
+                    fail("limit is not representable", at: ["materializationLimits", name]); return fallback
+                }
+                return value
+            }
+            materializationLimits = .init(maxDefinitions: read("maxDefinitions", defaults.maxDefinitions),
+                maxSourceBytes: read("maxSourceBytes", defaults.maxSourceBytes), maxInputRecords: read("maxInputRecords", defaults.maxInputRecords),
+                maxOutputRecords: read("maxOutputRecords", defaults.maxOutputRecords), maxWorkUnits: read("maxWorkUnits", defaults.maxWorkUnits),
+                maxRetainedOutputBytes: read("maxRetainedOutputBytes", defaults.maxRetainedOutputBytes),
+                maxBindingsPerDefinition: read("maxBindingsPerDefinition", defaults.maxBindingsPerDefinition),
+                maxBindingDeclarationBytes: read("maxBindingDeclarationBytes", defaults.maxBindingDeclarationBytes),
+                maxReferenceItemsPerEntry: read("maxReferenceItemsPerEntry", defaults.maxReferenceItemsPerEntry),
+                maxReferenceItems: read("maxReferenceItems", defaults.maxReferenceItems))
+        }
+        let result = ContentConfiguration(collections: collections, materializations: materializations, views: views,
+                                          limits: limits, materializationLimits: materializationLimits)
+        validateMaterializationDeclarations(result)
+        return result
+    }
+
+    /// Report authored relationship and path problems at their manifest locations.
+    mutating func validateMaterializationDeclarations(_ configuration: ContentConfiguration) {
+        let baseNames = Set(configuration.collections.map(\.name))
+        for definition in configuration.materializations {
+            let path = ["materializations", definition.name]
+            if !ContentConfiguration.isValidName(definition.name) || baseNames.contains(definition.name) {
+                fail("invalid or colliding output collection name", at: path)
+            }
+            if case .file(let text) = definition.transform {
+                do { _ = try RelativePath(text) } catch { fail("invalid transform path: \(error.message)", at: path + ["transform"]) }
+            }
+            do { _ = try RelativePath(definition.schema) } catch { fail("invalid output schema path: \(error.message)", at: path + ["schema"]) }
+            guard let source = configuration.collections.first(where: { $0.name == definition.source }), source.mode == .records else {
+                fail("source must name a base records collection", at: path + ["from"]); continue
+            }
+            for binding in definition.bindings {
+                let bindingPath = path + ["bindings", binding.name]
+                func letter(_ byte: UInt8) -> Bool { byte == 95 || (65...90).contains(byte) || (97...122).contains(byte) }
+                let bytes = binding.name.utf8
+                if bytes.first.map(letter) != true || !bytes.dropFirst().allSatisfy({ letter($0) || (48...57).contains($0) }) {
+                    fail("binding variable must be an ASCII identifier", at: bindingPath)
+                }
+                guard let pattern = ReferencePattern(binding.pattern) else {
+                    fail("binding reference is not a valid pointer", at: bindingPath + ["reference"]); continue
+                }
+                let wildcards = pattern.segments.enumerated().compactMap { index, segment in
+                    if case .any = segment { return index }; return nil
+                }
+                guard wildcards.count <= 1, wildcards.isEmpty || wildcards[0] == pattern.segments.count - 1 else {
+                    fail("binding supports only a single terminal wildcard", at: bindingPath + ["reference"]); continue
+                }
+                let matches = source.references.filter { ReferencePattern($0.pattern)?.segments == pattern.segments }
+                guard matches.count == 1, let reference = matches.first,
+                      let target = configuration.collections.first(where: { $0.name == reference.collection }),
+                      target.mode == .records, target.id != .none else {
+                    fail("binding must select one declared reference to base records with IDs", at: bindingPath + ["reference"]); continue
+                }
+            }
+        }
+        if !configuration.materializations.isEmpty {
+            let preparedNames = Set(configuration.materializations.map(\.name))
+            for view in configuration.views {
+                if let source = configuration.collections.first(where: { $0.name == view.from }) {
+                    if source.mode != .records { fail("view source must be a records collection", at: ["views", view.name, "from"]) }
+                } else if !preparedNames.contains(view.from) {
+                    fail("view source must name a base or prepared records collection", at: ["views", view.name, "from"])
+                }
+            }
+        }
+    }
+
+    mutating func materialization(_ name: String, _ value: JSON, at path: [String]) -> ContentMaterializationDefinition? {
+        guard let declaration = object(value, at: path, allowed: ["from", "transform", "schema", "bindings"]) else { return nil }
+        let from = string(declaration["from"], at: path + ["from"], required: true)
+        let transform = string(declaration["transform"], at: path + ["transform"], required: true)
+        let schema = string(declaration["schema"], at: path + ["schema"], required: true)
+        var bindings: [ContentReferenceBinding] = []
+        if let members = object(declaration["bindings"], at: path + ["bindings"], allowed: Set(object(declaration["bindings"])?.members.map(\.key.string) ?? [])) {
+            for member in members.members {
+                let bindingPath = path + ["bindings", member.key.string]
+                guard let item = object(member.value, at: bindingPath, allowed: ["reference", "ifMissing"]),
+                      let pattern = string(item["reference"], at: bindingPath + ["reference"], required: true) else { continue }
+                let missing = enumValue(item["ifMissing"], at: bindingPath + ["ifMissing"], as: ContentReferenceBinding.MissingPolicy.self) ?? .error
+                bindings.append(.reference(member.key.string, at: pattern, ifMissing: missing))
+            }
+        }
+        guard let from, let transform, let schema else { return nil }
+        return .init(name, from: from, transform: .file(transform), schema: schema, bindings: bindings, executionLimits: .init())
     }
 
     /// Non-reporting peek used to compute allowed keys for name-keyed maps.

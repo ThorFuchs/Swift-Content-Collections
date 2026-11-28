@@ -19,12 +19,26 @@ public struct ContentReferenceBinding: Sendable {
     }
 }
 
+/// Explicit transform source: authored inline text or a file relative to the content root.
+public enum ContentTransformSource: Sendable, Equatable {
+    case inline(String)
+    case file(String)
+
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        switch (lhs, rhs) {
+        case (.inline(let a), .inline(let b)), (.file(let a), .file(let b)):
+            a.utf8.elementsEqual(b.utf8)
+        default: false
+        }
+    }
+}
+
 /// One records collection prepared from an already validated base records collection.
 public struct ContentMaterializationDefinition: Sendable {
     public let name: String
     public let source: String
-    /// Authored source in Swift-JSON's transformation language.
-    public let transform: String
+    /// Authored source in Swift-JSON's transformation language, inline or file-backed.
+    public let transform: ContentTransformSource
     /// Authored output schema path, relative to the content root.
     public let schema: String
     /// Reference bindings in declaration order.
@@ -33,6 +47,13 @@ public struct ContentMaterializationDefinition: Sendable {
     public let executionLimits: JSONTransformLimits
 
     public init(_ name: String, from source: String, transform: String, schema: String,
+                bindings: [ContentReferenceBinding] = [], compilationLimits: JSONTransformLimits = .init(),
+                executionLimits: JSONTransformLimits) {
+        self.init(name, from: source, transform: .inline(transform), schema: schema, bindings: bindings,
+                  compilationLimits: compilationLimits, executionLimits: executionLimits)
+    }
+
+    public init(_ name: String, from source: String, transform: ContentTransformSource, schema: String,
                 bindings: [ContentReferenceBinding] = [], compilationLimits: JSONTransformLimits = .init(),
                 executionLimits: JSONTransformLimits) {
         self.name = name; self.source = source; self.transform = transform; self.schema = schema

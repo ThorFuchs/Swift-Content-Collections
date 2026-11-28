@@ -11,18 +11,7 @@ let root = CommandLine.arguments.count > 1
     : URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../content").standardizedFileURL
 let formats = ContentFormatRegistry.standard.registeringYAML().registeringTOML()
     .registeringMarkdown(frontmatter: ["yaml": .yaml])
-var configuration = try ContentConfiguration.manifest(root: root, formats: formats)
-configuration.materializations = [
-    .init("articles", from: "posts",
-          transform: #"{headline:.title, date:.date, authorName:$author.name, authorURL:$author.website, tagLabels:($tags | map(.label)), draft:.draft, tagCount:($tags | length)}"#,
-          schema: "schemas/article.schema.json",
-          bindings: [.reference("author", at: "/author"), .reference("tags", at: "/tags/*")],
-          executionLimits: .init())
-]
-configuration.views.append(.init("publishedArticles", from: "articles",
-                                 filter: .equals("/draft", false, ifMissing: .exclude),
-                                 sort: [.descending("/date")]))
-let snapshot = try await ContentLoader(root: root, configuration: configuration).load()
+let snapshot = try await ContentStore(root: root, formats: formats).reload()
 let projection = try ContentLiquid(snapshot: snapshot)
 let markdown = try ContentLiquid.MarkdownPolicy.trustedLocalAuthors(collections: ["articles"])
 let environment = try projection.residentEnvironment(descriptors: ["articles"], markdown: markdown)

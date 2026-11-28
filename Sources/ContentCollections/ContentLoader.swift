@@ -2,6 +2,11 @@ import Crypto
 import Foundation
 import JSON
 import JSONTransform
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#endif
 
 /// Loads a configuration into a snapshot: all or nothing.
 public struct ContentLoader: Sendable {
@@ -116,6 +121,7 @@ private struct LoadRun {
     private var filesRead = 0
     private var entryCount = 0
     private var schemas: [String: ContentSchema?] = [:]
+    private var transformFiles: [JSONKey: [UInt8]] = [:]
     var annotationCatalog: [String: [JSONKey: ContentPropertyAnnotations]] = [:]
 
     init(root: ContentRoot, limits: ContentLimits, collector: ErrorCollector) {
@@ -150,7 +156,10 @@ private struct LoadRun {
         for definition in configuration.materializations {
             hash("materialization.name", definition.name.utf8)
             hash("materialization.source", definition.source.utf8)
-            hash("materialization.transform", definition.transform.utf8)
+            switch definition.transform {
+            case .inline(let source): hash("materialization.transform", source.utf8)
+            case .file(let path): hash("materialization.transform.file", path.utf8)
+            }
             hash("materialization.schema", definition.schema.utf8)
             for policy in [definition.compilationLimits, definition.executionLimits] {
                 for metric in JSONTransformLimits.Metric.allCases {
@@ -194,6 +203,7 @@ private struct LoadRun {
         var outputs: UInt64 = 0
         var retained: UInt64 = 0
         var referenceItems: UInt64 = 0
+        var sourceBytes: UInt64 = 0
         func charge(_ counter: inout UInt64, _ amount: UInt64, maximum: UInt64,
                     name: String, collection: String, location: ContentLocation? = nil) throws {
             let (next, overflow) = counter.addingReportingOverflow(amount)
@@ -213,12 +223,29 @@ private struct LoadRun {
                     throw ContentError(.configuration, "materialization base definition is unavailable", collection: definition.name)
                 }
                 let bindings = try referenceBindingPlans(definition, source: sourceDefinition)
+                let sourceText: String
+                switch definition.transform {
+                case .inline(let text):
+                    sourceText = text
+                case .file(let text):
+                    activeLocation = ContentLocation(file: text)
+                    let allowance = min(policy.maxSourceBytes - sourceBytes, definition.compilationLimits[.sourceBytes])
+                    let bytes = try transformFile(text, collection: definition.name, remainingSourceBytes: allowance)
+                    guard let decoded = String(validating: bytes, as: UTF8.self) else {
+                        throw ContentError(.decode, "transform file is not valid UTF-8", collection: definition.name, location: activeLocation)
+                    }
+                    hash("materialization.transform.file-bytes", bytes)
+                    sourceText = decoded
+                }
+                try charge(&sourceBytes, UInt64(sourceText.utf8.count), maximum: policy.maxSourceBytes,
+                           name: "maxSourceBytes", collection: definition.name, location: activeLocation)
                 var compileLimits = definition.compilationLimits
                 compileLimits[.workUnits] = min(compileLimits[.workUnits], policy.maxWorkUnits - work)
-                let compiled = try JSONTransformProgram.compileWithReport(definition.transform,
+                let compiled = try JSONTransformProgram.compileWithReport(sourceText,
                     variables: Set(definition.bindings.map(\.name)), limits: compileLimits)
                 try charge(&work, compiled.statistics[.workUnits], maximum: policy.maxWorkUnits,
                            name: "maxWorkUnits", collection: definition.name)
+                activeLocation = nil
                 guard let schema = try loadSchema(definition.schema, collection: definition.name) else { throw Abort() }
                 annotationCatalog[definition.name] = schema.annotations
                 var entries: [ContentEntry] = []
@@ -494,6 +521,68 @@ private struct LoadRun {
         if totalBytes > limits.maxTotalBytes {
             try abort(ContentError(.limitExceeded, "more than \(limits.maxTotalBytes) bytes in total (maxTotalBytes)", collection: collection, location: ContentLocation(file: file)))
         }
+    }
+
+    /// Reads each transform path once per load. Source usage is charged separately per definition.
+    /// The trusted-local-filesystem model does not promise race-free confinement under concurrent mutation.
+    mutating func transformFile(_ text: String, collection: String, remainingSourceBytes: UInt64) throws -> [UInt8] {
+        let path = try RelativePath(text)
+        let location = ContentLocation(file: path.string)
+        if let cached = transformFiles[JSONKey(path.string)] {
+            guard UInt64(cached.count) <= remainingSourceBytes else {
+                throw ContentError(.limitExceeded, "transform source exceeds maxSourceBytes or native sourceBytes", collection: collection, location: location)
+            }
+            return cached
+        }
+        try Task.checkCancellation()
+        guard filesRead < limits.maxFiles else {
+            throw ContentError(.limitExceeded, "transform file exceeds maxFiles", collection: collection, location: location)
+        }
+        let url = try root.checkedFile(path)
+        let descriptor = url.path.withCString { open($0, O_RDONLY | O_NONBLOCK | O_CLOEXEC) }
+        guard descriptor >= 0 else {
+            throw ContentError(errno == ENOENT ? .fileNotFound : .readFailed, "transform file could not be opened", collection: collection, location: location)
+        }
+        defer { _ = close(descriptor) }
+        var info = stat()
+        guard fstat(descriptor, &info) == 0 else {
+            throw ContentError(.readFailed, "transform file could not be inspected", collection: collection, location: location)
+        }
+        guard (info.st_mode & mode_t(S_IFMT)) == mode_t(S_IFREG) else {
+            throw ContentError(.readFailed, "transform source must be a regular file", collection: collection, location: location)
+        }
+        let remainingTotal = limits.maxTotalBytes - totalBytes
+        let sourceCap = Int(min(remainingSourceBytes, UInt64(Int.max)))
+        let cap = min(limits.maxFileBytes, remainingTotal, sourceCap)
+        if info.st_size >= 0 && UInt64(info.st_size) > UInt64(cap) {
+            throw ContentError(.limitExceeded, "transform file exceeds maxFileBytes, maxTotalBytes, maxSourceBytes or native sourceBytes", collection: collection, location: location)
+        }
+        var bytes: [UInt8] = []
+        while true {
+            try Task.checkCancellation()
+            let remaining = cap - bytes.count
+            let request = remaining >= 16_384 ? 16_384 : remaining + 1
+            var chunk = [UInt8](repeating: 0, count: request)
+            let amount = chunk.withUnsafeMutableBytes { raw -> Int in
+                #if canImport(Darwin)
+                Darwin.read(descriptor, raw.baseAddress, raw.count)
+                #else
+                Glibc.read(descriptor, raw.baseAddress, raw.count)
+                #endif
+            }
+            if amount < 0 {
+                if errno == EINTR { continue }
+                throw ContentError(.readFailed, "transform file could not be read", collection: collection, location: location)
+            }
+            if amount == 0 { break }
+            guard amount <= remaining else {
+                throw ContentError(.limitExceeded, "transform file exceeds maxFileBytes, maxTotalBytes, maxSourceBytes or native sourceBytes", collection: collection, location: location)
+            }
+            bytes.append(contentsOf: chunk.prefix(amount))
+        }
+        try count(bytes.count, file: path.string, collection: collection)
+        transformFiles[JSONKey(path.string)] = bytes
+        return bytes
     }
 
     // MARK: Schemas

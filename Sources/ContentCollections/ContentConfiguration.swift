@@ -277,10 +277,17 @@ public struct ContentConfiguration: Sendable {
                     }
                 }
             }
-            let (next, overflow) = sourceBytes.addingReportingOverflow(UInt64(definition.transform.utf8.count))
-            if overflow || next > materializationLimits.maxSourceBytes {
-                errors.append(ContentError(.limitExceeded, "materialization transform source exceeds maxSourceBytes", collection: name))
-            } else { sourceBytes = next }
+            switch definition.transform {
+            case .inline(let text):
+                let (next, overflow) = sourceBytes.addingReportingOverflow(UInt64(text.utf8.count))
+                if overflow || next > materializationLimits.maxSourceBytes {
+                    errors.append(ContentError(.limitExceeded, "materialization transform source exceeds maxSourceBytes", collection: name))
+                } else { sourceBytes = next }
+            case .file(let text):
+                do { _ = try RelativePath(text) } catch {
+                    errors.append(ContentError(error.code, "transform path: \(error.message)", collection: name))
+                }
+            }
         }
         var viewNames = Set<String>()
         for view in views {
