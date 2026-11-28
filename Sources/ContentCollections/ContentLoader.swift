@@ -77,7 +77,8 @@ public struct ContentLoader: Sendable {
                 throw run.collector.failure().sorted(collectionOrder: configuration.collections.map(\.name))
             }
             do {
-                try run.materialize(configuration.materializations, limits: configuration.materializationLimits, stored: &stored)
+                try run.materialize(configuration.materializations, sources: configuration.collections, targets: targets,
+                                    limits: configuration.materializationLimits, stored: &stored)
             } catch is LoadRun.Abort {
                 try Task.checkCancellation()
                 throw run.collector.failure().sorted(collectionOrder: configuration.collections.map(\.name) + configuration.materializations.map(\.name))
@@ -162,15 +163,37 @@ private struct LoadRun {
                 }
             }
         }
+        // Preserve the established identity byte-for-byte when no bindings are declared.
+        if configuration.materializations.contains(where: { !$0.bindings.isEmpty }) {
+            hash("materialization-bindings.version", [1])
+            for value in configuration.materializationLimits.bindingValues { hash("materialization-bindings.limit", bytes(value)) }
+            for definition in configuration.materializations where !definition.bindings.isEmpty {
+                hash("materialization-bindings.owner", definition.name.utf8)
+                hash("materialization-bindings.count", bytes(UInt64(definition.bindings.count)))
+                let source = configuration.collections.first { $0.name == definition.source }
+                for binding in definition.bindings {
+                    hash("binding.name", binding.name.utf8)
+                    hash("binding.pattern", binding.pattern.utf8)
+                    hash("binding.missing", binding.missing.rawValue.utf8)
+                    if let pattern = ReferencePattern(binding.pattern),
+                       let reference = source?.references.first(where: { ReferencePattern($0.pattern)?.segments == pattern.segments }) {
+                        hash("binding.target", reference.collection.utf8)
+                        hash("binding.nullable", [reference.nullable ? 1 : 0])
+                    }
+                }
+            }
+        }
     }
 
     mutating func materialize(_ definitions: [ContentMaterializationDefinition],
+                              sources: [ContentCollectionDefinition], targets: [String: ContentRecords],
                               limits policy: ContentMaterializationLimits,
                               stored: inout [String: ContentSnapshot.Stored]) throws {
         var work: UInt64 = 0
         var inputs: UInt64 = 0
         var outputs: UInt64 = 0
         var retained: UInt64 = 0
+        var referenceItems: UInt64 = 0
         func charge(_ counter: inout UInt64, _ amount: UInt64, maximum: UInt64,
                     name: String, collection: String, location: ContentLocation? = nil) throws {
             let (next, overflow) = counter.addingReportingOverflow(amount)
@@ -186,9 +209,14 @@ private struct LoadRun {
                 guard case .records(let source)? = stored[definition.source] else {
                     throw ContentError(.configuration, "materialization source is unavailable", collection: definition.name)
                 }
+                guard let sourceDefinition = sources.first(where: { $0.name == definition.source && $0.mode == .records }) else {
+                    throw ContentError(.configuration, "materialization base definition is unavailable", collection: definition.name)
+                }
+                let bindings = try referenceBindingPlans(definition, source: sourceDefinition)
                 var compileLimits = definition.compilationLimits
                 compileLimits[.workUnits] = min(compileLimits[.workUnits], policy.maxWorkUnits - work)
-                let compiled = try JSONTransformProgram.compileWithReport(definition.transform, limits: compileLimits)
+                let compiled = try JSONTransformProgram.compileWithReport(definition.transform,
+                    variables: Set(definition.bindings.map(\.name)), limits: compileLimits)
                 try charge(&work, compiled.statistics[.workUnits], maximum: policy.maxWorkUnits,
                            name: "maxWorkUnits", collection: definition.name)
                 guard let schema = try loadSchema(definition.schema, collection: definition.name) else { throw Abort() }
@@ -204,9 +232,11 @@ private struct LoadRun {
                         throw ContentError(.limitExceeded, "materialized entries exceed maxEntries", collection: definition.name, location: original.location)
                     }
                     entryCount = nextEntryCount
+                    let values = try resolveReferenceBindings(bindings, entry: original, targets: targets, output: definition.name,
+                                                              limits: policy, totalItems: &referenceItems)
                     var executionLimits = definition.executionLimits
                     executionLimits[.workUnits] = min(executionLimits[.workUnits], policy.maxWorkUnits - work)
-                    let report = try materializationOutput(compiled.result, input: original.data, limits: executionLimits,
+                    let report = try materializationOutput(compiled.result, input: original.data, bindings: values, limits: executionLimits,
                                                            collection: definition.name, location: original.location)
                     try charge(&work, report.statistics[.workUnits], maximum: policy.maxWorkUnits,
                                name: "maxWorkUnits", collection: definition.name, location: original.location)
@@ -227,7 +257,7 @@ private struct LoadRun {
                     entries.append(ContentEntry(collection: definition.name, id: original.id, data: report.result,
                                                 body: original.body, location: original.location))
                 }
-                let index = Dictionary(uniqueKeysWithValues: entries.enumerated().compactMap { offset, entry in entry.id.map { ($0, offset) } })
+                let index = Dictionary(uniqueKeysWithValues: entries.enumerated().compactMap { offset, entry in entry.id.map { (JSONKey($0), offset) } })
                 stored[definition.name] = .records(ContentRecords(collection: definition.name, entries: entries, idIndex: index))
             } catch is CancellationError {
                 throw CancellationError()
@@ -262,7 +292,7 @@ private struct LoadRun {
         let schema = try loadSchema(definition.schema, collection: name)
         if let schema { annotationCatalog[name] = schema.annotations }
         var entries: [ContentEntry] = []
-        var firstLocationByID: [String: ContentLocation] = [:]
+        var firstLocationByID: [JSONKey: ContentLocation] = [:]
         var itemCount = 0
         var failed = schema == nil
 
@@ -292,11 +322,11 @@ private struct LoadRun {
                         failed = true; continue
                     }
                     if let id = entry.id {
-                        if let first = firstLocationByID[id] {
+                        if let first = firstLocationByID[JSONKey(id)] {
                             collector.add(ContentError(.duplicateID, "ID '\(Self.excerpt(id))' is already used by \(first)", collection: name, location: location))
                             failed = true; continue
                         }
-                        firstLocationByID[id] = location
+                        firstLocationByID[JSONKey(id)] = location
                     }
                     entries.append(entry)
                 }
@@ -313,7 +343,7 @@ private struct LoadRun {
         switch definition.mode {
         case .document: return (.document(entries[0]), entries)
         case .records:
-            let index = Dictionary(uniqueKeysWithValues: entries.enumerated().compactMap { offset, entry in entry.id.map { ($0, offset) } })
+            let index = Dictionary(uniqueKeysWithValues: entries.enumerated().compactMap { offset, entry in entry.id.map { (JSONKey($0), offset) } })
             return (.records(ContentRecords(collection: name, entries: entries, idIndex: index)), entries)
         }
     }

@@ -14,11 +14,14 @@ let formats = ContentFormatRegistry.standard.registeringYAML().registeringTOML()
 var configuration = try ContentConfiguration.manifest(root: root, formats: formats)
 configuration.materializations = [
     .init("articles", from: "posts",
-          transform: #"{headline: .title, tagCount: (.tags | length), published: (.draft == false)}"#,
-          schema: "schemas/article.schema.json", executionLimits: .init())
+          transform: #"{headline:.title, date:.date, authorName:$author.name, authorURL:$author.website, tagLabels:($tags | map(.label)), draft:.draft, tagCount:($tags | length)}"#,
+          schema: "schemas/article.schema.json",
+          bindings: [.reference("author", at: "/author"), .reference("tags", at: "/tags/*")],
+          executionLimits: .init())
 ]
 configuration.views.append(.init("publishedArticles", from: "articles",
-                                 filter: .equals("/published", true, ifMissing: .exclude)))
+                                 filter: .equals("/draft", false, ifMissing: .exclude),
+                                 sort: [.descending("/date")]))
 let snapshot = try await ContentLoader(root: root, configuration: configuration).load()
 let projection = try ContentLiquid(snapshot: snapshot)
 let markdown = try ContentLiquid.MarkdownPolicy.trustedLocalAuthors(collections: ["articles"])
@@ -27,7 +30,7 @@ let template = try LiquidTemplate("{% for article in views.publishedArticles %}{
                                   extensionProfile: .closedSystemV1)
 let partial = """
 <article><h2>{{ article.headline | escape }}</h2>
-<p>{{ article.headline.$descriptor.title | escape }}; tags={{ article.tagCount }}</p>
+<p>{{ article.headline.$descriptor.title | escape }}; {{ article.date }}; by {{ article.authorName | escape }}{% if article.authorURL %} (<a href="{{ article.authorURL | escape }}">site</a>){% endif %}; tags={{ article.tagLabels | join: ", " | escape }}; count={{ article.tagCount }}</p>
 {{ article.body.$html }}</article>
 
 """

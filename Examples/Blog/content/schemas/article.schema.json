@@ -1,11 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
-  "required": ["headline", "tagCount", "published"],
+  "required": ["headline", "date", "authorName", "authorURL", "tagLabels", "draft", "tagCount"],
   "properties": {
     "headline": { "type": "string", "title": "Prepared headline" },
-    "tagCount": { "type": "integer", "minimum": 0 },
-    "published": { "type": "boolean" }
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "authorName": { "type": "string" },
+    "authorURL": { "type": ["string", "null"] },
+    "tagLabels": { "type": "array", "items": { "type": "string" } },
+    "draft": { "type": "boolean" },
+    "tagCount": { "type": "integer", "minimum": 0 }
   },
   "additionalProperties": false
 }
