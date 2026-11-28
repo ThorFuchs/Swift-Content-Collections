@@ -39,6 +39,8 @@ jobs:
       - run: swift test
       - name: Liquid adapter
         run: swift test -c release --package-path Integrations/Swift-Content-Collections-Liquid
+      - name: Liquid adapter (debug)
+        run: swift test --package-path Integrations/Swift-Content-Collections-Liquid
       - name: CLI and examples
         run: bash Scripts/qualify-examples.sh
 
@@ -59,5 +61,7 @@ jobs:
       - run: swift test
       - name: Liquid adapter
         run: swift test -c release --package-path Integrations/Swift-Content-Collections-Liquid
+      - name: Liquid adapter (debug)
+        run: swift test --package-path Integrations/Swift-Content-Collections-Liquid
       - name: CLI and examples
         run: bash Scripts/qualify-examples.sh
