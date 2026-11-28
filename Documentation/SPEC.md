@@ -298,7 +298,8 @@ The new parser packages must satisfy these rules.
 
 ### Rules
 
-- IDs are exact strings, compared byte for byte. There is no case folding and no Unicode normalization.
+- IDs are exact UTF-8 strings, compared byte for byte in duplicate checks, snapshot and materialized indexes, references, and ordinary Liquid lookups. There is no case folding or Unicode normalization; canonically equivalent but byte-distinct IDs remain distinct.
+- Integer IDs use their decimal string representation and therefore collide with the identical string ID.
 - A duplicate ID within a collection is an error that names both locations.
 - Document collections have no ID. They are addressed by collection name.
 
@@ -336,6 +337,7 @@ The new parser packages must satisfy these rules.
 - `references` maps a JSON Pointer pattern to a target collection. The target must be a records collection with an ID strategy. A reference value is an ID in the same form as §7: a non-empty string or a 64-bit integer.
   - A trailing `/*` means each element of an array.
   - Patterns may use `*` only as a whole segment.
+  - Duplicate declarations and selection compare parsed pointer segments with exact JSON-key identity; canonically equivalent but byte-distinct property names are distinct.
 - At load time:
   - Every matched value must be a string or an integer and must identify an existing entry in the target collection.
   - A missing field is allowed. Whether it is required is the schema's job.

@@ -227,7 +227,7 @@ private struct LoadRun {
                     entries.append(ContentEntry(collection: definition.name, id: original.id, data: report.result,
                                                 body: original.body, location: original.location))
                 }
-                let index = Dictionary(uniqueKeysWithValues: entries.enumerated().compactMap { offset, entry in entry.id.map { ($0, offset) } })
+                let index = Dictionary(uniqueKeysWithValues: entries.enumerated().compactMap { offset, entry in entry.id.map { (JSONKey($0), offset) } })
                 stored[definition.name] = .records(ContentRecords(collection: definition.name, entries: entries, idIndex: index))
             } catch is CancellationError {
                 throw CancellationError()
@@ -262,7 +262,7 @@ private struct LoadRun {
         let schema = try loadSchema(definition.schema, collection: name)
         if let schema { annotationCatalog[name] = schema.annotations }
         var entries: [ContentEntry] = []
-        var firstLocationByID: [String: ContentLocation] = [:]
+        var firstLocationByID: [JSONKey: ContentLocation] = [:]
         var itemCount = 0
         var failed = schema == nil
 
@@ -292,11 +292,11 @@ private struct LoadRun {
                         failed = true; continue
                     }
                     if let id = entry.id {
-                        if let first = firstLocationByID[id] {
+                        if let first = firstLocationByID[JSONKey(id)] {
                             collector.add(ContentError(.duplicateID, "ID '\(Self.excerpt(id))' is already used by \(first)", collection: name, location: location))
                             failed = true; continue
                         }
-                        firstLocationByID[id] = location
+                        firstLocationByID[JSONKey(id)] = location
                     }
                     entries.append(entry)
                 }
@@ -313,7 +313,7 @@ private struct LoadRun {
         switch definition.mode {
         case .document: return (.document(entries[0]), entries)
         case .records:
-            let index = Dictionary(uniqueKeysWithValues: entries.enumerated().compactMap { offset, entry in entry.id.map { ($0, offset) } })
+            let index = Dictionary(uniqueKeysWithValues: entries.enumerated().compactMap { offset, entry in entry.id.map { (JSONKey($0), offset) } })
             return (.records(ContentRecords(collection: name, entries: entries, idIndex: index)), entries)
         }
     }

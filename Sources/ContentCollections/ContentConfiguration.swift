@@ -194,7 +194,8 @@ public struct ContentConfiguration: Sendable {
                     errors.append(ContentError(.configuration, "reference target '\(target.name)' must be a records collection with an ID strategy", collection: name))
                 }
             }
-            if Set(collection.references.map(\.pattern)).count != collection.references.references.count {
+            let validPatterns = collection.references.compactMap { ReferencePattern($0.pattern)?.segments }
+            if Set(validPatterns).count != validPatterns.count {
                 errors.append(ContentError(.configuration, "a reference pattern is declared more than once", collection: name))
             }
         }

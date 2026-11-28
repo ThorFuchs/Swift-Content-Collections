@@ -96,7 +96,7 @@ public struct ContentLiquid: Sendable {
     /// The root context: `collections` and `views`.
     public let context: LiquidObject
     /// Projected records by collection and ID, used by the lookup filters.
-    private let byID: [String: [String: LiquidValue]]
+    private let byID: [String: [JSONKey: LiquidValue]]
 
     /// Projects the whole snapshot.
     /// - Throws: `ContentLiquidError` for the first value that cannot be projected.
@@ -104,15 +104,15 @@ public struct ContentLiquid: Sendable {
         self.snapshot = snapshot; self.options = options
         let projector = Projector(options: options)
         var collections: [LiquidObject.Entry] = []
-        var byID: [String: [String: LiquidValue]] = [:]
+        var byID: [String: [JSONKey: LiquidValue]] = [:]
         for name in snapshot.collectionNames {
             if let records = try? snapshot.records(name) {
                 var items: [LiquidValue] = []
-                var ids: [String: LiquidValue] = [:]
+                var ids: [JSONKey: LiquidValue] = [:]
                 for entry in records {
                     let value = try projector.entry(entry)
                     items.append(value)
-                    if let id = entry.id { ids[id] = value }
+                    if let id = entry.id { ids[JSONKey(id)] = value }
                 }
                 byID[name] = ids
                 collections.append(.init(name, .array(items)))
@@ -138,7 +138,7 @@ public struct ContentLiquid: Sendable {
     }
 
     /// The projected entry with this ID, or nil.
-    public func entry(_ collection: String, id: String) -> LiquidValue? { byID[collection]?[id] }
+    public func entry(_ collection: String, id: String) -> LiquidValue? { byID[collection]?[JSONKey(id)] }
 
     /// Admits the existing projection as resident values for Liquid's closed-system profile.
     ///
@@ -234,7 +234,7 @@ public struct ContentLiquid: Sendable {
             case .integer(let number): id = String(number)
             default: throw LiquidFilterFailure("\(filter) expects an ID string or integer")
             }
-            guard let entry = entries[id] else { throw LiquidFilterFailure("\(filter): no entry '\(id)' in '\(collection)'") }
+            guard let entry = entries[JSONKey(id)] else { throw LiquidFilterFailure("\(filter): no entry '\(id)' in '\(collection)'") }
             return entry
         }
         return [

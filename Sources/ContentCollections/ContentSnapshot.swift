@@ -13,14 +13,14 @@ public struct ContentGeneration: Sendable, Hashable, CustomStringConvertible {
 public struct ContentRecords: RandomAccessCollection, Sendable {
     public let collection: String
     let entries: [ContentEntry]
-    let idIndex: [String: Int]
+    let idIndex: [JSONKey: Int]
 
     public var startIndex: Int { entries.startIndex }
     public var endIndex: Int { entries.endIndex }
     public subscript(position: Int) -> ContentEntry { entries[position] }
 
     /// The entry with this exact ID, or nil.
-    public subscript(id id: String) -> ContentEntry? { idIndex[id].map { entries[$0] } }
+    public subscript(id id: String) -> ContentEntry? { idIndex[JSONKey(id)].map { entries[$0] } }
 }
 
 /// Direct annotations authored on one top-level schema property.
@@ -96,8 +96,9 @@ public final class ContentSnapshot: Sendable {
 
     /// Resolves every reference a declared pattern reaches (e.g. `/tags/*`), in document order. `null`s are skipped.
     public func resolveAll(_ entry: ContentEntry, at pattern: String) throws(ContentError) -> [ContentEntry] {
-        guard let reference = references[entry.collection]?.first(where: { $0.pattern == pattern }),
-              let compiled = ReferencePattern(pattern), let target = try? records(reference.collection) else {
+        guard let compiled = ReferencePattern(pattern),
+              let reference = references[entry.collection]?.first(where: { ReferencePattern($0.pattern)?.segments == compiled.segments }),
+              let target = try? records(reference.collection) else {
             throw ContentError(.invalidPointer, "no reference is declared with this pattern", collection: entry.collection, pointer: pattern)
         }
         return compiled.matches(in: entry.data).compactMap { match in
