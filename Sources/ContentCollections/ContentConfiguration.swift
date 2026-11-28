@@ -97,6 +97,14 @@ public struct ContentReference: Sendable, Hashable {
     public init(_ pattern: String, to collection: String, nullable: Bool = false) {
         self.pattern = pattern; self.collection = collection; self.nullable = nullable
     }
+
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        JSONKey(lhs.pattern) == JSONKey(rhs.pattern) && lhs.collection == rhs.collection && lhs.nullable == rhs.nullable
+    }
+
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(JSONKey(pattern)); hasher.combine(collection); hasher.combine(nullable)
+    }
 }
 
 /// An ordered list of references. Write it as a dictionary literal (`["/author": "authors"]`, order preserved)
