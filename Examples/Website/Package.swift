@@ -21,6 +21,8 @@ let package = Package(
         ]),
         .testTarget(name: "WebsiteTests", dependencies: [
             "Website",
+            .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+            .product(name: "ContentCollectionsLiquid", package: "Swift-Content-Collections-Liquid"),
             .product(name: "Liquid", package: "Swift-Liquid"),
         ]),
     ]

@@ -18,27 +18,73 @@ let contentRoot = ProcessInfo.processInfo.environment["CONTENT_ROOT"].map { URL(
     ?? exampleRoot.appendingPathComponent("content")
 let templateRoot = exampleRoot.appendingPathComponent("templates")
 
-/// The current Liquid projection plus the last reload failure, if any.
+/// One fully admitted, immutable set of values used for an entire request.
+struct PreparedGeneration: Sendable {
+    let snapshot: ContentSnapshot
+    let liquid: ContentLiquid
+    let resident: LiquidSystemEnvironment
+    let templates: [String: String]
+
+    init(snapshot: ContentSnapshot, templates: [String: String]) throws {
+        self.snapshot = snapshot
+        let liquid = try ContentLiquid(snapshot: snapshot)
+        self.liquid = liquid
+        self.resident = try liquid.residentEnvironment()
+        self.templates = templates
+    }
+
+    func render(_ name: String, variables: [LiquidObject.Entry] = [], diagnostic: String? = nil) async throws -> String {
+        var entries = liquid.context.entries
+        entries.append(.init("generation", .string(String(snapshot.generation.hex.prefix(12)))))
+        if let diagnostic { entries.append(.init("content_error", .string(diagnostic))) }
+        entries += variables
+        guard let source = templates[name] else { throw Abort(.internalServerError) }
+        return try await liquid.engine().render(template: source, context: LiquidObject(entries), templates: templates)
+    }
+}
+
+/// The current renderable generation and separately managed development diagnostic.
 actor Site {
-    private let store: ContentStore
-    private(set) var liquid: ContentLiquid?
+    typealias Loader = @Sendable () async throws -> ContentSnapshot
+    typealias Preparation = @Sendable (ContentSnapshot) async throws -> PreparedGeneration
+    private let load: Loader
+    private let prepare: Preparation
+    private var started: UInt64 = 0
+    private var committed: UInt64 = 0
+    private(set) var current: PreparedGeneration?
     private(set) var failure: String?
 
-    init(root: URL) {
+    init(root: URL, templates: [String: String] = [:]) {
         // content.json, re-read on reload, may use json, yaml and markdown (with yaml frontmatter).
         let formats = ContentFormatRegistry.standard.registeringYAML().registeringMarkdown(frontmatter: ["yaml": .yaml])
-        store = ContentStore(root: root, formats: formats)
+        let store = ContentStore(root: root, formats: formats)
+        self.load = { try await store.reload() }
+        self.prepare = { snapshot in try PreparedGeneration(snapshot: snapshot, templates: templates) }
+    }
+
+    /// Dependency injection permits deterministic reload and admission tests.
+    init(load: @escaping Loader, prepare: @escaping Preparation) {
+        self.load = load; self.prepare = prepare
     }
 
     func reload() async {
+        started += 1
+        let ticket = started
         do {
-            let snapshot = try await store.reload()
-            liquid = try ContentLiquid(snapshot: snapshot)   // projected once per generation
-            failure = nil
+            let snapshot = try await load()
+            let candidate = try await prepare(snapshot)
+            try Task.checkCancellation()
+            if ticket > committed {
+                committed = ticket
+                current = candidate
+                if ticket == started { failure = nil }
+            }
         } catch {
-            failure = String(describing: error)              // keep serving the previous projection
+            if ticket == started { failure = String(describing: error) }
         }
     }
+
+    func capture() -> (PreparedGeneration?, String?) { (current, failure) }
 }
 
 /// Polls the content tree once a second and reloads when any path, size or modification time changes.
@@ -81,38 +127,38 @@ func escape(_ text: String) -> String {
 
 let environment = try Environment.detect()
 let app = try await Application.make(environment)
-let site = Site(root: contentRoot)
-await site.reload()
 let templates = try loadTemplates()
+let site = Site(root: contentRoot, templates: templates)
+await site.reload()
 let isDevelopment = app.environment == .development
 
 /// Renders one page template with the snapshot context plus page variables.
-func page(_ name: String, _ variables: [LiquidObject.Entry] = []) async throws -> Response {
-    guard let liquid = await site.liquid else {
-        let failure = await site.failure ?? "no content loaded"
+func page(_ name: String, generation: PreparedGeneration?, failure: String?, _ variables: [LiquidObject.Entry] = []) async throws -> Response {
+    guard let generation else {
+        let failure = failure ?? "no content loaded"
         return html("<h1>Content failed to load</h1><pre>\(isDevelopment ? escape(failure) : "")</pre>", status: .internalServerError)
     }
-    var entries = liquid.context.entries
-    entries.append(.init("generation", .string(String(liquid.snapshot.generation.hex.prefix(12)))))
-    if isDevelopment, let failure = await site.failure { entries.append(.init("content_error", .string(failure))) }
-    entries += variables
-    guard let source = templates[name] else { throw Abort(.internalServerError) }
-    return html(try await liquid.engine().render(template: source, context: LiquidObject(entries), templates: templates))
+    return html(try await generation.render(name, variables: variables, diagnostic: isDevelopment ? failure : nil))
 }
 
-app.get { _ in try await page("index") }
+app.get { _ in
+    let (generation, failure) = await site.capture()
+    return try await page("index", generation: generation, failure: failure)
+}
 
 app.get("posts", ":id") { request in
-    guard let id = request.parameters.get("id"), let post = await site.liquid?.entry("posts", id: id) else { throw Abort(.notFound) }
-    return try await page("post", [.init("post", post)])
+    let (generation, failure) = await site.capture()
+    guard let id = request.parameters.get("id"), let post = generation?.liquid.entry("posts", id: id) else { throw Abort(.notFound) }
+    return try await page("post", generation: generation, failure: failure, [.init("post", post)])
 }
 
 app.get("tags", ":slug") { request in
-    guard let slug = request.parameters.get("slug"), let liquid = await site.liquid,
+    let (generation, failure) = await site.capture()
+    guard let slug = request.parameters.get("slug"), let liquid = generation?.liquid,
           let tag = liquid.entry("tags", id: slug) else { throw Abort(.notFound) }
     let group = try liquid.snapshot.view("postsByTag").groups?.first { $0.key == .string(slug) }
     let posts = (group?.entries ?? []).compactMap { $0.id.flatMap { liquid.entry("posts", id: $0) } }
-    return try await page("tag", [.init("tag", tag), .init("posts", .array(posts))])
+    return try await page("tag", generation: generation, failure: failure, [.init("tag", tag), .init("posts", .array(posts))])
 }
 
 let watcher = isDevelopment ? Task { await watch(contentRoot, site: site, logger: app.logger) } : nil
