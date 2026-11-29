@@ -105,19 +105,22 @@ struct InputAdmissionTests {
         let root = try TempContent(["schema.json": "{}", "items/a.json": "{}"])
         let manifest = #"""
         {"version":1,"collections":{"items":{"mode":"records","sources":[{"directory":"items","matching":"*.json"}],"schema":"schema.json"}},
-         "limits":{"maxFileBytes":2,"maxTotalBytes":4,"maxFiles":2,"maxVisitedEntries":3,"maxVisitedDirectories":2,"maxTraversalDepth":1}}
+         "limits":{"maxFileBytes":2,"maxTotalBytes":4,"maxFiles":2,"maxVisitedEntries":3,"maxVisitedDirectories":2,"maxTraversalDepth":1,"maxGlobMatchWork":1000}}
         """#
         try root.write("content.json", manifest)
         let authored = try ContentConfiguration.manifest(root: root.url)
         let swift = ContentConfiguration(collections: [
             .records("items", sources: [.directory("items", matching: "*.json")], schema: "schema.json")
         ], limits: .init(maxFileBytes: 2, maxTotalBytes: 4, maxFiles: 2,
-                         maxVisitedEntries: 3, maxVisitedDirectories: 2, maxTraversalDepth: 1))
+                         maxVisitedEntries: 3, maxVisitedDirectories: 2, maxTraversalDepth: 1, maxGlobMatchWork: 1000))
         let authoredSnapshot = try await root.load(authored)
         let swiftSnapshot = try await root.load(swift)
         #expect(authoredSnapshot.generation == swiftSnapshot.generation)
         var changed = swift
         changed.limits.maxVisitedEntries = 4
+        #expect(try await root.load(changed).generation != swiftSnapshot.generation)
+        changed = swift
+        changed.limits.maxGlobMatchWork = 1001
         #expect(try await root.load(changed).generation != swiftSnapshot.generation)
     }
 

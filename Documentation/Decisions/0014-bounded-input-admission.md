@@ -12,6 +12,11 @@ descent depth. They are also available through the version 1 manifest. Default d
 limits retain the existing generation identity; nondefault limits affect it. Enumeration
 counts entries independently of glob matches and preserves UTF-8 source order.
 
+An aggregate matching-work limit bounds iterative path and character-level glob matching;
+matching checks cancellation, and directory descent uses an explicit work list. The default
+preserves prior generation identity. Logical bounds do not guarantee interruption of a blocked
+filesystem call.
+
 Containment continues to assume a trusted local filesystem without adversarial concurrent
 mutation. Path checks and descriptor opening are not atomic. Descriptor-relative traversal
 and a stronger confinement model would require a separate cross-platform design; this

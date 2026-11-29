@@ -314,6 +314,9 @@ public struct ContentConfiguration: Sendable {
            limits.maxTraversalDepth != defaults.maxTraversalDepth {
             lines.append("discovery \(limits.maxVisitedEntries) \(limits.maxVisitedDirectories) \(limits.maxTraversalDepth)")
         }
+        if limits.maxGlobMatchWork != defaults.maxGlobMatchWork {
+            lines.append("glob-work \(limits.maxGlobMatchWork)")
+        }
         for c in collections {
             lines.append("collection \(c.name) \(c.mode.rawValue) format=\(c.format.identity) schema=\(c.schema) id=\(c.id)")
             for source in c.sources { lines.append("  source \(source)") }

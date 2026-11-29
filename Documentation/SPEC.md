@@ -498,6 +498,7 @@ public struct ContentLimits: Sendable {
     public var maxVisitedEntries = 200_000     // all directory entries inspected per load
     public var maxVisitedDirectories = 50_000 // directories opened per load
     public var maxTraversalDepth = 128         // source directory is depth zero
+    public var maxGlobMatchWork = 10_000_000   // aggregate matching work per load
     public static let `default` = ContentLimits()
 }
 ```
@@ -512,12 +513,24 @@ materialization source limit. Counters use checked arithmetic. The new discovery
 also be supplied as keys in the manifest `limits` object. Their default values preserve the
 existing generation encoding; a nondefault discovery policy participates in generation identity.
 
+Glob matching uses iterative dynamic programming over path components and, within a component,
+Swift `Character` values. A segment performs at most a row of comparisons for each pattern
+character; path matching performs a row for each pattern component and may invoke segment
+matching at reachable states. Input scanning and matching steps count toward the load-wide
+`maxGlobMatchWork` ceiling across all directory sources. It is a logical work bound, not a
+wall-clock guarantee; the cost of a `Character` comparison may depend on its Unicode content.
+Matching checks cancellation within this work. Directory descent uses an explicit work list,
+so increasing the configured traversal depth does not grow the call stack. Nondefault glob
+work limits participate in generation identity; the default preserves prior identities.
+
 Paths are confined using exact UTF-8 path-component comparisons after symlink resolution.
 This assumes a trusted local filesystem that is not adversarially modified during loading:
 checking a path and opening it are not atomic. Descriptor-relative `openat` traversal could
 provide a stronger boundary but requires a separate cross-platform design for directory and
 symlink handling. These limits bound admitted bytes and discovery counts, not process RSS or
-all parser allocations.
+all parser allocations. Regular-file and directory operations can still block in the operating
+system or filesystem; cancellation is checked at admission boundaries and during matching and
+chunked reads, not promised to interrupt arbitrary blocked filesystem calls.
 
 Materializations additionally have finite load-wide ceilings for definition count, aggregate
 transform-source UTF-8 bytes, input and output record counts, native transform compilation and

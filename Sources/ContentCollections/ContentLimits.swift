@@ -20,15 +20,18 @@ public struct ContentLimits: Sendable, Hashable {
     public var maxVisitedDirectories: Int
     /// Maximum descent depth below a source directory (the source itself is depth zero).
     public var maxTraversalDepth: Int
+    /// Maximum aggregate glob matching work across all source discovery in one load.
+    public var maxGlobMatchWork: Int
 
     public init(maxFileBytes: Int = 8 << 20, maxTotalBytes: Int = 256 << 20, maxFiles: Int = 50_000,
                 maxEntries: Int = 200_000, maxDepth: Int = 128, maxErrors: Int = 100,
                 maxVisitedEntries: Int = 200_000, maxVisitedDirectories: Int = 50_000,
-                maxTraversalDepth: Int = 128) {
+                maxTraversalDepth: Int = 128, maxGlobMatchWork: Int = 10_000_000) {
         self.maxFileBytes = maxFileBytes; self.maxTotalBytes = maxTotalBytes; self.maxFiles = maxFiles
         self.maxEntries = maxEntries; self.maxDepth = maxDepth; self.maxErrors = maxErrors
         self.maxVisitedEntries = maxVisitedEntries; self.maxVisitedDirectories = maxVisitedDirectories
         self.maxTraversalDepth = maxTraversalDepth
+        self.maxGlobMatchWork = maxGlobMatchWork
     }
 
     public static let `default` = ContentLimits()
@@ -39,7 +42,7 @@ public struct ContentLimits: Sendable, Hashable {
                                        ("maxDepth", maxDepth), ("maxErrors", maxErrors),
                                        ("maxVisitedEntries", maxVisitedEntries),
                                        ("maxVisitedDirectories", maxVisitedDirectories),
-                                       ("maxTraversalDepth", maxTraversalDepth)]
+                                       ("maxTraversalDepth", maxTraversalDepth), ("maxGlobMatchWork", maxGlobMatchWork)]
         for (name, value) in values where value < 1 {
             throw ContentError(.configuration, "limit \(name) must be at least 1")
         }
