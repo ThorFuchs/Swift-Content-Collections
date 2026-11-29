@@ -68,10 +68,10 @@ extension ContentConfiguration {
         do {
             let relative = try RelativePath(path)
             let url = try ContentRoot(root).checkedFile(relative)
-            let bytes: [UInt8]
-            do { bytes = Array(try Data(contentsOf: url)) } catch {
-                throw ContentError(.readFailed, "manifest could not be read", location: ContentLocation(file: relative.string))
-            }
+            // Authored limits are not known yet. Bootstrap independently using the default file allowance.
+            let bytes = try BoundedFileReader.read(url, location: ContentLocation(file: relative.string),
+                                                   maximum: ContentLimits.default.maxFileBytes,
+                                                   limitMessage: "manifest exceeds bootstrap maxFileBytes", kind: "manifest")
             return try ContentConfiguration(manifest: bytes, file: relative.string, formats: formats)
         } catch let error as ContentError {
             throw ContentLoadFailure(errors: [error], truncated: false)
@@ -177,7 +177,8 @@ private struct ManifestReader {
         }
 
         var limits = ContentLimits.default
-        let limitKeys = ["maxFileBytes", "maxTotalBytes", "maxFiles", "maxEntries", "maxDepth", "maxErrors"]
+        let limitKeys = ["maxFileBytes", "maxTotalBytes", "maxFiles", "maxEntries", "maxDepth", "maxErrors",
+                         "maxVisitedEntries", "maxVisitedDirectories", "maxTraversalDepth"]
         if let object = object(top["limits"], at: ["limits"], allowed: Set(limitKeys)) {
             if let v = int(object["maxFileBytes"], at: ["limits", "maxFileBytes"]) { limits.maxFileBytes = v }
             if let v = int(object["maxTotalBytes"], at: ["limits", "maxTotalBytes"]) { limits.maxTotalBytes = v }
@@ -185,6 +186,9 @@ private struct ManifestReader {
             if let v = int(object["maxEntries"], at: ["limits", "maxEntries"]) { limits.maxEntries = v }
             if let v = int(object["maxDepth"], at: ["limits", "maxDepth"]) { limits.maxDepth = v }
             if let v = int(object["maxErrors"], at: ["limits", "maxErrors"]) { limits.maxErrors = v }
+            if let v = int(object["maxVisitedEntries"], at: ["limits", "maxVisitedEntries"]) { limits.maxVisitedEntries = v }
+            if let v = int(object["maxVisitedDirectories"], at: ["limits", "maxVisitedDirectories"]) { limits.maxVisitedDirectories = v }
+            if let v = int(object["maxTraversalDepth"], at: ["limits", "maxTraversalDepth"]) { limits.maxTraversalDepth = v }
         }
         var materializations: [ContentMaterializationDefinition] = []
         if let members = object(top["materializations"], at: ["materializations"], allowed: Set(object(top["materializations"])?.members.map(\.key.string) ?? [])) {

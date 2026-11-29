@@ -1,4 +1,61 @@
 import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#endif
+
+/// Reads only regular files, and never retains more than the admitted allowance.
+/// Containment is checked by the caller under the documented trusted-local-filesystem model.
+enum BoundedFileReader {
+    static func read(_ url: URL, location: ContentLocation, maximum: Int,
+                     limitMessage: String, kind: String = "file") throws -> [UInt8] {
+        try Task.checkCancellation()
+        guard maximum >= 0 else {
+            throw ContentError(.limitExceeded, limitMessage, location: location)
+        }
+        let descriptor = url.path.withCString { open($0, O_RDONLY | O_NONBLOCK | O_CLOEXEC) }
+        guard descriptor >= 0 else {
+            throw ContentError(errno == ENOENT ? .fileNotFound : .readFailed,
+                               "\(kind) could not be opened", location: location)
+        }
+        defer { _ = close(descriptor) }
+        var info = stat()
+        guard fstat(descriptor, &info) == 0 else {
+            throw ContentError(.readFailed, "\(kind) could not be inspected", location: location)
+        }
+        guard (info.st_mode & mode_t(S_IFMT)) == mode_t(S_IFREG) else {
+            throw ContentError(.readFailed, "\(kind) must be a regular file", location: location)
+        }
+        if info.st_size >= 0 && UInt64(info.st_size) > UInt64(maximum) {
+            throw ContentError(.limitExceeded, limitMessage, location: location)
+        }
+        var bytes: [UInt8] = []
+        while true {
+            try Task.checkCancellation()
+            let remaining = maximum - bytes.count
+            let request = remaining >= 16_384 ? 16_384 : remaining + 1
+            var chunk = [UInt8](repeating: 0, count: request)
+            let amount = chunk.withUnsafeMutableBytes { raw -> Int in
+                #if canImport(Darwin)
+                Darwin.read(descriptor, raw.baseAddress, raw.count)
+                #else
+                Glibc.read(descriptor, raw.baseAddress, raw.count)
+                #endif
+            }
+            if amount < 0 {
+                if errno == EINTR { continue }
+                throw ContentError(.readFailed, "\(kind) could not be read", location: location)
+            }
+            if amount == 0 { break }
+            guard amount <= remaining else {
+                throw ContentError(.limitExceeded, limitMessage, location: location)
+            }
+            bytes.append(contentsOf: chunk.prefix(amount))
+        }
+        return bytes
+    }
+}
 
 /// A validated path relative to the content root: no absolute paths, no `..`, no empty segments.
 struct RelativePath: Hashable {
@@ -82,6 +139,12 @@ struct Glob: Hashable {
     }
 }
 
+/// Load-wide discovery counts. All directory entries count, whether or not they match a glob.
+struct DirectoryDiscovery {
+    var entries = 0
+    var directories = 0
+}
+
 /// File-system access confined to one content root.
 struct ContentRoot {
     let url: URL
@@ -128,7 +191,8 @@ struct ContentRoot {
     }
 
     /// Lists files below `directory` matching `glob`, as paths relative to the root, in UTF-8 byte order.
-    func files(in directory: RelativePath, matching glob: Glob, maxFiles: Int) throws(ContentError) -> [RelativePath] {
+    func files(in directory: RelativePath, matching glob: Glob, limits: ContentLimits,
+               discovery: inout DirectoryDiscovery) throws -> [RelativePath] {
         let base = fileURL(directory)
         var isDirectory: ObjCBool = false
         guard FileManager.default.fileExists(atPath: base.path, isDirectory: &isDirectory), isDirectory.boolValue else {
@@ -141,19 +205,57 @@ struct ContentRoot {
             }
         }
         var found: [[String]] = []
-        try walk(base, relative: [], glob: glob, directory: directory, found: &found, maxFiles: maxFiles)
+        try walk(base, relative: [], glob: glob, directory: directory, found: &found,
+                 limits: limits, discovery: &discovery)
         found.sort { Array($0.joined(separator: "/").utf8).lexicographicallyPrecedes(Array($1.joined(separator: "/").utf8)) }
         return found.map { directory.appending($0) }
     }
 
     private func walk(_ url: URL, relative: [String], glob: Glob, directory: RelativePath,
-                      found: inout [[String]], maxFiles: Int) throws(ContentError) {
-        let names: [String]
-        do { names = try FileManager.default.contentsOfDirectory(atPath: url.path) } catch {
-            throw ContentError(.readFailed, "directory could not be listed", location: ContentLocation(file: directory.appending(relative).string))
+                      found: inout [[String]], limits: ContentLimits,
+                      discovery: inout DirectoryDiscovery) throws {
+        try Task.checkCancellation()
+        let location = ContentLocation(file: directory.appending(relative).string)
+        guard relative.count <= limits.maxTraversalDepth else {
+            throw ContentError(.limitExceeded, "directory depth exceeds maxTraversalDepth", location: location)
         }
+        let (nextDirectories, directoryOverflow) = discovery.directories.addingReportingOverflow(1)
+        guard !directoryOverflow, nextDirectories <= limits.maxVisitedDirectories else {
+            throw ContentError(.limitExceeded, "directory discovery exceeds maxVisitedDirectories", location: location)
+        }
+        discovery.directories = nextDirectories
+        guard let stream = url.path.withCString({ opendir($0) }) else {
+            throw ContentError(.readFailed, "directory could not be listed", location: location)
+        }
+        var names: [String] = []
+        defer { closedir(stream) }
+        while true {
+            try Task.checkCancellation()
+            errno = 0
+            guard let item = readdir(stream) else {
+                guard errno == 0 else {
+                    throw ContentError(.readFailed, "directory could not be listed", location: location)
+                }
+                break
+            }
+            let name = withUnsafeBytes(of: &item.pointee.d_name) { raw in
+                String(bytes: raw.prefix(while: { $0 != 0 }), encoding: .utf8)
+            }
+            guard let name else {
+                throw ContentError(.readFailed, "directory entry is not valid UTF-8", location: location)
+            }
+            if name == "." || name == ".." { continue }
+            let (nextEntries, entryOverflow) = discovery.entries.addingReportingOverflow(1)
+            guard !entryOverflow, nextEntries <= limits.maxVisitedEntries else {
+                throw ContentError(.limitExceeded, "directory discovery exceeds maxVisitedEntries", location: location)
+            }
+            discovery.entries = nextEntries
+            names.append(name)
+        }
+        names.sort { $0.utf8.lexicographicallyPrecedes($1.utf8) }
         let depth = relative.count
         for name in names {
+            try Task.checkCancellation()
             let child = url.appendingPathComponent(name)
             let childRelative = relative + [name]
             let values = try? child.resourceValues(forKeys: [.isSymbolicLinkKey, .isDirectoryKey, .isRegularFileKey])
@@ -167,13 +269,14 @@ struct ContentRoot {
                     ? !name.hasPrefix(".") || (depth < glob.segments.count && Glob.segmentMatches(glob.segments[depth], name))
                     : depth < glob.segments.count - 1 && Glob.segmentMatches(glob.segments[depth], name)
                 if mayDescend {
-                    try walk(child, relative: childRelative, glob: glob, directory: directory, found: &found, maxFiles: maxFiles)
+                    try walk(child, relative: childRelative, glob: glob, directory: directory, found: &found,
+                             limits: limits, discovery: &discovery)
                 }
             } else if glob.matches(childRelative) {
                 if isLink { try ensureInside(child, directory.appending(childRelative)) }
                 found.append(childRelative)
-                if found.count > maxFiles {
-                    throw ContentError(.limitExceeded, "more than \(maxFiles) files (maxFiles)", location: ContentLocation(file: directory.string))
+                if found.count > limits.maxFiles {
+                    throw ContentError(.limitExceeded, "more than \(limits.maxFiles) files (maxFiles)", location: ContentLocation(file: directory.string))
                 }
             }
         }
