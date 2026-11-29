@@ -503,7 +503,7 @@ public struct ContentLimits: Sendable {
 ```
 
 The manifest is admitted before its own limits are known. It has an independent 8 MiB
-bootstrap limit and is excluded from the subsequent load's byte and file counts. Schema,
+bootstrap limit, including for caller-supplied manifest bytes, and is excluded from the subsequent load's byte and file counts. Schema,
 content and transformation files are opened nonblocking, checked as regular files on the
 opened descriptor and read in bounded chunks with cancellation checks. Inline content
 also counts against the per-file and aggregate limits. A schema or transform path is read

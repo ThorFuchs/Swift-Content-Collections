@@ -25,6 +25,16 @@ struct InputAdmissionTests {
         #expect(failure.errors.first?.location?.file == "content.json")
     }
 
+    @Test("an in-memory manifest has the same bootstrap limit before parsing")
+    func oversizedManifestBytes() throws {
+        let bytes = [UInt8](repeating: 0x20, count: ContentLimits.default.maxFileBytes + 1)
+        let failure = try #require(throws: ContentLoadFailure.self) {
+            try ContentConfiguration(manifest: bytes, file: "authored.json")
+        }
+        #expect(failure.codes == [.limitExceeded])
+        #expect(failure.errors.first?.location?.file == "authored.json")
+    }
+
     @Test("an inline source is subject to the per-input byte limit")
     func oversizedInlineSource() async throws {
         let root = try TempContent(["schema.json": "{}"])
@@ -154,6 +164,21 @@ struct InputAdmissionTests {
         ])
         let content = try #require(await root.failure(contentConfig))
         #expect(content.errors.contains { $0.code == .readFailed && $0.location?.file == "pipe" })
+    }
+
+    @Test("NUL bytes in authored paths are rejected before filesystem access")
+    func nulPath() async throws {
+        let root = try TempContent(["schema.json": "{}"])
+        let manifest = try #require(throws: ContentLoadFailure.self) {
+            try ContentConfiguration.manifest("content\0.json", root: root.url)
+        }
+        #expect(manifest.codes == [.configuration])
+        let configuration = ContentConfiguration(collections: [
+            .records("items", sources: [.file("bad\0.json")], schema: "schema.json")
+        ])
+        let failure = try #require(await root.failure(configuration))
+        #expect(failure.codes.contains(.configuration))
+        #expect(!failure.description.contains(root.url.path))
     }
 
     @Test("discovery counters reject arithmetic overflow")

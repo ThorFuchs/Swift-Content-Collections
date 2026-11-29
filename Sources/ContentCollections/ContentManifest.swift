@@ -46,6 +46,10 @@ extension ContentConfiguration {
     ///
     /// - Throws: `ContentLoadFailure` listing every problem, each with the manifest file and JSON Pointer.
     public init(manifest bytes: [UInt8], file: String = "content.json", formats: ContentFormatRegistry = .standard) throws {
+        guard bytes.count <= ContentLimits.default.maxFileBytes else {
+            throw ContentLoadFailure(errors: [ContentError(.limitExceeded, "manifest exceeds bootstrap maxFileBytes",
+                                                          location: ContentLocation(file: file))], truncated: false)
+        }
         var reader = ManifestReader(file: file, formats: formats)
         let configuration: ContentConfiguration?
         do {
