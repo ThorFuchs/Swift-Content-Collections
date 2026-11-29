@@ -95,12 +95,14 @@ struct InputAdmissionTests {
         let root = try TempContent(["schema.json": "{}", "items/a.json": "{}"])
         let manifest = #"""
         {"version":1,"collections":{"items":{"mode":"records","sources":[{"directory":"items","matching":"*.json"}],"schema":"schema.json"}},
-         "limits":{"maxVisitedEntries":3,"maxVisitedDirectories":2,"maxTraversalDepth":1}}
+         "limits":{"maxFileBytes":2,"maxTotalBytes":4,"maxFiles":2,"maxVisitedEntries":3,"maxVisitedDirectories":2,"maxTraversalDepth":1}}
         """#
-        let authored = try ContentConfiguration(manifest: Array(manifest.utf8))
+        try root.write("content.json", manifest)
+        let authored = try ContentConfiguration.manifest(root: root.url)
         let swift = ContentConfiguration(collections: [
             .records("items", sources: [.directory("items", matching: "*.json")], schema: "schema.json")
-        ], limits: .init(maxVisitedEntries: 3, maxVisitedDirectories: 2, maxTraversalDepth: 1))
+        ], limits: .init(maxFileBytes: 2, maxTotalBytes: 4, maxFiles: 2,
+                         maxVisitedEntries: 3, maxVisitedDirectories: 2, maxTraversalDepth: 1))
         let authoredSnapshot = try await root.load(authored)
         let swiftSnapshot = try await root.load(swift)
         #expect(authoredSnapshot.generation == swiftSnapshot.generation)
@@ -132,6 +134,26 @@ struct InputAdmissionTests {
         }
         #expect(failure.code == .readFailed)
         #expect(failure.location?.file == "pipe")
+    }
+
+    @Test("manifest, schema, and content reject a FIFO without blocking")
+    func specialFileAtLoadBoundaries() async throws {
+        let root = try TempContent(["schema.json": "{}", "item.json": "{}"])
+        #expect(mkfifo(root.url.appendingPathComponent("pipe").path, 0o600) == 0)
+        let manifest = try #require(throws: ContentLoadFailure.self) {
+            try ContentConfiguration.manifest("pipe", root: root.url)
+        }
+        #expect(manifest.codes == [.readFailed])
+        let schemaConfig = ContentConfiguration(collections: [
+            .records("items", sources: [.file("item.json")], schema: "pipe")
+        ])
+        let schema = try #require(await root.failure(schemaConfig))
+        #expect(schema.errors.contains { $0.code == .readFailed && $0.location?.file == "pipe" })
+        let contentConfig = ContentConfiguration(collections: [
+            .records("items", sources: [.file("pipe")], schema: "schema.json")
+        ])
+        let content = try #require(await root.failure(contentConfig))
+        #expect(content.errors.contains { $0.code == .readFailed && $0.location?.file == "pipe" })
     }
 
     @Test("discovery counters reject arithmetic overflow")
