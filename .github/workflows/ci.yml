@@ -105,7 +105,13 @@ jobs:
         with:
           persist-credentials: false
       - name: Complete qualification
-        run: bash Scripts/qualify.sh "$GITHUB_SHA"
+        # The hosted runner owns the bind-mounted checkout; trust only that
+        # workspace inside the container, as in the Linux ARM64 job.
+        run: |
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=safe.directory
+          export GIT_CONFIG_VALUE_0="$GITHUB_WORKSPACE"
+          bash Scripts/qualify.sh "$GITHUB_SHA"
 
   qualification-completeness:
     name: Qualification completeness
