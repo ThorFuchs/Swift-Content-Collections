@@ -170,7 +170,7 @@ struct ContentRoot {
         return zip(candidate.prefix(root.count), root).allSatisfy { $0.0.utf8.elementsEqual($0.1.utf8) }
     }
 
-    /// Checks that `path` exists as a regular file whose real location is inside the root.
+    /// Checks that `path` is a non-directory location inside the root; the reader checks its opened descriptor.
     func checkedFile(_ path: RelativePath) throws(ContentError) -> URL {
         let candidate = fileURL(path)
         var isDirectory: ObjCBool = false

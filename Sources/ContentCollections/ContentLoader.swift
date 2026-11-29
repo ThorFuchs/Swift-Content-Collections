@@ -339,11 +339,13 @@ private struct LoadRun {
                     failed = true; continue
                 }
                 for item in items {
-                    itemCount += 1; entryCount += 1
-                    if entryCount > limits.maxEntries {
+                    let (nextItems, itemOverflow) = itemCount.addingReportingOverflow(1)
+                    let (nextEntries, entryOverflow) = entryCount.addingReportingOverflow(1)
+                    if itemOverflow || entryOverflow || nextEntries > limits.maxEntries {
                         try abort(ContentError(.limitExceeded, "more than \(limits.maxEntries) entries (maxEntries)", collection: name,
                                                location: ContentLocation(file: input.file, line: item.line, index: item.index)))
                     }
+                    itemCount = nextItems; entryCount = nextEntries
                     if entryCount % 1024 == 0 { try Task.checkCancellation() }
                     let location = ContentLocation(file: input.file, line: item.line, index: item.index)
                     guard let entry = admit(item, location: location, input: input, definition: definition, schema: schema) else {
