@@ -3,65 +3,139 @@ name: CI
 on:
   push:
     branches: [main]
-  pull_request:
+  # Load the workflow from the trusted base, not from an untrusted fork head.
+  pull_request_target:
   workflow_dispatch:
+    inputs:
+      native_x86_64:
+        description: Explicitly authorize the paid native Linux x86_64 qualification
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request_target' }}
 
 jobs:
-  linux:
-    name: Linux ${{ matrix.arch }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - arch: x86_64
-            runner: ubuntu-24.04
-          - arch: arm64
-            runner: ubuntu-24.04-arm
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 45
+  linux-arm64:
+    name: Linux arm64
+    # Persistent runners are private-repository infrastructure. Fork PRs and
+    # PR authors without repository collaboration are never admitted.
+    if: >-
+      github.event.repository.private == true &&
+      (github.event_name != 'workflow_dispatch' || github.actor == github.repository_owner) &&
+      (github.event_name != 'pull_request_target' ||
+        (github.event.pull_request.head.repo.full_name == github.repository &&
+         contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)))
+    runs-on: [self-hosted, Linux, ARM64, swift-ci-linux, scc-studio]
+    timeout-minutes: 180
     container:
-      # Official swift:6.4.2-noble OCI index (amd64 and arm64), same image as Swift-YAML.
+      # Official swift:6.4.2-noble multi-architecture OCI index.
       image: swift@sha256:23d9b28ad97fb1cf1999edc3a0cb265ee915ed42299a9344e7173d5a6d2b05f4
+      options: --cpus 2 --memory 6g --volume /home/ubuntu/actions-runners/swift-content-collections/locks:/scc-locks
+    env:
+      SCC_EXPECT_ARCH: aarch64
+      SCC_QUALIFY_LOCK_ROOT: /scc-locks
+      SCC_SWIFT_JOBS: 2
+      SCC_CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - run: swift --version
-      - run: swift build
-      - run: swift test -c release
-      - run: swift test
-      - name: Liquid adapter
-        run: swift test -c release --package-path Integrations/Swift-Content-Collections-Liquid
-      - name: Liquid adapter (debug)
-        run: swift test --package-path Integrations/Swift-Content-Collections-Liquid
-      - name: CLI and examples
-        run: bash Scripts/qualify-examples.sh
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Complete qualification
+        # The runner owns the bind-mounted checkout, while this container runs
+        # as root. Trust only this exact checkout for Git in this step.
+        run: |
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=safe.directory
+          export GIT_CONFIG_VALUE_0="$GITHUB_WORKSPACE"
+          nice -n 10 bash Scripts/qualify.sh "$SCC_CANDIDATE_SHA"
 
   macos:
     name: macOS
-    # Swift 6.4 and the macOS 27 SDK ship with Xcode 27; macos-latest still has Swift 6.3.
-    runs-on: xcode-27
-    timeout-minutes: 45
+    if: >-
+      github.event.repository.private == true &&
+      (github.event_name != 'workflow_dispatch' || github.actor == github.repository_owner) &&
+      (github.event_name != 'pull_request_target' ||
+        (github.event.pull_request.head.repo.full_name == github.repository &&
+         contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)))
+    runs-on: [self-hosted, macOS, ARM64, macos-27, scc-studio]
+    timeout-minutes: 180
     env:
-      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      DEVELOPER_DIR: /Applications/Xcode.app/Contents/Developer
+      SCC_EXPECT_ARCH: arm64
+      SCC_REQUIRE_STUDIO_VOLUME: 1
+      SCC_QUALIFY_LOCK_ROOT: /Volumes/Backup/GitHub-Runners/swift-content-collections/locks
+      SCC_SWIFT_JOBS: 2
+      SCC_CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - name: Verify Studio Backup volume
+        run: |
+          mount | grep -q ' on /Volumes/Backup ('
+          test -w /Volumes/Backup/GitHub-Runners/swift-content-collections/_work
+          free_kib=$(df -Pk /Volumes/Backup | awk 'NR == 2 { print $4 }')
+          [[ "$free_kib" =~ ^[0-9]+$ && "$free_kib" -ge 20971520 ]]
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Complete qualification
+        run: nice -n 10 bash Scripts/qualify.sh "$SCC_CANDIDATE_SHA"
+
+  linux-x86-64:
+    name: Linux x86_64
+    # This is deliberately manual, paid and owner-authorized; never a fallback.
+    if: >-
+      github.event.repository.private == true && github.event_name == 'workflow_dispatch' &&
+      inputs.native_x86_64 == true && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    container:
+      image: swift@sha256:23d9b28ad97fb1cf1999edc3a0cb265ee915ed42299a9344e7173d5a6d2b05f4
+    env:
+      SCC_EXPECT_ARCH: x86_64
+      SCC_SWIFT_JOBS: 2
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - run: swift --version
-      - run: swift build
-      - run: swift test -c release
-      - run: swift test
-      - name: Liquid adapter
-        run: swift test -c release --package-path Integrations/Swift-Content-Collections-Liquid
-      - name: Liquid adapter (debug)
-        run: swift test --package-path Integrations/Swift-Content-Collections-Liquid
-      - name: CLI and examples
-        run: bash Scripts/qualify-examples.sh
+      - name: Complete qualification
+        # The hosted runner owns the bind-mounted checkout; trust only that
+        # workspace inside the container, as in the Linux ARM64 job.
+        run: |
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=safe.directory
+          export GIT_CONFIG_VALUE_0="$GITHUB_WORKSPACE"
+          bash Scripts/qualify.sh "$GITHUB_SHA"
+
+  qualification-completeness:
+    name: Qualification completeness
+    needs: [macos, linux-arm64, linux-x86-64]
+    # A green pair of Studio jobs is explicitly PARTIAL. Require a successful
+    # manually authorized native x86_64 run before calling the matrix complete.
+    if: >-
+      always() && github.event.repository.private == true &&
+      (github.event_name != 'workflow_dispatch' || github.actor == github.repository_owner) &&
+      (github.event_name != 'pull_request_target' ||
+        (github.event.pull_request.head.repo.full_name == github.repository &&
+         contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)))
+    runs-on: [self-hosted, macOS, ARM64, macos-27, scc-studio]
+    timeout-minutes: 5
+    env:
+      MAC_RESULT: ${{ needs.macos.result }}
+      ARM_RESULT: ${{ needs.linux-arm64.result }}
+      X86_RESULT: ${{ needs.linux-x86-64.result }}
+    steps:
+      - name: Report qualification scope
+        run: |
+          printf 'macOS=%s Linux ARM64=%s Linux x86_64=%s\n' "$MAC_RESULT" "$ARM_RESULT" "$X86_RESULT"
+          if [[ "$MAC_RESULT" != success || "$ARM_RESULT" != success || "$X86_RESULT" != success ]]; then
+            echo 'PARTIAL: all three native platform results are required.' | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo 'All three native platform jobs passed.' | tee -a "$GITHUB_STEP_SUMMARY"

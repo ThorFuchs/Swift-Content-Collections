@@ -84,6 +84,9 @@ swift run --package-path Examples/Blog --skip-build MaterializedArticles > "$tmp
 cmp "$tmp_dir/materialized-first.html" "$tmp_dir/materialized-second.html"
 cmp "$tmp_dir/materialized-first.html" Examples/Blog/expected-materialized.html
 swift build --package-path Examples/Website
+swift test --package-path Examples/Website
+swift run --package-path Examples/Website --skip-build Website --render-static > "$tmp_dir/static.html"
+cmp "$tmp_dir/static.html" Examples/Blog/expected-materialized.html
 swift run --package-path Examples/Website --skip-build Website serve --hostname 127.0.0.1 --port 18081 > "$tmp_dir/website.log" 2>&1 &
 website_pid=$!
 for attempt in {1..30}; do
@@ -107,3 +110,16 @@ if [[ ! -f "$tmp_dir/response" ]] ||
   echo 'Website did not render the expected post' >&2
   exit 1
 fi
+exec 4<>/dev/tcp/127.0.0.1/18081
+printf 'GET /articles HTTP/1.0\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&4
+IFS= read -r response_status <&4
+if [[ ! "$response_status" =~ ^HTTP/1\.[01][[:space:]]200 ]]; then
+  echo "Unexpected articles response: $response_status" >&2
+  exit 1
+fi
+while IFS= read -r response_header <&4; do
+  [[ "$response_header" == $'\r' ]] && break
+done
+cat <&4 > "$tmp_dir/http-articles.html"
+exec 4>&-
+cmp "$tmp_dir/static.html" "$tmp_dir/http-articles.html"
