@@ -9,8 +9,9 @@ import Glibc
 /// Containment is checked by the caller under the documented trusted-local-filesystem model.
 enum BoundedFileReader {
     static func read(_ url: URL, location: ContentLocation, maximum: Int,
-                     limitMessage: String, kind: String = "file") throws -> [UInt8] {
-        try Task.checkCancellation()
+                     limitMessage: String, kind: String = "file",
+                     checkpoint: () throws -> Void = { try Task.checkCancellation() }) throws -> [UInt8] {
+        try checkpoint()
         guard maximum >= 0 else {
             throw ContentError(.limitExceeded, limitMessage, location: location)
         }
@@ -32,7 +33,7 @@ enum BoundedFileReader {
         }
         var bytes: [UInt8] = []
         while true {
-            try Task.checkCancellation()
+            try checkpoint()
             let remaining = maximum - bytes.count
             let request = remaining >= 16_384 ? 16_384 : remaining + 1
             var chunk = [UInt8](repeating: 0, count: request)
@@ -192,7 +193,8 @@ struct ContentRoot {
 
     /// Lists files below `directory` matching `glob`, as paths relative to the root, in UTF-8 byte order.
     func files(in directory: RelativePath, matching glob: Glob, limits: ContentLimits,
-               discovery: inout DirectoryDiscovery) throws -> [RelativePath] {
+               discovery: inout DirectoryDiscovery,
+               checkpoint: () throws -> Void = { try Task.checkCancellation() }) throws -> [RelativePath] {
         let base = fileURL(directory)
         var isDirectory: ObjCBool = false
         guard FileManager.default.fileExists(atPath: base.path, isDirectory: &isDirectory), isDirectory.boolValue else {
@@ -206,15 +208,15 @@ struct ContentRoot {
         }
         var found: [[String]] = []
         try walk(base, relative: [], glob: glob, directory: directory, found: &found,
-                 limits: limits, discovery: &discovery)
+                 limits: limits, discovery: &discovery, checkpoint: checkpoint)
         found.sort { Array($0.joined(separator: "/").utf8).lexicographicallyPrecedes(Array($1.joined(separator: "/").utf8)) }
         return found.map { directory.appending($0) }
     }
 
     private func walk(_ url: URL, relative: [String], glob: Glob, directory: RelativePath,
                       found: inout [[String]], limits: ContentLimits,
-                      discovery: inout DirectoryDiscovery) throws {
-        try Task.checkCancellation()
+                      discovery: inout DirectoryDiscovery, checkpoint: () throws -> Void) throws {
+        try checkpoint()
         let location = ContentLocation(file: directory.appending(relative).string)
         guard relative.count <= limits.maxTraversalDepth else {
             throw ContentError(.limitExceeded, "directory depth exceeds maxTraversalDepth", location: location)
@@ -230,7 +232,7 @@ struct ContentRoot {
         var names: [String] = []
         defer { closedir(stream) }
         while true {
-            try Task.checkCancellation()
+            try checkpoint()
             errno = 0
             guard let item = readdir(stream) else {
                 guard errno == 0 else {
@@ -255,7 +257,7 @@ struct ContentRoot {
         names.sort { $0.utf8.lexicographicallyPrecedes($1.utf8) }
         let depth = relative.count
         for name in names {
-            try Task.checkCancellation()
+            try checkpoint()
             let child = url.appendingPathComponent(name)
             let childRelative = relative + [name]
             let values = try? child.resourceValues(forKeys: [.isSymbolicLinkKey, .isDirectoryKey, .isRegularFileKey])
@@ -270,7 +272,7 @@ struct ContentRoot {
                     : depth < glob.segments.count - 1 && Glob.segmentMatches(glob.segments[depth], name)
                 if mayDescend {
                     try walk(child, relative: childRelative, glob: glob, directory: directory, found: &found,
-                             limits: limits, discovery: &discovery)
+                             limits: limits, discovery: &discovery, checkpoint: checkpoint)
                 }
             } else if glob.matches(childRelative) {
                 if isLink { try ensureInside(child, directory.appending(childRelative)) }

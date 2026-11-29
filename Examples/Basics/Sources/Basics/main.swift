@@ -10,7 +10,8 @@ let configuration = ContentConfiguration(collections: [
     .records("authors", sources: [.directory("authors", matching: "*.json")],
              schema: "schemas/author.schema.json", id: .field("/slug")),
     .document("site", sources: [.file("site.json")], schema: "schemas/site.schema.json"),
-])
+], limits: ContentLimits(maxVisitedEntries: 200_000, maxVisitedDirectories: 50_000,
+                         maxTraversalDepth: 128))
 
 let store = ContentStore(root: root, configuration: configuration)
 do {
