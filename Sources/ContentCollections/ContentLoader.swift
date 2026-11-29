@@ -119,6 +119,7 @@ private struct LoadRun {
     private var hasher = SHA256()
     private var totalBytes = 0
     private var filesRead = 0
+    private var discovery = DirectoryDiscovery()
     private var entryCount = 0
     private var schemas: [JSONKey: ContentSchema?] = [:]
     private var transformFiles: [JSONKey: [UInt8]] = [:]
@@ -338,11 +339,13 @@ private struct LoadRun {
                     failed = true; continue
                 }
                 for item in items {
-                    itemCount += 1; entryCount += 1
-                    if entryCount > limits.maxEntries {
+                    let (nextItems, itemOverflow) = itemCount.addingReportingOverflow(1)
+                    let (nextEntries, entryOverflow) = entryCount.addingReportingOverflow(1)
+                    if itemOverflow || entryOverflow || nextEntries > limits.maxEntries {
                         try abort(ContentError(.limitExceeded, "more than \(limits.maxEntries) entries (maxEntries)", collection: name,
                                                location: ContentLocation(file: input.file, line: item.line, index: item.index)))
                     }
+                    itemCount = nextItems; entryCount = nextEntries
                     if entryCount % 1024 == 0 { try Task.checkCancellation() }
                     let location = ContentLocation(file: input.file, line: item.line, index: item.index)
                     guard let entry = admit(item, location: location, input: input, definition: definition, schema: schema) else {
@@ -448,6 +451,11 @@ private struct LoadRun {
     mutating func inputs(of source: ContentSource, collection: String) throws -> [Input] {
         switch source {
         case .inline(let name, let bytes):
+            guard bytes.count <= limits.maxFileBytes else {
+                collector.add(ContentError(.limitExceeded, "inline source is larger than \(limits.maxFileBytes) bytes (maxFileBytes)",
+                                           collection: collection, location: ContentLocation(file: name)))
+                return []
+            }
             try count(bytes.count, file: name, collection: collection)
             hash("inline\u{0}\(collection)\u{0}\(name)", bytes)
             return [Input(file: name, relativeToSource: [name], bytes: bytes)]
@@ -466,7 +474,7 @@ private struct LoadRun {
         case .directory(let text, let pattern, let optional):
             guard let directory = try? RelativePath(text, allowRoot: true), let glob = Glob(pattern) else { return [] }
             let paths: [RelativePath]
-            do { paths = try root.files(in: directory, matching: glob, maxFiles: limits.maxFiles) } catch {
+            do { paths = try root.files(in: directory, matching: glob, limits: limits, discovery: &discovery) } catch let error as ContentError {
                 if error.code == .limitExceeded { try abort(error.filling(collection: collection, location: nil)) }
                 if !(error.code == .fileNotFound && optional) { collector.add(error.filling(collection: collection, location: nil)) }
                 return []
@@ -494,17 +502,23 @@ private struct LoadRun {
     /// Reads a file within limits. Returns nil after recording a non-fatal error.
     mutating func read(_ url: URL, path: RelativePath, collection: String) throws -> [UInt8]? {
         let location = ContentLocation(file: path.string)
-        if let size = (try? FileManager.default.attributesOfItem(atPath: url.path)[.size]) as? NSNumber, size.intValue > limits.maxFileBytes {
-            collector.add(ContentError(.limitExceeded, "file is larger than \(limits.maxFileBytes) bytes (maxFileBytes)", collection: collection, location: location))
-            return nil
+        guard filesRead < limits.maxFiles else {
+            try abort(ContentError(.limitExceeded, "more than \(limits.maxFiles) files (maxFiles)", collection: collection, location: location))
         }
+        let (remaining, overflow) = limits.maxTotalBytes.subtractingReportingOverflow(totalBytes)
+        guard !overflow, remaining >= 0 else {
+            try abort(ContentError(.limitExceeded, "total byte accounting exceeds maxTotalBytes", collection: collection, location: location))
+        }
+        let cap = min(limits.maxFileBytes, remaining)
+        let aggregateBound = remaining < limits.maxFileBytes
+        let message = aggregateBound ? "more than \(limits.maxTotalBytes) bytes in total (maxTotalBytes)" :
+            "file is larger than \(limits.maxFileBytes) bytes (maxFileBytes)"
         let bytes: [UInt8]
-        do { bytes = Array(try Data(contentsOf: url)) } catch {
-            collector.add(ContentError(.readFailed, "file could not be read", collection: collection, location: location))
-            return nil
-        }
-        guard bytes.count <= limits.maxFileBytes else {
-            collector.add(ContentError(.limitExceeded, "file is larger than \(limits.maxFileBytes) bytes (maxFileBytes)", collection: collection, location: location))
+        do {
+            bytes = try BoundedFileReader.read(url, location: location, maximum: cap, limitMessage: message)
+        } catch let error as ContentError {
+            if error.code == .limitExceeded && aggregateBound { try abort(error.filling(collection: collection, location: nil)) }
+            collector.add(error.filling(collection: collection, location: nil))
             return nil
         }
         try count(bytes.count, file: path.string, collection: collection)
@@ -513,14 +527,16 @@ private struct LoadRun {
     }
 
     mutating func count(_ bytes: Int, file: String, collection: String) throws {
-        filesRead += 1
-        totalBytes += bytes
-        if filesRead > limits.maxFiles {
+        let (nextFiles, fileOverflow) = filesRead.addingReportingOverflow(1)
+        let (nextBytes, byteOverflow) = totalBytes.addingReportingOverflow(bytes)
+        if fileOverflow || nextFiles > limits.maxFiles {
             try abort(ContentError(.limitExceeded, "more than \(limits.maxFiles) files (maxFiles)", collection: collection, location: ContentLocation(file: file)))
         }
-        if totalBytes > limits.maxTotalBytes {
+        if bytes < 0 || byteOverflow || nextBytes > limits.maxTotalBytes {
             try abort(ContentError(.limitExceeded, "more than \(limits.maxTotalBytes) bytes in total (maxTotalBytes)", collection: collection, location: ContentLocation(file: file)))
         }
+        filesRead = nextFiles
+        totalBytes = nextBytes
     }
 
     /// Reads each transform path once per load. Source usage is charged separately per definition.
@@ -539,46 +555,19 @@ private struct LoadRun {
             throw ContentError(.limitExceeded, "transform file exceeds maxFiles", collection: collection, location: location)
         }
         let url = try root.checkedFile(path)
-        let descriptor = url.path.withCString { open($0, O_RDONLY | O_NONBLOCK | O_CLOEXEC) }
-        guard descriptor >= 0 else {
-            throw ContentError(errno == ENOENT ? .fileNotFound : .readFailed, "transform file could not be opened", collection: collection, location: location)
+        let (remainingTotal, overflow) = limits.maxTotalBytes.subtractingReportingOverflow(totalBytes)
+        guard !overflow, remainingTotal >= 0 else {
+            throw ContentError(.limitExceeded, "total byte accounting exceeds maxTotalBytes", collection: collection, location: location)
         }
-        defer { _ = close(descriptor) }
-        var info = stat()
-        guard fstat(descriptor, &info) == 0 else {
-            throw ContentError(.readFailed, "transform file could not be inspected", collection: collection, location: location)
-        }
-        guard (info.st_mode & mode_t(S_IFMT)) == mode_t(S_IFREG) else {
-            throw ContentError(.readFailed, "transform source must be a regular file", collection: collection, location: location)
-        }
-        let remainingTotal = limits.maxTotalBytes - totalBytes
         let sourceCap = Int(min(remainingSourceBytes, UInt64(Int.max)))
         let cap = min(limits.maxFileBytes, remainingTotal, sourceCap)
-        if info.st_size >= 0 && UInt64(info.st_size) > UInt64(cap) {
-            throw ContentError(.limitExceeded, "transform file exceeds maxFileBytes, maxTotalBytes, maxSourceBytes or native sourceBytes", collection: collection, location: location)
-        }
-        var bytes: [UInt8] = []
-        while true {
-            try Task.checkCancellation()
-            let remaining = cap - bytes.count
-            let request = remaining >= 16_384 ? 16_384 : remaining + 1
-            var chunk = [UInt8](repeating: 0, count: request)
-            let amount = chunk.withUnsafeMutableBytes { raw -> Int in
-                #if canImport(Darwin)
-                Darwin.read(descriptor, raw.baseAddress, raw.count)
-                #else
-                Glibc.read(descriptor, raw.baseAddress, raw.count)
-                #endif
-            }
-            if amount < 0 {
-                if errno == EINTR { continue }
-                throw ContentError(.readFailed, "transform file could not be read", collection: collection, location: location)
-            }
-            if amount == 0 { break }
-            guard amount <= remaining else {
-                throw ContentError(.limitExceeded, "transform file exceeds maxFileBytes, maxTotalBytes, maxSourceBytes or native sourceBytes", collection: collection, location: location)
-            }
-            bytes.append(contentsOf: chunk.prefix(amount))
+        let bytes: [UInt8]
+        do {
+            bytes = try BoundedFileReader.read(url, location: location, maximum: cap,
+                                               limitMessage: "transform file exceeds maxFileBytes, maxTotalBytes, maxSourceBytes or native sourceBytes",
+                                               kind: "transform file")
+        } catch let error as ContentError {
+            throw error.filling(collection: collection, location: nil)
         }
         try count(bytes.count, file: path.string, collection: collection)
         transformFiles[JSONKey(path.string)] = bytes

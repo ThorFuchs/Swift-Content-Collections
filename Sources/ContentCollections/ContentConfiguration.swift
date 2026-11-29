@@ -308,6 +308,15 @@ public struct ContentConfiguration: Sendable {
     /// Deterministic description used for the generation identity.
     var identityDescription: String {
         var lines = ["limits \(limits.maxFileBytes) \(limits.maxTotalBytes) \(limits.maxFiles) \(limits.maxEntries) \(limits.maxDepth)"]
+        let defaults = ContentLimits.default
+        if limits.maxVisitedEntries != defaults.maxVisitedEntries ||
+           limits.maxVisitedDirectories != defaults.maxVisitedDirectories ||
+           limits.maxTraversalDepth != defaults.maxTraversalDepth {
+            lines.append("discovery \(limits.maxVisitedEntries) \(limits.maxVisitedDirectories) \(limits.maxTraversalDepth)")
+        }
+        if limits.maxGlobMatchWork != defaults.maxGlobMatchWork {
+            lines.append("glob-work \(limits.maxGlobMatchWork)")
+        }
         for c in collections {
             lines.append("collection \(c.name) \(c.mode.rawValue) format=\(c.format.identity) schema=\(c.schema) id=\(c.id)")
             for source in c.sources { lines.append("  source \(source)") }

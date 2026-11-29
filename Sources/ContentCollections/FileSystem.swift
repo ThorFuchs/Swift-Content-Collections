@@ -1,4 +1,62 @@
 import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#endif
+
+/// Reads only regular files, and never retains more than the admitted allowance.
+/// Containment is checked by the caller under the documented trusted-local-filesystem model.
+enum BoundedFileReader {
+    static func read(_ url: URL, location: ContentLocation, maximum: Int,
+                     limitMessage: String, kind: String = "file",
+                     checkpoint: () throws -> Void = { try Task.checkCancellation() }) throws -> [UInt8] {
+        try checkpoint()
+        guard maximum >= 0 else {
+            throw ContentError(.limitExceeded, limitMessage, location: location)
+        }
+        let descriptor = url.path.withCString { open($0, O_RDONLY | O_NONBLOCK | O_CLOEXEC) }
+        guard descriptor >= 0 else {
+            throw ContentError(errno == ENOENT ? .fileNotFound : .readFailed,
+                               "\(kind) could not be opened", location: location)
+        }
+        defer { _ = close(descriptor) }
+        var info = stat()
+        guard fstat(descriptor, &info) == 0 else {
+            throw ContentError(.readFailed, "\(kind) could not be inspected", location: location)
+        }
+        guard (info.st_mode & mode_t(S_IFMT)) == mode_t(S_IFREG) else {
+            throw ContentError(.readFailed, "\(kind) must be a regular file", location: location)
+        }
+        if info.st_size >= 0 && UInt64(info.st_size) > UInt64(maximum) {
+            throw ContentError(.limitExceeded, limitMessage, location: location)
+        }
+        var bytes: [UInt8] = []
+        while true {
+            try checkpoint()
+            let remaining = maximum - bytes.count
+            let request = remaining >= 16_384 ? 16_384 : remaining + 1
+            var chunk = [UInt8](repeating: 0, count: request)
+            let amount = chunk.withUnsafeMutableBytes { raw -> Int in
+                #if canImport(Darwin)
+                Darwin.read(descriptor, raw.baseAddress, raw.count)
+                #else
+                Glibc.read(descriptor, raw.baseAddress, raw.count)
+                #endif
+            }
+            if amount < 0 {
+                if errno == EINTR { continue }
+                throw ContentError(.readFailed, "\(kind) could not be read", location: location)
+            }
+            if amount == 0 { break }
+            guard amount <= remaining else {
+                throw ContentError(.limitExceeded, limitMessage, location: location)
+            }
+            bytes.append(contentsOf: chunk.prefix(amount))
+        }
+        return bytes
+    }
+}
 
 /// A validated path relative to the content root: no absolute paths, no `..`, no empty segments.
 struct RelativePath: Hashable {
@@ -32,8 +90,9 @@ struct RelativePath: Hashable {
 }
 
 /// A `/`-separated glob: `*` and `?` within one segment, `**` for any number of segments.
-struct Glob: Hashable {
+struct Glob: Hashable, Sendable {
     let segments: [String]
+    let isRecursive: Bool
 
     init?(_ pattern: String) {
         guard !pattern.isEmpty, !pattern.hasPrefix("/") else { return nil }
@@ -41,45 +100,87 @@ struct Glob: Hashable {
         guard !parts.contains(where: { $0.isEmpty || $0 == ".." || $0 == "." }) else { return nil }
         guard !parts.contains(where: { $0 != "**" && $0.contains("**") }) else { return nil }
         segments = parts
+        isRecursive = parts.contains("**")
     }
 
-    var isRecursive: Bool { segments.contains("**") }
+    // A convenience for isolated matcher witnesses; real discovery shares one counter across sources.
+    func matches(_ path: [String], checkpoint: () throws -> Void = {}) throws -> Bool {
+        var work = 0
+        return try matches(path, work: &work, limit: Int.max, checkpoint: checkpoint)
+    }
 
-    func matches(_ path: [String]) -> Bool { Self.match(segments[...], path[...]) }
-
-    private static func match(_ pattern: ArraySlice<String>, _ path: ArraySlice<String>) -> Bool {
-        guard let head = pattern.first else { return path.isEmpty }
-        if head == "**" {
-            var rest = path
-            while true {
-                if match(pattern.dropFirst(), rest) { return true }
-                guard let name = rest.first, !name.hasPrefix(".") else { return false }
-                rest = rest.dropFirst()
+    func matches(_ path: [String], work: inout Int, limit: Int,
+                 checkpoint: () throws -> Void) throws -> Bool {
+        // Charge path length before allocating the two dynamic-programming rows.
+        for _ in path { try Self.charge(&work, limit: limit, checkpoint: checkpoint) }
+        let (rowSize, overflow) = path.count.addingReportingOverflow(1)
+        guard !overflow else { throw ContentError(.limitExceeded, "glob matching exceeds maxGlobMatchWork") }
+        var previous = [Bool](repeating: false, count: rowSize)
+        previous[0] = true
+        for segment in segments {
+            try Self.charge(&work, limit: limit, checkpoint: checkpoint)
+            var next = [Bool](repeating: false, count: rowSize)
+            if segment == "**" { next[0] = previous[0] }
+            for index in path.indices {
+                try Self.charge(&work, limit: limit, checkpoint: checkpoint)
+                if segment == "**" {
+                    next[index + 1] = previous[index + 1] || (next[index] && !path[index].hasPrefix("."))
+                } else if previous[index] {
+                    next[index + 1] = try Self.segmentMatches(segment, path[index], work: &work,
+                                                               limit: limit, checkpoint: checkpoint)
+                }
             }
+            previous = next
         }
-        guard let name = path.first, segmentMatches(head, name) else { return false }
-        return match(pattern.dropFirst(), path.dropFirst())
+        return previous[path.count]
     }
 
-    static func segmentMatches(_ pattern: String, _ name: String) -> Bool {
+    static func segmentMatches(_ pattern: String, _ name: String, work: inout Int, limit: Int,
+                               checkpoint: () throws -> Void) throws -> Bool {
         if name.hasPrefix(".") && !pattern.hasPrefix(".") { return false }
-        return wildcard(Array(pattern)[...], Array(name)[...])
+        // Count input bytes before building rows; Character semantics remain those of the old matcher.
+        for _ in pattern.utf8 { try charge(&work, limit: limit, checkpoint: checkpoint) }
+        var characters: [Character] = []
+        for character in name {
+            try charge(&work, limit: limit, checkpoint: checkpoint)
+            characters.append(character)
+        }
+        let (rowSize, overflow) = characters.count.addingReportingOverflow(1)
+        guard !overflow else { throw ContentError(.limitExceeded, "glob matching exceeds maxGlobMatchWork") }
+        var previous = [Bool](repeating: false, count: rowSize)
+        previous[0] = true
+        for symbol in pattern {
+            try charge(&work, limit: limit, checkpoint: checkpoint)
+            var next = [Bool](repeating: false, count: rowSize)
+            if symbol == "*" { next[0] = previous[0] }
+            for index in characters.indices {
+                try charge(&work, limit: limit, checkpoint: checkpoint)
+                if symbol == "*" {
+                    next[index + 1] = previous[index + 1] || next[index]
+                } else {
+                    next[index + 1] = previous[index] && (symbol == "?" || symbol == characters[index])
+                }
+            }
+            previous = next
+        }
+        return previous[characters.count]
     }
 
-    private static func wildcard(_ p: ArraySlice<Character>, _ s: ArraySlice<Character>) -> Bool {
-        guard let c = p.first else { return s.isEmpty }
-        switch c {
-        case "*":
-            var rest = s
-            while true {
-                if wildcard(p.dropFirst(), rest) { return true }
-                if rest.isEmpty { return false }
-                rest = rest.dropFirst()
-            }
-        case "?": return !s.isEmpty && wildcard(p.dropFirst(), s.dropFirst())
-        default: return s.first == c && wildcard(p.dropFirst(), s.dropFirst())
+    private static func charge(_ work: inout Int, limit: Int, checkpoint: () throws -> Void) throws {
+        try checkpoint()
+        let (next, overflow) = work.addingReportingOverflow(1)
+        guard !overflow, next <= limit else {
+            throw ContentError(.limitExceeded, "glob matching exceeds maxGlobMatchWork")
         }
+        work = next
     }
+}
+
+/// Load-wide discovery counts. All directory entries count, whether or not they match a glob.
+struct DirectoryDiscovery {
+    var entries = 0
+    var directories = 0
+    var matchWork = 0
 }
 
 /// File-system access confined to one content root.
@@ -106,7 +207,7 @@ struct ContentRoot {
         return zip(candidate.prefix(root.count), root).allSatisfy { $0.0.utf8.elementsEqual($0.1.utf8) }
     }
 
-    /// Checks that `path` exists as a regular file whose real location is inside the root.
+    /// Checks that `path` is a non-directory location inside the root; the reader checks its opened descriptor.
     func checkedFile(_ path: RelativePath) throws(ContentError) -> URL {
         let candidate = fileURL(path)
         var isDirectory: ObjCBool = false
@@ -128,7 +229,9 @@ struct ContentRoot {
     }
 
     /// Lists files below `directory` matching `glob`, as paths relative to the root, in UTF-8 byte order.
-    func files(in directory: RelativePath, matching glob: Glob, maxFiles: Int) throws(ContentError) -> [RelativePath] {
+    func files(in directory: RelativePath, matching glob: Glob, limits: ContentLimits,
+               discovery: inout DirectoryDiscovery,
+               checkpoint: () throws -> Void = { try Task.checkCancellation() }) throws -> [RelativePath] {
         let base = fileURL(directory)
         var isDirectory: ObjCBool = false
         guard FileManager.default.fileExists(atPath: base.path, isDirectory: &isDirectory), isDirectory.boolValue else {
@@ -141,41 +244,104 @@ struct ContentRoot {
             }
         }
         var found: [[String]] = []
-        try walk(base, relative: [], glob: glob, directory: directory, found: &found, maxFiles: maxFiles)
+        try walk(base, relative: [], glob: glob, directory: directory, found: &found,
+                 limits: limits, discovery: &discovery, checkpoint: checkpoint)
         found.sort { Array($0.joined(separator: "/").utf8).lexicographicallyPrecedes(Array($1.joined(separator: "/").utf8)) }
         return found.map { directory.appending($0) }
     }
 
     private func walk(_ url: URL, relative: [String], glob: Glob, directory: RelativePath,
-                      found: inout [[String]], maxFiles: Int) throws(ContentError) {
-        let names: [String]
-        do { names = try FileManager.default.contentsOfDirectory(atPath: url.path) } catch {
-            throw ContentError(.readFailed, "directory could not be listed", location: ContentLocation(file: directory.appending(relative).string))
+                      found: inout [[String]], limits: ContentLimits,
+                      discovery: inout DirectoryDiscovery, checkpoint: () throws -> Void) throws {
+        enum Pending {
+            case directory(URL, [String])
+            case entry(URL, [String], String)
         }
-        let depth = relative.count
-        for name in names {
-            let child = url.appendingPathComponent(name)
-            let childRelative = relative + [name]
-            let values = try? child.resourceValues(forKeys: [.isSymbolicLinkKey, .isDirectoryKey, .isRegularFileKey])
-            let isLink = values?.isSymbolicLink ?? false
-            var isDirectory: ObjCBool = false
-            FileManager.default.fileExists(atPath: child.path, isDirectory: &isDirectory)
-            if isDirectory.boolValue {
-                // Symlinked directories are never followed; this also rules out cycles.
-                guard !isLink else { continue }
-                let mayDescend = glob.isRecursive
-                    ? !name.hasPrefix(".") || (depth < glob.segments.count && Glob.segmentMatches(glob.segments[depth], name))
-                    : depth < glob.segments.count - 1 && Glob.segmentMatches(glob.segments[depth], name)
-                if mayDescend {
-                    try walk(child, relative: childRelative, glob: glob, directory: directory, found: &found, maxFiles: maxFiles)
+        var pending: [Pending] = [.directory(url, relative)]
+        while let item = pending.popLast() {
+            try checkpoint()
+            switch item {
+            case .directory(let parent, let relative):
+                let location = ContentLocation(file: directory.appending(relative).string)
+                guard relative.count <= limits.maxTraversalDepth else {
+                    throw ContentError(.limitExceeded, "directory depth exceeds maxTraversalDepth", location: location)
                 }
-            } else if glob.matches(childRelative) {
-                if isLink { try ensureInside(child, directory.appending(childRelative)) }
-                found.append(childRelative)
-                if found.count > maxFiles {
-                    throw ContentError(.limitExceeded, "more than \(maxFiles) files (maxFiles)", location: ContentLocation(file: directory.string))
+                let (next, overflow) = discovery.directories.addingReportingOverflow(1)
+                guard !overflow, next <= limits.maxVisitedDirectories else {
+                    throw ContentError(.limitExceeded, "directory discovery exceeds maxVisitedDirectories", location: location)
+                }
+                discovery.directories = next
+                let names = try directoryNames(parent, location: location, limits: limits,
+                                               discovery: &discovery, checkpoint: checkpoint)
+                for name in names.reversed() { pending.append(.entry(parent, relative, name)) }
+
+            case .entry(let parent, let relative, let name):
+                let child = parent.appendingPathComponent(name)
+                let childRelative = relative + [name]
+                let location = ContentLocation(file: directory.appending(childRelative).string)
+                let values = try? child.resourceValues(forKeys: [.isSymbolicLinkKey, .isDirectoryKey, .isRegularFileKey])
+                let isLink = values?.isSymbolicLink ?? false
+                var isDirectory: ObjCBool = false
+                FileManager.default.fileExists(atPath: child.path, isDirectory: &isDirectory)
+                do {
+                    if isDirectory.boolValue {
+                        // Symlinked directories are never followed; this also rules out cycles.
+                        guard !isLink else { continue }
+                        let depth = relative.count
+                        let mayDescend: Bool
+                        if glob.isRecursive && !name.hasPrefix(".") {
+                            mayDescend = true
+                        } else if glob.isRecursive ? depth < glob.segments.count : depth < glob.segments.count - 1 {
+                            mayDescend = try Glob.segmentMatches(glob.segments[depth], name, work: &discovery.matchWork,
+                                                                limit: limits.maxGlobMatchWork, checkpoint: checkpoint)
+                        } else {
+                            mayDescend = false
+                        }
+                        if mayDescend { pending.append(.directory(child, childRelative)) }
+                    } else if try glob.matches(childRelative, work: &discovery.matchWork,
+                                               limit: limits.maxGlobMatchWork, checkpoint: checkpoint) {
+                        if isLink { try ensureInside(child, directory.appending(childRelative)) }
+                        found.append(childRelative)
+                        if found.count > limits.maxFiles {
+                            throw ContentError(.limitExceeded, "more than \(limits.maxFiles) files (maxFiles)", location: ContentLocation(file: directory.string))
+                        }
+                    }
+                } catch let error as ContentError {
+                    throw error.filling(collection: nil, location: location)
                 }
             }
         }
+    }
+
+    private func directoryNames(_ url: URL, location: ContentLocation, limits: ContentLimits,
+                                discovery: inout DirectoryDiscovery, checkpoint: () throws -> Void) throws -> [String] {
+        guard let stream = url.path.withCString({ opendir($0) }) else {
+            throw ContentError(.readFailed, "directory could not be listed", location: location)
+        }
+        defer { closedir(stream) }
+        var names: [String] = []
+        while true {
+            try checkpoint()
+            errno = 0
+            guard let item = readdir(stream) else {
+                guard errno == 0 else {
+                    throw ContentError(.readFailed, "directory could not be listed", location: location)
+                }
+                break
+            }
+            let name = withUnsafeBytes(of: &item.pointee.d_name) { raw in
+                String(bytes: raw.prefix(while: { $0 != 0 }), encoding: .utf8)
+            }
+            guard let name else { throw ContentError(.readFailed, "directory entry is not valid UTF-8", location: location) }
+            if name == "." || name == ".." { continue }
+            let (next, overflow) = discovery.entries.addingReportingOverflow(1)
+            guard !overflow, next <= limits.maxVisitedEntries else {
+                throw ContentError(.limitExceeded, "directory discovery exceeds maxVisitedEntries", location: location)
+            }
+            discovery.entries = next
+            names.append(name)
+        }
+        names.sort { $0.utf8.lexicographicallyPrecedes($1.utf8) }
+        return names
     }
 }

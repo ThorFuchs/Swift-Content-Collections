@@ -165,6 +165,7 @@ let configuration = ContentConfiguration(
    - Files are ordered by their relative path, compared as UTF-8 bytes.
    - Hidden files and directories (names starting with `.`) are skipped unless the glob names them explicitly.
    - Symlinked directories are not followed. A symlinked file is read only if its target is inside the root.
+   - Each visited entry and opened directory counts against the load-wide discovery limits, even if it does not match. Descent depth is measured from the source directory. Enumeration is incremental and cancellable.
    - A source that matches no files is an error unless it is declared `optional`.
 3. **Read.** Read each file within the limits (§11).
 4. **Decode.** The format turns bytes into one or more decoded items (§6). Each item carries its data, an optional body and a location.
@@ -494,9 +495,42 @@ public struct ContentLimits: Sendable {
     public var maxEntries = 200_000
     public var maxDepth = 128                  // JSON nesting depth, also enforced by the parsers
     public var maxErrors = 100
+    public var maxVisitedEntries = 200_000     // all directory entries inspected per load
+    public var maxVisitedDirectories = 50_000 // directories opened per load
+    public var maxTraversalDepth = 128         // source directory is depth zero
+    public var maxGlobMatchWork = 10_000_000   // aggregate matching work per load
     public static let `default` = ContentLimits()
 }
 ```
+
+The manifest is admitted before its own limits are known. It has an independent 8 MiB
+bootstrap limit, including for caller-supplied manifest bytes, and is excluded from the subsequent load's byte and file counts. Schema,
+content and transformation files are opened nonblocking, checked as regular files on the
+opened descriptor and read in bounded chunks with cancellation checks. Inline content
+also counts against the per-file and aggregate limits. A schema or transform path is read
+once per load; cached transform bytes still count once per definition against the logical
+materialization source limit. Counters use checked arithmetic. The new discovery limits may
+also be supplied as keys in the manifest `limits` object. Their default values preserve the
+existing generation encoding; a nondefault discovery policy participates in generation identity.
+
+Glob matching uses iterative dynamic programming over path components and, within a component,
+Swift `Character` values. A segment performs at most a row of comparisons for each pattern
+character; path matching performs a row for each pattern component and may invoke segment
+matching at reachable states. Input scanning and matching steps count toward the load-wide
+`maxGlobMatchWork` ceiling across all directory sources. It is a logical work bound, not a
+wall-clock guarantee; the cost of a `Character` comparison may depend on its Unicode content.
+Matching checks cancellation within this work. Directory descent uses an explicit work list,
+so increasing the configured traversal depth does not grow the call stack. Nondefault glob
+work limits participate in generation identity; the default preserves prior identities.
+
+Paths are confined using exact UTF-8 path-component comparisons after symlink resolution.
+This assumes a trusted local filesystem that is not adversarially modified during loading:
+checking a path and opening it are not atomic. Descriptor-relative `openat` traversal could
+provide a stronger boundary but requires a separate cross-platform design for directory and
+symlink handling. These limits bound admitted bytes and discovery counts, not process RSS or
+all parser allocations. Regular-file and directory operations can still block in the operating
+system or filesystem; cancellation is checked at admission boundaries and during matching and
+chunked reads, not promised to interrupt arbitrary blocked filesystem calls.
 
 Materializations additionally have finite load-wide ceilings for definition count, aggregate
 transform-source UTF-8 bytes, input and output record counts, native transform compilation and
