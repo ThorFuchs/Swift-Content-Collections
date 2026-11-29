@@ -103,39 +103,45 @@ struct Glob: Hashable {
 
     var isRecursive: Bool { segments.contains("**") }
 
-    func matches(_ path: [String]) -> Bool { Self.match(segments[...], path[...]) }
+    func matches(_ path: [String], checkpoint: () throws -> Void = {}) throws -> Bool {
+        try Self.match(segments[...], path[...], checkpoint: checkpoint)
+    }
 
-    private static func match(_ pattern: ArraySlice<String>, _ path: ArraySlice<String>) -> Bool {
+    private static func match(_ pattern: ArraySlice<String>, _ path: ArraySlice<String>,
+                              checkpoint: () throws -> Void) throws -> Bool {
+        try checkpoint()
         guard let head = pattern.first else { return path.isEmpty }
         if head == "**" {
             var rest = path
             while true {
-                if match(pattern.dropFirst(), rest) { return true }
+                if try match(pattern.dropFirst(), rest, checkpoint: checkpoint) { return true }
                 guard let name = rest.first, !name.hasPrefix(".") else { return false }
                 rest = rest.dropFirst()
             }
         }
-        guard let name = path.first, segmentMatches(head, name) else { return false }
-        return match(pattern.dropFirst(), path.dropFirst())
+        guard let name = path.first, try segmentMatches(head, name, checkpoint: checkpoint) else { return false }
+        return try match(pattern.dropFirst(), path.dropFirst(), checkpoint: checkpoint)
     }
 
-    static func segmentMatches(_ pattern: String, _ name: String) -> Bool {
+    static func segmentMatches(_ pattern: String, _ name: String, checkpoint: () throws -> Void = {}) throws -> Bool {
         if name.hasPrefix(".") && !pattern.hasPrefix(".") { return false }
-        return wildcard(Array(pattern)[...], Array(name)[...])
+        return try wildcard(Array(pattern)[...], Array(name)[...], checkpoint: checkpoint)
     }
 
-    private static func wildcard(_ p: ArraySlice<Character>, _ s: ArraySlice<Character>) -> Bool {
+    private static func wildcard(_ p: ArraySlice<Character>, _ s: ArraySlice<Character>,
+                                 checkpoint: () throws -> Void) throws -> Bool {
+        try checkpoint()
         guard let c = p.first else { return s.isEmpty }
         switch c {
         case "*":
             var rest = s
             while true {
-                if wildcard(p.dropFirst(), rest) { return true }
+                if try wildcard(p.dropFirst(), rest, checkpoint: checkpoint) { return true }
                 if rest.isEmpty { return false }
                 rest = rest.dropFirst()
             }
-        case "?": return !s.isEmpty && wildcard(p.dropFirst(), s.dropFirst())
-        default: return s.first == c && wildcard(p.dropFirst(), s.dropFirst())
+        case "?": return try !s.isEmpty && wildcard(p.dropFirst(), s.dropFirst(), checkpoint: checkpoint)
+        default: return try s.first == c && wildcard(p.dropFirst(), s.dropFirst(), checkpoint: checkpoint)
         }
     }
 }
@@ -267,14 +273,19 @@ struct ContentRoot {
             if isDirectory.boolValue {
                 // Symlinked directories are never followed; this also rules out cycles.
                 guard !isLink else { continue }
-                let mayDescend = glob.isRecursive
-                    ? !name.hasPrefix(".") || (depth < glob.segments.count && Glob.segmentMatches(glob.segments[depth], name))
-                    : depth < glob.segments.count - 1 && Glob.segmentMatches(glob.segments[depth], name)
+                let mayDescend: Bool
+                if glob.isRecursive && !name.hasPrefix(".") {
+                    mayDescend = true
+                } else if glob.isRecursive ? depth < glob.segments.count : depth < glob.segments.count - 1 {
+                    mayDescend = try Glob.segmentMatches(glob.segments[depth], name, checkpoint: checkpoint)
+                } else {
+                    mayDescend = false
+                }
                 if mayDescend {
                     try walk(child, relative: childRelative, glob: glob, directory: directory, found: &found,
                              limits: limits, discovery: &discovery, checkpoint: checkpoint)
                 }
-            } else if glob.matches(childRelative) {
+            } else if try glob.matches(childRelative, checkpoint: checkpoint) {
                 if isLink { try ensureInside(child, directory.appending(childRelative)) }
                 found.append(childRelative)
                 if found.count > limits.maxFiles {
