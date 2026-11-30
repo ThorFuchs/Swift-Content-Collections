@@ -289,7 +289,9 @@ enum ViewEvaluator {
         switch value {
         case .string(let text): try charge(&counts, limits: limits, view: view, entry: entry, amount: text.utf8.count)
         case .number(let number):
-            if let text = number.originalLexeme { try charge(&counts, limits: limits, view: view, entry: entry, amount: text.utf8.count) }
+            let text = number.originalLexeme ?? (try? number.numericText(style: .normalized))
+            try Task.checkCancellation()
+            if let text { try charge(&counts, limits: limits, view: view, entry: entry, amount: text.utf8.count) }
         default: break
         }
     }

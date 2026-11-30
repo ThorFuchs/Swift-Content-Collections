@@ -1,4 +1,5 @@
 @testable import ContentCollections
+import JSON
 import Testing
 
 @Suite("Bounded view preparation")
@@ -111,6 +112,14 @@ struct BoundedViewTests {
         ], views: [.init("sorted", from: "items", sort: [.ascending("/key")])], limits: .init(maxViewWork: 10))
         let failure = try #require(await root.failure(config))
         #expect(failure.codes.contains(.limitExceeded))
+    }
+
+    @Test("programmatically constructed numbers consume scalar work")
+    func constructedNumberWork() throws {
+        var counts = ViewPreparationCounts()
+        try ViewEvaluator.chargeScalar(.number(JSONNumber(integer: 123456789)), counts: &counts,
+                                       limits: .default, view: .init("sorted", from: "items"))
+        #expect(counts.work >= 9)
     }
 
     @Test("each compared sort key consumes work")
