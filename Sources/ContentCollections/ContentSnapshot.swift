@@ -49,14 +49,16 @@ public final class ContentSnapshot: Sendable {
     private let annotationCatalog: [String: [JSONKey: ContentPropertyAnnotations]]
     private let references: [String: [ContentReference]]
     private let views: [String: ContentView]
+    private let limits: ContentLimits
 
     init(generation: ContentGeneration, loadedAt: Date, collectionNames: [String], collections: [String: Stored],
          annotationCatalog: [String: [JSONKey: ContentPropertyAnnotations]],
-         references: [String: [ContentReference]], views: [String: ContentView], viewNames: [String]) {
+         references: [String: [ContentReference]], views: [String: ContentView], viewNames: [String], limits: ContentLimits) {
         self.generation = generation; self.loadedAt = loadedAt
         self.collectionNames = collectionNames; self.collections = collections
         self.annotationCatalog = annotationCatalog
         self.references = references; self.views = views; self.viewNames = viewNames
+        self.limits = limits
     }
 
     /// Directly authored top-level property annotations for this collection.
@@ -95,16 +97,19 @@ public final class ContentSnapshot: Sendable {
     }
 
     /// Resolves every reference a declared pattern reaches (e.g. `/tags/*`), in document order. `null`s are skipped.
-    public func resolveAll(_ entry: ContentEntry, at pattern: String) throws(ContentError) -> [ContentEntry] {
+    public func resolveAll(_ entry: ContentEntry, at pattern: String) throws -> [ContentEntry] {
         guard let compiled = ReferencePattern(pattern),
               let reference = references[entry.collection]?.first(where: { ReferencePattern($0.pattern)?.segments == compiled.segments }),
               let target = try? records(reference.collection) else {
             throw ContentError(.invalidPointer, "no reference is declared with this pattern", collection: entry.collection, pointer: pattern)
         }
-        return compiled.matches(in: entry.data).compactMap { match in
-            guard case .value(_, let value) = match, let id = idText(of: value) else { return nil }
-            return target[id: id]
+        var counts = ReferenceTraversalCounts()
+        var result: [ContentEntry] = []
+        try compiled.visit(in: entry.data, counts: &counts, limits: limits, collection: entry.collection, location: entry.location) { match in
+            guard case .value(_, let value) = match, let id = idText(of: value), let found = target[id: id] else { return }
+            result.append(found)
         }
+        return result
     }
 
     /// The entries of a records collection, in collection order.

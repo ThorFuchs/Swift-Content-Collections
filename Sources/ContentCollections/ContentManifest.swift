@@ -182,7 +182,8 @@ private struct ManifestReader {
 
         var limits = ContentLimits.default
         let limitKeys = ["maxFileBytes", "maxTotalBytes", "maxFiles", "maxEntries", "maxDepth", "maxErrors",
-                         "maxVisitedEntries", "maxVisitedDirectories", "maxTraversalDepth", "maxGlobMatchWork"]
+                         "maxVisitedEntries", "maxVisitedDirectories", "maxTraversalDepth", "maxGlobMatchWork",
+                         "maxReferenceWork", "maxReferenceOccurrences"]
         if let object = object(top["limits"], at: ["limits"], allowed: Set(limitKeys)) {
             if let v = int(object["maxFileBytes"], at: ["limits", "maxFileBytes"]) { limits.maxFileBytes = v }
             if let v = int(object["maxTotalBytes"], at: ["limits", "maxTotalBytes"]) { limits.maxTotalBytes = v }
@@ -194,6 +195,8 @@ private struct ManifestReader {
             if let v = int(object["maxVisitedDirectories"], at: ["limits", "maxVisitedDirectories"]) { limits.maxVisitedDirectories = v }
             if let v = int(object["maxTraversalDepth"], at: ["limits", "maxTraversalDepth"]) { limits.maxTraversalDepth = v }
             if let v = int(object["maxGlobMatchWork"], at: ["limits", "maxGlobMatchWork"]) { limits.maxGlobMatchWork = v }
+            if let v = int(object["maxReferenceWork"], at: ["limits", "maxReferenceWork"]) { limits.maxReferenceWork = v }
+            if let v = int(object["maxReferenceOccurrences"], at: ["limits", "maxReferenceOccurrences"]) { limits.maxReferenceOccurrences = v }
         }
         var materializations: [ContentMaterializationDefinition] = []
         if let members = object(top["materializations"], at: ["materializations"], allowed: Set(object(top["materializations"])?.members.map(\.key.string) ?? [])) {

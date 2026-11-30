@@ -60,20 +60,26 @@ public struct ContentLoader: Sendable {
         // (a partly failed target could make a correct reference look dangling).
         var targets: [String: ContentRecords] = [:]
         for (name, value) in stored { if case .records(let records) = value { targets[name] = records } }
-        for definition in configuration.collections {
-            let entries = validEntries[definition.name] ?? []
-            let checks = definition.references.compactMap { reference -> (ContentReference, ReferencePattern, ContentRecords)? in
-                guard let target = targets[reference.collection], let pattern = ReferencePattern(reference.pattern) else { return nil }
-                return (reference, pattern, target)
-            }
-            for entry in entries {   // entry-major, so errors stay in file order
-                try Task.checkCancellation()
-                for (reference, pattern, target) in checks {
-                    for error in ReferenceChecker.check(entry, pattern: pattern, reference: reference, target: target) {
-                        run.collector.add(error)
+        var referenceCounts = ReferenceTraversalCounts()
+        do {
+            for definition in configuration.collections {
+                let entries = validEntries[definition.name] ?? []
+                let checks = definition.references.compactMap { reference -> (ContentReference, ReferencePattern, ContentRecords)? in
+                    guard let target = targets[reference.collection], let pattern = ReferencePattern(reference.pattern) else { return nil }
+                    return (reference, pattern, target)
+                }
+                for entry in entries {   // entry-major, so errors stay in file order
+                    try Task.checkCancellation()
+                    for (reference, pattern, target) in checks {
+                        try ReferenceChecker.check(entry, pattern: pattern, reference: reference, target: target,
+                                                   counts: &referenceCounts, limits: limits) { run.collector.add($0) }
                     }
                 }
             }
+        } catch let error as ContentError {
+            try Task.checkCancellation()
+            run.collector.add(error)
+            throw run.collector.failure().sorted(collectionOrder: configuration.collections.map(\.name))
         }
 
         if !configuration.materializations.isEmpty {
@@ -105,7 +111,7 @@ public struct ContentLoader: Sendable {
         return ContentSnapshot(generation: run.generation(), loadedAt: Date(),
                                collectionNames: configuration.collections.map(\.name) + configuration.materializations.map(\.name), collections: stored,
                                annotationCatalog: run.annotationCatalog,
-                               references: referenceMap, views: views, viewNames: configuration.views.map(\.name))
+                               references: referenceMap, views: views, viewNames: configuration.views.map(\.name), limits: limits)
     }
 }
 
@@ -605,31 +611,30 @@ extension ContentError {
 
 enum ReferenceChecker {
     static func check(_ entry: ContentEntry, pattern: ReferencePattern, reference: ContentReference,
-                      target: ContentRecords) -> [ContentError] {
-        var errors: [ContentError] = []
-        for match in pattern.matches(in: entry.data) {
+                      target: ContentRecords, counts: inout ReferenceTraversalCounts, limits: ContentLimits,
+                      report: (ContentError) -> Void) throws {
+        try pattern.visit(in: entry.data, counts: &counts, limits: limits, collection: entry.collection, location: entry.location) { match in
             switch match {
             case .null(let pointer):
                 if !reference.nullable {
-                    errors.append(ContentError(.invalidReference, "reference to '\(reference.collection)' is null; declare it nullable to allow this",
+                    report(ContentError(.invalidReference, "reference to '\(reference.collection)' is null; declare it nullable to allow this",
                                                collection: entry.collection, location: entry.location, pointer: pointer))
                 }
             case .wrongKind(let pointer, let found):
-                errors.append(ContentError(.invalidReference, "reference pattern \(reference.pattern) cannot look inside a \(found) value",
+                report(ContentError(.invalidReference, "reference pattern \(reference.pattern) cannot look inside a \(found) value",
                                            collection: entry.collection, location: entry.location, pointer: pointer))
             case .value(let pointer, let value):
                 guard let id = idText(of: value) else {
-                    errors.append(ContentError(.invalidReference, "reference must be a non-empty string or an integer ID, found \(ContentJSONText.excerpt(value))",
+                    report(ContentError(.invalidReference, "reference must be a non-empty string or an integer ID, found \(ContentJSONText.excerpt(value))",
                                                collection: entry.collection, location: entry.location, pointer: pointer))
-                    continue
+                    return
                 }
                 if target[id: id] == nil {
-                    errors.append(ContentError(.danglingReference, "no entry with ID '\(LoadRunExcerpt.text(id))' in collection '\(reference.collection)'",
+                    report(ContentError(.danglingReference, "no entry with ID '\(LoadRunExcerpt.text(id))' in collection '\(reference.collection)'",
                                                collection: entry.collection, location: entry.location, pointer: pointer))
                 }
             }
         }
-        return errors
     }
 }
 
