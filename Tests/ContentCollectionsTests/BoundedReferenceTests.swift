@@ -81,6 +81,23 @@ struct BoundedReferenceTests {
         #expect(cancelled)
     }
 
+    @Test("cancellation during the final reference match is propagated")
+    func cancellationAtFinalMatch() async throws {
+        let pattern = try #require(ReferencePattern("/owner"))
+        let input = try json(#"{"owner":"a"}"#)
+        let cancelled = await Task { () -> Bool in
+            var counts = ReferenceTraversalCounts()
+            do {
+                try pattern.visit(in: input, counts: &counts, limits: .default, collection: "items", location: .init(file: "item.json")) { _ in
+                    withUnsafeCurrentTask { $0?.cancel() }
+                }
+                return false
+            } catch is CancellationError { return true }
+            catch { return false }
+        }.value
+        #expect(cancelled)
+    }
+
     @Test("failed reference admission leaves the committed snapshot unchanged")
     func failedReload() async throws {
         let root = try fixture()

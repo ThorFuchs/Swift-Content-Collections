@@ -68,6 +68,7 @@ struct ReferencePattern: Hashable, Sendable {
                     }
                     counts.occurrences = next
                     try body(match)
+                    try checkpoint()
                 }
                 let pointer = path.isEmpty ? "" : "/" + path.joined(separator: "/")
                 guard segment < segments.count else {
