@@ -30,6 +30,19 @@ public struct ContentLiquidError: Error, Sendable, Hashable, CustomStringConvert
 /// Each entry is its data fields plus `id` (records with IDs), `content` (Markdown HTML, when present)
 /// and `source` (relative file path). With `.nested` projection the data goes under `data` instead.
 public struct ContentLiquid: Sendable {
+    /// Logical bounds for one temporary projection build, independent of Liquid admission limits.
+    public struct ProjectionLimits: Sendable {
+        public var maxNodes: Int
+        public var maxSlots: Int
+        public var maxTextBytes: Int
+        public var maxDepth: Int
+
+        public init(maxNodes: Int = 1_000_000, maxSlots: Int = 1_000_000,
+                    maxTextBytes: Int = 256 << 20, maxDepth: Int = 128) {
+            self.maxNodes = maxNodes; self.maxSlots = maxSlots
+            self.maxTextBytes = maxTextBytes; self.maxDepth = maxDepth
+        }
+    }
     /// How exact JSON numbers become Liquid's `Int` / `Double`.
     public enum NumberPolicy: Sendable, Hashable {
         /// Integers that fit `Int` become `.integer`; other numbers become `.number` only if the `Double` round-trips
@@ -53,9 +66,13 @@ public struct ContentLiquid: Sendable {
         public var projection: Projection
         /// Per-collection overrides of `projection`.
         public var projections: [String: Projection]
+        public var projectionLimits: ProjectionLimits
+        public var residentProjectionLimits: ProjectionLimits
 
-        public init(numbers: NumberPolicy = .lossless, projection: Projection = .flat, projections: [String: Projection] = [:]) {
+        public init(numbers: NumberPolicy = .lossless, projection: Projection = .flat, projections: [String: Projection] = [:],
+                    projectionLimits: ProjectionLimits = .init(), residentProjectionLimits: ProjectionLimits = .init()) {
             self.numbers = numbers; self.projection = projection; self.projections = projections
+            self.projectionLimits = projectionLimits; self.residentProjectionLimits = residentProjectionLimits
         }
     }
 
