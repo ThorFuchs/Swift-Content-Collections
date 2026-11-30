@@ -17,6 +17,9 @@ The Liquid adapter applies separate ordinary and resident temporary-build ceilin
 retaining nodes, slots and accounted text. They are independent of Swift-Liquid's later native
 environment admission and do not participate in core snapshot identity. Repeated entries and
 ID-index slots are charged; no dependency or value model changes are needed.
+Resident depth is measured uniformly in the final logical value tree: root `collections` and
+`views` values are depth zero, and each array element or object member adds one level, including
+scaffolding and nested `data`. Decorations and metadata do not add levels.
 
 `ContentSnapshot.resolveAll` changes from `throws(ContentError)` to untyped `throws` so that
 task cancellation can propagate as `CancellationError`. Ordinary `try` callers remain valid;

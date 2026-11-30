@@ -35,6 +35,8 @@ public struct ContentLiquid: Sendable {
         public var maxNodes: Int
         public var maxSlots: Int
         public var maxTextBytes: Int
+        /// Resident depth starts at zero for the `collections` and `views` values;
+        /// each object member or array element adds one level.
         public var maxDepth: Int
 
         public init(maxNodes: Int = 1_000_000, maxSlots: Int = 1_000_000,
@@ -227,31 +229,31 @@ public struct ContentLiquid: Sendable {
             try Task.checkCancellation()
             try counts.admit(slots: 1, textBytes: name.utf8.count, collection: name)
             if let records = try? snapshot.records(name) {
-                try counts.admit(nodes: 2, slots: records.count, collection: name)
-                let entries = try records.map { try projector.residentEntry($0, policy: policy, annotations: catalog[name] ?? [:], descriptorLimits: descriptorLimits, counts: &counts) }
+                try counts.admit(nodes: 2, slots: records.count, depth: 1, collection: name)
+                let entries = try records.map { try projector.residentEntry($0, policy: policy, annotations: catalog[name] ?? [:], descriptorLimits: descriptorLimits, counts: &counts, depth: 2) }
                 collections.append(.init(name, residentArray(entries)))
             } else {
-                collections.append(.init(name, try projector.residentEntry(snapshot.document(name), policy: policy, annotations: catalog[name] ?? [:], descriptorLimits: descriptorLimits, counts: &counts)))
+                collections.append(.init(name, try projector.residentEntry(snapshot.document(name), policy: policy, annotations: catalog[name] ?? [:], descriptorLimits: descriptorLimits, counts: &counts, depth: 1)))
             }
         }
         var views: [LiquidSystemValue.Entry] = []
         for name in snapshot.viewNames {
             try Task.checkCancellation()
             let view = try snapshot.view(name)
-            try counts.admit(nodes: 2, slots: 1, textBytes: name.utf8.count, collection: view.collection)
+            try counts.admit(nodes: 2, slots: 1, textBytes: name.utf8.count, depth: 1, collection: view.collection)
             if let groups = view.groups {
                 try counts.admit(slots: groups.count, collection: view.collection)
                 let items = try groups.map { group -> LiquidSystemValue in
-                    try counts.admit(nodes: 4, slots: 2, textBytes: 10, collection: view.collection)
-                    try counts.admit(slots: group.entries.count, collection: view.collection)
-                    let key = try projector.value(group.key, collection: view.collection, location: nil, pointer: "", counts: &counts, depth: 0)
-                    let entries = try group.entries.map { try projector.residentEntry($0, policy: policy, annotations: catalog[view.collection] ?? [:], descriptorLimits: descriptorLimits, counts: &counts) }
-                    return residentObject([.init("key", try residentValue(key, counts: &counts, collection: view.collection)), .init("entries", residentArray(entries))])
+                    try counts.admit(nodes: 4, slots: 2, textBytes: 10, depth: 2, collection: view.collection)
+                    try counts.admit(slots: group.entries.count, depth: 3, collection: view.collection)
+                    let key = try projector.value(group.key, collection: view.collection, location: nil, pointer: "", counts: &counts, depth: 3)
+                    let entries = try group.entries.map { try projector.residentEntry($0, policy: policy, annotations: catalog[view.collection] ?? [:], descriptorLimits: descriptorLimits, counts: &counts, depth: 4) }
+                    return residentObject([.init("key", try residentValue(key, counts: &counts, collection: view.collection, depth: 3)), .init("entries", residentArray(entries))])
                 }
                 views.append(.init(name, residentArray(items)))
             } else {
                 try counts.admit(slots: view.entries.count, collection: view.collection)
-                views.append(.init(name, residentArray(try view.entries.map { try projector.residentEntry($0, policy: policy, annotations: catalog[view.collection] ?? [:], descriptorLimits: descriptorLimits, counts: &counts) })))
+                views.append(.init(name, residentArray(try view.entries.map { try projector.residentEntry($0, policy: policy, annotations: catalog[view.collection] ?? [:], descriptorLimits: descriptorLimits, counts: &counts, depth: 2) })))
             }
         }
         return try LiquidSystemEnvironment([
@@ -379,7 +381,7 @@ struct Projector {
         .object(try entryObject(entry, counts: &counts))
     }
 
-    func entryObject(_ entry: ContentEntry, counts: inout ProjectionCounts) throws -> LiquidObject {
+    func entryObject(_ entry: ContentEntry, counts: inout ProjectionCounts, dataDepth: Int = 1) throws -> LiquidObject {
         try counts.admit(nodes: 1, collection: entry.collection, location: entry.location)
         let projection = options.projections[entry.collection] ?? options.projection
         var fields: [LiquidObject.Entry] = []
@@ -402,22 +404,24 @@ struct Projector {
                                              message: "data field '\(key)' collides with the entry's '\(key)'; use nested projection for this collection")
                 }
                 try counts.admit(slots: 1, textBytes: key.utf8.count, collection: entry.collection, location: entry.location)
-                fields.append(.init(key, try value(member.value, collection: entry.collection, location: entry.location, pointer: "/" + escape(key), counts: &counts, depth: 1)))
+                fields.append(.init(key, try value(member.value, collection: entry.collection, location: entry.location, pointer: "/" + escape(key), counts: &counts, depth: dataDepth)))
             }
         case (.flat, _):
             throw ContentLiquidError(collection: entry.collection, location: entry.location, pointer: "",
                                      message: "document data is not an object; use nested projection for this collection")
         case (.nested, let data):
             try counts.admit(slots: 1, textBytes: 4, collection: entry.collection, location: entry.location)
-            fields.append(.init("data", try value(data, collection: entry.collection, location: entry.location, pointer: "", counts: &counts, depth: 1)))
+            fields.append(.init("data", try value(data, collection: entry.collection, location: entry.location, pointer: "", counts: &counts, depth: dataDepth)))
         }
         return LiquidObject(fields)
     }
 
     func residentEntry(_ entry: ContentEntry, policy: ContentLiquid.MarkdownPolicy?,
                        annotations: [JSONKey: ContentPropertyAnnotations],
-                       descriptorLimits: LiquidSystemDescriptor.Limits, counts: inout ProjectionCounts) throws -> LiquidSystemValue {
+                       descriptorLimits: LiquidSystemDescriptor.Limits, counts: inout ProjectionCounts,
+                       depth: Int) throws -> LiquidSystemValue {
         try Task.checkCancellation()
+        try counts.admit(depth: depth, collection: entry.collection, location: entry.location)
         let selected = policy?.collections.contains(entry.collection) ?? false
         let projection = options.projections[entry.collection] ?? options.projection
         if selected, projection == .flat, case .object(let data) = entry.data,
@@ -425,10 +429,10 @@ struct Projector {
             throw ContentLiquidError(collection: entry.collection, location: entry.location, pointer: "/body",
                                      message: "data field 'body' collides with the resident Markdown body; use nested projection for this collection")
         }
-        let object = try entryObject(entry, counts: &counts)
-        try counts.admit(nodes: 2, slots: object.entries.count, collection: entry.collection, location: entry.location)
-        func annotated(_ value: LiquidValue, key: String) throws -> LiquidSystemValue {
-            guard let authored = annotations[JSONKey(key)] else { return try residentValue(value, counts: &counts, collection: entry.collection, location: entry.location) }
+        let object = try entryObject(entry, counts: &counts, dataDepth: depth + 1)
+        try counts.admit(nodes: 2, slots: object.entries.count, depth: depth, collection: entry.collection, location: entry.location)
+        func annotated(_ value: LiquidValue, key: String, depth: Int) throws -> LiquidSystemValue {
+            guard let authored = annotations[JSONKey(key)] else { return try residentValue(value, counts: &counts, collection: entry.collection, location: entry.location, depth: depth) }
             var fields: [LiquidSystemDescriptor.Entry] = []
             if let title = authored.title {
                 try counts.admit(slots: 1, textBytes: title.utf8.count, collection: entry.collection, location: entry.location)
@@ -442,27 +446,27 @@ struct Projector {
                 try counts.admit(slots: 1, collection: entry.collection, location: entry.location)
                 fields.append(.init("deprecated", .boolean(deprecated)))
             }
-            guard !fields.isEmpty else { return try residentValue(value, counts: &counts, collection: entry.collection, location: entry.location) }
+            guard !fields.isEmpty else { return try residentValue(value, counts: &counts, collection: entry.collection, location: entry.location, depth: depth) }
             let descriptor = try LiquidSystemDescriptor(fields, limits: descriptorLimits)
-            return try residentValue(value, descriptor: descriptor, counts: &counts, collection: entry.collection, location: entry.location)
+            return try residentValue(value, descriptor: descriptor, counts: &counts, collection: entry.collection, location: entry.location, depth: depth)
         }
         var fields = try object.entries.map { field -> LiquidSystemValue.Entry in
             try counts.admit(textBytes: field.key.utf8.count, collection: entry.collection, location: entry.location)
             if projection == .nested, field.key == "data", case .object(let data) = field.value {
-                try counts.admit(nodes: 2, slots: data.entries.count, collection: entry.collection, location: entry.location)
+                try counts.admit(nodes: 2, slots: data.entries.count, depth: depth + 1, collection: entry.collection, location: entry.location)
                 let members = try data.entries.map { member in
                     try counts.admit(textBytes: member.key.utf8.count, collection: entry.collection, location: entry.location)
-                    return LiquidSystemValue.Entry(member.key, try annotated(member.value, key: member.key))
+                    return LiquidSystemValue.Entry(member.key, try annotated(member.value, key: member.key, depth: depth + 2))
                 }
                 return .init(field.key, residentObject(members))
             }
             if projection == .flat, case .object(let data) = entry.data, data[JSONKey(field.key)] != nil {
-                return .init(field.key, try annotated(field.value, key: field.key))
+                return .init(field.key, try annotated(field.value, key: field.key, depth: depth + 1))
             }
-            return .init(field.key, try residentValue(field.value, counts: &counts, collection: entry.collection, location: entry.location))
+            return .init(field.key, try residentValue(field.value, counts: &counts, collection: entry.collection, location: entry.location, depth: depth + 1))
         }
         if selected, let body = entry.body, let policy {
-            try counts.admit(nodes: 2, slots: 1, textBytes: body.markdown.utf8.count, collection: entry.collection, location: entry.location)
+            try counts.admit(nodes: 2, slots: 1, textBytes: body.markdown.utf8.count, depth: depth + 1, collection: entry.collection, location: entry.location)
             try counts.admit(textBytes: body.html.utf8.count, collection: entry.collection, location: entry.location)
             try counts.admit(textBytes: policy.identity.bytes.count, collection: entry.collection, location: entry.location)
             let value = LiquidSystemValue.decorated(.init(primary: .ordinary(.string(body.markdown)),

@@ -642,6 +642,11 @@ The adapter is a separate package under `Integrations/Swift-Content-Collections-
 Each temporary build has inclusive logical ceilings for constructed nodes (default 1,000,000),
 collection/object slots including ID-index and group occurrences (1,000,000), accounted UTF-8
 text bytes (256 MiB), and converted-value depth (128, with 128 the maximum permitted setting).
+For every resident-environment overload, depth is measured in the final logical resident value
+tree: the `collections` and `views` root values have depth zero, and each object member or array
+element increases depth by one. Collection arrays, view arrays, grouped-view objects and entry
+objects therefore count, including empty containers. Liquid decorations, descriptors and attached
+representations do not add another value-tree level. The nested projection's `data` member does.
 Text accounting includes authored member names, strings and numeric spellings, source paths,
 IDs, Markdown bodies and policy identity bytes, selected descriptor text and descriptor-selection names; fixed scaffold keys
 have a bounded constant size per charged slot. Repeated values in collections, views and groups
