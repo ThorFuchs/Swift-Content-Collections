@@ -89,10 +89,11 @@ jobs:
 
   linux-x86-64:
     name: Linux x86_64
-    # This is deliberately manual, paid and owner-authorized; never a fallback.
+    # One-off public-repository qualification, manually dispatched by the owner.
+    # Persistent Studio jobs retain their existing private-repository gate.
     if: >-
-      github.event.repository.private == true && github.event_name == 'workflow_dispatch' &&
-      inputs.native_x86_64 == true && github.actor == github.repository_owner
+      github.event_name == 'workflow_dispatch' && inputs.native_x86_64 == true &&
+      github.actor == github.repository_owner
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     container:
@@ -104,6 +105,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          ref: 58e531e37bc055f9a5499982182f5c65eafa1467
       - name: Complete qualification
         # The hosted runner owns the bind-mounted checkout; trust only that
         # workspace inside the container, as in the Linux ARM64 job.
@@ -111,7 +113,8 @@ jobs:
           export GIT_CONFIG_COUNT=1
           export GIT_CONFIG_KEY_0=safe.directory
           export GIT_CONFIG_VALUE_0="$GITHUB_WORKSPACE"
-          bash Scripts/qualify.sh "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^{tree})" = c2462cba81653633256db01fd4e32e1fd7f85afa
+          bash Scripts/qualify.sh 58e531e37bc055f9a5499982182f5c65eafa1467
 
   qualification-completeness:
     name: Qualification completeness
