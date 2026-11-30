@@ -98,9 +98,11 @@ public final class ContentSnapshot: Sendable {
 
     /// Resolves every reference a declared pattern reaches (e.g. `/tags/*`), in document order. `null`s are skipped.
     public func resolveAll(_ entry: ContentEntry, at pattern: String) throws -> [ContentEntry] {
+        try Task.checkCancellation()
         guard let compiled = ReferencePattern(pattern),
               let reference = references[entry.collection]?.first(where: { ReferencePattern($0.pattern)?.segments == compiled.segments }),
               let target = try? records(reference.collection) else {
+            try Task.checkCancellation()
             throw ContentError(.invalidPointer, "no reference is declared with this pattern", collection: entry.collection, pointer: pattern)
         }
         var counts = ReferenceTraversalCounts()
