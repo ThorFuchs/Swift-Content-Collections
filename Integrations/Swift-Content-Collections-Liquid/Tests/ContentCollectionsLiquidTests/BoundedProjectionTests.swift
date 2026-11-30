@@ -4,6 +4,59 @@ import Testing
 
 @Suite("Bounded Liquid projection")
 struct BoundedProjectionTests {
+    private func checkResidentDepth(_ snapshot: ContentSnapshot, projection: ContentLiquid.Projection,
+                                    boundary: Int) throws {
+        let policy = try ContentLiquid.MarkdownPolicy.trustedLocalAuthors(collections: [])
+        for limit in [boundary - 1, boundary] {
+            let liquid = try ContentLiquid(snapshot: snapshot, options: .init(
+                projection: projection, residentProjectionLimits: .init(maxDepth: limit)))
+            let builds: [(String, () throws -> Void)] = [
+                ("plain", { _ = try liquid.residentEnvironment() }),
+                ("empty Markdown selection", { _ = try liquid.residentEnvironment(markdown: policy) }),
+                ("empty descriptor selection", { _ = try liquid.residentEnvironment(descriptors: []) }),
+            ]
+            for (name, build) in builds {
+                if limit == boundary {
+                    do { try build() }
+                    catch { Issue.record("\(name) refused depth \(boundary): \(error)") }
+                } else {
+                    do { try build(); Issue.record("\(name) admitted depth \(boundary) with limit \(limit)") }
+                    catch let error as ContentLiquidError { #expect(error.message.contains("maxDepth")) }
+                    catch { Issue.record("\(name) threw an unexpected error: \(error)") }
+                }
+            }
+        }
+    }
+
+    @Test("resident depth uses the final tree for flat, nested, and grouped records")
+    func residentRecordDepth() async throws {
+        let files = ["schema.json": "{}", "item.json": #"{"category":"x","outer":{"inner":["leaf"]}}"#]
+        for grouped in [false, true] {
+            let config = ContentConfiguration(collections: [
+                .records("items", sources: [.file("item.json")], schema: "schema.json")
+            ], views: grouped ? [.init("byCategory", from: "items", groupBy: "/category")] : [])
+            let snapshot = try await load(files, config)
+            try checkResidentDepth(snapshot, projection: .flat, boundary: grouped ? 7 : 5)
+            try checkResidentDepth(snapshot, projection: .nested, boundary: grouped ? 8 : 6)
+        }
+    }
+
+    @Test("resident depth includes document and empty collection scaffolding")
+    func residentScaffoldingDepth() async throws {
+        let document = try await load(["schema.json": "{}", "doc.json": #"{"value":"x"}"#],
+                                      .init(collections: [.document("doc", sources: [.file("doc.json")], schema: "schema.json")]))
+        try checkResidentDepth(document, projection: .flat, boundary: 2)
+        try checkResidentDepth(document, projection: .nested, boundary: 3)
+
+        let empty = try await load(["schema.json": "{}", "items.json": "[]"],
+                                   .init(collections: [.records("items", sources: [.file("items.json")],
+                                                                 format: .json(layout: .array), schema: "schema.json")],
+                                         views: [.init("all", from: "items"),
+                                                 .init("grouped", from: "items", groupBy: "/category")]))
+        try checkResidentDepth(empty, projection: .flat, boundary: 1)
+        try checkResidentDepth(empty, projection: .nested, boundary: 1)
+    }
+
     @Test("ordinary projection fails before exceeding its temporary-node limit")
     func ordinaryNodes() async throws {
         let snapshot = try await load(blogFiles, blogConfiguration)
