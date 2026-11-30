@@ -317,6 +317,12 @@ public struct ContentConfiguration: Sendable {
         if limits.maxGlobMatchWork != defaults.maxGlobMatchWork {
             lines.append("glob-work \(limits.maxGlobMatchWork)")
         }
+        if limits.maxReferenceWork != defaults.maxReferenceWork || limits.maxReferenceOccurrences != defaults.maxReferenceOccurrences {
+            lines.append("reference-limits \(limits.maxReferenceWork) \(limits.maxReferenceOccurrences)")
+        }
+        if limits.maxViewWork != defaults.maxViewWork || limits.maxGroupMemberships != defaults.maxGroupMemberships {
+            lines.append("view-limits \(limits.maxViewWork) \(limits.maxGroupMemberships)")
+        }
         for c in collections {
             lines.append("collection \(c.name) \(c.mode.rawValue) format=\(c.format.identity) schema=\(c.schema) id=\(c.id)")
             for source in c.sources { lines.append("  source \(source)") }

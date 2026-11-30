@@ -357,6 +357,7 @@ The new parser packages must satisfy these rules.
 - A dangling reference is a load error that names the source entry, the pointer and the missing ID.
 - The snapshot exposes `snapshot.resolve(entry, at: "/author") -> ContentEntry?` (nil when the field is missing or a nullable `null`) and `snapshot.resolveAll(entry, at: "/tags/*") -> [ContentEntry]`. Resolving a pointer that no declared reference covers throws `invalidPointer`.
 - Reference errors are reported in entry order (file, then position), then by declared reference.
+- Ordinary validation streams matches in document order with finite load-wide traversal-work and occurrence limits; it does not first allocate a complete match list. `resolveAll` uses the same limits independently for each call. Cancellation propagates as `CancellationError`. Its error type is now untyped `throws`, a pre-1.0 source migration for callers that required `throws(ContentError)` specifically.
 
 ### 9.2 Views
 
@@ -499,6 +500,10 @@ public struct ContentLimits: Sendable {
     public var maxVisitedDirectories = 50_000 // directories opened per load
     public var maxTraversalDepth = 128         // source directory is depth zero
     public var maxGlobMatchWork = 10_000_000   // aggregate matching work per load
+    public var maxReferenceWork = 10_000_000   // ordinary reference traversal frames per load
+    public var maxReferenceOccurrences = 1_000_000 // matches and wrong-kind outcomes per load
+    public var maxViewWork = 10_000_000         // aggregate view preparation steps per load
+    public var maxGroupMemberships = 1_000_000 // retained deduplicated memberships per load
     public static let `default` = ContentLimits()
 }
 ```
@@ -522,6 +527,21 @@ wall-clock guarantee; the cost of a `Character` comparison may depend on its Uni
 Matching checks cancellation within this work. Directory descent uses an explicit work list,
 so increasing the configured traversal depth does not grow the call stack. Nondefault glob
 work limits participate in generation identity; the default preserves prior identities.
+
+Ordinary reference validation counts each visited value or array cursor as one traversal frame;
+each value, explicit null or wrong-kind result counts as an occurrence. Missing paths count
+traversal work but no occurrence. These counts are independent of materialization binding
+limits. `resolveAll` starts fresh counts for each call and uses the snapshot's configured
+reference limits. Nondefault reference limits participate in generation identity; defaults
+preserve existing generations. Limits are logical bounds rather than RSS guarantees.
+
+View preparation charges selection, filter steps, sort-key evaluation and scalar text bytes, merge-sort work,
+individual sort-key comparisons, grouping decisions and retained slice slots against `maxViewWork`. Group membership is
+charged after per-entry deduplication and before retention against `maxGroupMemberships`.
+Grouping uses the reference traversal limits with independent aggregate phase counts.
+Sorting is stable and checks cancellation during merge work. Nondefault view limits affect
+generation identity; defaults preserve the existing identity. These are logical counts,
+not exact CPU-time or RSS limits.
 
 Paths are confined using exact UTF-8 path-component comparisons after symlink resolution.
 This assumes a trusted local filesystem that is not adversarially modified during loading:
@@ -617,6 +637,24 @@ public struct ContentLoadFailure: Error, Sendable { public let errors: [ContentE
 ## 13. Liquid adapter
 
 The adapter is a separate package under `Integrations/Swift-Content-Collections-Liquid`. It depends on Swift-Liquid 2.x and this package.
+
+`ContentLiquid.Options` supplies independent `projectionLimits` and `residentProjectionLimits`.
+Each temporary build has inclusive logical ceilings for constructed nodes (default 1,000,000),
+collection/object slots including ID-index and group occurrences (1,000,000), accounted UTF-8
+text bytes (256 MiB), and converted-value depth (128, with 128 the maximum permitted setting).
+For every resident-environment overload, depth is measured in the final logical resident value
+tree: the `collections` and `views` root values have depth zero, and each object member or array
+element increases depth by one. Collection arrays, view arrays, grouped-view objects and entry
+objects therefore count, including empty containers. Liquid decorations, descriptors and attached
+representations do not add another value-tree level. The nested projection's `data` member does.
+Text accounting includes authored member names, strings and numeric spellings, source paths,
+IDs, Markdown bodies and policy identity bytes, selected descriptor text and descriptor-selection names; fixed scaffold keys
+have a bounded constant size per charged slot. Repeated values in collections, views and groups
+are charged for each construction. Resident preparation also charges its intermediate ordinary
+projection and decorated value nodes. Each resident call starts fresh counters. Exhaustion
+throws `ContentLiquidError` naming the ceiling; cancellation remains `CancellationError`.
+These adapter-local limits do not change snapshot identity and do not replace Swift-Liquid's
+independent environment-admission limits. They are logical counts, not RSS or time guarantees.
 
 ```swift
 let liquid = try ContentLiquid(snapshot: snapshot, options: .init(numbers: .lossless))

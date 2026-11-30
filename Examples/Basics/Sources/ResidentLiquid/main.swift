@@ -14,7 +14,8 @@ let configuration = ContentConfiguration(collections: [
 ], views: [.init("byName", from: "authors", sort: [.ascending("/name")])])
 
 let snapshot = try await ContentStore(root: root, configuration: configuration).reload()
-let projection = try ContentLiquid(snapshot: snapshot)
+let projection = try ContentLiquid(snapshot: snapshot, options: .init(
+    projectionLimits: .init(maxNodes: 10_000), residentProjectionLimits: .init(maxNodes: 10_000)))
 let environment = try projection.residentEnvironment()
 let template = try LiquidTemplate("""
 {{ collections.site.title.$value }}

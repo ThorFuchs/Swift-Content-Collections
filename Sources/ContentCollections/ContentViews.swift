@@ -20,24 +20,44 @@ public indirect enum ContentFilter: Sendable, Hashable, CustomStringConvertible 
     case not(ContentFilter)
 
     public var description: String {
-        switch self {
-        case .equals(let p, let v, let m): "equals(\(p), \(ContentJSONText.render(v)), \(m.rawValue))"
-        case .notEquals(let p, let v, let m): "notEquals(\(p), \(ContentJSONText.render(v)), \(m.rawValue))"
-        case .oneOf(let p, let vs, let m): "oneOf(\(p), \(ContentJSONText.render(.array(vs))), \(m.rawValue))"
-        case .exists(let p): "exists(\(p))"
-        case .missing(let p): "missing(\(p))"
-        case .all(let fs): "all(\(fs.map(\.description).joined(separator: ", ")))"
-        case .any(let fs): "any(\(fs.map(\.description).joined(separator: ", ")))"
-        case .not(let f): "not(\(f))"
+        enum Frame { case filter(ContentFilter), text(String) }
+        var pending: [Frame] = [.filter(self)]
+        var result = ""
+        while let frame = pending.popLast() {
+            switch frame {
+            case .text(let text): result += text
+            case .filter(let filter):
+                switch filter {
+                case .equals(let p, let v, let m): result += "equals(\(p), \(ContentJSONText.render(v)), \(m.rawValue))"
+                case .notEquals(let p, let v, let m): result += "notEquals(\(p), \(ContentJSONText.render(v)), \(m.rawValue))"
+                case .oneOf(let p, let vs, let m): result += "oneOf(\(p), \(ContentJSONText.render(.array(vs))), \(m.rawValue))"
+                case .exists(let p): result += "exists(\(p))"
+                case .missing(let p): result += "missing(\(p))"
+                case .not(let inner): result += "not("; pending.append(.text(")")); pending.append(.filter(inner))
+                case .all(let filters), .any(let filters):
+                    if case .all = filter { result += "all(" } else { result += "any(" }
+                    pending.append(.text(")"))
+                    for index in filters.indices.reversed() {
+                        pending.append(.filter(filters[index]))
+                        if index > 0 { pending.append(.text(", ")) }
+                    }
+                }
+            }
         }
+        return result
     }
 
     var pointers: [String] {
-        switch self {
-        case .equals(let p, _, _), .notEquals(let p, _, _), .oneOf(let p, _, _), .exists(let p), .missing(let p): [p]
-        case .all(let fs), .any(let fs): fs.flatMap(\.pointers)
-        case .not(let f): f.pointers
+        var pending = [self]
+        var result: [String] = []
+        while let filter = pending.popLast() {
+            switch filter {
+            case .equals(let p, _, _), .notEquals(let p, _, _), .oneOf(let p, _, _), .exists(let p), .missing(let p): result.append(p)
+            case .all(let filters), .any(let filters): pending.append(contentsOf: filters.reversed())
+            case .not(let inner): pending.append(inner)
+            }
         }
+        return result
     }
 }
 
@@ -136,20 +156,42 @@ public struct ContentView: Sendable {
 
 // MARK: - Evaluation
 
+struct ViewPreparationCounts {
+    var work = 0
+    var memberships = 0
+}
+
 enum ViewEvaluator {
-    static func evaluate(_ view: ContentViewDefinition, records: ContentRecords) throws(ContentError) -> ContentView {
+    static func charge(_ counts: inout ViewPreparationCounts, limits: ContentLimits, view: ContentViewDefinition,
+                       entry: ContentEntry? = nil, amount: Int = 1,
+                       checkpoint: () throws -> Void = { try Task.checkCancellation() }) throws {
+        try checkpoint()
+        let (next, overflow) = counts.work.addingReportingOverflow(amount)
+        guard amount >= 0, !overflow, next <= limits.maxViewWork else {
+            throw ContentError(.limitExceeded, "view preparation exceeds maxViewWork", collection: view.from, location: entry?.location)
+        }
+        counts.work = next
+    }
+
+    static func evaluate(_ view: ContentViewDefinition, records: ContentRecords, counts: inout ViewPreparationCounts,
+                         traversal: inout ReferenceTraversalCounts, limits: ContentLimits) throws -> ContentView {
         var selected: [ContentEntry] = []
         for entry in records {
+            try charge(&counts, limits: limits, view: view, entry: entry)
             if let filter = view.filter {
-                guard try matches(filter, entry, view: view) else { continue }
+                guard try matches(filter, entry, view: view, counts: &counts, limits: limits) else { continue }
             }
             selected.append(entry)
         }
-        if !view.sort.isEmpty { selected = try sorted(selected, by: view.sort, view: view) }
+        if !view.sort.isEmpty { selected = try sorted(selected, by: view.sort, view: view, counts: &counts, limits: limits) }
         let start = min(view.offset, selected.count)
-        var window = Array(selected[start...])
-        if let limit = view.limit, window.count > limit { window = Array(window.prefix(limit)) }
-        let groups = try view.groupBy.map { pattern throws(ContentError) in try group(window, by: pattern, view: view) }
+        let length = min(view.limit ?? selected.count, selected.count - start)
+        try charge(&counts, limits: limits, view: view, amount: length)
+        let window = Array(selected[start..<(start + length)])
+        let groups: [ContentView.Group]?
+        if let pattern = view.groupBy {
+            groups = try group(window, by: pattern, view: view, counts: &counts, traversal: &traversal, limits: limits)
+        } else { groups = nil }
         return ContentView(name: view.name, collection: view.from, entries: window, groups: groups)
     }
 
@@ -163,7 +205,8 @@ enum ViewEvaluator {
         }
     }
 
-    static func matches(_ filter: ContentFilter, _ entry: ContentEntry, view: ContentViewDefinition) throws(ContentError) -> Bool {
+    static func matches(_ filter: ContentFilter, _ entry: ContentEntry, view: ContentViewDefinition,
+                        counts: inout ViewPreparationCounts, limits: ContentLimits) throws -> Bool {
         func compare(_ pointer: String, _ missing: ContentMissingPolicy, _ test: (JSON) -> Bool) throws(ContentError) -> Bool {
             switch try presence(pointer, entry, view: view) {
             case .absent: return missing == .include
@@ -171,20 +214,47 @@ enum ViewEvaluator {
             case .value(let value): return test(value)
             }
         }
-        switch filter {
-        case .equals(let p, let v, let m): return try compare(p, m) { $0 == v }
-        case .notEquals(let p, let v, let m): return try compare(p, m) { $0 != v }
-        case .oneOf(let p, let vs, let m): return try compare(p, m) { vs.contains($0) }
-        case .exists(let p): return try presence(p, entry, view: view) != .absent
-        case .missing(let p): return try presence(p, entry, view: view) == .absent
-        case .all(let fs):
-            for f in fs where !(try matches(f, entry, view: view)) { return false }
-            return true
-        case .any(let fs):
-            for f in fs where try matches(f, entry, view: view) { return true }
-            return false
-        case .not(let f): return !(try matches(f, entry, view: view))
+        enum Frame { case evaluate(ContentFilter), all([ContentFilter], Int), any([ContentFilter], Int), invert }
+        var pending: [Frame] = [.evaluate(filter)]
+        var result = false
+        while let frame = pending.popLast() {
+            try charge(&counts, limits: limits, view: view, entry: entry)
+            switch frame {
+            case .evaluate(let filter):
+                switch filter {
+                case .equals(let p, let v, let m): result = try compare(p, m) { $0 == v }
+                case .notEquals(let p, let v, let m): result = try compare(p, m) { $0 != v }
+                case .oneOf(let p, let values, let missing):
+                    func contains(_ value: JSON) throws -> Bool {
+                        for candidate in values {
+                            try charge(&counts, limits: limits, view: view, entry: entry)
+                            if candidate == value { return true }
+                        }
+                        return false
+                    }
+                    switch try presence(p, entry, view: view) {
+                    case .absent: result = missing == .include
+                    case .null: result = try contains(.null)
+                    case .value(let value): result = try contains(value)
+                    }
+                case .exists(let p): result = try presence(p, entry, view: view) != .absent
+                case .missing(let p): result = try presence(p, entry, view: view) == .absent
+                case .all(let filters):
+                    if filters.isEmpty { result = true }
+                    else { pending.append(.all(filters, 1)); pending.append(.evaluate(filters[0])) }
+                case .any(let filters):
+                    if filters.isEmpty { result = false }
+                    else { pending.append(.any(filters, 1)); pending.append(.evaluate(filters[0])) }
+                case .not(let inner): pending.append(.invert); pending.append(.evaluate(inner))
+                }
+            case .all(let filters, let index):
+                if result && index < filters.count { pending.append(.all(filters, index + 1)); pending.append(.evaluate(filters[index])) }
+            case .any(let filters, let index):
+                if !result && index < filters.count { pending.append(.any(filters, index + 1)); pending.append(.evaluate(filters[index])) }
+            case .invert: result = !result
+            }
         }
+        return result
     }
 
     /// A value that can be ordered: numbers exactly, strings by Unicode scalars, booleans false < true.
@@ -214,11 +284,25 @@ enum ViewEvaluator {
         }
     }
 
-    static func sortValue(_ entry: ContentEntry, _ key: ContentSortKey, view: ContentViewDefinition) throws(ContentError) -> SortValue? {
+    static func chargeScalar(_ value: JSON, counts: inout ViewPreparationCounts, limits: ContentLimits,
+                             view: ContentViewDefinition, entry: ContentEntry? = nil) throws {
+        switch value {
+        case .string(let text): try charge(&counts, limits: limits, view: view, entry: entry, amount: text.utf8.count)
+        case .number(let number):
+            let text = number.originalLexeme ?? (try? number.numericText(style: .normalized))
+            try Task.checkCancellation()
+            if let text { try charge(&counts, limits: limits, view: view, entry: entry, amount: text.utf8.count) }
+        default: break
+        }
+    }
+
+    static func sortValue(_ entry: ContentEntry, _ key: ContentSortKey, view: ContentViewDefinition,
+                          counts: inout ViewPreparationCounts, limits: ContentLimits) throws -> SortValue? {
         switch try presence(key.pointer, entry, view: view) {
         case .absent: return nil
         case .null: throw failure(view, entry, "cannot sort by null; omit the field instead", pointer: key.pointer)
         case .value(let value):
+            try chargeScalar(value, counts: &counts, limits: limits, view: view, entry: entry)
             guard let sortable = SortValue(value) else {
                 throw failure(view, entry, "cannot sort by a \(ContentPointer.kindName(value)) value", pointer: key.pointer)
             }
@@ -226,17 +310,22 @@ enum ViewEvaluator {
         }
     }
 
-    static func sorted(_ entries: [ContentEntry], by keys: [ContentSortKey], view: ContentViewDefinition) throws(ContentError) -> [ContentEntry] {
+    static func sorted(_ entries: [ContentEntry], by keys: [ContentSortKey], view: ContentViewDefinition,
+                       counts: inout ViewPreparationCounts, limits: ContentLimits) throws -> [ContentEntry] {
         var table: [[SortValue?]] = []
         for entry in entries {
             var row: [SortValue?] = []
-            for key in keys { row.append(try sortValue(entry, key, view: view)) }
+            for key in keys {
+                try charge(&counts, limits: limits, view: view, entry: entry)
+                row.append(try sortValue(entry, key, view: view, counts: &counts, limits: limits))
+            }
             table.append(row)
         }
         // Every present value of one key must have the same kind.
         for (column, key) in keys.enumerated() {
             var kind: String?
             for (row, values) in table.enumerated() {
+                try charge(&counts, limits: limits, view: view, entry: entries[row])
                 guard let value = values[column] else { continue }
                 if let kind, kind != value.kind {
                     throw failure(view, entries[row], "sort key mixes \(kind) and \(value.kind) values", pointer: key.pointer)
@@ -244,8 +333,9 @@ enum ViewEvaluator {
                 kind = value.kind
             }
         }
-        let order = entries.indices.sorted { a, b in
+        let order = try sortedIndices(entries.count, view: view, counts: &counts, limits: limits) { a, b, comparisonCounts in
             for (column, key) in keys.enumerated() {
+                try charge(&comparisonCounts, limits: limits, view: view)
                 switch (table[a][column], table[b][column]) {
                 case (nil, nil): continue
                 case (nil, _): return key.missing == .first
@@ -260,27 +350,73 @@ enum ViewEvaluator {
         return order.map { entries[$0] }
     }
 
-    static func group(_ entries: [ContentEntry], by text: String, view: ContentViewDefinition) throws(ContentError) -> [ContentView.Group] {
+    /// Stable iterative merge sort with checked work and cancellation between comparisons.
+    static func sortedIndices(_ count: Int, view: ContentViewDefinition, counts: inout ViewPreparationCounts,
+                              limits: ContentLimits, less: (Int, Int, inout ViewPreparationCounts) throws -> Bool) throws -> [Int] {
+        try charge(&counts, limits: limits, view: view, amount: count)
+        var order = Array(0..<count)
+        var width = 1
+        while width < count {
+            try charge(&counts, limits: limits, view: view, amount: count)
+            var output: [Int] = []
+            output.reserveCapacity(count)
+            var start = 0
+            while start < count {
+                let middle = start + min(width, count - start)
+                let end = middle + min(width, count - middle)
+                var left = start, right = middle
+                while left < middle && right < end {
+                    try charge(&counts, limits: limits, view: view)
+                    if try less(order[right], order[left], &counts) { output.append(order[right]); right += 1 }
+                    else { output.append(order[left]); left += 1 }
+                }
+                while left < middle {
+                    if left % 1024 == 0 { try Task.checkCancellation() }
+                    output.append(order[left]); left += 1
+                }
+                while right < end {
+                    if right % 1024 == 0 { try Task.checkCancellation() }
+                    output.append(order[right]); right += 1
+                }
+                start = end
+            }
+            order = output
+            width = width > count / 2 ? count : width * 2
+        }
+        return order
+    }
+
+    static func group(_ entries: [ContentEntry], by text: String, view: ContentViewDefinition,
+                      counts: inout ViewPreparationCounts, traversal: inout ReferenceTraversalCounts,
+                      limits: ContentLimits) throws -> [ContentView.Group] {
         guard let pattern = ReferencePattern(text) else {
             throw ContentError(.invalidPointer, "view '\(view.name)': malformed groupBy pattern", pointer: text)
         }
         var keys: [JSON] = []
         var members: [[ContentEntry]] = []
+        var indexes: [JSON: Int] = [:]
         for entry in entries {
-            var seenForEntry: [JSON] = []
-            for match in pattern.matches(in: entry.data) {
+            var seenForEntry: Set<JSON> = []
+            try pattern.visit(in: entry.data, counts: &traversal, limits: limits, collection: entry.collection, location: entry.location) { match in
+                try charge(&counts, limits: limits, view: view, entry: entry)
                 switch match {
                 case .null(let pointer):
                     throw failure(view, entry, "cannot group by null; omit the field instead", pointer: pointer)
                 case .wrongKind(let pointer, let found):
                     throw failure(view, entry, "groupBy cannot look inside a \(found) value", pointer: pointer)
                 case .value(let pointer, let value):
+                    try chargeScalar(value, counts: &counts, limits: limits, view: view, entry: entry)
                     guard SortValue(value) != nil else {
                         throw failure(view, entry, "cannot group by a \(ContentPointer.kindName(value)) value", pointer: pointer)
                     }
-                    guard !seenForEntry.contains(value) else { continue }   // an entry joins each group once
-                    seenForEntry.append(value)
-                    if let index = keys.firstIndex(of: value) { members[index].append(entry) } else {
+                    guard seenForEntry.insert(value).inserted else { return }   // an entry joins each group once
+                    let (next, overflow) = counts.memberships.addingReportingOverflow(1)
+                    guard !overflow, next <= limits.maxGroupMemberships else {
+                        throw ContentError(.limitExceeded, "view preparation exceeds maxGroupMemberships", collection: entry.collection, location: entry.location, pointer: pointer)
+                    }
+                    counts.memberships = next
+                    if let index = indexes[value] { members[index].append(entry) } else {
+                        indexes[value] = keys.count
                         keys.append(value); members.append([entry])
                     }
                 }
@@ -288,12 +424,13 @@ enum ViewEvaluator {
         }
         var groups = zip(keys, members).map { ContentView.Group(key: $0, entries: $1) }
         if view.groupOrder == .key {
+            for key in keys { try chargeScalar(key, counts: &counts, limits: limits, view: view) }
             let values = keys.compactMap(SortValue.init)
             if let first = values.first, let mixed = values.first(where: { $0.kind != first.kind }) {
                 throw ContentError(.viewEvaluation, "view '\(view.name)': group keys mix \(first.kind) and \(mixed.kind) values",
                                    collection: view.from, pointer: text)
             }
-            let indices = groups.indices.sorted { SortValue.compare(values[$0], values[$1]) < 0 }
+            let indices = try sortedIndices(groups.count, view: view, counts: &counts, limits: limits) { a, b, _ in SortValue.compare(values[a], values[b]) < 0 }
             groups = indices.map { groups[$0] }
         }
         return groups
