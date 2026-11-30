@@ -116,38 +116,51 @@ public struct ContentLiquid: Sendable {
     private let byID: [String: [JSONKey: LiquidValue]]
 
     /// Projects the whole snapshot.
-    /// - Throws: `ContentLiquidError` for the first value that cannot be projected.
+    /// - Throws: `ContentLiquidError` for a projection or limit failure, or `CancellationError`.
     public init(snapshot: ContentSnapshot, options: Options = .init()) throws {
         self.snapshot = snapshot; self.options = options
         let projector = Projector(options: options)
+        var counts = try ProjectionCounts(options.projectionLimits)
+        try counts.admit(nodes: 2, slots: 2, textBytes: 16, collection: "projection")
         var collections: [LiquidObject.Entry] = []
         var byID: [String: [JSONKey: LiquidValue]] = [:]
         for name in snapshot.collectionNames {
+            try counts.admit(nodes: 1, slots: 1, textBytes: name.utf8.count, collection: name)
             if let records = try? snapshot.records(name) {
+                try counts.admit(nodes: 1, slots: records.count, collection: name)
                 var items: [LiquidValue] = []
                 var ids: [JSONKey: LiquidValue] = [:]
                 for entry in records {
-                    let value = try projector.entry(entry)
+                    let value = try projector.entry(entry, counts: &counts)
                     items.append(value)
-                    if let id = entry.id { ids[JSONKey(id)] = value }
+                    if let id = entry.id {
+                        try counts.admit(slots: 1, textBytes: id.utf8.count, collection: name, location: entry.location)
+                        ids[JSONKey(id)] = value
+                    }
                 }
+                try counts.admit(slots: 1, textBytes: name.utf8.count, collection: name)
                 byID[name] = ids
                 collections.append(.init(name, .array(items)))
             } else {
-                collections.append(.init(name, try projector.entry(try snapshot.document(name))))
+                collections.append(.init(name, try projector.entry(try snapshot.document(name), counts: &counts)))
             }
         }
         var views: [LiquidObject.Entry] = []
         for name in snapshot.viewNames {
             let view = try snapshot.view(name)
+            try counts.admit(nodes: 1, slots: 1, textBytes: name.utf8.count, collection: view.collection)
             if let groups = view.groups {
+                try counts.admit(slots: groups.count, collection: view.collection)
                 let items = try groups.map { group -> LiquidValue in
-                    let key = try projector.value(group.key, collection: view.collection, location: nil, pointer: "")
-                    return .object(LiquidObject([.init("key", key), .init("entries", .array(try group.entries.map { try projector.entry($0) }))]))
+                    try counts.admit(nodes: 2, slots: 2, textBytes: 10, collection: view.collection)
+                    try counts.admit(slots: group.entries.count, collection: view.collection)
+                    let key = try projector.value(group.key, collection: view.collection, location: nil, pointer: "", counts: &counts, depth: 0)
+                    return .object(LiquidObject([.init("key", key), .init("entries", .array(try group.entries.map { try projector.entry($0, counts: &counts) }))]))
                 }
                 views.append(.init(name, .array(items)))
             } else {
-                views.append(.init(name, .array(try view.entries.map { try projector.entry($0) })))
+                try counts.admit(slots: view.entries.count, collection: view.collection)
+                views.append(.init(name, .array(try view.entries.map { try projector.entry($0, counts: &counts) })))
             }
         }
         context = LiquidObject([.init("collections", .object(LiquidObject(collections))), .init("views", .object(LiquidObject(views)))])
@@ -163,10 +176,13 @@ public struct ContentLiquid: Sendable {
     /// primary value. No descriptors or representations are prepared. Swift-Liquid
     /// validates the complete environment against `limits` before returning it.
     /// Values returned by custom filters are ordinary Liquid values.
-    /// - Throws: `CancellationError` or `LiquidSystemEnvironment.AdmissionError`.
+    /// - Throws: `ContentLiquidError` for a temporary-build limit, `CancellationError`, or `LiquidSystemEnvironment.AdmissionError`.
     public func residentEnvironment(limits: LiquidSystemEnvironment.Limits = .default) throws -> LiquidSystemEnvironment {
+        var counts = try ProjectionCounts(options.residentProjectionLimits)
+        try counts.admit(slots: context.entries.count, collection: "projection")
         let entries = try context.entries.map { entry in
-            LiquidSystemValue.Entry(entry.key, try residentValue(entry.value))
+            try counts.admit(textBytes: entry.key.utf8.count, collection: "projection")
+            return LiquidSystemValue.Entry(entry.key, try residentValue(entry.value, counts: &counts, collection: "projection"))
         }
         return try LiquidSystemEnvironment(entries, limits: limits)
     }
@@ -179,7 +195,8 @@ public struct ContentLiquid: Sendable {
     /// resident environment and the ordinary projection are unchanged.
     public func residentEnvironment(markdown policy: MarkdownPolicy,
                                     limits: LiquidSystemEnvironment.Limits = .default) throws -> LiquidSystemEnvironment {
-        try prepareResident(markdown: policy, catalog: [:], descriptorLimits: .default, limits: limits)
+        var counts = try ProjectionCounts(options.residentProjectionLimits)
+        return try prepareResident(markdown: policy, catalog: [:], descriptorLimits: .default, limits: limits, counts: &counts)
     }
 
     /// Admits directly authored property descriptors for the selected collections.
@@ -189,41 +206,52 @@ public struct ContentLiquid: Sendable {
                                     descriptorLimits: LiquidSystemDescriptor.Limits = .default,
                                     limits: LiquidSystemEnvironment.Limits = .default) throws -> LiquidSystemEnvironment {
         try Task.checkCancellation()
+        var counts = try ProjectionCounts(options.residentProjectionLimits)
+        try counts.admit(slots: collections.count, collection: "projection")
+        for name in collections { try counts.admit(textBytes: name.utf8.count, collection: "projection") }
         var catalog: [String: [JSONKey: ContentPropertyAnnotations]] = [:]
         for name in collections.sorted(by: { $0.utf8.lexicographicallyPrecedes($1.utf8) }) {
             try Task.checkCancellation()
             catalog[name] = try snapshot.annotations(in: name)
         }
-        return try prepareResident(markdown: markdown, catalog: catalog, descriptorLimits: descriptorLimits, limits: limits)
+        return try prepareResident(markdown: markdown, catalog: catalog, descriptorLimits: descriptorLimits, limits: limits, counts: &counts)
     }
 
     private func prepareResident(markdown policy: MarkdownPolicy?, catalog: [String: [JSONKey: ContentPropertyAnnotations]],
                                  descriptorLimits: LiquidSystemDescriptor.Limits,
-                                 limits: LiquidSystemEnvironment.Limits) throws -> LiquidSystemEnvironment {
+                                 limits: LiquidSystemEnvironment.Limits, counts: inout ProjectionCounts) throws -> LiquidSystemEnvironment {
         let projector = Projector(options: options)
+        try counts.admit(nodes: 4, slots: 2, textBytes: 16, collection: "projection")
         var collections: [LiquidSystemValue.Entry] = []
         for name in snapshot.collectionNames {
             try Task.checkCancellation()
+            try counts.admit(slots: 1, textBytes: name.utf8.count, collection: name)
             if let records = try? snapshot.records(name) {
-                let entries = try records.map { try projector.residentEntry($0, policy: policy, annotations: catalog[name] ?? [:], descriptorLimits: descriptorLimits) }
+                try counts.admit(nodes: 2, slots: records.count, collection: name)
+                let entries = try records.map { try projector.residentEntry($0, policy: policy, annotations: catalog[name] ?? [:], descriptorLimits: descriptorLimits, counts: &counts) }
                 collections.append(.init(name, residentArray(entries)))
             } else {
-                collections.append(.init(name, try projector.residentEntry(snapshot.document(name), policy: policy, annotations: catalog[name] ?? [:], descriptorLimits: descriptorLimits)))
+                collections.append(.init(name, try projector.residentEntry(snapshot.document(name), policy: policy, annotations: catalog[name] ?? [:], descriptorLimits: descriptorLimits, counts: &counts)))
             }
         }
         var views: [LiquidSystemValue.Entry] = []
         for name in snapshot.viewNames {
             try Task.checkCancellation()
             let view = try snapshot.view(name)
+            try counts.admit(nodes: 2, slots: 1, textBytes: name.utf8.count, collection: view.collection)
             if let groups = view.groups {
+                try counts.admit(slots: groups.count, collection: view.collection)
                 let items = try groups.map { group -> LiquidSystemValue in
-                    let key = try projector.value(group.key, collection: view.collection, location: nil, pointer: "")
-                    let entries = try group.entries.map { try projector.residentEntry($0, policy: policy, annotations: catalog[view.collection] ?? [:], descriptorLimits: descriptorLimits) }
-                    return residentObject([.init("key", try residentValue(key)), .init("entries", residentArray(entries))])
+                    try counts.admit(nodes: 4, slots: 2, textBytes: 10, collection: view.collection)
+                    try counts.admit(slots: group.entries.count, collection: view.collection)
+                    let key = try projector.value(group.key, collection: view.collection, location: nil, pointer: "", counts: &counts, depth: 0)
+                    let entries = try group.entries.map { try projector.residentEntry($0, policy: policy, annotations: catalog[view.collection] ?? [:], descriptorLimits: descriptorLimits, counts: &counts) }
+                    return residentObject([.init("key", try residentValue(key, counts: &counts, collection: view.collection)), .init("entries", residentArray(entries))])
                 }
                 views.append(.init(name, residentArray(items)))
             } else {
-                views.append(.init(name, residentArray(try view.entries.map { try projector.residentEntry($0, policy: policy, annotations: catalog[view.collection] ?? [:], descriptorLimits: descriptorLimits) })))
+                try counts.admit(slots: view.entries.count, collection: view.collection)
+                views.append(.init(name, residentArray(try view.entries.map { try projector.residentEntry($0, policy: policy, annotations: catalog[view.collection] ?? [:], descriptorLimits: descriptorLimits, counts: &counts) })))
             }
         }
         return try LiquidSystemEnvironment([
@@ -272,6 +300,44 @@ public struct ContentLiquid: Sendable {
     }
 }
 
+/// Per-build logical counters. They are not shared with Liquid's native admission.
+struct ProjectionCounts {
+    let limits: ContentLiquid.ProjectionLimits
+    private(set) var nodes = 0
+    private(set) var slots = 0
+    private(set) var textBytes = 0
+
+    init(_ limits: ContentLiquid.ProjectionLimits) throws {
+        try Task.checkCancellation()
+        guard limits.maxNodes >= 0, limits.maxSlots >= 0, limits.maxTextBytes >= 0,
+              limits.maxDepth >= 0, limits.maxDepth <= 128 else {
+            throw ContentLiquidError(collection: "projection", location: nil, pointer: nil, message: "invalid projection limits")
+        }
+        self.limits = limits
+    }
+
+    mutating func admit(nodes newNodes: Int = 0, slots newSlots: Int = 0, textBytes newBytes: Int = 0,
+                        depth: Int = 0, collection: String, location: ContentLocation? = nil,
+                        pointer: String? = nil,
+                        checkpoint: () throws -> Void = { try Task.checkCancellation() }) throws {
+        try checkpoint()
+        func checked(_ current: Int, _ amount: Int, _ maximum: Int, _ name: String) throws -> Int {
+            let (next, overflow) = current.addingReportingOverflow(amount)
+            guard amount >= 0, !overflow, next <= maximum else {
+                throw ContentLiquidError(collection: collection, location: location, pointer: pointer, message: "projection exceeds \(name)")
+            }
+            return next
+        }
+        guard depth >= 0, depth <= limits.maxDepth else {
+            throw ContentLiquidError(collection: collection, location: location, pointer: pointer, message: "projection exceeds maxDepth")
+        }
+        let nodeCount = try checked(nodes, newNodes, limits.maxNodes, "maxNodes")
+        let slotCount = try checked(slots, newSlots, limits.maxSlots, "maxSlots")
+        let byteCount = try checked(textBytes, newBytes, limits.maxTextBytes, "maxTextBytes")
+        nodes = nodeCount; slots = slotCount; textBytes = byteCount
+    }
+}
+
 private func residentArray(_ entries: [LiquidSystemValue]) -> LiquidSystemValue {
     .decorated(.init(primary: .array(entries)))
 }
@@ -280,14 +346,24 @@ private func residentObject(_ entries: [LiquidSystemValue.Entry]) -> LiquidSyste
     .decorated(.init(primary: .object(entries)))
 }
 
-private func residentValue(_ value: LiquidValue, descriptor: LiquidSystemDescriptor? = nil) throws -> LiquidSystemValue {
-    try Task.checkCancellation()
+private func residentValue(_ value: LiquidValue, descriptor: LiquidSystemDescriptor? = nil,
+                           counts: inout ProjectionCounts, collection: String,
+                           location: ContentLocation? = nil, depth: Int = 0) throws -> LiquidSystemValue {
+    try counts.admit(nodes: 2, depth: depth, collection: collection, location: location)
     let primary: LiquidSystemValue
     switch value {
     case .array(let values):
-        primary = .array(try values.map { try residentValue($0) })
+        try counts.admit(slots: values.count, depth: depth, collection: collection, location: location)
+        primary = .array(try values.map { try residentValue($0, counts: &counts, collection: collection, location: location, depth: depth + 1) })
     case .object(let object):
-        primary = .object(try object.entries.map { .init($0.key, try residentValue($0.value)) })
+        try counts.admit(slots: object.entries.count, depth: depth, collection: collection, location: location)
+        primary = .object(try object.entries.map { entry in
+            try counts.admit(textBytes: entry.key.utf8.count, depth: depth, collection: collection, location: location)
+            return .init(entry.key, try residentValue(entry.value, counts: &counts, collection: collection, location: location, depth: depth + 1))
+        })
+    case .string(let text):
+        try counts.admit(textBytes: text.utf8.count, depth: depth, collection: collection, location: location)
+        primary = .ordinary(value)
     default:
         primary = .ordinary(value)
     }
@@ -299,15 +375,23 @@ struct Projector {
     let options: ContentLiquid.Options
     static let reserved: Set<String> = ["id", "content", "source"]
 
-    func entry(_ entry: ContentEntry) throws -> LiquidValue {
-        .object(try entryObject(entry))
+    func entry(_ entry: ContentEntry, counts: inout ProjectionCounts) throws -> LiquidValue {
+        .object(try entryObject(entry, counts: &counts))
     }
 
-    func entryObject(_ entry: ContentEntry) throws -> LiquidObject {
+    func entryObject(_ entry: ContentEntry, counts: inout ProjectionCounts) throws -> LiquidObject {
+        try counts.admit(nodes: 1, collection: entry.collection, location: entry.location)
         let projection = options.projections[entry.collection] ?? options.projection
         var fields: [LiquidObject.Entry] = []
-        if let id = entry.id { fields.append(.init("id", .string(id))) }
-        if let body = entry.body { fields.append(.init("content", .string(body.html))) }
+        if let id = entry.id {
+            try counts.admit(nodes: 1, slots: 1, textBytes: id.utf8.count, collection: entry.collection, location: entry.location)
+            fields.append(.init("id", .string(id)))
+        }
+        if let body = entry.body {
+            try counts.admit(nodes: 1, slots: 1, textBytes: body.html.utf8.count, collection: entry.collection, location: entry.location)
+            fields.append(.init("content", .string(body.html)))
+        }
+        try counts.admit(nodes: 1, slots: 1, textBytes: entry.location.file.utf8.count, collection: entry.collection, location: entry.location)
         fields.append(.init("source", .string(entry.location.file)))
         switch (projection, entry.data) {
         case (.flat, .object(let object)):
@@ -317,20 +401,22 @@ struct Projector {
                     throw ContentLiquidError(collection: entry.collection, location: entry.location, pointer: "/" + key,
                                              message: "data field '\(key)' collides with the entry's '\(key)'; use nested projection for this collection")
                 }
-                fields.append(.init(key, try value(member.value, collection: entry.collection, location: entry.location, pointer: "/" + escape(key))))
+                try counts.admit(slots: 1, textBytes: key.utf8.count, collection: entry.collection, location: entry.location)
+                fields.append(.init(key, try value(member.value, collection: entry.collection, location: entry.location, pointer: "/" + escape(key), counts: &counts, depth: 1)))
             }
         case (.flat, _):
             throw ContentLiquidError(collection: entry.collection, location: entry.location, pointer: "",
                                      message: "document data is not an object; use nested projection for this collection")
         case (.nested, let data):
-            fields.append(.init("data", try value(data, collection: entry.collection, location: entry.location, pointer: "")))
+            try counts.admit(slots: 1, textBytes: 4, collection: entry.collection, location: entry.location)
+            fields.append(.init("data", try value(data, collection: entry.collection, location: entry.location, pointer: "", counts: &counts, depth: 1)))
         }
         return LiquidObject(fields)
     }
 
     func residentEntry(_ entry: ContentEntry, policy: ContentLiquid.MarkdownPolicy?,
                        annotations: [JSONKey: ContentPropertyAnnotations],
-                       descriptorLimits: LiquidSystemDescriptor.Limits) throws -> LiquidSystemValue {
+                       descriptorLimits: LiquidSystemDescriptor.Limits, counts: inout ProjectionCounts) throws -> LiquidSystemValue {
         try Task.checkCancellation()
         let selected = policy?.collections.contains(entry.collection) ?? false
         let projection = options.projections[entry.collection] ?? options.projection
@@ -339,30 +425,46 @@ struct Projector {
             throw ContentLiquidError(collection: entry.collection, location: entry.location, pointer: "/body",
                                      message: "data field 'body' collides with the resident Markdown body; use nested projection for this collection")
         }
-        let object = try entryObject(entry)
+        let object = try entryObject(entry, counts: &counts)
+        try counts.admit(nodes: 2, slots: object.entries.count, collection: entry.collection, location: entry.location)
         func annotated(_ value: LiquidValue, key: String) throws -> LiquidSystemValue {
-            guard let authored = annotations[JSONKey(key)] else { return try residentValue(value) }
+            guard let authored = annotations[JSONKey(key)] else { return try residentValue(value, counts: &counts, collection: entry.collection, location: entry.location) }
             var fields: [LiquidSystemDescriptor.Entry] = []
-            if let title = authored.title { fields.append(.init("title", .text(title))) }
-            if let description = authored.description { fields.append(.init("description", .text(description))) }
-            if let deprecated = authored.deprecated { fields.append(.init("deprecated", .boolean(deprecated))) }
-            guard !fields.isEmpty else { return try residentValue(value) }
+            if let title = authored.title {
+                try counts.admit(slots: 1, textBytes: title.utf8.count, collection: entry.collection, location: entry.location)
+                fields.append(.init("title", .text(title)))
+            }
+            if let description = authored.description {
+                try counts.admit(slots: 1, textBytes: description.utf8.count, collection: entry.collection, location: entry.location)
+                fields.append(.init("description", .text(description)))
+            }
+            if let deprecated = authored.deprecated {
+                try counts.admit(slots: 1, collection: entry.collection, location: entry.location)
+                fields.append(.init("deprecated", .boolean(deprecated)))
+            }
+            guard !fields.isEmpty else { return try residentValue(value, counts: &counts, collection: entry.collection, location: entry.location) }
             let descriptor = try LiquidSystemDescriptor(fields, limits: descriptorLimits)
-            return try residentValue(value, descriptor: descriptor)
+            return try residentValue(value, descriptor: descriptor, counts: &counts, collection: entry.collection, location: entry.location)
         }
         var fields = try object.entries.map { field -> LiquidSystemValue.Entry in
+            try counts.admit(textBytes: field.key.utf8.count, collection: entry.collection, location: entry.location)
             if projection == .nested, field.key == "data", case .object(let data) = field.value {
+                try counts.admit(nodes: 2, slots: data.entries.count, collection: entry.collection, location: entry.location)
                 let members = try data.entries.map { member in
-                    LiquidSystemValue.Entry(member.key, try annotated(member.value, key: member.key))
+                    try counts.admit(textBytes: member.key.utf8.count, collection: entry.collection, location: entry.location)
+                    return LiquidSystemValue.Entry(member.key, try annotated(member.value, key: member.key))
                 }
                 return .init(field.key, residentObject(members))
             }
             if projection == .flat, case .object(let data) = entry.data, data[JSONKey(field.key)] != nil {
                 return .init(field.key, try annotated(field.value, key: field.key))
             }
-            return .init(field.key, try residentValue(field.value))
+            return .init(field.key, try residentValue(field.value, counts: &counts, collection: entry.collection, location: entry.location))
         }
         if selected, let body = entry.body, let policy {
+            try counts.admit(nodes: 2, slots: 1, textBytes: body.markdown.utf8.count, collection: entry.collection, location: entry.location)
+            try counts.admit(textBytes: body.html.utf8.count, collection: entry.collection, location: entry.location)
+            try counts.admit(textBytes: policy.identity.bytes.count, collection: entry.collection, location: entry.location)
             let value = LiquidSystemValue.decorated(.init(primary: .ordinary(.string(body.markdown)),
                                                           html: .qualified(body.html, policy.identity)))
             fields.append(.init("body", value))
@@ -370,33 +472,54 @@ struct Projector {
         return residentObject(fields)
     }
 
-    func value(_ json: JSON, collection: String, location: ContentLocation?, pointer: String) throws -> LiquidValue {
+    func value(_ json: JSON, collection: String, location: ContentLocation?, pointer: String,
+               counts: inout ProjectionCounts, depth: Int) throws -> LiquidValue {
+        try counts.admit(nodes: 1, depth: depth, collection: collection, location: location, pointer: pointer)
         switch json {
         case .null: return .null
         case .boolean(let flag): return .bool(flag)
-        case .string(let text): return .string(text)
-        case .number(let number): return try self.number(number, collection: collection, location: location, pointer: pointer)
+        case .string(let text):
+            try counts.admit(textBytes: text.utf8.count, depth: depth, collection: collection, location: location, pointer: pointer)
+            return .string(text)
+        case .number(let number):
+            if let lexeme = number.originalLexeme {
+                try counts.admit(textBytes: lexeme.utf8.count, depth: depth, collection: collection, location: location, pointer: pointer)
+            }
+            let value = try self.number(number, collection: collection, location: location, pointer: pointer)
+            if case .string(let text) = value {
+                try counts.admit(textBytes: text.utf8.count, depth: depth, collection: collection, location: location, pointer: pointer)
+            }
+            return value
         case .array(let items):
-            return .array(try items.enumerated().map { try value($1, collection: collection, location: location, pointer: "\(pointer)/\($0)") })
+            try counts.admit(slots: items.count, depth: depth, collection: collection, location: location, pointer: pointer)
+            return .array(try items.enumerated().map { try value($1, collection: collection, location: location, pointer: "\(pointer)/\($0)", counts: &counts, depth: depth + 1) })
         case .object(let object):
+            try counts.admit(slots: object.count, depth: depth, collection: collection, location: location, pointer: pointer)
             return .object(LiquidObject(try object.members.map { member in
-                .init(member.key.string, try value(member.value, collection: collection, location: location, pointer: "\(pointer)/\(escape(member.key.string))"))
+                try counts.admit(textBytes: member.key.string.utf8.count, depth: depth, collection: collection, location: location, pointer: pointer)
+                return .init(member.key.string, try value(member.value, collection: collection, location: location, pointer: "\(pointer)/\(escape(member.key.string))", counts: &counts, depth: depth + 1))
             }))
         }
     }
 
     func number(_ number: JSONNumber, collection: String, location: ContentLocation?, pointer: String) throws -> LiquidValue {
+        try Task.checkCancellation()
         if number.isInteger, let integer = try? number.integer(as: Int.self) { return .integer(integer) }
+        try Task.checkCancellation()
         // A decimal round-trips when Swift's shortest Double text denotes the same value (0.1 does; 0.10000000000000000001 does not).
         if let double = try? number.doubleValue(policy: .rounded), double.isFinite,
            let back = try? JSONNumber(parsing: "\(double)"), back == number {
             return .number(double)
         }
+        try Task.checkCancellation()
         switch options.numbers {
         case .string:
-            return .string((try? number.numericText(style: .preserved)) ?? number.originalLexeme ?? "")
+            let text = (try? number.numericText(style: .preserved)) ?? number.originalLexeme ?? ""
+            try Task.checkCancellation()
+            return .string(text)
         case .lossless:
             let text = (try? number.numericText(style: .preserved)) ?? "number"
+            try Task.checkCancellation()
             throw ContentLiquidError(collection: collection, location: location, pointer: pointer,
                                      message: "\(text) cannot be represented exactly as a Liquid Int or Double; use the .string number policy or store it as a string")
         }

@@ -13,6 +13,11 @@ separate aggregate work and retained-membership limits. Group wildcard traversal
 the bounded reference visitor with independent view-phase counts. The default policies
 preserve generation identity.
 
+The Liquid adapter applies separate ordinary and resident temporary-build ceilings before
+retaining nodes, slots and accounted text. They are independent of Swift-Liquid's later native
+environment admission and do not participate in core snapshot identity. Repeated entries and
+ID-index slots are charged; no dependency or value model changes are needed.
+
 `ContentSnapshot.resolveAll` changes from `throws(ContentError)` to untyped `throws` so that
 task cancellation can propagate as `CancellationError`. Ordinary `try` callers remain valid;
 callers relying on the narrower typed-error signature must migrate. No value model or

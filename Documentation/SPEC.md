@@ -535,8 +535,8 @@ limits. `resolveAll` starts fresh counts for each call and uses the snapshot's c
 reference limits. Nondefault reference limits participate in generation identity; defaults
 preserve existing generations. Limits are logical bounds rather than RSS guarantees.
 
-View preparation charges selection, filter steps, sort-key evaluation, merge-sort work,
-grouping decisions and retained slice slots against `maxViewWork`. Group membership is
+View preparation charges selection, filter steps, sort-key evaluation and scalar text bytes, merge-sort work,
+individual sort-key comparisons, grouping decisions and retained slice slots against `maxViewWork`. Group membership is
 charged after per-entry deduplication and before retention against `maxGroupMemberships`.
 Grouping uses the reference traversal limits with independent aggregate phase counts.
 Sorting is stable and checks cancellation during merge work. Nondefault view limits affect
@@ -637,6 +637,19 @@ public struct ContentLoadFailure: Error, Sendable { public let errors: [ContentE
 ## 13. Liquid adapter
 
 The adapter is a separate package under `Integrations/Swift-Content-Collections-Liquid`. It depends on Swift-Liquid 2.x and this package.
+
+`ContentLiquid.Options` supplies independent `projectionLimits` and `residentProjectionLimits`.
+Each temporary build has inclusive logical ceilings for constructed nodes (default 1,000,000),
+collection/object slots including ID-index and group occurrences (1,000,000), accounted UTF-8
+text bytes (256 MiB), and converted-value depth (128, with 128 the maximum permitted setting).
+Text accounting includes authored member names, strings and numeric spellings, source paths,
+IDs, Markdown bodies and policy identity bytes, selected descriptor text and descriptor-selection names; fixed scaffold keys
+have a bounded constant size per charged slot. Repeated values in collections, views and groups
+are charged for each construction. Resident preparation also charges its intermediate ordinary
+projection and decorated value nodes. Each resident call starts fresh counters. Exhaustion
+throws `ContentLiquidError` naming the ceiling; cancellation remains `CancellationError`.
+These adapter-local limits do not change snapshot identity and do not replace Swift-Liquid's
+independent environment-admission limits. They are logical counts, not RSS or time guarantees.
 
 ```swift
 let liquid = try ContentLiquid(snapshot: snapshot, options: .init(numbers: .lossless))

@@ -99,7 +99,62 @@ struct BoundedViewTests {
         }
         let snapshot = try await root.load(config(1000))
         #expect(try snapshot.view("sorted").entries.map(\.id) == ["c", "a", "b", "d"])
-        let failure = try #require(await root.failure(config(16)))
+        let failure = try #require(await root.failure(config(24)))
         #expect(failure.errors.contains { $0.code == .limitExceeded && $0.message.contains("maxViewWork") })
+    }
+
+    @Test("sort text is charged before constructing a scalar array")
+    func sortText() async throws {
+        let root = try TempContent(["schema.json": "{}", "item.json": #"{"key":"abcdefghijklmnopqrstuvwxyz"}"#])
+        let config = ContentConfiguration(collections: [
+            .records("items", sources: [.file("item.json")], schema: "schema.json")
+        ], views: [.init("sorted", from: "items", sort: [.ascending("/key")])], limits: .init(maxViewWork: 10))
+        let failure = try #require(await root.failure(config))
+        #expect(failure.codes.contains(.limitExceeded))
+    }
+
+    @Test("each compared sort key consumes work")
+    func sortKeyComparisons() async throws {
+        let root = try TempContent(["schema.json": "{}", "items.json": #"[{"a":1,"b":"x"},{"a":1,"b":"x"}]"#])
+        func config(_ work: Int) -> ContentConfiguration {
+            ContentConfiguration(collections: [.records("items", sources: [.file("items.json")], format: .json(layout: .array), schema: "schema.json")],
+                                 views: [.init("sorted", from: "items", sort: [.ascending("/a"), .ascending("/b")])],
+                                 limits: .init(maxViewWork: work))
+        }
+        let failure = try #require(await root.failure(config(22)))
+        #expect(failure.errors.contains { $0.code == .limitExceeded && $0.message.contains("maxViewWork") })
+        #expect(try await root.load(config(23)).view("sorted").entries.count == 2)
+    }
+
+    @Test("nested filter descriptions preserve their established identity spelling")
+    func filterDescription() {
+        let filter = ContentFilter.all([.exists("/a"), .not(.any([.missing("/b"), .exists("/c")]))])
+        #expect(filter.description == "all(exists(/a), not(any(missing(/b), exists(/c))))")
+    }
+
+    @Test("group keys retain exact Unicode and numeric identity")
+    func exactGroupIdentity() async throws {
+        let root = try TempContent(["schema.json": "{}", "item.json": #"{"tags":["é","e\u0301"],"numbers":[1,1.0]}"#])
+        let config = ContentConfiguration(collections: [
+            .records("items", sources: [.file("item.json")], schema: "schema.json")
+        ], views: [.init("tags", from: "items", groupBy: "/tags/*"),
+                   .init("numbers", from: "items", groupBy: "/numbers/*")])
+        let snapshot = try await root.load(config)
+        let tags = try #require(try snapshot.view("tags").groups)
+        let numbers = try #require(try snapshot.view("numbers").groups)
+        #expect(tags.count == 2)
+        #expect(numbers.count == 1)
+        #expect(numbers[0].entries.count == 1)
+    }
+
+    @Test("group membership limits aggregate across named views")
+    func aggregateViews() async throws {
+        let root = try TempContent(["schema.json": "{}", "item.json": #"{"tag":"x"}"#])
+        let config = ContentConfiguration(collections: [
+            .records("items", sources: [.file("item.json")], schema: "schema.json")
+        ], views: [.init("first", from: "items", groupBy: "/tag"), .init("second", from: "items", groupBy: "/tag")],
+           limits: .init(maxGroupMemberships: 1))
+        let failure = try #require(await root.failure(config))
+        #expect(failure.errors.contains { $0.code == .limitExceeded && $0.message.contains("maxGroupMemberships") })
     }
 }
