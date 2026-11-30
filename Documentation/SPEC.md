@@ -502,6 +502,8 @@ public struct ContentLimits: Sendable {
     public var maxGlobMatchWork = 10_000_000   // aggregate matching work per load
     public var maxReferenceWork = 10_000_000   // ordinary reference traversal frames per load
     public var maxReferenceOccurrences = 1_000_000 // matches and wrong-kind outcomes per load
+    public var maxViewWork = 10_000_000         // aggregate view preparation steps per load
+    public var maxGroupMemberships = 1_000_000 // retained deduplicated memberships per load
     public static let `default` = ContentLimits()
 }
 ```
@@ -532,6 +534,14 @@ traversal work but no occurrence. These counts are independent of materializatio
 limits. `resolveAll` starts fresh counts for each call and uses the snapshot's configured
 reference limits. Nondefault reference limits participate in generation identity; defaults
 preserve existing generations. Limits are logical bounds rather than RSS guarantees.
+
+View preparation charges selection, filter steps, sort-key evaluation, merge-sort work,
+grouping decisions and retained slice slots against `maxViewWork`. Group membership is
+charged after per-entry deduplication and before retention against `maxGroupMemberships`.
+Grouping uses the reference traversal limits with independent aggregate phase counts.
+Sorting is stable and checks cancellation during merge work. Nondefault view limits affect
+generation identity; defaults preserve the existing identity. These are logical counts,
+not exact CPU-time or RSS limits.
 
 Paths are confined using exact UTF-8 path-component comparisons after symlink resolution.
 This assumes a trusted local filesystem that is not adversarially modified during loading:

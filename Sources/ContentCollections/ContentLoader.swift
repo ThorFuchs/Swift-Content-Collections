@@ -98,9 +98,17 @@ public struct ContentLoader: Sendable {
 
         // Views: evaluated only when their source collection loaded.
         var views: [String: ContentView] = [:]
+        var viewCounts = ViewPreparationCounts()
+        var viewTraversal = ReferenceTraversalCounts()
         for view in configuration.views {
             guard case .records(let records)? = stored[view.from] else { continue }
-            do { views[view.name] = try ViewEvaluator.evaluate(view, records: records) } catch { run.collector.add(error) }
+            do {
+                views[view.name] = try ViewEvaluator.evaluate(view, records: records, counts: &viewCounts, traversal: &viewTraversal, limits: limits)
+            } catch let error as ContentError {
+                try Task.checkCancellation()
+                run.collector.add(error)
+                if error.code == .limitExceeded { break }
+            }
         }
 
         guard run.collector.isEmpty else {

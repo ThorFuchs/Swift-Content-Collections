@@ -91,34 +91,6 @@ struct ReferencePattern: Hashable, Sendable {
         }
     }
 
-    /// Every concrete location the pattern reaches in `root`. Missing keys and out-of-range indices yield nothing.
-    func matches(in root: JSON) -> [Match] {
-        var results: [Match] = []
-        func walk(_ value: JSON, _ rest: ArraySlice<Segment>, _ path: [String]) {
-            let pointer = path.isEmpty ? "" : "/" + path.joined(separator: "/")
-            guard let segment = rest.first else {
-                if case .null = value { results.append(.null(pointer: pointer)) } else { results.append(.value(pointer: pointer, value)) }
-                return
-            }
-            switch (segment, value) {
-            case (.any, .array(let items)):
-                for (index, item) in items.enumerated() { walk(item, rest.dropFirst(), path + [String(index)]) }
-            case (.key(let key), .object(let object)):
-                if let next = object[key] { walk(next, rest.dropFirst(), path + [ContentPointer.escape(key.string)]) }
-            case (.key(let key), .array(let items)):
-                if let index = ContentPointer.arrayIndex(key.string) {
-                    if index < items.count { walk(items[index], rest.dropFirst(), path + [key.string]) }
-                } else {
-                    results.append(.wrongKind(pointer: pointer, found: "array"))
-                }
-            default:
-                results.append(.wrongKind(pointer: pointer, found: ContentPointer.kindName(value)))
-            }
-        }
-        walk(root, segments[...], [])
-        return results
-    }
-
     /// Whether a concrete pointer is one of the locations this pattern describes.
     func covers(_ pointer: JSONPointer) -> Bool {
         guard pointer.tokens.count == segments.count else { return false }
