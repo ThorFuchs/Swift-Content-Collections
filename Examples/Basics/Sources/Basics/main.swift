@@ -29,6 +29,21 @@ do {
         let website = try author.value(at: "/website")
         print("- \(author.id ?? "?"): \(name)\(website == .absent ? "" : " (has website)")  [\(author.location)]")
     }
+    let cancelledReload = Task {
+        withUnsafeCurrentTask { $0?.cancel() }
+        return try await store.reload()
+    }
+    do {
+        _ = try await cancelledReload.value
+        FileHandle.standardError.write(Data("cancelled reload unexpectedly succeeded\n".utf8))
+        exit(1)
+    } catch is CancellationError {
+        guard await store.current === snapshot else {
+            FileHandle.standardError.write(Data("cancelled reload replaced the snapshot\n".utf8))
+            exit(1)
+        }
+        print("cancelled reload retained the previous snapshot")
+    }
 } catch let failure as ContentLoadFailure {
     FileHandle.standardError.write(Data((failure.description + "\n").utf8))
     exit(1)

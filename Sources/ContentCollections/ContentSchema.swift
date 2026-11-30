@@ -11,6 +11,7 @@ struct ContentSchema: Sendable {
     static func compile(_ bytes: [UInt8], path: String, limits: ContentLimits) throws -> ContentSchema {
         let document: JSONDocument
         do { document = try JSONContentFormat.parse(bytes, file: path, limits: limits) } catch {
+            try Task.checkCancellation()
             throw ContentError(error.code == .limitExceeded ? .limitExceeded : .invalidSchema,
                                "schema file is not valid JSON: \(error.message)", location: error.location)
         }
@@ -20,6 +21,7 @@ struct ContentSchema: Sendable {
             let schemaDocument = try JSONSchemaDocument(document.root)
             compiled = try JSONSchemaCompiler().compile(schemaDocument)
         } catch let failure as JSONSchemaCompilationFailure {
+            try Task.checkCancellation()
             let pointer = failure.location
             let line = pointer.flatMap { p in lines?.line(for: Self.components(p.tokens, in: document.root)) }
             throw ContentError(.invalidSchema, "not a valid Draft 2020-12 schema (\(failure.category.rawValue))",

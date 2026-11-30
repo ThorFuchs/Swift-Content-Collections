@@ -33,6 +33,14 @@ private struct CancellingFormat: ContentFormat {
     }
 }
 
+private struct CancelThenFailFormat: ContentFormat {
+    let identity = "test-cancel-and-fail"
+    func decode(_ bytes: [UInt8], context: ContentFormatContext) throws -> [ContentDecodedItem] {
+        withUnsafeCurrentTask { $0?.cancel() }
+        throw ContentError(.decode, "fixture failure")
+    }
+}
+
 @Suite("Atomic store publication")
 struct AtomicPublicationTests {
     private let configuration = ContentConfiguration(collections: [
@@ -66,6 +74,17 @@ struct AtomicPublicationTests {
         await #expect(throws: CancellationError.self) { try await reload.value }
         #expect(await store.current === previous)
         #expect(try id(previous) == "original")
+    }
+
+    @Test("cancellation after a completed publication does not roll it back")
+    func cancellationAfterPublication() async throws {
+        let content = try content()
+        let store = ContentStore(root: content.url, configuration: configuration)
+        let reload = Task { try await store.reload() }
+        let published = try await reload.value
+        reload.cancel()
+        #expect(await store.current === published)
+        #expect(try id(published) == "original")
     }
 
     @Test("older success returns its candidate but cannot replace a newer success")
@@ -192,5 +211,56 @@ struct AtomicPublicationTests {
         let store = ContentStore(root: content.url, manifest: "content.json", formats: formats)
         await #expect(throws: CancellationError.self) { try await store.reload() }
         #expect(await store.current == nil)
+    }
+
+    @Test("observed cancellation takes precedence over a decoder diagnostic")
+    func cancellationBeforeDiagnostic() async throws {
+        let content = try content()
+        let config = ContentConfiguration(collections: [
+            .records("authors", sources: [.file("author.json")], format: CancelThenFailFormat(), schema: "schema.json")
+        ])
+        let store = ContentStore(root: content.url, configuration: config)
+        let reload = Task { try await store.reload() }
+        await #expect(throws: CancellationError.self) { try await reload.value }
+        #expect(await store.current == nil)
+    }
+
+    @Test("overlapping manifest reloads retain the most recently started successful candidate")
+    func manifestOverlap() async throws {
+        let content = try content(), gate = PublicationGate()
+        func manifest(_ source: String) -> String {
+            "{\"version\":1,\"collections\":{\"authors\":{\"mode\":\"records\",\"sources\":[{\"file\":\"\(source)\"}],\"schema\":\"schema.json\",\"id\":{\"field\":\"/slug\"}}}}"
+        }
+        try content.write("content.json", manifest("author.json"))
+        try content.write("new.json", #"{"slug":"newer","name":"Newer"}"#)
+        let store = ContentStore(root: content.url, manifest: "content.json") { ticket in
+            if ticket > 1 { await gate.pause(ticket) }
+        }
+        let original = try await store.reload()
+        try write(content, "older")
+        let older = Task { try await store.reload() }
+        await gate.wait(for: 2)
+        try content.write("content.json", manifest("new.json"))
+        let newer = Task { try await store.reload() }
+        await gate.wait(for: 3)
+        await gate.release(3)
+        let published = try await newer.value
+        await gate.release(2)
+        let returned = try await older.value
+        #expect(try id(returned) == "older")
+        #expect(try id(published) == "newer")
+        #expect(try id(original) == "original")
+        #expect(await store.current === published)
+    }
+
+    @Test("ticket exhaustion fails without replacing the last successful snapshot")
+    func ticketOverflow() async throws {
+        let content = try content()
+        let store = ContentStore(root: content.url, configuration: configuration, started: Int.max - 1) { _ in }
+        let previous = try await store.reload()
+        let failure = await #expect(throws: ContentLoadFailure.self) { try await store.reload() }
+        #expect(failure?.errors.first?.code == .limitExceeded)
+        #expect(failure?.errors.first?.message.contains("ticket") == true)
+        #expect(await store.current === previous)
     }
 }

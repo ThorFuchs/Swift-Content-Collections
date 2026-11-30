@@ -173,25 +173,38 @@ public actor ContentStore {
         self.beforePublication = beforePublication
     }
 
-    /// Loads a new snapshot. On success it becomes `current` and is returned.
-    /// On failure this throws (`ContentLoadFailure` or `CancellationError`) and `current` is unchanged.
+    /// Loads and returns this reload's candidate snapshot.
     ///
-    /// Overlapping reloads are allowed; a reload that started earlier never replaces the result of one that
-    /// started later, so `current` always reflects the most recently started successful load.
+    /// A successful candidate becomes `current` unless a later-started reload has already published.
+    /// Failed or cancelled reloads do not publish or prevent an older success from publishing.
+    /// Cancellation observed before publication throws `CancellationError`; cancellation after publication
+    /// does not roll back the committed snapshot. Ticket exhaustion throws `ContentLoadFailure`.
     @discardableResult
     public func reload() async throws -> ContentSnapshot {
-        started += 1
-        let ticket = started
-        let configuration = switch source {
-        case .fixed(let configuration): configuration
-        case .manifest(let path, let formats): try ContentConfiguration.manifest(path, root: root, formats: formats)
+        try Task.checkCancellation()
+        let (ticket, overflow) = started.addingReportingOverflow(1)
+        guard !overflow else {
+            try Task.checkCancellation()
+            throw ContentLoadFailure(errors: [ContentError(.limitExceeded, "reload ticket capacity exhausted")], truncated: false)
         }
-        let snapshot = try await ContentLoader(root: root, configuration: configuration).load()
-        if let beforePublication { await beforePublication(ticket) }
-        if ticket > committed {
-            committed = ticket
-            current = snapshot
+        started = ticket
+        do {
+            let configuration = switch source {
+            case .fixed(let configuration): configuration
+            case .manifest(let path, let formats): try ContentConfiguration.manifest(path, root: root, formats: formats)
+            }
+            let snapshot = try await ContentLoader(root: root, configuration: configuration).load()
+            try Task.checkCancellation()
+            if let beforePublication { await beforePublication(ticket) }
+            try Task.checkCancellation()
+            if ticket > committed {
+                committed = ticket
+                current = snapshot
+            }
+            return snapshot
+        } catch {
+            try Task.checkCancellation()
+            throw error
         }
-        return snapshot
     }
 }
