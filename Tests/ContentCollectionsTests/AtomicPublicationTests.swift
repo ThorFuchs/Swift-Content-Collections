@@ -26,6 +26,13 @@ private actor PublicationGate {
     }
 }
 
+private struct CancellingFormat: ContentFormat {
+    let identity = "test-cancellation"
+    func decode(_ bytes: [UInt8], context: ContentFormatContext) throws -> [ContentDecodedItem] {
+        throw CancellationError()
+    }
+}
+
 @Suite("Atomic store publication")
 struct AtomicPublicationTests {
     private let configuration = ContentConfiguration(collections: [
@@ -164,5 +171,26 @@ struct AtomicPublicationTests {
         await gate.release(2)
         await #expect(throws: CancellationError.self) { try await reload.value }
         #expect(await store.current === original)
+    }
+
+    @Test("a decoder cancellation is not converted into a content diagnostic")
+    func decoderCancellation() async throws {
+        let content = try content()
+        let config = ContentConfiguration(collections: [
+            .records("authors", sources: [.file("author.json")], format: CancellingFormat(), schema: "schema.json")
+        ])
+        let store = ContentStore(root: content.url, configuration: config)
+        await #expect(throws: CancellationError.self) { try await store.reload() }
+        #expect(await store.current == nil)
+    }
+
+    @Test("a manifest format factory cancellation is not converted into a diagnostic")
+    func manifestFactoryCancellation() async throws {
+        let content = try content()
+        try content.write("content.json", #"{"version":1,"collections":{"authors":{"mode":"records","sources":[{"file":"author.json"}],"format":"cancel","schema":"schema.json"}}}"#)
+        let formats = ContentFormatRegistry.standard.registering("cancel") { _ in throw CancellationError() }
+        let store = ContentStore(root: content.url, manifest: "content.json", formats: formats)
+        await #expect(throws: CancellationError.self) { try await store.reload() }
+        #expect(await store.current == nil)
     }
 }
