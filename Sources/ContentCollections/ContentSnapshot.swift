@@ -146,17 +146,31 @@ public actor ContentStore {
     }
     private let root: URL
     private let source: Source
+    // Internal synchronization seam for exercising the real publication path in tests.
+    private let beforePublication: (@Sendable (Int) async -> Void)?
     public private(set) var current: ContentSnapshot?
     private var started = 0
     private var committed = 0
 
     public init(root: URL, configuration: ContentConfiguration) {
-        self.root = root; source = .fixed(configuration)
+        self.root = root; source = .fixed(configuration); beforePublication = nil
     }
 
     /// A store whose configuration is the manifest at `manifest` (relative to the root), re-read on every reload.
     public init(root: URL, manifest: String = "content.json", formats: ContentFormatRegistry = .standard) {
-        self.root = root; source = .manifest(path: manifest, formats: formats)
+        self.root = root; source = .manifest(path: manifest, formats: formats); beforePublication = nil
+    }
+
+    init(root: URL, configuration: ContentConfiguration, started: Int = 0,
+         beforePublication: @escaping @Sendable (Int) async -> Void) {
+        self.root = root; source = .fixed(configuration); self.started = started
+        self.beforePublication = beforePublication
+    }
+
+    init(root: URL, manifest: String, formats: ContentFormatRegistry = .standard, started: Int = 0,
+         beforePublication: @escaping @Sendable (Int) async -> Void) {
+        self.root = root; source = .manifest(path: manifest, formats: formats); self.started = started
+        self.beforePublication = beforePublication
     }
 
     /// Loads a new snapshot. On success it becomes `current` and is returned.
@@ -173,6 +187,7 @@ public actor ContentStore {
         case .manifest(let path, let formats): try ContentConfiguration.manifest(path, root: root, formats: formats)
         }
         let snapshot = try await ContentLoader(root: root, configuration: configuration).load()
+        if let beforePublication { await beforePublication(ticket) }
         if ticket > committed {
             committed = ticket
             current = snapshot

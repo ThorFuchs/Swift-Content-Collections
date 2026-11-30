@@ -1,0 +1,168 @@
+@testable import ContentCollections
+import Foundation
+import Testing
+
+/// A deterministic gate after a real load and before the store's publication decision.
+private actor PublicationGate {
+    private var arrived: Set<Int> = []
+    private var observers: [Int: [CheckedContinuation<Void, Never>]] = [:]
+    private var releases: [Int: CheckedContinuation<Void, Never>] = [:]
+
+    func pause(_ ticket: Int) async {
+        await withCheckedContinuation { continuation in
+            releases[ticket] = continuation
+            arrived.insert(ticket)
+            for observer in observers.removeValue(forKey: ticket) ?? [] { observer.resume() }
+        }
+    }
+
+    func wait(for ticket: Int) async {
+        if arrived.contains(ticket) { return }
+        await withCheckedContinuation { observers[ticket, default: []].append($0) }
+    }
+
+    func release(_ ticket: Int) {
+        releases.removeValue(forKey: ticket)?.resume()
+    }
+}
+
+@Suite("Atomic store publication")
+struct AtomicPublicationTests {
+    private let configuration = ContentConfiguration(collections: [
+        .records("authors", sources: [.file("author.json")], schema: "schema.json", id: .field("/slug"))
+    ])
+
+    private func content() throws -> TempContent {
+        try TempContent(["schema.json": authorSchema, "author.json": #"{"slug":"original","name":"Original"}"#])
+    }
+
+    private func write(_ content: TempContent, _ slug: String) throws {
+        try content.write("author.json", "{\"slug\":\"\(slug)\",\"name\":\"\(slug)\"}")
+    }
+
+    private func id(_ snapshot: ContentSnapshot) throws -> String? {
+        try snapshot.records("authors").first?.id
+    }
+
+    @Test("cancellation immediately before publication preserves the previous snapshot")
+    func cancellationAtPublication() async throws {
+        let content = try content(), gate = PublicationGate()
+        let store = ContentStore(root: content.url, configuration: configuration) { ticket in
+            if ticket > 1 { await gate.pause(ticket) }
+        }
+        let previous = try await store.reload()
+        try write(content, "candidate")
+        let reload = Task { try await store.reload() }
+        await gate.wait(for: 2)
+        reload.cancel()
+        await gate.release(2)
+        await #expect(throws: CancellationError.self) { try await reload.value }
+        #expect(await store.current === previous)
+        #expect(try id(previous) == "original")
+    }
+
+    @Test("older success returns its candidate but cannot replace a newer success")
+    func olderSuccessAfterNewerSuccess() async throws {
+        let content = try content(), gate = PublicationGate()
+        let store = ContentStore(root: content.url, configuration: configuration) { ticket in
+            if ticket > 1 { await gate.pause(ticket) }
+        }
+        let original = try await store.reload()
+        try write(content, "older")
+        let older = Task { try await store.reload() }
+        await gate.wait(for: 2)
+        try write(content, "newer")
+        let newer = Task { try await store.reload() }
+        await gate.wait(for: 3)
+        await gate.release(3)
+        let published = try await newer.value
+        #expect(await store.current === published)
+        await gate.release(2)
+        let returned = try await older.value
+        #expect(try id(returned) == "older")
+        #expect(try id(published) == "newer")
+        #expect(try id(original) == "original")
+        #expect(await store.current === published)
+    }
+
+    @Test("a newer failed reload does not suppress an older success")
+    func newerFailureThenOlderSuccess() async throws {
+        let content = try content(), gate = PublicationGate()
+        let store = ContentStore(root: content.url, configuration: configuration) { ticket in
+            if ticket == 2 { await gate.pause(ticket) }
+        }
+        let original = try await store.reload()
+        try write(content, "older")
+        let older = Task { try await store.reload() }
+        await gate.wait(for: 2)
+        try content.write("author.json", #"{"slug":"broken"}"#)
+        await #expect(throws: ContentLoadFailure.self) { try await store.reload() }
+        #expect(await store.current === original)
+        await gate.release(2)
+        let published = try await older.value
+        #expect(try id(published) == "older")
+        #expect(await store.current === published)
+        #expect(try id(original) == "original")
+    }
+
+    @Test("a newer cancelled reload does not suppress an older success")
+    func newerCancellationThenOlderSuccess() async throws {
+        let content = try content(), gate = PublicationGate()
+        let store = ContentStore(root: content.url, configuration: configuration) { ticket in
+            if ticket > 1 { await gate.pause(ticket) }
+        }
+        let original = try await store.reload()
+        try write(content, "older")
+        let older = Task { try await store.reload() }
+        await gate.wait(for: 2)
+        try write(content, "newer")
+        let newer = Task { try await store.reload() }
+        await gate.wait(for: 3)
+        newer.cancel()
+        await gate.release(3)
+        await #expect(throws: CancellationError.self) { try await newer.value }
+        #expect(await store.current === original)
+        await gate.release(2)
+        let published = try await older.value
+        #expect(try id(published) == "older")
+        #expect(await store.current === published)
+    }
+
+    @Test("two cancelled overlapping reloads retain the previous snapshot")
+    func bothCancelled() async throws {
+        let content = try content(), gate = PublicationGate()
+        let store = ContentStore(root: content.url, configuration: configuration) { ticket in
+            if ticket > 1 { await gate.pause(ticket) }
+        }
+        let original = try await store.reload()
+        try write(content, "older")
+        let older = Task { try await store.reload() }
+        await gate.wait(for: 2)
+        try write(content, "newer")
+        let newer = Task { try await store.reload() }
+        await gate.wait(for: 3)
+        older.cancel(); newer.cancel()
+        await gate.release(3); await gate.release(2)
+        await #expect(throws: CancellationError.self) { try await newer.value }
+        await #expect(throws: CancellationError.self) { try await older.value }
+        #expect(await store.current === original)
+        #expect(try id(original) == "original")
+    }
+
+    @Test("manifest-backed cancellation preserves the committed snapshot")
+    func manifestCancellation() async throws {
+        let content = try content(), gate = PublicationGate()
+        try content.write("content.json", #"{"version":1,"collections":{"authors":{"mode":"records","sources":[{"file":"author.json"}],"schema":"schema.json","id":{"field":"/slug"}}}}"#)
+        let store = ContentStore(root: content.url, manifest: "content.json") { ticket in
+            if ticket > 1 { await gate.pause(ticket) }
+        }
+        let original = try await store.reload()
+        try write(content, "candidate")
+        let reload = Task { try await store.reload() }
+        await gate.wait(for: 2)
+        reload.cancel()
+        await gate.release(2)
+        await #expect(throws: CancellationError.self) { try await reload.value }
+        #expect(await store.current === original)
+    }
+}
