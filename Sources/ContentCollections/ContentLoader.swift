@@ -22,7 +22,7 @@ public struct ContentLoader: Sendable {
     /// - Returns: A complete snapshot.
     /// - Throws: `ContentLoadFailure` with every collected error, or `CancellationError`. Never a partial snapshot.
     public func load() async throws -> ContentSnapshot {
-        // Swift-JSON reports cancellation as an ordinary failure; check here and before every failure we throw.
+        // Check at load boundaries and before translating collected errors.
         try Task.checkCancellation()
         let limits = configuration.limits
         var collector = ErrorCollector(limit: max(limits.maxErrors, 1))
@@ -34,6 +34,7 @@ public struct ContentLoader: Sendable {
         }
         let contentRoot: ContentRoot
         do { contentRoot = try ContentRoot(root) } catch {
+            try Task.checkCancellation()
             collector.add(error); throw collector.failure()
         }
 
@@ -85,6 +86,7 @@ public struct ContentLoader: Sendable {
         if !configuration.materializations.isEmpty {
             // Derivation is never started against an invalid or incomplete base.
             guard run.collector.isEmpty else {
+                try Task.checkCancellation()
                 throw run.collector.failure().sorted(collectionOrder: configuration.collections.map(\.name))
             }
             do {
@@ -112,14 +114,17 @@ public struct ContentLoader: Sendable {
         }
 
         guard run.collector.isEmpty else {
+            try Task.checkCancellation()
             throw run.collector.failure().sorted(collectionOrder: configuration.collections.map(\.name) + configuration.materializations.map(\.name))
         }
         var referenceMap: [String: [ContentReference]] = [:]
         for definition in configuration.collections { referenceMap[definition.name] = definition.references.references }
-        return ContentSnapshot(generation: run.generation(), loadedAt: Date(),
-                               collectionNames: configuration.collections.map(\.name) + configuration.materializations.map(\.name), collections: stored,
-                               annotationCatalog: run.annotationCatalog,
-                               references: referenceMap, views: views, viewNames: configuration.views.map(\.name), limits: limits)
+        let snapshot = ContentSnapshot(generation: run.generation(), loadedAt: Date(),
+                                       collectionNames: configuration.collections.map(\.name) + configuration.materializations.map(\.name), collections: stored,
+                                       annotationCatalog: run.annotationCatalog,
+                                       references: referenceMap, views: views, viewNames: configuration.views.map(\.name), limits: limits)
+        try Task.checkCancellation()
+        return snapshot
     }
 }
 
@@ -345,10 +350,14 @@ private struct LoadRun {
                 do {
                     items = try definition.format.decode(input.bytes, context: ContentFormatContext(
                         collection: name, mode: definition.mode, file: input.file, limits: limits, schema: schema?.compiled.document.raw))
+                } catch is CancellationError {
+                    throw CancellationError()
                 } catch let error as ContentError {
+                    try Task.checkCancellation()
                     collector.add(error.filling(collection: name, location: ContentLocation(file: input.file)))
                     failed = true; continue
                 } catch {
+                    try Task.checkCancellation()
                     collector.add(ContentError(.decode, "file could not be decoded", collection: name, location: ContentLocation(file: input.file)))
                     failed = true; continue
                 }
@@ -602,6 +611,7 @@ private struct LoadRun {
                 compiled = try ContentSchema.compile(bytes, path: path.string, limits: limits)
             }
         } catch let error as ContentError {
+            try Task.checkCancellation()
             collector.add(error.filling(collection: collection, location: nil))
         }
         schemas[key] = .some(compiled)

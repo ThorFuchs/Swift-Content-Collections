@@ -44,8 +44,9 @@ public struct ContentFormatRegistry: Sendable {
 extension ContentConfiguration {
     /// Decodes a `content.json` manifest (version 1). Unknown keys, duplicate keys and mistyped options are errors.
     ///
-    /// - Throws: `ContentLoadFailure` listing every problem, each with the manifest file and JSON Pointer.
+    /// - Throws: `ContentLoadFailure` with manifest diagnostics, or `CancellationError`.
     public init(manifest bytes: [UInt8], file: String = "content.json", formats: ContentFormatRegistry = .standard) throws {
+        try Task.checkCancellation()
         guard bytes.count <= ContentLimits.default.maxFileBytes else {
             throw ContentLoadFailure(errors: [ContentError(.limitExceeded, "manifest exceeds bootstrap maxFileBytes",
                                                           location: ContentLocation(file: file))], truncated: false)
@@ -57,9 +58,12 @@ extension ContentConfiguration {
             reader.lines = document.sourceMap.map { ContentLineMap(sourceMap: $0, bytes: bytes) }
             configuration = reader.configuration(document.root)
         } catch {
+            try Task.checkCancellation()
             reader.errors.append(ContentError(.configuration, "manifest is not valid JSON: \(error.message)", location: error.location))
             configuration = nil
         }
+        if reader.cancelled { throw CancellationError() }
+        try Task.checkCancellation()
         guard reader.errors.isEmpty, let configuration else {
             throw ContentLoadFailure(errors: reader.errors, truncated: false)
         }
@@ -69,6 +73,7 @@ extension ContentConfiguration {
     /// Reads and decodes a manifest file inside the content root.
     public static func manifest(_ path: String = "content.json", root: URL,
                                 formats: ContentFormatRegistry = .standard) throws -> ContentConfiguration {
+        try Task.checkCancellation()
         do {
             let relative = try RelativePath(path)
             let url = try ContentRoot(root).checkedFile(relative)
@@ -78,6 +83,7 @@ extension ContentConfiguration {
                                                    limitMessage: "manifest exceeds bootstrap maxFileBytes", kind: "manifest")
             return try ContentConfiguration(manifest: bytes, file: relative.string, formats: formats)
         } catch let error as ContentError {
+            try Task.checkCancellation()
             throw ContentLoadFailure(errors: [error], truncated: false)
         }
     }
@@ -89,6 +95,7 @@ private struct ManifestReader {
     let formats: ContentFormatRegistry
     var lines: ContentLineMap?
     var errors: [ContentError] = []
+    var cancelled = false
 
     init(file: String, formats: ContentFormatRegistry) { self.file = file; self.formats = formats }
 
@@ -383,6 +390,8 @@ private struct ManifestReader {
             default:
                 fail("format must be a name or an object with one format name", at: path); return nil
             }
+        } catch is CancellationError {
+            cancelled = true; return nil
         } catch let error as ContentError {
             fail(error.message, at: path); return nil
         } catch {

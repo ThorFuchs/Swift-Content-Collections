@@ -146,37 +146,65 @@ public actor ContentStore {
     }
     private let root: URL
     private let source: Source
+    // Internal synchronization seam for exercising the real publication path in tests.
+    private let beforePublication: (@Sendable (Int) async -> Void)?
     public private(set) var current: ContentSnapshot?
     private var started = 0
     private var committed = 0
 
     public init(root: URL, configuration: ContentConfiguration) {
-        self.root = root; source = .fixed(configuration)
+        self.root = root; source = .fixed(configuration); beforePublication = nil
     }
 
     /// A store whose configuration is the manifest at `manifest` (relative to the root), re-read on every reload.
     public init(root: URL, manifest: String = "content.json", formats: ContentFormatRegistry = .standard) {
-        self.root = root; source = .manifest(path: manifest, formats: formats)
+        self.root = root; source = .manifest(path: manifest, formats: formats); beforePublication = nil
     }
 
-    /// Loads a new snapshot. On success it becomes `current` and is returned.
-    /// On failure this throws (`ContentLoadFailure` or `CancellationError`) and `current` is unchanged.
+    init(root: URL, configuration: ContentConfiguration, started: Int = 0,
+         beforePublication: @escaping @Sendable (Int) async -> Void) {
+        self.root = root; source = .fixed(configuration); self.started = started
+        self.beforePublication = beforePublication
+    }
+
+    init(root: URL, manifest: String, formats: ContentFormatRegistry = .standard, started: Int = 0,
+         beforePublication: @escaping @Sendable (Int) async -> Void) {
+        self.root = root; source = .manifest(path: manifest, formats: formats); self.started = started
+        self.beforePublication = beforePublication
+    }
+
+    /// Loads and returns this reload's candidate snapshot.
     ///
-    /// Overlapping reloads are allowed; a reload that started earlier never replaces the result of one that
-    /// started later, so `current` always reflects the most recently started successful load.
+    /// A successful candidate becomes `current` unless a later-started reload has already published.
+    /// Failed or cancelled reloads do not publish or prevent an older success from publishing.
+    /// Cancellation observed before publication throws `CancellationError`; cancellation after publication
+    /// does not roll back the committed snapshot. Ticket exhaustion throws `ContentLoadFailure`.
     @discardableResult
     public func reload() async throws -> ContentSnapshot {
-        started += 1
-        let ticket = started
-        let configuration = switch source {
-        case .fixed(let configuration): configuration
-        case .manifest(let path, let formats): try ContentConfiguration.manifest(path, root: root, formats: formats)
+        try Task.checkCancellation()
+        let (ticket, overflow) = started.addingReportingOverflow(1)
+        guard !overflow else {
+            try Task.checkCancellation()
+            throw ContentLoadFailure(errors: [ContentError(.limitExceeded, "reload ticket capacity exhausted")], truncated: false)
         }
-        let snapshot = try await ContentLoader(root: root, configuration: configuration).load()
-        if ticket > committed {
-            committed = ticket
-            current = snapshot
+        started = ticket
+        do {
+            let configuration = switch source {
+            case .fixed(let configuration): configuration
+            case .manifest(let path, let formats): try ContentConfiguration.manifest(path, root: root, formats: formats)
+            }
+            let snapshot = try await ContentLoader(root: root, configuration: configuration).load()
+            try Task.checkCancellation()
+            if let beforePublication { await beforePublication(ticket) }
+            try Task.checkCancellation()
+            if ticket > committed {
+                committed = ticket
+                current = snapshot
+            }
+            return snapshot
+        } catch {
+            try Task.checkCancellation()
+            throw error
         }
-        return snapshot
     }
 }

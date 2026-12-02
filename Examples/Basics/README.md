@@ -1,6 +1,7 @@
 # Basics example
 
 Loads a records collection (`authors`, one JSON file per author, ID from the `slug` field) and a document collection (`site`) with JSON Schema validation.
+The Basics executable also cancels a reload and verifies that the previously published snapshot remains current.
 
 ```bash
 swift run Basics                 # uses ./content

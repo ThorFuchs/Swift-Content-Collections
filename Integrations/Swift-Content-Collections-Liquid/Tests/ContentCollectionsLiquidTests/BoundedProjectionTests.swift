@@ -1,5 +1,8 @@
 @testable import ContentCollectionsLiquid
 import ContentCollections
+import ContentCollectionsMarkdown
+import ContentCollectionsYAML
+import Liquid
 import Testing
 
 @Suite("Bounded Liquid projection")
@@ -55,6 +58,35 @@ struct BoundedProjectionTests {
                                                  .init("grouped", from: "items", groupBy: "/category")]))
         try checkResidentDepth(empty, projection: .flat, boundary: 1)
         try checkResidentDepth(empty, projection: .nested, boundary: 1)
+    }
+
+    @Test("selected Markdown and descriptors respect the grouped resident depth boundary")
+    func selectedResidentDepth() async throws {
+        let files = [
+            "schema.json": #"{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"group":{"title":"Group descriptor"}}}"#,
+            "post.md": "---\ngroup: x\n---\n# Hello\n",
+        ]
+        let config = ContentConfiguration(collections: [
+            .records("posts", sources: [.file("post.md")], format: .markdown(frontmatter: .yaml), schema: "schema.json")
+        ], views: [.init("groups", from: "posts", groupBy: "/group")])
+        let snapshot = try await load(files, config)
+        let policy = try ContentLiquid.MarkdownPolicy.trustedLocalAuthors(collections: ["posts"])
+        for (projection, boundary) in [(ContentLiquid.Projection.flat, 5), (.nested, 6)] {
+            let limited = try ContentLiquid(snapshot: snapshot, options: .init(
+                projection: projection, residentProjectionLimits: .init(maxDepth: boundary - 1)))
+            let error = try #require(throws: ContentLiquidError.self) {
+                try limited.residentEnvironment(descriptors: ["posts"], markdown: policy)
+            }
+            #expect(error.message.contains("maxDepth"))
+            let liquid = try ContentLiquid(snapshot: snapshot, options: .init(
+                projection: projection, residentProjectionLimits: .init(maxDepth: boundary)))
+            let environment = try liquid.residentEnvironment(descriptors: ["posts"], markdown: policy)
+            let group = projection == .flat ? "group" : "data.group"
+            let source = "{{ views.groups[0].entries[0].body.$html }}|{{ views.groups[0].entries[0].\(group).$descriptor.title }}"
+            let template = try LiquidTemplate(source, extensionProfile: .closedSystemV1)
+            let output = try await liquid.engine().render(template, environment: environment, registry: LiquidTemplateRegistry([]))
+            #expect(output.utf8.elementsEqual("<h1>Hello</h1>\n|Group descriptor".utf8))
+        }
     }
 
     @Test("ordinary projection fails before exceeding its temporary-node limit")

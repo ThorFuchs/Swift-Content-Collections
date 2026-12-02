@@ -4,7 +4,7 @@ import JSON
 /// Turns one file's bytes into zero or more items of exact JSON.
 ///
 /// Implementations live in thin adapter targets (Markdown, YAML, TOML, CSV); the core target only ships JSON.
-/// Throw `ContentError` with code `decode` or `limitExceeded`; other errors are reported as `decode`.
+/// Throw `ContentError` with code `decode` or `limitExceeded`; cancellation propagates, and other errors are reported as `decode`.
 public protocol ContentFormat: Sendable {
     /// Stable identity included in the snapshot generation. Change it when decoding behavior changes.
     var identity: String { get }
@@ -106,7 +106,11 @@ public struct JSONContentFormat: ContentFormat {
     public var identity: String { "json-v1/\(layout.rawValue)" }
 
     public func decode(_ bytes: [UInt8], context: ContentFormatContext) throws -> [ContentDecodedItem] {
-        let document = try Self.parse(bytes, file: context.file, limits: context.limits)
+        try Task.checkCancellation()
+        let document: JSONDocument
+        do { document = try Self.parse(bytes, file: context.file, limits: context.limits) }
+        catch { try Task.checkCancellation(); throw error }
+        try Task.checkCancellation()
         let lines = document.sourceMap.map { ContentLineMap(sourceMap: $0, bytes: bytes) }
         guard context.mode == .records, layout == .array else {
             return [ContentDecodedItem(data: document.root, line: lines?.line(for: []), lines: lines)]

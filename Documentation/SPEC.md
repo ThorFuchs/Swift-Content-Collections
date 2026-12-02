@@ -469,8 +469,8 @@ public actor ContentStore {
     public init(root: URL, configuration: ContentConfiguration)
     public init(root: URL, manifest: String = "content.json", formats: ContentFormatRegistry = .standard)
     public var current: ContentSnapshot? { get }
-    /// Loads a new snapshot. On success it replaces `current` atomically and returns it.
-    /// On failure it throws and `current` stays unchanged.
+    /// Returns this reload's candidate, publishing it unless a later-started reload already published.
+    /// Failure or cancellation before publication leaves the current snapshot unchanged.
     public func reload() async throws -> ContentSnapshot
 }
 ```
@@ -479,7 +479,16 @@ public actor ContentStore {
 - Annotations are captured from the schema used for that successful generation,
   once per shared schema during the load. A retained snapshot keeps its own
   catalogue after files change or disappear; failed reloads do not publish one.
-- Overlapping reloads are allowed. A reload that started earlier never replaces the result of one that started later.
+- Overlapping reloads are allowed. A later successful publication cannot be replaced by an earlier reload
+  finishing afterwards. A later failure or cancellation does not suppress an earlier successful reload.
+  A reload is started when the store actor admits it and assigns its ticket. Each successful call
+  returns its own candidate even when a newer candidate is current.
+- The store checks cancellation after asynchronous preparation and immediately before publication;
+  observed cancellation throws `CancellationError` and does not publish. The actor's assignment to
+  `current` is the publication point, with no suspension between the final check and assignment.
+  Cancellation after publication does not roll back a committed snapshot. Reload ticket exhaustion
+  fails with a `ContentLoadFailure` containing `limitExceeded`; ticket arithmetic never wraps.
+  This core snapshot contract is separate from the reference host's resident-generation admission.
 - Unknown collection or view names throw `ContentError.unknownCollection` or `.unknownView`.
 - The generation ID is stable across machines for identical inputs.
 - File watching is the host's job. The Vapor example shows a development-mode watcher that calls `reload()`.
