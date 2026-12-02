@@ -25,6 +25,8 @@ struct GenerationIdentityAuditTests {
         let first = try await a.load(configuration())
         let repeated = try await a.load(configuration(limits: ContentLimits()))
         let moved = try await b.load(configuration())
+        // Frozen sealed-baseline witness, independently reproduced from the documented hash inputs.
+        #expect(first.generation.hex == "efb1b40767041e0530697af08a933f6950d250f724c7861cf758f2543a650390")
         #expect(first.generation == repeated.generation)
         #expect(first.generation == moved.generation)
     }
@@ -140,6 +142,92 @@ struct GenerationIdentityAuditTests {
         for definition in alternatives {
             let changed = try await content.load(.init(collections: [definition]))
             #expect(changed.generation != baseline.generation)
+        }
+    }
+
+    @Test("source options and declared ordering affect generation")
+    func sourceOrder() async throws {
+        let content = try TempContent(["schema.json": objectSchema, "a.json": #"{"n":1}"#, "b.json": #"{"n":2}"#])
+        func config(_ sources: [ContentSource]) -> ContentConfiguration {
+            .init(collections: [.records("items", sources: sources, schema: "schema.json")])
+        }
+        let required = try await content.load(config([.file("a.json")]))
+        let optional = try await content.load(config([.file("a.json", optional: true)]))
+        #expect(required.generation != optional.generation)
+        let ordered = try await content.load(config([.file("a.json"), .file("b.json")]))
+        let reversed = try await content.load(config([.file("b.json"), .file("a.json")]))
+        #expect(try ordered.records("items")[0].value(at: "/n") == .value(1))
+        #expect(try reversed.records("items")[0].value(at: "/n") == .value(2))
+        #expect(ordered.generation != reversed.generation)
+    }
+
+    @Test("view filter, sort, slicing and grouping policies independently affect generation")
+    func viewSensitivity() async throws {
+        let content = try TempContent(files)
+        let plain = try await content.load(configuration(views: [.init("selection", from: "items")]))
+        let variants: [ContentViewDefinition] = [
+            .init("selection", from: "items", filter: .exists("/a")),
+            .init("selection", from: "items", sort: [.descending("/a")]),
+            .init("selection", from: "items", offset: 1),
+            .init("selection", from: "items", limit: 0),
+            .init("selection", from: "items", groupBy: "/a"),
+        ]
+        for variant in variants {
+            let changed = try await content.load(configuration(views: [variant]))
+            #expect(changed.generation != plain.generation)
+        }
+        let first = try await content.load(configuration(views: [.init("selection", from: "items", groupBy: "/a")]))
+        let key = try await content.load(configuration(views: [.init("selection", from: "items", groupBy: "/a", groupOrder: .key)]))
+        #expect(first.generation != key.generation)
+    }
+
+    @Test("reference authority, nullability and declaration order affect generation")
+    func referenceSensitivity() async throws {
+        let content = try TempContent(["schema.json": objectSchema, "author.json": #"{"id":"a"}"#,
+                                       "post.json": #"{"owner":"a","editor":"a"}"#])
+        func config(_ refs: ContentReferences) -> ContentConfiguration {
+            .init(collections: [
+                .records("authors", sources: [.file("author.json")], schema: "schema.json", id: .field("/id")),
+                .records("editors", sources: [.file("author.json")], schema: "schema.json", id: .field("/id")),
+                .records("posts", sources: [.file("post.json")], schema: "schema.json", references: refs),
+            ])
+        }
+        let base = try await content.load(config([.init("/owner", to: "authors"), .init("/editor", to: "editors")]))
+        let variants: [ContentReferences] = [
+            [.init("/owner", to: "editors"), .init("/editor", to: "editors")],
+            [.init("/owner", to: "authors", nullable: true), .init("/editor", to: "editors")],
+            [.init("/editor", to: "editors"), .init("/owner", to: "authors")],
+        ]
+        for variant in variants {
+            let changed = try await content.load(config(variant))
+            #expect(changed.generation != base.generation)
+        }
+    }
+
+    @Test("each active materialization and binding ceiling affects generation")
+    func materializationPolicySensitivity() async throws {
+        let content = try TempContent(["schema.json": objectSchema, "author.json": #"{"id":"a"}"#,
+                                       "post.json": #"{"owner":"a"}"#])
+        let base: [ContentCollectionDefinition] = [
+            .records("authors", sources: [.file("author.json")], schema: "schema.json", id: .field("/id")),
+            .records("posts", sources: [.file("post.json")], schema: "schema.json", references: ["/owner": "authors"]),
+        ]
+        let definition = ContentMaterializationDefinition("prepared", from: "posts", transform: ".", schema: "schema.json",
+                                                          bindings: [.reference("author", at: "/owner")], executionLimits: .init())
+        func config(_ limits: ContentMaterializationLimits) -> ContentConfiguration {
+            .init(collections: base, materializations: [definition], materializationLimits: limits)
+        }
+        let original = try await content.load(config(.init()))
+        let limits: [ContentMaterializationLimits] = [
+            .init(maxDefinitions: 63), .init(maxSourceBytes: (1 << 20) - 1),
+            .init(maxInputRecords: 199_999), .init(maxOutputRecords: 199_999),
+            .init(maxWorkUnits: 255_999_999), .init(maxRetainedOutputBytes: (256 << 20) - 1),
+            .init(maxBindingsPerDefinition: 63), .init(maxBindingDeclarationBytes: (1 << 20) - 1),
+            .init(maxReferenceItemsPerEntry: 9_999), .init(maxReferenceItems: 999_999),
+        ]
+        for policy in limits {
+            let changed = try await content.load(config(policy))
+            #expect(changed.generation != original.generation)
         }
     }
 
