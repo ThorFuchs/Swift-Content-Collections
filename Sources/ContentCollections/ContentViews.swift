@@ -105,11 +105,6 @@ public struct ContentViewDefinition: Sendable, Hashable {
         self.offset = offset; self.limit = limit; self.groupBy = groupBy; self.groupOrder = groupOrder
     }
 
-    var identityDescription: String {
-        "\(name) from=\(from) filter=\(filter.map(\.description) ?? "-") sort=[\(sort.map(\.description).joined(separator: ", "))] "
-            + "offset=\(offset) limit=\(limit.map(String.init) ?? "-") groupBy=\(groupBy ?? "-") groupOrder=\(groupOrder.rawValue)"
-    }
-
     static func isValidName(_ name: String) -> Bool {
         let scalars = Array(name.unicodeScalars)
         guard let first = scalars.first, ("a"..."z").contains(first) || ("A"..."Z").contains(first) else { return false }

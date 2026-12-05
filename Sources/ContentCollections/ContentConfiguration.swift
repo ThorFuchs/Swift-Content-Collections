@@ -305,31 +305,4 @@ public struct ContentConfiguration: Sendable {
         return scalars.allSatisfy { ("a"..."z").contains($0) || ("0"..."9").contains($0) || $0 == "_" || $0 == "-" }
     }
 
-    /// Deterministic description used for the generation identity.
-    var identityDescription: String {
-        var lines = ["limits \(limits.maxFileBytes) \(limits.maxTotalBytes) \(limits.maxFiles) \(limits.maxEntries) \(limits.maxDepth)"]
-        let defaults = ContentLimits.default
-        if limits.maxVisitedEntries != defaults.maxVisitedEntries ||
-           limits.maxVisitedDirectories != defaults.maxVisitedDirectories ||
-           limits.maxTraversalDepth != defaults.maxTraversalDepth {
-            lines.append("discovery \(limits.maxVisitedEntries) \(limits.maxVisitedDirectories) \(limits.maxTraversalDepth)")
-        }
-        if limits.maxGlobMatchWork != defaults.maxGlobMatchWork {
-            lines.append("glob-work \(limits.maxGlobMatchWork)")
-        }
-        if limits.maxReferenceWork != defaults.maxReferenceWork || limits.maxReferenceOccurrences != defaults.maxReferenceOccurrences {
-            lines.append("reference-limits \(limits.maxReferenceWork) \(limits.maxReferenceOccurrences)")
-        }
-        if limits.maxViewWork != defaults.maxViewWork || limits.maxGroupMemberships != defaults.maxGroupMemberships {
-            lines.append("view-limits \(limits.maxViewWork) \(limits.maxGroupMemberships)")
-        }
-        for c in collections {
-            lines.append("collection \(c.name) \(c.mode.rawValue) format=\(c.format.identity) schema=\(c.schema) id=\(c.id)")
-            for source in c.sources { lines.append("  source \(source)") }
-            if let defaults = c.defaults { lines.append("  defaults \(ContentJSONText.render(defaults))") }
-            for r in c.references { lines.append("  reference \(r.pattern) -> \(r.collection)\(r.nullable ? " nullable" : "")") }
-        }
-        for view in views { lines.append("view \(view.identityDescription)") }
-        return lines.joined(separator: "\n")
-    }
 }
