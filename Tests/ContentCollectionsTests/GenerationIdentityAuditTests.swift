@@ -49,6 +49,47 @@ struct GenerationIdentityAuditTests {
         #expect(legacy != "f888977a19cba7c41c4b17f6b7e416405f1a16a65129566cb93fe6721a55d84c")
     }
 
+    @Test("the historical Blog generation remains a verifiable legacy witness")
+    func legacyBlogGolden() throws {
+        let revision = "27d942c8b0a62d192f616e5bf3578f4b6a89e180"
+        let markdown = "markdown-v1/yaml-v1/ext=31/opt=0/require=false/gfm=\(revision)"
+        let legacy = """
+        limits 8388608 268435456 50000 200000 128
+        collection site document format=toml-v1/perFile schema=schemas/site.schema.json id=none
+          source file(site.toml)
+        collection posts records format=\(markdown) schema=schemas/post.schema.json id=fileStem
+          source directory(posts, *.md)
+          defaults {"draft":false,"tags":[]}
+          reference /author -> authors
+          reference /tags/* -> tags
+        collection authors records format=yaml-v1/perFile schema=schemas/author.schema.json id=field(/slug)
+          source directory(authors, *.yaml)
+        collection tags records format=json-v1/array schema=schemas/tag.schema.json id=field(/slug)
+          source file(tags/tags.json)
+        view recentPosts from=posts filter=equals(/draft, false, exclude) sort=[/date descending missing=last] offset=0 limit=5 groupBy=- groupOrder=firstAppearance
+        view postsByTag from=posts filter=equals(/draft, false, exclude) sort=[/date descending missing=last] offset=0 limit=- groupBy=/tags/* groupOrder=key
+        """
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().appendingPathComponent("Examples/Blog/content", isDirectory: true)
+        var digest = SHA256()
+        func append(_ tag: String, _ bytes: Data) {
+            digest.update(data: Data("\(tag)\u{0}\(bytes.count)\u{0}".utf8))
+            digest.update(data: bytes)
+        }
+        append("configuration", Data(legacy.utf8))
+        let paths: [(String, [String])] = [
+            ("site", ["schemas/site.schema.json", "site.toml"]),
+            ("posts", ["schemas/post.schema.json", "posts/hello.md", "posts/release.md", "posts/views.md"]),
+            ("authors", ["schemas/author.schema.json", "authors/ada.yaml", "authors/grace.yaml"]),
+            ("tags", ["schemas/tag.schema.json", "tags/tags.json"]),
+        ]
+        for (collection, names) in paths {
+            for name in names { append("file\u{0}\(collection)\u{0}\(name)", try Data(contentsOf: root.appendingPathComponent(name))) }
+        }
+        let result = digest.finalize().map { String(format: "%02x", $0) }.joined()
+        #expect(result == "60a015dfd2714b0892167025cad59e39ce00b0686832db205175ede872c31296")
+    }
+
     @Test("input bytes, schema bytes and format identity affect generations")
     func inputSensitivity() async throws {
         let content = try TempContent(files)

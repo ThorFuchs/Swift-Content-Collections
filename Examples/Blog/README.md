@@ -26,6 +26,7 @@ not URL-scheme validation. The exact output is checked against `expected-materia
 Try breaking it: point a post's `author` at a missing slug (danglingReference), give a post `"date": 20261101` (schemaViolation), or add a `"sort"` on `/tags` to a view (viewEvaluation: arrays cannot be sorted).
 
 `legacy-content.json` preserves the earlier no-materialization configuration for the
-generation compatibility witness. Transform paths are root-relative regular files;
+generation migration witnesses. `Scripts/legacy-generation-oracle.py` independently
+reconstructs both the historical digest and its V2 replacement. Transform paths are root-relative regular files;
 they are read during a load, not during manifest decoding. The filesystem is assumed
 to be trusted against adversarial concurrent replacement.
