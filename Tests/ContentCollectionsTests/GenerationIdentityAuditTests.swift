@@ -259,4 +259,22 @@ struct GenerationIdentityAuditTests {
         #expect(try second.view("selection").entries[0].value(at: "/a") == .value(2))
         #expect(first.generation != second.generation)
     }
+
+    @Test("distinct reference declarations with embedded line breaks must not share a generation")
+    func referenceDelimiterCollision() async throws {
+        let content = try TempContent(["schema.json": objectSchema, "author.json": #"{"id":"a"}"#,
+                                       "post.json": #"{"a":"a","b":"a"}"#])
+        func configuration(_ references: ContentReferences) -> ContentConfiguration {
+            .init(collections: [
+                .records("authors", sources: [.file("author.json")], schema: "schema.json", id: .field("/id")),
+                .records("posts", sources: [.file("post.json")], schema: "schema.json", references: references),
+            ])
+        }
+        let first = try await content.load(configuration([.init("/a", to: "authors"), .init("/b", to: "authors")]))
+        let second = try await content.load(configuration([.init("/a -> authors\n  reference /b", to: "authors")]))
+        let firstPost = try first.records("posts")[0], secondPost = try second.records("posts")[0]
+        #expect(try first.resolve(firstPost, at: "/a")?.id == "a")
+        #expect(throws: ContentError.self) { try second.resolve(secondPost, at: "/a") }
+        #expect(first.generation != second.generation)
+    }
 }
