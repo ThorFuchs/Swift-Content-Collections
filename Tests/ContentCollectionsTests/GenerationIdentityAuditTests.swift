@@ -1,5 +1,6 @@
 import ContentCollections
 import Foundation
+import JSON
 import Testing
 
 private struct AuditFormat: ContentFormat {
@@ -275,6 +276,21 @@ struct GenerationIdentityAuditTests {
         let firstPost = try first.records("posts")[0], secondPost = try second.records("posts")[0]
         #expect(try first.resolve(firstPost, at: "/a")?.id == "a")
         #expect(throws: ContentError.self) { try second.resolve(secondPost, at: "/a") }
+        #expect(first.generation != second.generation)
+    }
+
+    @Test("distinct deeply nested filter values must not collapse after writer failure")
+    func nestedValueFallbackCollision() async throws {
+        func nested(_ leaf: JSON) -> JSON {
+            var value = leaf
+            for _ in 0..<129 { value = .array([value]) }
+            return value
+        }
+        let content = try TempContent(files)
+        let first = try await content.load(configuration(views: [.init("selection", from: "items", filter: .equals("/a", nested(1), ifMissing: .exclude))]))
+        let second = try await content.load(configuration(views: [.init("selection", from: "items", filter: .equals("/a", nested(2), ifMissing: .exclude))]))
+        #expect(try first.view("selection").entries.isEmpty)
+        #expect(try second.view("selection").entries.isEmpty)
         #expect(first.generation != second.generation)
     }
 }
