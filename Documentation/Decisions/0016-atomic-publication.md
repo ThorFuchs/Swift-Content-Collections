@@ -1,6 +1,6 @@
 # 0016 — Cancellation and atomic publication
 
-**Status:** Proposed for CC05.3 review.
+**Status:** Accepted; CC05.3 sealed.
 
 `ContentStore` assigns a checked ticket when its actor admits a reload. Preparation happens
 before publication. The store checks cancellation after preparation and immediately before the

@@ -6,7 +6,7 @@ struct ReferenceTraversalCounts {
     var occurrences = 0
 }
 
-/// Compact deterministic JSON text, for identities and messages.
+/// Compact JSON text for human-readable descriptions and diagnostic messages.
 enum ContentJSONText {
     static func render(_ value: JSON) -> String {
         (try? JSONWriter(options: JSONWritingOptions(numberStyle: .preserved)).writeString(value)) ?? "<unrenderable>"

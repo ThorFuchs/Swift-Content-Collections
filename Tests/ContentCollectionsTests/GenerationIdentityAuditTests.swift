@@ -1,4 +1,5 @@
-import ContentCollections
+@testable import ContentCollections
+import Crypto
 import Foundation
 import JSON
 import Testing
@@ -26,10 +27,26 @@ struct GenerationIdentityAuditTests {
         let first = try await a.load(configuration())
         let repeated = try await a.load(configuration(limits: ContentLimits()))
         let moved = try await b.load(configuration())
-        // Frozen sealed-baseline witness, independently reproduced from the documented hash inputs.
-        #expect(first.generation.hex == "efb1b40767041e0530697af08a933f6950d250f724c7861cf758f2543a650390")
+        // Independently framed v2 oracle for this fixture; the legacy value is tested separately below.
+        #expect(first.generation.hex == "f888977a19cba7c41c4b17f6b7e416405f1a16a65129566cb93fe6721a55d84c")
         #expect(first.generation == repeated.generation)
         #expect(first.generation == moved.generation)
+    }
+
+    @Test("the sealed legacy fixture remains verifiable without relabeling it as v2")
+    func legacyGolden() {
+        var bytes = Data()
+        func append(_ tag: String, _ payload: String) {
+            let content = Array(payload.utf8)
+            bytes.append(contentsOf: "\(tag)\u{0}\(content.count)\u{0}".utf8)
+            bytes.append(contentsOf: content)
+        }
+        append("configuration", "limits 8388608 268435456 50000 200000 128\ncollection items records format=json-v1/perFile schema=schema.json id=none\n  source file(input.json)")
+        append("file\u{0}items\u{0}schema.json", objectSchema)
+        append("file\u{0}items\u{0}input.json", #"{"a":1,"b":1}"#)
+        let legacy = SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
+        #expect(legacy == "efb1b40767041e0530697af08a933f6950d250f724c7861cf758f2543a650390")
+        #expect(legacy != "f888977a19cba7c41c4b17f6b7e416405f1a16a65129566cb93fe6721a55d84c")
     }
 
     @Test("input bytes, schema bytes and format identity affect generations")
@@ -292,5 +309,75 @@ struct GenerationIdentityAuditTests {
         #expect(try first.view("selection").entries.isEmpty)
         #expect(try second.view("selection").entries.isEmpty)
         #expect(first.generation != second.generation)
+    }
+
+    @Test("all filter cases and nested tree boundaries have distinct identities")
+    func filterCases() async throws {
+        let content = try TempContent(files)
+        let filters: [ContentFilter] = [
+            .equals("/a", 1, ifMissing: .exclude), .notEquals("/a", 1, ifMissing: .exclude),
+            .oneOf("/a", [1, 2], ifMissing: .exclude), .oneOf("/a", [1], ifMissing: .exclude),
+            .exists("/a"), .missing("/a"), .all([]), .any([]),
+            .all([.exists("/a"), .missing("/b")]), .any([.exists("/a"), .missing("/b")]),
+            .not(.exists("/a")), .not(.not(.exists("/a"))),
+        ]
+        var generations: Set<String> = []
+        for filter in filters {
+            let snapshot = try await content.load(configuration(views: [.init("selection", from: "items", filter: filter)]))
+            #expect(generations.insert(snapshot.generation.hex).inserted)
+        }
+    }
+
+    @Test("JSON value spelling, key order and Unicode remain exact in configuration identity")
+    func exactJSONValues() async throws {
+        let content = try TempContent(files)
+        let values = [try JSON.parse("0.10"), try JSON.parse("0.1"),
+                      try JSON.parse(#"{"é":1,"e\u0301":2}"#), try JSON.parse(#"{"e\u0301":2,"é":1}"#)]
+        var generations: Set<String> = []
+        for value in values {
+            let filter = ContentFilter.equals("/a", value, ifMissing: .exclude)
+            let snapshot = try await content.load(configuration(views: [.init("selection", from: "items", filter: filter)]))
+            #expect(generations.insert(snapshot.generation.hex).inserted)
+        }
+    }
+
+    @Test("writer exhaustion fails the load rather than collapsing identities")
+    func serializationFailure() async throws {
+        var value: JSON = 1
+        for _ in 0..<257 { value = .array([value]) }
+        let content = try TempContent(files)
+        let config = configuration(views: [.init("selection", from: "items", filter: .equals("/a", value, ifMissing: .exclude))])
+        let failure = try #require(await content.failure(config))
+        #expect(failure.codes.contains(.limitExceeded))
+        #expect(failure.description.contains("configuration identity"))
+    }
+
+    @Test("configuration framing enforces its checked aggregate work ceiling")
+    func configurationWorkLimit() throws {
+        var encoder = ConfigurationIdentityEncoder(hasher: SHA256(), maximumWork: 32)
+        let error = try #require(throws: ContentError.self) { try encoder.encode(configuration()) }
+        #expect(error.code == .limitExceeded)
+        #expect(error.message.contains("identity"))
+    }
+
+    @Test("diagnostic error limit does not affect a successful generation")
+    func diagnosticLimitExcluded() async throws {
+        let content = try TempContent(files)
+        let original = try await content.load(configuration())
+        var limits = ContentLimits.default
+        limits.maxErrors = 1
+        let changed = try await content.load(configuration(limits: limits))
+        #expect(original.generation == changed.generation)
+    }
+
+    @Test("inline names with embedded delimiters retain exact source identity")
+    func inlineNameDelimiters() async throws {
+        let content = try TempContent(["schema.json": objectSchema])
+        func config(_ name: String) -> ContentConfiguration {
+            .init(collections: [.records("items", sources: [.inline(name: name, bytes: Array(#"{"a":1}"#.utf8))], schema: "schema.json")])
+        }
+        let a = try await content.load(config("a\u{0}1\u{0}b"))
+        let b = try await content.load(config("a\u{0}1\u{0}c"))
+        #expect(a.generation != b.generation)
     }
 }
