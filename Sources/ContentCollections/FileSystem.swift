@@ -282,7 +282,7 @@ struct ContentRoot {
                 let values = try? child.resourceValues(forKeys: [.isSymbolicLinkKey, .isDirectoryKey, .isRegularFileKey])
                 let isLink = values?.isSymbolicLink ?? false
                 var isDirectory: ObjCBool = false
-                FileManager.default.fileExists(atPath: child.path, isDirectory: &isDirectory)
+                _ = FileManager.default.fileExists(atPath: child.path, isDirectory: &isDirectory)
                 do {
                     if isDirectory.boolValue {
                         // Symlinked directories are never followed; this also rules out cycles.

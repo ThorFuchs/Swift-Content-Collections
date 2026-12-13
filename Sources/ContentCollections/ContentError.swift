@@ -21,49 +21,58 @@ public struct ContentLocation: Sendable, Hashable, CustomStringConvertible {
 
 /// One content problem, with as much location context as is known.
 public struct ContentError: Error, Sendable, Hashable, CustomStringConvertible {
-    public enum Code: String, Sendable, Hashable, CaseIterable {
+    /// A stable, machine-readable error category.
+    ///
+    /// `Code` is an open set: new codes may be added in minor releases, so `switch` statements
+    /// over codes need a `default` branch. Compare with `==` against the static constants.
+    /// The `rawValue` strings are part of the public contract and never change.
+    public struct Code: RawRepresentable, Sendable, Hashable, Codable, CustomStringConvertible {
+        public let rawValue: String
+        public init(rawValue: String) { self.rawValue = rawValue }
+        public var description: String { rawValue }
+
         /// The configuration itself is invalid (names, paths, strategies, options).
-        case configuration
+        public static let configuration = Code(rawValue: "configuration")
         /// A configured file, directory or the content root does not exist, or a required source matched nothing.
-        case fileNotFound
+        public static let fileNotFound = Code(rawValue: "fileNotFound")
         /// A path escapes the content root (absolute, `..`, or a symlink pointing outside).
-        case pathOutsideRoot
+        public static let pathOutsideRoot = Code(rawValue: "pathOutsideRoot")
         /// A file exists but could not be read.
-        case readFailed
+        public static let readFailed = Code(rawValue: "readFailed")
         /// The bytes are not valid for the collection's format.
-        case decode
+        public static let decode = Code(rawValue: "decode")
         /// A schema file is not a valid Draft 2020-12 schema.
-        case invalidSchema
+        public static let invalidSchema = Code(rawValue: "invalidSchema")
         /// An entry does not satisfy its collection's schema.
-        case schemaViolation
+        public static let schemaViolation = Code(rawValue: "schemaViolation")
         /// A records collection item is not a JSON object.
-        case recordNotObject
+        public static let recordNotObject = Code(rawValue: "recordNotObject")
         /// A document collection did not produce exactly one item.
-        case documentCardinality
+        public static let documentCardinality = Code(rawValue: "documentCardinality")
         /// The ID strategy found no ID value.
-        case missingID
+        public static let missingID = Code(rawValue: "missingID")
         /// The ID value has the wrong kind or cannot be represented.
-        case invalidID
+        public static let invalidID = Code(rawValue: "invalidID")
         /// Two entries in one collection have the same ID.
-        case duplicateID
+        public static let duplicateID = Code(rawValue: "duplicateID")
         /// A configured limit was exceeded.
-        case limitExceeded
+        public static let limitExceeded = Code(rawValue: "limitExceeded")
         /// A materialization could not produce exactly one object for a source entry.
-        case materialization
+        public static let materialization = Code(rawValue: "materialization")
         /// A snapshot lookup named a collection that does not exist or has the other mode.
-        case unknownCollection
+        public static let unknownCollection = Code(rawValue: "unknownCollection")
         /// A JSON Pointer is malformed.
-        case invalidPointer
+        public static let invalidPointer = Code(rawValue: "invalidPointer")
         /// A lookup traversed through a value of the wrong kind.
-        case wrongKind
+        public static let wrongKind = Code(rawValue: "wrongKind")
         /// A reference names an ID that does not exist in the target collection.
-        case danglingReference
+        public static let danglingReference = Code(rawValue: "danglingReference")
         /// A reference value is not an ID (string or integer), is `null` where not allowed, or sits inside the wrong kind.
-        case invalidReference
+        public static let invalidReference = Code(rawValue: "invalidReference")
         /// A view could not be evaluated (unsortable or mixed-kind values, wrong kinds on its pointers).
-        case viewEvaluation
+        public static let viewEvaluation = Code(rawValue: "viewEvaluation")
         /// A snapshot lookup named a view that does not exist.
-        case unknownView
+        public static let unknownView = Code(rawValue: "unknownView")
     }
 
     public let code: Code

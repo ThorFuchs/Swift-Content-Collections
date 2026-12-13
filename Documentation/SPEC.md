@@ -292,10 +292,6 @@ The new parser packages must satisfy these rules.
 - Raw HTML in Markdown is **filtered by default**. `allowRawHTML` turns it on explicitly. Neither mode is a full HTML sanitizer.
 - Manifest: `{ "markdown": { "frontmatter": "yaml", "rawHTML": false, "requireFrontmatter": false } }`. The host registers frontmatter decoders by name with `ContentFormatRegistry.registeringMarkdown(frontmatter:)`.
 
----` lines at the very start of the file.
-- The body is rendered by Swift-GFM. Rendering options belong to the collection configuration.
-- Raw HTML in Markdown is **disabled by default**. Turning it on is an explicit option.
-
 ---
 
 ## 7. Identity
@@ -456,13 +452,13 @@ public struct ContentPropertyAnnotations: Sendable {
 public final class ContentSnapshot: Sendable {
     public let generation: ContentGeneration          // SHA-256 over configuration + every input file's path and bytes
     public let loadedAt: Date                         // informational only; not part of identity
-    public func records(_ collection: String) throws -> ContentRecords      // ordered, RandomAccessCollection
-    public func document(_ collection: String) throws -> ContentEntry
-    public func entry(_ collection: String, id: String) throws -> ContentEntry?
-    public func annotations(in collection: String) throws -> [JSONKey: ContentPropertyAnnotations]
-    public func view(_ name: String) throws -> ContentView
-    public func resolve(_ entry: ContentEntry, at pointer: String) throws -> ContentEntry?
-    public func resolveAll(_ entry: ContentEntry, at pattern: String) throws -> [ContentEntry]
+    public func records(_ collection: String) throws(ContentError) -> ContentRecords      // ordered, RandomAccessCollection
+    public func document(_ collection: String) throws(ContentError) -> ContentEntry
+    public func entry(_ collection: String, id: String) throws(ContentError) -> ContentEntry?
+    public func annotations(in collection: String) throws(ContentError) -> [JSONKey: ContentPropertyAnnotations]
+    public func view(_ name: String) throws(ContentError) -> ContentView
+    public func resolve(_ entry: ContentEntry, at pointer: String) throws(ContentError) -> ContentEntry?
+    public func resolveAll(_ entry: ContentEntry, at pattern: String) throws -> [ContentEntry]  // may throw CancellationError
 }
 
 public actor ContentStore {
@@ -472,8 +468,20 @@ public actor ContentStore {
     /// Returns this reload's candidate, publishing it unless a later-started reload already published.
     /// Failure or cancellation before publication leaves the current snapshot unchanged.
     public func reload() async throws -> ContentSnapshot
+    /// The current snapshot (if any), then every later publication. Slow consumers see only the newest.
+    public func snapshots() -> AsyncStream<ContentSnapshot>
 }
 ```
+
+- **Throws policy.** Synchronous lookups that cannot be cancelled and only fail with a content diagnostic use
+  typed `throws(ContentError)`. Everything that can observe cancellation (`load`, `reload`, `resolveAll`,
+  manifest decoding) or runs host-supplied code (formats, format factories, transforms) uses untyped `throws`,
+  because it may also throw `CancellationError` or the host's own errors.
+- Loading does synchronous file I/O and CPU-bound work and never runs on the caller's actor. A host that must
+  keep the cooperative pool free runs `load()` or `reload()` under `withTaskExecutorPreference(_:operation:)`
+  with its own executor; loading honours that preference.
+- `snapshots()` delivers publications in order and never delivers a failed or unpublished candidate. Each call
+  creates an independent stream; it ends when the consumer cancels or drops it.
 
 - Readers hold a `ContentSnapshot` reference for as long as they need it. A render that started on generation A finishes on generation A.
 - Annotations are captured from the schema used for that successful generation,
@@ -654,12 +662,12 @@ public struct ContentLoadFailure: Error, Sendable { public let errors: [ContentE
 | `unknownCollection` | Snapshot lookup of a missing name or the wrong mode |
 | `invalidPointer` | A malformed JSON Pointer, or a non-canonical array index |
 | `wrongKind` | A lookup traversed through a scalar or `null` |
-
 | `danglingReference` | A reference names an ID that does not exist in the target collection |
 | `invalidReference` | A reference value is not an ID, is `null` where not nullable, or the pattern reaches the wrong container kind |
 | `viewEvaluation` | A view cannot be evaluated: unsortable or mixed-kind values, wrong kinds along its pointers |
 | `unknownView` | Snapshot lookup of a view that does not exist |
 
+- `ContentError.Code` is an open set (a `RawRepresentable` struct with static constants, not an enum). Minor releases may add codes; existing raw values never change. Code that switches over codes needs a `default` branch.
 - Messages never contain absolute paths or environment details. They may quote short value excerpts, up to 80 characters.
 - `ContentLoadFailure` has a readable multi-line `description`, suitable for a terminal or a development error page.
 

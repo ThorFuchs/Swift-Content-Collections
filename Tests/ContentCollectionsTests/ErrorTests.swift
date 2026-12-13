@@ -251,6 +251,35 @@ struct ErrorTests {
         let wrongMode2 = try #require(throws: ContentError.self) { try snapshot.document("items") }
         #expect(wrongMode2.code == .unknownCollection)
     }
+
+    @Test("error codes are an open set with stable raw values")
+    func codesAreOpenAndStable() throws {
+        let published: [(ContentError.Code, String)] = [
+            (.configuration, "configuration"), (.fileNotFound, "fileNotFound"), (.pathOutsideRoot, "pathOutsideRoot"),
+            (.readFailed, "readFailed"), (.decode, "decode"), (.invalidSchema, "invalidSchema"),
+            (.schemaViolation, "schemaViolation"), (.recordNotObject, "recordNotObject"),
+            (.documentCardinality, "documentCardinality"), (.missingID, "missingID"), (.invalidID, "invalidID"),
+            (.duplicateID, "duplicateID"), (.limitExceeded, "limitExceeded"), (.materialization, "materialization"),
+            (.unknownCollection, "unknownCollection"), (.invalidPointer, "invalidPointer"), (.wrongKind, "wrongKind"),
+            (.danglingReference, "danglingReference"), (.invalidReference, "invalidReference"),
+            (.viewEvaluation, "viewEvaluation"), (.unknownView, "unknownView"),
+        ]
+        for (code, raw) in published {
+            #expect(code.rawValue == raw)
+            #expect(ContentError.Code(rawValue: raw) == code)
+            #expect(code.description == raw)
+        }
+        #expect(Set(published.map(\.0)).count == published.count)
+
+        let custom = ContentError.Code(rawValue: "hostSpecific")
+        let error = ContentError(custom, "from a host format")
+        #expect(error.code == custom && error.code != .decode)
+        #expect(error.description == "hostSpecific: from a host format")
+
+        let encoded = try JSONEncoder().encode([ContentError.Code.decode])
+        #expect(String(decoding: encoded, as: UTF8.self) == #"["decode"]"#)
+        #expect(try JSONDecoder().decode([ContentError.Code].self, from: encoded) == [.decode])
+    }
 }
 
 /// Binds a Unix domain socket at `path` and returns its descriptor.

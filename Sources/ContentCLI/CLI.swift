@@ -8,36 +8,36 @@ import Foundation
 import JSON
 
 /// Where the CLI writes, and how. Injected so tests run commands in-process.
-public struct CLIStreams: Sendable {
-    public var stdout: @Sendable (String) -> Void
-    public var stderr: @Sendable (String) -> Void
+package struct CLIStreams: Sendable {
+    package var stdout: @Sendable (String) -> Void
+    package var stderr: @Sendable (String) -> Void
     /// Use ANSI colors on stderr (a terminal, and `NO_COLOR` unset).
-    public var colorStderr: Bool
+    package var colorStderr: Bool
     /// Use ANSI colors on stdout for the text summary.
-    public var colorStdout: Bool
+    package var colorStdout: Bool
 
-    public init(stdout: @escaping @Sendable (String) -> Void, stderr: @escaping @Sendable (String) -> Void,
+    package init(stdout: @escaping @Sendable (String) -> Void, stderr: @escaping @Sendable (String) -> Void,
                 colorStdout: Bool = false, colorStderr: Bool = false) {
         self.stdout = stdout; self.stderr = stderr; self.colorStdout = colorStdout; self.colorStderr = colorStderr
     }
 }
 
 /// Exit codes, SPEC §14.
-public enum CLIExit {
-    public static let success: Int32 = 0
+package enum CLIExit {
+    package static let success: Int32 = 0
     /// The content has errors.
-    public static let contentErrors: Int32 = 1
+    package static let contentErrors: Int32 = 1
     /// Usage, manifest or configuration errors.
-    public static let usage: Int32 = 2
+    package static let usage: Int32 = 2
     /// Interrupted (SIGINT convention).
-    public static let cancelled: Int32 = 130
+    package static let cancelled: Int32 = 130
 }
 
-public enum ContentCLI {
-    public static let version = "0.1.0"
+package enum ContentCLI {
+    package static let version = "0.1.0"
 
     /// Runs one invocation. `arguments` excludes the executable name.
-    public static func run(_ arguments: [String], streams: CLIStreams, currentDirectory: URL) async -> Int32 {
+    package static func run(_ arguments: [String], streams: CLIStreams, currentDirectory: URL) async -> Int32 {
         let command: ParsableCommand
         do {
             command = try SwiftContent.parseAsRoot(arguments)

@@ -151,6 +151,8 @@ public actor ContentStore {
     public private(set) var current: ContentSnapshot?
     private var started = 0
     private var committed = 0
+    private var subscribers: [Int: AsyncStream<ContentSnapshot>.Continuation] = [:]
+    private var nextSubscriber = 0
 
     public init(root: URL, configuration: ContentConfiguration) {
         self.root = root; source = .fixed(configuration); beforePublication = nil
@@ -172,6 +174,25 @@ public actor ContentStore {
         self.root = root; source = .manifest(path: manifest, formats: formats); self.started = started
         self.beforePublication = beforePublication
     }
+
+    /// The published snapshots, starting with `current` if there is one.
+    ///
+    /// Each published snapshot is delivered in publication order. A slow consumer only sees the newest
+    /// snapshot it has not yet received; intermediate ones are dropped. Failed reloads publish nothing.
+    /// The stream ends when the consuming task is cancelled or the stream is dropped.
+    public func snapshots() -> AsyncStream<ContentSnapshot> {
+        let (stream, continuation) = AsyncStream.makeStream(of: ContentSnapshot.self, bufferingPolicy: .bufferingNewest(1))
+        let id = nextSubscriber
+        nextSubscriber &+= 1
+        subscribers[id] = continuation
+        continuation.onTermination = { [weak self] _ in
+            Task { await self?.unsubscribe(id) }
+        }
+        if let current { continuation.yield(current) }
+        return stream
+    }
+
+    private func unsubscribe(_ id: Int) { subscribers[id] = nil }
 
     /// Loads and returns this reload's candidate snapshot.
     ///
@@ -200,6 +221,7 @@ public actor ContentStore {
             if ticket > committed {
                 committed = ticket
                 current = snapshot
+                for subscriber in subscribers.values { subscriber.yield(snapshot) }
             }
             return snapshot
         } catch {
