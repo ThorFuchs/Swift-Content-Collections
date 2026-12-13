@@ -39,7 +39,13 @@ public struct ContentLoader: Sendable {
         }
 
         var run = LoadRun(root: contentRoot, limits: limits, collector: collector)
-        run.hash("configuration", configuration.identityDescription.utf8)
+        do {
+            try run.hashConfiguration(configuration)
+        } catch let error as ContentError {
+            try Task.checkCancellation()
+            collector.add(error)
+            throw collector.failure()
+        }
         run.hashMaterializations(configuration)
         var stored: [String: ContentSnapshot.Stored] = [:]
         // Entries that passed their own checks, also for collections that failed elsewhere,
@@ -152,6 +158,12 @@ private struct LoadRun {
         let payload = Array(bytes)
         hasher.update(data: Array("\(tag)\u{0}\(payload.count)\u{0}".utf8))
         hasher.update(data: payload)
+    }
+
+    mutating func hashConfiguration(_ configuration: ContentConfiguration) throws {
+        var encoder = ConfigurationIdentityEncoder(hasher: hasher)
+        try encoder.encode(configuration)
+        hasher = encoder.hasher
     }
 
     func generation() -> ContentGeneration {

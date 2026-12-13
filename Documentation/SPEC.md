@@ -436,11 +436,11 @@ prevents publication; a failed reload retains the prior snapshot and its annotat
 
 The generation includes definitions in declaration order, the exact source, output schema
 input and finite policies using length-delimited deterministic fields. File-backed definitions
-also include their source kind, relative path and admitted bytes. Existing inline-only encodings
-remain unchanged. Binding names, exact
+also include their source kind, relative path and admitted bytes. Binding names, exact
 patterns, missing policies, declaration order, selected targets, nullability and binding limits
-are included when bindings are present. Configurations without materializations and definitions
-without bindings retain their established generation behavior. Referenced base input changes
+are included when bindings are present. The materialization-specific fields remain absent when
+no materializations are declared, and binding-specific fields remain absent without bindings.
+The configuration.v2 migration in §10 changes complete generation digests uniformly. Referenced base input changes
 also change the generation through normal input hashing. Source and schema files are not
 accessed while consuming a completed snapshot.
 
@@ -491,6 +491,28 @@ public actor ContentStore {
   This core snapshot contract is separate from the reference host's resident-generation admission.
 - Unknown collection or view names throw `ContentError.unknownCollection` or `.unknownView`.
 - The generation ID is stable across machines for identical inputs.
+- Generation configuration uses the `configuration.v2` domain. Every field is encoded as its
+  UTF-8 tag, a NUL byte, the decimal byte length, another NUL, and the exact payload. Counts and
+  nonnegative integers are eight-byte big-endian values; booleans and optional-presence markers
+  are one byte. Collections, sources, references, views, filters and sort keys carry explicit
+  case tags, counts and declaration order. Strings retain exact UTF-8. Filter trees are traversed
+  iteratively. JSON defaults and filter values use Swift-JSON's insertion-order, preserved-number
+  writer with the finite offline profile; serialization failure rejects the load as `limitExceeded`
+  and cancellation remains cancellation. Configuration encoding has a checked aggregate logical
+  work ceiling equal to the offline JSON profile's work limit. These bounds are not RSS or elapsed-time
+  guarantees. `maxErrors` is diagnostic-only; the other core limits participate by resolved value.
+  The domain is followed by the thirteen limits in `ContentLimits` declaration order, then the
+  collection count and each collection's name, mode, format, schema, ID case and optional pointer,
+  source count and typed sources, optional defaults, and ordered references. The view count follows;
+  each view encodes its name, source, optional filter tree, ordered sort keys, offset, optional limit,
+  optional group pattern and group order. A filter node carries its case, pointer, values and missing
+  policy as applicable; `all` and `any` include child counts. Subsequent materialization, binding
+  and admitted-file fields retain their existing tagged framing and ordering.
+- This v2 domain intentionally changes all generation digests from the earlier unversioned encoding,
+  including configurations without views or materializations. The representation remains 64 lowercase
+  hexadecimal characters. Consumers persisting a generation as a cache key must invalidate or
+  recompute old entries; an old digest must not be relabeled as v2. Historical witnesses remain valid
+  for their original encoding. Explicit and omitted equivalent defaults still yield the same generation.
 - File watching is the host's job. The Vapor example shows a development-mode watcher that calls `reload()`.
 
 ---
@@ -524,8 +546,8 @@ opened descriptor and read in bounded chunks with cancellation checks. Inline co
 also counts against the per-file and aggregate limits. A schema or transform path is read
 once per load; cached transform bytes still count once per definition against the logical
 materialization source limit. Counters use checked arithmetic. The new discovery limits may
-also be supplied as keys in the manifest `limits` object. Their default values preserve the
-existing generation encoding; a nondefault discovery policy participates in generation identity.
+also be supplied as keys in the manifest `limits` object. Their resolved values participate in
+generation identity; omitted and explicitly equivalent defaults are identical.
 
 Glob matching uses iterative dynamic programming over path components and, within a component,
 Swift `Character` values. A segment performs at most a row of comparisons for each pattern
@@ -535,21 +557,21 @@ matching at reachable states. Input scanning and matching steps count toward the
 wall-clock guarantee; the cost of a `Character` comparison may depend on its Unicode content.
 Matching checks cancellation within this work. Directory descent uses an explicit work list,
 so increasing the configured traversal depth does not grow the call stack. Nondefault glob
-work limits participate in generation identity; the default preserves prior identities.
+work limits participate in generation identity; omitted and explicitly equivalent defaults are identical.
 
 Ordinary reference validation counts each visited value or array cursor as one traversal frame;
 each value, explicit null or wrong-kind result counts as an occurrence. Missing paths count
 traversal work but no occurrence. These counts are independent of materialization binding
 limits. `resolveAll` starts fresh counts for each call and uses the snapshot's configured
-reference limits. Nondefault reference limits participate in generation identity; defaults
-preserve existing generations. Limits are logical bounds rather than RSS guarantees.
+reference limits. Reference limits participate in generation identity; omitted and explicitly
+equivalent defaults are identical. Limits are logical bounds rather than RSS guarantees.
 
 View preparation charges selection, filter steps, sort-key evaluation and scalar text bytes, merge-sort work,
 individual sort-key comparisons, grouping decisions and retained slice slots against `maxViewWork`. Group membership is
 charged after per-entry deduplication and before retention against `maxGroupMemberships`.
 Grouping uses the reference traversal limits with independent aggregate phase counts.
 Sorting is stable and checks cancellation during merge work. Nondefault view limits affect
-generation identity; defaults preserve the existing identity. These are logical counts,
+generation identity; omitted and explicitly equivalent defaults are identical. These are logical counts,
 not exact CPU-time or RSS limits.
 
 Paths are confined using exact UTF-8 path-component comparisons after symlink resolution.

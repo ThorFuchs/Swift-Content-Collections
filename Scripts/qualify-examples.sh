@@ -21,7 +21,9 @@ swift run -c release --skip-build swift-content export --root Examples/Blog/cont
 grep -q '"authorName":"Grace Hopper"' "$tmp_dir/articles.json"
 grep -q '"authorName":"Grace Hopper"' "$tmp_dir/view.json"
 swift run -c release --skip-build swift-content check --root Examples/Blog/content --config legacy-content.json --format json > "$tmp_dir/legacy.json"
-grep -q '60a015dfd2714b0892167025cad59e39ce00b0686832db205175ede872c31296' "$tmp_dir/legacy.json"
+# Historical unversioned witness: 60a015dfd2714b0892167025cad59e39ce00b0686832db205175ede872c31296.
+# Scripts/legacy-generation-oracle.py independently reconstructs that digest and this V2 value.
+grep -q 'e7a5dd81e77e5879ca083d968befaae6c30c885d77206df514f20f787cf1b1d8' "$tmp_dir/legacy.json"
 
 # Exercise real CLI failure classification and output-file atomicity on a disposable content tree.
 cp -R Examples/Blog/content "$tmp_dir/broken"

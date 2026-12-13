@@ -2,6 +2,10 @@
 
 Load JSON, Markdown, YAML, TOML and CSV into named, schema-validated collections. A successful load produces one immutable snapshot for a Liquid website, static build or app. No release has been published yet; [SPEC.md](Documentation/SPEC.md) is the binding specification.
 
+Generation identities use the versioned `configuration.v2` encoding. This changes previously
+produced generation digests; consumers that persist them as cache keys must invalidate or recompute
+those entries. Generation values remain 64-character hexadecimal strings.
+
 ## A declarative content project
 
 Create this directory under the content root:
