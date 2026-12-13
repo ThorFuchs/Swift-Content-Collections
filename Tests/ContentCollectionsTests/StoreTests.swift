@@ -47,4 +47,68 @@ struct StoreTests {
         #expect(try held.records("authors").map(\.id) == ["ada"])
         #expect(try await store.current?.records("authors").map(\.id) == ["grace"])
     }
+
+    @Test("snapshots() delivers the current snapshot, then every publication, and skips failed reloads")
+    func snapshotStream() async throws {
+        let content = try TempContent([
+            "author.schema.json": authorSchema,
+            "authors/ada.json": #"{"slug":"ada","name":"Ada"}"#,
+        ])
+        let store = ContentStore(root: content.url, configuration: configuration)
+        let first = try await store.reload()
+        var iterator = await store.snapshots().makeAsyncIterator()
+        #expect(await iterator.next() === first)
+
+        try content.write("authors/bad.json", #"{"slug":"bad"}"#)
+        await #expect(throws: ContentLoadFailure.self) { try await store.reload() }
+        try content.write("authors/bad.json", #"{"slug":"grace","name":"Grace"}"#)
+        let second = try await store.reload()
+        #expect(await iterator.next() === second)
+    }
+
+    @Test("a stream opened before the first load starts with the first publication")
+    func snapshotStreamBeforeFirstLoad() async throws {
+        let content = try TempContent([
+            "author.schema.json": authorSchema,
+            "authors/ada.json": #"{"slug":"ada","name":"Ada"}"#,
+        ])
+        let store = ContentStore(root: content.url, configuration: configuration)
+        let stream = await store.snapshots()
+        let first = try await store.reload()
+        var iterator = stream.makeAsyncIterator()
+        #expect(await iterator.next() === first)
+    }
+
+    @Test("loading runs on the executor the caller prefers")
+    func loadHonoursTaskExecutorPreference() async throws {
+        let content = try TempContent([
+            "author.schema.json": authorSchema,
+            "authors/ada.json": #"{"slug":"ada","name":"Ada"}"#,
+        ])
+        let executor = CountingExecutor()
+        let store = ContentStore(root: content.url, configuration: configuration)
+        let snapshot = try await withTaskExecutorPreference(executor) {
+            try await ContentLoader(root: content.url, configuration: configuration).load()
+        }
+        #expect(try snapshot.records("authors").count == 1)
+        let afterLoad = executor.jobs
+        #expect(afterLoad > 0)
+        _ = try await withTaskExecutorPreference(executor) { try await store.reload() }
+        #expect(executor.jobs > afterLoad)
+    }
+}
+
+/// A task executor that runs every job on one private dispatch queue and counts them.
+private final class CountingExecutor: TaskExecutor, @unchecked Sendable {
+    private let queue = DispatchQueue(label: "content-collections.tests.executor")
+    private let lock = NSLock()
+    private var count = 0
+
+    var jobs: Int { lock.withLock { count } }
+
+    func enqueue(_ job: consuming ExecutorJob) {
+        lock.withLock { count += 1 }
+        let job = UnownedJob(job)
+        queue.async { job.runSynchronously(on: self.asUnownedTaskExecutor()) }
+    }
 }

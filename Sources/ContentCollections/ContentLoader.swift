@@ -21,6 +21,11 @@ public struct ContentLoader: Sendable {
     ///
     /// - Returns: A complete snapshot.
     /// - Throws: `ContentLoadFailure` with every collected error, or `CancellationError`. Never a partial snapshot.
+    ///
+    /// Loading reads files synchronously and is CPU-bound. It never runs on the caller's actor. Hosts that must keep
+    /// the cooperative thread pool free (for example a server under load) can run it on their own executor with
+    /// `withTaskExecutorPreference(_:operation:)`; `ContentStore.reload()` honours the same preference.
+    @concurrent
     public func load() async throws -> ContentSnapshot {
         // Check at load boundaries and before translating collected errors.
         try Task.checkCancellation()
