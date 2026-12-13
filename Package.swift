@@ -16,7 +16,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "1.10.0"),
         .package(url: "https://github.com/apple/swift-crypto.git", "4.0.0"..<"6.0.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-GFM.git", from: "1.1.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-GFM.git", from: "1.3.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-YAML.git", .upToNextMinor(from: "0.1.1")),
         .package(url: "https://github.com/ThorFuchs/Swift-TOML.git", .upToNextMinor(from: "0.1.1")),
         .package(url: "https://github.com/ThorFuchs/Swift-CSV.git", .upToNextMinor(from: "0.1.1")),
