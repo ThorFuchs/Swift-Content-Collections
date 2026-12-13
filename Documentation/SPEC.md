@@ -859,7 +859,7 @@ The executable is `swift-content` (target `ContentCLI` holds the logic; ADR 0006
 - Swift tools 6.4, Swift 6 language mode.
 - macOS 27+, iOS 27+ and Linux. These established Apple platform floors remain unchanged. Linux is required for Vapor deployment.
 - CI runs `swift build` and `swift test` on macOS and Linux.
-- Minimum dependencies are Swift-JSON 1.10.0, Swift-GFM 1.3.0, Swift-Liquid 2.0.0, and Swift-YAML, Swift-TOML and Swift-CSV 0.1.1. Stable dependencies use compatible major-version ranges; the format packages use compatible 0.1.x ranges. Lockfiles record the concrete qualified graph.
+- Minimum dependencies are Swift-JSON 1.12.1, Swift-GFM 1.3.0, Swift-Liquid 2.0.0, and Swift-YAML, Swift-TOML and Swift-CSV 0.1.2. Stable dependencies use compatible major-version ranges; the format packages use compatible 0.1.x ranges. Lockfiles record the concrete qualified graph.
 
 ---
 

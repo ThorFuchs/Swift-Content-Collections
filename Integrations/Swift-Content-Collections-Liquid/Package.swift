@@ -12,7 +12,7 @@ let package = Package(
         // The unreleased root package is referenced by path until it is published.
         .package(name: "Swift-Content-Collections", path: "../.."),
         .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "2.0.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "1.10.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "1.12.1"),
     ],
     targets: [
         .target(name: "ContentCollectionsLiquid", dependencies: [
