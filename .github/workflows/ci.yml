@@ -41,6 +41,9 @@ jobs:
 
   macos:
     name: macOS
+    # The xcode-27 image has few runners, so the full suite runs on Linux above.
+    # macOS builds everything, runs the tests of the POSIX file-system code
+    # (Darwin and Glibc differ there) and builds the libraries for iOS.
     runs-on: xcode-27
     timeout-minutes: 90
     steps:
@@ -48,7 +51,14 @@ jobs:
         with:
           persist-credentials: false
       - run: swift --version
-      - name: Core tests (release)
-        run: swift build -c release --force-resolved-versions && swift test -c release --force-resolved-versions
-      - name: CLI, examples and Website HTTP checks
-        run: bash Scripts/qualify-examples.sh
+      - name: Build package and tests (debug)
+        run: swift build --build-tests --force-resolved-versions
+      - name: Build package (release)
+        run: swift build -c release --force-resolved-versions
+      - name: Platform-specific tests (file system admission)
+        run: swift test --skip-build --force-resolved-versions --filter 'InputAdmissionTests|DeclarativeMaterializationTests|ErrorTests'
+      - name: Build the libraries for iOS
+        run: |
+          for scheme in ContentCollections ContentCollectionsMarkdown ContentCollectionsYAML ContentCollectionsTOML ContentCollectionsCSV ContentCollectionsLiquid; do
+            xcodebuild -scheme "$scheme" -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/ios" build -quiet
+          done
