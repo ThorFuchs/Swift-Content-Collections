@@ -12,9 +12,11 @@ sites. The adapter follows:
   only when the shortest `Double` spelling denotes the same value. The adapter no longer keeps
   its own conversion for that path. `.string`, which passes such numbers as exact decimal
   text, stays an adapter policy because Swift-Liquid deliberately has no lossy text fallback.
-- Every `residentEnvironment` overload defaults to `.site` limits. Liquid's `.default` limits
-  reject a site of about 1,000 Markdown entries shown in a collection and three views; a test
-  pins both outcomes.
+- `residentEnvironment` defaults to `LiquidSystemEnvironment.Limits.site` and `engine()` to
+  `LiquidLimits.site`. Liquid's `.default` environment limits reject a site of about 1,000
+  Markdown entries shown in a collection and three views, and its `.default` engine limits
+  reject every render of a site from about 1,500 entries (`contextValues`); tests pin both
+  outcomes, the second with a 2,000-entry index.
 - `residentEnvironment` has one entry point instead of three overloads:
   `residentEnvironment(descriptors: = [], markdown: = nil, descriptorLimits: = .default, limits: = .site)`.
   Existing call sites keep compiling; the no-argument call now builds through the same path

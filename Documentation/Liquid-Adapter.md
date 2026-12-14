@@ -21,7 +21,7 @@ decorations from its subtree. Custom filter results are ordinary values. The def
 environment prepares no descriptors or representations. Swift-Liquid admits the
 environment under its own limits, by default `LiquidSystemEnvironment.Limits.site`, which
 holds a site of about 1,000 Markdown entries shown in a collection and several views;
-`.default` is too small for that. Neither projection
+`.default` is too small for that. `engine()` likewise defaults to `LiquidLimits.site`. Neither projection
 consumption nor rendering reads files. The resident tree is built in memory before
 admission, so Liquid's admission limits do not cap that temporary construction.
 

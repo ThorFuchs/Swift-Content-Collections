@@ -309,8 +309,9 @@ public struct ContentLiquid: Sendable {
         ]
     }
 
-    /// A Liquid engine with this snapshot's filters plus any of your own.
-    public func engine(filters extra: [LiquidFilter] = [], limits: LiquidLimits = .default) throws -> LiquidEngine {
+    /// A Liquid engine with this snapshot's filters plus any of your own. Uses `LiquidLimits.site` by default,
+    /// which matches the resident environment's `.site` limits; `.default` rejects renders of larger sites.
+    public func engine(filters extra: [LiquidFilter] = [], limits: LiquidLimits = .site) throws -> LiquidEngine {
         try LiquidEngine(filters: filters + extra, limits: limits)
     }
 }

@@ -57,4 +57,18 @@ struct SiteScaleLiquidTests {
         #expect(parts[4] == String(Int64(1) << 40))
         #expect(parts[5].hasPrefix("<h1>Post 999</h1>") && parts[5].utf8.count > 1_500)
     }
+
+    @Test("a 2,000-entry site renders through the adapter's default engine limits")
+    func twoThousandEntrySite() async throws {
+        let snapshot = try await load(siteFiles(count: 2_000), siteConfiguration)
+        let liquid = try ContentLiquid(snapshot: snapshot)
+        let environment = try liquid.residentEnvironment(markdown: try .trustedLocalAuthors(collections: ["posts"]))
+        let template = try LiquidTemplate("{% for p in views.recent %}{{ p.id.$value }},{% endfor %}", extensionProfile: .closedSystemV1)
+        let registry = try LiquidTemplateRegistry([])
+        await #expect(throws: (any Error).self) {
+            try await liquid.engine(limits: .default).render(template, environment: environment, registry: registry)
+        }
+        let output = try await liquid.engine().render(template, environment: environment, registry: registry)
+        #expect(output.split(separator: ",").count == 2_000)
+    }
 }
