@@ -54,9 +54,15 @@ struct ConfigurationIdentityEncoder {
             try field(tag, report.result)
         } catch is CancellationError {
             throw CancellationError()
-        } catch {
+        } catch let error as ContentError {
+            // Our own work and size checks already carry the precise diagnostic.
+            throw error
+        } catch let failure as JSONFailure where failure.resource != nil {
             try Task.checkCancellation()
             throw ContentError(.limitExceeded, "configuration identity JSON exceeds finite serialization limits")
+        } catch {
+            try Task.checkCancellation()
+            throw ContentError(.configuration, "configuration identity JSON cannot be serialized: \(error)")
         }
     }
 
