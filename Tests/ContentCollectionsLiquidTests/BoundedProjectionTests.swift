@@ -190,4 +190,37 @@ struct BoundedProjectionTests {
         #expect(failure.message.contains("maxSlots"))
         _ = try ContentLiquid(snapshot: withView, options: .init(projectionLimits: .init(maxSlots: 14)))
     }
+
+    @Test("views share their collection's projected entries instead of projecting them again")
+    func sharedViewEntries() async throws {
+        let text = String(repeating: "x", count: 1_000)
+        let files = ["schema.json": "{}", "item.json": #"{"slug":"a","g":"k","text":"\#(text)"}"#]
+        let collection = ContentCollectionDefinition.records("items", sources: [.file("item.json")], schema: "schema.json", id: .field("/slug"))
+        let snapshot = try await load(files, .init(collections: [collection], views: [
+            .init("one", from: "items"), .init("two", from: "items"), .init("grouped", from: "items", groupBy: "/g"),
+        ]))
+        // One copy of the entry fits; the collection plus three view occurrences would not.
+        // The resident build accounts the text once for the projected entry and once for its resident value.
+        let liquid = try ContentLiquid(snapshot: snapshot, options: .init(
+            projectionLimits: .init(maxTextBytes: 1_500), residentProjectionLimits: .init(maxTextBytes: 2_500)))
+        let environment = try liquid.residentEnvironment()
+        let template = try LiquidTemplate("{{ views.one[0].text.size }}|{{ views.grouped[0].entries[0].slug.$value }}", extensionProfile: .closedSystemV1)
+        let output = try await liquid.engine().render(template, environment: environment, registry: LiquidTemplateRegistry([]))
+        #expect(output == "1000|a")
+    }
+
+    @Test("a shared resident entry still checks the depth it reaches inside a grouped view")
+    func sharedEntryDepth() async throws {
+        let files = ["schema.json": "{}", "item.json": #"{"slug":"a","g":"k","a":{"b":1}}"#]
+        let collection = ContentCollectionDefinition.records("items", sources: [.file("item.json")], schema: "schema.json", id: .field("/slug"))
+        let plain = try await load(files, .init(collections: [collection]))
+        let grouped = try await load(files, .init(collections: [collection], views: [.init("grouped", from: "items", groupBy: "/g")]))
+        let limits = ContentLiquid.ProjectionLimits(maxDepth: 5)
+        _ = try ContentLiquid(snapshot: plain, options: .init(residentProjectionLimits: limits)).residentEnvironment()
+        let failure = try #require(throws: ContentLiquidError.self) {
+            try ContentLiquid(snapshot: grouped, options: .init(residentProjectionLimits: limits)).residentEnvironment()
+        }
+        #expect(failure.message.contains("maxDepth"))
+        _ = try ContentLiquid(snapshot: grouped, options: .init(residentProjectionLimits: .init(maxDepth: 6))).residentEnvironment()
+    }
 }

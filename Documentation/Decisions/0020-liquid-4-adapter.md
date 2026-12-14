@@ -15,11 +15,18 @@ sites. The adapter follows:
 - Every `residentEnvironment` overload defaults to `.site` limits. Liquid's `.default` limits
   reject a site of about 1,000 Markdown entries shown in a collection and three views; a test
   pins both outcomes.
-- The public adapter API keeps its shape. Projected integers are `Int64`, which is a source
+- `residentEnvironment` has one entry point instead of three overloads:
+  `residentEnvironment(descriptors: = [], markdown: = nil, descriptorLimits: = .default, limits: = .site)`.
+  Existing call sites keep compiling; the no-argument call now builds through the same path
+  as the others.
+- An entry is projected once per build and shared by its collection, its views and its
+  groups, in both the ordinary and the resident build. A tag-grouped site no longer
+  multiplies its entries. A shared resident entry is still depth-checked at each position.
+- The public adapter API otherwise keeps its shape. Projected integers are `Int64`, which is a source
   change only for code that matches `LiquidValue.integer` against an `Int`.
 
-The ordinary and resident projections still build from the snapshot's entries rather than
-from `LiquidSystemEnvironment(_ json: JSONObject)`, because entries carry `id`, `source`,
+The ordinary and resident builds still start from the snapshot's entries rather than from
+`LiquidSystemEnvironment(_ json: JSONObject)`, because entries carry `id`, `source`,
 Markdown bodies with qualified HTML and authored descriptors that a plain JSON object does
-not. Building from a shared JSON tree to avoid the remaining copies is a later measurement
-item for RC1.
+not. The resident build still converts each entry once to an ordinary value before decorating
+it; whether that intermediate step matters is measured in RC1.

@@ -10,7 +10,7 @@ let html = try await liquid.engine().render(template: source, context: liquid.co
 For the explicitly selected closed-system profile:
 
 ```swift
-let environment = try liquid.residentEnvironment() // `.site` limits by default; pass LiquidSystemEnvironment.Limits to change them
+let environment = try liquid.residentEnvironment() // one entry point: optional descriptors:, markdown:, descriptorLimits:, limits: (`.site` by default)
 let template = try LiquidTemplate("{{ collections.site.title.$value }}", extensionProfile: .closedSystemV1)
 let output = try await liquid.engine().render(template, environment: environment, registry: LiquidTemplateRegistry([]))
 ```

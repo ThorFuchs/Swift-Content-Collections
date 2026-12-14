@@ -681,7 +681,7 @@ The adapter is the `ContentCollectionsLiquid` product of this package (ADR 0018)
 Each temporary build has inclusive logical ceilings for constructed nodes (default 1,000,000),
 collection/object slots including ID-index and group occurrences (1,000,000), accounted UTF-8
 text bytes (256 MiB), and converted-value depth (128, with 128 the maximum permitted setting).
-For every resident-environment overload, depth is measured in the final logical resident value
+For every resident environment, depth is measured in the final logical resident value
 tree: the `collections` and `views` root values have depth zero, and each object member or array
 element increases depth by one. Collection arrays, view arrays, grouped-view objects and entry
 objects therefore count, including empty containers. Liquid decorations, descriptors and attached
@@ -689,8 +689,10 @@ representations do not add another value-tree level. The nested projection's `da
 Text accounting includes authored member names, strings and numeric spellings, source paths,
 IDs, Markdown bodies and policy identity bytes, selected descriptor text and descriptor-selection names; fixed scaffold keys
 have a bounded constant size per charged slot. Repeated values in collections, views and groups
-are charged for each construction. Resident preparation also charges its intermediate ordinary
-projection and decorated value nodes. Each resident call starts fresh counters. Exhaustion
+are charged for each construction. An entry is constructed once per build: its collection,
+its views and its groups share that value, and each further occurrence is charged only its
+slot and, in the resident build, the depth its subtree reaches at that position. Resident
+preparation also charges its intermediate ordinary projection and decorated value nodes. Each resident call starts fresh counters. Exhaustion
 throws `ContentLiquidError` naming the ceiling; cancellation remains `CancellationError`.
 These adapter-local limits do not change snapshot identity and do not replace Swift-Liquid's
 independent environment-admission limits. They are logical counts, not RSS or time guarantees.
@@ -748,7 +750,7 @@ For an entry with a `ContentBody` in a selected collection, `body` and
 existing prepared HTML, qualified for a reviewed DIV-flow fragment. No Markdown
 parsing, HTML regeneration or filesystem access occurs during projection or
 rendering. `body.$plain` and `body.$htmlText` remain unrequested and fail through
-Swift-Liquid's native unavailable errors. The Markdown-only overload prepares no descriptors. Entries
+Swift-Liquid's native unavailable errors. Without `descriptors:` no descriptors are prepared. Entries
 without a body have no invented `body` field. Existing `content` remains the
 ordinary HTML string, including in the ordinary adapter.
 

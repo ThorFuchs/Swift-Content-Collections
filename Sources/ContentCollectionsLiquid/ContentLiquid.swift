@@ -126,6 +126,15 @@ public struct ContentLiquid: Sendable {
         try counts.admit(nodes: 2, slots: 2, textBytes: 16, collection: "projection")
         var collections: [LiquidObject.Entry] = []
         var byID: [String: [JSONKey: LiquidValue]] = [:]
+        // Views and groups reuse the entries already projected for their collection.
+        var shared: [EntryKey: LiquidValue] = [:]
+        func project(_ entry: ContentEntry) throws -> LiquidValue {
+            let key = EntryKey(entry)
+            if let value = shared[key] { return value }
+            let value = try projector.entry(entry, counts: &counts)
+            shared[key] = value
+            return value
+        }
         for name in snapshot.collectionNames {
             try counts.admit(nodes: 1, slots: 1, textBytes: name.utf8.count, collection: name)
             if let records = try? snapshot.records(name) {
@@ -133,7 +142,7 @@ public struct ContentLiquid: Sendable {
                 var items: [LiquidValue] = []
                 var ids: [JSONKey: LiquidValue] = [:]
                 for entry in records {
-                    let value = try projector.entry(entry, counts: &counts)
+                    let value = try project(entry)
                     items.append(value)
                     if let id = entry.id {
                         try counts.admit(slots: 1, textBytes: id.utf8.count, collection: name, location: entry.location)
@@ -157,12 +166,12 @@ public struct ContentLiquid: Sendable {
                     try counts.admit(nodes: 2, slots: 2, textBytes: 10, collection: view.collection)
                     try counts.admit(slots: group.entries.count, collection: view.collection)
                     let key = try projector.value(group.key, collection: view.collection, location: nil, pointer: "", counts: &counts, depth: 0)
-                    return .object(LiquidObject([.init("key", key), .init("entries", .array(try group.entries.map { try projector.entry($0, counts: &counts) }))]))
+                    return .object(LiquidObject([.init("key", key), .init("entries", .array(try group.entries.map { try project($0) }))]))
                 }
                 views.append(.init(name, .array(items)))
             } else {
                 try counts.admit(slots: view.entries.count, collection: view.collection)
-                views.append(.init(name, .array(try view.entries.map { try projector.entry($0, counts: &counts) })))
+                views.append(.init(name, .array(try view.entries.map { try project($0) })))
             }
         }
         context = LiquidObject([.init("collections", .object(LiquidObject(collections))), .init("views", .object(LiquidObject(views)))])
@@ -172,39 +181,27 @@ public struct ContentLiquid: Sendable {
     /// The projected entry with this ID, or nil.
     public func entry(_ collection: String, id: String) -> LiquidValue? { byID[collection]?[JSONKey(id)] }
 
-    /// Admits the existing projection as resident values for Liquid's closed-system profile.
+    /// Builds the resident environment for Liquid's closed-system profile.
     ///
-    /// Each present value is decorated, so ordinary access and `.$value` use the same
-    /// primary value. No descriptors or representations are prepared. Swift-Liquid
-    /// validates the complete environment against `limits` before returning it.
+    /// This is the single entry point. Each present value is decorated, so ordinary access and
+    /// `.$value` use the same primary value. With no arguments no descriptors or representations
+    /// are prepared.
+    ///
+    /// - `descriptors`: collections whose directly authored property annotations (`title`,
+    ///   `description`, `deprecated`) become `$descriptor` values. Unknown names throw
+    ///   `ContentError.unknownCollection`.
+    /// - `markdown`: a host policy that prepares selected entries' existing Markdown and HTML. The
+    ///   source is the primary `body` value and the HTML is qualified as a flow fragment. Flat
+    ///   authored `body` fields in selected collections are errors; nested authored fields remain
+    ///   under `data.body`. The ordinary projection is unchanged.
+    /// - `limits`: Swift-Liquid's admission limits, `.site` by default, validated against the
+    ///   complete environment before it is returned.
+    ///
+    /// An entry that appears in its collection and in views is built once and shared.
     /// Values returned by custom filters are ordinary Liquid values.
-    /// - Throws: `ContentLiquidError` for a temporary-build limit, `CancellationError`, or `LiquidSystemEnvironment.AdmissionError`.
-    public func residentEnvironment(limits: LiquidSystemEnvironment.Limits = .site) throws -> LiquidSystemEnvironment {
-        var counts = try ProjectionCounts(options.residentProjectionLimits)
-        try counts.admit(slots: context.entries.count, collection: "projection")
-        let entries = try context.entries.map { entry in
-            try counts.admit(textBytes: entry.key.utf8.count, collection: "projection")
-            return LiquidSystemValue.Entry(entry.key, try residentValue(entry.value, counts: &counts, collection: "projection"))
-        }
-        return try LiquidSystemEnvironment(entries, limits: limits)
-    }
-
-    /// Prepares selected entries' existing Markdown and HTML using a host policy.
-    ///
-    /// The source is the primary `body` value and the existing HTML is qualified
-    /// as a flow fragment. Flat authored `body` fields in selected collections
-    /// are errors; nested authored fields remain under `data.body`. The default
-    /// resident environment and the ordinary projection are unchanged.
-    public func residentEnvironment(markdown policy: MarkdownPolicy,
-                                    limits: LiquidSystemEnvironment.Limits = .site) throws -> LiquidSystemEnvironment {
-        var counts = try ProjectionCounts(options.residentProjectionLimits)
-        return try prepareResident(markdown: policy, catalog: [:], descriptorLimits: .default, limits: limits, counts: &counts)
-    }
-
-    /// Admits directly authored property descriptors for the selected collections.
-    /// Descriptor preparation can be combined with an explicit Markdown policy.
-    /// Unknown collection names throw `ContentError.unknownCollection`.
-    public func residentEnvironment(descriptors collections: Set<String>, markdown: MarkdownPolicy? = nil,
+    /// - Throws: `ContentLiquidError` for a temporary-build limit, `ContentError`, `CancellationError`,
+    ///   or `LiquidSystemEnvironment.AdmissionError`.
+    public func residentEnvironment(descriptors collections: Set<String> = [], markdown: MarkdownPolicy? = nil,
                                     descriptorLimits: LiquidSystemDescriptor.Limits = .default,
                                     limits: LiquidSystemEnvironment.Limits = .site) throws -> LiquidSystemEnvironment {
         try Task.checkCancellation()
@@ -224,16 +221,32 @@ public struct ContentLiquid: Sendable {
                                  limits: LiquidSystemEnvironment.Limits, counts: inout ProjectionCounts) throws -> LiquidSystemEnvironment {
         let projector = Projector(options: options)
         try counts.admit(nodes: 4, slots: 2, textBytes: 16, collection: "projection")
+        // An entry shown in its collection and in views is built once and shared. A reuse at a
+        // deeper position still checks the depth its subtree reaches there.
+        var shared: [EntryKey: (value: LiquidSystemValue, height: Int)] = [:]
+        func resident(_ entry: ContentEntry, depth: Int) throws -> LiquidSystemValue {
+            let key = EntryKey(entry)
+            if let cached = shared[key] {
+                try counts.admit(depth: depth + cached.height, collection: entry.collection, location: entry.location)
+                return cached.value
+            }
+            let outer = counts.resetPeakDepth(to: depth)
+            let value = try projector.residentEntry(entry, policy: policy, annotations: catalog[entry.collection] ?? [:],
+                                                    descriptorLimits: descriptorLimits, counts: &counts, depth: depth)
+            shared[key] = (value, counts.peakDepth - depth)
+            counts.restorePeakDepth(outer)
+            return value
+        }
         var collections: [LiquidSystemValue.Entry] = []
         for name in snapshot.collectionNames {
             try Task.checkCancellation()
             try counts.admit(slots: 1, textBytes: name.utf8.count, collection: name)
             if let records = try? snapshot.records(name) {
                 try counts.admit(nodes: 2, slots: records.count, depth: 1, collection: name)
-                let entries = try records.map { try projector.residentEntry($0, policy: policy, annotations: catalog[name] ?? [:], descriptorLimits: descriptorLimits, counts: &counts, depth: 2) }
+                let entries = try records.map { try resident($0, depth: 2) }
                 collections.append(.init(name, residentArray(entries)))
             } else {
-                collections.append(.init(name, try projector.residentEntry(snapshot.document(name), policy: policy, annotations: catalog[name] ?? [:], descriptorLimits: descriptorLimits, counts: &counts, depth: 1)))
+                collections.append(.init(name, try resident(snapshot.document(name), depth: 1)))
             }
         }
         var views: [LiquidSystemValue.Entry] = []
@@ -247,13 +260,13 @@ public struct ContentLiquid: Sendable {
                     try counts.admit(nodes: 4, slots: 2, textBytes: 10, depth: 2, collection: view.collection)
                     try counts.admit(slots: group.entries.count, depth: 3, collection: view.collection)
                     let key = try projector.value(group.key, collection: view.collection, location: nil, pointer: "", counts: &counts, depth: 3)
-                    let entries = try group.entries.map { try projector.residentEntry($0, policy: policy, annotations: catalog[view.collection] ?? [:], descriptorLimits: descriptorLimits, counts: &counts, depth: 4) }
+                    let entries = try group.entries.map { try resident($0, depth: 4) }
                     return residentObject([.init("key", try residentValue(key, counts: &counts, collection: view.collection, depth: 3)), .init("entries", residentArray(entries))])
                 }
                 views.append(.init(name, residentArray(items)))
             } else {
                 try counts.admit(slots: view.entries.count, collection: view.collection)
-                views.append(.init(name, residentArray(try view.entries.map { try projector.residentEntry($0, policy: policy, annotations: catalog[view.collection] ?? [:], descriptorLimits: descriptorLimits, counts: &counts, depth: 2) })))
+                views.append(.init(name, residentArray(try view.entries.map { try resident($0, depth: 2) })))
             }
         }
         return try LiquidSystemEnvironment([
@@ -302,12 +315,29 @@ public struct ContentLiquid: Sendable {
     }
 }
 
+/// Identifies one entry of a snapshot, so collections and views can share its projection.
+struct EntryKey: Hashable {
+    let collection: String
+    let location: ContentLocation
+
+    init(_ entry: ContentEntry) { collection = entry.collection; location = entry.location }
+}
+
 /// Per-build logical counters. They are not shared with Liquid's native admission.
 struct ProjectionCounts {
     let limits: ContentLiquid.ProjectionLimits
     private(set) var nodes = 0
     private(set) var slots = 0
     private(set) var textBytes = 0
+    /// The deepest resident depth admitted since the last `resetPeakDepth(to:)`.
+    private(set) var peakDepth = 0
+
+    mutating func resetPeakDepth(to depth: Int) -> Int {
+        defer { peakDepth = depth }
+        return peakDepth
+    }
+
+    mutating func restorePeakDepth(_ outer: Int) { peakDepth = max(outer, peakDepth) }
 
     init(_ limits: ContentLiquid.ProjectionLimits) throws {
         try Task.checkCancellation()
@@ -337,6 +367,7 @@ struct ProjectionCounts {
         let slotCount = try checked(slots, newSlots, limits.maxSlots, "maxSlots")
         let byteCount = try checked(textBytes, newBytes, limits.maxTextBytes, "maxTextBytes")
         nodes = nodeCount; slots = slotCount; textBytes = byteCount
+        peakDepth = max(peakDepth, depth)
     }
 }
 
