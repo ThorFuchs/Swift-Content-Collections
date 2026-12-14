@@ -11,6 +11,7 @@ let package = Package(
         .library(name: "ContentCollectionsYAML", targets: ["ContentCollectionsYAML"]),
         .library(name: "ContentCollectionsTOML", targets: ["ContentCollectionsTOML"]),
         .library(name: "ContentCollectionsCSV", targets: ["ContentCollectionsCSV"]),
+        .library(name: "ContentCollectionsLiquid", targets: ["ContentCollectionsLiquid"]),
         .executable(name: "swift-content", targets: ["swift-content"]),
     ],
     dependencies: [
@@ -20,6 +21,7 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-YAML.git", .upToNextMinor(from: "0.1.2")),
         .package(url: "https://github.com/ThorFuchs/Swift-TOML.git", .upToNextMinor(from: "0.1.2")),
         .package(url: "https://github.com/ThorFuchs/Swift-CSV.git", .upToNextMinor(from: "0.1.2")),
+        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "2.0.0"),
         .package(url: "https://github.com/apple/swift-argument-parser.git", "1.6.0"..<"2.0.0"),
     ],
     targets: [
@@ -64,6 +66,15 @@ let package = Package(
                 .product(name: "CSV", package: "Swift-CSV"),
             ]
         ),
+        // Liquid integration. The core target never imports Liquid; only this target does.
+        .target(
+            name: "ContentCollectionsLiquid",
+            dependencies: [
+                "ContentCollections",
+                .product(name: "Liquid", package: "Swift-Liquid"),
+                .product(name: "JSON", package: "Swift-JSON"),
+            ]
+        ),
         // The CLI logic lives in a library target so tests can run commands in-process.
         .target(
             name: "ContentCLI",
@@ -102,6 +113,17 @@ let package = Package(
             dependencies: [
                 "ContentCollectionsMarkdown",
                 "ContentCollections",
+                .product(name: "JSON", package: "Swift-JSON"),
+            ]
+        ),
+        .testTarget(
+            name: "ContentCollectionsLiquidTests",
+            dependencies: [
+                "ContentCollectionsLiquid",
+                "ContentCollections",
+                "ContentCollectionsMarkdown",
+                "ContentCollectionsYAML",
+                .product(name: "Liquid", package: "Swift-Liquid"),
                 .product(name: "JSON", package: "Swift-JSON"),
             ]
         ),

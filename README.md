@@ -77,7 +77,7 @@ swift run swift-content export --root ./content --view publishedArticles
 
 The source reference declaration selects the target; bindings default to an error for a missing field. Set `"ifMissing": "null"` to opt into a JSON null. Transform paths are relative to the content root, read during each load, checked for regular files and finite byte limits, and decoded as exact UTF-8. Limits can be tightened with the optional `materializationLimits` manifest object. Confinement assumes a trusted local filesystem without adversarial concurrent changes; see [SPEC §9.3](Documentation/SPEC.md#93-native-single-collection-materialization).
 
-In Swift, `ContentStore(root:)` loads the same manifest and replaces its snapshot only after the entire candidate succeeds. The separate Liquid adapter can render prepared fields, output-schema descriptors and explicitly trusted Markdown bodies. See the [Blog example](Examples/Blog/README.md).
+In Swift, `ContentStore(root:)` loads the same manifest and replaces its snapshot only after the entire candidate succeeds. The `ContentCollectionsLiquid` product can render prepared fields, output-schema descriptors and explicitly trusted Markdown bodies. See the [Blog example](Examples/Blog/README.md).
 
 `swift-content` exits 0 on success, 1 for content, transform-file and runtime/output failures, 2 for usage, manifest, configuration or transform-compilation failures, and 130 on cancellation. `export --output` replaces the file atomically only after a successful load.
 
