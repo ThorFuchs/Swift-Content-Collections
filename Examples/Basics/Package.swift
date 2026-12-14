@@ -6,7 +6,7 @@ let package = Package(
     platforms: [.macOS(.v15)],
     dependencies: [
         .package(name: "Swift-Content-Collections", path: "../.."),
-        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", branch: "claude/4.0-wp3"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", revision: "f42baf46a1bb1cef3458e7834a1b065e36799698"), // Swift-Liquid 4.0 candidate; switch to from: "4.0.0" at release
     ],
     targets: [
         .executableTarget(name: "Basics", dependencies: [
