@@ -3,8 +3,8 @@ import PackageDescription
 
 let package = Package(
     name: "Swift-Content-Collections",
-    // Retain the established deployment floors for the supported format packages.
-    platforms: [.macOS("27.0"), .iOS("27.0")],
+    // Same floors as the first-party dependencies (Swift-JSON, Swift-YAML/TOML/CSV).
+    platforms: [.macOS(.v15), .iOS(.v18)],
     products: [
         .library(name: "ContentCollections", targets: ["ContentCollections"]),
         .library(name: "ContentCollectionsMarkdown", targets: ["ContentCollectionsMarkdown"]),
