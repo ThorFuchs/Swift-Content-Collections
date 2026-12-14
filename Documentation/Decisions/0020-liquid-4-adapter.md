@@ -1,6 +1,6 @@
 # 0020 — Liquid adapter on Swift-Liquid 4.0
 
-**Status:** Proposed (CC07). Builds against Swift-Liquid branch `claude/4.0-wp3`; the
+**Status:** Proposed (CC07). Pins the Swift-Liquid 4.0 candidate by revision (f42baf4, from branch `claude/4.0-wp3`, so the pin survives that branch being deleted on merge); the
 dependency switches to `from: "4.0.0"` before merge, once Swift-Liquid 4.0 is released.
 
 Swift-Liquid 4.0 moves to an `Int64` integer domain (its ADR 0003), takes Swift-JSON as a
