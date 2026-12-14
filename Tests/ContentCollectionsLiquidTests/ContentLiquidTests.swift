@@ -70,7 +70,7 @@ struct ContentLiquidTests {
         #expect(object["editor"] == .null)
         #expect(object["subtitle"] == nil)
         #expect(object["rating"] == .number(9.5))
-        #expect(liquid.entry("posts", id: "b").flatMap { if case .object(let o) = $0 { o["rating"] } else { nil } } == .integer(10))
+        #expect(liquid.entry("posts", id: "b").flatMap { if case .object(let o) = $0 { o["rating"] } else { nil } } == LiquidValue.integer(10))
         #expect(try await render("{% if collections.posts[0].editor == nil %}none{% endif %}", liquid) == "none")
     }
 

@@ -1,5 +1,5 @@
 {
-  "originHash" : "db77f7ad5f444e0d30d03dbbd99e54cf44603241bd6e73f16f86aa67e595c66c",
+  "originHash" : "7d3adc26eacb1be94974ac55451dadffe2445ccf35c6aea597bc73dc3943923a",
   "pins" : [
     {
       "identity" : "swift-argument-parser",
@@ -60,8 +60,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ThorFuchs/Swift-Liquid.git",
       "state" : {
-        "revision" : "390016a96a64a558bdc7844a0a456bf601156307",
-        "version" : "2.0.0"
+        "branch" : "claude/4.0-wp3",
+        "revision" : "f42baf46a1bb1cef3458e7834a1b065e36799698"
       }
     },
     {
