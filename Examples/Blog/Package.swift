@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "Blog",
-    platforms: [.macOS("27.0")],
+    platforms: [.macOS(.v15)],
     dependencies: [
         .package(name: "Swift-Content-Collections", path: "../.."),
         .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "2.0.0"),
