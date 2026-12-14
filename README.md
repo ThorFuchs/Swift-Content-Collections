@@ -1,10 +1,71 @@
 # Swift Content Collections
 
-Load JSON, Markdown, YAML, TOML and CSV into named, schema-validated collections. A successful load produces one immutable snapshot for a Liquid website, static build or app. No release has been published yet; [SPEC.md](Documentation/SPEC.md) is the binding specification.
+**Load JSON, Markdown, YAML, TOML and CSV into named, schema-validated collections, and render one immutable snapshot with Liquid.**
 
-Generation identities use the versioned `configuration.v2` encoding. This changes previously
-produced generation digests; consumers that persist them as cache keys must invalidate or recompute
-those entries. Generation values remain 64-character hexadecimal strings.
+[![CI](https://github.com/ThorFuchs/Swift-Content-Collections/actions/workflows/ci.yml/badge.svg)](https://github.com/ThorFuchs/Swift-Content-Collections/actions/workflows/ci.yml)
+[![Swift 6.4](https://img.shields.io/badge/Swift-6.4-F05138.svg)](https://www.swift.org)
+[![Platforms: macOS 15+ | iOS 18+ | Linux](https://img.shields.io/badge/platforms-macOS%2015%2B%20%7C%20iOS%2018%2B%20%7C%20Linux-lightgrey.svg)](#requirements)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
+A successful load produces one immutable snapshot for a Liquid website, a static build or
+an app. A failed load changes nothing: the previous snapshot stays in place.
+
+- **Schema-validated.** Every record is checked against a JSON Schema (Draft 2020-12)
+  before it enters a collection; references between collections are resolved and checked.
+- **Exact values.** Content is held as [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON)
+  values: numbers stay exact decimals, keys keep their order.
+- **Server-agnostic.** No web framework dependency. The snapshot works with Vapor,
+  Hummingbird, a static site build or an app.
+- **Library and CLI.** `ContentStore` in Swift, `swift-content check` and
+  `swift-content export` on the command line.
+
+> **Status:** pre-release, no version published yet. 1.0 follows the Swift-Liquid 4.0
+> release. [SPEC.md](Documentation/SPEC.md) is the binding specification.
+
+## Products
+
+| Product | What it adds |
+|---|---|
+| `ContentCollections` | Manifest, schema validation, references, prepared collections, views, `ContentStore` |
+| `ContentCollectionsMarkdown` | Markdown sources with frontmatter, GitHub Flavored Markdown via [Swift-GFM](https://github.com/ThorFuchs/Swift-GFM) |
+| `ContentCollectionsYAML` | YAML sources via [Swift-YAML](https://github.com/ThorFuchs/Swift-YAML) |
+| `ContentCollectionsTOML` | TOML sources via [Swift-TOML](https://github.com/ThorFuchs/Swift-TOML) |
+| `ContentCollectionsCSV` | CSV sources via [Swift-CSV](https://github.com/ThorFuchs/Swift-CSV) |
+| `ContentCollectionsLiquid` | Rendering a snapshot with [Swift-Liquid](https://github.com/ThorFuchs/Swift-Liquid) |
+| `swift-content` | Command-line tool: `check` and `export` |
+
+## Requirements
+
+| Requirement | Supported |
+|---|---|
+| Swift | 6.4 or later, Swift 6 language mode |
+| Apple platforms | macOS 15, iOS 18 and later; the libraries are built for iOS in CI |
+| Linux | x86_64 and arm64; CI runs the full test suite on Linux |
+| WebAssembly | not qualified yet |
+| Dependencies | Swift-JSON, Swift-GFM, Swift-YAML, Swift-TOML, Swift-CSV, Swift-Liquid (4.0 candidate), swift-crypto, swift-argument-parser; exact requirements in [Package.swift](Package.swift) |
+
+## Installation
+
+No version is published yet. To evaluate the package before 1.0, depend on `main`:
+
+```swift
+// Package.swift
+dependencies: [
+    .package(url: "https://github.com/ThorFuchs/Swift-Content-Collections.git", branch: "main"),
+],
+targets: [
+    .target(name: "App", dependencies: [
+        .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+        .product(name: "ContentCollectionsLiquid", package: "Swift-Content-Collections"),
+    ]),
+]
+```
+
+From 1.0 on, use `from: "1.0.0"`.
+
+Generation identities use the versioned `configuration.v2` encoding. Values produced with
+earlier development builds differ; consumers that persist them as cache keys must
+recompute them. Generation values remain 64-character hexadecimal strings.
 
 ## A declarative content project
 
@@ -82,6 +143,14 @@ In Swift, `ContentStore(root:)` loads the same manifest and replaces its snapsho
 `swift-content` exits 0 on success, 1 for content, transform-file and runtime/output failures, 2 for usage, manifest, configuration or transform-compilation failures, and 130 on cancellation. `export --output` replaces the file atomically only after a successful load.
 
 The earlier S00–S15 implementation remains at tag `archive/spec-v0-implementation`; [the audit](Documentation/Reviews/2026-11-14-ZERO-BASED-AUDIT.md) explains the v1 rescope.
+
+## Documentation
+
+- [SPEC.md](Documentation/SPEC.md): the binding specification
+- [Decisions](Documentation/Decisions/): architecture decision records
+- [Liquid adapter](Documentation/Liquid-Adapter.md)
+- [Examples](Examples/): Basics, Blog, Website
+- [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md): how to build, test and propose changes
 
 ## License
 
