@@ -40,7 +40,7 @@ The first consumers are:
 - No schema inference or freezing. An authored schema is required.
 - No custom transformation engine, implicit derivation, recursive materialization or arbitrary collection queries. Explicit materializations use Swift-JSON's released compiler (§9.3).
 - No image processing or media metadata.
-- No custom Liquid grammar or preprocessing. The optional adapter supports ordinary Liquid 2.0 values and Swift-Liquid's released closed-system profile.
+- No custom Liquid grammar or preprocessing. The optional adapter supports ordinary Liquid 4.0 values and Swift-Liquid's released closed-system profile.
 
 ---
 
@@ -675,7 +675,7 @@ public struct ContentLoadFailure: Error, Sendable { public let errors: [ContentE
 
 ## 13. Liquid adapter
 
-The adapter is the `ContentCollectionsLiquid` product of this package (ADR 0018). Only that target depends on Swift-Liquid 2.x; the `ContentCollections` core target never imports Liquid. Usage notes: [Liquid-Adapter.md](Liquid-Adapter.md).
+The adapter is the `ContentCollectionsLiquid` product of this package (ADR 0018). Only that target depends on Swift-Liquid 4.x; the `ContentCollections` core target never imports Liquid. Usage notes: [Liquid-Adapter.md](Liquid-Adapter.md).
 
 `ContentLiquid.Options` supplies independent `projectionLimits` and `residentProjectionLimits`.
 Each temporary build has inclusive logical ceilings for constructed nodes (default 1,000,000),
@@ -707,7 +707,7 @@ For resident system-value rendering, explicitly prepare an environment and use
 Swift-Liquid's closed-system rendering entry point:
 
 ```swift
-let environment = try liquid.residentEnvironment() // accepts LiquidSystemEnvironment.Limits
+let environment = try liquid.residentEnvironment() // LiquidSystemEnvironment.Limits, `.site` by default
 let template = try LiquidTemplate("{{ collections.site.title.$value }}", extensionProfile: .closedSystemV1)
 let registry = try LiquidTemplateRegistry([])
 let output = try await engine.render(template, environment: environment, registry: registry)
@@ -805,8 +805,8 @@ A data field named `id`, `content` or `source` is a projection error. So is a do
 
 ### Numbers
 
-Liquid uses `Int` and `Double`, so the adapter needs an explicit policy:
-- `.lossless` (the default): an integer that fits `Int` becomes an `Int`. A decimal becomes a `Double` if Swift's shortest text for that `Double` denotes the same decimal value (`0.1` does, `0.10000000000000000001` does not). Anything else is a `ContentLiquidError` that names the collection, file and pointer.
+Liquid 4.0 uses `Int64` and `Double`, so the adapter needs an explicit policy:
+- `.lossless` (the default): Swift-Liquid's `LiquidJSONNumberPolicy.shortestRoundTrip`. An integer that fits `Int64` becomes an `Int64`. A decimal becomes a `Double` if Swift's shortest text for that `Double` denotes the same decimal value (`0.1` does, `0.10000000000000000001` does not). Anything else is a `ContentLiquidError` that names the collection, file and pointer.
 - `.string`: numbers that are not losslessly representable are passed as their exact decimal text.
 
 `null` stays `null`; a missing field stays missing.
@@ -859,7 +859,7 @@ The executable is `swift-content` (target `ContentCLI` holds the logic; ADR 0006
 - Swift tools 6.4, Swift 6 language mode.
 - macOS 15+, iOS 18+ and Linux, the same floors as Swift-JSON and the format packages (ADR 0019). Linux is required for Vapor deployment. WASI is a goal once the package has no C dependencies (swift-crypto goes with Swift-JSON 1.13).
 - CI runs `swift build` and `swift test` on macOS and Linux.
-- Minimum dependencies are Swift-JSON 1.12.1, Swift-GFM 1.3.0, Swift-Liquid 2.0.0, and Swift-YAML, Swift-TOML and Swift-CSV 0.1.2. Stable dependencies use compatible major-version ranges; the format packages use compatible 0.1.x ranges. Lockfiles record the concrete qualified graph.
+- Minimum dependencies are Swift-JSON 1.12.1, Swift-GFM 1.3.0, Swift-Liquid 4.0.0, and Swift-YAML, Swift-TOML and Swift-CSV 0.1.2. Stable dependencies use compatible major-version ranges; the format packages use compatible 0.1.x ranges. Lockfiles record the concrete qualified graph.
 
 ---
 

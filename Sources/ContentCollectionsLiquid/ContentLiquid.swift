@@ -19,7 +19,7 @@ public struct ContentLiquidError: Error, Sendable, Hashable, CustomStringConvert
     }
 }
 
-/// Exposes one `ContentSnapshot` to Liquid as plain Liquid 2.0 values.
+/// Exposes one `ContentSnapshot` to Liquid as plain Liquid 4.0 values.
 ///
 /// The projection is computed once, in the initializer, so rendering never touches files or another generation.
 ///
@@ -45,10 +45,10 @@ public struct ContentLiquid: Sendable {
             self.maxTextBytes = maxTextBytes; self.maxDepth = maxDepth
         }
     }
-    /// How exact JSON numbers become Liquid's `Int` / `Double`.
+    /// How exact JSON numbers become Liquid's `Int64` / `Double`.
     public enum NumberPolicy: Sendable, Hashable {
-        /// Integers that fit `Int` become `.integer`; other numbers become `.number` only if the `Double` round-trips
-        /// to the same decimal value (`0.1` does, `0.10000000000000000001` does not).
+        /// Swift-Liquid's `shortestRoundTrip` rule: integers that fit `Int64` become `.integer`; other numbers become
+        /// `.number` only if the `Double` round-trips to the same decimal value (`0.1` does, `0.10000000000000000001` does not).
         /// Anything else is a projection error naming the field.
         case lossless
         /// Like `.lossless`, but numbers that are not exactly representable are passed as their exact decimal text.
@@ -179,7 +179,7 @@ public struct ContentLiquid: Sendable {
     /// validates the complete environment against `limits` before returning it.
     /// Values returned by custom filters are ordinary Liquid values.
     /// - Throws: `ContentLiquidError` for a temporary-build limit, `CancellationError`, or `LiquidSystemEnvironment.AdmissionError`.
-    public func residentEnvironment(limits: LiquidSystemEnvironment.Limits = .default) throws -> LiquidSystemEnvironment {
+    public func residentEnvironment(limits: LiquidSystemEnvironment.Limits = .site) throws -> LiquidSystemEnvironment {
         var counts = try ProjectionCounts(options.residentProjectionLimits)
         try counts.admit(slots: context.entries.count, collection: "projection")
         let entries = try context.entries.map { entry in
@@ -196,7 +196,7 @@ public struct ContentLiquid: Sendable {
     /// are errors; nested authored fields remain under `data.body`. The default
     /// resident environment and the ordinary projection are unchanged.
     public func residentEnvironment(markdown policy: MarkdownPolicy,
-                                    limits: LiquidSystemEnvironment.Limits = .default) throws -> LiquidSystemEnvironment {
+                                    limits: LiquidSystemEnvironment.Limits = .site) throws -> LiquidSystemEnvironment {
         var counts = try ProjectionCounts(options.residentProjectionLimits)
         return try prepareResident(markdown: policy, catalog: [:], descriptorLimits: .default, limits: limits, counts: &counts)
     }
@@ -206,7 +206,7 @@ public struct ContentLiquid: Sendable {
     /// Unknown collection names throw `ContentError.unknownCollection`.
     public func residentEnvironment(descriptors collections: Set<String>, markdown: MarkdownPolicy? = nil,
                                     descriptorLimits: LiquidSystemDescriptor.Limits = .default,
-                                    limits: LiquidSystemEnvironment.Limits = .default) throws -> LiquidSystemEnvironment {
+                                    limits: LiquidSystemEnvironment.Limits = .site) throws -> LiquidSystemEnvironment {
         try Task.checkCancellation()
         var counts = try ProjectionCounts(options.residentProjectionLimits)
         try counts.admit(slots: collections.count, collection: "projection")
@@ -507,15 +507,15 @@ struct Projector {
     }
 
     func number(_ number: JSONNumber, collection: String, location: ContentLocation?, pointer: String) throws -> LiquidValue {
-        try Task.checkCancellation()
-        if number.isInteger, let integer = try? number.integer(as: Int.self) { return .integer(integer) }
-        try Task.checkCancellation()
-        // A decimal round-trips when Swift's shortest Double text denotes the same value (0.1 does; 0.10000000000000000001 does not).
-        if let double = try? number.doubleValue(policy: .rounded), double.isFinite,
-           let back = try? JSONNumber(parsing: "\(double)"), back == number {
-            return .number(double)
+        // Swift-Liquid 4.0 owns the number rule: integers must fit Int64, decimals convert only
+        // when the shortest Double spelling denotes the same value (0.1 does; 0.10000000000000000001 does not).
+        do {
+            return try LiquidValue(.number(number), numbers: .shortestRoundTrip)
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch {
+            try Task.checkCancellation()
         }
-        try Task.checkCancellation()
         switch options.numbers {
         case .string:
             let text = (try? number.numericText(style: .preserved)) ?? number.originalLexeme ?? ""
@@ -525,7 +525,7 @@ struct Projector {
             let text = (try? number.numericText(style: .preserved)) ?? "number"
             try Task.checkCancellation()
             throw ContentLiquidError(collection: collection, location: location, pointer: pointer,
-                                     message: "\(text) cannot be represented exactly as a Liquid Int or Double; use the .string number policy or store it as a string")
+                                     message: "\(text) cannot be represented exactly as a Liquid Int64 or Double; use the .string number policy or store it as a string")
         }
     }
 

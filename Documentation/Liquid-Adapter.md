@@ -1,6 +1,6 @@
 # ContentCollectionsLiquid
 
-Exposes a `ContentSnapshot` to [Swift-Liquid](https://github.com/ThorFuchs/Swift-Liquid) 2.x as ordinary values or a resident system-value environment. It is the `ContentCollectionsLiquid` product of this package; the `ContentCollections` core target never imports Liquid.
+Exposes a `ContentSnapshot` to [Swift-Liquid](https://github.com/ThorFuchs/Swift-Liquid) 4.x as ordinary values or a resident system-value environment. It is the `ContentCollectionsLiquid` product of this package; the `ContentCollections` core target never imports Liquid.
 
 ```swift
 let liquid = try ContentLiquid(snapshot: snapshot)            // projected once per snapshot
@@ -10,7 +10,7 @@ let html = try await liquid.engine().render(template: source, context: liquid.co
 For the explicitly selected closed-system profile:
 
 ```swift
-let environment = try liquid.residentEnvironment() // optionally pass LiquidSystemEnvironment.Limits
+let environment = try liquid.residentEnvironment() // `.site` limits by default; pass LiquidSystemEnvironment.Limits to change them
 let template = try LiquidTemplate("{{ collections.site.title.$value }}", extensionProfile: .closedSystemV1)
 let output = try await liquid.engine().render(template, environment: environment, registry: LiquidTemplateRegistry([]))
 ```
@@ -19,7 +19,9 @@ The resident projection retains the same data and policies as the ordinary conte
 Each present value supports `.$value`, which extracts an ordinary value and removes
 decorations from its subtree. Custom filter results are ordinary values. The default
 environment prepares no descriptors or representations. Swift-Liquid admits the
-environment under its own limits. Neither projection
+environment under its own limits, by default `LiquidSystemEnvironment.Limits.site`, which
+holds a site of about 1,000 Markdown entries shown in a collection and several views;
+`.default` is too small for that. Neither projection
 consumption nor rendering reads files. The resident tree is built in memory before
 admission, so Liquid's admission limits do not cap that temporary construction.
 
@@ -72,6 +74,6 @@ apply without truncation. As above, they do not cap temporary tree construction.
 - `collections.<name>`: array of entries (records) or one entry (document); `views.<name>`: entries, or `{ key, entries }` groups.
 - Entries are their data fields plus `id`, `content` (Markdown HTML) and `source`; use `.nested` projection to put data under `data`.
 - `{{ post.author | content_ref: "authors" }}` and `{{ post.tags | content_refs: "tags" }}` look up entries in the same snapshot.
-- Numbers: `.lossless` (default) passes integers as `Int` and decimals whose `Double` round-trips; anything else is an error naming the field. `.string` passes those as exact decimal text instead.
+- Numbers: `.lossless` (default) uses Swift-Liquid's `LiquidJSONNumberPolicy.shortestRoundTrip`: integers that fit `Int64` become `.integer`, decimals whose shortest `Double` spelling denotes the same value become `.number`; anything else is an error naming the field. `.string` passes those as exact decimal text instead.
 
 See Documentation/SPEC.md §13, `Examples/Basics` for the resident example, and `Examples/Website` for a Vapor site.
