@@ -675,7 +675,7 @@ public struct ContentLoadFailure: Error, Sendable { public let errors: [ContentE
 
 ## 13. Liquid adapter
 
-The adapter is a separate package under `Integrations/Swift-Content-Collections-Liquid`. It depends on Swift-Liquid 2.x and this package.
+The adapter is the `ContentCollectionsLiquid` product of this package (ADR 0018). Only that target depends on Swift-Liquid 2.x; the `ContentCollections` core target never imports Liquid. Usage notes: [Liquid-Adapter.md](Liquid-Adapter.md).
 
 `ContentLiquid.Options` supplies independent `projectionLimits` and `residentProjectionLimits`.
 Each temporary build has inclusive logical ceilings for constructed nodes (default 1,000,000),
@@ -852,7 +852,7 @@ The executable is `swift-content` (target `ContentCLI` holds the logic; ADR 0006
 | `ContentCollectionsTOML` | ContentCollections, Swift-TOML | TOML format |
 | `ContentCollectionsCSV` | ContentCollections, Swift-CSV (`CSV` product only) | CSV format with empty-cell policy and schema-directed typing |
 | `swift-content` (executable) | `ContentCLI` (all format targets, swift-argument-parser) | CLI |
-| *Separate package* `Swift-Content-Collections-Liquid` | ContentCollections, Swift-Liquid | Liquid adapter |
+| `ContentCollectionsLiquid` | ContentCollections, Swift-Liquid | Liquid adapter |
 
 ### Platforms and tooling
 

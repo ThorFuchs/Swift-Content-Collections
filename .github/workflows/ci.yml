@@ -36,10 +36,6 @@ jobs:
         run: swift build -c release --force-resolved-versions && swift test -c release --force-resolved-versions
       - name: Core tests (debug)
         run: swift test --force-resolved-versions
-      - name: Liquid adapter tests (release and debug)
-        run: |
-          swift test -c release --force-resolved-versions --package-path Integrations/Swift-Content-Collections-Liquid
-          swift test --force-resolved-versions --package-path Integrations/Swift-Content-Collections-Liquid
       - name: CLI, examples and Website HTTP checks
         run: bash Scripts/qualify-examples.sh
 
@@ -54,7 +50,5 @@ jobs:
       - run: swift --version
       - name: Core tests (release)
         run: swift build -c release --force-resolved-versions && swift test -c release --force-resolved-versions
-      - name: Liquid adapter tests (release)
-        run: swift test -c release --force-resolved-versions --package-path Integrations/Swift-Content-Collections-Liquid
       - name: CLI, examples and Website HTTP checks
         run: bash Scripts/qualify-examples.sh

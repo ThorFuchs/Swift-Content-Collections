@@ -1,6 +1,6 @@
 # ContentCollectionsLiquid
 
-Exposes a `ContentSnapshot` to [Swift-Liquid](https://github.com/ThorFuchs/Swift-Liquid) 2.x as ordinary values or a resident system-value environment. A separate package, so the core never depends on Liquid.
+Exposes a `ContentSnapshot` to [Swift-Liquid](https://github.com/ThorFuchs/Swift-Liquid) 2.x as ordinary values or a resident system-value environment. It is the `ContentCollectionsLiquid` product of this package; the `ContentCollections` core target never imports Liquid.
 
 ```swift
 let liquid = try ContentLiquid(snapshot: snapshot)            // projected once per snapshot

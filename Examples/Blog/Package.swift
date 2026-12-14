@@ -6,7 +6,6 @@ let package = Package(
     platforms: [.macOS("27.0")],
     dependencies: [
         .package(name: "Swift-Content-Collections", path: "../.."),
-        .package(name: "Swift-Content-Collections-Liquid", path: "../../Integrations/Swift-Content-Collections-Liquid"),
         .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "2.0.0"),
     ],
     targets: [
@@ -21,7 +20,7 @@ let package = Package(
             .product(name: "ContentCollectionsMarkdown", package: "Swift-Content-Collections"),
             .product(name: "ContentCollectionsYAML", package: "Swift-Content-Collections"),
             .product(name: "ContentCollectionsTOML", package: "Swift-Content-Collections"),
-            .product(name: "ContentCollectionsLiquid", package: "Swift-Content-Collections-Liquid"),
+            .product(name: "ContentCollectionsLiquid", package: "Swift-Content-Collections"),
             .product(name: "Liquid", package: "Swift-Liquid"),
         ]),
         .executableTarget(name: "ResidentMarkdown", dependencies: [
@@ -29,7 +28,7 @@ let package = Package(
             .product(name: "ContentCollectionsMarkdown", package: "Swift-Content-Collections"),
             .product(name: "ContentCollectionsYAML", package: "Swift-Content-Collections"),
             .product(name: "ContentCollectionsTOML", package: "Swift-Content-Collections"),
-            .product(name: "ContentCollectionsLiquid", package: "Swift-Content-Collections-Liquid"),
+            .product(name: "ContentCollectionsLiquid", package: "Swift-Content-Collections"),
             .product(name: "Liquid", package: "Swift-Liquid"),
         ]),
     ]
