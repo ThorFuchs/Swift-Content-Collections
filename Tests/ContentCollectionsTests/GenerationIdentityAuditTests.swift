@@ -1,5 +1,4 @@
 @testable import ContentCollections
-import Crypto
 import Foundation
 import JSON
 import Testing
@@ -34,7 +33,7 @@ struct GenerationIdentityAuditTests {
     }
 
     @Test("the sealed legacy fixture remains verifiable without relabeling it as v2")
-    func legacyGolden() {
+    func legacyGolden() throws {
         var bytes = Data()
         func append(_ tag: String, _ payload: String) {
             let content = Array(payload.utf8)
@@ -44,7 +43,7 @@ struct GenerationIdentityAuditTests {
         append("configuration", "limits 8388608 268435456 50000 200000 128\ncollection items records format=json-v1/perFile schema=schema.json id=none\n  source file(input.json)")
         append("file\u{0}items\u{0}schema.json", objectSchema)
         append("file\u{0}items\u{0}input.json", #"{"a":1,"b":1}"#)
-        let legacy = SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
+        let legacy = try JSONSHA256.digest(Array(bytes)).hexadecimal
         #expect(legacy == "efb1b40767041e0530697af08a933f6950d250f724c7861cf758f2543a650390")
         #expect(legacy != "f888977a19cba7c41c4b17f6b7e416405f1a16a65129566cb93fe6721a55d84c")
     }
@@ -71,10 +70,10 @@ struct GenerationIdentityAuditTests {
         """
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
             .deletingLastPathComponent().appendingPathComponent("Examples/Blog/content", isDirectory: true)
-        var digest = SHA256()
+        let digest = GenerationDigest()
         func append(_ tag: String, _ bytes: Data) {
-            digest.update(data: Data("\(tag)\u{0}\(bytes.count)\u{0}".utf8))
-            digest.update(data: bytes)
+            digest.update(Array("\(tag)\u{0}\(bytes.count)\u{0}".utf8))
+            digest.update(Array(bytes))
         }
         append("configuration", Data(legacy.utf8))
         let paths: [(String, [String])] = [
@@ -86,7 +85,7 @@ struct GenerationIdentityAuditTests {
         for (collection, names) in paths {
             for name in names { append("file\u{0}\(collection)\u{0}\(name)", try Data(contentsOf: root.appendingPathComponent(name))) }
         }
-        let result = digest.finalize().map { String(format: "%02x", $0) }.joined()
+        let result = try digest.finalize()
         #expect(result == "60a015dfd2714b0892167025cad59e39ce00b0686832db205175ede872c31296")
     }
 
@@ -395,7 +394,7 @@ struct GenerationIdentityAuditTests {
 
     @Test("configuration framing enforces its checked aggregate work ceiling")
     func configurationWorkLimit() throws {
-        var encoder = ConfigurationIdentityEncoder(hasher: SHA256(), maximumWork: 32)
+        var encoder = ConfigurationIdentityEncoder(hasher: GenerationDigest(), maximumWork: 32)
         let error = try #require(throws: ContentError.self) { try encoder.encode(configuration()) }
         #expect(error.code == .limitExceeded)
         #expect(error.message.contains("identity"))
