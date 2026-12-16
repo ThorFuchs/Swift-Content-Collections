@@ -42,7 +42,7 @@ an app. A failed load changes nothing: the previous snapshot stays in place.
 | Apple platforms | macOS 15, iOS 18 and later; the libraries are built for iOS in CI |
 | Linux | x86_64 and arm64; CI runs the full test suite on Linux |
 | WebAssembly | not qualified yet |
-| Dependencies | Swift-JSON, Swift-GFM, Swift-YAML, Swift-TOML, Swift-CSV, Swift-Liquid (4.0 candidate), swift-crypto, swift-argument-parser; exact requirements in [Package.swift](Package.swift) |
+| Dependencies | Swift-JSON, Swift-GFM, Swift-YAML, Swift-TOML, Swift-CSV, Swift-Liquid (4.0 candidate), swift-argument-parser; exact requirements in [Package.swift](Package.swift) |
 
 ## Installation
 

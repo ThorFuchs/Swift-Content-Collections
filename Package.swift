@@ -15,8 +15,7 @@ let package = Package(
         .executable(name: "swift-content", targets: ["swift-content"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "1.12.1"),
-        .package(url: "https://github.com/apple/swift-crypto.git", "4.0.0"..<"6.0.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "1.13.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-GFM.git", from: "1.3.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-YAML.git", .upToNextMinor(from: "0.1.2")),
         .package(url: "https://github.com/ThorFuchs/Swift-TOML.git", .upToNextMinor(from: "0.1.2")),
@@ -31,7 +30,6 @@ let package = Package(
                 .product(name: "JSON", package: "Swift-JSON"),
                 .product(name: "JSONSchema", package: "Swift-JSON"),
                 .product(name: "JSONTransform", package: "Swift-JSON"),
-                .product(name: "Crypto", package: "swift-crypto"),
             ]
         ),
         .target(

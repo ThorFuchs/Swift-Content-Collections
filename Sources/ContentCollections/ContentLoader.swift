@@ -1,4 +1,3 @@
-import Crypto
 import Foundation
 import JSON
 import JSONTransform
@@ -130,7 +129,13 @@ public struct ContentLoader: Sendable {
         }
         var referenceMap: [String: [ContentReference]] = [:]
         for definition in configuration.collections { referenceMap[definition.name] = definition.references.references }
-        let snapshot = ContentSnapshot(generation: run.generation(), loadedAt: Date(),
+        let generation: ContentGeneration
+        do { generation = try run.generation() } catch let error as ContentError {
+            try Task.checkCancellation()
+            run.collector.add(error)
+            throw run.collector.failure()
+        }
+        let snapshot = ContentSnapshot(generation: generation, loadedAt: Date(),
                                        collectionNames: configuration.collections.map(\.name) + configuration.materializations.map(\.name), collections: stored,
                                        annotationCatalog: run.annotationCatalog,
                                        references: referenceMap, views: views, viewNames: configuration.views.map(\.name), limits: limits)
@@ -146,7 +151,7 @@ private struct LoadRun {
     let root: ContentRoot
     let limits: ContentLimits
     var collector: ErrorCollector
-    private var hasher = SHA256()
+    private let hasher = GenerationDigest()
     private var totalBytes = 0
     private var filesRead = 0
     private var discovery = DirectoryDiscovery()
@@ -161,18 +166,17 @@ private struct LoadRun {
 
     mutating func hash(_ tag: String, _ bytes: some Sequence<UInt8>) {
         let payload = Array(bytes)
-        hasher.update(data: Array("\(tag)\u{0}\(payload.count)\u{0}".utf8))
-        hasher.update(data: payload)
+        hasher.update(Array("\(tag)\u{0}\(payload.count)\u{0}".utf8))
+        hasher.update(payload)
     }
 
     mutating func hashConfiguration(_ configuration: ContentConfiguration) throws {
         var encoder = ConfigurationIdentityEncoder(hasher: hasher)
         try encoder.encode(configuration)
-        hasher = encoder.hasher
     }
 
-    func generation() -> ContentGeneration {
-        ContentGeneration(hex: hasher.finalize().map { String(format: "%02x", $0) }.joined())
+    func generation() throws -> ContentGeneration {
+        ContentGeneration(hex: try hasher.finalize())
     }
 
     /// Records an error that makes further work pointless, then stops the load.

@@ -848,7 +848,7 @@ The executable is `swift-content` (target `ContentCLI` holds the logic; ADR 0006
 
 | Product / target | Depends on | Contents |
 |---|---|---|
-| `ContentCollections` | Swift-JSON (`JSON`, `JSONSchema`, `JSONTransform`), swift-crypto | Configuration, loader, JSON format, schemas, identity, references, views, snapshot, store, errors |
+| `ContentCollections` | Swift-JSON (`JSON`, `JSONSchema`, `JSONTransform`) | Configuration, loader, JSON format, schemas, identity, references, views, snapshot, store, errors |
 | `ContentCollectionsMarkdown` | ContentCollections, Swift-GFM | Markdown + frontmatter format; the frontmatter decoder is injected |
 | `ContentCollectionsYAML` | ContentCollections, Swift-YAML | YAML format and the `.yaml` frontmatter decoder |
 | `ContentCollectionsTOML` | ContentCollections, Swift-TOML | TOML format |
@@ -859,7 +859,7 @@ The executable is `swift-content` (target `ContentCLI` holds the logic; ADR 0006
 ### Platforms and tooling
 
 - Swift tools 6.4, Swift 6 language mode.
-- macOS 15+, iOS 18+ and Linux, the same floors as Swift-JSON and the format packages (ADR 0019). Linux is required for Vapor deployment. WASI is a goal once the package has no C dependencies (swift-crypto goes with Swift-JSON 1.13).
+- macOS 15+, iOS 18+ and Linux, the same floors as Swift-JSON and the format packages (ADR 0019). Linux is required for Vapor deployment. WASI is a goal; since swift-crypto was replaced by Swift-JSON's `JSONSHA256` (1.13) the package has no C dependencies.
 - CI runs `swift build` and `swift test` on macOS and Linux.
 - Minimum dependencies are Swift-JSON 1.12.1, Swift-GFM 1.3.0, Swift-Liquid 4.0.0, and Swift-YAML, Swift-TOML and Swift-CSV 0.1.2. Stable dependencies use compatible major-version ranges; the format packages use compatible 0.1.x ranges. Lockfiles record the concrete qualified graph.
 

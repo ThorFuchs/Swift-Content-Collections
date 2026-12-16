@@ -1,15 +1,14 @@
-import Crypto
 import Foundation
 import JSON
 
 /// The v2 configuration domain is a sequence of typed, length-framed fields.
 /// Human-readable descriptions never participate in identity.
 struct ConfigurationIdentityEncoder {
-    var hasher: SHA256
+    let hasher: GenerationDigest
     private var work: UInt64 = 0
     private let maximumWork: UInt64
 
-    init(hasher: SHA256, maximumWork: UInt64 = JSONLimits.offline[.workUnits]) {
+    init(hasher: GenerationDigest, maximumWork: UInt64 = JSONLimits.offline[.workUnits]) {
         self.hasher = hasher
         self.maximumWork = maximumWork
     }
@@ -28,8 +27,8 @@ struct ConfigurationIdentityEncoder {
         let (amount, overflow) = UInt64(prefix.count).addingReportingOverflow(UInt64(bytes.count))
         guard !overflow else { throw ContentError(.limitExceeded, "configuration identity size overflow") }
         try charge(amount)
-        hasher.update(data: prefix)
-        hasher.update(data: Array(bytes))
+        hasher.update(prefix)
+        hasher.update(bytes)
     }
 
     private mutating func text(_ tag: String, _ value: String) throws { try field(tag, value.utf8) }
