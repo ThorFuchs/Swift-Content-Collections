@@ -51,6 +51,9 @@ public struct ContentLoader: Sendable {
             throw collector.failure()
         }
         run.hashMaterializations(configuration)
+        run.formatAssertion = configuration.formatAssertion
+        // Hashed only when on, so configurations that leave it off keep their generations.
+        if configuration.formatAssertion { run.hash("schema.formatAssertion", [UInt8(1)]) }
         var stored: [String: ContentSnapshot.Stored] = [:]
         // Entries that passed their own checks, also for collections that failed elsewhere,
         // so their references are still reported in the same run.
@@ -159,6 +162,7 @@ private struct LoadRun {
     private var schemas: [JSONKey: ContentSchema?] = [:]
     private var transformFiles: [JSONKey: [UInt8]] = [:]
     var annotationCatalog: [String: [JSONKey: ContentPropertyAnnotations]] = [:]
+    var formatAssertion = false
 
     init(root: ContentRoot, limits: ContentLimits, collector: ErrorCollector) {
         self.root = root; self.limits = limits; self.collector = collector
@@ -630,6 +634,7 @@ private struct LoadRun {
             let url = try root.checkedFile(path)
             if let bytes = try read(url, path: path, collection: collection) {
                 compiled = try ContentSchema.compile(bytes, path: path.string, limits: limits)
+                compiled?.formatAssertion = formatAssertion
             }
         } catch let error as ContentError {
             try Task.checkCancellation()

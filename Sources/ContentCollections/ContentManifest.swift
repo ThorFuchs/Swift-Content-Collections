@@ -160,9 +160,12 @@ private struct ManifestReader {
     // MARK: Structure
 
     mutating func configuration(_ root: JSON) -> ContentConfiguration? {
-        guard let top = object(root, at: [], allowed: ["version", "collections", "views", "limits", "materializations", "materializationLimits"]) else {
+        guard let top = object(root, at: [], allowed: ["$schema", "version", "collections", "views", "limits", "materializations", "materializationLimits", "formatAssertion"]) else {
             fail("manifest must be a JSON object", at: []); return nil
         }
+        // `$schema` only lets editors find Schemas/content.schema.json; it has no effect.
+        _ = string(top["$schema"], at: ["$schema"])
+        let formatAssertion = bool(top["formatAssertion"], at: ["formatAssertion"]) ?? false
         if top["version"] == nil {
             fail("required key 'version' is missing", at: ["version"])
         } else if let version = int(top["version"], at: ["version"]), version != 1 {
@@ -237,7 +240,8 @@ private struct ManifestReader {
                 maxReferenceItems: read("maxReferenceItems", defaults.maxReferenceItems))
         }
         let result = ContentConfiguration(collections: collections, materializations: materializations, views: views,
-                                          limits: limits, materializationLimits: materializationLimits)
+                                          limits: limits, materializationLimits: materializationLimits,
+                                          formatAssertion: formatAssertion)
         validateMaterializationDeclarations(result)
         return result
     }

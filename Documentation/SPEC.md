@@ -153,6 +153,9 @@ let configuration = ContentConfiguration(
 - `materializations` is an ordered object. Each declaration requires `from`, root-relative `transform` file and `schema`; its ordered `bindings` object maps ASCII variable names to `reference` and optional `ifMissing` (`error` or `null`). References must exactly match declarations on the base source.
 - Optional `materializationLimits` accepts the established load-wide limit names as finite nonnegative integers. Omitted values use the Swift defaults. Native per-definition metric configuration remains a Swift API.
 - Manifest decoding does not read transform files. Malformed declarations report manifest-relative locations and JSON Pointers.
+- Optional top-level `$schema` is a string for editors. The loader checks its type and otherwise ignores it; it does not enter the generation.
+- Optional top-level `formatAssertion` is a boolean (default `false`), see §8.
+- `Schemas/content.schema.json` (Draft 2020-12) describes this grammar for editors and other tools: `"$schema": "https://raw.githubusercontent.com/ThorFuchs/Swift-Content-Collections/main/Schemas/content.schema.json"`. The loader stays the authority; tests keep the schema in step with it (every committed manifest is valid, structural mistakes are invalid). Format options are only described as one-key objects, because format targets register their own options.
 
 ---
 
@@ -320,6 +323,7 @@ The new parser packages must satisfy these rules.
   - Schema-cache paths use exact UTF-8 identity: canonically equivalent but byte-distinct paths never share a validator or annotation catalogue.
 - `$ref` may point inside the same file. It may also point to another schema file listed under `schemas` in the configuration; those files are registered offline. Remote references are an error.
 - Validation errors are reported with the entry location, the instance JSON Pointer, the schema keyword location and a message. Annotations never change data.
+- **`format`:** by default the `format` keyword is an annotation only (Draft 2020-12 format-annotation vocabulary). `ContentConfiguration.formatAssertion = true` (manifest `"formatAssertion": true`) asserts the formats Swift-JSON knows (for example `date`, `date-time`, `email`, `uri`, `uuid`); a mismatch is a `schemaViolation` at the instance pointer. Unknown formats stay annotations. The setting applies to every collection and materialization schema of the load. `true` adds the tagged field `schema.formatAssertion` to the generation configuration; `false` adds nothing, so existing generations are unchanged.
 - Each successful snapshot retains a compact per-collection catalogue of direct
   authored `properties` annotations from the schema used for validation. Only
   string `title`, string `description` and boolean `deprecated` are retained;
