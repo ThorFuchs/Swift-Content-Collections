@@ -98,6 +98,14 @@ struct TSVFormatTests {
         #expect(first.members.map(\.key.string) == ["id", "name", "price", "stock", "note"])   // header order
     }
 
+    @Test("backslash sequences are not escapes, spaces are not trimmed, and a quoted empty field is an empty cell")
+    func noBackslashEscapes() async throws {
+        let text = "id\tname\tnote\n0017\t a\\tb \t\"\"\n"
+        let items = try await ContentLoader(files: try tsvFiles(text), configuration: swiftConfiguration()).load().records("items")
+        #expect(try items[0].value(at: "/name") == .value(#" a\tb "#))   // backslash and t, surrounded by spaces
+        #expect(try items[0].value(at: "/note") == .absent)              // "" is empty, so emptyCell: missing omits it
+    }
+
     @Test("a zero-padded ID stays the string 0017; schema typing keeps numbers beyond binary64 precision exact")
     func exactValues() async throws {
         let items = try await ContentLoader(files: try tsvFiles(), configuration: swiftConfiguration()).load().records("items")

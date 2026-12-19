@@ -86,7 +86,7 @@ let configuration = ContentConfiguration(
                  id: .field("/slug")),
         .records("products",
                  sources: [.file("data/products.csv")],
-                 format: .csv(.init(header: .required, emptyCell: .missing, typing: .schema)),
+                 format: .csv(emptyCell: .missing, typing: .schema),
                  schema: "schemas/product.schema.json",
                  id: .field("/sku")),
         .document("site",
@@ -303,6 +303,7 @@ The new parser packages must satisfy these rules.
 - Header row required by default. Cells are UTF-8 strings.
 - `emptyCell` decides what an empty cell becomes: `missing` (the default, which omits the key), `null` or `emptyString`.
 - `typing: .schema` converts a cell to an integer, number or boolean only when that property's schema has exactly one such `type`. A failed conversion is an error. It never falls back to keeping the string.
+- **Tab-separated values** are this format with `delimiter: .tab` (manifest `{ "csv": { "delimiter": "tab" } }`). There is no separate TSV format, alias or parser, and the format identity names the delimiter (`csv-v1/tab/…`). The dialect is Swift-CSV's RFC 4180 dialect with U+0009 as the separator: a field that contains a tab, a quote or a line break must be quoted, `""` is a quote inside quotes, LF and CRLF both end a record, a line break inside quotes is kept byte for byte, nothing is trimmed, and there are no backslash escapes (`\t` is two characters). A quoted empty field and an unquoted empty field are both empty cells.
 
 **Markdown**
 - Frontmatter starts with a `---` line at the very start of the file (after an optional UTF-8 BOM) and ends at the next `---` or `...` line. Trailing spaces and CRLF line endings are allowed on fence lines. An unclosed fence is a `decode` error.
