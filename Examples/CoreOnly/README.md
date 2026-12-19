@@ -8,3 +8,29 @@ parsers but neither Swift-Liquid nor swift-argument-parser
 ```sh
 swift run --package-path Examples/CoreOnly CoreOnly
 ```
+
+## A native catalog client
+
+`Catalog` is a Swift client for a small synthetic book catalog. It needs no template engine and no server.
+It uses the `ContentCollections` product only. The manifest, three JSON Schemas, a site document,
+author records and a JSON array of books all sit in a `ContentMemoryFileTree`.
+
+```sh
+swift run --package-path Examples/CoreOnly Catalog    # output: expected-catalog.txt
+swift test --package-path Examples/CoreOnly
+```
+
+- `CatalogPage` reads everything from one `ContentSnapshot`: the site document, the author records,
+  the books in the order of the `byYear` view, an ID lookup (`b2`) and the declared `/author`
+  reference. Entries decode into typed `Book` and `Author` models. Because a snapshot is
+  immutable, one page never mixes two generations, even while a reload is running.
+- `RevisionedSource` is a host-side `ContentFileTree` that switches the whole tree between
+  reloads. Revision 2 adds a book whose author does not exist. The reload fails with
+  `danglingReference` (file, row and pointer), and `ContentStore.current` keeps the first
+  generation. Revision 3 adds the author, and a new generation is published. The revision 1
+  snapshot is still readable and answers exactly as before.
+
+A native client can use Content Collections directly because the snapshot already holds validated,
+exact JSON with resolved IDs, references and views. Rendering, if any, is the client's own code.
+`Package.resolved` lists only Swift-JSON and the format parsers. `qualify-examples.sh` checks the
+output and checks that the lock contains neither Swift-Liquid nor swift-argument-parser.

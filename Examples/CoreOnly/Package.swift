@@ -13,5 +13,14 @@ let package = Package(
         .executableTarget(name: "CoreOnly", dependencies: [
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
         ]),
+        // A native catalog client: typed models over one immutable snapshot, no template engine.
+        .target(name: "BookCatalog", dependencies: [
+            .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+        ]),
+        .executableTarget(name: "Catalog", dependencies: ["BookCatalog"]),
+        .testTarget(name: "BookCatalogTests", dependencies: [
+            "BookCatalog",
+            .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+        ]),
     ]
 )
