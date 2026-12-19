@@ -337,12 +337,16 @@ The new parser packages must satisfy these rules.
 | `.none` | No ID. References to this collection are not allowed. Entries are addressed by position only. |
 | `.fileStem` | File name without extension, for example `hello-world`. |
 | `.relativePathWithoutExtension` | Relative path inside the source directory without extension, for example `2026/hello-world`. |
-| `.field("/slug")` | The value at a JSON Pointer. It must be a string, or an integer, which is converted to its exact decimal text. |
+| `.field("/slug")` | The value at a JSON Pointer. A non-empty string is used as is. A JSON number whose value is integral and within the 64-bit signed range becomes its canonical decimal text: `7`, `7.0`, `7e0` and `70e-1` all become `7`, and `-0` becomes `0`. |
 
 ### Rules
 
-- IDs are exact UTF-8 strings, compared byte for byte in duplicate checks, snapshot and materialized indexes, references, and ordinary Liquid lookups. There is no case folding or Unicode normalization; canonically equivalent but byte-distinct IDs remain distinct.
-- Integer IDs use their decimal string representation and therefore collide with the identical string ID.
+- IDs are exact UTF-8 strings, compared byte for byte in duplicate checks, snapshot and materialized indexes, references, and ordinary Liquid lookups. There is no case folding, trimming or Unicode normalization; canonically equivalent but byte-distinct IDs remain distinct. Strings are never reinterpreted as numbers: `"007"` and `"7"` are different IDs.
+- Integer IDs use their decimal string representation and therefore collide with the identical string ID (`7`, `7.0` and `"7"` are the same ID).
+- A missing or `null` ID field is `missingID`. Every other value outside the domain is `invalidID`: the empty string, a fractional number, an integer outside the 64-bit range, a boolean, an array or an object. Both errors name the collection, the entry location and the ID pointer.
+- Per entry, the loader applies `defaults`, checks that a record is an object, then determines the ID, then validates the schema. An entry whose ID is rejected is not schema-validated in that load. An accepted ID can still be rejected by the schema, for example an integer where the schema requires a string. Duplicate IDs are checked among entries that passed both steps.
+- Lookups (`ContentRecords[id:]`, `ContentSnapshot.entry(_:id:)`) take the projected text. The entry's data keeps the authored value and spelling.
+- Other portfolio identities are related but not the same domain. Swift-JSON's `JSONInspection` store gives each collection a typed ID kind, so `7` and `"7"` never meet, and integer IDs are compared by mathematical value without a 64-bit bound. Swift-KV's `KVKey` compares UTF-8 bytes like Content IDs, but rejects U+0000 and keys longer than its byte limit, both of which Content accepts. Sharing an index with either needs an explicit mapping.
 - A duplicate ID within a collection is an error that names both locations.
 - Document collections have no ID. They are addressed by collection name.
 
@@ -379,7 +383,7 @@ The new parser packages must satisfy these rules.
 
 ### 9.1 References
 
-- `references` maps a JSON Pointer pattern to a target collection. The target must be a records collection with an ID strategy. A reference value is an ID in the same form as §7: a non-empty string or a 64-bit integer.
+- `references` maps a JSON Pointer pattern to a target collection. The target must be a records collection with an ID strategy. A reference value is projected to ID text exactly as in §7: a non-empty string as is, or an integral number in the 64-bit range as canonical decimal text, so `7`, `7.0` and `"7"` all refer to the ID `7`. Any other value is `invalidReference`; projected text without a target entry is `danglingReference`. Materialization reference bindings (§9.3) use the same projection.
   - A trailing `/*` means each element of an array.
   - Patterns may use `*` only as a whole segment.
   - Duplicate declarations and selection compare parsed pointer segments with exact JSON-key identity; canonically equivalent but byte-distinct property names are distinct.
