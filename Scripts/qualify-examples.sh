@@ -87,6 +87,10 @@ grep -q '^lookup "7" -> seven$' "$tmp_dir/id-lookup.txt"
 grep -q '^lookup "7.0" -> no entry$' "$tmp_dir/id-lookup.txt"
 grep -q 'duplicateID' "$tmp_dir/id-lookup.txt"
 swift run --package-path Examples/Basics ResidentLiquid
+swift run --package-path Examples/Basics TabSeparated
+swift run -c release --skip-build swift-content export --root Examples/Basics/catalog > "$tmp_dir/tsv.json"
+grep -q '"price":9007199254740993' "$tmp_dir/tsv.json"
+grep -q '"name":"Pens\\u0009assorted"' "$tmp_dir/tsv.json"
 swift run --package-path Examples/Blog Blog
 swift run --package-path Examples/Blog ResidentMarkdown > "$tmp_dir/resident-first.html"
 swift run --package-path Examples/Blog --skip-build ResidentMarkdown > "$tmp_dir/resident-second.html"

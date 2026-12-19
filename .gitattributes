@@ -14,3 +14,6 @@
 /Documentation/Specification/** -text
 /Fixtures/** -text
 /Tests/**/Fixtures/** -text
+
+# Example TSV bytes keep their CRLF record ends and tab separators.
+*.tsv -text
