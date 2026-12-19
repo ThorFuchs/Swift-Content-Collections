@@ -89,6 +89,9 @@ swift run --package-path Examples/Basics IDLookup > "$tmp_dir/id-lookup.txt"
 grep -q '^lookup "7" -> seven$' "$tmp_dir/id-lookup.txt"
 grep -q '^lookup "7.0" -> no entry$' "$tmp_dir/id-lookup.txt"
 grep -q 'duplicateID' "$tmp_dir/id-lookup.txt"
+swift run --package-path Examples/Basics SourceRevisions > "$tmp_dir/revisions.txt"
+grep -q '^live read  : a=10 EUR, b=900 EUR$' "$tmp_dir/revisions.txt"
+grep -q '^  matches A: true$' "$tmp_dir/revisions.txt"
 swift run --package-path Examples/Basics ResidentLiquid
 swift run --package-path Examples/Basics TabSeparated
 swift run -c release --skip-build swift-content export --root Examples/Basics/catalog > "$tmp_dir/tsv.json"
