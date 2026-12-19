@@ -73,6 +73,8 @@ public struct ContentError: Error, Sendable, Hashable, CustomStringConvertible {
         public static let viewEvaluation = Code(rawValue: "viewEvaluation")
         /// A snapshot lookup named a view that does not exist.
         public static let unknownView = Code(rawValue: "unknownView")
+        /// ``ContentEntry/decode(_:coding:)`` could not decode an entry's data into the requested Swift type.
+        public static let modelDecoding = Code(rawValue: "modelDecoding")
     }
 
     public let code: Code

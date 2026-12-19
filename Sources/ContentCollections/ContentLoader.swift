@@ -9,11 +9,24 @@ import Glibc
 
 /// Loads a configuration into a snapshot: all or nothing.
 public struct ContentLoader: Sendable {
-    public let root: URL
+    private let files: ContentFiles
     public let configuration: ContentConfiguration
 
+    /// The content directory, or nil for a loader that reads a ``ContentFileTree``.
+    public var root: URL? { files.url }
+
+    /// A loader that reads the directory at `root`. The directory must exist when ``load()`` runs.
     public init(root: URL, configuration: ContentConfiguration) {
-        self.root = root; self.configuration = configuration
+        files = .directory(root); self.configuration = configuration
+    }
+
+    /// A loader that reads its files from `files`, for example a ``ContentMemoryFileTree``.
+    public init(files: some ContentFileTree, configuration: ContentConfiguration) {
+        self.files = .tree(files); self.configuration = configuration
+    }
+
+    init(files: ContentFiles, configuration: ContentConfiguration) {
+        self.files = files; self.configuration = configuration
     }
 
     /// Reads, decodes, validates and identifies every collection.
@@ -36,8 +49,8 @@ public struct ContentLoader: Sendable {
             configurationErrors.forEach { collector.add($0) }
             throw collector.failure()
         }
-        let contentRoot: ContentRoot
-        do { contentRoot = try ContentRoot(root) } catch {
+        let contentRoot: any ContentFileTree
+        do { contentRoot = try files.resolve() } catch {
             try Task.checkCancellation()
             collector.add(error); throw collector.failure()
         }
@@ -151,7 +164,7 @@ public struct ContentLoader: Sendable {
 private struct LoadRun {
     struct Abort: Error {}
 
-    let root: ContentRoot
+    let root: any ContentFileTree
     let limits: ContentLimits
     var collector: ErrorCollector
     private let hasher = GenerationDigest()
@@ -164,7 +177,7 @@ private struct LoadRun {
     var annotationCatalog: [String: [JSONKey: ContentPropertyAnnotations]] = [:]
     var formatAssertion = false
 
-    init(root: ContentRoot, limits: ContentLimits, collector: ErrorCollector) {
+    init(root: any ContentFileTree, limits: ContentLimits, collector: ErrorCollector) {
         self.root = root; self.limits = limits; self.collector = collector
     }
 
@@ -511,8 +524,7 @@ private struct LoadRun {
         case .file(let text, let optional):
             guard let path = try? RelativePath(text) else { return [] }   // rejected during configuration validation
             do {
-                let url = try root.checkedFile(path)
-                guard let bytes = try read(url, path: path, collection: collection) else { return [] }
+                guard let bytes = try read(path, collection: collection) else { return [] }
                 return [Input(file: path.string, relativeToSource: [path.components.last ?? path.string], bytes: bytes)]
             } catch let error as ContentError {
                 if error.code == .fileNotFound && optional { return [] }
@@ -535,8 +547,7 @@ private struct LoadRun {
             for path in paths {
                 try Task.checkCancellation()
                 do {
-                    let url = try root.checkedFile(path)
-                    if let bytes = try read(url, path: path, collection: collection) {
+                    if let bytes = try read(path, collection: collection) {
                         result.append(Input(file: path.string, relativeToSource: Array(path.components.dropFirst(directory.components.count)), bytes: bytes))
                     }
                 } catch let error as ContentError {
@@ -547,8 +558,8 @@ private struct LoadRun {
         }
     }
 
-    /// Reads a file within limits. Returns nil after recording a non-fatal error.
-    mutating func read(_ url: URL, path: RelativePath, collection: String) throws -> [UInt8]? {
+    /// Reads a file within limits. Returns nil after recording a non-fatal error; throws `fileNotFound`.
+    mutating func read(_ path: RelativePath, collection: String) throws -> [UInt8]? {
         let location = ContentLocation(file: path.string)
         guard filesRead < limits.maxFiles else {
             try abort(ContentError(.limitExceeded, "more than \(limits.maxFiles) files (maxFiles)", collection: collection, location: location))
@@ -563,9 +574,11 @@ private struct LoadRun {
             "file is larger than \(limits.maxFileBytes) bytes (maxFileBytes)"
         let bytes: [UInt8]
         do {
-            bytes = try BoundedFileReader.read(url, location: location, maximum: cap, limitMessage: message)
+            bytes = try root.boundedRead(path, maximum: cap, limitMessage: message)
         } catch let error as ContentError {
             if error.code == .limitExceeded && aggregateBound { try abort(error.filling(collection: collection, location: nil)) }
+            // Missing files go to the caller, which knows whether the source is optional.
+            if error.code == .fileNotFound { throw error.filling(collection: collection, location: nil) }
             collector.add(error.filling(collection: collection, location: nil))
             return nil
         }
@@ -602,7 +615,6 @@ private struct LoadRun {
         guard filesRead < limits.maxFiles else {
             throw ContentError(.limitExceeded, "transform file exceeds maxFiles", collection: collection, location: location)
         }
-        let url = try root.checkedFile(path)
         let (remainingTotal, overflow) = limits.maxTotalBytes.subtractingReportingOverflow(totalBytes)
         guard !overflow, remainingTotal >= 0 else {
             throw ContentError(.limitExceeded, "total byte accounting exceeds maxTotalBytes", collection: collection, location: location)
@@ -611,9 +623,8 @@ private struct LoadRun {
         let cap = min(limits.maxFileBytes, remainingTotal, sourceCap)
         let bytes: [UInt8]
         do {
-            bytes = try BoundedFileReader.read(url, location: location, maximum: cap,
-                                               limitMessage: "transform file exceeds maxFileBytes, maxTotalBytes, maxSourceBytes or native sourceBytes",
-                                               kind: "transform file")
+            bytes = try root.boundedRead(path, maximum: cap,
+                                         limitMessage: "transform file exceeds maxFileBytes, maxTotalBytes, maxSourceBytes or native sourceBytes")
         } catch let error as ContentError {
             throw error.filling(collection: collection, location: nil)
         }
@@ -631,8 +642,7 @@ private struct LoadRun {
         var compiled: ContentSchema?
         do {
             let path = try RelativePath(text)
-            let url = try root.checkedFile(path)
-            if let bytes = try read(url, path: path, collection: collection) {
+            if let bytes = try read(path, collection: collection) {
                 compiled = try ContentSchema.compile(bytes, path: path.string, limits: limits)
                 compiled?.formatAssertion = formatAssertion
             }

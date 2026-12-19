@@ -262,7 +262,7 @@ struct ErrorTests {
             (.duplicateID, "duplicateID"), (.limitExceeded, "limitExceeded"), (.materialization, "materialization"),
             (.unknownCollection, "unknownCollection"), (.invalidPointer, "invalidPointer"), (.wrongKind, "wrongKind"),
             (.danglingReference, "danglingReference"), (.invalidReference, "invalidReference"),
-            (.viewEvaluation, "viewEvaluation"), (.unknownView, "unknownView"),
+            (.viewEvaluation, "viewEvaluation"), (.unknownView, "unknownView"), (.modelDecoding, "modelDecoding"),
         ]
         for (code, raw) in published {
             #expect(code.rawValue == raw)

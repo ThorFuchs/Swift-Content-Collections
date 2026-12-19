@@ -73,14 +73,22 @@ extension ContentConfiguration {
     /// Reads and decodes a manifest file inside the content root.
     public static func manifest(_ path: String = "content.json", root: URL,
                                 formats: ContentFormatRegistry = .standard) throws -> ContentConfiguration {
+        try manifest(path, in: .directory(root), formats: formats)
+    }
+
+    /// Reads and decodes a manifest file from a ``ContentFileTree``.
+    public static func manifest(_ path: String = "content.json", files: some ContentFileTree,
+                                formats: ContentFormatRegistry = .standard) throws -> ContentConfiguration {
+        try manifest(path, in: .tree(files), formats: formats)
+    }
+
+    static func manifest(_ path: String, in files: ContentFiles, formats: ContentFormatRegistry) throws -> ContentConfiguration {
         try Task.checkCancellation()
         do {
             let relative = try RelativePath(path)
-            let url = try ContentRoot(root).checkedFile(relative)
             // Authored limits are not known yet. Bootstrap independently using the default file allowance.
-            let bytes = try BoundedFileReader.read(url, location: ContentLocation(file: relative.string),
-                                                   maximum: ContentLimits.default.maxFileBytes,
-                                                   limitMessage: "manifest exceeds bootstrap maxFileBytes", kind: "manifest")
+            let bytes = try files.resolve().boundedRead(relative, maximum: ContentLimits.default.maxFileBytes,
+                                                        limitMessage: "manifest exceeds bootstrap maxFileBytes")
             return try ContentConfiguration(manifest: bytes, file: relative.string, formats: formats)
         } catch let error as ContentError {
             try Task.checkCancellation()

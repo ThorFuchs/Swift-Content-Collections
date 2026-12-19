@@ -4,7 +4,8 @@ Load content files into schema-validated, immutable snapshots.
 
 ## Overview
 
-Content Collections reads JSON, Markdown, YAML, TOML and CSV files from a directory,
+Content Collections reads JSON, Markdown, YAML, TOML and CSV files from a directory
+(or any ``ContentFileTree``, such as files held in memory),
 validates every entry against a JSON Schema and returns a ``ContentSnapshot``: named
 collections, single documents, views, groups and resolved references. Values are
 Swift-JSON `JSON` values, read with JSON Pointers. Every snapshot carries a
@@ -50,6 +51,12 @@ for author in try snapshot.records("authors") {
 
 - ``ContentStore``
 - ``ContentGeneration``
+
+### Reading from other places than a directory
+
+- ``ContentFileTree``
+- ``ContentFileTreeEntry``
+- ``ContentMemoryFileTree``
 
 ### Formats
 

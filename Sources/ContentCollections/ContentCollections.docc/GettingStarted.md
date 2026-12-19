@@ -27,6 +27,16 @@ Pointer. There is no partial result.
 let snapshot = try await ContentLoader(root: root, configuration: configuration).load()
 ```
 
+Content that is not in a directory, for example embedded in the binary or fetched by the
+host, loads through a ``ContentFileTree``. ``ContentMemoryFileTree`` holds files in memory;
+a host can also implement the two calls of the protocol itself. Equal files give equal
+generations, whichever tree supplied them.
+
+```swift
+let files = try ContentMemoryFileTree(texts: ["content.json": manifest, "site.json": site, "any.json": schema])
+let snapshot = try await ContentLoader(files: files, configuration: .manifest(files: files)).load()
+```
+
 ## Read values
 
 Entries hold their data as Swift-JSON `JSON`. ``ContentEntry/value(at:)`` keeps
@@ -42,6 +52,14 @@ case .value(let tagline): print(tagline)
 ```
 
 Markdown entries also carry a ``ContentBody`` with the source and the rendered HTML.
+
+To work with Swift types, decode an entry. Integers stay exact; a mismatch is a
+``ContentError`` with code `modelDecoding` and the pointer of the failing value:
+
+```swift
+struct Author: Decodable { let slug: String; let name: String }
+let authors = try snapshot.records("authors").map { try $0.decode(Author.self) }
+```
 
 ## Reload safely
 
