@@ -195,6 +195,22 @@ public protocol ContentFileTree: Sendable {
 - Trees only list and read. The loader validates paths before calling a tree, checks every listed name (not empty, not `.`/`..`, no `/` or NUL, no duplicates; else `readFailed`), sorts, matches globs, counts discovery and byte limits and hashes. A result longer than the admitted allowance is `limitExceeded`, whatever the tree returned. Entries of kind `.other` count as visited and are never read or followed.
 - Errors a tree throws keep their code and get the path's location and the collection filled in. Equal files and bytes give the same snapshot and generation whichever tree supplied them.
 
+**Source revisions.** Three things are distinct:
+
+- The **source revision** is the host's name for one consistent state of its files, such as a Git commit, a database transaction or a release directory. The loader never sees it.
+- The **generation** (§10) is a hash of the configuration and of exactly the bytes that one load read. Equal bytes give an equal generation, so returning to earlier content returns to an earlier generation. Generations are not ordered.
+- The **publication order** is the order of `ContentStore` reloads (§10). The latest successful reload becomes `current`, even when its content is older.
+
+A load reads the manifest, schemas, sources and transform files one after another. The loader guarantees bounds, path and name checks, sorted discovery, diagnostics with relative locations, cancellation, and that a failed or cancelled load publishes nothing. It cannot tell whether those reads came from one revision. If a tree changes during a load, the result can be a valid snapshot of a mix that no revision contained, for example old data passed through a new transform. That snapshot is published like any other, and its generation is the exact hash of the mix.
+
+One revision per load is the host's guarantee. The host gives each load a tree that does not change while the load runs:
+
+- an immutable `ContentMemoryFileTree` captured from the live source;
+- a tree over a pinned commit or tree of a version-control system;
+- a tree that reads inside one database read transaction or snapshot, opened for the duration of the load.
+
+A `ContentStore` keeps the tree it was created with. To move a store to a new revision, the host gives it a tree that delegates to the current revision and swaps that revision between reloads. It does not swap during a running reload, and it does not overlap reloads with swaps. `ContentLoader(files:)` takes a tree per call when the host manages publication itself. A directory on disk (`root:`) is read in place: it is one revision only while nothing writes to it during a load. Hosts that update a directory should update a copy and switch to it, or capture a tree first.
+
 ### Error handling
 
 - Phases 3–8 **collect** errors instead of stopping at the first one, up to `limits.maxErrors` (default 100).

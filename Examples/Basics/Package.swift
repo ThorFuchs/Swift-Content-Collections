@@ -12,6 +12,9 @@ let package = Package(
         .executableTarget(name: "Basics", dependencies: [
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
         ]),
+        .executableTarget(name: "SourceRevisions", dependencies: [
+            .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+        ]),
         .executableTarget(name: "ResidentLiquid", dependencies: [
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
             .product(name: "ContentCollectionsLiquid", package: "Swift-Content-Collections"),

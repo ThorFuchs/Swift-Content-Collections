@@ -6,6 +6,7 @@ The Basics executable also cancels a reload and verifies that the previously pub
 ```bash
 swift run Basics                 # uses ./content
 swift run Basics /path/to/root   # any other content root
+swift run SourceRevisions        # a source that changes during a load vs a captured tree (SPEC §4.1)
 swift run ResidentLiquid         # the same validated data in Liquid's closed-system profile
 ```
 

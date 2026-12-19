@@ -82,6 +82,9 @@ if grep -Eq '"identity" : "(swift-liquid|swift-argument-parser)"' Examples/CoreO
 fi
 swift build --disable-default-traits
 swift run --package-path Examples/Basics Basics
+swift run --package-path Examples/Basics SourceRevisions > "$tmp_dir/revisions.txt"
+grep -q '^live read  : a=10 EUR, b=900 EUR$' "$tmp_dir/revisions.txt"
+grep -q '^  matches A: true$' "$tmp_dir/revisions.txt"
 swift run --package-path Examples/Basics ResidentLiquid
 swift run --package-path Examples/Blog Blog
 swift run --package-path Examples/Blog ResidentMarkdown > "$tmp_dir/resident-first.html"
