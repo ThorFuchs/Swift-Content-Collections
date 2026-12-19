@@ -9,7 +9,7 @@ Swift Content Collections loads JSON, Markdown, YAML, TOML and CSV files into na
   - If the spec is unclear or wrong, propose the change in the PR. Do not work around it.
 - **Decisions:** short ADRs in `Documentation/Decisions/`, at most half a page. Write one only for changes to public API, dependencies, supported formats or platforms.
 - **Background, not binding:**
-  - `Documentation/Specification/` (S00–S15) and `Documentation/Archive/`. They can be useful for edge cases.
+  - The S00–S15 specification packets (archived out of `main`, see `Documentation/Archive/README.md`) and `Documentation/Archive/`. They can be useful for edge cases.
   - The tag `archive/spec-v0-implementation`, which holds the previous implementation.
   - [The audit](Documentation/Reviews/2026-11-14-ZERO-BASED-AUDIT.md) explains why that material was superseded.
 
@@ -70,4 +70,4 @@ There are no evidence folders, status JSONs, return manifests or obligation regi
 
 ## Earlier implementation
 
-The spec-v0 implementation was removed in slice S1. Its code, tests, fixtures and process documents are preserved at tag `archive/spec-v0-implementation`. Reuse ideas from it deliberately. The atlas fixtures under `Documentation/Specification/*/fixtures/` remain available as test inspiration.
+The spec-v0 implementation was removed in slice S1. Its code, tests, fixtures and process documents are preserved at tag `archive/spec-v0-implementation`. Reuse ideas from it deliberately. The atlas fixtures of the S00–S15 packets remain available as test inspiration in the archived specification (`Documentation/Archive/README.md`).

@@ -1,0 +1,63 @@
+# ``ContentCollections``
+
+Load content files into schema-validated, immutable snapshots.
+
+## Overview
+
+Content Collections reads JSON, Markdown, YAML, TOML and CSV files from a directory,
+validates every entry against a JSON Schema and returns a ``ContentSnapshot``: named
+collections, single documents, views, groups and resolved references. Values are
+Swift-JSON `JSON` values, read with JSON Pointers. Every snapshot carries a
+``ContentGeneration``, a SHA-256 over the configuration and every input byte, so equal
+inputs give equal generations on every machine.
+
+The package is a general content provider. Rendering with Swift-Liquid and the
+`swift-content` tool are optional parts behind package traits; see <doc:UsingWithoutLiquid>.
+
+```swift
+import ContentCollections
+
+let configuration = ContentConfiguration(collections: [
+    .records("authors", sources: [.directory("authors", matching: "*.json")],
+             schema: "schemas/author.schema.json", id: .field("/slug")),
+    .document("site", sources: [.file("site.json")], schema: "schemas/site.schema.json"),
+])
+let snapshot = try await ContentLoader(root: contentRoot, configuration: configuration).load()
+for author in try snapshot.records("authors") {
+    print(author.id ?? "?", try author.value(at: "/name"))
+}
+```
+
+## Topics
+
+### Essentials
+
+- <doc:GettingStarted>
+- <doc:UsingWithoutLiquid>
+- ``ContentConfiguration``
+- ``ContentLoader``
+- ``ContentSnapshot``
+
+### Reading entries
+
+- ``ContentRecords``
+- ``ContentEntry``
+- ``ContentBody``
+- ``ContentLocation``
+- ``ContentView``
+
+### Reloading
+
+- ``ContentStore``
+- ``ContentGeneration``
+
+### Formats
+
+- ``ContentFormat``
+- ``ContentFormatRegistry``
+- ``ContentFrontmatterDecoder``
+
+### Limits and errors
+
+- ``ContentLimits``
+- ``ContentError``

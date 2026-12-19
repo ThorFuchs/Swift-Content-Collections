@@ -159,10 +159,13 @@ The earlier S00–S15 implementation remains at tag `archive/spec-v0-implementat
 
 ## Documentation
 
+- API reference: DocC catalogs for `ContentCollections` and `ContentCollectionsLiquid`
+  (built by the [Swift Package Index](https://swiftpackageindex.com) from `.spi.yml`)
 - [SPEC.md](Documentation/SPEC.md): the binding specification
 - [Decisions](Documentation/Decisions/): architecture decision records
 - [Liquid adapter](Documentation/Liquid-Adapter.md)
-- [Examples](Examples/): Basics, Blog, Website
+- [Examples](Examples/): Basics, Blog, CoreOnly, Website
+- [Archive](Documentation/Archive/README.md): earlier specification packets, no longer binding
 - [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md): how to build, test and propose changes
 
 ## License
