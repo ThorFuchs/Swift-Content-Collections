@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/ThorFuchs/Swift-Content-Collections/actions/workflows/ci.yml/badge.svg)](https://github.com/ThorFuchs/Swift-Content-Collections/actions/workflows/ci.yml)
 [![Swift 6.4](https://img.shields.io/badge/Swift-6.4-F05138.svg)](https://www.swift.org)
-[![Platforms: macOS 15+ | iOS 18+ | Linux](https://img.shields.io/badge/platforms-macOS%2015%2B%20%7C%20iOS%2018%2B%20%7C%20Linux-lightgrey.svg)](#requirements)
+[![Platforms: macOS 15+ | iOS 18+ | Linux | WASI | Android](https://img.shields.io/badge/platforms-macOS%2015%2B%20%7C%20iOS%2018%2B%20%7C%20Linux%20%7C%20WASI%20%7C%20Android-lightgrey.svg)](#requirements)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 A successful load produces one immutable snapshot for a Liquid website, a static build or
@@ -40,8 +40,9 @@ an app. A failed load changes nothing: the previous snapshot stays in place.
 |---|---|
 | Swift | 6.4 or later, Swift 6 language mode |
 | Apple platforms | macOS 15, iOS 18 and later; the libraries are built for iOS in CI |
-| Linux | x86_64 and arm64; CI runs the full test suite on Linux |
-| WebAssembly | not qualified yet |
+| Linux | x86_64 and arm64 (glibc); CI runs the full test suite on Linux. Static Linux (Musl) is built in CI |
+| WebAssembly | WASI (`wasm32-unknown-wasip1`): CI runs every test target under wasmtime |
+| Android | aarch64, API 28 and later: CI builds the package and its tests |
 | Dependencies | Swift-JSON, Swift-GFM, Swift-YAML, Swift-TOML, Swift-CSV, Swift-Liquid (4.0 candidate) and swift-argument-parser only with their traits; exact requirements in [Package.swift](Package.swift) |
 
 ## Installation

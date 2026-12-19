@@ -6,6 +6,9 @@ import ContentCollectionsMarkdown
 import ContentCollectionsTOML
 import ContentCollectionsYAML
 import Foundation
+#if canImport(Android)
+import Android
+#endif
 
 /// Why a load produced no snapshot.
 enum LoadOutcome: Error {

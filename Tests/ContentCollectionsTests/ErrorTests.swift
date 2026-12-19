@@ -3,6 +3,10 @@ import ContentCollections
 import Glibc
 #elseif canImport(Darwin)
 import Darwin
+#elseif canImport(Musl)
+import Musl
+#elseif canImport(Android)
+import Android
 #endif
 import Foundation
 import JSON
@@ -68,6 +72,7 @@ struct ErrorTests {
         let absolute = try #require(await content.failure(records(sources: [.file("/etc/hosts")])))
         #expect(absolute.codes == [.pathOutsideRoot])
 
+        #if !os(WASI)  // WASI preopens refuse symbolic links that leave them
         try FileManager.default.createDirectory(at: content.url.appendingPathComponent("items"), withIntermediateDirectories: true)
         try FileManager.default.createSymbolicLink(at: content.url.appendingPathComponent("items/link.json"),
                                                    withDestinationURL: outside.url.appendingPathComponent("secret.json"))
@@ -75,8 +80,10 @@ struct ErrorTests {
         #expect(viaGlob.codes == [.pathOutsideRoot])
         let viaFile = try #require(await content.failure(records(sources: [.file("items/link.json")])))
         #expect(viaFile.codes == [.pathOutsideRoot])
+        #endif
     }
 
+#if !os(WASI)  // needs POSIX features WASI lacks
     @Test("readFailed: an entry that exists but cannot be read (a Unix socket named like a file)")
     func readFailed() async throws {
         // A socket cannot be opened for reading, not even by root (CI containers run as root,
@@ -97,6 +104,7 @@ struct ErrorTests {
             #expect(failure.errors.first?.location?.file == "items/a.json")
         }
     }
+#endif
 
     @Test("decode: invalid JSON and duplicate keys report file and line")
     func decode() async throws {
@@ -282,6 +290,7 @@ struct ErrorTests {
     }
 }
 
+#if !os(WASI)  // needs POSIX features WASI lacks
 /// Binds a Unix domain socket at `path` and returns its descriptor.
 func makeUnixSocket(at path: String) throws -> Int32 {
     #if canImport(Glibc)
@@ -304,3 +313,4 @@ func makeUnixSocket(at path: String) throws -> Int32 {
     guard result == 0 else { close(fd); throw POSIXError(.EADDRINUSE) }
     return fd
 }
+#endif

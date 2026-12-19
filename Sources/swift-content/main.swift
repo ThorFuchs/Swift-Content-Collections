@@ -2,6 +2,9 @@
 #if CLI
 import ContentCLI
 import Foundation
+#if canImport(Android)
+import Android
+#endif
 
 // Thin entry point: streams, colors, and Ctrl-C handling. All behavior lives in ContentCLI.
 
@@ -19,6 +22,7 @@ let work = Task {
                          currentDirectory: URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true))
 }
 
+#if !os(WASI)  // WASI has no signals; the host ends the process.
 // The first Ctrl-C cancels the load cooperatively (exit 130); the default handler is restored for a second one.
 signal(SIGINT, SIG_IGN)
 let interrupt = DispatchSource.makeSignalSource(signal: SIGINT, queue: .main)
@@ -27,6 +31,7 @@ interrupt.setEventHandler {
     signal(SIGINT, SIG_DFL)
 }
 interrupt.resume()
+#endif
 
 exit(await work.value)
 #else

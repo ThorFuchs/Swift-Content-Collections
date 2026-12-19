@@ -79,6 +79,7 @@ struct StoreTests {
         #expect(await iterator.next() === first)
     }
 
+#if !os(WASI)  // needs POSIX features WASI lacks
     @Test("loading runs on the executor the caller prefers")
     func loadHonoursTaskExecutorPreference() async throws {
         let content = try TempContent([
@@ -96,8 +97,10 @@ struct StoreTests {
         _ = try await withTaskExecutorPreference(executor) { try await store.reload() }
         #expect(executor.jobs > afterLoad)
     }
+#endif
 }
 
+#if !os(WASI)  // needs threads
 /// A task executor that runs every job on one private dispatch queue and counts them.
 private final class CountingExecutor: TaskExecutor, @unchecked Sendable {
     private let queue = DispatchQueue(label: "content-collections.tests.executor")
@@ -112,3 +115,4 @@ private final class CountingExecutor: TaskExecutor, @unchecked Sendable {
         queue.async { job.runSynchronously(on: self.asUnownedTaskExecutor()) }
     }
 }
+#endif

@@ -39,6 +39,37 @@ jobs:
       - name: CLI, examples and Website HTTP checks
         run: bash Scripts/qualify-examples.sh
 
+  wasi:
+    name: WASI
+    # Swift SDKs must match the compiler exactly, so these jobs pin the toolchain patch release.
+    runs-on: ubuntu-24.04
+    container: swift:6.4.2-noble
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: apt-get update -q && apt-get install -yq curl xz-utils unzip
+      - name: Build for WASI and run every test target under wasmtime
+        run: bash Scripts/cross-platform.sh wasi
+
+  cross:
+    name: Build ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [musl, android]
+    runs-on: ubuntu-24.04
+    container: swift:6.4.2-noble
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: apt-get update -q && apt-get install -yq curl xz-utils unzip
+      - name: Build package and tests
+        run: bash Scripts/cross-platform.sh ${{ matrix.target }}
+
   macos:
     name: macOS
     # The xcode-27 image has few runners, so the full suite runs on Linux above.
