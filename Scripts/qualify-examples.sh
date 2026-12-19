@@ -76,6 +76,9 @@ fi
 
 # A core-only consumer (traits: []) must resolve neither Swift-Liquid nor swift-argument-parser (ADR 0021).
 swift run --package-path Examples/CoreOnly CoreOnly
+swift run --package-path Examples/CoreOnly Catalog > "$tmp_dir/catalog.txt"
+cmp "$tmp_dir/catalog.txt" Examples/CoreOnly/expected-catalog.txt
+swift test --package-path Examples/CoreOnly
 if grep -Eq '"identity" : "(swift-liquid|swift-argument-parser)"' Examples/CoreOnly/Package.resolved; then
     echo "Examples/CoreOnly resolved a trait-gated dependency" >&2
     exit 1
