@@ -34,6 +34,52 @@ public struct ContentEntry: Sendable {
     public func value(at pointer: String) throws(ContentError) -> JSONPresence<JSON> {
         try ContentPointer.lookup(pointer, in: data, collection: collection, location: location)
     }
+
+    /// Decodes the entry's data into a Swift model with Swift-JSON's value decoder.
+    ///
+    /// The data is decoded as validated: integers stay exact and nothing is defaulted. The ID and the Markdown
+    /// body are not part of `data`; read them from ``id`` and ``body``.
+    ///
+    /// ```swift
+    /// struct Post: Decodable { let title: String; let tags: [String] }
+    /// let post = try snapshot.records("posts").entry(id: "hello").decode(Post.self)
+    /// ```
+    ///
+    /// - Throws: ``ContentError`` with code `modelDecoding`, this entry's collection and location, and the JSON
+    ///   Pointer of the failing value where the decoder reports one; `CancellationError` when cancelled.
+    public func decode<T: Decodable>(_ type: T.Type = T.self, coding: JSONCodingOptions = .init()) throws -> T {
+        do {
+            return try data.decode(type, coding: coding)
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch let error as DecodingError {
+            let (path, reason) = Self.describe(error)
+            let pointer = path.isEmpty ? "" : "/" + path.map(ContentPointer.escape).joined(separator: "/")
+            throw ContentError(.modelDecoding, "cannot decode \(type): \(reason)", collection: collection,
+                               location: location, pointer: pointer)
+        } catch {
+            throw ContentError(.modelDecoding, "cannot decode \(type): \(Self.excerpt(String(describing: error)))",
+                               collection: collection, location: location)
+        }
+    }
+
+    private static func excerpt(_ text: String) -> String { text.count <= 80 ? text : String(text.prefix(77)) + "..." }
+
+    private static func describe(_ error: DecodingError) -> (path: [String], reason: String) {
+        func tokens(_ path: [any CodingKey]) -> [String] { path.map { $0.intValue.map(String.init) ?? $0.stringValue } }
+        switch error {
+        case .typeMismatch(let type, let context):
+            return (tokens(context.codingPath), "expected \(type)")
+        case .valueNotFound(let type, let context):
+            return (tokens(context.codingPath), "expected \(type), found null")
+        case .keyNotFound(let key, let context):
+            return (tokens(context.codingPath), "missing key '\(Self.excerpt(key.stringValue))'")
+        case .dataCorrupted(let context):
+            return (tokens(context.codingPath), Self.excerpt(context.debugDescription))
+        @unknown default:
+            return ([], "decoding failed")
+        }
+    }
 }
 
 enum ContentPointer {

@@ -146,7 +146,7 @@ let configuration = ContentConfiguration(
 - `id` is `"none"`, `"fileStem"`, `"relativePathWithoutExtension"` or `{ "field": "/pointer" }`.
 - A reference is a collection name, or `{ "collection": "authors", "nullable": true }`.
 - Sources are `{ "file": … }` or `{ "directory": …, "matching": … }`, each with optional `"optional": true`. Inline sources exist only in Swift.
-- `ContentStore(root:manifest:)` re-reads the manifest on every reload; a broken manifest fails the reload and keeps the previous snapshot.
+- `ContentStore(root:manifest:)` and `ContentStore(files:manifest:)` re-read the manifest on every reload; a broken manifest fails the reload and keeps the previous snapshot.
 - `version` is required and must be `1`.
 - A mistyped option is always an error. It never falls back to a default.
 - Collection order in the manifest is preserved. It defines collection order in the snapshot and in exports.
@@ -179,6 +179,21 @@ let configuration = ContentConfiguration(
 9. **Materialize.** Only after all base collections and references are valid, execute each declared materialization over its base records and validate every output against its authored schema (§9.3).
 10. **Build views.** Declared views over base or prepared records are evaluated (§9).
 11. **Seal.** The immutable `ContentSnapshot` is assembled with its generation ID (§10).
+
+### 4.1 File trees
+
+A loader reads every file (manifest, sources, schemas, transform files) through a `ContentFileTree` (ADR 0022):
+
+```swift
+public protocol ContentFileTree: Sendable {
+    func entries(inDirectory path: [String], maximumEntries: Int) throws -> [ContentFileTreeEntry] // .file, .directory, .other
+    func readFile(at path: [String], maximum: Int) throws -> [UInt8]
+}
+```
+
+- `ContentLoader(root:configuration:)`, `ContentStore(root:…)` and `ContentConfiguration.manifest(_:root:)` read a directory on disk under the rules above; the directory is resolved at each load. The `files:` variants take any tree. `ContentMemoryFileTree` holds files in memory; its paths follow the path rules of §3 and a path may not be both a file and a directory.
+- Trees only list and read. The loader validates paths before calling a tree, checks every listed name (not empty, not `.`/`..`, no `/` or NUL, no duplicates; else `readFailed`), sorts, matches globs, counts discovery and byte limits and hashes. A result longer than the admitted allowance is `limitExceeded`, whatever the tree returned. Entries of kind `.other` count as visited and are never read or followed.
+- Errors a tree throws keep their code and get the path's location and the collection filled in. Equal files and bytes give the same snapshot and generation whichever tree supplied them.
 
 ### Error handling
 
@@ -224,6 +239,7 @@ public struct ContentLocation: Sendable, Hashable {
   - A key or array index that does not exist is `.absent`.
   - Traversing *through* a scalar or `null` throws `wrongKind`; it is never reported as missing.
   - Array indices must be canonical decimal (`0`, `12`, not `01` or `-`), otherwise `invalidPointer`.
+- `entry.decode(T.self, coding:)` decodes `data` into a `Decodable` model with Swift-JSON's value decoder (exact integers, no defaults). A failure is a `modelDecoding` error with the entry's collection, location and the instance pointer the decoder reports; cancellation stays `CancellationError`.
 - The `ContentEntry` projection is the only place where this package adds fields: `id`, `body` and `location`.
   - The author's `data` is never modified.
   - The one exception is collection defaults, which are explicit configuration.
@@ -670,6 +686,7 @@ public struct ContentLoadFailure: Error, Sendable { public let errors: [ContentE
 | `invalidReference` | A reference value is not an ID, is `null` where not nullable, or the pattern reaches the wrong container kind |
 | `viewEvaluation` | A view cannot be evaluated: unsortable or mixed-kind values, wrong kinds along its pointers |
 | `unknownView` | Snapshot lookup of a view that does not exist |
+| `modelDecoding` | `entry.decode` could not decode the entry's data into the requested Swift type |
 
 - `ContentError.Code` is an open set (a `RawRepresentable` struct with static constants, not an enum). Minor releases may add codes; existing raw values never change. Code that switches over codes needs a `default` branch.
 - Messages never contain absolute paths or environment details. They may quote short value excerpts, up to 80 characters.

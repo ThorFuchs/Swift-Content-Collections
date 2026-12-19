@@ -144,7 +144,7 @@ public actor ContentStore {
         case fixed(ContentConfiguration)
         case manifest(path: String, formats: ContentFormatRegistry)
     }
-    private let root: URL
+    private let files: ContentFiles
     private let source: Source
     // Internal synchronization seam for exercising the real publication path in tests.
     private let beforePublication: (@Sendable (Int) async -> Void)?
@@ -155,23 +155,33 @@ public actor ContentStore {
     private var nextSubscriber = 0
 
     public init(root: URL, configuration: ContentConfiguration) {
-        self.root = root; source = .fixed(configuration); beforePublication = nil
+        files = .directory(root); source = .fixed(configuration); beforePublication = nil
     }
 
     /// A store whose configuration is the manifest at `manifest` (relative to the root), re-read on every reload.
     public init(root: URL, manifest: String = "content.json", formats: ContentFormatRegistry = .standard) {
-        self.root = root; source = .manifest(path: manifest, formats: formats); beforePublication = nil
+        files = .directory(root); source = .manifest(path: manifest, formats: formats); beforePublication = nil
+    }
+
+    /// A store that reads its files from `files`. Each reload reads the tree again.
+    public init(files: some ContentFileTree, configuration: ContentConfiguration) {
+        self.files = .tree(files); source = .fixed(configuration); beforePublication = nil
+    }
+
+    /// A store that reads its files and its manifest from `files`. Each reload reads both again.
+    public init(files: some ContentFileTree, manifest: String = "content.json", formats: ContentFormatRegistry = .standard) {
+        self.files = .tree(files); source = .manifest(path: manifest, formats: formats); beforePublication = nil
     }
 
     init(root: URL, configuration: ContentConfiguration, started: Int = 0,
          beforePublication: @escaping @Sendable (Int) async -> Void) {
-        self.root = root; source = .fixed(configuration); self.started = started
+        files = .directory(root); source = .fixed(configuration); self.started = started
         self.beforePublication = beforePublication
     }
 
     init(root: URL, manifest: String, formats: ContentFormatRegistry = .standard, started: Int = 0,
          beforePublication: @escaping @Sendable (Int) async -> Void) {
-        self.root = root; source = .manifest(path: manifest, formats: formats); self.started = started
+        files = .directory(root); source = .manifest(path: manifest, formats: formats); self.started = started
         self.beforePublication = beforePublication
     }
 
@@ -212,9 +222,9 @@ public actor ContentStore {
         do {
             let configuration = switch source {
             case .fixed(let configuration): configuration
-            case .manifest(let path, let formats): try ContentConfiguration.manifest(path, root: root, formats: formats)
+            case .manifest(let path, let formats): try ContentConfiguration.manifest(path, in: files, formats: formats)
             }
-            let snapshot = try await ContentLoader(root: root, configuration: configuration).load()
+            let snapshot = try await ContentLoader(files: files, configuration: configuration).load()
             try Task.checkCancellation()
             if let beforePublication { await beforePublication(ticket) }
             try Task.checkCancellation()

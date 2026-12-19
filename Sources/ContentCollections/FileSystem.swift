@@ -176,15 +176,8 @@ struct Glob: Hashable, Sendable {
     }
 }
 
-/// Load-wide discovery counts. All directory entries count, whether or not they match a glob.
-struct DirectoryDiscovery {
-    var entries = 0
-    var directories = 0
-    var matchWork = 0
-}
-
 /// File-system access confined to one content root.
-struct ContentRoot {
+struct ContentRoot: ContentFileTree {
     let url: URL
     private let resolvedComponents: [String]
 
@@ -198,8 +191,8 @@ struct ContentRoot {
         resolvedComponents = resolved.pathComponents
     }
 
-    func fileURL(_ path: RelativePath) -> URL {
-        path.components.reduce(url) { $0.appendingPathComponent($1) }
+    func fileURL(_ components: [String]) -> URL {
+        components.reduce(url) { $0.appendingPathComponent($1) }
     }
 
     static func contains(_ candidate: [String], root: [String], allowEqual: Bool) -> Bool {
@@ -208,140 +201,72 @@ struct ContentRoot {
     }
 
     /// Checks that `path` is a non-directory location inside the root; the reader checks its opened descriptor.
-    func checkedFile(_ path: RelativePath) throws(ContentError) -> URL {
+    /// The trusted-local-filesystem model does not promise race-free confinement under concurrent mutation.
+    func readFile(at path: [String], maximum: Int) throws -> [UInt8] {
         let candidate = fileURL(path)
         var isDirectory: ObjCBool = false
         guard FileManager.default.fileExists(atPath: candidate.path, isDirectory: &isDirectory) else {
-            throw ContentError(.fileNotFound, "file does not exist", location: ContentLocation(file: path.string))
+            throw ContentError(.fileNotFound, "file does not exist")
         }
         guard !isDirectory.boolValue else {
-            throw ContentError(.fileNotFound, "expected a file but found a directory", location: ContentLocation(file: path.string))
+            throw ContentError(.fileNotFound, "expected a file but found a directory")
         }
-        try ensureInside(candidate, path)
-        return candidate
-    }
-
-    func ensureInside(_ candidate: URL, _ path: RelativePath) throws(ContentError) {
         let real = candidate.resolvingSymlinksInPath().pathComponents
         guard Self.contains(real, root: resolvedComponents, allowEqual: false) else {
-            throw ContentError(.pathOutsideRoot, "symbolic link points outside the content root", location: ContentLocation(file: path.string))
+            throw ContentError(.pathOutsideRoot, "symbolic link points outside the content root")
         }
+        return try BoundedFileReader.read(candidate, location: ContentLocation(file: path.joined(separator: "/")),
+                                          maximum: maximum, limitMessage: "file is larger than the admitted allowance")
     }
 
-    /// Lists files below `directory` matching `glob`, as paths relative to the root, in UTF-8 byte order.
-    func files(in directory: RelativePath, matching glob: Glob, limits: ContentLimits,
-               discovery: inout DirectoryDiscovery,
-               checkpoint: () throws -> Void = { try Task.checkCancellation() }) throws -> [RelativePath] {
-        let base = fileURL(directory)
+    /// Symbolic links to directories are reported as `.other` and never followed; this also rules out cycles.
+    func entries(inDirectory path: [String], maximumEntries: Int) throws -> [ContentFileTreeEntry] {
+        let base = fileURL(path)
         var isDirectory: ObjCBool = false
         guard FileManager.default.fileExists(atPath: base.path, isDirectory: &isDirectory), isDirectory.boolValue else {
-            throw ContentError(.fileNotFound, "source directory does not exist", location: ContentLocation(file: directory.string.isEmpty ? "." : directory.string))
+            throw ContentError(.fileNotFound, "source directory does not exist")
         }
-        if !directory.components.isEmpty {
+        if !path.isEmpty {
             let real = base.resolvingSymlinksInPath().pathComponents
             guard Self.contains(real, root: resolvedComponents, allowEqual: true) else {
-                throw ContentError(.pathOutsideRoot, "source directory resolves outside the content root", location: ContentLocation(file: directory.string))
+                throw ContentError(.pathOutsideRoot, "source directory resolves outside the content root")
             }
         }
-        var found: [[String]] = []
-        try walk(base, relative: [], glob: glob, directory: directory, found: &found,
-                 limits: limits, discovery: &discovery, checkpoint: checkpoint)
-        found.sort { Array($0.joined(separator: "/").utf8).lexicographicallyPrecedes(Array($1.joined(separator: "/").utf8)) }
-        return found.map { directory.appending($0) }
+        var entries: [ContentFileTreeEntry] = []
+        for name in try directoryNames(base, maximumEntries: maximumEntries) {
+            let child = base.appendingPathComponent(name)
+            let isLink = (try? child.resourceValues(forKeys: [.isSymbolicLinkKey]))?.isSymbolicLink ?? false
+            var childIsDirectory: ObjCBool = false
+            _ = FileManager.default.fileExists(atPath: child.path, isDirectory: &childIsDirectory)
+            let kind: ContentFileTreeEntry.Kind = childIsDirectory.boolValue ? (isLink ? .other : .directory) : .file
+            entries.append(ContentFileTreeEntry(name: name, kind: kind))
+        }
+        return entries
     }
 
-    private func walk(_ url: URL, relative: [String], glob: Glob, directory: RelativePath,
-                      found: inout [[String]], limits: ContentLimits,
-                      discovery: inout DirectoryDiscovery, checkpoint: () throws -> Void) throws {
-        enum Pending {
-            case directory(URL, [String])
-            case entry(URL, [String], String)
-        }
-        var pending: [Pending] = [.directory(url, relative)]
-        while let item = pending.popLast() {
-            try checkpoint()
-            switch item {
-            case .directory(let parent, let relative):
-                let location = ContentLocation(file: directory.appending(relative).string)
-                guard relative.count <= limits.maxTraversalDepth else {
-                    throw ContentError(.limitExceeded, "directory depth exceeds maxTraversalDepth", location: location)
-                }
-                let (next, overflow) = discovery.directories.addingReportingOverflow(1)
-                guard !overflow, next <= limits.maxVisitedDirectories else {
-                    throw ContentError(.limitExceeded, "directory discovery exceeds maxVisitedDirectories", location: location)
-                }
-                discovery.directories = next
-                let names = try directoryNames(parent, location: location, limits: limits,
-                                               discovery: &discovery, checkpoint: checkpoint)
-                for name in names.reversed() { pending.append(.entry(parent, relative, name)) }
-
-            case .entry(let parent, let relative, let name):
-                let child = parent.appendingPathComponent(name)
-                let childRelative = relative + [name]
-                let location = ContentLocation(file: directory.appending(childRelative).string)
-                let values = try? child.resourceValues(forKeys: [.isSymbolicLinkKey, .isDirectoryKey, .isRegularFileKey])
-                let isLink = values?.isSymbolicLink ?? false
-                var isDirectory: ObjCBool = false
-                _ = FileManager.default.fileExists(atPath: child.path, isDirectory: &isDirectory)
-                do {
-                    if isDirectory.boolValue {
-                        // Symlinked directories are never followed; this also rules out cycles.
-                        guard !isLink else { continue }
-                        let depth = relative.count
-                        let mayDescend: Bool
-                        if glob.isRecursive && !name.hasPrefix(".") {
-                            mayDescend = true
-                        } else if glob.isRecursive ? depth < glob.segments.count : depth < glob.segments.count - 1 {
-                            mayDescend = try Glob.segmentMatches(glob.segments[depth], name, work: &discovery.matchWork,
-                                                                limit: limits.maxGlobMatchWork, checkpoint: checkpoint)
-                        } else {
-                            mayDescend = false
-                        }
-                        if mayDescend { pending.append(.directory(child, childRelative)) }
-                    } else if try glob.matches(childRelative, work: &discovery.matchWork,
-                                               limit: limits.maxGlobMatchWork, checkpoint: checkpoint) {
-                        if isLink { try ensureInside(child, directory.appending(childRelative)) }
-                        found.append(childRelative)
-                        if found.count > limits.maxFiles {
-                            throw ContentError(.limitExceeded, "more than \(limits.maxFiles) files (maxFiles)", location: ContentLocation(file: directory.string))
-                        }
-                    }
-                } catch let error as ContentError {
-                    throw error.filling(collection: nil, location: location)
-                }
-            }
-        }
-    }
-
-    private func directoryNames(_ url: URL, location: ContentLocation, limits: ContentLimits,
-                                discovery: inout DirectoryDiscovery, checkpoint: () throws -> Void) throws -> [String] {
+    private func directoryNames(_ url: URL, maximumEntries: Int) throws -> [String] {
         guard let stream = url.path.withCString({ opendir($0) }) else {
-            throw ContentError(.readFailed, "directory could not be listed", location: location)
+            throw ContentError(.readFailed, "directory could not be listed")
         }
         defer { closedir(stream) }
         var names: [String] = []
         while true {
-            try checkpoint()
+            try Task.checkCancellation()
             errno = 0
             guard let item = readdir(stream) else {
-                guard errno == 0 else {
-                    throw ContentError(.readFailed, "directory could not be listed", location: location)
-                }
+                guard errno == 0 else { throw ContentError(.readFailed, "directory could not be listed") }
                 break
             }
             let name = withUnsafeBytes(of: &item.pointee.d_name) { raw in
                 String(bytes: raw.prefix(while: { $0 != 0 }), encoding: .utf8)
             }
-            guard let name else { throw ContentError(.readFailed, "directory entry is not valid UTF-8", location: location) }
+            guard let name else { throw ContentError(.readFailed, "directory entry is not valid UTF-8") }
             if name == "." || name == ".." { continue }
-            let (next, overflow) = discovery.entries.addingReportingOverflow(1)
-            guard !overflow, next <= limits.maxVisitedEntries else {
-                throw ContentError(.limitExceeded, "directory discovery exceeds maxVisitedEntries", location: location)
+            guard names.count < maximumEntries else {
+                throw ContentError(.limitExceeded, "directory discovery exceeds maxVisitedEntries")
             }
-            discovery.entries = next
             names.append(name)
         }
-        names.sort { $0.utf8.lexicographicallyPrecedes($1.utf8) }
         return names
     }
 }
