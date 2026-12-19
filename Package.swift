@@ -139,6 +139,7 @@ let package = Package(
                 "ContentCollections",
                 .product(name: "JSON", package: "Swift-JSON"),
                 .product(name: "JSONTransform", package: "Swift-JSON"),
+                .product(name: "JSONSchema", package: "Swift-JSON"),
             ]
         ),
     ]

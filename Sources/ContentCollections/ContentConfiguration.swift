@@ -130,12 +130,20 @@ public struct ContentConfiguration: Sendable {
     public var views: [ContentViewDefinition]
     public var limits: ContentLimits
     public var materializationLimits: ContentMaterializationLimits
+    /// Whether schema `format` keywords are asserted instead of only annotated.
+    ///
+    /// Off by default, as JSON Schema Draft 2020-12 specifies. When on, every known format
+    /// (`date`, `date-time`, `email`, `uri`, `uuid`, …) is checked with Swift-JSON's native
+    /// recognizers and a mismatch is a `schemaViolation`. Unknown format names stay annotations.
+    /// Turning it on changes the generation; leaving it off keeps earlier generations.
+    public var formatAssertion: Bool
 
     public init(collections: [ContentCollectionDefinition], materializations: [ContentMaterializationDefinition] = [],
                 views: [ContentViewDefinition] = [], limits: ContentLimits = .default,
-                materializationLimits: ContentMaterializationLimits = .init()) {
+                materializationLimits: ContentMaterializationLimits = .init(), formatAssertion: Bool = false) {
         self.collections = collections; self.materializations = materializations
         self.views = views; self.limits = limits; self.materializationLimits = materializationLimits
+        self.formatAssertion = formatAssertion
     }
 
     /// Checks names, strategies and paths that can be checked without touching the file system.

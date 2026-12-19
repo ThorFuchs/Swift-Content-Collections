@@ -12,7 +12,10 @@ Schema every entry must satisfy. Paths are relative to the content root.
 - `.document` reads exactly one entry, for example site settings.
 
 A project can also keep the same declaration in a `content.json` manifest next to the
-content; the `swift-content check` tool validates it.
+content; the `swift-content check` tool validates it. `Schemas/content.schema.json` in the
+repository describes the manifest for editors: point the manifest's `$schema` key at it.
+Set ``ContentConfiguration/formatAssertion`` (manifest `"formatAssertion": true`) to make
+schema `format` keywords such as `date` or `email` assert instead of only annotate.
 
 ## Load a snapshot
 

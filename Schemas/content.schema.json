@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ThorFuchs/Swift-Content-Collections/main/Schemas/content.schema.json",
+  "title": "Swift Content Collections manifest (content.json, version 1)",
+  "description": "Declares collections, prepared collections and views. The loader stays the authority: it also checks names, paths, pointers and cross-references that a schema cannot express.",
+  "type": "object",
+  "required": ["version", "collections"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string", "description": "Lets editors find this schema. Ignored by the loader." },
+    "version": { "const": 1 },
+    "collections": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/name" },
+      "additionalProperties": { "$ref": "#/$defs/collection" }
+    },
+    "materializations": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/name" },
+      "additionalProperties": { "$ref": "#/$defs/materialization" }
+    },
+    "views": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/viewName" },
+      "additionalProperties": { "$ref": "#/$defs/view" }
+    },
+    "limits": {
+      "type": "object",
+      "propertyNames": {
+        "enum": ["maxFileBytes", "maxTotalBytes", "maxFiles", "maxEntries", "maxDepth", "maxErrors",
+                 "maxVisitedEntries", "maxVisitedDirectories", "maxTraversalDepth", "maxGlobMatchWork",
+                 "maxReferenceWork", "maxReferenceOccurrences", "maxViewWork", "maxGroupMemberships"]
+      },
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "materializationLimits": {
+      "type": "object",
+      "propertyNames": {
+        "enum": ["maxDefinitions", "maxSourceBytes", "maxInputRecords", "maxOutputRecords", "maxWorkUnits",
+                 "maxRetainedOutputBytes", "maxBindingsPerDefinition", "maxBindingDeclarationBytes",
+                 "maxReferenceItemsPerEntry", "maxReferenceItems"]
+      },
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "formatAssertion": {
+      "type": "boolean",
+      "default": false,
+      "description": "Assert known JSON Schema formats (date, date-time, email, uri, uuid, ...) in content schemas instead of only annotating them."
+    }
+  },
+  "$defs": {
+    "name": { "type": "string", "pattern": "^[a-z][a-z0-9_-]*$" },
+    "viewName": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]*$" },
+    "pointer": { "type": "string", "pattern": "^(/([^~]|~[01])*)*$" },
+    "path": { "type": "string", "minLength": 1 },
+    "collection": {
+      "type": "object",
+      "required": ["mode", "sources", "schema"],
+      "additionalProperties": false,
+      "properties": {
+        "mode": { "enum": ["records", "document"] },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } },
+        "format": { "$ref": "#/$defs/format" },
+        "schema": { "$ref": "#/$defs/path" },
+        "id": {
+          "oneOf": [
+            { "enum": ["none", "fileStem", "relativePathWithoutExtension"] },
+            { "type": "object", "required": ["field"], "additionalProperties": false,
+              "properties": { "field": { "$ref": "#/$defs/pointer" } } }
+          ]
+        },
+        "defaults": { "type": "object" },
+        "references": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              { "$ref": "#/$defs/name" },
+              { "type": "object", "required": ["collection"], "additionalProperties": false,
+                "properties": { "collection": { "$ref": "#/$defs/name" }, "nullable": { "type": "boolean" } } }
+            ]
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "file": { "$ref": "#/$defs/path" },
+        "directory": { "type": "string" },
+        "matching": { "type": "string" },
+        "optional": { "type": "boolean" }
+      },
+      "oneOf": [
+        { "required": ["file"], "not": { "anyOf": [{ "required": ["directory"] }, { "required": ["matching"] }] } },
+        { "required": ["directory"], "not": { "required": ["file"] } }
+      ]
+    },
+    "format": {
+      "description": "A format name, or an object with one format name and its options. Hosts can register more formats.",
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "object", "minProperties": 1, "maxProperties": 1, "additionalProperties": { "type": "object" } }
+      ],
+      "examples": ["json", "yaml", "toml", "csv", "markdown", { "markdown": { "frontmatter": "yaml" } }, { "json": { "layout": "array" } }]
+    },
+    "materialization": {
+      "type": "object",
+      "required": ["from", "transform", "schema"],
+      "additionalProperties": false,
+      "properties": {
+        "from": { "$ref": "#/$defs/name" },
+        "transform": { "$ref": "#/$defs/path" },
+        "schema": { "$ref": "#/$defs/path" },
+        "bindings": {
+          "type": "object",
+          "propertyNames": { "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["reference"],
+            "additionalProperties": false,
+            "properties": {
+              "reference": { "type": "string" },
+              "ifMissing": { "enum": ["error", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "view": {
+      "type": "object",
+      "required": ["from"],
+      "additionalProperties": false,
+      "properties": {
+        "from": { "$ref": "#/$defs/name" },
+        "filter": { "$ref": "#/$defs/filter" },
+        "sort": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["pointer"],
+            "additionalProperties": false,
+            "properties": {
+              "pointer": { "$ref": "#/$defs/pointer" },
+              "order": { "enum": ["ascending", "descending"] },
+              "missing": { "enum": ["first", "last"] }
+            }
+          }
+        },
+        "offset": { "type": "integer", "minimum": 0 },
+        "limit": { "type": "integer", "minimum": 0 },
+        "groupBy": { "$ref": "#/$defs/pointer" },
+        "groupOrder": { "enum": ["firstAppearance", "key"] }
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "required": ["pointer", "ifMissing"],
+      "additionalProperties": false,
+      "properties": {
+        "pointer": { "$ref": "#/$defs/pointer" },
+        "value": true,
+        "values": { "type": "array" },
+        "ifMissing": { "enum": ["include", "exclude"] }
+      }
+    },
+    "filter": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "properties": {
+        "equals": { "$ref": "#/$defs/comparison", "required": ["value"], "not": { "required": ["values"] } },
+        "notEquals": { "$ref": "#/$defs/comparison", "required": ["value"], "not": { "required": ["values"] } },
+        "oneOf": { "$ref": "#/$defs/comparison", "required": ["values"], "not": { "required": ["value"] } },
+        "exists": { "$ref": "#/$defs/pointer" },
+        "missing": { "$ref": "#/$defs/pointer" },
+        "all": { "type": "array", "items": { "$ref": "#/$defs/filter" } },
+        "any": { "type": "array", "items": { "$ref": "#/$defs/filter" } },
+        "not": { "$ref": "#/$defs/filter" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -6,6 +6,8 @@ struct ContentSchema: Sendable {
     let path: String
     let compiled: CompiledJSONSchema
     let annotations: [JSONKey: ContentPropertyAnnotations]
+    /// Whether known `format` values are asserted (``ContentConfiguration/formatAssertion``).
+    var formatAssertion = false
 
     /// Compiles a schema file's bytes. Failures are reported as `invalidSchema`.
     static func compile(_ bytes: [UInt8], path: String, limits: ContentLimits) throws -> ContentSchema {
@@ -73,7 +75,7 @@ struct ContentSchema: Sendable {
     func violations(of item: ContentDecodedItem, collection: String, location: ContentLocation) -> [ContentError] {
         let result: JSONValidationResult
         do {
-            result = try compiled.validate(item.data, options: JSONSchemaOptions(output: .basic, diagnosticPolicy: .bestEffort))
+            result = try compiled.validate(item.data, options: JSONSchemaOptions(formatAssertion: formatAssertion, output: .basic, diagnosticPolicy: .bestEffort))
         } catch let failure as JSONFailure where failure.category == .resource {
             return [ContentError(.limitExceeded, "schema evaluation exceeded a resource limit", collection: collection, location: location)]
         } catch {

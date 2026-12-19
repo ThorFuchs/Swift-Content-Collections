@@ -93,7 +93,7 @@ content/
   transforms/article.jq
 ```
 
-`content/content.json` declares collections, references, a prepared collection and a view:
+`content/content.json` declares collections, references, a prepared collection and a view (add `"$schema": "https://raw.githubusercontent.com/ThorFuchs/Swift-Content-Collections/main/Schemas/content.schema.json"` for editor completion; [`Schemas/content.schema.json`](Schemas/content.schema.json)):
 
 ```json
 {
