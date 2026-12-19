@@ -11,7 +11,8 @@ final class GenerationDigest {
 
     static let limits: JSONLimits = {
         var limits = JSONLimits.offline
-        limits[.inputBytes] = UInt64.max / 4
+        // Input bytes are an Int-sized capacity in Swift-JSON: below Int.max also on 32-bit WASI.
+        limits[.inputBytes] = min(UInt64.max / 4, UInt64(Int.max) - 1)
         limits[.workUnits] = UInt64.max / 4
         return limits
     }()

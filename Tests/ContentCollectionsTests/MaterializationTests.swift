@@ -1,6 +1,8 @@
 @testable import ContentCollections
 import Foundation
+#if !os(WASI)
 import Dispatch
+#endif
 import JSON
 import JSONTransform
 import Testing
@@ -266,6 +268,7 @@ struct MaterializationResourceTests {
     }
 }
 
+#if !os(WASI)  // cancellation is sent from a second thread
 private struct SignallingFormat: ContentFormat {
     let value: JSON
     let decoded: DispatchSemaphore
@@ -343,3 +346,4 @@ struct MaterializationCancellationTests {
         }
     }
 }
+#endif

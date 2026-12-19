@@ -4,6 +4,10 @@ import Foundation
 import Darwin
 #elseif canImport(Glibc)
 import Glibc
+#elseif canImport(Musl)
+import Musl
+#elseif canImport(Android)
+import Android
 #endif
 import JSON
 import JSONTransform
@@ -117,6 +121,7 @@ struct DeclarativeMaterializationTests {
             limits:.init(maxFiles:4), materializationLimits:.init(maxSourceBytes:UInt64(declarativeQuery.utf8.count * 2 - 1)))
         #expect(try #require(await root.failure(mixedLimit)).codes.contains(.limitExceeded))
     }
+#if !os(WASI)  // needs POSIX features WASI lacks
     @Test("symlink escapes, FIFOs and byte-distinct sibling prefixes are rejected")
     func confinement() async throws {
         #expect(!ContentRoot.contains(["/", "tmp", "e\u{301}", "file"], root: ["/", "tmp", "\u{00E9}"], allowEqual: false))
@@ -137,6 +142,7 @@ struct DeclarativeMaterializationTests {
         let failure = try #require(await root.failure(config("transforms/pipe.jq")))
         #expect(failure.codes.contains(.readFailed))
     }
+#endif
 
     @Test("file byte limits and compiler offsets are reported against the transform path")
     func fileLimitsAndDiagnostics() async throws {
@@ -260,6 +266,7 @@ struct DeclarativeMaterializationTests {
         #expect(second.generation != third.generation)
     }
 
+#if !os(WASI)  // needs POSIX features WASI lacks
     @Test("unreadable transform files are refused when the process lacks read permission")
     func unreadable() async throws {
         let root = try TempContent(declarativeFiles)
@@ -276,8 +283,10 @@ struct DeclarativeMaterializationTests {
             #expect(failure.codes.contains(.readFailed))
         }
     }
+#endif
 
     #if os(Linux)
+#if !os(WASI)  // needs POSIX features WASI lacks
     @Test("a symlink to a canonically equivalent but byte-distinct sibling escapes the root")
     func unicodeSiblingEscape() async throws {
         let parent = FileManager.default.temporaryDirectory.appendingPathComponent("scc-sibling-\(UUID().uuidString)")
@@ -303,6 +312,7 @@ struct DeclarativeMaterializationTests {
             #expect(failure.codes.contains(.pathOutsideRoot))
         }
     }
+#endif
     #endif
 
     @Test("manifest missing policy and load-wide limits change file-backed generation")

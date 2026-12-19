@@ -3,6 +3,12 @@ import Foundation
 import Darwin
 #elseif canImport(Glibc)
 import Glibc
+#elseif canImport(Musl)
+import Musl
+#elseif canImport(Android)
+import Android
+#elseif canImport(WASILibc)
+import WASILibc
 #endif
 
 /// Reads only regular files, and never retains more than the admitted allowance.
@@ -40,8 +46,14 @@ enum BoundedFileReader {
             let amount = chunk.withUnsafeMutableBytes { raw -> Int in
                 #if canImport(Darwin)
                 Darwin.read(descriptor, raw.baseAddress, raw.count)
-                #else
+                #elseif canImport(Glibc)
                 Glibc.read(descriptor, raw.baseAddress, raw.count)
+                #elseif canImport(Musl)
+                Musl.read(descriptor, raw.baseAddress, raw.count)
+                #elseif canImport(Android)
+                Android.read(descriptor, raw.baseAddress, raw.count)
+                #elseif canImport(WASILibc)
+                WASILibc.read(descriptor, raw.baseAddress, raw.count)
                 #endif
             }
             if amount < 0 {
@@ -245,6 +257,22 @@ struct ContentRoot: ContentFileTree {
     }
 
     private func directoryNames(_ url: URL, maximumEntries: Int) throws -> [String] {
+        #if os(WASI)
+        // WASILibc's dirent ends in a flexible array member that Swift does not import.
+        let all: [String]
+        do { all = try FileManager.default.contentsOfDirectory(atPath: url.path) } catch {
+            throw ContentError(.readFailed, "directory could not be listed")
+        }
+        var names: [String] = []
+        for name in all where name != "." && name != ".." {
+            try Task.checkCancellation()
+            guard names.count < maximumEntries else {
+                throw ContentError(.limitExceeded, "directory discovery exceeds maxVisitedEntries")
+            }
+            names.append(name)
+        }
+        return names
+        #else
         guard let stream = url.path.withCString({ opendir($0) }) else {
             throw ContentError(.readFailed, "directory could not be listed")
         }
@@ -268,5 +296,6 @@ struct ContentRoot: ContentFileTree {
             names.append(name)
         }
         return names
+        #endif
     }
 }

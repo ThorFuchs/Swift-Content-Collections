@@ -1,11 +1,6 @@
 import Foundation
 import JSON
 import JSONTransform
-#if canImport(Darwin)
-import Darwin
-#elseif canImport(Glibc)
-import Glibc
-#endif
 
 /// Loads a configuration into a snapshot: all or nothing.
 public struct ContentLoader: Sendable {

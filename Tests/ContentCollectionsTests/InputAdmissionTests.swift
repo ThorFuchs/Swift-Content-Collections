@@ -5,6 +5,10 @@ import Testing
 import Darwin
 #elseif canImport(Glibc)
 import Glibc
+#elseif canImport(Musl)
+import Musl
+#elseif canImport(Android)
+import Android
 #endif
 
 @Suite("Bounded input admission")
@@ -137,6 +141,7 @@ struct InputAdmissionTests {
         #expect(await store.current === prior)
     }
 
+#if !os(WASI)  // needs POSIX features WASI lacks
     @Test("a FIFO is refused without reading its contents")
     func specialFile() throws {
         let root = try TempContent()
@@ -148,7 +153,9 @@ struct InputAdmissionTests {
         #expect(failure.code == .readFailed)
         #expect(failure.location?.file == "pipe")
     }
+#endif
 
+#if !os(WASI)  // needs POSIX features WASI lacks
     @Test("manifest, schema, and content reject a FIFO without blocking")
     func specialFileAtLoadBoundaries() async throws {
         let root = try TempContent(["schema.json": "{}", "item.json": "{}"])
@@ -168,6 +175,7 @@ struct InputAdmissionTests {
         let content = try #require(await root.failure(contentConfig))
         #expect(content.errors.contains { $0.code == .readFailed && $0.location?.file == "pipe" })
     }
+#endif
 
     @Test("NUL bytes in authored paths are rejected before filesystem access")
     func nulPath() async throws {
