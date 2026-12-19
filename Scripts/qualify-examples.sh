@@ -86,6 +86,10 @@ swift run --package-path Examples/Basics SourceRevisions > "$tmp_dir/revisions.t
 grep -q '^live read  : a=10 EUR, b=900 EUR$' "$tmp_dir/revisions.txt"
 grep -q '^  matches A: true$' "$tmp_dir/revisions.txt"
 swift run --package-path Examples/Basics ResidentLiquid
+swift run --package-path Examples/Basics TabSeparated
+swift run -c release --skip-build swift-content export --root Examples/Basics/catalog > "$tmp_dir/tsv.json"
+grep -q '"price":9007199254740993' "$tmp_dir/tsv.json"
+grep -q '"name":"Pens\\u0009assorted"' "$tmp_dir/tsv.json"
 swift run --package-path Examples/Blog Blog
 swift run --package-path Examples/Blog ResidentMarkdown > "$tmp_dir/resident-first.html"
 swift run --package-path Examples/Blog --skip-build ResidentMarkdown > "$tmp_dir/resident-second.html"
