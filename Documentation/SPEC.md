@@ -2,7 +2,7 @@
 
 **Status:** Draft for owner review, 14 November 2026.
 
-This is the single, living specification for v1. It changes by pull request. It supersedes the S00–S15 packets under `Documentation/Specification/`. Those packets stay in the repository as background material only and are no longer binding. The reasons are in the [zero-based audit](Reviews/2026-11-14-ZERO-BASED-AUDIT.md).
+This is the single, living specification for v1. It changes by pull request. It supersedes the S00–S15 packets, which are no longer binding and were archived out of `main` (see [Archive/README.md](Archive/README.md)). The reasons are in the [zero-based audit](Reviews/2026-11-14-ZERO-BASED-AUDIT.md).
 
 ---
 

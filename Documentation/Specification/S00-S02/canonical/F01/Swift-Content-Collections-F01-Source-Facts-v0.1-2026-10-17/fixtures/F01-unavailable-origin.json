@@ -1,9 +1,0 @@
-{
-  "sourceKind": "inMemoryJSON",
-  "availableFacts": [
-    "sourceID"
-  ],
-  "requestedFacts": [
-    "logicalRelativePath"
-  ]
-}
