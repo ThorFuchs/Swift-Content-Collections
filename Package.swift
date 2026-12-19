@@ -14,6 +14,14 @@ let package = Package(
         .library(name: "ContentCollectionsLiquid", targets: ["ContentCollectionsLiquid"]),
         .executable(name: "swift-content", targets: ["swift-content"]),
     ],
+    // Optional parts. Both are on by default; a package that only needs content loading
+    // depends on this one with `traits: []` and then resolves neither Swift-Liquid
+    // nor swift-argument-parser (ADR 0021).
+    traits: [
+        .trait(name: "Liquid", description: "The ContentCollectionsLiquid adapter (depends on Swift-Liquid)."),
+        .trait(name: "CLI", description: "The swift-content command-line tool (depends on swift-argument-parser)."),
+        .default(enabledTraits: ["Liquid", "CLI"]),
+    ],
     dependencies: [
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "1.13.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-GFM.git", from: "1.3.0"),
@@ -69,7 +77,7 @@ let package = Package(
             name: "ContentCollectionsLiquid",
             dependencies: [
                 "ContentCollections",
-                .product(name: "Liquid", package: "Swift-Liquid"),
+                .product(name: "Liquid", package: "Swift-Liquid", condition: .when(traits: ["Liquid"])),
                 .product(name: "JSON", package: "Swift-JSON"),
             ]
         ),
@@ -80,7 +88,7 @@ let package = Package(
                 "ContentCollections", "ContentCollectionsMarkdown", "ContentCollectionsYAML",
                 "ContentCollectionsTOML", "ContentCollectionsCSV",
                 .product(name: "JSON", package: "Swift-JSON"),
-                .product(name: "ArgumentParser", package: "swift-argument-parser"),
+                .product(name: "ArgumentParser", package: "swift-argument-parser", condition: .when(traits: ["CLI"])),
             ]
         ),
         .executableTarget(name: "swift-content", dependencies: ["ContentCLI"]),
@@ -121,7 +129,7 @@ let package = Package(
                 "ContentCollections",
                 "ContentCollectionsMarkdown",
                 "ContentCollectionsYAML",
-                .product(name: "Liquid", package: "Swift-Liquid"),
+                .product(name: "Liquid", package: "Swift-Liquid", condition: .when(traits: ["Liquid"])),
                 .product(name: "JSON", package: "Swift-JSON"),
             ]
         ),

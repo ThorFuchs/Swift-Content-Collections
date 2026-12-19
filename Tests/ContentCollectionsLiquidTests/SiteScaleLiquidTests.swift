@@ -1,3 +1,5 @@
+// Compiled only with the `Liquid` package trait (on by default); see ADR 0021.
+#if Liquid
 import ContentCollections
 import ContentCollectionsLiquid
 import ContentCollectionsMarkdown
@@ -72,3 +74,4 @@ struct SiteScaleLiquidTests {
         #expect(output.split(separator: ",").count == 2_000)
     }
 }
+#endif

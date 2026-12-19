@@ -675,7 +675,7 @@ public struct ContentLoadFailure: Error, Sendable { public let errors: [ContentE
 
 ## 13. Liquid adapter
 
-The adapter is the `ContentCollectionsLiquid` product of this package (ADR 0018). Only that target depends on Swift-Liquid 4.x; the `ContentCollections` core target never imports Liquid. Usage notes: [Liquid-Adapter.md](Liquid-Adapter.md).
+The adapter is the `ContentCollectionsLiquid` product of this package (ADR 0018). Only that target depends on Swift-Liquid 4.x, and only with the `Liquid` package trait (on by default, ADR 0021); the `ContentCollections` core target never imports Liquid. Usage notes: [Liquid-Adapter.md](Liquid-Adapter.md).
 
 `ContentLiquid.Options` supplies independent `projectionLimits` and `residentProjectionLimits`.
 Each temporary build has inclusive logical ceilings for constructed nodes (default 1,000,000),
@@ -829,7 +829,7 @@ The `/articles` route and the static rendering witness use the same closed-syste
 
 ## 14. CLI
 
-The executable is `swift-content` (target `ContentCLI` holds the logic; ADR 0006 adds swift-argument-parser). It reads a `content.json` manifest and knows every format: `json`, `yaml`, `toml`, `csv` and `markdown` with `yaml` frontmatter.
+The executable is `swift-content` (target `ContentCLI` holds the logic; ADR 0006 adds swift-argument-parser; both need the `CLI` package trait, on by default, ADR 0021). It reads a `content.json` manifest and knows every format: `json`, `yaml`, `toml`, `csv` and `markdown` with `yaml` frontmatter.
 
 | Command | Behavior |
 |---|---|
@@ -853,8 +853,8 @@ The executable is `swift-content` (target `ContentCLI` holds the logic; ADR 0006
 | `ContentCollectionsYAML` | ContentCollections, Swift-YAML | YAML format and the `.yaml` frontmatter decoder |
 | `ContentCollectionsTOML` | ContentCollections, Swift-TOML | TOML format |
 | `ContentCollectionsCSV` | ContentCollections, Swift-CSV (`CSV` product only) | CSV format with empty-cell policy and schema-directed typing |
-| `swift-content` (executable) | `ContentCLI` (all format targets, swift-argument-parser) | CLI |
-| `ContentCollectionsLiquid` | ContentCollections, Swift-Liquid | Liquid adapter |
+| `swift-content` (executable) | `ContentCLI` (all format targets, swift-argument-parser) | CLI; trait `CLI` |
+| `ContentCollectionsLiquid` | ContentCollections, Swift-Liquid | Liquid adapter; trait `Liquid` |
 
 ### Platforms and tooling
 

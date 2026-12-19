@@ -54,7 +54,7 @@ There are no evidence folders, status JSONs, return manifests or obligation regi
   - A new dependency needs an ADR.
 - **Package boundaries:**
   - The core target `ContentCollections` must not import Liquid, Vapor, NIO, or any format target other than JSON.
-  - The Liquid adapter is the `ContentCollectionsLiquid` target of the root package (ADR 0018). Only it imports Liquid.
+  - The Liquid adapter is the `ContentCollectionsLiquid` target of the root package (ADR 0018). Only it imports Liquid, behind the `Liquid` trait; the CLI sits behind `CLI` (ADR 0021). Keep both dependencies trait-conditional.
 - **Simplicity:** keep it simple. Plain limits plus Task cancellation are enough. Do not reintroduce budget ledgers, escrow and leases, authority tokens, issuing gateways or custom binary codecs without an ADR that justifies them against a concrete need.
 
 ## Tests

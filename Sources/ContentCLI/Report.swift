@@ -1,3 +1,5 @@
+// Compiled only with the `CLI` package trait (on by default); see ADR 0021.
+#if CLI
 import ContentCollections
 import Foundation
 import JSON
@@ -134,3 +136,4 @@ enum Report {
         return object([("generation", .string(snapshot.generation.hex)), ("collections", object(collections)), ("views", object(views))])
     }
 }
+#endif

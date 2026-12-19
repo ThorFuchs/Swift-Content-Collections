@@ -1,3 +1,5 @@
+// Compiled only with the `CLI` package trait (on by default); see ADR 0021.
+#if CLI
 @testable import ContentCLI
 import ContentCollections
 import JSON
@@ -22,3 +24,4 @@ struct MaterializationExportTests {
         #expect(try JSONPointer(parsing: "/views/preparedView/0/id").resolve(in: exported) == .string("a"))
     }
 }
+#endif
