@@ -20,7 +20,8 @@ ndk_sha256=601246087a682d1944e1e16dd85bc6e49560fe8b6d61255be2829178c8ed15d9
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 cache=${CROSS_PLATFORM_CACHE:-$root/.build/cross-platform}
-mkdir -p "$cache"
+sdks="$cache/swift-sdks"   # explicit, because containers disagree on $HOME and SwiftPM's home
+mkdir -p "$sdks"
 cd "$root"
 
 fetch() { # url sha256 file
@@ -29,9 +30,9 @@ fetch() { # url sha256 file
 }
 
 install_sdk() { # name kind sha256
-  if swift sdk list | grep -qx "$1"; then return; fi
+  if swift sdk list --swift-sdks-path "$sdks" | grep -qx "$1"; then return; fi
   local base="https://download.swift.org/swift-$swift_version-release/$2/swift-$swift_version-RELEASE"
-  swift sdk install "$base/$1.artifactbundle.tar.gz" --checksum "$3"
+  swift sdk install "$base/$1.artifactbundle.tar.gz" --checksum "$3" --swift-sdks-path "$sdks"
 }
 
 case "${1:-}" in
@@ -45,7 +46,7 @@ wasi)
   tar -xJf "$archive" -C "$cache"
   wasmtime="$cache/wasmtime-v$wasmtime_version-x86_64-linux/wasmtime"
   build=.build/wasi
-  swift build --swift-sdk "$sdk" --build-path "$build" --build-tests --force-resolved-versions
+  swift build --swift-sdks-path "$sdks" --swift-sdk "$sdk" --build-path "$build" --build-tests --force-resolved-versions
   # Foundation on WASI cannot create directories below a preopen whose parent is hidden, so the
   # whole temporary root is preopened and the tests' scratch directory lives inside it.
   tmp_root=$(cd "${TMPDIR:-/tmp}" && pwd -P)
@@ -61,7 +62,7 @@ wasi)
   ;;
 musl)
   install_sdk "swift-$swift_version-RELEASE_static-linux-0.1.0" static-sdk "$static_sdk_sha256"
-  swift build --swift-sdk "$(uname -m)-swift-linux-musl" --build-path .build/musl --force-resolved-versions
+  swift build --swift-sdks-path "$sdks" --swift-sdk "$(uname -m)-swift-linux-musl" --build-path .build/musl --force-resolved-versions
   ;;
 android)
   sdk="swift-$swift_version-RELEASE_android"
@@ -72,8 +73,8 @@ android)
     [[ -d "$cache/android-ndk-$ndk_version" ]] || unzip -q "$zip" -d "$cache"
     export ANDROID_NDK_HOME="$cache/android-ndk-$ndk_version"
   fi
-  bash "$HOME/.swiftpm/swift-sdks/$sdk.artifactbundle/swift-android/scripts/setup-android-sdk.sh"
-  swift build --swift-sdk aarch64-unknown-linux-android28 --build-path .build/android --build-tests --force-resolved-versions
+  bash "$sdks/$sdk.artifactbundle/swift-android/scripts/setup-android-sdk.sh"
+  swift build --swift-sdks-path "$sdks" --swift-sdk aarch64-unknown-linux-android28 --build-path .build/android --build-tests --force-resolved-versions
   ;;
 *)
   echo "usage: $0 wasi|musl|android" >&2
