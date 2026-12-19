@@ -31,8 +31,8 @@ an app. A failed load changes nothing: the previous snapshot stays in place.
 | `ContentCollectionsYAML` | YAML sources via [Swift-YAML](https://github.com/ThorFuchs/Swift-YAML) |
 | `ContentCollectionsTOML` | TOML sources via [Swift-TOML](https://github.com/ThorFuchs/Swift-TOML) |
 | `ContentCollectionsCSV` | CSV sources via [Swift-CSV](https://github.com/ThorFuchs/Swift-CSV) |
-| `ContentCollectionsLiquid` | Rendering a snapshot with [Swift-Liquid](https://github.com/ThorFuchs/Swift-Liquid) |
-| `swift-content` | Command-line tool: `check` and `export` |
+| `ContentCollectionsLiquid` | Rendering a snapshot with [Swift-Liquid](https://github.com/ThorFuchs/Swift-Liquid) (trait `Liquid`, on by default) |
+| `swift-content` | Command-line tool: `check` and `export` (trait `CLI`, on by default) |
 
 ## Requirements
 
@@ -42,7 +42,7 @@ an app. A failed load changes nothing: the previous snapshot stays in place.
 | Apple platforms | macOS 15, iOS 18 and later; the libraries are built for iOS in CI |
 | Linux | x86_64 and arm64; CI runs the full test suite on Linux |
 | WebAssembly | not qualified yet |
-| Dependencies | Swift-JSON, Swift-GFM, Swift-YAML, Swift-TOML, Swift-CSV, Swift-Liquid (4.0 candidate), swift-argument-parser; exact requirements in [Package.swift](Package.swift) |
+| Dependencies | Swift-JSON, Swift-GFM, Swift-YAML, Swift-TOML, Swift-CSV, Swift-Liquid (4.0 candidate) and swift-argument-parser only with their traits; exact requirements in [Package.swift](Package.swift) |
 
 ## Installation
 
@@ -62,6 +62,19 @@ targets: [
 ```
 
 From 1.0 on, use `from: "1.0.0"`.
+
+### Without Liquid or the CLI
+
+The Liquid adapter and the `swift-content` tool sit behind the package traits `Liquid`
+and `CLI`, both on by default. A package that only loads content turns them off and then
+resolves neither Swift-Liquid nor swift-argument-parser:
+
+```swift
+.package(url: "https://github.com/ThorFuchs/Swift-Content-Collections.git", branch: "main", traits: []),
+```
+
+See [Examples/CoreOnly](Examples/CoreOnly) and
+[ADR 0021](Documentation/Decisions/0021-optional-liquid-and-cli-traits.md).
 
 Generation identities use the versioned `configuration.v2` encoding. Values produced with
 earlier development builds differ; consumers that persist them as cache keys must

@@ -74,6 +74,13 @@ else
 fi
 [[ "$status" -eq 2 && ! -s "$tmp_dir/failed.out" && -s "$tmp_dir/failed.err" ]]
 
+# A core-only consumer (traits: []) must resolve neither Swift-Liquid nor swift-argument-parser (ADR 0021).
+swift run --package-path Examples/CoreOnly CoreOnly
+if grep -Eq '"identity" : "(swift-liquid|swift-argument-parser)"' Examples/CoreOnly/Package.resolved; then
+    echo "Examples/CoreOnly resolved a trait-gated dependency" >&2
+    exit 1
+fi
+swift build --disable-default-traits
 swift run --package-path Examples/Basics Basics
 swift run --package-path Examples/Basics ResidentLiquid
 swift run --package-path Examples/Blog Blog
