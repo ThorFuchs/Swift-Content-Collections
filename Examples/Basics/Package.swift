@@ -13,6 +13,9 @@ let package = Package(
         .executableTarget(name: "Basics", dependencies: [
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
         ]),
+        .executableTarget(name: "IDLookup", dependencies: [
+            .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+        ]),
         .executableTarget(name: "TabSeparated", dependencies: [
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
             .product(name: "ContentCollectionsCSV", package: "Swift-Content-Collections"),

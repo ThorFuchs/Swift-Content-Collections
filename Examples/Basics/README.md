@@ -6,6 +6,7 @@ The Basics executable also cancels a reload and verifies that the previously pub
 ```bash
 swift run Basics                 # uses ./content
 swift run Basics /path/to/root   # any other content root
+swift run IDLookup               # how ID values become lookup keys and reference targets (SPEC §7, §9.1)
 swift run ResidentLiquid         # the same validated data in Liquid's closed-system profile
 swift run TabSeparated           # tab-separated records from ./catalog, configured in Swift and in a manifest
 ```
