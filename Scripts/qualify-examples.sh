@@ -83,6 +83,10 @@ fi
 swift build --disable-default-traits
 swift run --package-path Examples/Basics Basics
 swift run --package-path Examples/Basics ResidentLiquid
+swift run --package-path Examples/Basics TabSeparated
+swift run -c release --skip-build swift-content export --root Examples/Basics/catalog > "$tmp_dir/tsv.json"
+grep -q '"price":9007199254740993' "$tmp_dir/tsv.json"
+grep -q '"name":"Pens\\u0009assorted"' "$tmp_dir/tsv.json"
 swift run --package-path Examples/Blog Blog
 swift run --package-path Examples/Blog ResidentMarkdown > "$tmp_dir/resident-first.html"
 swift run --package-path Examples/Blog --skip-build ResidentMarkdown > "$tmp_dir/resident-second.html"
