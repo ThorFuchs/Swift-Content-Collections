@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "collections": {
+    "products": {
+      "mode": "records",
+      "sources": [{ "file": "data/products.tsv" }],
+      "format": { "csv": { "delimiter": "tab", "typing": "schema" } },
+      "schema": "schemas/product.schema.json",
+      "id": { "field": "/sku" }
+    }
+  }
+}

@@ -4,6 +4,9 @@ import JSON
 
 /// RFC 4180 CSV via Swift-CSV. Records collections only; the header row names the fields of every record.
 ///
+/// Tab-separated values use this format with `delimiter: .tab`; quoting follows the same RFC 4180 rules
+/// (a field containing a tab, quote or line break is quoted, `""` escapes a quote, no backslash escapes).
+///
 /// Cells are strings. `emptyCell` decides what an empty cell becomes. With `typing: .schema`, a cell becomes an
 /// integer, number or boolean only when that column's property schema (`properties.<column>.type` at the schema
 /// root) names exactly one of those types; a cell that does not convert is a `decode` error, never kept as a string.
