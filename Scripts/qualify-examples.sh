@@ -82,6 +82,10 @@ if grep -Eq '"identity" : "(swift-liquid|swift-argument-parser)"' Examples/CoreO
 fi
 swift build --disable-default-traits
 swift run --package-path Examples/Basics Basics
+swift run --package-path Examples/Basics IDLookup > "$tmp_dir/id-lookup.txt"
+grep -q '^lookup "7" -> seven$' "$tmp_dir/id-lookup.txt"
+grep -q '^lookup "7.0" -> no entry$' "$tmp_dir/id-lookup.txt"
+grep -q 'duplicateID' "$tmp_dir/id-lookup.txt"
 swift run --package-path Examples/Basics ResidentLiquid
 swift run --package-path Examples/Blog Blog
 swift run --package-path Examples/Blog ResidentMarkdown > "$tmp_dir/resident-first.html"
