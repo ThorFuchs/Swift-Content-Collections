@@ -1,3 +1,5 @@
+// Compiled only with the `CLI` package trait (on by default); see ADR 0021.
+#if CLI
 import ContentCLI
 import Foundation
 import JSON
@@ -62,3 +64,4 @@ struct DeclarativeCLITests {
         #expect(workspace.read("output.json") == "previous")
     }
 }
+#endif

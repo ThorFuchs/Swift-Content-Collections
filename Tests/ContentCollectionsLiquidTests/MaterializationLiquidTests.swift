@@ -1,3 +1,5 @@
+// Compiled only with the `Liquid` package trait (on by default); see ADR 0021.
+#if Liquid
 import ContentCollections
 import ContentCollectionsLiquid
 import ContentCollectionsMarkdown
@@ -37,3 +39,4 @@ struct MaterializationLiquidTests {
         #expect(output.utf8.elementsEqual("Prepared &lt;heading&gt;=Hello:0.3|<h1>Hi <em>there</em></h1>\n".utf8))
     }
 }
+#endif

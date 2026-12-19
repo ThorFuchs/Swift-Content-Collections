@@ -1,3 +1,5 @@
+// Compiled only with the `Liquid` package trait (on by default); see ADR 0021.
+#if Liquid
 import ContentCollections
 import ContentCollectionsLiquid
 import Liquid
@@ -51,3 +53,4 @@ struct ExactLiquidIdentityTests {
         #expect(output == "Composed|\nDecomposed;Composed;")
     }
 }
+#endif

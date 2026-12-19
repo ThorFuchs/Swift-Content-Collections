@@ -1,3 +1,5 @@
+// Compiled only with the `Liquid` package trait (on by default); see ADR 0021.
+#if Liquid
 import ContentCollections
 import ContentCollectionsLiquid
 import Liquid
@@ -120,3 +122,4 @@ struct ResidentProjectionTests {
         #expect(try await residentRender("{{ collections.items[0].id.$value }}/{{ collections.items[0].data.id.$value }}", liquid) == "x/own")
     }
 }
+#endif

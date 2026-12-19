@@ -1,3 +1,5 @@
+// Compiled only with the `CLI` package trait (on by default); see ADR 0021.
+#if CLI
 import ArgumentParser
 import ContentCollections
 import ContentCollectionsCSV
@@ -197,3 +199,4 @@ struct Export: ParsableCommand {
         }
     }
 }
+#endif

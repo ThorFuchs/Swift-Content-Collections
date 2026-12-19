@@ -1,3 +1,5 @@
+// Compiled only with the `Liquid` package trait (on by default); see ADR 0021.
+#if Liquid
 import ContentCollections
 import Foundation
 import JSON
@@ -565,3 +567,4 @@ struct Projector {
         key.replacingOccurrences(of: "~", with: "~0").replacingOccurrences(of: "/", with: "~1")
     }
 }
+#endif

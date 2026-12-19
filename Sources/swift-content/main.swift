@@ -1,3 +1,5 @@
+// Compiled only with the `CLI` package trait (on by default); see ADR 0021.
+#if CLI
 import ContentCLI
 import Foundation
 
@@ -27,3 +29,8 @@ interrupt.setEventHandler {
 interrupt.resume()
 
 exit(await work.value)
+#else
+import Foundation
+FileHandle.standardError.write(Data("swift-content was built without the CLI trait.\n".utf8))
+exit(1)
+#endif

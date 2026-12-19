@@ -1,3 +1,5 @@
+// Compiled only with the `Liquid` package trait (on by default); see ADR 0021.
+#if Liquid
 @testable import ContentCollectionsLiquid
 import ContentCollections
 import ContentCollectionsMarkdown
@@ -224,3 +226,4 @@ struct BoundedProjectionTests {
         _ = try ContentLiquid(snapshot: grouped, options: .init(residentProjectionLimits: .init(maxDepth: 6))).residentEnvironment()
     }
 }
+#endif
