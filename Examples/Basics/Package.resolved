@@ -1,5 +1,5 @@
 {
-  "originHash" : "3fccdde6f61d87934acbc97e48e29f2f209551dae9e09d43e0e6f0ad9fe72bbf",
+  "originHash" : "982ca9ff14fe30a7a86a3bbcb683d94033d7f836a3f817f0105f6045996780f2",
   "pins" : [
     {
       "identity" : "swift-argument-parser",
@@ -33,8 +33,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ThorFuchs/Swift-JSON.git",
       "state" : {
-        "revision" : "7ee839c95df0f92c93d22e9e26e04f82fd29e83f",
-        "version" : "1.13.0"
+        "revision" : "6fd0cd1f9fb58a2da046f5bd7f87f6efb6106b07",
+        "version" : "1.14.0"
       }
     },
     {
@@ -42,7 +42,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ThorFuchs/Swift-Liquid.git",
       "state" : {
-        "revision" : "f42baf46a1bb1cef3458e7834a1b065e36799698"
+        "revision" : "3be2ca6c59093502eabe890fe3e75bd4f93c08e8",
+        "version" : "4.0.0"
       }
     },
     {
