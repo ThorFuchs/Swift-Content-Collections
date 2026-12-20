@@ -1,5 +1,7 @@
 # ADR 0013: Declarative materialization sources
 
+**Status:** Implemented in CC03.3.
+
 ## Decision
 
 The version 1 manifest accepts ordered materializations and reference bindings,

@@ -1,6 +1,6 @@
 # 0015 — Bounded preparation
 
-**Status:** Proposed for CC05.2 review.
+**Status:** Proposed for CC05.2 review. Implemented on `main`; owner acceptance pending.
 
 Ordinary reference validation and snapshot resolution use an iterative streaming traversal
 with finite work and occurrence ceilings. Materialization bindings keep their separate native

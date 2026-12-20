@@ -1,5 +1,7 @@
 # 0003 — Coordinate a compatible Swift-SQLite profile
 
+**Current status (December 2026):** Superseded by [0005](0005-lean-v1-rescope.md), which removed the SQLite store from v1. SQLite inputs are a post-v1 topic (SPEC §17, issue #35). Kept as history.
+
 Status: working direction for joint engineering, 12 November 2026. This does not adopt a dependency, change the 16-product/27-implementation-target graph, authorize a pin, supersede S09/S11/S14/S15 or claim native qualification.
 
 For the RC1 durable store and SQLite source, retain Content's specified single private prefixed CSQLite engine and its S09 DELETE/EXTRA local rollback and S11 source contracts. In parallel, pursue an opt-in compatible capability with Swift-SQLite so both projects can share proven engineering where their ownership boundaries permit. Swift-SQLite may keep its existing WAL/system-engine defaults; Content must not present them as the selected profile.

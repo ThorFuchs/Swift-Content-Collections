@@ -1,5 +1,7 @@
 # ADR 0012: Native reference bindings for materialization
 
+**Status:** Implemented in CC03.2.
+
 ## Decision
 
 Record and reference indexes use Swift-JSON's exact UTF-8 `JSONKey` identity;
