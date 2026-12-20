@@ -23,12 +23,12 @@ let package = Package(
         .default(enabledTraits: ["Liquid", "CLI"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "1.13.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "1.14.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-GFM.git", from: "1.3.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-YAML.git", .upToNextMinor(from: "0.1.2")),
         .package(url: "https://github.com/ThorFuchs/Swift-TOML.git", .upToNextMinor(from: "0.1.2")),
         .package(url: "https://github.com/ThorFuchs/Swift-CSV.git", .upToNextMinor(from: "0.1.2")),
-        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", revision: "f42baf46a1bb1cef3458e7834a1b065e36799698"), // Swift-Liquid 4.0 candidate; switch to from: "4.0.0" at release
+        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "4.0.0"),
         .package(url: "https://github.com/apple/swift-argument-parser.git", "1.6.0"..<"2.0.0"),
     ],
     targets: [
