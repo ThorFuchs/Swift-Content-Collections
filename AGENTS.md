@@ -9,9 +9,9 @@ Swift Content Collections loads JSON, Markdown, YAML, TOML and CSV files into na
   - If the spec is unclear or wrong, propose the change in the PR. Do not work around it.
 - **Decisions:** short ADRs in `Documentation/Decisions/`, at most half a page. Write one only for changes to public API, dependencies, supported formats or platforms.
 - **Background, not binding:**
-  - The S00–S15 specification packets (archived out of `main`, see `Documentation/Archive/README.md`) and `Documentation/Archive/`. They can be useful for edge cases.
+  - The S00–S15 specification packets (archived out of `main`, see `Documentation/Archive/README.md`) and `Documentation/Archive/`, including the dated reviews of November 2026. They can be useful for edge cases.
   - The tag `archive/spec-v0-implementation`, which holds the previous implementation.
-  - [The audit](Documentation/Reviews/2026-11-14-ZERO-BASED-AUDIT.md) explains why that material was superseded.
+  - [The audit](Documentation/Archive/Reviews/2026-11-14-ZERO-BASED-AUDIT.md) explains why that material was superseded.
 
 ## Build and test
 
@@ -49,7 +49,7 @@ There are no evidence folders, status JSONs, return manifests or obligation regi
 - **Errors:** errors are `ContentError` with the collection, location and pointer filled in. Messages must not contain absolute paths.
 - **Bounds:** respect `ContentLimits`. Check `Task.checkCancellation()` between files and at least every 1,024 entries.
 - **Dependencies:**
-  - Use the portfolio packages: Swift-JSON, Swift-GFM, Swift-Liquid, and Swift-YAML, Swift-TOML and Swift-CSV once they exist.
+  - Use the portfolio packages: Swift-JSON, Swift-GFM, Swift-Liquid, Swift-YAML, Swift-TOML and Swift-CSV.
   - Do not reimplement parsers or vendor C libraries here.
   - A new dependency needs an ADR.
 - **Package boundaries:**

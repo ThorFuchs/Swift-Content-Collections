@@ -152,11 +152,38 @@ swift run swift-content export --root ./content --view publishedArticles
 
 The source reference declaration selects the target; bindings default to an error for a missing field. Set `"ifMissing": "null"` to opt into a JSON null. Transform paths are relative to the content root, read during each load, checked for regular files and finite byte limits, and decoded as exact UTF-8. Limits can be tightened with the optional `materializationLimits` manifest object. Confinement assumes a trusted local filesystem without adversarial concurrent changes; see [SPEC §9.3](Documentation/SPEC.md#93-native-single-collection-materialization).
 
-In Swift, `ContentStore(root:)` loads the same manifest and replaces its snapshot only after the entire candidate succeeds. The `ContentCollectionsLiquid` product can render prepared fields, output-schema descriptors and explicitly trusted Markdown bodies. See the [Blog example](Examples/Blog/README.md).
+## Loading the project in Swift
+
+`ContentStore` loads the same manifest. It publishes a new snapshot only after the entire
+candidate succeeds; a failed `reload()` throws a `ContentError` and keeps the previous snapshot.
+
+```swift
+import ContentCollections
+import Foundation
+
+let store = ContentStore(root: URL(filePath: "content"))
+let snapshot = try await store.reload()
+
+for article in try snapshot.view("publishedArticles").entries {
+    if case .value(let headline) = try article.value(at: "/headline") {
+        print(article.id ?? "-", headline)   // hello "Hello"
+    }
+}
+```
+
+`value(at:)` keeps a missing field, `null` and a value apart. Records can also be read with
+`snapshot.records("posts")`, looked up with `snapshot.entry("posts", id: "hello")` and
+decoded into your own `Decodable` types. `ContentStore(root:)` reads JSON; pass
+`formats:` to register the Markdown, YAML, TOML and CSV products. The DocC article
+*Getting started* covers the Swift API, including configuration without a manifest and
+content held in memory.
+
+The `ContentCollectionsLiquid` product can render prepared fields, output-schema
+descriptors and explicitly trusted Markdown bodies. See the [Blog example](Examples/Blog/README.md).
 
 `swift-content` exits 0 on success, 1 for content, transform-file and runtime/output failures, 2 for usage, manifest, configuration or transform-compilation failures, and 130 on cancellation. `export --output` replaces the file atomically only after a successful load.
 
-The earlier S00–S15 implementation remains at tag `archive/spec-v0-implementation`; [the audit](Documentation/Reviews/2026-11-14-ZERO-BASED-AUDIT.md) explains the v1 rescope.
+The earlier S00–S15 implementation remains at tag `archive/spec-v0-implementation`; [the audit](Documentation/Archive/Reviews/2026-11-14-ZERO-BASED-AUDIT.md) explains the v1 rescope.
 
 ## Documentation
 
@@ -165,9 +192,12 @@ The earlier S00–S15 implementation remains at tag `archive/spec-v0-implementat
 - [SPEC.md](Documentation/SPEC.md): the binding specification
 - [Decisions](Documentation/Decisions/): architecture decision records
 - [Liquid adapter](Documentation/Liquid-Adapter.md)
+- [Dependency policy](Documentation/PORTFOLIO-DEPENDENCY-POLICY.md): how version ranges are chosen
+- [CHANGELOG.md](CHANGELOG.md): notable changes per release
 - [Examples](Examples/): Basics, Blog, CoreOnly, Website
 - [Archive](Documentation/Archive/README.md): earlier specification packets, no longer binding
 - [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md): how to build, test and propose changes
+- [SECURITY.md](SECURITY.md): how to report a vulnerability
 
 ## License
 

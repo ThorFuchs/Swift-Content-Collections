@@ -8,6 +8,7 @@ public struct ContentFormatRegistry: Sendable {
 
     private var factories: [String: Factory]
 
+    /// Creates an empty registry. Start from ``standard`` to keep the `json` format.
     public init() { factories = [:] }
 
     /// The formats shipped by the core target: `json` with option `layout` (`perFile` or `array`).
@@ -27,6 +28,7 @@ public struct ContentFormatRegistry: Sendable {
         }
     }
 
+    /// Returns a copy that builds format `name` with `factory`, replacing an earlier registration of that name.
     public func registering(_ name: String, _ factory: @escaping Factory) -> Self {
         var copy = self
         copy.factories[name] = factory

@@ -1,5 +1,7 @@
 # ADR 0011: Native single-collection materialization
 
+**Status:** Implemented in CC03.1.
+
 ## Decision
 
 A Swift configuration may derive a named records collection from one fully validated

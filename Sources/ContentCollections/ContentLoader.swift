@@ -5,6 +5,7 @@ import JSONTransform
 /// Loads a configuration into a snapshot: all or nothing.
 public struct ContentLoader: Sendable {
     private let files: ContentFiles
+    /// What the loader loads.
     public let configuration: ContentConfiguration
 
     /// The content directory, or nil for a loader that reads a ``ContentFileTree``.

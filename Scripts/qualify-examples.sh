@@ -76,13 +76,27 @@ fi
 
 # A core-only consumer (traits: []) must resolve neither Swift-Liquid nor swift-argument-parser (ADR 0021).
 swift run --package-path Examples/CoreOnly CoreOnly
+swift run --package-path Examples/CoreOnly Catalog > "$tmp_dir/catalog.txt"
+cmp "$tmp_dir/catalog.txt" Examples/CoreOnly/expected-catalog.txt
+swift test --package-path Examples/CoreOnly
 if grep -Eq '"identity" : "(swift-liquid|swift-argument-parser)"' Examples/CoreOnly/Package.resolved; then
     echo "Examples/CoreOnly resolved a trait-gated dependency" >&2
     exit 1
 fi
 swift build --disable-default-traits
 swift run --package-path Examples/Basics Basics
+swift run --package-path Examples/Basics IDLookup > "$tmp_dir/id-lookup.txt"
+grep -q '^lookup "7" -> seven$' "$tmp_dir/id-lookup.txt"
+grep -q '^lookup "7.0" -> no entry$' "$tmp_dir/id-lookup.txt"
+grep -q 'duplicateID' "$tmp_dir/id-lookup.txt"
+swift run --package-path Examples/Basics SourceRevisions > "$tmp_dir/revisions.txt"
+grep -q '^live read  : a=10 EUR, b=900 EUR$' "$tmp_dir/revisions.txt"
+grep -q '^  matches A: true$' "$tmp_dir/revisions.txt"
 swift run --package-path Examples/Basics ResidentLiquid
+swift run --package-path Examples/Basics TabSeparated
+swift run -c release --skip-build swift-content export --root Examples/Basics/catalog > "$tmp_dir/tsv.json"
+grep -q '"price":9007199254740993' "$tmp_dir/tsv.json"
+grep -q '"name":"Pens\\u0009assorted"' "$tmp_dir/tsv.json"
 swift run --package-path Examples/Blog Blog
 swift run --package-path Examples/Blog ResidentMarkdown > "$tmp_dir/resident-first.html"
 swift run --package-path Examples/Blog --skip-build ResidentMarkdown > "$tmp_dir/resident-second.html"

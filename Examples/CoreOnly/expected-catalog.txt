@@ -1,0 +1,19 @@
+revision 1: Example Library, 2 authors
+  2019 Atomic Updates (Ann Example)
+  2019 Small Snapshots (Bo Sample)
+  2021 Tables and Trees (Ann Example)
+  b2: Small Snapshots by Bo Sample
+revision 2 rejected:
+  books.json:3 [item 3] [books]: danglingReference: no entry with ID 'cy' in collection 'authors' (at /author)
+current generation unchanged after the failed reload: true
+revision 3: Example Library, 3 authors
+  2019 Atomic Updates (Ann Example)
+  2019 Small Snapshots (Bo Sample)
+  2020 Recovering Gracefully (Cy Placeholder)
+  2021 Tables and Trees (Ann Example)
+  b2: Small Snapshots by Bo Sample
+revision 1, still readable: Example Library, 2 authors
+  2019 Atomic Updates (Ann Example)
+  2019 Small Snapshots (Bo Sample)
+  2021 Tables and Trees (Ann Example)
+  b2: Small Snapshots by Bo Sample

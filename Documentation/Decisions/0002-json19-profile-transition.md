@@ -1,5 +1,7 @@
 # 0002 — JSON 1.9 profile transition
 
+**Current status (December 2026):** Superseded by [0005](0005-lean-v1-rescope.md). The v1 rescope removed the engine profiles, packets and targets this decision refers to; the dependency in use is recorded in `Package.swift` and SPEC §15. Kept as history.
+
 Status: implemented as an unselected candidate, 2026-11-11. The selected dependency and historical records remain unchanged. This decision adds new profiles; it does not amend immutable specification packets or qualify a release.
 
 The selected source configuration declares one engine profile for the SCCV owner, schema canonical owner, memory JSON registration and format/effective-options descriptors. The existing `legacy` selection continues to identify Swift-JSON revision `1a0306d076a08c8c43281f91412a11cd744ff3f6`, source profile `json-document-v1`, schema profile `scc.authored-atomic-root-identity.v1` and inherited composition accounting. An isolated `json19` selection identifies published Swift-JSON 1.9.0 revision `f2a0d12da7028edfbcb0cb307f19a921a3a12d03`, source profile `json-document-v2`, schema profile `scc.authored-atomic-root-identity.v2` and the separate composition admission schedule. Each has distinct canonical definitions and fingerprints. The existing digest domains and frame encodings remain unchanged.

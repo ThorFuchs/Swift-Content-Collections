@@ -9,7 +9,7 @@ Status: accepted; the Liquid projection decision is superseded by [0008](0008-re
 - budget ledgers enforced per JSON node
 - 1,126 obligations
 
-After four weeks there was no usable load-validate-read path, and the remaining estimate was close to a year. See the [zero-based audit](../Reviews/2026-11-14-ZERO-BASED-AUDIT.md).
+After four weeks there was no usable load-validate-read path, and the remaining estimate was close to a year. See the [zero-based audit](../Archive/Reviews/2026-11-14-ZERO-BASED-AUDIT.md).
 
 **Decision.**
 - **Specification:** Replace S00–S15 with the single living [SPEC.md](../SPEC.md) as the binding specification for v1. The old packets stay as non-binding background.

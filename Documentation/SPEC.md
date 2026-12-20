@@ -1,8 +1,8 @@
 # Swift Content Collections — Specification v1
 
-**Status:** Draft for owner review, 14 November 2026.
+**Status:** Living specification for v1, kept in step with `main`. It becomes the frozen 1.x contract with the 1.0.0 release (milestone CC06). First drafted 14 November 2026.
 
-This is the single, living specification for v1. It changes by pull request. It supersedes the S00–S15 packets, which are no longer binding and were archived out of `main` (see [Archive/README.md](Archive/README.md)). The reasons are in the [zero-based audit](Reviews/2026-11-14-ZERO-BASED-AUDIT.md).
+This is the single, living specification for v1. It changes by pull request. It supersedes the S00–S15 packets, which are no longer binding and were archived out of `main` (see [Archive/README.md](Archive/README.md)). The reasons are in the [zero-based audit](Archive/Reviews/2026-11-14-ZERO-BASED-AUDIT.md).
 
 ---
 
@@ -86,7 +86,7 @@ let configuration = ContentConfiguration(
                  id: .field("/slug")),
         .records("products",
                  sources: [.file("data/products.csv")],
-                 format: .csv(.init(header: .required, emptyCell: .missing, typing: .schema)),
+                 format: .csv(emptyCell: .missing, typing: .schema),
                  schema: "schemas/product.schema.json",
                  id: .field("/sku")),
         .document("site",
@@ -194,6 +194,22 @@ public protocol ContentFileTree: Sendable {
 - `ContentLoader(root:configuration:)`, `ContentStore(root:…)` and `ContentConfiguration.manifest(_:root:)` read a directory on disk under the rules above; the directory is resolved at each load. The `files:` variants take any tree. `ContentMemoryFileTree` holds files in memory; its paths follow the path rules of §3 and a path may not be both a file and a directory.
 - Trees only list and read. The loader validates paths before calling a tree, checks every listed name (not empty, not `.`/`..`, no `/` or NUL, no duplicates; else `readFailed`), sorts, matches globs, counts discovery and byte limits and hashes. A result longer than the admitted allowance is `limitExceeded`, whatever the tree returned. Entries of kind `.other` count as visited and are never read or followed.
 - Errors a tree throws keep their code and get the path's location and the collection filled in. Equal files and bytes give the same snapshot and generation whichever tree supplied them.
+
+**Source revisions.** Three things are distinct:
+
+- The **source revision** is the host's name for one consistent state of its files, such as a Git commit, a database transaction or a release directory. The loader never sees it.
+- The **generation** (§10) is a hash of the configuration and of exactly the bytes that one load read. Equal bytes give an equal generation, so returning to earlier content returns to an earlier generation. Generations are not ordered.
+- The **publication order** is the order of `ContentStore` reloads (§10). The latest successful reload becomes `current`, even when its content is older.
+
+A load reads the manifest, schemas, sources and transform files one after another. The loader guarantees bounds, path and name checks, sorted discovery, diagnostics with relative locations, cancellation, and that a failed or cancelled load publishes nothing. It cannot tell whether those reads came from one revision. If a tree changes during a load, the result can be a valid snapshot of a mix that no revision contained, for example old data passed through a new transform. That snapshot is published like any other, and its generation is the exact hash of the mix.
+
+One revision per load is the host's guarantee. The host gives each load a tree that does not change while the load runs:
+
+- an immutable `ContentMemoryFileTree` captured from the live source;
+- a tree over a pinned commit or tree of a version-control system;
+- a tree that reads inside one database read transaction or snapshot, opened for the duration of the load.
+
+A `ContentStore` keeps the tree it was created with. To move a store to a new revision, the host gives it a tree that delegates to the current revision and swaps that revision between reloads. It does not swap during a running reload, and it does not overlap reloads with swaps. `ContentLoader(files:)` takes a tree per call when the host manages publication itself. A directory on disk (`root:`) is read in place: it is one revision only while nothing writes to it during a load. Hosts that update a directory should update a copy and switch to it, or capture a tree first.
 
 ### Error handling
 
@@ -303,6 +319,7 @@ The new parser packages must satisfy these rules.
 - Header row required by default. Cells are UTF-8 strings.
 - `emptyCell` decides what an empty cell becomes: `missing` (the default, which omits the key), `null` or `emptyString`.
 - `typing: .schema` converts a cell to an integer, number or boolean only when that property's schema has exactly one such `type`. A failed conversion is an error. It never falls back to keeping the string.
+- **Tab-separated values** are this format with `delimiter: .tab` (manifest `{ "csv": { "delimiter": "tab" } }`). There is no separate TSV format, alias or parser, and the format identity names the delimiter (`csv-v1/tab/…`). The dialect is Swift-CSV's RFC 4180 dialect with U+0009 as the separator: a field that contains a tab, a quote or a line break must be quoted, `""` is a quote inside quotes, LF and CRLF both end a record, a line break inside quotes is kept byte for byte, nothing is trimmed, and there are no backslash escapes (`\t` is two characters). A quoted empty field and an unquoted empty field are both empty cells.
 
 **Markdown**
 - Frontmatter starts with a `---` line at the very start of the file (after an optional UTF-8 BOM) and ends at the next `---` or `...` line. Trailing spaces and CRLF line endings are allowed on fence lines. An unclosed fence is a `decode` error.
@@ -320,12 +337,16 @@ The new parser packages must satisfy these rules.
 | `.none` | No ID. References to this collection are not allowed. Entries are addressed by position only. |
 | `.fileStem` | File name without extension, for example `hello-world`. |
 | `.relativePathWithoutExtension` | Relative path inside the source directory without extension, for example `2026/hello-world`. |
-| `.field("/slug")` | The value at a JSON Pointer. It must be a string, or an integer, which is converted to its exact decimal text. |
+| `.field("/slug")` | The value at a JSON Pointer. A non-empty string is used as is. A JSON number whose value is integral and within the 64-bit signed range becomes its canonical decimal text: `7`, `7.0`, `7e0` and `70e-1` all become `7`, and `-0` becomes `0`. |
 
 ### Rules
 
-- IDs are exact UTF-8 strings, compared byte for byte in duplicate checks, snapshot and materialized indexes, references, and ordinary Liquid lookups. There is no case folding or Unicode normalization; canonically equivalent but byte-distinct IDs remain distinct.
-- Integer IDs use their decimal string representation and therefore collide with the identical string ID.
+- IDs are exact UTF-8 strings, compared byte for byte in duplicate checks, snapshot and materialized indexes, references, and ordinary Liquid lookups. There is no case folding, trimming or Unicode normalization; canonically equivalent but byte-distinct IDs remain distinct. Strings are never reinterpreted as numbers: `"007"` and `"7"` are different IDs.
+- Integer IDs use their decimal string representation and therefore collide with the identical string ID (`7`, `7.0` and `"7"` are the same ID).
+- A missing or `null` ID field is `missingID`. Every other value outside the domain is `invalidID`: the empty string, a fractional number, an integer outside the 64-bit range, a boolean, an array or an object. Both errors name the collection, the entry location and the ID pointer.
+- Per entry, the loader applies `defaults`, checks that a record is an object, then determines the ID, then validates the schema. An entry whose ID is rejected is not schema-validated in that load. An accepted ID can still be rejected by the schema, for example an integer where the schema requires a string. Duplicate IDs are checked among entries that passed both steps.
+- Lookups (`ContentRecords[id:]`, `ContentSnapshot.entry(_:id:)`) take the projected text. The entry's data keeps the authored value and spelling.
+- Other portfolio identities are related but not the same domain. Swift-JSON's `JSONInspection` store gives each collection a typed ID kind, so `7` and `"7"` never meet, and integer IDs are compared by mathematical value without a 64-bit bound. Swift-KV's `KVKey` compares UTF-8 bytes like Content IDs, but rejects U+0000 and keys longer than its byte limit, both of which Content accepts. Sharing an index with either needs an explicit mapping.
 - A duplicate ID within a collection is an error that names both locations.
 - Document collections have no ID. They are addressed by collection name.
 
@@ -362,7 +383,7 @@ The new parser packages must satisfy these rules.
 
 ### 9.1 References
 
-- `references` maps a JSON Pointer pattern to a target collection. The target must be a records collection with an ID strategy. A reference value is an ID in the same form as §7: a non-empty string or a 64-bit integer.
+- `references` maps a JSON Pointer pattern to a target collection. The target must be a records collection with an ID strategy. A reference value is projected to ID text exactly as in §7: a non-empty string as is, or an integral number in the 64-bit range as canonical decimal text, so `7`, `7.0` and `"7"` all refer to the ID `7`. Any other value is `invalidReference`; projected text without a target entry is `danglingReference`. Materialization reference bindings (§9.3) use the same projection.
   - A trailing `/*` means each element of an array.
   - Patterns may use `*` only as a whole segment.
   - Duplicate declarations and selection compare parsed pointer segments with exact JSON-key identity; canonically equivalent but byte-distinct property names are distinct.
@@ -883,7 +904,7 @@ The executable is `swift-content` (target `ContentCLI` holds the logic; ADR 0006
 - macOS 15+, iOS 18+ and Linux, the same floors as Swift-JSON and the format packages (ADR 0019). Linux is required for Vapor deployment. The package has no C dependencies.
 - WASI (`wasm32-unknown-wasip1`), static Linux (Musl) and Android (aarch64, API 28+) are supported (ADR 0023) with every product and trait. `Scripts/cross-platform.sh wasi|musl|android` installs the pinned Swift SDKs and tools. On WASI the file-system root works within the host's preopened directories; Ctrl-C handling in `swift-content` is not available. Tests that need threads, FIFOs, sockets, permissions or symbolic links leaving a preopen are compiled out on WASI.
 - CI runs `swift build` and `swift test` on macOS and Linux, every test target under wasmtime for WASI, and builds for Musl and Android (their SDKs ship no Swift Testing runtime, or no device to run on).
-- Minimum dependencies are Swift-JSON 1.12.1, Swift-GFM 1.3.0, Swift-Liquid 4.0.0, and Swift-YAML, Swift-TOML and Swift-CSV 0.1.2. Stable dependencies use compatible major-version ranges; the format packages use compatible 0.1.x ranges. Lockfiles record the concrete qualified graph.
+- Minimum dependencies are Swift-JSON 1.13.0, Swift-GFM 1.3.0, Swift-Liquid 4.0.0, and Swift-YAML, Swift-TOML and Swift-CSV 0.1.2. Until Swift-Liquid 4.0.0 is released, `Package.swift` pins its 4.0 candidate by revision (ADR 0020); a tagged release requires the versioned requirement. Stable dependencies use compatible major-version ranges; the format packages use compatible 0.1.x ranges. Lockfiles record the concrete qualified graph.
 
 ---
 
@@ -908,7 +929,7 @@ Every slice ends with:
 | **CC03.1** ✓ | Single-collection native materialization | An authored transform produces schema-validated prepared records for resident Liquid |
 | **CC03.2** ✓ | Materialization reference bindings | Exact, bounded declared reference bindings prepare self-contained records |
 | **CC03.3** ✓ | Declarative materialization | Version 1 manifests and bounded file-backed transforms produce prepared records |
-| **CC04** | Reference consumer and API qualification | One-generation host, static/live rendering equivalence, API review and distribution recommendation |
+| **CC04** ✓ | Reference consumer and API qualification | One-generation host, static/live rendering equivalence, API review and distribution recommendation |
 | **CC05** | Operational correctness and resource hardening | Qualify the bounds and publication contracts listed below without a new resource framework |
 | **CC06** | Distribution, documentation and API freeze | Resolve adapter distribution, document and freeze the 1.x API |
 | **RC1** | Release-candidate qualification | Qualify the actual release candidates across supported platforms and consumers |

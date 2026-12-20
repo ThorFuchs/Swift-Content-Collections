@@ -11,8 +11,11 @@ import SwiftGFM
 ///   Empty frontmatter is also `{}`.
 /// - Raw HTML in the Markdown is filtered unless `allowRawHTML` is set.
 public struct MarkdownContentFormat: ContentFormat {
+    /// Decodes the text between the frontmatter fences.
     public let frontmatter: any ContentFrontmatterDecoder
+    /// The Swift-GFM rendering configuration.
     public let configuration: MarkdownConfiguration
+    /// Whether a file without frontmatter is a decode error.
     public let requireFrontmatter: Bool
 
     /// - Parameters:
