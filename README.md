@@ -43,7 +43,7 @@ an app. A failed load changes nothing: the previous snapshot stays in place.
 | Linux | x86_64 and arm64 (glibc); CI runs the full test suite on Linux. Static Linux (Musl) is built in CI |
 | WebAssembly | WASI (`wasm32-unknown-wasip1`): CI runs every test target under wasmtime |
 | Android | aarch64, API 28 and later: CI builds the package and its tests |
-| Dependencies | Swift-JSON, Swift-GFM, Swift-YAML, Swift-TOML, Swift-CSV, Swift-Liquid 4 and swift-argument-parser only with their traits; exact requirements in [Package.swift](Package.swift) |
+| Dependencies | Swift-JSON (from 1.14.0), Swift-GFM, Swift-YAML, Swift-TOML and Swift-CSV. The `Liquid` trait adds Swift-Liquid (from 4.0.0) and the `CLI` trait adds swift-argument-parser. See [Package.swift](Package.swift) for version ranges. |
 
 ## Installation
 
