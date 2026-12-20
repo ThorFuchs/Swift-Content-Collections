@@ -20,6 +20,12 @@ are not supported.
 - `ContentCollectionsLiquid` (trait `Liquid`): renders a snapshot with Swift-Liquid 4.
 - `swift-content` (trait `CLI`): `check` and `export`.
 
+### Requirements
+
+Swift-JSON 1.14.0, Swift-GFM 1.3.0, Swift-YAML, Swift-TOML and Swift-CSV 0.1.2, and with
+their traits Swift-Liquid 4.0.0 and swift-argument-parser 1.6.0, each within its compatible
+version range.
+
 ### Platforms
 
 macOS 15, iOS 18, Linux (x86_64, arm64, static Musl), WASI and Android (aarch64, API 28).

@@ -1,7 +1,8 @@
 # 0020 — Liquid adapter on Swift-Liquid 4.0
 
-**Status:** Proposed (CC07). Pins the Swift-Liquid 4.0 candidate by revision (f42baf4, from branch `claude/4.0-wp3`, so the pin survives that branch being deleted on merge); the
-dependency switches to `from: "4.0.0"` once Swift-Liquid 4.0 is released. The change was merged with the revision pin; the switch is required before Content Collections can be tagged, because SwiftPM does not resolve a versioned package that depends on a revision.
+**Status:** Accepted. Implemented against the Swift-Liquid 4.0 candidate (revision f42baf4) and, since the release
+of Swift-Liquid 4.0.0 on 20 December 2026, required as `from: "4.0.0"`. Swift-Liquid 4.0.0 requires Swift-JSON
+1.14.0, so that is also this package's Swift-JSON minimum.
 
 Swift-Liquid 4.0 moves to an `Int64` integer domain (its ADR 0003), takes Swift-JSON as a
 core dependency (its ADR 0001) and adds `LiquidSystemEnvironment.Limits.site` for generated

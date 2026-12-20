@@ -6,8 +6,8 @@ let package = Package(
     platforms: [.macOS(.v15)],
     dependencies: [
         .package(name: "Swift-Content-Collections", path: "../.."),
-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "1.13.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", revision: "f42baf46a1bb1cef3458e7834a1b065e36799698"), // Swift-Liquid 4.0 candidate; switch to from: "4.0.0" at release
+        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "1.14.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "4.0.0"),
     ],
     targets: [
         .executableTarget(name: "Basics", dependencies: [
