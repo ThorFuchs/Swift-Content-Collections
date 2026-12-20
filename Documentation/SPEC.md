@@ -904,7 +904,8 @@ The executable is `swift-content` (target `ContentCLI` holds the logic; ADR 0006
 - macOS 15+, iOS 18+ and Linux, the same floors as Swift-JSON and the format packages (ADR 0019). Linux is required for Vapor deployment. The package has no C dependencies.
 - WASI (`wasm32-unknown-wasip1`), static Linux (Musl) and Android (aarch64, API 28+) are supported (ADR 0023) with every product and trait. `Scripts/cross-platform.sh wasi|musl|android` installs the pinned Swift SDKs and tools. On WASI the file-system root works within the host's preopened directories; Ctrl-C handling in `swift-content` is not available. Tests that need threads, FIFOs, sockets, permissions or symbolic links leaving a preopen are compiled out on WASI.
 - CI runs `swift build` and `swift test` on macOS and Linux, every test target under wasmtime for WASI, and builds for Musl and Android (their SDKs ship no Swift Testing runtime, or no device to run on).
-- Minimum dependencies are Swift-JSON 1.14.0 (faster `JSONSHA256` for generations), Swift-GFM 1.3.0, Swift-Liquid 4.0.0, and Swift-YAML, Swift-TOML and Swift-CSV 0.1.2. Stable dependencies use compatible major-version ranges; the format packages use compatible 0.1.x ranges. Lockfiles record the concrete qualified graph.
+- The minimum versions are Swift-JSON 1.14.0, Swift-GFM 1.3.0 and 0.1.2 for Swift-YAML, Swift-TOML and Swift-CSV. The `Liquid` trait adds Swift-Liquid from 4.0.0 and the `CLI` trait adds swift-argument-parser from 1.6.0. Stable dependencies stay within their major versions. The three format packages stay within 0.1.x. Lockfiles record the concrete qualified graph.
+- Swift-JSON 1.14.0 meets the minimum required by Swift-Liquid 4.0.0 and speeds up the `JSONSHA256` computation used for snapshot generations, including in core-only builds.
 
 ---
 
