@@ -16,8 +16,10 @@ import Foundation
 public protocol ContentFileTree: Sendable {
     /// The entries of the directory at `path` (`[]` is the root), in any order.
     ///
-    /// - Parameter maximumEntries: The loader stops once a load has visited more entries than its
-    ///   `maxVisitedEntries` limit. A tree may stop listing after `maximumEntries + 1` entries.
+    /// - Parameters:
+    ///   - path: Root-relative path components of the directory.
+    ///   - maximumEntries: The loader stops once a load has visited more entries than its
+    ///     `maxVisitedEntries` limit. A tree may stop listing after `maximumEntries + 1` entries.
     /// - Throws: ``ContentError`` with code `fileNotFound` when there is no directory at `path`, `readFailed`
     ///   when it cannot be listed, `pathOutsideRoot` when it resolves outside the tree, or `limitExceeded`.
     ///   The loader fills in the location. Other errors propagate unchanged.
@@ -25,8 +27,10 @@ public protocol ContentFileTree: Sendable {
 
     /// The bytes of the file at `path`.
     ///
-    /// - Parameter maximum: The most bytes the loader admits for this read. A tree may stop reading after
-    ///   `maximum + 1` bytes or throw `limitExceeded`; the loader reports the limit that applies.
+    /// - Parameters:
+    ///   - path: Root-relative path components of the file.
+    ///   - maximum: The most bytes the loader admits for this read. A tree may stop reading after
+    ///     `maximum + 1` bytes or throw `limitExceeded`; the loader reports the limit that applies.
     /// - Throws: ``ContentError`` with code `fileNotFound` when there is no file at `path` (including when a
     ///   directory is there), `readFailed` when it cannot be read, `pathOutsideRoot` when it resolves outside the
     ///   tree, or `limitExceeded`. The loader fills in the location. Other errors propagate unchanged.
@@ -35,6 +39,7 @@ public protocol ContentFileTree: Sendable {
 
 /// One entry of a directory in a ``ContentFileTree``.
 public struct ContentFileTreeEntry: Sendable, Hashable {
+    /// What a directory entry is, as far as the loader is concerned.
     public enum Kind: Sendable, Hashable {
         /// A file the loader may read.
         case file
@@ -47,8 +52,10 @@ public struct ContentFileTreeEntry: Sendable, Hashable {
 
     /// The entry's name: not empty, not `.` or `..`, and without `/` or NUL.
     public var name: String
+    /// Whether the entry is a file, a directory or something the loader ignores.
     public var kind: Kind
 
+    /// Creates a directory entry.
     public init(name: String, kind: Kind) { self.name = name; self.kind = kind }
 }
 

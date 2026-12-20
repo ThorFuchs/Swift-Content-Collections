@@ -3,4 +3,8 @@ builder:
   configs:
     - documentation_targets:
         - ContentCollections
+        - ContentCollectionsMarkdown
+        - ContentCollectionsYAML
+        - ContentCollectionsTOML
+        - ContentCollectionsCSV
         - ContentCollectionsLiquid

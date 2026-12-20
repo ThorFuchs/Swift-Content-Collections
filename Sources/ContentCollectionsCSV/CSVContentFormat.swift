@@ -11,6 +11,7 @@ import JSON
 /// integer, number or boolean only when that column's property schema (`properties.<column>.type` at the schema
 /// root) names exactly one of those types; a cell that does not convert is a `decode` error, never kept as a string.
 public struct CSVContentFormat: ContentFormat {
+    /// What an empty cell becomes.
     public enum EmptyCell: String, Sendable, Hashable {
         /// Omit the key (the default).
         case missing
@@ -18,6 +19,7 @@ public struct CSVContentFormat: ContentFormat {
         case emptyString
     }
 
+    /// Whether cells stay strings or are typed by the schema.
     public enum Typing: String, Sendable, Hashable {
         /// Every cell stays a string (the default).
         case strings
@@ -25,10 +27,14 @@ public struct CSVContentFormat: ContentFormat {
         case schema
     }
 
+    /// The field separator: comma, semicolon, tab or pipe.
     public let delimiter: CSVDelimiter
+    /// What an empty cell becomes.
     public let emptyCell: EmptyCell
+    /// Whether cells stay strings or are typed by the schema.
     public let typing: Typing
 
+    /// Creates the CSV format.
     public init(delimiter: CSVDelimiter = .comma, emptyCell: EmptyCell = .missing, typing: Typing = .strings) {
         self.delimiter = delimiter; self.emptyCell = emptyCell; self.typing = typing
     }

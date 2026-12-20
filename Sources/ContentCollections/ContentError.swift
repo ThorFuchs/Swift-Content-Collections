@@ -7,6 +7,7 @@ public struct ContentLocation: Sendable, Hashable, CustomStringConvertible {
     /// Item index inside a multi-item file (array element, CSV row), if any.
     public let index: Int?
 
+    /// Creates a location from a root-relative path and optional line and item index.
     public init(file: String, line: Int? = nil, index: Int? = nil) {
         self.file = file; self.line = line; self.index = index
     }
@@ -27,7 +28,9 @@ public struct ContentError: Error, Sendable, Hashable, CustomStringConvertible {
     /// over codes need a `default` branch. Compare with `==` against the static constants.
     /// The `rawValue` strings are part of the public contract and never change.
     public struct Code: RawRepresentable, Sendable, Hashable, Codable, CustomStringConvertible {
+        /// The stable string form of the code, such as `schemaViolation`.
         public let rawValue: String
+        /// Creates a code from its string form.
         public init(rawValue: String) { self.rawValue = rawValue }
         public var description: String { rawValue }
 
@@ -77,8 +80,11 @@ public struct ContentError: Error, Sendable, Hashable, CustomStringConvertible {
         public static let modelDecoding = Code(rawValue: "modelDecoding")
     }
 
+    /// What kind of problem this is.
     public let code: Code
+    /// The collection the problem belongs to, if any.
     public let collection: String?
+    /// The file, line and item index of the problem, if known.
     public let location: ContentLocation?
     /// Instance JSON Pointer inside the entry's data, if relevant.
     public let pointer: String?
@@ -87,6 +93,8 @@ public struct ContentError: Error, Sendable, Hashable, CustomStringConvertible {
     /// Human-readable message. Never contains absolute paths.
     public let message: String
 
+    /// Creates an error. Formats and file trees usually pass only a code and a message; the loader adds
+    /// the collection and location.
     public init(_ code: Code, _ message: String, collection: String? = nil, location: ContentLocation? = nil,
                 pointer: String? = nil, schemaLocation: String? = nil) {
         self.code = code; self.message = message; self.collection = collection
@@ -108,10 +116,12 @@ public struct ContentError: Error, Sendable, Hashable, CustomStringConvertible {
 
 /// A failed load. Contains every collected error in deterministic order; no snapshot was produced.
 public struct ContentLoadFailure: Error, Sendable, CustomStringConvertible {
+    /// Every collected error, in deterministic order.
     public let errors: [ContentError]
     /// True when more errors existed than `ContentLimits.maxErrors` allowed to collect.
     public let truncated: Bool
 
+    /// Creates a failure from collected errors.
     public init(errors: [ContentError], truncated: Bool) {
         self.errors = errors; self.truncated = truncated
     }

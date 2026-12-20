@@ -8,15 +8,22 @@ import JSON
 public protocol ContentFormat: Sendable {
     /// Stable identity included in the snapshot generation. Change it when decoding behavior changes.
     var identity: String { get }
+    /// Decodes one file into zero or more items.
+    ///
+    /// Respect `context.limits` and report lines where possible. Throw ``ContentError`` with code
+    /// `decode` or `limitExceeded`; the loader adds the collection and location.
     func decode(_ bytes: [UInt8], context: ContentFormatContext) throws -> [ContentDecodedItem]
 }
 
 /// What a format needs to know about the file it decodes.
 public struct ContentFormatContext: Sendable {
+    /// The name of the collection being loaded.
     public let collection: String
+    /// Whether the collection holds records or one document.
     public let mode: ContentMode
     /// File path relative to the content root (or the inline source name).
     public let file: String
+    /// The load's limits. Formats must not exceed them.
     public let limits: ContentLimits
     /// The collection's authored JSON Schema document, for formats whose decoding is schema-directed
     /// (e.g. CSV cell typing). Nil when the schema failed to load.
@@ -25,7 +32,9 @@ public struct ContentFormatContext: Sendable {
 
 /// One decoded item, before schema validation and identification.
 public struct ContentDecodedItem: Sendable {
+    /// The decoded value, validated against the collection schema afterwards.
     public var data: JSON
+    /// The Markdown body, for formats that have one.
     public var body: ContentBody?
     /// 1-based line where the item starts, if known.
     public var line: Int?
@@ -34,6 +43,7 @@ public struct ContentDecodedItem: Sendable {
     /// Maps value paths inside `data` to lines, for precise schema error locations.
     public var lines: ContentLineMap?
 
+    /// Creates a decoded item.
     public init(data: JSON, body: ContentBody? = nil, line: Int? = nil, index: Int? = nil, lines: ContentLineMap? = nil) {
         self.data = data; self.body = body; self.line = line; self.index = index; self.lines = lines
     }
@@ -92,6 +102,7 @@ public struct ContentLineMap: Sendable {
 
 /// Strict JSON via Swift-JSON: duplicate keys, trailing data and invalid UTF-8 are errors.
 public struct JSONContentFormat: ContentFormat {
+    /// How a JSON file maps to entries.
     public enum Layout: String, Sendable {
         /// Records: each file is one record. Documents: the file root is the document.
         case perFile
@@ -99,8 +110,10 @@ public struct JSONContentFormat: ContentFormat {
         case array
     }
 
+    /// How each file maps to entries.
     public let layout: Layout
 
+    /// Creates the JSON format with a layout.
     public init(layout: Layout = .perFile) { self.layout = layout }
 
     public var identity: String { "json-v1/\(layout.rawValue)" }

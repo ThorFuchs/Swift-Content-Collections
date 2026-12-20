@@ -31,6 +31,8 @@ public struct ContentLimits: Sendable, Hashable {
     /// Maximum retained group memberships across all views in one load.
     public var maxGroupMemberships: Int
 
+    /// Creates limits. Parameters you leave out keep the value they have in ``default``; lower them for untrusted
+    /// or embedded content.
     public init(maxFileBytes: Int = 8 << 20, maxTotalBytes: Int = 256 << 20, maxFiles: Int = 50_000,
                 maxEntries: Int = 200_000, maxDepth: Int = 128, maxErrors: Int = 100,
                 maxVisitedEntries: Int = 200_000, maxVisitedDirectories: Int = 50_000,
@@ -46,6 +48,7 @@ public struct ContentLimits: Sendable, Hashable {
         self.maxViewWork = maxViewWork; self.maxGroupMemberships = maxGroupMemberships
     }
 
+    /// The default limits.
     public static let `default` = ContentLimits()
 
     func validate() throws(ContentError) {
