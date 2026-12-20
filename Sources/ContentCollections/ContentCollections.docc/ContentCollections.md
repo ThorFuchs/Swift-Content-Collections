@@ -35,9 +35,33 @@ for author in try snapshot.records("authors") {
 
 - <doc:GettingStarted>
 - <doc:UsingWithoutLiquid>
+- <doc:PreparedCollectionsAndViews>
 - ``ContentConfiguration``
 - ``ContentLoader``
 - ``ContentSnapshot``
+
+### Declaring collections
+
+- ``ContentCollectionDefinition``
+- ``ContentMode``
+- ``ContentSource``
+- ``ContentIDStrategy``
+- ``ContentReference``
+- ``ContentReferences``
+
+### Views
+
+- ``ContentViewDefinition``
+- ``ContentFilter``
+- ``ContentMissingPolicy``
+- ``ContentSortKey``
+
+### Prepared collections
+
+- ``ContentMaterializationDefinition``
+- ``ContentTransformSource``
+- ``ContentReferenceBinding``
+- ``ContentMaterializationLimits``
 
 ### Reading entries
 
@@ -45,6 +69,7 @@ for author in try snapshot.records("authors") {
 - ``ContentEntry``
 - ``ContentBody``
 - ``ContentLocation``
+- ``ContentPropertyAnnotations``
 - ``ContentView``
 
 ### Reloading
@@ -62,9 +87,14 @@ for author in try snapshot.records("authors") {
 
 - ``ContentFormat``
 - ``ContentFormatRegistry``
+- ``JSONContentFormat``
 - ``ContentFrontmatterDecoder``
+- ``ContentFormatContext``
+- ``ContentDecodedItem``
+- ``ContentLineMap``
 
 ### Limits and errors
 
 - ``ContentLimits``
 - ``ContentError``
+- ``ContentLoadFailure``

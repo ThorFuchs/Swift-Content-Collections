@@ -11,6 +11,7 @@ public struct ContentGeneration: Sendable, Hashable, CustomStringConvertible {
 
 /// The ordered entries of a records collection.
 public struct ContentRecords: RandomAccessCollection, Sendable {
+    /// The collection name.
     public let collection: String
     let entries: [ContentEntry]
     let idIndex: [JSONKey: Int]
@@ -26,8 +27,11 @@ public struct ContentRecords: RandomAccessCollection, Sendable {
 /// Direct annotations authored on one top-level schema property.
 /// A nil member means that annotation was not authored.
 public struct ContentPropertyAnnotations: Sendable {
+    /// The property schema's `title`.
     public let title: String?
+    /// The property schema's `description`.
     public let description: String?
+    /// The property schema's `deprecated`.
     public let deprecated: Bool?
 }
 
@@ -38,6 +42,7 @@ public final class ContentSnapshot: Sendable {
         case document(ContentEntry)
     }
 
+    /// The snapshot's identity; equal inputs give equal generations.
     public let generation: ContentGeneration
     /// Informational only; not part of the generation.
     public let loadedAt: Date
@@ -148,12 +153,14 @@ public actor ContentStore {
     private let source: Source
     // Internal synchronization seam for exercising the real publication path in tests.
     private let beforePublication: (@Sendable (Int) async -> Void)?
+    /// The most recently published snapshot, or nil before the first successful load.
     public private(set) var current: ContentSnapshot?
     private var started = 0
     private var committed = 0
     private var subscribers: [Int: AsyncStream<ContentSnapshot>.Continuation] = [:]
     private var nextSubscriber = 0
 
+    /// Creates a store that loads `configuration` from the directory `root`. Nothing loads until ``reload()``.
     public init(root: URL, configuration: ContentConfiguration) {
         files = .directory(root); source = .fixed(configuration); beforePublication = nil
     }

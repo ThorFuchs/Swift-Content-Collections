@@ -3,6 +3,7 @@ import JSONTransform
 
 /// A named native transform variable supplied from one declared source reference.
 public struct ContentReferenceBinding: Sendable {
+    /// What happens when the bound reference field is missing in a base record.
     public enum MissingPolicy: String, Sendable {
         /// A missing field rejects the candidate snapshot.
         case error
@@ -10,10 +11,15 @@ public struct ContentReferenceBinding: Sendable {
         case null
     }
 
+    /// The transform variable name, without `$`.
     public let name: String
+    /// The reference pointer on the base collection, matched against its declared references.
     public let pattern: String
+    /// What happens when the field is missing.
     public let missing: MissingPolicy
 
+    /// Binds `$name` to the data of the entries referenced at `pattern`: one object for a concrete pointer, an
+    /// array of objects for a pointer ending in `/*`.
     public static func reference(_ name: String, at pattern: String, ifMissing: MissingPolicy = .error) -> Self {
         Self(name: name, pattern: pattern, missing: ifMissing)
     }
@@ -35,7 +41,9 @@ public enum ContentTransformSource: Sendable, Equatable {
 
 /// One records collection prepared from an already validated base records collection.
 public struct ContentMaterializationDefinition: Sendable {
+    /// The name of the prepared records collection.
     public let name: String
+    /// The base records collection the transform reads.
     public let source: String
     /// Authored source in Swift-JSON's transformation language, inline or file-backed.
     public let transform: ContentTransformSource
@@ -43,9 +51,12 @@ public struct ContentMaterializationDefinition: Sendable {
     public let schema: String
     /// Reference bindings in declaration order.
     public let bindings: [ContentReferenceBinding]
+    /// Limits for compiling the transform.
     public let compilationLimits: JSONTransformLimits
+    /// Limits for each transform invocation.
     public let executionLimits: JSONTransformLimits
 
+    /// Declares a prepared collection with an inline transform.
     public init(_ name: String, from source: String, transform: String, schema: String,
                 bindings: [ContentReferenceBinding] = [], compilationLimits: JSONTransformLimits = .init(),
                 executionLimits: JSONTransformLimits) {
@@ -53,6 +64,7 @@ public struct ContentMaterializationDefinition: Sendable {
                   compilationLimits: compilationLimits, executionLimits: executionLimits)
     }
 
+    /// Declares a prepared collection with an inline or file-backed transform.
     public init(_ name: String, from source: String, transform: ContentTransformSource, schema: String,
                 bindings: [ContentReferenceBinding] = [], compilationLimits: JSONTransformLimits = .init(),
                 executionLimits: JSONTransformLimits) {
@@ -65,17 +77,28 @@ public struct ContentMaterializationDefinition: Sendable {
 /// Inclusive, load-wide ceilings in addition to the per-definition native transform limits.
 /// Retained output is a conservative sum of native logical admission peaks, not process memory.
 public struct ContentMaterializationLimits: Sendable {
+    /// Maximum number of materialization definitions.
     public let maxDefinitions: UInt64
+    /// Maximum bytes of transform source across all definitions.
     public let maxSourceBytes: UInt64
+    /// Maximum base records read across all definitions.
     public let maxInputRecords: UInt64
+    /// Maximum prepared records produced across all definitions.
     public let maxOutputRecords: UInt64
+    /// Maximum transform work across all definitions.
     public let maxWorkUnits: UInt64
+    /// Maximum retained output, measured as described above.
     public let maxRetainedOutputBytes: UInt64
+    /// Maximum reference bindings in one definition.
     public let maxBindingsPerDefinition: UInt64
+    /// Maximum bytes of binding declarations across all definitions.
     public let maxBindingDeclarationBytes: UInt64
+    /// Maximum referenced items bound for one base record.
     public let maxReferenceItemsPerEntry: UInt64
+    /// Maximum referenced items bound across the load.
     public let maxReferenceItems: UInt64
 
+    /// Creates materialization limits.
     public init(maxDefinitions: UInt64 = 64, maxSourceBytes: UInt64 = 1 << 20,
                 maxInputRecords: UInt64 = 200_000, maxOutputRecords: UInt64 = 200_000,
                 maxWorkUnits: UInt64 = 256_000_000, maxRetainedOutputBytes: UInt64 = 256 << 20,

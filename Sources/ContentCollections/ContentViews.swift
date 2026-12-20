@@ -2,21 +2,29 @@ import JSON
 
 /// What a comparison does when the pointer is missing in an entry. Must be stated explicitly.
 public enum ContentMissingPolicy: String, Sendable, Hashable {
+    /// Treat the entry as matching.
     case include
+    /// Treat the entry as not matching.
     case exclude
 }
 
 /// A view filter. Comparisons use exact JSON equality.
 public indirect enum ContentFilter: Sendable, Hashable, CustomStringConvertible {
+    /// The value at the pointer equals the given value.
     case equals(String, JSON, ifMissing: ContentMissingPolicy)
+    /// The value at the pointer differs from the given value.
     case notEquals(String, JSON, ifMissing: ContentMissingPolicy)
+    /// The value at the pointer equals one of the given values.
     case oneOf(String, [JSON], ifMissing: ContentMissingPolicy)
     /// The pointer is present (a `null` value counts as present).
     case exists(String)
     /// The pointer is absent.
     case missing(String)
+    /// Every filter matches.
     case all([ContentFilter])
+    /// At least one filter matches.
     case any([ContentFilter])
+    /// The filter does not match.
     case not(ContentFilter)
 
     public var description: String {
@@ -63,18 +71,25 @@ public indirect enum ContentFilter: Sendable, Hashable, CustomStringConvertible 
 
 /// One sort key.
 public struct ContentSortKey: Sendable, Hashable, CustomStringConvertible {
+    /// The sort direction.
     public enum Order: String, Sendable, Hashable { case ascending, descending }
+    /// Where entries without the value go.
     public enum MissingPlacement: String, Sendable, Hashable { case first, last }
 
+    /// The JSON Pointer of the sort value.
     public var pointer: String
+    /// Ascending or descending.
     public var order: Order
     /// Where entries without this value go. Independent of `order`.
     public var missing: MissingPlacement
 
+    /// Creates a sort key.
     public init(_ pointer: String, _ order: Order = .ascending, missing: MissingPlacement = .last) {
         self.pointer = pointer; self.order = order; self.missing = missing
     }
+    /// Sorts by the value at `pointer`, smallest first.
     public static func ascending(_ pointer: String, missing: MissingPlacement = .last) -> Self { .init(pointer, .ascending, missing: missing) }
+    /// Sorts by the value at `pointer`, largest first.
     public static func descending(_ pointer: String, missing: MissingPlacement = .last) -> Self { .init(pointer, .descending, missing: missing) }
 
     public var description: String { "\(pointer) \(order.rawValue) missing=\(missing.rawValue)" }
@@ -82,6 +97,7 @@ public struct ContentSortKey: Sendable, Hashable, CustomStringConvertible {
 
 /// A named, ordered selection over one records collection, evaluated at load time.
 public struct ContentViewDefinition: Sendable, Hashable {
+    /// How the groups of a grouped view are ordered.
     public enum GroupOrder: String, Sendable, Hashable {
         /// Groups appear in the order their key first appears in the sorted entries.
         case firstAppearance
@@ -89,16 +105,24 @@ public struct ContentViewDefinition: Sendable, Hashable {
         case key
     }
 
+    /// The view name used with ``ContentSnapshot/view(_:)``.
     public var name: String
+    /// The records collection or prepared collection the view reads.
     public var from: String
+    /// Which entries the view keeps; nil keeps all.
     public var filter: ContentFilter?
+    /// Sort keys, most significant first. Without keys, entries keep collection order.
     public var sort: [ContentSortKey]
+    /// Entries skipped after sorting.
     public var offset: Int
+    /// Maximum entries after the offset; nil for no limit.
     public var limit: Int?
     /// A pointer to a scalar, or a pattern ending in `/*` for an array of scalars.
     public var groupBy: String?
+    /// How groups are ordered when `groupBy` is set.
     public var groupOrder: GroupOrder
 
+    /// Declares a view. It is evaluated during every load.
     public init(_ name: String, from: String, filter: ContentFilter? = nil, sort: [ContentSortKey] = [],
                 offset: Int = 0, limit: Int? = nil, groupBy: String? = nil, groupOrder: GroupOrder = .firstAppearance) {
         self.name = name; self.from = from; self.filter = filter; self.sort = sort
@@ -136,12 +160,17 @@ public struct ContentViewDefinition: Sendable, Hashable {
 
 /// The result of a view: its entries, and its groups when the view declares `groupBy`.
 public struct ContentView: Sendable {
+    /// The entries that share one group key.
     public struct Group: Sendable {
+        /// The group key.
         public let key: JSON
+        /// The entries of this group, in view order.
         public let entries: [ContentEntry]
     }
 
+    /// The view name.
     public let name: String
+    /// The collection the view reads.
     public let collection: String
     /// Entries after filter, sort, offset and limit.
     public let entries: [ContentEntry]

@@ -5,6 +5,7 @@ import YAML
 /// YAML 1.2 (core schema) via Swift-YAML, mapped to exact JSON: string keys only, duplicate keys and custom tags
 /// are errors, timestamps stay strings, numbers keep their exact text, anchors are expanded within limits.
 public struct YAMLContentFormat: ContentFormat {
+    /// How a YAML file maps to records.
     public enum Layout: String, Sendable {
         /// Records: every document in the file (`---` separated) is one record. Documents: exactly one YAML document.
         case perFile
@@ -12,8 +13,10 @@ public struct YAMLContentFormat: ContentFormat {
         case array
     }
 
+    /// How each file maps to records.
     public let layout: Layout
 
+    /// Creates the YAML format with a layout.
     public init(layout: Layout = .perFile) { self.layout = layout }
 
     public var identity: String { "yaml-v1/\(layout.rawValue)" }
@@ -39,6 +42,7 @@ public struct YAMLContentFormat: ContentFormat {
 
 /// Decodes YAML frontmatter for the Markdown format: `.markdown(frontmatter: .yaml)`.
 public struct YAMLFrontmatterDecoder: ContentFrontmatterDecoder {
+    /// Creates the YAML frontmatter decoder.
     public init() {}
 
     public var identity: String { "yaml-v1" }
@@ -52,6 +56,7 @@ public struct YAMLFrontmatterDecoder: ContentFrontmatterDecoder {
 extension ContentFormat where Self == YAMLContentFormat {
     /// YAML data files; each document in a file is one record.
     public static var yaml: YAMLContentFormat { YAMLContentFormat() }
+    /// YAML data files with the given layout.
     public static func yaml(layout: YAMLContentFormat.Layout) -> YAMLContentFormat { YAMLContentFormat(layout: layout) }
 }
 

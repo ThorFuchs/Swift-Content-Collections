@@ -10,5 +10,6 @@ public protocol ContentFrontmatterDecoder: Sendable {
     /// - Parameters:
     ///   - text: The frontmatter text without its fences.
     ///   - firstLine: 1-based line in the file where `text` starts, for error locations.
+    ///   - context: The file being decoded, including the load's limits.
     func decode(_ text: String, firstLine: Int, context: ContentFormatContext) throws -> JSON
 }

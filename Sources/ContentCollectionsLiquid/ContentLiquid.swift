@@ -7,9 +7,13 @@ import Liquid
 
 /// A projection problem: a value that cannot be represented in Liquid under the chosen policy.
 public struct ContentLiquidError: Error, Sendable, Hashable, CustomStringConvertible {
+    /// The collection of the value that could not be projected.
     public let collection: String
+    /// The file the value came from, if known.
     public let location: ContentLocation?
+    /// The JSON Pointer of the value inside the entry, if known.
     public let pointer: String?
+    /// What went wrong.
     public let message: String
 
     public var description: String {
@@ -34,13 +38,17 @@ public struct ContentLiquidError: Error, Sendable, Hashable, CustomStringConvert
 public struct ContentLiquid: Sendable {
     /// Logical bounds for one temporary projection build, independent of Liquid admission limits.
     public struct ProjectionLimits: Sendable {
+        /// Maximum Liquid values created.
         public var maxNodes: Int
+        /// Maximum object members and array elements created.
         public var maxSlots: Int
+        /// Maximum bytes of string values created.
         public var maxTextBytes: Int
         /// Resident depth starts at zero for the `collections` and `views` values;
         /// each object member or array element adds one level.
         public var maxDepth: Int
 
+        /// Creates projection limits.
         public init(maxNodes: Int = 1_000_000, maxSlots: Int = 1_000_000,
                     maxTextBytes: Int = 256 << 20, maxDepth: Int = 128) {
             self.maxNodes = maxNodes; self.maxSlots = maxSlots
@@ -65,14 +73,20 @@ public struct ContentLiquid: Sendable {
         case nested
     }
 
+    /// How a snapshot is projected into Liquid values.
     public struct Options: Sendable {
+        /// How numbers are converted.
         public var numbers: NumberPolicy
+        /// Where entry data goes, unless a collection overrides it.
         public var projection: Projection
         /// Per-collection overrides of `projection`.
         public var projections: [String: Projection]
+        /// Limits for the ordinary context.
         public var projectionLimits: ProjectionLimits
+        /// Limits for the resident system-value environment.
         public var residentProjectionLimits: ProjectionLimits
 
+        /// Creates projection options.
         public init(numbers: NumberPolicy = .lossless, projection: Projection = .flat, projections: [String: Projection] = [:],
                     projectionLimits: ProjectionLimits = .init(), residentProjectionLimits: ProjectionLimits = .init()) {
             self.numbers = numbers; self.projection = projection; self.projections = projections
@@ -83,7 +97,9 @@ public struct ContentLiquid: Sendable {
     /// A host assertion authorizing prepared Markdown HTML for selected collections.
     /// The host is responsible for the selected authors, content and HTML placement.
     public struct MarkdownPolicy: Sendable {
+        /// The collections whose Markdown HTML may be rendered.
         public let collections: Set<String>
+        /// The policy identity passed to Swift-Liquid.
         public let identity: LiquidSystemPolicyIdentity
 
         /// The identity must describe a reviewed HTML flow-fragment policy and carry
@@ -108,11 +124,15 @@ public struct ContentLiquid: Sendable {
         }
     }
 
+    /// Why a Markdown policy could not be created.
     public enum MarkdownPolicyError: Error, Sendable, Equatable {
+        /// The policy identity carries no bytes.
         case emptyIdentity
     }
 
+    /// The projected snapshot.
     public let snapshot: ContentSnapshot
+    /// The options used for the projection.
     public let options: Options
     /// The root context: `collections` and `views`.
     public let context: LiquidObject

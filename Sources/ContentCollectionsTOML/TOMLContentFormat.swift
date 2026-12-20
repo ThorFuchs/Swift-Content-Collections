@@ -9,6 +9,7 @@ public struct TOMLContentFormat: ContentFormat {
     /// (e.g. `products` for `[[products]]`). Nil means each file's root table is one record.
     public let arrayKey: String?
 
+    /// Creates the TOML format, optionally reading records from the array of tables `arrayKey`.
     public init(arrayKey: String? = nil) { self.arrayKey = arrayKey }
 
     public var identity: String { "toml-v1/\(arrayKey.map { "array=\($0)" } ?? "perFile")" }

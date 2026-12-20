@@ -2,7 +2,9 @@ import JSON
 
 /// Whether a collection holds an ordered list of object entries or exactly one document of any JSON kind.
 public enum ContentMode: String, Sendable, Hashable {
+    /// A list of object entries, each validated on its own; IDs and references apply.
     case records
+    /// Exactly one entry of any JSON kind, for example site settings.
     case document
 }
 
@@ -51,12 +53,17 @@ public enum ContentIDStrategy: Sendable, Hashable, CustomStringConvertible {
 
 /// One named collection.
 public struct ContentCollectionDefinition: Sendable {
+    /// The collection name used in the snapshot, references and views.
     public var name: String
+    /// Whether the collection holds records or one document.
     public var mode: ContentMode
+    /// Where the files come from, read in this order.
     public var sources: [ContentSource]
+    /// How each file is decoded; ``JSONContentFormat`` by default.
     public var format: any ContentFormat
     /// Path of the Draft 2020-12 JSON Schema file, relative to the content root.
     public var schema: String
+    /// How a record gets its ID. Documents have no ID.
     public var id: ContentIDStrategy
     /// Records only: a JSON object whose members fill in keys that are *missing* from an entry
     /// (never keys that are present, including `null`). Shallow; applied before validation.
@@ -64,6 +71,8 @@ public struct ContentCollectionDefinition: Sendable {
     /// Fields whose values are IDs of entries in other records collections; checked at load time.
     public var references: ContentReferences
 
+    /// Creates a collection definition. Prefer ``records(_:sources:format:schema:id:defaults:references:)`` and
+    /// ``document(_:sources:format:schema:references:)``.
     public init(name: String, mode: ContentMode, sources: [ContentSource], format: any ContentFormat,
                 schema: String, id: ContentIDStrategy, defaults: JSON? = nil, references: ContentReferences = []) {
         self.name = name; self.mode = mode; self.sources = sources; self.format = format
@@ -90,10 +99,12 @@ public struct ContentCollectionDefinition: Sendable {
 public struct ContentReference: Sendable, Hashable {
     /// A JSON Pointer in which a `*` segment stands for every element of an array, e.g. `/tags/*`.
     public var pattern: String
+    /// The records collection that holds the referenced entries. It needs an ID strategy.
     public var collection: String
     /// Whether an explicit `null` is allowed. A missing field is always allowed; use the schema to require it.
     public var nullable: Bool
 
+    /// Declares that values at `pattern` are IDs in `collection`.
     public init(_ pattern: String, to collection: String, nullable: Bool = false) {
         self.pattern = pattern; self.collection = collection; self.nullable = nullable
     }
@@ -110,12 +121,16 @@ public struct ContentReference: Sendable, Hashable {
 /// An ordered list of references. Write it as a dictionary literal (`["/author": "authors"]`, order preserved)
 /// or as an array of `ContentReference` values.
 public struct ContentReferences: Sendable, Hashable, ExpressibleByDictionaryLiteral, ExpressibleByArrayLiteral, Sequence {
+    /// The declared references in declaration order.
     public var references: [ContentReference]
 
+    /// Creates a list from reference values, keeping their order.
     public init(_ references: [ContentReference]) { self.references = references }
+    /// Creates non-nullable references from `pattern: collection` pairs, keeping their order.
     public init(dictionaryLiteral elements: (String, String)...) {
         references = elements.map { ContentReference($0.0, to: $0.1) }
     }
+    /// Creates a list from reference values, keeping their order.
     public init(arrayLiteral elements: ContentReference...) { references = elements }
     public func makeIterator() -> IndexingIterator<[ContentReference]> { references.makeIterator() }
 }
@@ -128,7 +143,9 @@ public struct ContentConfiguration: Sendable {
     public var materializations: [ContentMaterializationDefinition]
     /// Views evaluated at load time, in declaration order.
     public var views: [ContentViewDefinition]
+    /// Logical bounds for one load.
     public var limits: ContentLimits
+    /// Load-wide bounds for prepared collections, in addition to each definition's transform limits.
     public var materializationLimits: ContentMaterializationLimits
     /// Whether schema `format` keywords are asserted instead of only annotated.
     ///
@@ -138,6 +155,7 @@ public struct ContentConfiguration: Sendable {
     /// Turning it on changes the generation; leaving it off keeps earlier generations.
     public var formatAssertion: Bool
 
+    /// Creates a configuration. Names, paths and strategies are checked when a load starts.
     public init(collections: [ContentCollectionDefinition], materializations: [ContentMaterializationDefinition] = [],
                 views: [ContentViewDefinition] = [], limits: ContentLimits = .default,
                 materializationLimits: ContentMaterializationLimits = .init(), formatAssertion: Bool = false) {

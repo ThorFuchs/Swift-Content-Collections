@@ -8,11 +8,13 @@ public struct ContentBody: Sendable, Hashable {
     /// HTML rendered by the collection's Markdown format.
     public let html: String
 
+    /// Creates a body from Markdown source and its rendered HTML.
     public init(markdown: String, html: String) { self.markdown = markdown; self.html = html }
 }
 
 /// One validated item of a collection.
 public struct ContentEntry: Sendable {
+    /// The name of the collection the entry belongs to.
     public let collection: String
     /// The entry ID, or nil when the collection uses `ContentIDStrategy.none`.
     public let id: String?
@@ -20,6 +22,7 @@ public struct ContentEntry: Sendable {
     public let data: JSON
     /// Markdown body, for Markdown collections only.
     public let body: ContentBody?
+    /// The file, line and item index the entry was read from.
     public let location: ContentLocation
 
     init(collection: String, id: String?, data: JSON, body: ContentBody?, location: ContentLocation) {
