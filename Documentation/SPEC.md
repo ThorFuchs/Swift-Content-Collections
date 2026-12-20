@@ -1,8 +1,8 @@
 # Swift Content Collections — Specification v1
 
-**Status:** Draft for owner review, 14 November 2026.
+**Status:** Living specification for v1, kept in step with `main`. It becomes the frozen 1.x contract with the 1.0.0 release (milestone CC06). First drafted 14 November 2026.
 
-This is the single, living specification for v1. It changes by pull request. It supersedes the S00–S15 packets, which are no longer binding and were archived out of `main` (see [Archive/README.md](Archive/README.md)). The reasons are in the [zero-based audit](Reviews/2026-11-14-ZERO-BASED-AUDIT.md).
+This is the single, living specification for v1. It changes by pull request. It supersedes the S00–S15 packets, which are no longer binding and were archived out of `main` (see [Archive/README.md](Archive/README.md)). The reasons are in the [zero-based audit](Archive/Reviews/2026-11-14-ZERO-BASED-AUDIT.md).
 
 ---
 
@@ -904,7 +904,7 @@ The executable is `swift-content` (target `ContentCLI` holds the logic; ADR 0006
 - macOS 15+, iOS 18+ and Linux, the same floors as Swift-JSON and the format packages (ADR 0019). Linux is required for Vapor deployment. The package has no C dependencies.
 - WASI (`wasm32-unknown-wasip1`), static Linux (Musl) and Android (aarch64, API 28+) are supported (ADR 0023) with every product and trait. `Scripts/cross-platform.sh wasi|musl|android` installs the pinned Swift SDKs and tools. On WASI the file-system root works within the host's preopened directories; Ctrl-C handling in `swift-content` is not available. Tests that need threads, FIFOs, sockets, permissions or symbolic links leaving a preopen are compiled out on WASI.
 - CI runs `swift build` and `swift test` on macOS and Linux, every test target under wasmtime for WASI, and builds for Musl and Android (their SDKs ship no Swift Testing runtime, or no device to run on).
-- Minimum dependencies are Swift-JSON 1.12.1, Swift-GFM 1.3.0, Swift-Liquid 4.0.0, and Swift-YAML, Swift-TOML and Swift-CSV 0.1.2. Stable dependencies use compatible major-version ranges; the format packages use compatible 0.1.x ranges. Lockfiles record the concrete qualified graph.
+- Minimum dependencies are Swift-JSON 1.13.0, Swift-GFM 1.3.0, Swift-Liquid 4.0.0, and Swift-YAML, Swift-TOML and Swift-CSV 0.1.2. Until Swift-Liquid 4.0.0 is released, `Package.swift` pins its 4.0 candidate by revision (ADR 0020); a tagged release requires the versioned requirement. Stable dependencies use compatible major-version ranges; the format packages use compatible 0.1.x ranges. Lockfiles record the concrete qualified graph.
 
 ---
 
@@ -929,7 +929,7 @@ Every slice ends with:
 | **CC03.1** ✓ | Single-collection native materialization | An authored transform produces schema-validated prepared records for resident Liquid |
 | **CC03.2** ✓ | Materialization reference bindings | Exact, bounded declared reference bindings prepare self-contained records |
 | **CC03.3** ✓ | Declarative materialization | Version 1 manifests and bounded file-backed transforms produce prepared records |
-| **CC04** | Reference consumer and API qualification | One-generation host, static/live rendering equivalence, API review and distribution recommendation |
+| **CC04** ✓ | Reference consumer and API qualification | One-generation host, static/live rendering equivalence, API review and distribution recommendation |
 | **CC05** | Operational correctness and resource hardening | Qualify the bounds and publication contracts listed below without a new resource framework |
 | **CC06** | Distribution, documentation and API freeze | Resolve adapter distribution, document and freeze the 1.x API |
 | **RC1** | Release-candidate qualification | Qualify the actual release candidates across supported platforms and consumers |

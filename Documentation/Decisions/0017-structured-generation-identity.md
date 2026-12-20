@@ -1,6 +1,6 @@
 # 0017 — Structured generation identity
 
-**Status:** Proposed for CC05.4D review.
+**Status:** Proposed for CC05.4D review. Implemented on `main`; owner acceptance pending.
 
 Unescaped configuration descriptions can give identical generations to snapshots with
 different views or reference behavior. A JSON-writer failure could also replace distinct
