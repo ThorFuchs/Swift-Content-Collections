@@ -4,10 +4,10 @@ Notable changes to Swift Content Collections. The project follows
 [Semantic Versioning](https://semver.org); from 1.0.0 on, the public API of the library
 products is stable within a major version.
 
-## Unreleased (1.0.0)
+## 1.0.0 (2026-12-21)
 
-The first release. No earlier version was published; development builds from `main`
-are not supported.
+The first release. No earlier version was published; development builds from before
+1.0.0 are not supported.
 
 ### Products
 

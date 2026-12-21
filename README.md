@@ -19,7 +19,7 @@ an app. A failed load changes nothing: the previous snapshot stays in place.
 - **Library and CLI.** `ContentStore` in Swift, `swift-content check` and
   `swift-content export` on the command line.
 
-> **Status:** pre-release, no version published yet; 1.0.0 is in preparation.
+> **Status:** 1.0.0, the first stable release. See [CHANGELOG.md](CHANGELOG.md).
 > [SPEC.md](Documentation/SPEC.md) is the binding specification.
 
 ## Products
@@ -47,12 +47,12 @@ an app. A failed load changes nothing: the previous snapshot stays in place.
 
 ## Installation
 
-No version is published yet. To evaluate the package before 1.0, depend on `main`:
+Add the package to your `Package.swift`:
 
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/ThorFuchs/Swift-Content-Collections.git", branch: "main"),
+    .package(url: "https://github.com/ThorFuchs/Swift-Content-Collections.git", from: "1.0.0"),
 ],
 targets: [
     .target(name: "App", dependencies: [
@@ -62,8 +62,6 @@ targets: [
 ]
 ```
 
-From 1.0 on, use `from: "1.0.0"`.
-
 ### Without Liquid or the CLI
 
 The Liquid adapter and the `swift-content` tool sit behind the package traits `Liquid`
@@ -71,7 +69,7 @@ and `CLI`, both on by default. A package that only loads content turns them off 
 resolves neither Swift-Liquid nor swift-argument-parser:
 
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-Content-Collections.git", branch: "main", traits: []),
+.package(url: "https://github.com/ThorFuchs/Swift-Content-Collections.git", from: "1.0.0", traits: []),
 ```
 
 See [Examples/CoreOnly](Examples/CoreOnly) and

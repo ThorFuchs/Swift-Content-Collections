@@ -1,6 +1,6 @@
 # Swift Content Collections — Specification v1
 
-**Status:** Living specification for v1, kept in step with `main`. It becomes the frozen 1.x contract with the 1.0.0 release (milestone CC06). First drafted 14 November 2026.
+**Status:** The 1.x contract, released with 1.0.0 on 21 December 2026. Changes within 1.x stay compatible with it. First drafted 14 November 2026.
 
 This is the single, living specification for v1. It changes by pull request. It supersedes the S00–S15 packets, which are no longer binding and were archived out of `main` (see [Archive/README.md](Archive/README.md)). The reasons are in the [zero-based audit](Archive/Reviews/2026-11-14-ZERO-BASED-AUDIT.md).
 
