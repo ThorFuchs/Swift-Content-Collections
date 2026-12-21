@@ -245,7 +245,9 @@ struct MaterializationResourceTests {
     func aggregateCeilings() async throws {
         let root = try TempContent(tree)
         let firstInput = try JSON.parse(try #require(tree["posts/a.json"]))
-        let compilation = try JSONTransformProgram.compileWithReport(".")
+        let compilation = try JSONOperationReport.collecting { statistics in
+            try JSONTransformProgram.compile(".", statistics: &statistics)
+        }
         let invocation = try compilation.result.withExecution(input: firstInput) { execution in
             let first = try execution.next()
             _ = try execution.next()

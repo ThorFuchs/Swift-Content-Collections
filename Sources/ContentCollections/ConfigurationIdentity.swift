@@ -48,7 +48,9 @@ struct ConfigurationIdentityEncoder {
         var limits = JSONLimits.offline
         limits[.workUnits] = maximumWork - work
         do {
-            let report = try JSONWriter(options: .init(limits: limits, numberStyle: .preserved)).writeWithReport(value)
+            let report = try JSONOperationReport.collecting { statistics in
+                try JSONWriter(options: .init(limits: limits, numberStyle: .preserved)).write(value, statistics: &statistics)
+            }
             try charge(report.statistics[.workUnits])
             try field(tag, report.result)
         } catch is CancellationError {

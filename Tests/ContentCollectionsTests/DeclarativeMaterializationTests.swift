@@ -167,6 +167,19 @@ struct DeclarativeMaterializationTests {
         #expect(compilation.errors.contains { $0.location?.file == "transforms/article.jq" && $0.message.contains("byte") })
     }
 
+    @Test("computed numbers keep their value and use Swift-JSON 2 spellings; source numbers keep theirs")
+    func computedNumberSpelling() async throws {
+        let root = try TempContent(declarativeFiles)
+        try root.write("post.json", #"{"title":"Hello","author":"a","v":100,"r":2.50}"#)
+        try root.write("transforms/article.jq", #"{v:.v,r:.r,n:(.v*10),h:(.r/10),big:(.v*100000000000000000000)}"#)
+        let snapshot = try await root.load(try ContentConfiguration.manifest(root: root.url))
+        let data = try snapshot.records("articles")[0].data
+        // Copied values keep their source spelling. Computed values are written as Swift-JSON 2
+        // spells constructed numbers (Swift-JSON 1.x used exponent spellings such as 1e3); values are unchanged.
+        #expect(try JSONWriter(options: .init(numberStyle: .preserved)).writeString(data)
+                == #"{"v":100,"r":2.50,"n":1000,"h":0.25,"big":1e+22}"#)
+    }
+
     @Test("the exact file path participates in generation identity")
     func pathIdentity() async throws {
         let root = try TempContent(declarativeFiles)

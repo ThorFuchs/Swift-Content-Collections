@@ -1,5 +1,5 @@
 {
-  "originHash" : "780880b749a58cce198cee1b722d5dc43c75318474d0f999ef098baae3da57f7",
+  "originHash" : "7a15283e43935cc3685c3ae3051a65b58989a476e54f672fb5f5d72fc9a10980",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -132,8 +132,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ThorFuchs/Swift-CSV.git",
       "state" : {
-        "revision" : "fe1f5f03f15b7d7c2fd2a7f042e59a9a3bbf047f",
-        "version" : "0.1.2"
+        "revision" : "176f888483e938f2d182a0c5c5741744afbc79fe",
+        "version" : "1.0.0"
       }
     },
     {
@@ -177,8 +177,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ThorFuchs/Swift-JSON.git",
       "state" : {
-        "revision" : "6fd0cd1f9fb58a2da046f5bd7f87f6efb6106b07",
-        "version" : "1.14.0"
+        "revision" : "f11b2b66220fe6d689fd2a592c9b749c7cc6a8f1",
+        "version" : "2.0.0"
       }
     },
     {
@@ -186,8 +186,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ThorFuchs/Swift-Liquid.git",
       "state" : {
-        "revision" : "0560b5fd5577748f3073184e07349ec2a0ecb396",
-        "version" : "4.0.1"
+        "revision" : "5e0c756d5880f67a659e54d6162700322c01da1e",
+        "version" : "4.0.2"
       }
     },
     {
@@ -294,8 +294,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ThorFuchs/Swift-TOML.git",
       "state" : {
-        "revision" : "86f7b380d52a90e88b688a8d9571ce0029213d43",
-        "version" : "0.1.2"
+        "revision" : "5577765ee6fded20a28b31b0edb7564dbb80f6b6",
+        "version" : "1.0.0"
       }
     },
     {
@@ -303,8 +303,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ThorFuchs/Swift-YAML.git",
       "state" : {
-        "revision" : "0c1220aa021de6fe02c0ef0cc8068e54ff5726dd",
-        "version" : "0.1.2"
+        "revision" : "587a17f153d8f6d67e5186c5e2e762471bf78cde",
+        "version" : "1.0.0"
       }
     },
     {
