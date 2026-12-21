@@ -295,8 +295,10 @@ private struct LoadRun {
                            name: "maxSourceBytes", collection: definition.name, location: activeLocation)
                 var compileLimits = definition.compilationLimits
                 compileLimits[.workUnits] = min(compileLimits[.workUnits], policy.maxWorkUnits - work)
-                let compiled = try JSONTransformProgram.compileWithReport(sourceText,
-                    variables: Set(definition.bindings.map(\.name)), limits: compileLimits)
+                let compiled = try JSONOperationReport.collecting { statistics in
+                    try JSONTransformProgram.compile(sourceText,
+                        variables: Set(definition.bindings.map(\.name)), limits: compileLimits, statistics: &statistics)
+                }
                 try charge(&work, compiled.statistics[.workUnits], maximum: policy.maxWorkUnits,
                            name: "maxWorkUnits", collection: definition.name)
                 activeLocation = nil

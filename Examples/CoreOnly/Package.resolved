@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ThorFuchs/Swift-CSV.git",
       "state" : {
-        "revision" : "fe1f5f03f15b7d7c2fd2a7f042e59a9a3bbf047f",
-        "version" : "0.1.2"
+        "revision" : "176f888483e938f2d182a0c5c5741744afbc79fe",
+        "version" : "1.0.0"
       }
     },
     {
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ThorFuchs/Swift-JSON.git",
       "state" : {
-        "revision" : "6fd0cd1f9fb58a2da046f5bd7f87f6efb6106b07",
-        "version" : "1.14.0"
+        "revision" : "f11b2b66220fe6d689fd2a592c9b749c7cc6a8f1",
+        "version" : "2.0.0"
       }
     },
     {
@@ -33,8 +33,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ThorFuchs/Swift-TOML.git",
       "state" : {
-        "revision" : "86f7b380d52a90e88b688a8d9571ce0029213d43",
-        "version" : "0.1.2"
+        "revision" : "5577765ee6fded20a28b31b0edb7564dbb80f6b6",
+        "version" : "1.0.0"
       }
     },
     {
@@ -42,8 +42,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ThorFuchs/Swift-YAML.git",
       "state" : {
-        "revision" : "0c1220aa021de6fe02c0ef0cc8068e54ff5726dd",
-        "version" : "0.1.2"
+        "revision" : "587a17f153d8f6d67e5186c5e2e762471bf78cde",
+        "version" : "1.0.0"
       }
     }
   ],

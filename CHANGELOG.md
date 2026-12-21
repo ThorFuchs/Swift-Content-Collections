@@ -22,9 +22,9 @@ are not supported.
 
 ### Requirements
 
-Swift-JSON 1.14.0, Swift-GFM 1.3.0, Swift-YAML, Swift-TOML and Swift-CSV 0.1.2, and with
-their traits Swift-Liquid 4.0.0 and swift-argument-parser 1.6.0, each within its compatible
-version range.
+Swift-JSON 2.0.0, Swift-GFM 1.3.0, Swift-YAML, Swift-TOML and Swift-CSV 1.0.0, and with
+their traits Swift-Liquid 4.0.2 and swift-argument-parser 1.6.0, each within its major
+version (ADR 0024).
 
 ### Platforms
 
@@ -35,5 +35,8 @@ Swift 6.4 or later.
 
 - Generation identities use the versioned `configuration.v2` encoding. Values computed by
   earlier development builds differ; recompute any persisted cache keys.
+- On Swift-JSON 2 a number built in Swift (for example a `JSONNumber(integer: 40)` default)
+  is identified by its plain spelling `40`, so such Swift configurations get a new generation;
+  transform results use Swift-JSON 2 number spellings in exports (ADR 0024).
 - A package that only loads content can depend on this package with `traits: []` and
   resolves neither Swift-Liquid nor swift-argument-parser.

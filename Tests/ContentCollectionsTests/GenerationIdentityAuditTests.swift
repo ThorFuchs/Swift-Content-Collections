@@ -89,6 +89,24 @@ struct GenerationIdentityAuditTests {
         #expect(result == "60a015dfd2714b0892167025cad59e39ce00b0686832db205175ede872c31296")
     }
 
+    @Test("a constructed integer default has the same identity as its parsed spelling")
+    func constructedIntegerDefaults() async throws {
+        let content = try TempContent(files)
+        func generation(_ number: JSONNumber) async throws -> String {
+            let defaults = JSON.object(try JSONObject(members: [JSONMember("n", value: .number(number))]))
+            let configuration = ContentConfiguration(collections: [
+                .records("items", sources: [.file("input.json")], schema: "schema.json", defaults: defaults)])
+            return try await content.load(configuration).generation.hex
+        }
+        // Swift-JSON 2 writes a constructed 40 as `40`, like the parsed token; Swift-JSON 1.x
+        // wrote `4e1`, so this identity changed with ADR 0024 (no released version carried it).
+        let constructed = try await generation(JSONNumber(integer: 40))
+        #expect(constructed == (try await generation(JSONNumber(parsing: "40"))))
+        #expect(constructed == "032f9e9682f1d7e8189a3176d396c2a867890cbeee39ca80d68491ef341dfc99")
+        // A parsed spelling is kept as written, so `4e1` stays a different configuration.
+        #expect(constructed != (try await generation(JSONNumber(parsing: "4e1"))))
+    }
+
     @Test("input bytes, schema bytes and format identity affect generations")
     func inputSensitivity() async throws {
         let content = try TempContent(files)

@@ -546,7 +546,8 @@ public actor ContentStore {
   are one byte. Collections, sources, references, views, filters and sort keys carry explicit
   case tags, counts and declaration order. Strings retain exact UTF-8. Filter trees are traversed
   iteratively. JSON defaults and filter values use Swift-JSON's insertion-order, preserved-number
-  writer with the finite offline profile; serialization failure rejects the load as `limitExceeded`
+  writer with the finite offline profile (a number built in Swift, such as `JSONNumber(integer: 40)`, is
+  written as Swift-JSON 2 spells it, `40`, the same as the parsed token; ADR 0024); serialization failure rejects the load as `limitExceeded`
   and cancellation remains cancellation. Configuration encoding has a checked aggregate logical
   work ceiling equal to the offline JSON profile's work limit. These bounds are not RSS or elapsed-time
   guarantees. `maxErrors` is diagnostic-only; the other core limits participate by resolved value.
@@ -904,8 +905,8 @@ The executable is `swift-content` (target `ContentCLI` holds the logic; ADR 0006
 - macOS 15+, iOS 18+ and Linux, the same floors as Swift-JSON and the format packages (ADR 0019). Linux is required for Vapor deployment. The package has no C dependencies.
 - WASI (`wasm32-unknown-wasip1`), static Linux (Musl) and Android (aarch64, API 28+) are supported (ADR 0023) with every product and trait. `Scripts/cross-platform.sh wasi|musl|android` installs the pinned Swift SDKs and tools. On WASI the file-system root works within the host's preopened directories; Ctrl-C handling in `swift-content` is not available. Tests that need threads, FIFOs, sockets, permissions or symbolic links leaving a preopen are compiled out on WASI.
 - CI runs `swift build` and `swift test` on macOS and Linux, every test target under wasmtime for WASI, and builds for Musl and Android (their SDKs ship no Swift Testing runtime, or no device to run on).
-- The minimum versions are Swift-JSON 1.14.0, Swift-GFM 1.3.0 and 0.1.2 for Swift-YAML, Swift-TOML and Swift-CSV. The `Liquid` trait adds Swift-Liquid from 4.0.0 and the `CLI` trait adds swift-argument-parser from 1.6.0. Stable dependencies stay within their major versions. The three format packages stay within 0.1.x. Lockfiles record the concrete qualified graph.
-- Swift-JSON 1.14.0 meets the minimum required by Swift-Liquid 4.0.0 and speeds up the `JSONSHA256` computation used for snapshot generations, including in core-only builds.
+- The minimum versions are Swift-JSON 2.0.0, Swift-GFM 1.3.0 and 1.0.0 for Swift-YAML, Swift-TOML and Swift-CSV. The `Liquid` trait adds Swift-Liquid from 4.0.2 and the `CLI` trait adds swift-argument-parser from 1.6.0. Every dependency stays within its major version. Lockfiles record the concrete qualified graph (ADR 0024).
+- Swift-Liquid 4.0.2 is the first Swift-Liquid release that admits Swift-JSON 2, so the whole graph resolves one Swift-JSON 2 copy. Parsed number spellings and `JSONSHA256` are unchanged, so manifest-configured generations and exports of authored data are byte-identical to the Swift-JSON 1.14.0 graph. Numbers built in Swift or computed by transforms take Swift-JSON 2's spelling (ADR 0024).
 
 ---
 
