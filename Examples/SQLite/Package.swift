@@ -11,9 +11,11 @@ let package = Package(
         .library(name: "SQLiteContent", targets: ["SQLiteContent"]),
         .library(name: "ContentDatabase", targets: ["ContentDatabase"]),
         .library(name: "BlogRecords", targets: ["BlogRecords"]),
+        .library(name: "BlogImport", targets: ["BlogImport"]),
     ],
     dependencies: [
         .package(name: "Swift-Content-Collections", path: "../..", traits: []),
+        .package(path: "../CoreOnly"),
         .package(path: "../Publication"),
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-SQLite.git", from: "1.7.0"),
@@ -35,6 +37,22 @@ let package = Package(
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
             .product(name: "SQLiteSwift", package: "Swift-SQLite"),
         ]),
+        // The file-based Blog project with authors and tags moved into tables.
+        .target(name: "BlogImport", dependencies: [
+            "BlogRecords", "ContentDatabase", "SQLiteContent",
+            .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+            .product(name: "JSON", package: "Swift-JSON"),
+        ]),
+        .executableTarget(name: "ImportBlog", dependencies: [
+            "BlogImport", "ContentDatabase", .product(name: "EditorialFixture", package: "Publication"),
+        ]),
+        // The native catalog of ../CoreOnly on a database.
+        .target(name: "CatalogRecords", dependencies: ["SQLiteContent"]),
+        .executableTarget(name: "DatabaseCatalog", dependencies: [
+            "SQLiteContent", "ContentDatabase", "CatalogRecords",
+            .product(name: "BookCatalog", package: "CoreOnly"),
+            .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+        ]),
         .executableTarget(name: "DatabaseBlog", dependencies: [
             "SQLiteContent", "ContentDatabase",
             .product(name: "EditorialFixture", package: "Publication"),
@@ -47,7 +65,8 @@ let package = Package(
             .product(name: "SQLiteSwift", package: "Swift-SQLite"),
         ]),
         .testTarget(name: "SQLiteContentTests", dependencies: [
-            "SQLiteContent", "ContentDatabase", "BlogRecords",
+            "SQLiteContent", "ContentDatabase", "BlogRecords", "BlogImport", "CatalogRecords",
+            .product(name: "BookCatalog", package: "CoreOnly"),
             .product(name: "ContentCollectionsCSV", package: "Swift-Content-Collections"),
             .product(name: "JSON", package: "Swift-JSON"),
             .product(name: "BlogPublication", package: "Publication"),

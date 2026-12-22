@@ -28,5 +28,11 @@ extension ContentDatabase.Change {
              [.text(sku), .text(name), .text(price), stock.map { .integer($0) } ?? .null, text(note)])
     }
 
+    /// `shelfNote` is for the editors only.
+    public static func book(_ id: String, _ title: String, author: String, year: Int64, shelfNote: String? = nil) -> Self {
+        Self("INSERT OR REPLACE INTO books (id, title, author, year, shelf_note) VALUES (?, ?, ?, ?, ?)",
+             [.text(id), .text(title), .text(author), .integer(year), text(shelfNote)])
+    }
+
     private static func text(_ value: String?) -> SQLiteValue { value.map { .text($0) } ?? .null }
 }

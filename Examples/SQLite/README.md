@@ -8,6 +8,7 @@ database dependency and no SQL in its manifest
 ```bash
 swift run --package-path Examples/SQLite DatabaseBlog       # files in a table; output: expected-database-blog.txt
 swift run --package-path Examples/SQLite DatabaseRecords    # records in tables; output: expected-database-records.txt
+swift run --package-path Examples/SQLite DatabaseCatalog    # a native client; output: expected-database-catalog.txt
 swift test --package-path Examples/SQLite
 ```
 
@@ -15,7 +16,7 @@ Both commands are the same on Linux and macOS. Linux compiles the SQLite that Sw
 platforms use the system's SQLite. For iOS, build the library with Xcode:
 
 ```bash
-cd Examples/SQLite && xcodebuild build -scheme SQLiteContent -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO
+cd Examples/SQLite && xcodebuild -scheme SQLiteContent -destination 'generic/platform=iOS' build
 ```
 
 ## How it works
@@ -83,6 +84,21 @@ Errors name the query, the row (`item`, from 0) and the column as a JSON Pointer
 
 The queries in `BlogRecords` read drafts and private fields as well. What readers may see is decided by
 [`PublicBlog`](../Publication/README.md), the same code as for files, and a test compares the two.
+
+## Two consumers
+
+**A native client.** `DatabaseCatalog` runs the client of [Examples/CoreOnly](../CoreOnly/README.md) on tables. The
+client's code is unchanged; only its capture is new. The graph has no template engine, CLI or server.
+
+**A website.** `ImportBlog` writes `Examples/Blog/content` into a database, with authors and tags as rows and everything
+else as resources. The site renders the same bytes from it as from the directory:
+
+```bash
+swift run --package-path Examples/SQLite ImportBlog /tmp/blog.sqlite
+CONTENT_DATABASE=/tmp/blog.sqlite swift run --package-path Examples/Website Website serve
+```
+
+Both use the same `ContentCapture`, `RecordQuery` and path checks. Their queries, permissions and refresh rules differ.
 
 ## Limits of the example
 

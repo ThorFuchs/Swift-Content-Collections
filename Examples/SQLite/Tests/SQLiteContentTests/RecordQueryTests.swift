@@ -1,3 +1,4 @@
+import BlogImport
 import BlogPublication
 import BlogRecords
 import ContentCollections
@@ -196,24 +197,7 @@ private func row(_ values: [(String, SQLiteRawValue)]) -> SQLiteRawRow { SQLiteR
     @Test func samePublicSelectionAsFiles() async throws {
         let tree = try ContentMemoryFileTree(texts: try EditorialFixture.files()), formats = EditorialFixture.formats
         let editorial = try await ContentLoader(files: tree, configuration: .manifest(files: tree, formats: formats)).load()
-        func string(_ entry: ContentEntry, _ pointer: String) throws -> String? {
-            if case .value(.string(let value)) = try entry.value(at: pointer) { value } else { nil }
-        }
-        func isTrue(_ entry: ContentEntry, _ pointer: String) throws -> Bool { try entry.value(at: pointer) == .value(.boolean(true)) }
-        var changes: [ContentDatabase.Change] = []
-        for author in try editorial.records("authors") {
-            changes.append(.author(author.id!, try string(author, "/name")!, website: try string(author, "/website"),
-                                   email: try string(author, "/email"), withdrawn: try isTrue(author, "/withdrawn")))
-        }
-        for tag in try editorial.records("tags") {
-            changes.append(.tag(tag.id!, try string(tag, "/label")!, withdrawn: try isTrue(tag, "/withdrawn")))
-        }
-        for post in try editorial.records("posts") {
-            guard case .value(let tags) = try post.value(at: "/tags") else { continue }
-            changes.append(.post(post.id!, try string(post, "/title")!, date: try string(post, "/date")!, author: try string(post, "/author")!,
-                                 tags: try JSONWriter().writeString(tags), draft: try isTrue(post, "/draft"),
-                                 withdrawn: try isTrue(post, "/withdrawn"), editorNote: try string(post, "/editorNote")))
-        }
+        let changes = try BlogImport.authorsAndTags(editorial) + BlogImport.posts(editorial)
         let scratch = try Scratch(), editor = try await openEditor(scratch)
         try await editor.commit(revision: "r1", files: BlogRecords.files, changes: changes)
         let captured = try await BlogRecords.capture().capture(from: editor.database).files

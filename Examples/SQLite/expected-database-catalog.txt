@@ -1,0 +1,7 @@
+r1: Example Library, 2 authors, ["2019 Atomic Updates (Ann Example)", "2019 Small Snapshots (Bo Sample)", "2021 Tables and Trees (Ann Example)"]
+r2 rejected: records/books.json:4 [item 2] [books]: danglingReference: no entry with ID 'cy' in collection 'authors' (at /author)
+still r1: true
+r3: Example Library, 3 authors, ["2019 Atomic Updates (Ann Example)", "2019 Small Snapshots (Bo Sample)", "2020 Recovering Gracefully (Cy Placeholder)", "2021 Tables and Trees (Ann Example)"]
+r1, kept by a reader: Example Library, 2 authors, ["2019 Atomic Updates (Ann Example)", "2019 Small Snapshots (Bo Sample)", "2021 Tables and Trees (Ann Example)"]
+r1, from its sealed file: same generation true
+private values in the output: false

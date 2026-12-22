@@ -19,4 +19,9 @@ The package depends on Swift-SQLite from 1.7.0, product `SQLiteSwift`, with defa
 off: that trait admits Swift-JSON 1 only, and the capture needs raw SQLite values, not JSON codecs. The committed
 `Package.resolved` holds a single Swift-JSON 2.
 
+Two consumers use the capture: the native catalog and the Blog website (issue #59). They share the bounded read, the path
+checks and the row projection, about 400 lines. They do not share tables, queries, permissions or refresh rules. That is
+too little evidence for a packaged adapter. It would deserve its own decision once a consumer outside this repository
+needs the same capture, and it would have to be a separate package, not a target or trait of this one.
+
 A manifest cannot contain SQL or name a database. Persistent generation caches are not part of this decision.

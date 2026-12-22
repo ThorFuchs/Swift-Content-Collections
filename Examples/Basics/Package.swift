@@ -22,6 +22,9 @@ let package = Package(
         .executableTarget(name: "IDLookup", dependencies: [
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
         ]),
+        .executableTarget(name: "IncompletePages", dependencies: [
+            .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+        ]),
         .executableTarget(name: "SourceRevisions", dependencies: [
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
         ]),
