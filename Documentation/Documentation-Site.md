@@ -15,6 +15,9 @@ starts and compares them with the reference files next to the examples. The thre
 `Documentation/Site/CatalogStates`, a small package that loads the book catalog of `Examples/CoreOnly` and
 records its generations and diagnostics as JSON.
 
+The page describes only what the documented release contains. The section about SQLite and its links stand between
+`<!-- if:database -->` and `<!-- endif:database -->` and appear once the release has `Examples/SQLite` (1.1).
+
 | File | Purpose |
 | --- | --- |
 | `Documentation/Site/index.html`, `site.css`, `site.js` | the page; `{{…}}` is filled from sources and results |

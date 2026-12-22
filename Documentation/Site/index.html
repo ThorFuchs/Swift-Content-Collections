@@ -186,6 +186,9 @@
       <li><a href="#blog">Blog from four formats</a></li>
       <li><a href="#numbers">Exact numbers from a table</a></li>
       <li><a href="#website">Static page and Vapor route</a></li>
+<!-- if:database -->
+      <li><a href="#database">Content from SQLite</a></li>
+<!-- endif:database -->
     </ul>
 
     <article class="example" id="blog" aria-labelledby="blog-title">
@@ -230,7 +233,7 @@
         </div>
       </div>
       <p class="trust"><strong>Trust is your decision.</strong> The article body goes into the page as HTML only because this example names its own local authors with <a href="{{symbol:ContentCollectionsLiquid/contentliquid/markdownpolicy}}"><code>MarkdownPolicy.trustedLocalAuthors</code></a>. Neither the policy nor Markdown rendering is an HTML sanitizer. Do not use it for content from people you do not trust, and escape every other value.</p>
-      <p class="links"><a href="{{tree:Examples/Blog/content}}">Input</a> · <a href="{{src:Examples/Blog/Sources/MaterializedArticles/main.swift}}">Program</a> · <a href="results/published-articles.json">Exported JSON</a> · <a href="results/articles.html">HTML</a> · <a href="{{article:ContentCollections/preparedcollectionsandviews}}">References, views and prepared collections (DocC)</a></p>
+      <p class="links"><a href="{{tree:Examples/Blog/content}}">Input</a> · <a href="{{src:Examples/Blog/Sources/MaterializedArticles/main.swift}}">Program</a> · <a href="results/published-articles.json">Exported JSON</a> · <a href="results/articles.html">HTML</a> · <a href="{{article:ContentCollections/preparedcollectionsandviews}}">References, views and prepared collections (DocC)</a><!-- if:database --> · <a href="{{article:ContentCollections/preparedviewedpublished}}">Prepared, viewed, published (DocC)</a><!-- endif:database --></p>
     </article>
 
     <article class="example" id="numbers" aria-labelledby="numbers-title">
@@ -261,6 +264,25 @@
       </div>
       <p class="links"><a href="{{tree:Examples/Blog/content}}">Input</a> · <a href="{{src:Examples/Website/Sources/Website/main.swift}}">Program</a> · <a href="{{tree:Examples/Website/templates}}">Templates</a> · <a href="results/website-static.html">Static output</a> · <a href="results/website-route.html">Route output</a> · <a href="{{doc:ContentCollectionsLiquid}}">Liquid adapter (DocC)</a></p>
     </article>
+<!-- if:database -->
+
+    <article class="example" id="database" aria-labelledby="database-title">
+      <h3 id="database-title">Content from a SQLite database</h3>
+      <p>The library reads file trees and knows no database. This example package copies one revision out of SQLite in a single read transaction, rows as JSON records and stored files as they are, and closes the database. Then the usual checks run: a row with an unknown author is rejected, and readers keep the last valid catalog.</p>
+      <div class="pair">
+        <div>
+          {{terminal|database-catalog|swift run --package-path Examples/SQLite DatabaseCatalog|database-catalog.txt}}
+        </div>
+        <div>
+          <p>The client is the <a href="#catalog">book catalog</a> from above. Only its source is new. The website example can read its content from such a database too and prints the same bytes.</p>
+          <h4>What the library cannot notice</h4>
+          <p>If a page of a download is missing, the rest can still be valid. The host has to check that it got everything before it reloads.</p>
+          {{terminal|incomplete-pages|swift run --package-path Examples/Basics IncompletePages|incomplete-pages.txt}}
+        </div>
+      </div>
+      <p class="links"><a href="{{src:Examples/SQLite/README.md}}">How the capture works</a> · <a href="{{src:Examples/SQLite/Sources/DatabaseCatalog/main.swift}}">Program</a> · <a href="results/database-catalog.txt">Output</a> · <a href="{{src:Examples/Basics/Sources/IncompletePages/main.swift}}">Paged source</a> · <a href="{{symbol:ContentCollections/contentstore}}">ContentStore (DocC)</a></p>
+    </article>
+<!-- endif:database -->
   </div>
 </section>
 

@@ -968,7 +968,8 @@ Swift-YAML, Swift-TOML and Swift-CSV are developed as separate portfolio package
 
 - Schema inference and freezing
 - JSONTransform-based views
-- HTTP and SQLite sources
+- HTTP and SQLite sources in the library. A host can capture them itself (§4.1); `Examples/SQLite` does so for SQLite
+  (ADR 0026)
 - A persistent snapshot cache
 - Incremental reload
 - Image metadata

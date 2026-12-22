@@ -328,6 +328,8 @@ class Site:
         # Release 1.0 has the card template in the program itself; later sources share it in PreparedArticle.
         shared = os.path.isfile(os.path.join(self.source, 'Examples/Blog/Sources/PreparedArticle/PreparedArticle.swift'))
         flags = {self.args.mode, 'sharedcard' if shared else 'inlinecard'}
+        if os.path.isfile(os.path.join(self.args.results, 'database-catalog.txt')):
+            flags.add('database')
         write(os.path.join(self.out, 'index.html'), render(read(os.path.join(DESIGN, 'index.html')), flags, self.resolve))
         write(os.path.join(self.out, '404.html'), render(NOT_FOUND, flags, self.resolve))
         write(os.path.join(self.out, 'build-info.json'), json.dumps({
