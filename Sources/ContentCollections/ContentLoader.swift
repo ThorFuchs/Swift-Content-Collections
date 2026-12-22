@@ -269,6 +269,15 @@ private struct LoadRun {
         for definition in definitions {
             try Task.checkCancellation()
             var activeLocation: ContentLocation?
+            var activeEntry: ContentEntry?
+            // The location and pointer of a failed output describe the source file and the prepared field. This adds
+            // which validated input the output was prepared from.
+            func withOrigin(_ error: ContentError) -> ContentError {
+                guard let entry = activeEntry else { return error }
+                let id = entry.id.map { " entry '\(LoadRunExcerpt.text($0))'" } ?? ""
+                return ContentError(error.code, "\(error.message) (prepared from '\(definition.source)'\(id))", collection: error.collection,
+                                    location: error.location, pointer: error.pointer, schemaLocation: error.schemaLocation)
+            }
             do {
                 guard case .records(let source)? = stored[definition.source] else {
                     throw ContentError(.configuration, "materialization source is unavailable", collection: definition.name)
@@ -307,6 +316,7 @@ private struct LoadRun {
                 var entries: [ContentEntry] = []
                 for original in source {
                     activeLocation = original.location
+                    activeEntry = original
                     try Task.checkCancellation()
                     try charge(&inputs, 1, maximum: policy.maxInputRecords, name: "maxInputRecords", collection: definition.name, location: original.location)
                     try charge(&outputs, 1, maximum: policy.maxOutputRecords, name: "maxOutputRecords", collection: definition.name, location: original.location)
@@ -334,7 +344,7 @@ private struct LoadRun {
                     let errors = schema.violations(of: ContentDecodedItem(data: report.result), collection: definition.name, location: original.location)
                     try Task.checkCancellation()
                     if !errors.isEmpty {
-                        errors.forEach { collector.add($0) }
+                        errors.forEach { collector.add(withOrigin($0)) }
                         throw Abort()
                     }
                     entries.append(ContentEntry(collection: definition.name, id: original.id, data: report.result,
@@ -355,13 +365,13 @@ private struct LoadRun {
                 var detail = failure.metric.map { " (\($0))" } ?? ""
                 if let limit = failure.limit { detail += " limit=\(limit)" }
                 if let offset = failure.byteOffset { detail += " at transform byte \(offset)" }
-                try abort(ContentError(code, "materialization transform failed: \(failure.code)\(detail)", collection: definition.name, location: activeLocation))
+                try abort(withOrigin(ContentError(code, "materialization transform failed: \(failure.code)\(detail)", collection: definition.name, location: activeLocation)))
             } catch let failure as JSONFailure {
                 let metric = failure.resource.map { " (\($0.metric.rawValue))" } ?? ""
-                try abort(ContentError(failure.category == .resource ? .limitExceeded : .materialization,
-                                       "materialization output admission failed: \(failure.code.rawValue)\(metric)", collection: definition.name, location: activeLocation))
+                try abort(withOrigin(ContentError(failure.category == .resource ? .limitExceeded : .materialization,
+                                                  "materialization output admission failed: \(failure.code.rawValue)\(metric)", collection: definition.name, location: activeLocation)))
             } catch let error as ContentError {
-                try abort(error)
+                try abort(withOrigin(error))
             }
         }
     }

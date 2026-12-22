@@ -1,0 +1,8 @@
+validated : author value("ada"), tags value(["swift","content"])
+prepared  : Hello, collections by Ada Lovelace, tags ["Swift", "Content"], website none
+unchanged : same ID true, same body true, same source true
+annotation: posts.title is 'Article title', articles.headline is 'Prepared headline'
+articles  : ["hello", "release", "views"] (drafts included)
+view      : ["views", "hello"] (published, newest first)
+rejected  : posts/release.md:1 [articles]: schemaViolation: value has the wrong type (prepared from 'posts' entry 'release') (at /tagCount) (schema /properties/tagCount/type)
+active    : still the previous generation: true

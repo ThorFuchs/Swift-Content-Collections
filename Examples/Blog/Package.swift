@@ -15,13 +15,23 @@ let package = Package(
             .product(name: "ContentCollectionsYAML", package: "Swift-Content-Collections"),
             .product(name: "ContentCollectionsTOML", package: "Swift-Content-Collections"),
         ]),
-        .executableTarget(name: "MaterializedArticles", dependencies: [
+        // The typed model and the Liquid rendering of a prepared article.
+        .target(name: "PreparedArticle", dependencies: [
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
             .product(name: "ContentCollectionsMarkdown", package: "Swift-Content-Collections"),
             .product(name: "ContentCollectionsYAML", package: "Swift-Content-Collections"),
             .product(name: "ContentCollectionsTOML", package: "Swift-Content-Collections"),
             .product(name: "ContentCollectionsLiquid", package: "Swift-Content-Collections"),
             .product(name: "Liquid", package: "Swift-Liquid"),
+        ]),
+        .executableTarget(name: "MaterializedArticles", dependencies: [
+            "PreparedArticle", .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+        ]),
+        .executableTarget(name: "PreparedArticles", dependencies: [
+            "PreparedArticle", .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+        ]),
+        .testTarget(name: "PreparedArticleTests", dependencies: [
+            "PreparedArticle", .product(name: "ContentCollections", package: "Swift-Content-Collections"),
         ]),
         .executableTarget(name: "ResidentMarkdown", dependencies: [
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),

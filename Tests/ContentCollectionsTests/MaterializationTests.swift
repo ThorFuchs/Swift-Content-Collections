@@ -159,6 +159,42 @@ struct MaterializationTests {
         #expect(!badReference.codes.contains(.materialization))
     }
 
+    @Test("a failed prepared record names its input entry, source file, prepared field and schema rule")
+    func failureOrigin() async throws {
+        let root = try TempContent(tree)
+        // Only b produces a wrong kind, so the error must not simply name the first entry.
+        let wrongKind = definition(transform: #"{headline: .name, total: (if .name == "Beta" then "private" else .price end)}"#)
+        let violation = try #require(await root.failure(configuration([wrongKind])))
+        #expect(violation.errors.count == 1)
+        let error = try #require(violation.errors.first)
+        #expect(error.code == .schemaViolation && error.collection == "articles")
+        #expect(error.location?.file == "posts/b.json" && error.pointer == "/total" && error.schemaLocation == "/properties/total/type")
+        #expect(error.message.hasSuffix("(prepared from 'posts' entry 'b')"))
+
+        let failing = definition(transform: #"if .name == "Beta" then error("secret-payload") else {headline: .name, total: .price} end"#)
+        let transform = try #require(await root.failure(configuration([failing]))?.errors.first)
+        #expect(transform.code == .materialization && transform.location?.file == "posts/b.json")
+        #expect(transform.message.hasSuffix("(prepared from 'posts' entry 'b')") && !transform.message.contains("secret-payload"))
+
+        // Without an ID the location identifies the record. A broken program has no input record at all.
+        let withoutIDs = ContentConfiguration(collections: [.records("posts", sources: [.directory("posts")], schema: "source.schema.json")],
+                                              materializations: [wrongKind])
+        let anonymous = try #require(await root.failure(withoutIDs)?.errors.first)
+        #expect(anonymous.message.hasSuffix("(prepared from 'posts')") && anonymous.location?.file == "posts/b.json")
+        let program = try #require(await root.failure(configuration([definition(transform: "[")]))?.errors.first)
+        #expect(!program.message.contains("prepared from"))
+    }
+
+    @Test("duplicate IDs are reported before a transform could rename or drop them")
+    func duplicateIDsBeforeTransform() async throws {
+        let root = try TempContent(["generic.schema.json": genericSchema, "posts.json": #"[{"id":"a","n":1},{"id":"a","n":2}]"#])
+        let config = ContentConfiguration(
+            collections: [.records("posts", sources: [.file("posts.json")], format: .json(layout: .array), schema: "generic.schema.json", id: .field("/id"))],
+            materializations: [definition(transform: "{n: .n}", schema: "generic.schema.json"),
+                               definition("second", transform: #"error("must-not-run")"#, schema: "generic.schema.json")])
+        #expect(try #require(await root.failure(config)).codes == [.duplicateID])
+    }
+
     @Test("empty input yields an empty prepared collection with output annotations")
     func empty() async throws {
         let root = try TempContent(["source.schema.json": sourceSchema, "output.schema.json": outputSchema])

@@ -13,6 +13,12 @@ let package = Package(
         .executableTarget(name: "Basics", dependencies: [
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
         ]),
+        .executableTarget(name: "DirectoryMetadata", dependencies: [
+            .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+            .product(name: "ContentCollectionsMarkdown", package: "Swift-Content-Collections"),
+            .product(name: "ContentCollectionsYAML", package: "Swift-Content-Collections"),
+            .product(name: "JSON", package: "Swift-JSON"),
+        ]),
         .executableTarget(name: "IDLookup", dependencies: [
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
         ]),
