@@ -1,0 +1,322 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0
+     Layout adapted from Docs/Site/index.html of Swift Math Engine and Documentation/Site/index.html of
+     Swift JSON (both Apache-2.0). Rendered by Scripts/Docs/site.py; see Documentation/Documentation-Site.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swift Content Collections {{version}}: validated content snapshots for Swift</title>
+<meta name="description" content="Load JSON, Markdown, YAML, TOML and CSV files into schema-validated collections and read them from one immutable snapshot. A broken import never replaces the content that is running.">
+<meta name="color-scheme" content="light dark">
+<meta name="swift-content-docs:version" content="{{version}}">
+<meta name="swift-content-docs:commit" content="{{sha}}">
+<meta property="og:title" content="Swift Content Collections {{version}}">
+<meta property="og:description" content="One validated snapshot for your app, website and CLI.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./" aria-label="Swift Content Collections, home">
+      <img src="favicon.svg" width="32" height="32" alt="">
+      <span class="brand-name">Swift <span>Content Collections</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Site">
+      <a href="#get-started">Get started</a>
+      <a href="#catalog">Book catalog</a>
+      <a href="#examples">Examples</a>
+      <a href="#cli">Command line</a>
+      <a href="#reference">API reference</a>
+      <a href="{{repo_url}}">GitHub</a>
+    </nav>
+  </div>
+</header>
+<!-- if:preview -->
+<div class="preview-banner" role="note">
+  <div class="wrap"><strong>Preview.</strong> This site documents revision <a href="{{source_tree}}"><code>{{sha_short}}</code></a>, which is not a published release. The public site documents the latest stable release.</div>
+</div>
+<!-- endif:preview -->
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">Swift 6.4 · Apple platforms, Linux, WASI and Android</p>
+      <h1 id="hero-title">One validated snapshot for your app, website and CLI.</h1>
+      <p class="lead">Swift Content Collections reads JSON, Markdown, YAML, TOML and CSV files, checks every entry against its JSON Schema and resolves the references between them. You read the result from one immutable snapshot. If anything is wrong, the content that is already running stays.</p>
+      <p class="actions">
+        <a class="button primary" href="#get-started">Get started</a>
+        <a class="button" href="#catalog">Break the book catalog</a>
+        <a class="button" href="#reference">API reference</a>
+      </p>
+      <dl class="release-facts" aria-label="Documented source">
+        <div><dt>Version</dt><dd><a href="{{release_url}}">{{version}}</a></dd></div>
+<!-- if:release -->
+        <div><dt>Released</dt><dd>{{release_date}}</dd></div>
+<!-- endif:release -->
+        <div><dt>Commit</dt><dd><a href="{{source_tree}}"><code>{{sha_short}}</code></a></dd></div>
+        <div><dt>Licence</dt><dd><a href="{{src:LICENSE}}">Apache 2.0</a></dd></div>
+      </dl>
+    </div>
+    <figure class="hero-art">
+      <svg viewBox="0 0 560 400" role="img" aria-label="Five source files pass a check that turns them into entries with IDs. The entries form one snapshot, which an app, a website and the command line read.">
+        <g class="a-src">
+          <rect x="16" y="44" width="150" height="44" rx="9"/><text x="32" y="72">books.json</text>
+          <rect x="16" y="104" width="150" height="44" rx="9"/><text x="32" y="132">ada.yaml</text>
+          <rect x="16" y="164" width="150" height="44" rx="9"/><text x="32" y="192">hello.md</text>
+          <rect x="16" y="224" width="150" height="44" rx="9"/><text x="32" y="252">site.toml</text>
+          <rect x="16" y="284" width="150" height="44" rx="9"/><text x="32" y="312">products.tsv</text>
+        </g>
+        <path class="a-line" d="M166 66H206M166 126H206M166 186H206M166 246H206M166 306H206"/>
+        <g class="a-check"><circle cx="218" cy="66" r="12"/><circle cx="218" cy="126" r="12"/><circle cx="218" cy="186" r="12"/><circle cx="218" cy="246" r="12"/><circle cx="218" cy="306" r="12"/><path d="M212 66l4 5 8-10M212 126l4 5 8-10M212 186l4 5 8-10M212 246l4 5 8-10M212 306l4 5 8-10"/></g>
+        <path class="a-line" d="M230 66H270M230 126H270M230 186H270M230 246H270M230 306H270"/>
+        <rect class="a-snap" x="270" y="24" width="164" height="324" rx="18"/>
+        <g class="a-entry">
+          <text x="290" y="71">b2</text><text x="290" y="131">ada</text><text x="290" y="191">hello</text><text x="290" y="251">site</text><text x="290" y="311">A-0017</text>
+          <path d="M290 96H414M290 156H414M290 216H414M290 276H414"/>
+        </g>
+        <path class="a-line" d="M434 106H464M434 186H464M434 266H464"/>
+        <g class="a-out"><text x="472" y="111">App</text><text x="472" y="191">Website</text><text x="472" y="271">CLI</text></g>
+        <g class="a-label"><text x="16" y="380">Sources</text><text x="188" y="380">Check</text><text x="270" y="380">Snapshot</text><text x="472" y="380">Readers</text></g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section id="get-started" class="band alt" aria-labelledby="get-started-title">
+  <div class="wrap">
+    <h2 id="get-started-title">Load your first entry</h2>
+    <p class="section-lead">Both programs were compiled and run against {{version_text}} when this page was built. They keep their files in memory, so you can paste one into an empty package.</p>
+    <nav class="tabs" aria-label="Choose a starting point">
+      <a id="tab-app" href="#start-app">In an app or a tool</a>
+      <a id="tab-web" href="#start-web">With Liquid templates</a>
+    </nav>
+    <div id="start-app" class="start">
+      <p>Only content loading. With <code>traits: []</code> SwiftPM resolves neither Swift-Liquid nor swift-argument-parser.</p>
+      <div class="start-grid">
+        <div>
+          <h3>1. Add the package</h3>
+          {{code|package-app|Package dependency|.package(url: "{{repo_url}}.git", from: "{{version}}", traits: [])}}
+          {{code|product-app|Target dependency|.product(name: "ContentCollections", package: "Swift-Content-Collections")}}
+        </div>
+        <div>
+          <h3>2. Write <code>main.swift</code></h3>
+          {{tool-code|program-app|Documentation/Site/QuickStart/App/Sources/QuickStart/main.swift}}
+        </div>
+        <div>
+          <h3>3. Run it</h3>
+          {{terminal|quickstart-app|swift run|quickstart-app.txt}}
+          <p class="links"><a href="{{article:ContentCollections/usingwithoutliquid}}">Using it without Liquid</a> · <a href="{{article:ContentCollections/gettingstarted}}">Getting started</a></p>
+        </div>
+      </div>
+    </div>
+    <div id="start-web" class="start">
+      <p>Loading and rendering. The default traits add the <code>ContentCollectionsLiquid</code> adapter and the <code>swift-content</code> tool.</p>
+      <div class="start-grid">
+        <div>
+          <h3>1. Add the package</h3>
+          {{code|package-web|Package dependency|.package(url: "{{repo_url}}.git", from: "{{version}}")}}
+          {{code|product-web|Target dependencies|.product(name: "ContentCollections", package: "Swift-Content-Collections"),
+.product(name: "ContentCollectionsLiquid", package: "Swift-Content-Collections")}}
+        </div>
+        <div>
+          <h3>2. Write <code>main.swift</code></h3>
+          {{tool-code|program-web|Documentation/Site/QuickStart/Web/Sources/QuickStart/main.swift}}
+        </div>
+        <div>
+          <h3>3. Run it</h3>
+          {{terminal|quickstart-web|swift run|quickstart-web.txt}}
+          <p class="links"><a href="{{doc:ContentCollectionsLiquid}}">ContentCollectionsLiquid</a> · <a href="{{article:ContentCollections/gettingstarted}}">Getting started</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="catalog" class="band" aria-labelledby="catalog-title">
+  <div class="wrap">
+    <h2 id="catalog-title">A broken import, and a catalog that keeps running</h2>
+    <p class="section-lead">A small library app holds authors and books. Its files change twice: first an import names an author nobody added, then the author arrives. Step through the three revisions and watch what readers see.</p>
+    <nav class="tabs steps-tabs" aria-label="Choose a revision of the catalog">
+      <a id="tab-revision-1" href="#revision-1"><span>Revision 1</span> Valid</a>
+      <a id="tab-revision-2" href="#revision-2"><span>Revision 2</span> Unknown author</a>
+      <a id="tab-revision-3" href="#revision-3"><span>Revision 3</span> Author added</a>
+    </nav>
+{{catalog}}
+    <p class="note">This is a recording. While this page was built, the Swift library loaded each revision and reported these diagnostics, generations and pages; your browser only switches between them. The result matches the <a href="results/catalog.txt">output of the example program</a>, which is compared byte for byte with its <a href="{{src:Examples/CoreOnly/expected-catalog.txt}}">reference file</a>.</p>
+    <div class="pair">
+      <div>
+        <h3>Run it yourself</h3>
+        {{code|catalog-run|In a clone of the repository|swift run --package-path Examples/CoreOnly Catalog}}
+        <p class="links"><a href="{{src:Examples/CoreOnly/Sources/BookCatalog/Content.swift}}">Input files</a> · <a href="{{src:Examples/CoreOnly/Sources/BookCatalog/Catalog.swift}}">Typed models</a> · <a href="{{src:Examples/CoreOnly/Sources/Catalog/main.swift}}">Program</a> · <a href="results/catalog.txt">Output</a> · <a href="{{article:ContentCollections/gettingstarted}}">Reload safely (DocC)</a></p>
+      </div>
+      <div>
+        <h3>Revision and generation are different things</h3>
+        <p>“Revision 1, 2, 3” is this story's name for a state of the files. The library never sees it. A <a href="{{symbol:ContentCollections/contentgeneration}}"><code>ContentGeneration</code></a> is a SHA-256 over the configuration and the bytes that one load read: equal input gives an equal generation, and generations have no order.</p>
+      </div>
+    </div>
+
+    <article class="example" aria-labelledby="capture-title">
+      <h3 id="capture-title">Why your app captures a revision first</h3>
+      <p>A load reads files one after another. If something writes to them meanwhile, every file can be valid while the set never existed. <a href="{{symbol:ContentCollections/contentstore}}"><code>ContentStore</code></a> publishes a whole snapshot or nothing, but it cannot know which files belong together. So the host hands it a source that stands still, for example an immutable <a href="{{symbol:ContentCollections/contentmemoryfiletree}}"><code>ContentMemoryFileTree</code></a>.</p>
+      <div class="pair">
+        <div>
+          {{terminal|source-revisions|swift run --package-path Examples/Basics SourceRevisions|source-revisions.txt}}
+        </div>
+        <div>
+          <p>In the <em>live read</em>, the source moves from A to B after the first item. The result has the old price of <code>a</code> in the new format, and matches neither revision. The <em>captured</em> tree gives exactly revision A, although the same change arrives.</p>
+          <p>The book catalog does this with <a href="{{src:Examples/CoreOnly/Sources/BookCatalog/Catalog.swift}}"><code>RevisionedSource</code></a>, which swaps the whole tree between two reloads.</p>
+          <p class="links"><a href="{{src:Examples/Basics/Sources/SourceRevisions/main.swift}}">Program with its input</a> · <a href="results/source-revisions.txt">Output</a> · <a href="{{symbol:ContentCollections/contentfiletree}}">ContentFileTree (DocC)</a> · <a href="{{src:Documentation/SPEC.md}}#41-file-trees">Specification</a></p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="examples" class="band alt" aria-labelledby="examples-title">
+  <div class="wrap">
+    <h2 id="examples-title">Examples you can clone and run</h2>
+    <p class="section-lead">Every output below was printed by the example programs of {{version_text}} during this build.</p>
+    <ul class="jump" aria-label="Examples">
+      <li><a href="#blog">Blog from four formats</a></li>
+      <li><a href="#numbers">Exact numbers from a table</a></li>
+      <li><a href="#website">Static page and Vapor route</a></li>
+    </ul>
+
+    <article class="example" id="blog" aria-labelledby="blog-title">
+      <h3 id="blog-title">A blog from Markdown, YAML, TOML and JSON</h3>
+      <p>One manifest names the files, their schemas and the references between them. A transform prepares each post for display, and the view <code>publishedArticles</code> drops the draft and sorts by date.</p>
+      <h4>Input</h4>
+      <div class="files">
+        {{source-file|Examples/Blog/content/posts/views.md|Markdown with YAML frontmatter}}
+        {{source-file|Examples/Blog/content/authors/grace.yaml|YAML author}}
+        {{source-file|Examples/Blog/content/site.toml|TOML site settings}}
+        {{source-file|Examples/Blog/content/tags/tags.json|JSON tags}}
+      </div>
+      <div class="pair">
+        <div>
+          <h4>Manifest</h4>
+          {{excerpt|Examples/Blog/content/content.json|content.json, prepared articles and their view|  "materializations": {|    "recentPosts"}}
+        </div>
+        <div>
+          <h4>Transform</h4>
+          {{source-file|Examples/Blog/content/transforms/article.jq|Swift-JSON transform}}
+          <h4>Check</h4>
+          {{command|check}}
+        </div>
+      </div>
+      <div class="pair">
+        <div>
+          <h4>Export the view</h4>
+          {{command|export}}
+        </div>
+        <div>
+          <h4>Render it with Liquid</h4>
+          {{excerpt|Examples/Blog/Sources/MaterializedArticles/main.swift|MaterializedArticles/main.swift|let projection|let registry}}
+          <figure class="rendered">
+            {{rendered|articles.html|The two published articles, rendered by the example}}
+            <figcaption>The HTML that the program printed, shown in a frame without scripts.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="trust"><strong>Trust is your decision.</strong> The article body goes into the page as HTML only because this example names its own local authors with <a href="{{symbol:ContentCollectionsLiquid/contentliquid/markdownpolicy}}"><code>MarkdownPolicy.trustedLocalAuthors</code></a>. Neither the policy nor Markdown rendering is an HTML sanitizer. Do not use it for content from people you do not trust, and escape every other value.</p>
+      <p class="links"><a href="{{tree:Examples/Blog/content}}">Input</a> · <a href="{{src:Examples/Blog/Sources/MaterializedArticles/main.swift}}">Program</a> · <a href="results/published-articles.json">Exported JSON</a> · <a href="results/articles.html">HTML</a> · <a href="{{article:ContentCollections/preparedcollectionsandviews}}">References, views and prepared collections (DocC)</a></p>
+    </article>
+
+    <article class="example" id="numbers" aria-labelledby="numbers-title">
+      <h3 id="numbers-title">Exact numbers from a tab-separated table</h3>
+      <p>The schema says which columns are numbers. They stay exact decimals: <code>9007199254740993</code> does not fit a <code>Double</code>, and <code>4.90</code> keeps its zero. A decimal comma is an error with file, line and column name, and the loaded table stays.</p>
+      <div class="pair">
+        <div>
+          {{source-file|Examples/Basics/catalog/data/products.tsv|Tab-separated input}}
+        </div>
+        <div>
+          {{terminal|tab-separated|swift run --package-path Examples/Basics TabSeparated|tab-separated.txt}}
+        </div>
+      </div>
+      <p class="links"><a href="{{src:Examples/Basics/catalog/data/products.tsv}}">Input</a> · <a href="{{src:Examples/Basics/Sources/TabSeparated/main.swift}}">Program</a> · <a href="results/tab-separated.txt">Output</a> · <a href="{{doc:ContentCollectionsCSV}}">CSV and tab-separated files (DocC)</a></p>
+    </article>
+
+    <article class="example" id="website" aria-labelledby="website-title">
+      <h3 id="website-title">The same page, static or from Vapor</h3>
+      <p>The website example uses the blog's content twice: it writes the articles once without a server, and serves them from a Vapor route. A request reads one snapshot from start to finish, so a reload never mixes two states in a response.</p>
+      <div class="pair">
+        <div>
+          {{code|website-static|Static render|swift run --package-path Examples/Website Website --render-static}}
+          {{code|website-serve|Vapor, then open http://127.0.0.1:8080/articles|swift run --package-path Examples/Website Website serve}}
+        </div>
+        <div>
+{{route-table}}
+        </div>
+      </div>
+      <p class="links"><a href="{{tree:Examples/Blog/content}}">Input</a> · <a href="{{src:Examples/Website/Sources/Website/main.swift}}">Program</a> · <a href="{{tree:Examples/Website/templates}}">Templates</a> · <a href="results/website-static.html">Static output</a> · <a href="results/website-route.html">Route output</a> · <a href="{{doc:ContentCollectionsLiquid}}">Liquid adapter (DocC)</a></p>
+    </article>
+  </div>
+</section>
+
+<section id="cli" class="band" aria-labelledby="cli-title">
+  <div class="wrap">
+    <h2 id="cli-title">Check content before you ship it</h2>
+    <p class="section-lead"><code>swift-content</code> loads a content directory by its <code>content.json</code>. <code>check</code> reports every problem it finds, <code>export</code> writes validated content as JSON.</p>
+    <div class="pair">
+      <div>
+        <h3>Get the tool</h3>
+        {{code|cli-clone|In a terminal|git clone {{repo_url}}.git
+cd Swift-Content-Collections
+swift run swift-content --help}}
+        <h3>Break a copy of the blog</h3>
+        <p>This adds a post by <code>cy</code>, an author the blog does not have.</p>
+        {{code|cli-break|In the clone|{{break}}}}
+        <h3>See what it says</h3>
+        {{command|broken}}
+      </div>
+      <div>
+        <h3>In a build script</h3>
+        <p>Text errors use the <code>file:line: error:</code> form that editors and Xcode turn into links. For other tools, ask for JSON:</p>
+        {{command|broken-json}}
+        <p>A failed export leaves its output file as it was:</p>
+        {{command|broken-export}}
+        <table class="facts-table">
+          <caption>Exit status</caption>
+          <tbody>
+            <tr><th scope="row"><code>0</code></th><td>The content is valid, or the export was written</td></tr>
+            <tr><th scope="row"><code>1</code></th><td>The content has errors</td></tr>
+            <tr><th scope="row"><code>2</code></th><td>The arguments, the manifest or the configuration are wrong</td></tr>
+            <tr><th scope="row"><code>130</code></th><td>Interrupted</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="pair">
+      <details><summary>All options of <code>check</code></summary>{{command|help-check}}</details>
+      <details><summary>All options of <code>export</code></summary>{{command|help-export}}</details>
+    </div>
+    <p class="links"><a href="{{src:Schemas/content.schema.json}}">JSON Schema for content.json</a> · <a href="{{src:Documentation/SPEC.md}}#14-cli">CLI contract</a> · <a href="{{article:ContentCollections/gettingstarted}}">Getting started (DocC)</a></p>
+  </div>
+</section>
+
+<section id="reference" class="band alt" aria-labelledby="reference-title">
+  <div class="wrap">
+    <h2 id="reference-title">API reference</h2>
+    <p class="section-lead">Six libraries, each with its own DocC pages for {{version_text}}. Import the core and add the formats you read.</p>
+    <ul class="modules">
+{{module-cards}}
+    </ul>
+    <p class="note">To search a module, open it and use the filter below its sidebar, or press <kbd>/</kbd>. The complete contract, with every rule and limit, is the <a href="{{src:Documentation/SPEC.md}}">specification</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <p>Built from <a href="{{source_tree}}"><code>{{sha_short}}</code></a> · <a href="build-info.json">Build information</a></p>
+    <p><a href="{{repo_url}}">GitHub</a> · <a href="{{repo_url}}/issues">Issues</a> · <a href="{{src:CHANGELOG.md}}">Changelog</a> · <a href="{{src:LICENSE}}">Apache 2.0</a></p>
+  </div>
+</footer>
+</body>
+</html>

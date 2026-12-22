@@ -1,0 +1,14 @@
+{
+  "title": "Swift Content Collections",
+  "repository": "ThorFuchs/Swift-Content-Collections",
+  "pathPrefix": "Swift-Content-Collections",
+  "version": {"file": "Sources/ContentCLI/CLI.swift", "pattern": "static let version = \"([^\"]+)\""},
+  "modules": [
+    {"name": "ContentCollections", "entry": "ContentStore", "text": "Configuration, manifests, JSON sources, schema validation, references, views and the store that publishes snapshots. Start here."},
+    {"name": "ContentCollectionsMarkdown", "entry": "MarkdownContentFormat", "text": "Markdown files with frontmatter. Each entry keeps its source text and the rendered GitHub Flavored Markdown."},
+    {"name": "ContentCollectionsYAML", "entry": "YAMLContentFormat", "text": "YAML data files, and the YAML decoder for Markdown frontmatter."},
+    {"name": "ContentCollectionsTOML", "entry": "TOMLContentFormat", "text": "TOML 1.0 files as one document or as an array of records."},
+    {"name": "ContentCollectionsCSV", "entry": "CSVContentFormat", "text": "CSV and tab-separated files, one record per row, with numbers typed by the schema."},
+    {"name": "ContentCollectionsLiquid", "entry": "ContentLiquid", "text": "Render a snapshot with Swift-Liquid. Behind the package trait Liquid, which is on by default."}
+  ]
+}
