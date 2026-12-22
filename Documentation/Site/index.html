@@ -217,7 +217,12 @@
         </div>
         <div>
           <h4>Render it with Liquid</h4>
+<!-- if:sharedcard -->
+          {{excerpt|Examples/Blog/Sources/PreparedArticle/PreparedArticle.swift|PreparedArticle.swift|let projection|let registry}}
+<!-- endif:sharedcard -->
+<!-- if:inlinecard -->
           {{excerpt|Examples/Blog/Sources/MaterializedArticles/main.swift|MaterializedArticles/main.swift|let projection|let registry}}
+<!-- endif:inlinecard -->
           <figure class="rendered">
             {{rendered|articles.html|The two published articles, rendered by the example}}
             <figcaption>The HTML that the program printed, shown in a frame without scripts.</figcaption>

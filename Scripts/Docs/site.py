@@ -22,6 +22,7 @@ import os
 import re
 import shutil
 import sys
+import textwrap
 
 TOOLING = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 DESIGN = os.path.join(TOOLING, 'Documentation', 'Site')
@@ -68,7 +69,7 @@ def excerpt(text, start, end, name):
     last = next((i for i, line in enumerate(lines) if first is not None and i > first and end in line), None)
     if first is None or last is None:
         raise SiteError(f'{name}: no lines from {start!r} to {end!r}')
-    return '\n'.join(lines[first:last]).rstrip()
+    return textwrap.dedent('\n'.join(lines[first:last])).rstrip()
 
 
 def record_spans(text):
@@ -324,7 +325,9 @@ class Site:
         shutil.copytree(self.args.results, os.path.join(self.out, 'results'))
         for name in ('site.css', 'site.js', 'favicon.svg'):
             shutil.copy2(os.path.join(DESIGN, name), os.path.join(self.out, name))
-        flags = {self.args.mode}
+        # Release 1.0 has the card template in the program itself; later sources share it in PreparedArticle.
+        shared = os.path.isfile(os.path.join(self.source, 'Examples/Blog/Sources/PreparedArticle/PreparedArticle.swift'))
+        flags = {self.args.mode, 'sharedcard' if shared else 'inlinecard'}
         write(os.path.join(self.out, 'index.html'), render(read(os.path.join(DESIGN, 'index.html')), flags, self.resolve))
         write(os.path.join(self.out, '404.html'), render(NOT_FOUND, flags, self.resolve))
         write(os.path.join(self.out, 'build-info.json'), json.dumps({
