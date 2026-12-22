@@ -10,6 +10,7 @@ let package = Package(
     products: [
         .library(name: "SQLiteContent", targets: ["SQLiteContent"]),
         .library(name: "ContentDatabase", targets: ["ContentDatabase"]),
+        .library(name: "BlogRecords", targets: ["BlogRecords"]),
     ],
     dependencies: [
         .package(name: "Swift-Content-Collections", path: "../..", traits: []),
@@ -21,10 +22,17 @@ let package = Package(
         // The capture. It reads a database somebody else owns and never writes.
         .target(name: "SQLiteContent", dependencies: [
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+            .product(name: "JSON", package: "Swift-JSON"),
             .product(name: "SQLiteSwift", package: "Swift-SQLite"),
         ]),
         // The producer side: a small content database for the examples and tests.
         .target(name: "ContentDatabase", dependencies: [
+            .product(name: "SQLiteSwift", package: "Swift-SQLite"),
+        ]),
+        // The queries and resources of a blog that keeps its records in tables.
+        .target(name: "BlogRecords", dependencies: [
+            "SQLiteContent",
+            .product(name: "ContentCollections", package: "Swift-Content-Collections"),
             .product(name: "SQLiteSwift", package: "Swift-SQLite"),
         ]),
         .executableTarget(name: "DatabaseBlog", dependencies: [
@@ -32,8 +40,16 @@ let package = Package(
             .product(name: "EditorialFixture", package: "Publication"),
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
         ]),
+        .executableTarget(name: "DatabaseRecords", dependencies: [
+            "SQLiteContent", "ContentDatabase", "BlogRecords",
+            .product(name: "BlogPublication", package: "Publication"),
+            .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+            .product(name: "SQLiteSwift", package: "Swift-SQLite"),
+        ]),
         .testTarget(name: "SQLiteContentTests", dependencies: [
-            "SQLiteContent", "ContentDatabase",
+            "SQLiteContent", "ContentDatabase", "BlogRecords",
+            .product(name: "ContentCollectionsCSV", package: "Swift-Content-Collections"),
+            .product(name: "JSON", package: "Swift-JSON"),
             .product(name: "BlogPublication", package: "Publication"),
             .product(name: "EditorialFixture", package: "Publication"),
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),

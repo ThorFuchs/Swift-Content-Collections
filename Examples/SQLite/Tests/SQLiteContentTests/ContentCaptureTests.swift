@@ -91,6 +91,8 @@ import Testing
 
     // MARK: Paths
 
+    static let onePost = RecordQuery("posts", file: "records/posts.json", sql: "SELECT 'p' AS id", columns: [.init("id", .text)], tables: [])
+
     static let badPaths: [(name: String, rows: [SQLiteRawValue], code: ContentError.Code)] = [
         ("invalid UTF-8", [.text([0x61, 0xFF])], .configuration),
         ("NUL", [.text([0x61, 0x00, 0x62])], .configuration),
@@ -118,7 +120,7 @@ import Testing
     @Test(arguments: badPaths.indices) func rejectsBadPaths(_ index: Int) async throws {
         let sample = Self.badPaths[index], scratch = try Scratch()
         let database = try await looseDatabase(scratch, rows: [(text("good.txt"), .blob([1]))] + sample.rows.map { ($0, .blob([2])) })
-        let error = await contentError { _ = try await ContentCapture(reservedPaths: ["records/posts.json"]).capture(from: database) }
+        let error = await contentError { _ = try await ContentCapture(queries: [Self.onePost]).capture(from: database) }
         #expect(error?.code == sample.code, "\(sample.name)")
         await database.close()
     }
@@ -127,8 +129,10 @@ import Testing
         let scratch = try Scratch()
         let paths = ["a b.txt", "caf\u{E9}/x", "caf\u{E9}/y", "A.txt", "a.txt", ".well-known/x", "records/other.json"]
         let database = try await looseDatabase(scratch, rows: paths.map { (text($0), .blob(Array($0.utf8))) })
-        let files = try await ContentCapture(reservedPaths: ["records/posts.json"]).capture(from: database).files
-        #expect(try allFiles(files) == Dictionary(uniqueKeysWithValues: paths.map { ($0, Array($0.utf8)) }))
+        let files = try await ContentCapture(queries: [Self.onePost]).capture(from: database).files
+        var expected = Dictionary(uniqueKeysWithValues: paths.map { ($0, Array($0.utf8)) })
+        expected["records/posts.json"] = Array("[\n{\"id\":\"p\"}\n]\n".utf8)
+        #expect(try allFiles(files) == expected)
         await database.close()
     }
 

@@ -6,7 +6,8 @@ database dependency and no SQL in its manifest
 ([ADR 0026](../../Documentation/Decisions/0026-sqlite-in-an-example-package.md)).
 
 ```bash
-swift run --package-path Examples/SQLite DatabaseBlog    # output: expected-database-blog.txt
+swift run --package-path Examples/SQLite DatabaseBlog       # files in a table; output: expected-database-blog.txt
+swift run --package-path Examples/SQLite DatabaseRecords    # records in tables; output: expected-database-records.txt
 swift test --package-path Examples/SQLite
 ```
 
@@ -25,8 +26,8 @@ let snapshot = try await store.reload(files: captured.files)
 ```
 
 1. **Read.** One read transaction returns the revision marker and all files with `published = 1`. A commit that happens
-   meanwhile is either completely in the result or not at all. The source may read two tables and call two functions,
-   nothing else.
+   meanwhile is either completely in the result or not at all. The source may read and call only what the capture
+   declares.
 2. **Close.** The transaction has ended and the file is closed before anything is checked, loaded or rendered. An
    application that already has the database open passes its own `SQLiteDatabase` instead.
 3. **Check.** Every row must have a text path and BLOB bytes. The first problem rejects the capture as a whole.
@@ -40,13 +41,48 @@ let snapshot = try await store.reload(files: captured.files)
 | A path that is not UTF-8, contains NUL, is absolute, or has an empty, `.` or `..` segment | it means different things in SQL, Swift and a filesystem |
 | Two paths, or two directories, that differ only in Unicode spelling | SQLite sees two, a Swift dictionary keeps one |
 | A path given twice, or used as both file and directory | the tree would depend on the order of rows |
-| A path the host reserved for files it adds itself | a stored file could replace them |
+| A path that a record query writes | a stored file could replace the records |
 | A missing, empty, repeated or non-text revision | the capture could not say what it is |
 | Too many files, a file or total that is too large, too much time or too many SQLite instructions | `CaptureLimits`, all finite |
 
 A cancelled task gets `CancellationError`. Database errors are reported by their code only, because SQLite's messages
 can contain statements, values and local paths. A failed capture never reaches `reload(files:)`, so the active
 generation stays.
+
+## Records from tables
+
+A `RecordQuery` adds one JSON array file to the captured project. All queries run in the same read as the files:
+
+```swift
+RecordQuery("tags", file: "records/tags.json",
+            sql: "SELECT slug, label, withdrawn FROM tags ORDER BY slug",
+            columns: [.init("slug", .text), .init("label", .text), .init("withdrawn", .boolean)],
+            tables: ["tags"])
+```
+
+The manifest declares `records/tags.json` like any other source. IDs, references, schemas, materializations and views
+work as they do for files. The mapping is exact or it fails:
+
+| Declared | Accepts | Becomes |
+|---|---|---|
+| `.integer` | INTEGER | the same integer, also above 2^53 |
+| `.boolean` | INTEGER 0 or 1 | `false` or `true` |
+| `.text` | TEXT in valid UTF-8 | a string; `007` stays `"007"` |
+| `.json` | TEXT with one JSON value and no duplicate keys | that value; `12.00` stays `12.00` |
+
+- **NULL** becomes `null`, or leaves the member out with `ifNull: .omit`. The schema sees the difference.
+- **REAL and BLOB** are refused. Store a decimal as TEXT and declare it `.json`. Do not extract it with `->>` or
+  `json_extract`: those return REAL and can change its digits.
+- **SQL** comes from host code only. Values are bound. The result's column names must equal the declared ones, in order.
+- **Order** needs a unique last sort key. Without one, equal content can load in a different order.
+- **No rows** are `[]`. They also carry no column names, so test each query against at least one row.
+- **Do not join required relations.** An inner join drops a post whose author is missing. Select the author's ID and let
+  the loader report `danglingReference`. `DatabaseRecords` shows both.
+
+Errors name the query, the row (`item`, from 0) and the column as a JSON Pointer, never a value.
+
+The queries in `BlogRecords` read drafts and private fields as well. What readers may see is decided by
+[`PublicBlog`](../Publication/README.md), the same code as for files, and a test compares the two.
 
 ## Limits of the example
 
