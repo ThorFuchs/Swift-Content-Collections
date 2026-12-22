@@ -1,12 +1,13 @@
 import BookCatalog
 import ContentCollections
+import Synchronization
 import Testing
 
 @Suite("Native book catalog")
 struct BookCatalogTests {
     @Test("one snapshot answers the document, records, an ID lookup, a reference and an ordered view")
     func firstGeneration() async throws {
-        let snapshot = try await ContentStore(files: RevisionedSource(try CatalogContent.revision1())).reload()
+        let snapshot = try await ContentStore(files: try CatalogContent.revision1()).reload()
         let page = try CatalogPage(snapshot)
         #expect(page.title == "Example Library")
         #expect(page.authors.map(\.slug) == ["ann", "bo"])
@@ -20,20 +21,17 @@ struct BookCatalogTests {
 
     @Test("a dangling reference fails the reload and keeps the last generation; the fix publishes a new one")
     func failedReloadAndRecovery() async throws {
-        let source = RevisionedSource(try CatalogContent.revision1())
-        let store = ContentStore(files: source)
+        let store = ContentStore(files: try CatalogContent.revision1())
         let first = try await store.reload()
 
-        source.publish(try CatalogContent.revision2())
-        let failure = await #expect(throws: ContentLoadFailure.self) { try await store.reload() }
+        let failure = await #expect(throws: ContentLoadFailure.self) { try await store.reload(files: try CatalogContent.revision2()) }
         #expect(failure?.errors.map(\.code) == [.danglingReference])
         #expect(failure?.errors.first?.collection == "books")
         #expect(failure?.errors.first?.location == ContentLocation(file: "books.json", line: 3, index: 3))
         #expect(failure?.errors.first?.pointer == "/author")
         #expect(await store.current === first)
 
-        source.publish(try CatalogContent.revision3())
-        let third = try await store.reload()
+        let third = try await store.reload(files: try CatalogContent.revision3())
         #expect(await store.current === third)
         #expect(third.generation != first.generation)
         #expect(try CatalogPage(third).booksByYear.contains("2020 Recovering Gracefully (Cy Placeholder)"))
@@ -52,22 +50,96 @@ struct BookCatalogTests {
 
     @Test("a subscriber starts with the current generation and next receives the recovered one")
     func snapshotsStream() async throws {
-        let source = RevisionedSource(try CatalogContent.revision1())
-        let store = ContentStore(files: source)
+        let store = ContentStore(files: try CatalogContent.revision1())
         let first = try await store.reload()
         var iterator = await store.snapshots().makeAsyncIterator()
         #expect(await iterator.next() === first)
 
-        source.publish(try CatalogContent.revision2())
-        await #expect(throws: ContentLoadFailure.self) { try await store.reload() }
+        await #expect(throws: ContentLoadFailure.self) { try await store.reload(files: try CatalogContent.revision2()) }
         // A late subscriber also starts with the generation that was current before the failure.
         var late = await store.snapshots().makeAsyncIterator()
         #expect(await late.next() === first)
 
-        source.publish(try CatalogContent.revision3())
-        let third = try await store.reload()
+        let third = try await store.reload(files: try CatalogContent.revision3())
         // The stream buffers only the newest snapshot, so this awaits no timing: it is already there.
         #expect(await iterator.next() === third)
         #expect(await late.next() === third)
     }
+
+    @Test("overlapping refreshes capture and publish one after the other, so an older capture cannot arrive late")
+    func serializedCaptures() async throws {
+        let gate = Gate(), log = Mutex<[String]>([]), captures = Mutex(0)
+        let trees = [try CatalogContent.revision1(), try CatalogContent.revision3()]
+        let host = try CatalogHost {
+            let number = captures.withLock { $0 += 1; return $0 }
+            log.withLock { $0.append("capture \(number) starts") }
+            if number == 1 { await gate.pause() }
+            log.withLock { $0.append("capture \(number) ends") }
+            return trees[number - 1]
+        }
+        let older = Task { try await host.refresh() }
+        await gate.arrival()                       // the older capture is under way and suspended
+        let newer = Task { try await host.refresh() }
+        await gate.release()
+        let first = try await older.value, second = try await newer.value
+        #expect(log.withLock { $0 } == ["capture 1 starts", "capture 1 ends", "capture 2 starts", "capture 2 ends"])
+        #expect(await host.store.current === second)
+        #expect(try second.entry("books", id: "b4") != nil)
+        #expect(try first.entry("books", id: "b4") == nil)
+    }
+
+    @Test("without that order the store publishes an older capture that arrives late; it cannot know its age")
+    func lateCaptureWithoutHostOrder() async throws {
+        let gate = Gate()
+        let store = ContentStore(files: try ContentMemoryFileTree([:]))
+        let older = Task {
+            let captured = try CatalogContent.revision1()
+            await gate.pause()                     // the copy exists, but its owner is slow to hand it over
+            return try await store.reload(files: captured)
+        }
+        await gate.arrival()
+        let newer = try await store.reload(files: try CatalogContent.revision3())
+        #expect(await store.current === newer)
+        await gate.release()
+        let late = try await older.value
+        #expect(await store.current === late)      // the older content is current again
+    }
+
+    @Test("a cancelled or failed refresh keeps the current snapshot and lets the next one run")
+    func cancellationAndFailure() async throws {
+        struct Unavailable: Error {}
+        let gate = Gate(), captures = Mutex(0)
+        let trees = [try CatalogContent.revision1(), try CatalogContent.revision3()]
+        let host = try CatalogHost {
+            switch captures.withLock({ $0 += 1; return $0 }) {
+            case 1: return trees[0]
+            case 2: await gate.pause(); return trees[1]
+            case 3: throw Unavailable()
+            default: return trees[1]
+            }
+        }
+        let first = try await host.refresh()
+        let cancelled = Task { try await host.refresh() }
+        await gate.arrival()
+        cancelled.cancel()
+        await gate.release()
+        await #expect(throws: CancellationError.self) { try await cancelled.value }
+        await #expect(throws: Unavailable.self) { try await host.refresh() }
+        #expect(await host.store.current === first)
+        let last = try await host.refresh()
+        #expect(await host.store.current === last)
+    }
+}
+
+/// Holds one task at a known point until the test releases it; no sleeps.
+private actor Gate {
+    private var hasArrived = false, isReleased = false
+    private var arrivalWaiter: CheckedContinuation<Void, Never>?, paused: CheckedContinuation<Void, Never>?
+    func pause() async {
+        hasArrived = true
+        arrivalWaiter?.resume(); arrivalWaiter = nil
+        if !isReleased { await withCheckedContinuation { paused = $0 } }
+    }
+    func arrival() async { if !hasArrived { await withCheckedContinuation { arrivalWaiter = $0 } } }
+    func release() { isReleased = true; paused?.resume(); paused = nil }
 }

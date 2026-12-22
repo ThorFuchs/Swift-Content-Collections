@@ -209,7 +209,16 @@ One revision per load is the host's guarantee. The host gives each load a tree t
 - a tree over a pinned commit or tree of a version-control system;
 - a tree that reads inside one database read transaction or snapshot, opened for the duration of the load.
 
-A `ContentStore` keeps the tree it was created with. To move a store to a new revision, the host gives it a tree that delegates to the current revision and swaps that revision between reloads. It does not swap during a running reload, and it does not overlap reloads with swaps. `ContentLoader(files:)` takes a tree per call when the host manages publication itself. A directory on disk (`root:`) is read in place: it is one revision only while nothing writes to it during a load. Hosts that update a directory should update a copy and switch to it, or capture a tree first.
+`ContentStore.reload(files:)` takes such a tree for one reload (ADR 0025). The tree supplies every file of that attempt: the manifest if the store uses one, schemas, sources and transform files. A fixed configuration stays fixed. The next `reload()` reads the store's own files again. `ContentLoader(files:)` takes a tree per call when the host manages publication itself.
+
+Capturing is outside the store, so its order is the host's responsibility. The store orders reloads by their admission. If two captures overlap, the older one can reach the store last, and its older content is then published last. A host that captures asynchronously does one of two things:
+
+- it runs capture and reload as one unit and starts the next unit only after the previous one has ended (`CatalogHost` in `Examples/CoreOnly`);
+- it numbers each attempt before the first suspension and checks the number when it activates the result (`PublicationStore` in `Examples/Publication`).
+
+Making the host an actor is not enough, because another call can enter an actor method while it awaits.
+
+A directory on disk (`root:`) is read in place: it is one revision only while nothing writes to it during a load. Hosts that update a directory should update a copy and switch to it, or capture a tree first.
 
 ### Error handling
 
@@ -509,6 +518,8 @@ public actor ContentStore {
     /// Returns this reload's candidate, publishing it unless a later-started reload already published.
     /// Failure or cancellation before publication leaves the current snapshot unchanged.
     public func reload() async throws -> ContentSnapshot
+    /// The same with every file of this one attempt read from `files` (§4.1).
+    public func reload(files: some ContentFileTree) async throws -> ContentSnapshot
     /// The current snapshot (if any), then every later publication. Slow consumers see only the newest.
     public func snapshots() -> AsyncStream<ContentSnapshot>
 }
@@ -530,7 +541,8 @@ public actor ContentStore {
   catalogue after files change or disappear; failed reloads do not publish one.
 - Overlapping reloads are allowed. A later successful publication cannot be replaced by an earlier reload
   finishing afterwards. A later failure or cancellation does not suppress an earlier successful reload.
-  A reload is started when the store actor admits it and assigns its ticket. Each successful call
+  A reload is started when the store actor admits it and assigns its ticket; `reload()` and `reload(files:)` share
+  one sequence of tickets. Each successful call
   returns its own candidate even when a newer candidate is current.
 - The store checks cancellation after asynchronous preparation and immediately before publication;
   observed cancellation throws `CancellationError` and does not publish. The actor's assignment to

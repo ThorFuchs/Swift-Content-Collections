@@ -6,6 +6,8 @@ products is stable within a major version.
 
 ## Unreleased
 
+- `ContentStore.reload(files:)` loads one reload from a file tree that the host captured for it. The next `reload()`
+  uses the store's own files again (ADR 0025).
 - `Examples/Publication` derives one public snapshot from an editorial project and `Examples/Website` serves only
   that: lists, detail pages, references, prepared articles and exports apply the same rule. Drafts and withdrawn posts
   no longer have a detail page in the example site. The library and the CLI are unchanged.

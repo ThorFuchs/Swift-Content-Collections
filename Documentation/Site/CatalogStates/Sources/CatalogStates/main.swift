@@ -7,6 +7,7 @@
 import BookCatalog
 import ContentCollections
 import Foundation
+import Synchronization
 
 struct SourceFile: Encodable { let path: String; let text: String }
 struct Diagnostic: Encodable {
@@ -28,6 +29,20 @@ struct State: Encodable {
     /// What the snapshot obtained from revision 1 still answers after this reload.
     let held: Page
     let currentIsHeld: Bool
+}
+
+/// The current revision, replaced as a whole between reloads. It is defined here, not taken from the example, so that
+/// this package also builds against the sources of an older release.
+final class CurrentRevision: ContentFileTree {
+    private let tree: Mutex<ContentMemoryFileTree>
+    init(_ tree: ContentMemoryFileTree) { self.tree = Mutex(tree) }
+    func publish(_ next: ContentMemoryFileTree) { tree.withLock { $0 = next } }
+    func entries(inDirectory path: [String], maximumEntries: Int) throws -> [ContentFileTreeEntry] {
+        try tree.withLock { $0 }.entries(inDirectory: path, maximumEntries: maximumEntries)
+    }
+    func readFile(at path: [String], maximum: Int) throws -> [UInt8] {
+        try tree.withLock { $0 }.readFile(at: path, maximum: maximum)
+    }
 }
 
 func fail(_ message: String) -> Never {
@@ -52,7 +67,7 @@ func page(_ snapshot: ContentSnapshot) throws -> Page {
 
 guard CommandLine.arguments.count == 3 else { fail("usage: CatalogStates OUTPUT.json SOURCES-DIRECTORY") }
 let revisions = [try CatalogContent.revision1(), try CatalogContent.revision2(), try CatalogContent.revision3()]
-let source = RevisionedSource(revisions[0])
+let source = CurrentRevision(revisions[0])
 let store = ContentStore(files: source)
 var first: ContentSnapshot?
 var states: [State] = []

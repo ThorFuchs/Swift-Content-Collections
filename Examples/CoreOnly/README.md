@@ -24,8 +24,12 @@ swift test --package-path Examples/CoreOnly
   the books in the order of the `byYear` view, an ID lookup (`b2`) and the declared `/author`
   reference. Entries decode into typed `Book` and `Author` models. Because a snapshot is
   immutable, one page never mixes two generations, even while a reload is running.
-- `RevisionedSource` is a host-side `ContentFileTree` that switches the whole tree between
-  reloads. Revision 2 adds a book whose author does not exist. The reload fails with
+- `CatalogHost` gives every reload its own immutable copy of the source with
+  `ContentStore.reload(files:)`
+  ([ADR 0025](../../Documentation/Decisions/0025-reload-from-captured-files.md)). It captures and
+  reloads strictly in turn. Otherwise an older, slower capture could reach the store after a newer
+  one and be published last; a test shows that too.
+- Revision 2 adds a book whose author does not exist. The reload fails with
   `danglingReference` (file, row and pointer), and `ContentStore.current` keeps the first
   generation. Revision 3 adds the author, and a new generation is published. The revision 1
   snapshot is still readable and answers exactly as before.

@@ -192,6 +192,12 @@ public actor ContentStore {
         self.beforePublication = beforePublication
     }
 
+    init(files: some ContentFileTree, manifest: String = "content.json", formats: ContentFormatRegistry = .standard,
+         beforePublication: @escaping @Sendable (Int) async -> Void) {
+        self.files = .tree(files); source = .manifest(path: manifest, formats: formats)
+        self.beforePublication = beforePublication
+    }
+
     /// The published snapshots, starting with `current` if there is one.
     ///
     /// Each published snapshot is delivered in publication order. A slow consumer only sees the newest
@@ -211,14 +217,31 @@ public actor ContentStore {
 
     private func unsubscribe(_ id: Int) { subscribers[id] = nil }
 
-    /// Loads and returns this reload's candidate snapshot.
+    /// Loads from the store's own files and returns this reload's candidate snapshot.
     ///
     /// A successful candidate becomes `current` unless a later-started reload has already published.
     /// Failed or cancelled reloads do not publish or prevent an older success from publishing.
     /// Cancellation observed before publication throws `CancellationError`; cancellation after publication
     /// does not roll back the committed snapshot. Ticket exhaustion throws `ContentLoadFailure`.
     @discardableResult
-    public func reload() async throws -> ContentSnapshot {
+    public func reload() async throws -> ContentSnapshot { try await reload(from: files) }
+
+    /// Loads from `files` instead of the store's own files, for this reload only.
+    ///
+    /// The tree supplies every file of the attempt: the manifest if the store uses one, schemas, sources and
+    /// transform files. A store with a fixed configuration keeps that configuration. The next ``reload()`` reads
+    /// the store's own files again. Publication, failures and cancellation work as in ``reload()``, and both kinds
+    /// share one order: equal configuration and bytes give an equal ``ContentSnapshot/generation``.
+    ///
+    /// Give each reload an immutable tree that holds one revision of the source, such as a
+    /// ``ContentMemoryFileTree``. The order of publication is the order in which the store admits the calls. If two
+    /// captures overlap, the older one can reach the store last and is then published last. The store cannot detect
+    /// that. A host that captures asynchronously has to run capture and reload one after the other, or fix the order
+    /// before it starts to capture.
+    @discardableResult
+    public func reload(files: some ContentFileTree) async throws -> ContentSnapshot { try await reload(from: .tree(files)) }
+
+    private func reload(from files: ContentFiles) async throws -> ContentSnapshot {
         try Task.checkCancellation()
         let (ticket, overflow) = started.addingReportingOverflow(1)
         guard !overflow else {
