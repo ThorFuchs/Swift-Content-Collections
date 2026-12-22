@@ -107,7 +107,10 @@ async function landing(browser, width, colorScheme) {
   await page.frameLocator('#examples iframe').locator('h2').first().waitFor();
   await page.waitForTimeout(300);
   await page.evaluate(() => scrollTo(0, 0));
-  await page.screenshot({ path: path.join(shots, `page-${name}.png`), fullPage: true });
+  // A window as tall as the page, because Chromium leaves a frame outside the window empty.
+  await page.setViewportSize({ width, height: await page.evaluate(() => document.documentElement.scrollHeight) });
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: path.join(shots, `page-${name}.png`) });
   assert.deepEqual(page.problems, []);
   await page.context().close();
   passed(`landing page ${name}: three states, ${copied} copy buttons, keyboard, no sideways scrolling`);
