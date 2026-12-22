@@ -63,14 +63,14 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5p
 /* Header */
 .top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--wash) 88%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--line); }
 .top-row { display: flex; align-items: center; gap: 20px; min-height: 60px; }
-.brand { white-space: nowrap; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 650; letter-spacing: -.01em; }
+.brand { min-width: 0; line-height: 1.2; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 650; letter-spacing: -.01em; }
 .brand:hover { color: var(--ink); }
-.brand img { display: block; }
+.brand img { display: block; flex: none; }
 .brand-name span { color: var(--accent); }
 .site-nav { display: flex; gap: 4px; margin-left: auto; }
 .site-nav a { padding: 8px 12px; border-radius: 8px; text-decoration: none; color: var(--ink); font-size: 15px; white-space: nowrap; }
 .site-nav a:hover { background: var(--accent-soft); }
-.nav-toggle { display: none; margin-left: auto; font: inherit; font-size: 15px; min-height: 44px; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.nav-toggle { display: none; flex: none; margin-left: auto; font: inherit; font-size: 15px; min-height: 44px; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
 @media (max-width: 960px) {
   .nav-toggle { display: inline-block; }
   .site-nav { display: none; position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; padding: 8px 20px 16px; background: var(--wash); border-bottom: 1px solid var(--line); }

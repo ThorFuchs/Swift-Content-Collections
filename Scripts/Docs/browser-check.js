@@ -59,6 +59,15 @@ async function landing(browser, width, colorScheme) {
   const page = await open(browser, { viewport: { width, height: width < 600 ? 812 : 900 }, colorScheme }, base);
   const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   assert.equal(await overflow(), 0, `${name}: the page scrolls sideways`);
+  if (width < 600) {
+    // The narrowest phones, and a reader whose fonts run wide.
+    await page.setViewportSize({ width: 320, height: 812 });
+    assert.equal(await overflow(), 0, 'the page scrolls sideways at 320 px');
+    await page.evaluate(() => document.documentElement.style.setProperty('--font', 'Verdana, "DejaVu Sans"'));
+    assert.equal(await overflow(), 0, 'the page scrolls sideways at 320 px in a wide font');
+    await page.evaluate(() => document.documentElement.style.removeProperty('--font'));
+    await page.setViewportSize({ width, height: 812 });
+  }
   await page.screenshot({ path: path.join(shots, `landing-${name}.png`) });
 
   await expectState(page, 0);
