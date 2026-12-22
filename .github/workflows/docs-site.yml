@@ -1,0 +1,176 @@
+name: Documentation site
+# Builds the documentation site (landing page, recorded example results, DocC for six modules) on Linux and
+# publishes it on GitHub Pages. Documentation/Documentation-Site.md is the operating guide.
+#
+#   pull_request        a checked preview of the pull request's head, kept as an artifact, never published
+#   release published   the release tag's commit, if it is the newest stable release
+#   workflow_dispatch   from main only: rebuilds the newest stable release (first setup, or to restore the site)
+#
+# The scripts and the page come from this workflow's commit ("tooling"), the documented package from the
+# selected commit ("source"). All jobs only read, except deploy. It alone may write Pages, checks again just
+# before publishing that its build is still the newest stable release, and publishes what this run checked.
+# Adapted from docs-site.yml of Swift Math Engine (Apache-2.0).
+on:
+  pull_request:
+    paths:
+      - 'Documentation/Site/**'
+      - 'Scripts/Docs/**'
+      - '.github/workflows/docs-site.yml'
+      - 'Sources/**'
+      - 'Examples/**'
+      - 'Package.swift'
+      - 'Package.resolved'
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # A newer commit replaces an older preview. Publications run one at a time and are never cancelled midway.
+  group: docs-site-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  resolve:
+    name: What to build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      build: ${{ steps.plan.outputs.build }}
+      deploy: ${{ steps.plan.outputs.deploy }}
+      mode: ${{ steps.plan.outputs.mode }}
+      sha: ${{ steps.plan.outputs.sha }}
+      tag: ${{ steps.plan.outputs.tag }}
+      release_url: ${{ steps.plan.outputs.release_url }}
+      release_date: ${{ steps.plan.outputs.release_date }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Tests of the site scripts
+        run: python3 Scripts/Docs/test_docs_site.py
+      - id: plan
+        name: Release, tag and commit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 Scripts/Docs/resolve-release.py
+
+  build:
+    name: Build and check the site
+    needs: resolve
+    if: needs.resolve.outputs.build == 'true'
+    runs-on: ubuntu-24.04
+    container: swift:6.4.2-noble@sha256:97b9d09f1e922ee794067ea8eec4874083c97d2d5027a6a409e398d82ebca016
+    timeout-minutes: 90
+    env:
+      MODE: ${{ needs.resolve.outputs.mode }}
+      SHA: ${{ needs.resolve.outputs.sha }}
+      TAG: ${{ needs.resolve.outputs.tag }}
+      RELEASE_URL: ${{ needs.resolve.outputs.release_url }}
+      RELEASE_DATE: ${{ needs.resolve.outputs.release_date }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: tooling
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: source
+          ref: ${{ needs.resolve.outputs.sha }}
+          persist-credentials: false
+      - name: Prepare
+        run: |
+          apt-get update -q && apt-get install -yq --no-install-recommends python3
+          git config --global --add safe.directory "$GITHUB_WORKSPACE/tooling"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE/source"
+          test "$(git -C source rev-parse HEAD)" = "$SHA"
+      - name: Build and check
+        run: |
+          options=(--source source --mode "$MODE" --out "$RUNNER_TEMP/site" --work "$RUNNER_TEMP/site-work")
+          if [[ "$MODE" == release ]]; then
+            options+=(--tag "$TAG" --release-url "$RELEASE_URL" --release-date "$RELEASE_DATE")
+          fi
+          bash tooling/Scripts/Docs/site.sh "${options[@]}"
+      # DocC names files after symbols, such as !=(_:_:), which upload-artifact refuses: keep one archive.
+      - name: Pack the site
+        run: tar -czf "$RUNNER_TEMP/docs-site.tar.gz" -C "$RUNNER_TEMP/site" .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docs-site-${{ needs.resolve.outputs.mode }}-${{ needs.resolve.outputs.sha }}
+          path: ${{ runner.temp }}/docs-site.tar.gz
+          if-no-files-found: error
+          retention-days: 14
+      - name: Pages artifact
+        if: env.MODE == 'release'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        with:
+          path: ${{ runner.temp }}/site
+
+  browser:
+    name: Try the site in a browser
+    needs: [resolve, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: docs-site-${{ needs.resolve.outputs.mode }}-${{ needs.resolve.outputs.sha }}
+      - name: Navigation, search, copying, keyboard and the catalog, narrow and wide, light and dark
+        run: |
+          mkdir site && tar -xzf docs-site.tar.gz -C site
+          npm install --no-save --no-package-lock --ignore-scripts --prefix "$RUNNER_TEMP/browser" playwright-core@1.63.0
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" BROWSER_CHANNEL=chrome node Scripts/Docs/browser-check.js site screenshots
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: docs-site-screenshots
+          path: screenshots
+          retention-days: 14
+
+  deploy:
+    name: Publish on GitHub Pages
+    needs: [resolve, build, browser]
+    if: needs.resolve.outputs.deploy == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      SHA: ${{ needs.resolve.outputs.sha }}
+      TAG: ${{ needs.resolve.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Still the newest stable release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 Scripts/Docs/resolve-release.py --recheck "$TAG" "$SHA"
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+      - name: The live site serves this build
+        env:
+          URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          deep="ContentCollections/documentation/contentcollections/contentstore/"
+          for attempt in {1..10}; do
+            live="$(curl -fsS "${URL%/}/build-info.json?run=$GITHUB_RUN_ID-$attempt" | python3 -c 'import json,sys; print(json.load(sys.stdin)["commit"])' || true)"
+            if [[ "$live" == "$SHA" ]] && curl -fsS -o /dev/null "${URL%/}/" && curl -fsS -o /dev/null "${URL%/}/$deep"; then
+              echo "$URL serves $TAG ($SHA)"; exit 0
+            fi
+            echo "The live site reports '$live', waiting for $SHA"; sleep 30
+          done
+          echo "::error::$URL does not serve $TAG ($SHA) after five minutes"; exit 1

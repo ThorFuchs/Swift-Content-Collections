@@ -16,7 +16,9 @@ bash Scripts/qualify-examples.sh   # CLI, examples and expected outputs, as CI r
 ```
 
 CI also runs every test target under WASI and builds for static Linux, Android, macOS and
-iOS (`Scripts/cross-platform.sh`).
+iOS (`Scripts/cross-platform.sh`). A change to documentation alone skips macOS.
+[Documentation/Documentation-Site.md](Documentation/Documentation-Site.md) explains how to
+build and check the documentation site.
 
 ## Proposing a change
 

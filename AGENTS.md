@@ -21,7 +21,7 @@ swift test
 swift test -c release   # same tests, about 100x faster: Swift-JSON's schema compiler is slow unoptimized
 ```
 
-That is the evidence. A change is done when the relevant tests exist, `swift test` passes and CI is green on Linux and macOS. CI runs the full suite on Linux; macOS builds, runs the platform-specific file-system tests and builds the libraries for iOS.
+That is the evidence. A change is done when the relevant tests exist, `swift test` passes and CI is green on Linux and macOS. CI runs the full suite on Linux; macOS builds, runs the platform-specific file-system tests and builds the libraries for iOS. Changes to the documentation alone skip macOS. The documentation site has [its own guide](Documentation/Documentation-Site.md).
 
 There are no evidence folders, status JSONs, return manifests or obligation registers. Do not create new ones.
 

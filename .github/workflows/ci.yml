@@ -14,6 +14,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    name: Changed areas
+    # Decides only whether the macOS job runs. See Scripts/changed-areas.py.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      apple: ${{ steps.areas.outputs.apple }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 Scripts/test_changed_areas.py
+      - id: areas
+        run: python3 Scripts/changed-areas.py
+
   linux:
     name: Linux ${{ matrix.arch }}
     strategy:
@@ -25,7 +41,7 @@ jobs:
           - arch: arm64
             runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
-    container: swift:6.4-noble
+    container: swift:6.4.2-noble
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v6
@@ -75,6 +91,9 @@ jobs:
     # The xcode-27 image has few runners, so the full suite runs on Linux above.
     # macOS builds everything, runs the tests of the POSIX file-system code
     # (Darwin and Glibc differ there) and builds the libraries for iOS.
+    # Skipped only if the change is known to touch documentation alone; any doubt or failure above runs it.
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.apple != 'false' }}
     runs-on: xcode-27
     timeout-minutes: 90
     steps:
