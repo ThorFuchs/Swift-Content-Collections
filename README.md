@@ -19,6 +19,8 @@ an app. A failed load changes nothing: the previous snapshot stays in place.
 - **Library and CLI.** `ContentStore` in Swift, `swift-content check` and
   `swift-content export` on the command line.
 
+**[Website and API reference](https://thorfuchs.github.io/Swift-Content-Collections/)** · [Try the book catalog](https://thorfuchs.github.io/Swift-Content-Collections/#catalog) · [Get started](https://thorfuchs.github.io/Swift-Content-Collections/#get-started)
+
 > **Status:** 1.0.0, the first stable release. See [CHANGELOG.md](CHANGELOG.md).
 > [SPEC.md](Documentation/SPEC.md) is the binding specification.
 
@@ -185,8 +187,8 @@ The earlier S00–S15 implementation remains at tag `archive/spec-v0-implementat
 
 ## Documentation
 
-- API reference: DocC catalogs for `ContentCollections` and `ContentCollectionsLiquid`
-  (built by the [Swift Package Index](https://swiftpackageindex.com) from `.spi.yml`)
+- [Website](https://thorfuchs.github.io/Swift-Content-Collections/): quick starts, runnable examples and the DocC reference of all six
+  libraries for the newest release. [How it is built](Documentation/Documentation-Site.md)
 - [SPEC.md](Documentation/SPEC.md): the binding specification
 - [Decisions](Documentation/Decisions/): architecture decision records
 - [Liquid adapter](Documentation/Liquid-Adapter.md)
