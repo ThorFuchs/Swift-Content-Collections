@@ -106,6 +106,14 @@ swift run --package-path Examples/Blog MaterializedArticles > "$tmp_dir/material
 swift run --package-path Examples/Blog --skip-build MaterializedArticles > "$tmp_dir/materialized-second.html"
 cmp "$tmp_dir/materialized-first.html" "$tmp_dir/materialized-second.html"
 cmp "$tmp_dir/materialized-first.html" Examples/Blog/expected-materialized.html
+# The public read model: no private value in any output, and what a failed refresh keeps or drops.
+swift run --package-path Examples/Publication PublicBlog > "$tmp_dir/public-blog.txt"
+cmp "$tmp_dir/public-blog.txt" Examples/Publication/expected-public-blog.txt
+swift run --package-path Examples/Publication --skip-build PublicBlog --export > "$tmp_dir/public-blog.json"
+if grep -q PRIVATE "$tmp_dir/public-blog.json"; then
+  echo 'the public export contains a private value' >&2; exit 1
+fi
+swift test --package-path Examples/Publication
 swift build --package-path Examples/Website
 swift test --package-path Examples/Website
 swift run --package-path Examples/Website --skip-build Website --render-static > "$tmp_dir/static.html"

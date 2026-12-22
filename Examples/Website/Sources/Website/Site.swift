@@ -1,0 +1,39 @@
+import BlogPublication
+import ContentCollections
+import ContentCollectionsMarkdown
+import ContentCollectionsTOML
+import ContentCollectionsYAML
+import Foundation
+
+// Globals of main.swift are initialized only when the program runs, so what the tests share lives here.
+let exampleRoot = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../..").standardizedFileURL
+let contentRoot = ProcessInfo.processInfo.environment["CONTENT_ROOT"].map { URL(fileURLWithPath: $0) }
+    ?? exampleRoot.deletingLastPathComponent().appendingPathComponent("Blog/content")
+let templateRoot = exampleRoot.appendingPathComponent("templates")
+
+/// Publishes prepared generations: see `PublicationStore` for what a failed refresh keeps and what it drops.
+typealias Site = PublicationStore<PreparedGeneration>
+
+/// content.json, re-read on every refresh, may use json, yaml, toml and markdown (with yaml frontmatter).
+let contentFormats = ContentFormatRegistry.standard.registeringYAML().registeringTOML().registeringMarkdown(frontmatter: ["yaml": .yaml])
+
+extension PublicationStore where Output == PreparedGeneration {
+    /// A site over an editorial project on disk. Each refresh copies the directory first and works on the copy.
+    init(root: URL, templates: [String: String] = [:]) {
+        self.init(capture: { try ContentMemoryFileTree.capture(root) }, templates: templates)
+    }
+
+    init(capture: @escaping Capture, templates: [String: String] = [:]) {
+        self.init(capture: capture, authorize: { try await .read($0, formats: contentFormats) }, prepare: { files, authorization in
+            try PreparedGeneration(try await .load(files, authorization: authorization, formats: contentFormats), templates: templates)
+        })
+    }
+}
+
+func loadTemplates() throws -> [String: String] {
+    var templates: [String: String] = [:]
+    for name in try FileManager.default.contentsOfDirectory(atPath: templateRoot.path) where name.hasSuffix(".liquid") {
+        templates[String(name.dropLast(".liquid".count))] = try String(contentsOf: templateRoot.appendingPathComponent(name), encoding: .utf8)
+    }
+    return templates
+}

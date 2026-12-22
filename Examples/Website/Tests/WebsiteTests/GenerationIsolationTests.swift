@@ -1,14 +1,17 @@
 @testable import Website
+import BlogPublication
 import ContentCollections
 import ContentCollectionsLiquid
+import EditorialFixture
 import Foundation
+import JSON
 import Liquid
 import Testing
 
-private actor SnapshotQueue {
-    var snapshots: [ContentSnapshot]
-    init(_ snapshots: [ContentSnapshot]) { self.snapshots = snapshots }
-    func next() -> ContentSnapshot { snapshots.removeFirst() }
+private actor TreeQueue {
+    var trees: [ContentMemoryFileTree]
+    init(_ trees: [ContentMemoryFileTree]) { self.trees = trees }
+    func next() -> ContentMemoryFileTree { trees.removeFirst() }
 }
 
 private actor Gate {
@@ -26,20 +29,22 @@ private actor Gate {
     func release() { releaseWaiter?.resume(); releaseWaiter = nil }
 }
 
-private func twoSnapshots() async throws -> (ContentSnapshot, ContentSnapshot) {
+/// The legacy content twice, the second time with another title for the post `hello`.
+private func twoTrees() throws -> (ContentMemoryFileTree, ContentMemoryFileTree) {
     let fixture = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
         .appendingPathComponent("../../content").standardizedFileURL
     let root = FileManager.default.temporaryDirectory.appendingPathComponent("website-\(UUID().uuidString)")
     try FileManager.default.copyItem(at: fixture, to: root)
     defer { try? FileManager.default.removeItem(at: root) }
-    let site = Site(root: root)
-    await site.reload()
-    let first = try #require(await site.current?.snapshot)
+    let first = try ContentMemoryFileTree.capture(root)
     let file = root.appendingPathComponent("posts/hello.md")
     let text = try String(contentsOf: file, encoding: .utf8)
     try text.replacingOccurrences(of: "Hello, collections", with: "Changed title").write(to: file, atomically: true, encoding: .utf8)
-    await site.reload()
-    return (first, try #require(await site.current?.snapshot))
+    return (first, try ContentMemoryFileTree.capture(root))
+}
+
+private func title(_ site: Site) async throws -> JSONPresence<JSON>? {
+    try await site.current?.snapshot.entry("posts", id: "hello")?.value(at: "/title")
 }
 
 @Suite("Reference host generation isolation")
@@ -52,13 +57,13 @@ struct GenerationIsolationTests {
         try FileManager.default.copyItem(at: fixture, to: root)
         defer { try? FileManager.default.removeItem(at: root) }
         let site = Site(root: root, templates: ["witness": "{{ post.title }}|{{ collections.posts[0].title }}"])
-        await site.reload()
+        await site.refresh()
         let before = try #require(await site.current)
         let post = try #require(before.liquid.entry("posts", id: "hello"))
         let path = root.appendingPathComponent("posts/hello.md")
         let original = try String(contentsOf: path, encoding: .utf8)
         try original.replacingOccurrences(of: "Hello, collections", with: "Changed title").write(to: path, atomically: true, encoding: .utf8)
-        await site.reload()
+        await site.refresh()
         let after = try #require(await site.current)
         #expect(before.snapshot.generation != after.snapshot.generation)
         let observed = try await before.render("witness", variables: [.init("post", post)])
@@ -69,38 +74,41 @@ struct GenerationIsolationTests {
 
     @Test("resident admission failure retains the preceding complete generation")
     func admissionFailure() async throws {
-        let (first, second) = try await twoSnapshots()
-        let queue = SnapshotQueue([first, second])
-        let site = Site(load: { await queue.next() }, prepare: { snapshot in
-            if snapshot.generation == second.generation {
-                let liquid = try ContentLiquid(snapshot: snapshot)
-                _ = try liquid.residentEnvironment(limits: .init(nodes: 0))
+        let (first, second) = try twoTrees()
+        let queue = TreeQueue([first, second])
+        let site = Site(capture: { await queue.next() }, authorize: { try await .read($0, formats: contentFormats) },
+                        prepare: { files, authorization in
+            let blog = try await PublicBlog.load(files, authorization: authorization, formats: contentFormats)
+            if try blog.snapshot.entry("posts", id: "hello")?.value(at: "/title") == .value("Changed title") {
+                _ = try ContentLiquid(snapshot: blog.snapshot).residentEnvironment(limits: .init(nodes: 0))
             }
-            return try PreparedGeneration(snapshot: snapshot, templates: [:])
+            return try PreparedGeneration(blog, templates: [:])
         })
-        await site.reload()
+        await site.refresh()
         let admitted = try #require(await site.current)
-        await site.reload()
+        await site.refresh()
         #expect(await site.current?.snapshot === admitted.snapshot)
         #expect(await site.failure != nil)
     }
 
-    @Test("an older suspended reload cannot replace a newer admitted generation")
+    @Test("an older suspended refresh cannot replace a newer admitted generation")
     func overlappingReloads() async throws {
-        let (first, second) = try await twoSnapshots()
-        let queue = SnapshotQueue([first, second])
+        let (first, second) = try twoTrees()
+        let queue = TreeQueue([first, second])
         let gate = Gate()
-        let site = Site(load: { await queue.next() }, prepare: { snapshot in
-            if snapshot.generation == first.generation { await gate.block() }
-            return try PreparedGeneration(snapshot: snapshot, templates: [:])
+        let site = Site(capture: { await queue.next() }, authorize: { try await .read($0, formats: contentFormats) },
+                        prepare: { files, authorization in
+            let blog = try await PublicBlog.load(files, authorization: authorization, formats: contentFormats)
+            if try blog.snapshot.entry("posts", id: "hello")?.value(at: "/title") == .value("Hello, collections") { await gate.block() }
+            return try PreparedGeneration(blog, templates: [:])
         })
-        let older = Task { await site.reload() }
+        let older = Task { await site.refresh() }
         await gate.waitForEntry()
-        await site.reload()
-        #expect(await site.current?.snapshot === second)
+        await site.refresh()
+        #expect(try await title(site) == .value("Changed title"))
         await gate.release()
         await older.value
-        #expect(await site.current?.snapshot === second)
+        #expect(try await title(site) == .value("Changed title"))
     }
 
     @Test("author URL policy admits only absolute HTTP and HTTPS links")
@@ -131,7 +139,7 @@ struct GenerationIsolationTests {
         try FileManager.default.copyItem(at: fixture, to: root)
         defer { try? FileManager.default.removeItem(at: root) }
         let site = Site(root: root)
-        await site.reload()
+        await site.refresh()
         let generation = try #require(await site.current)
         let expected = try String(contentsOf: base.appendingPathComponent("Blog/expected-materialized.html"), encoding: .utf8)
         #expect(try await generation.renderArticles() == expected)
@@ -139,7 +147,7 @@ struct GenerationIsolationTests {
         let authored = try String(contentsOf: author, encoding: .utf8)
         try authored.replacingOccurrences(of: "https://example.org/grace", with: "javascript:alert(1)")
             .write(to: author, atomically: true, encoding: .utf8)
-        await site.reload()
+        await site.refresh()
         let changed = try #require(await site.current)
         let html = try await changed.renderArticles()
         #expect(html.contains("Grace Hopper"))
@@ -161,7 +169,7 @@ struct GenerationIsolationTests {
             .replacingOccurrences(of: "https://example.org/grace", with: "https://example.org/?x=1&y=2")
             .write(to: author, atomically: true, encoding: .utf8)
         let site = Site(root: root)
-        await site.reload()
+        await site.refresh()
         let generation = try #require(await site.current)
         let html = try await generation.renderArticles()
         #expect(html.contains("&lt;Grace&gt;"))
