@@ -4,6 +4,12 @@ Notable changes to Swift Content Collections. The project follows
 [Semantic Versioning](https://semver.org); from 1.0.0 on, the public API of the library
 products is stable within a major version.
 
+## Unreleased
+
+- The lockfiles of the package and its examples select Swift-JSON 2.0.1. The minimum stays
+  2.0.0. With 2.0.1, a nested `$schema` that repeats the dialect in effect loads instead of
+  failing with `invalidSchema`.
+
 ## 1.0.0 (2026-12-21)
 
 The first release. No earlier version was published; development builds from before
