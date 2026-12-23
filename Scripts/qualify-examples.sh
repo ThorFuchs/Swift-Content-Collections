@@ -118,6 +118,8 @@ swift test --package-path Examples/Publication
 swift test --package-path Examples/SQLite
 swift run --package-path Examples/SQLite DatabaseBlog > "$tmp_dir/database-blog.txt"
 cmp "$tmp_dir/database-blog.txt" Examples/SQLite/expected-database-blog.txt
+swift run --package-path Examples/SQLite DatabaseRecords > "$tmp_dir/database-records.txt"
+cmp "$tmp_dir/database-records.txt" Examples/SQLite/expected-database-records.txt
 if grep -Eq '"identity" : "swift-sql(ite)?"' Package.resolved Examples/{Basics,Blog,CoreOnly,Publication,Website}/Package.resolved; then
   echo 'a package without SQLite resolved it' >&2; exit 1
 fi

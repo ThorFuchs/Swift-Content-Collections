@@ -1,0 +1,8 @@
+loaded r1: posts ["0042", "hello", "release"]
+0042 was read value(9007199254740993) times
+public posts: ["0042", "hello"]
+private values in the public export: false
+r2 has 4 posts; an inner join with authors finds 3
+rejected r2: records/posts.json:3 [item 1] [posts]: danglingReference: no entry with ID 'charles' in collection 'authors' (at /author)
+still serving 3 posts
+loaded r3: posts ["0042", "engines", "hello", "release"]

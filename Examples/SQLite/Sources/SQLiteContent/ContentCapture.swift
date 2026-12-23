@@ -13,53 +13,75 @@ public struct CapturedContent: Sendable {
 /// The database has two tables. `meta(key, value)` holds the text `revision`. `resources(path, bytes, published)` holds
 /// the files; only rows with `published = 1` are read.
 ///
+/// the files; only rows with `published = 1` are read. `queries` add files whose records come from other tables.
+///
 /// A capture has two steps. `read` runs inside one bounded read transaction and returns owned values. `content(from:)`
 /// checks them after the transaction has ended. Nothing is parsed, rendered or loaded while the database is held, and
 /// the `ContentFileTree` that comes out never touches it.
 public struct ContentCapture: Sendable {
-    /// What the statements below read and call. A source opened by `capture(contentsOf:mode:)` permits nothing else.
-    public static let tables: Set<String> = ["meta", "resources"]
-    public static let functions: Set<String> = ["length", "max"]
-
     static let revisionSQL = "SELECT value FROM meta WHERE key = 'revision'"
     static let largestSQL = "SELECT max(length(bytes)) FROM resources WHERE published = 1"
     static let filesSQL = "SELECT path, bytes FROM resources WHERE published = 1 ORDER BY path"
 
     public var limits: CaptureLimits
-    /// Paths the host will add itself. A resource with such a path, or above or below it, rejects the capture.
-    public var reservedPaths: [String]
+    /// Each adds one file. A resource at, above or below that path rejects the capture.
+    public var queries: [RecordQuery]
 
-    public init(limits: CaptureLimits = CaptureLimits(), reservedPaths: [String] = []) {
-        self.limits = limits; self.reservedPaths = reservedPaths
+    public init(limits: CaptureLimits = CaptureLimits(), queries: [RecordQuery] = []) {
+        self.limits = limits; self.queries = queries
     }
 
-    /// The unchecked rows of one read transaction.
+    /// What the capture reads and calls. A source opened by `capture(contentsOf:mode:)` permits nothing else.
+    public var tables: Set<String> { queries.reduce(["meta", "resources"]) { $0.union($1.tables) } }
+    public var functions: Set<String> { queries.reduce(["length", "max"]) { $0.union($1.functions) } }
+
+    /// The unchecked result of one read transaction.
     public struct Rows: Sendable {
-        var revision: [SQLiteRawRow]
-        var largestFile: SQLiteRawValue
-        var files: [SQLiteRawRow]
+        var revision: [SQLiteRawRow] = []
+        var largestFile = SQLiteRawValue.null
+        var files: [SQLiteRawRow] = []
+        /// One result per query, in the order of `queries`.
+        public internal(set) var records: [[SQLiteRawRow]] = []
+        /// The query that failed. Its error is kept, because the transaction can only throw SQLite errors.
+        var failure: (query: String, error: SQLiteError)?
     }
 
     // MARK: Inside the read transaction
 
     /// Reads everything the capture needs. Call it once, inside one `read` of a source or a database.
     public func read(_ transaction: SQLiteTransaction) throws(SQLiteError) -> Rows {
+        var rows = Rows()
         let hardLimit = transaction.limits.hardMaxResultBytes
-        let revision = try transaction.queryRaw(Self.revisionSQL, limits: SQLiteQueryLimits(maxRows: 2, maxBytes: min(1024, hardLimit)))
+        rows.revision = try transaction.queryRaw(Self.revisionSQL, limits: SQLiteQueryLimits(maxRows: 2, maxBytes: min(1024, hardLimit)))
         // `length` of a BLOB comes from the row header, so an oversized file is refused without loading it.
-        let largest = try transaction.queryRaw(Self.largestSQL).first?.values.first ?? .null
-        if case .integer(let bytes) = largest, bytes > limits.maxFileBytes {
-            return Rows(revision: revision, largestFile: largest, files: [])
+        rows.largestFile = try transaction.queryRaw(Self.largestSQL).first?.values.first ?? .null
+        if case .integer(let bytes) = rows.largestFile, bytes > limits.maxFileBytes { return rows }
+        rows.files = try transaction.queryRaw(Self.filesSQL, limits: SQLiteQueryLimits(maxRows: limits.maxFiles, maxBytes: min(limits.maxTotalBytes, hardLimit)))
+        // Every query gets what the ones before it left. SQLiteSwift wants at least 1; `content` checks the sums.
+        var bytes = limits.maxTotalBytes - Self.byteCount(rows.files), records = limits.maxRecords
+        for query in queries {
+            do throws(SQLiteError) {
+                let result = try transaction.queryRaw(query.sql, query.bindings, limits: SQLiteQueryLimits(
+                    maxRows: max(1, records), maxBytes: min(max(1, bytes), hardLimit)))
+                bytes -= Self.byteCount(result); records -= result.count
+                rows.records.append(result)
+            } catch {
+                rows.failure = (query.name, error)
+                return rows
+            }
         }
-        let total = min(limits.maxTotalBytes, hardLimit)
-        let files = try transaction.queryRaw(Self.filesSQL, limits: SQLiteQueryLimits(maxRows: limits.maxFiles, maxBytes: total))
-        return Rows(revision: revision, largestFile: largest, files: files)
+        return rows
+    }
+
+    private static func byteCount(_ rows: [SQLiteRawRow]) -> Int {
+        rows.reduce(0) { $1.values.reduce($0) { $0 + $1.byteCount } }
     }
 
     // MARK: After the read transaction
 
     /// Checks the rows and builds the file tree. Any problem rejects all of them.
     public func content(from rows: Rows) throws -> CapturedContent {
+        if let failure = rows.failure { throw Self.contentError(failure.error, query: failure.query) }
         guard rows.revision.count == 1, case .text(let marker)? = rows.revision[0].values.first,
               let revision = String(validating: marker, as: UTF8.self), !revision.isEmpty else {
             throw ContentError(.readFailed, "the database has no single text revision")
@@ -67,9 +89,19 @@ public struct ContentCapture: Sendable {
         if case .integer(let bytes) = rows.largestFile, bytes > limits.maxFileBytes {
             throw ContentError(.limitExceeded, "a resource has \(bytes) bytes; the limit is \(limits.maxFileBytes)")
         }
+        guard rows.records.count == queries.count else {
+            throw ContentError(.configuration, "the rows were read by a capture with other queries")
+        }
+        guard rows.records.reduce(0, { $0 + $1.count }) <= limits.maxRecords else {
+            throw ContentError(.limitExceeded, "the record queries return more than maxRecords rows")
+        }
+        guard rows.records.reduce(Self.byteCount(rows.files), { $0 + Self.byteCount($1) }) <= limits.maxTotalBytes else {
+            throw ContentError(.limitExceeded, "the capture exceeds maxTotalBytes")
+        }
         var paths = PathSet()
-        for path in reservedPaths { try paths.insert(Array(path.utf8), origin: "a reserved path") }
+        for query in queries { try paths.insert(Array(query.file.utf8), origin: "the output of query '\(query.name)'") }
         var files: [String: [UInt8]] = [:]
+        var total = 0
         for (index, row) in rows.files.enumerated() {
             try Task.checkCancellation()
             guard case .text(let path) = row.values[0] else {
@@ -79,11 +111,13 @@ public struct ContentCapture: Sendable {
             guard case .blob(let bytes) = row.values[1] else {
                 throw ContentError(.readFailed, "the bytes of this resource are not a BLOB", location: ContentLocation(file: key))
             }
-            // A length measured on a value that is not a BLOB counts characters, so the size is checked again.
-            guard bytes.count <= limits.maxFileBytes else {
-                throw ContentError(.limitExceeded, "resource exceeds maxFileBytes", location: ContentLocation(file: key))
-            }
             files[key] = bytes
+            total += path.count + bytes.count
+        }
+        for (query, records) in zip(queries, rows.records) {
+            let bytes = try query.project(records, maxBytes: limits.maxTotalBytes - total)
+            files[query.file] = bytes
+            total += bytes.count
         }
         return CapturedContent(revision: revision, files: try ContentMemoryFileTree(files))
     }
@@ -125,7 +159,7 @@ public struct ContentCapture: Sendable {
     /// A read-only configuration that permits exactly the tables and functions of this capture, within its limits.
     public func configuration(path: String, mode: SQLiteSourceMode) -> SQLiteSourceConfiguration {
         var configuration = SQLiteSourceConfiguration(path: path, mode: mode)
-        configuration.confinement = SQLiteConfinement(tables: .only(Self.tables), functions: Self.functions)
+        configuration.confinement = SQLiteConfinement(tables: .only(tables), functions: functions)
         configuration.operationLimits = limits.operation
         // The hard limit also bounds statements and single rows, so it has a floor. `read` applies the exact total.
         let hardLimit = max(limits.maxTotalBytes, 1 << 16)
@@ -133,13 +167,16 @@ public struct ContentCapture: Sendable {
         return configuration
     }
 
-    /// Turns a database error into a `ContentError` that names only its code. SQLite's own messages can contain
-    /// statements, values and absolute paths. A cancelled task gets `CancellationError`, as it does from the loader.
     static func mappingErrors<T>(_ body: () async throws(SQLiteError) -> T) async throws -> T {
-        do throws(SQLiteError) { return try await body() } catch {
-            if error.code == .interrupted, Task.isCancelled { throw CancellationError() }
-            let isLimit = [.deadlineExceeded, .instructionLimitExceeded, .resultTooLarge, .rowLimitExceeded, .tooBig].contains(error.code)
-            throw ContentError(isLimit ? .limitExceeded : .readFailed, "the database capture failed: \(error.code)")
-        }
+        do throws(SQLiteError) { return try await body() } catch { throw contentError(error) }
+    }
+
+    /// A `ContentError` that names only the code of a database error. SQLite's own messages can contain statements,
+    /// values and absolute paths. A cancelled task gets `CancellationError`, as it does from the loader.
+    static func contentError(_ error: SQLiteError, query: String? = nil) -> any Error {
+        if error.code == .interrupted, Task.isCancelled { return CancellationError() }
+        let isLimit = [.deadlineExceeded, .instructionLimitExceeded, .resultTooLarge, .rowLimitExceeded, .tooBig].contains(error.code)
+        return ContentError(isLimit ? .limitExceeded : .readFailed,
+                            "the database capture failed\(query.map { " in query '\($0)'" } ?? ""): \(error.code)")
     }
 }
