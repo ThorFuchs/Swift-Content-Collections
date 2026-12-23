@@ -141,6 +141,14 @@ cmp "$tmp_dir/reader.txt" Examples/Reader/expected-reader.txt
 swift run --package-path Examples/Reader PublishEditions > "$tmp_dir/publish-editions.txt"
 cmp "$tmp_dir/publish-editions.txt" Examples/Reader/expected-publish-editions.txt
 bash Scripts/qualify-external-reader.sh --checkout .
+# The same reader kept current by commits. Only this package uses a Swift-SQLite newer than the release.
+swift test --package-path Examples/LiveReader
+swift run --package-path Examples/LiveReader FollowEditions > "$tmp_dir/follow-editions.txt"
+cmp "$tmp_dir/follow-editions.txt" Examples/LiveReader/expected-follow-editions.txt
+grep -A 6 '"identity" : "swift-sqlite"' Examples/LiveReader/Package.resolved | grep -q '88fdcc7f1a3167ed36d3918547cec30abb379a89'
+for example in SQLite SQLiteBuilder Reader; do
+  grep -A 6 '"identity" : "swift-sqlite"' "Examples/$example/Package.resolved" | grep -q '"version" : "1\.'
+done
 # The same queries built with Swift-SQL, in a graph of their own.
 swift test --package-path Examples/SQLiteBuilder
 swift run --package-path Examples/SQLiteBuilder BuiltRecords > "$tmp_dir/built-records.txt"
@@ -151,7 +159,7 @@ fi
 if grep -Eq '"identity" : "swift-sql(ite)?"' Package.resolved Examples/{Basics,Blog,CoreOnly,Publication}/Package.resolved; then
   echo 'a package without SQLite resolved it' >&2; exit 1
 fi
-for example in SQLite SQLiteBuilder Reader; do
+for example in SQLite SQLiteBuilder Reader LiveReader; do
   grep -A 6 '"identity" : "swift-json"' "Examples/$example/Package.resolved" | grep -q '"version" : "2\.'
 done
 swift build --package-path Examples/Website

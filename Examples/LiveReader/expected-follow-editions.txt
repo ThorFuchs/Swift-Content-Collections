@@ -1,0 +1,21 @@
+A is there when the reader starts
+  refresh 1, reason: revision
+  serves A: en A lamp; editions: de, en
+B is announced, then its rows are committed
+  refresh 2, reason: revision
+  serves B: en B lamp; editions: de, en
+C is committed with a passage by an unknown person
+  refresh 3, reason: revision
+  serves B: en B lamp; editions: de, en
+  refused: Content load failed with 1 error:
+  - editions/en.json:3 [item 1] [passages-en]: danglingReference: no entry with ID 'nobody' in collection 'people' (at /person)
+D repairs it
+  refresh 4, reason: revision
+  serves D: en D lamp; editions: de, en
+the German edition is withdrawn, and the host calls check()
+  refresh 5, reason: request
+  serves D: en D lamp; editions: en
+E is written with raw SQL, and the writer calls requestResync()
+  refresh 6, reason: revision
+  serves E: en E lamp; editions: en
+the reader has ended; it still has publication E

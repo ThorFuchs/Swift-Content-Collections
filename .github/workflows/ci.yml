@@ -118,6 +118,11 @@ jobs:
           swift test --package-path Examples/SQLite --force-resolved-versions
           swift test --package-path Examples/SQLiteBuilder --force-resolved-versions
           swift test --package-path Examples/Reader --force-resolved-versions
+          swift test --package-path Examples/LiveReader --force-resolved-versions
       - name: Build the SQLite capture for iOS
         working-directory: Examples/SQLite
         run: xcodebuild -scheme SQLiteContent -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/ios-sqlite" build -quiet
+      # A build only. Nothing here runs on a device or a simulator.
+      - name: Build the live reader for iOS
+        working-directory: Examples/LiveReader
+        run: xcodebuild -scheme LiveEditions -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/ios-live" build -quiet
