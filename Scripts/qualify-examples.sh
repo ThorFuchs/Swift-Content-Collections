@@ -114,6 +114,14 @@ if grep -q PRIVATE "$tmp_dir/public-blog.json"; then
   echo 'the public export contains a private value' >&2; exit 1
 fi
 swift test --package-path Examples/Publication
+# Content captured from SQLite. The database stays outside the root graph, and one Swift-JSON 2 serves the example.
+swift test --package-path Examples/SQLite
+swift run --package-path Examples/SQLite DatabaseBlog > "$tmp_dir/database-blog.txt"
+cmp "$tmp_dir/database-blog.txt" Examples/SQLite/expected-database-blog.txt
+if grep -Eq '"identity" : "swift-sql(ite)?"' Package.resolved Examples/{Basics,Blog,CoreOnly,Publication,Website}/Package.resolved; then
+  echo 'a package without SQLite resolved it' >&2; exit 1
+fi
+grep -A 6 '"identity" : "swift-json"' Examples/SQLite/Package.resolved | grep -q '"version" : "2\.'
 swift build --package-path Examples/Website
 swift test --package-path Examples/Website
 swift run --package-path Examples/Website --skip-build Website --render-static > "$tmp_dir/static.html"

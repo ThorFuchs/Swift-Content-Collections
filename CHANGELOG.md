@@ -11,6 +11,8 @@ products is stable within a major version.
 - `Examples/Publication` derives one public snapshot from an editorial project and `Examples/Website` serves only
   that: lists, detail pages, references, prepared articles and exports apply the same rule. Drafts and withdrawn posts
   no longer have a detail page in the example site. The library and the CLI are unchanged.
+- `Examples/SQLite` captures a content project from a SQLite database in one bounded read transaction and loads it with
+  the unchanged loader. The root package has no database dependency (ADR 0026).
 - The lockfiles of the package and its examples select Swift-JSON 2.0.1. The minimum stays
   2.0.0. With 2.0.1, a nested `$schema` that repeats the dialect in effect loads instead of
   failing with `invalidSchema`.

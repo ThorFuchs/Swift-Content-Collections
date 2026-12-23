@@ -1,0 +1,6 @@
+loaded r1: posts ["hello", "release", "views"]
+same generation as the directory: true
+loaded r2: posts ["database", "hello", "views"]
+rejected: posts/database.md: configuration: a path is both a file and a directory
+still serving r2: true
+loaded r4: posts ["database", "hello", "views"]
