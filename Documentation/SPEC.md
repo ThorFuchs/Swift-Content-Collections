@@ -218,6 +218,8 @@ Capturing is outside the store, so its order is the host's responsibility. The s
 
 Making the host an actor is not enough, because another call can enter an actor method while it awaits.
 
+If one publication combines two sources that change on their own, such as a file export and a database, each capture can be consistent and the pair still wrong. References do not show it when both revisions use the same IDs. The host then has to name the revisions that belong together and compare them with what it captured before it reloads (`PublishEditions` in `Examples/Reader`).
+
 A directory on disk (`root:`) is read in place: it is one revision only while nothing writes to it during a load. Hosts that update a directory should update a copy and switch to it, or capture a tree first.
 
 ### Error handling

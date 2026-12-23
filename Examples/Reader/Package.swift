@@ -10,12 +10,14 @@ let package = Package(
     products: [
         .library(name: "EditionReader", targets: ["EditionReader"]),
         .library(name: "EditionRecords", targets: ["EditionRecords"]),
+        .library(name: "EditionPublication", targets: ["EditionPublication"]),
         .library(name: "EditionFixture", targets: ["EditionFixture"]),
     ],
     dependencies: [
         .package(name: "Swift-Content-Collections", path: "../..", traits: []),
         .package(path: "../Publication"),
         .package(path: "../SQLite"),
+        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-SQLite.git", from: "1.7.0"),
     ],
     targets: [
@@ -31,6 +33,15 @@ let package = Package(
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
             .product(name: "SQLiteContent", package: "SQLite"),
         ]),
+        // Binds a file export and a database release to one publication before anything is activated.
+        .target(name: "EditionPublication", dependencies: [
+            "EditionReader", "EditionRecords",
+            .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+            .product(name: "DirectoryCapture", package: "Publication"),
+            .product(name: "PublicationControl", package: "Publication"),
+            .product(name: "SQLiteContent", package: "SQLite"),
+            .product(name: "JSON", package: "Swift-JSON"),
+        ]),
         // The producer: writes the tables. It shares no code with the client.
         .target(name: "EditionFixture", dependencies: [
             .product(name: "SQLiteSwift", package: "Swift-SQLite"),
@@ -40,8 +51,14 @@ let package = Package(
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
             .product(name: "DirectoryCapture", package: "Publication"),
         ]),
+        .executableTarget(name: "PublishEditions", dependencies: [
+            "EditionReader", "EditionPublication", "EditionFixture",
+            .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+            .product(name: "PublicationControl", package: "Publication"),
+        ]),
         .testTarget(name: "EditionReaderTests", dependencies: [
-            "EditionReader", "EditionRecords", "EditionFixture",
+            "EditionReader", "EditionRecords", "EditionPublication", "EditionFixture",
+            .product(name: "PublicationControl", package: "Publication"),
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
             .product(name: "DirectoryCapture", package: "Publication"),
             .product(name: "SQLiteContent", package: "SQLite"),

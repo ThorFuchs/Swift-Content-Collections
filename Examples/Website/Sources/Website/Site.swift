@@ -6,6 +6,7 @@ import ContentCollectionsTOML
 import ContentCollectionsYAML
 import DirectoryCapture
 import Foundation
+import PublicationControl
 import SQLiteContent
 
 // Globals of main.swift are initialized only when the program runs, so what the tests share lives here.
