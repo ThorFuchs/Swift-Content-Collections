@@ -36,6 +36,7 @@ for author in try snapshot.records("authors") {
 - <doc:GettingStarted>
 - <doc:UsingWithoutLiquid>
 - <doc:PreparedCollectionsAndViews>
+- <doc:PreparedViewedPublished>
 - ``ContentConfiguration``
 - ``ContentLoader``
 - ``ContentSnapshot``

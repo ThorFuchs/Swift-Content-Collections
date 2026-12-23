@@ -1,0 +1,12 @@
+parent, nearer directory, frontmatter:
+  posts/first.md: {"title":"First","section":"blog","layout":"wide"}
+  posts/guides/own.md: {"title":"Own","section":"special","layout":null}
+  posts/guides/start.md: {"title":"Start","section":"guides","layout":"wide"}
+  posts/news/2026/today.md: {"title":"Today","section":"blog","layout":"wide"}
+after adding posts/news/_meta.json:
+  posts/first.md: {"title":"First","section":"blog","layout":"wide"}
+  posts/guides/own.md: {"title":"Own","section":"special","layout":null}
+  posts/guides/start.md: {"title":"Start","section":"guides","layout":"wide"}
+  posts/news/2026/today.md: {"title":"Today","section":"news","layout":"wide"}
+generation changed: true
+rejected: posts/news/2026/today.md:1 [posts]: schemaViolation: value has the wrong type (at /section) (schema /properties/section/type)

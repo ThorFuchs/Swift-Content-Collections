@@ -480,6 +480,12 @@ annotations come only from that output schema, including when the source is empt
 snapshot lookups, exports and the resident adapter use the existing interfaces. Any failure
 prevents publication; a failed reload retains the prior snapshot and its annotations.
 
+A diagnostic for one prepared record has the collection name of the materialization and the file
+and line of its source entry. Its JSON Pointer and schema location refer to the output. Its message
+ends with the source collection and, if there is one, the source entry's ID: `(prepared from 'posts'
+entry 'hello')`. The input field is not named, because a transform can compute an output field from
+several. Transform source and instance values are never included.
+
 The generation includes definitions in declaration order, the exact source, output schema
 input and finite policies using length-delimited deterministic fields. File-backed definitions
 also include their source kind, relative path and admitted bytes. Binding names, exact

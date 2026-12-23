@@ -106,6 +106,11 @@ swift run --package-path Examples/Blog MaterializedArticles > "$tmp_dir/material
 swift run --package-path Examples/Blog --skip-build MaterializedArticles > "$tmp_dir/materialized-second.html"
 cmp "$tmp_dir/materialized-first.html" "$tmp_dir/materialized-second.html"
 cmp "$tmp_dir/materialized-first.html" Examples/Blog/expected-materialized.html
+swift run --package-path Examples/Blog PreparedArticles > "$tmp_dir/prepared.txt"
+cmp "$tmp_dir/prepared.txt" Examples/Blog/expected-prepared.txt
+swift test --package-path Examples/Blog
+swift run --package-path Examples/Basics DirectoryMetadata > "$tmp_dir/directory-metadata.txt"
+cmp "$tmp_dir/directory-metadata.txt" Examples/Basics/expected-directory-metadata.txt
 # The public read model: no private value in any output, and what a failed refresh keeps or drops.
 swift run --package-path Examples/Publication PublicBlog > "$tmp_dir/public-blog.txt"
 cmp "$tmp_dir/public-blog.txt" Examples/Publication/expected-public-blog.txt

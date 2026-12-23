@@ -16,6 +16,10 @@ products is stable within a major version.
   integers and decimals. The root package has no database dependency (ADR 0026).
 - `Examples/SQLiteBuilder` builds the same queries with Swift-SQL and compares them with handwritten SQL. Swift-SQL is
   pinned to a revision there and is in no other graph (ADR 0027).
+- Errors in a prepared record also name the source collection and entry: `(prepared from 'posts' entry 'hello')`. Codes,
+  locations and pointers are unchanged.
+- A new DocC article explains the difference between preparing, listing and publishing records. `Examples/Blog` shows a
+  prepared article in Swift and Liquid, and `Examples/Basics` shows directory metadata as host code.
 - The lockfiles of the package and its examples select Swift-JSON 2.0.1. The minimum stays
   2.0.0. With 2.0.1, a nested `$schema` that repeats the dialect in effect loads instead of
   failing with `invalidSchema`.
