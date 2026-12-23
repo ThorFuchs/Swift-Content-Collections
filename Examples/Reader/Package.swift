@@ -1,0 +1,42 @@
+// swift-tools-version: 6.4
+import PackageDescription
+
+// A reader for a text in several editions, on files or on SQLite. Its tables have nothing in common with ../SQLite;
+// the bounded capture is the same code. `Scripts/qualify-external-reader.sh` builds these sources outside the
+// repository, against a release or a checkout.
+let package = Package(
+    name: "Reader",
+    platforms: [.macOS(.v15), .iOS(.v18)],
+    products: [
+        .library(name: "EditionReader", targets: ["EditionReader"]),
+        .library(name: "EditionFixture", targets: ["EditionFixture"]),
+    ],
+    dependencies: [
+        .package(name: "Swift-Content-Collections", path: "../..", traits: []),
+        .package(path: "../Publication"),
+        .package(path: "../SQLite"),
+        .package(url: "https://github.com/ThorFuchs/Swift-SQLite.git", from: "1.7.0"),
+    ],
+    targets: [
+        // The client: typed passages over a snapshot, and the queries that read them from tables.
+        .target(name: "EditionReader", dependencies: [
+            .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+            .product(name: "SQLiteContent", package: "SQLite"),
+        ]),
+        // The producer: writes the tables. It shares no code with the client.
+        .target(name: "EditionFixture", dependencies: [
+            .product(name: "SQLiteSwift", package: "Swift-SQLite"),
+        ]),
+        .executableTarget(name: "Reader", dependencies: [
+            "EditionReader", "EditionFixture",
+            .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+            .product(name: "DirectoryCapture", package: "Publication"),
+        ]),
+        .testTarget(name: "EditionReaderTests", dependencies: [
+            "EditionReader", "EditionFixture",
+            .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+            .product(name: "DirectoryCapture", package: "Publication"),
+            .product(name: "SQLiteContent", package: "SQLite"),
+        ]),
+    ]
+)

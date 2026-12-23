@@ -117,6 +117,7 @@ jobs:
         run: |
           swift test --package-path Examples/SQLite --force-resolved-versions
           swift test --package-path Examples/SQLiteBuilder --force-resolved-versions
+          swift test --package-path Examples/Reader --force-resolved-versions
       - name: Build the SQLite capture for iOS
         working-directory: Examples/SQLite
         run: xcodebuild -scheme SQLiteContent -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/ios-sqlite" build -quiet

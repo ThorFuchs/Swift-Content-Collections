@@ -1,0 +1,6 @@
+[
+  {"id": "lamp", "edition": "de", "position": 1, "text": "Mittags hatte Ilse sie angezündet, „damit sie die Stunde lernt“.", "person": "ilse", "source": "https://example.org/harrow-quay/de/#lamp"},
+  {"id": "tide", "edition": "de", "position": 2, "text": "Das Wasser war fort, bevor jemand die Lampe über dem Kai bemerkte.", "source": "https://example.org/harrow-quay/de/#tide"},
+  {"id": "door", "edition": "de", "position": 3, "text": "Unter der Wasserlinie fiel eine Tür ins Schloss.", "source": "https://example.org/harrow-quay/de/#door"},
+  {"id": "answer", "edition": "de", "position": 4, "text": "Tomás zählte bis neun und antwortete ihr.", "person": "tomas", "source": "https://example.org/harrow-quay/de/#answer"}
+]

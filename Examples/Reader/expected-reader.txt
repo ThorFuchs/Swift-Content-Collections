@@ -1,0 +1,19 @@
+files: The Lamp at Harrow Quay
+  en: tide lamp door answer
+  de: lamp tide door answer
+database R1: The Lamp at Harrow Quay
+  en: tide lamp door answer
+  de: lamp tide door answer
+same passages as files: true
+en/lamp: Ilse had lit it at noon, “so that it learns the hour”.
+  https://example.org/harrow-quay/en/#lamp
+  Ilse Varn, https://example.org/harrow-quay/people/#ilse
+de/lamp: Mittags hatte Ilse sie angezündet, „damit sie die Stunde lernt“.
+  https://example.org/harrow-quay/de/#lamp
+  Ilse Varn, https://example.org/harrow-quay/people/#ilse
+without an edition: passage 'lamp' is in several editions (en, de); name one
+R2 rejected: editions/en.json:5 [item 3] [passages-en]: danglingReference: no entry with ID 'tomas' in collection 'people' (at /person)
+R2 rejected: editions/de.json:5 [item 3] [passages-de]: danglingReference: no entry with ID 'tomas' in collection 'people' (at /person)
+still R1: true
+R3: Tomás Reed-Varn
+R1, kept by a reader: Tomás Reed

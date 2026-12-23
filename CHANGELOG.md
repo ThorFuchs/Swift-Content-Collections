@@ -4,6 +4,12 @@ Notable changes to Swift Content Collections. The project follows
 [Semantic Versioning](https://semver.org); from 1.0.0 on, the public API of the library
 products is stable within a major version.
 
+## Unreleased
+
+- `Examples/Reader` reads a text in two editions from files or from SQLite tables of its own design.
+  `Scripts/qualify-external-reader.sh` builds it outside the repository, against a release or a checkout.
+- The capture in `Examples/SQLite` takes the statements for another schema (`CaptureLayout`) and files from the host.
+
 ## 1.1.1 (2026-12-23)
 
 Faster loading of large JSON array files. API, results, generations and error locations are the same as in 1.1.0.

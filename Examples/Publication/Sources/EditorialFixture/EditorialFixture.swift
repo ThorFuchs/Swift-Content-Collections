@@ -3,6 +3,7 @@ import ContentCollections
 import ContentCollectionsMarkdown
 import ContentCollectionsTOML
 import ContentCollectionsYAML
+import DirectoryCapture
 import Foundation
 
 /// A synthetic editorial project: the shared `Examples/Blog/content` plus everything that must stay private.

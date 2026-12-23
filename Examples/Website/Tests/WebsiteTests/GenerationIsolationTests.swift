@@ -2,6 +2,7 @@
 import BlogPublication
 import ContentCollections
 import ContentCollectionsLiquid
+import DirectoryCapture
 import EditorialFixture
 import Foundation
 import JSON

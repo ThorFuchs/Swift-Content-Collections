@@ -7,6 +7,7 @@ let package = Package(
     name: "Publication",
     platforms: [.macOS(.v15), .iOS(.v18)],
     products: [
+        .library(name: "DirectoryCapture", targets: ["DirectoryCapture"]),
         .library(name: "BlogPublication", targets: ["BlogPublication"]),
         .library(name: "EditorialFixture", targets: ["EditorialFixture"]),
     ],
@@ -15,13 +16,17 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
     ],
     targets: [
+        // Copies a directory into memory before a load. It knows nothing about the blog.
+        .target(name: "DirectoryCapture", dependencies: [
+            .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+        ]),
         .target(name: "BlogPublication", dependencies: [
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
             .product(name: "JSON", package: "Swift-JSON"),
         ]),
         // Synthetic editorial content with a draft, a withdrawal and private fields; used by the example and by tests.
         .target(name: "EditorialFixture", dependencies: [
-            "BlogPublication",
+            "BlogPublication", "DirectoryCapture",
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
             .product(name: "ContentCollectionsMarkdown", package: "Swift-Content-Collections"),
             .product(name: "ContentCollectionsTOML", package: "Swift-Content-Collections"),

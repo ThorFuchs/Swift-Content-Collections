@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object", "required": ["id", "name", "source"], "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string"},
+    "name": {"type": "string"},
+    "source": {"type": "string", "pattern": "^https://example\\.org/harrow-quay/people/#"}
+  }
+}

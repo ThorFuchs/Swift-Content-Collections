@@ -134,6 +134,11 @@ cmp "$tmp_dir/database-catalog.txt" Examples/SQLite/expected-database-catalog.tx
 if grep -Eq '"identity" : "(swift-liquid|swift-argument-parser|vapor)"' Examples/SQLite/Package.resolved; then
   echo 'the native catalog resolved a template engine, the CLI or a server' >&2; exit 1
 fi
+# A reader with its own tables, next to the library and as a package elsewhere.
+swift test --package-path Examples/Reader
+swift run --package-path Examples/Reader Reader > "$tmp_dir/reader.txt"
+cmp "$tmp_dir/reader.txt" Examples/Reader/expected-reader.txt
+bash Scripts/qualify-external-reader.sh --checkout .
 # The same queries built with Swift-SQL, in a graph of their own.
 swift test --package-path Examples/SQLiteBuilder
 swift run --package-path Examples/SQLiteBuilder BuiltRecords > "$tmp_dir/built-records.txt"
@@ -144,7 +149,7 @@ fi
 if grep -Eq '"identity" : "swift-sql(ite)?"' Package.resolved Examples/{Basics,Blog,CoreOnly,Publication}/Package.resolved; then
   echo 'a package without SQLite resolved it' >&2; exit 1
 fi
-for example in SQLite SQLiteBuilder; do
+for example in SQLite SQLiteBuilder Reader; do
   grep -A 6 '"identity" : "swift-json"' "Examples/$example/Package.resolved" | grep -q '"version" : "2\.'
 done
 swift build --package-path Examples/Website
