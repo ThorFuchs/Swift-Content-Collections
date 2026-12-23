@@ -36,7 +36,7 @@ package enum CLIExit {
 }
 
 package enum ContentCLI {
-    package static let version = "1.0.0"
+    package static let version = "1.1.0"
 
     /// Runs one invocation. `arguments` excludes the executable name.
     package static func run(_ arguments: [String], streams: CLIStreams, currentDirectory: URL) async -> Int32 {
