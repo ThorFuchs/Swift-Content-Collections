@@ -85,7 +85,7 @@ private final class Live: Sendable {
 
     /// Publishes A and waits until it is active.
     init(policy: RefreshPolicy = .init(maximumAge: nil)) async throws {
-        press = try await LivePress(project: project, root: FileManager.default.temporaryDirectory.appendingPathComponent("live-\(UUID().uuidString)"))
+        press = try await LivePress(project: project, root: FileManager.default.temporaryDirectory.appendingPathComponent("live-\(UUID().uuidString)"), timeout: patient)
         try await press.publish("A")
         let counters = Counters()
         var source = press.source
@@ -130,6 +130,9 @@ private final class Live: Sendable {
         try? FileManager.default.removeItem(at: press.root)
     }
 }
+
+/// No test here is about time: a busy machine must not turn a read into a timeout.
+private let patient = Duration.seconds(300)
 
 @Suite(.timeLimit(.minutes(1))) struct LiveReaderTests {
     @Test("the first revision loads, and one commit leads to one read, one refresh and one generation")
@@ -406,7 +409,7 @@ private final class Live: Sendable {
 
     @Test("a commit reported by the host has the same effect without a projection")
     func reportedCommits() async throws {
-        let press = try await LivePress(project: project, root: FileManager.default.temporaryDirectory.appendingPathComponent("reported-\(UUID().uuidString)"))
+        let press = try await LivePress(project: project, root: FileManager.default.temporaryDirectory.appendingPathComponent("reported-\(UUID().uuidString)"), timeout: patient)
         let store = PublicationStore<PublishedEditions>(press.source), reports = Log<Bool>()
         let (commits, commit) = AsyncStream.makeStream(of: Void.self, bufferingPolicy: .bufferingNewest(1))
         let refresh = LiveRefresh(store, following: commits, policy: .init(maximumAge: nil), report: { await reports.record($0.succeeded) })
