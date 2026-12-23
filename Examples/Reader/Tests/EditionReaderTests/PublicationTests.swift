@@ -4,6 +4,7 @@ import EditionPublication
 import EditionReader
 import Foundation
 import PublicationControl
+import SQLiteContent
 import Synchronization
 import Testing
 
@@ -35,7 +36,8 @@ private final class Press: Sendable {
         let path = root.appendingPathComponent("editions.sqlite").path
         publisher = Publisher(root: root)
         producer = try await EditionDatabase.open(path: path)
-        source = .directory(root, database: path)
+        // No test here is about time: a busy machine must not turn a capture into a timeout.
+        source = .directory(root, database: path, limits: CaptureLimits(timeout: .seconds(300)))
         var descriptors: [String: PublicationDescriptor] = [:]
         for name in ["A", "B"] {
             let files = try Publisher.files(of: project, title: "Title \(name)")

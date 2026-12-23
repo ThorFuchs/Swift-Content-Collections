@@ -2,6 +2,7 @@ import EditionFixture
 import EditionPublication
 import Foundation
 import PublicationControl
+import SQLiteContent
 import SQLiteSwift
 import SQLiteSwiftModels
 
@@ -14,13 +15,14 @@ public struct LivePress: Sendable {
     public let source: PublicationSource
     let project: URL
 
-    public init(project: URL, root: URL) async throws {
+    /// `timeout` bounds each read of the database, by the wall clock.
+    public init(project: URL, root: URL, timeout: Duration = .seconds(5)) async throws {
         self.root = root; self.project = project
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         let path = root.appendingPathComponent("editions.sqlite").path
-        database = try await LiveDatabase.open(path: path)
+        database = try await LiveDatabase.open(path: path, timeout: timeout)
         publisher = Publisher(root: root)
-        source = .directory(root, database: path)
+        source = .directory(root, database: path, limits: CaptureLimits(timeout: timeout))
         try publisher.permit(["en", "de"])
 
         struct Person: Decodable { let id: String, name: String, source: String }

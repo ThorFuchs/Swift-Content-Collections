@@ -60,6 +60,8 @@ public struct VisitRecord: SQLiteRecord {
 /// The writing application. It has the tables that `EditionRecords` reads, and changes them through a model store.
 public struct LiveDatabase: Sendable {
     public let store: SQLiteModelStore
+    /// Wall-clock time for each read of the followed value.
+    let timeout: Duration
 
     public static let migrations = [
         SQLiteModelSchema.migration(version: 1),
@@ -83,8 +85,8 @@ public struct LiveDatabase: Sendable {
             """),
     ]
 
-    public static func open(path: String) async throws(SQLiteError) -> LiveDatabase {
-        LiveDatabase(store: SQLiteModelStore(database: try await .open(SQLiteConfiguration(path: path), migrations: migrations)))
+    public static func open(path: String, timeout: Duration = .seconds(5)) async throws(SQLiteError) -> LiveDatabase {
+        LiveDatabase(store: SQLiteModelStore(database: try await .open(SQLiteConfiguration(path: path), migrations: migrations)), timeout: timeout)
     }
 
     /// Commits content and the label of its release in one transaction.
@@ -115,7 +117,7 @@ public struct LiveDatabase: Sendable {
     /// This is the one value that readers follow, and `release` the one table it depends on. That is enough because
     /// `commit` writes the label with every change. A batch that leaves the label alone is not reported.
     public func releases(bufferSize: Int = 64, onRead: @escaping @Sendable () -> Void = {}) -> SQLiteLiveProjection<String?> {
-        store.projection(reading: ["release"], limits: SQLiteOperationLimits(timeout: .seconds(5)), bufferSize: bufferSize) { (tx) throws(SQLiteError) in
+        store.projection(reading: ["release"], limits: SQLiteOperationLimits(timeout: timeout), bufferSize: bufferSize) { (tx) throws(SQLiteError) in
             let label = try tx.queryOne("SELECT label FROM release").map { (row) throws(SQLiteError) in try row.text(0) }
             onRead()
             return label

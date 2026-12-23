@@ -15,6 +15,7 @@ let package = Package(
         .package(name: "Swift-Content-Collections", path: "../..", traits: []),
         .package(path: "../Publication"),
         .package(path: "../Reader"),
+        .package(path: "../SQLite"),
         .package(url: "https://github.com/ThorFuchs/Swift-SQLite.git", revision: "88fdcc7f1a3167ed36d3918547cec30abb379a89"),
     ],
     targets: [
@@ -26,6 +27,7 @@ let package = Package(
             .product(name: "EditionFixture", package: "Reader"),
             .product(name: "EditionPublication", package: "Reader"),
             .product(name: "PublicationControl", package: "Publication"),
+            .product(name: "SQLiteContent", package: "SQLite"),
             .product(name: "SQLiteSwift", package: "Swift-SQLite"),
             .product(name: "SQLiteSwiftModels", package: "Swift-SQLite"),
         ]),
