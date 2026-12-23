@@ -1,0 +1,4 @@
+SELECT "posts"."slug", "posts"."title", "posts"."date", "posts"."author", "posts"."tags", "posts"."draft", "posts"."withdrawn", "posts"."view_count" AS "viewCount", "posts"."editor_note" AS "editorNote" FROM "posts" WHERE (("posts"."date" >= ?1) AND ("posts"."date" <= ?2)) ORDER BY "posts"."position" ASC, "posts"."slug" ASC
+bindings: 2
+posts: ["hello", "views"]
+same generation: true

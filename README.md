@@ -194,7 +194,7 @@ The earlier S00–S15 implementation remains at tag `archive/spec-v0-implementat
 - [Liquid adapter](Documentation/Liquid-Adapter.md)
 - [Dependency policy](Documentation/PORTFOLIO-DEPENDENCY-POLICY.md): how version ranges are chosen
 - [CHANGELOG.md](CHANGELOG.md): notable changes per release
-- [Examples](Examples/): Basics, Blog, CoreOnly, Publication, SQLite, Website
+- [Examples](Examples/): Basics, Blog, CoreOnly, Publication, SQLite, SQLiteBuilder, Website
 - [Archive](Documentation/Archive/README.md): earlier specification packets, no longer binding
 - [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md): how to build, test and propose changes
 - [SECURITY.md](SECURITY.md): how to report a vulnerability

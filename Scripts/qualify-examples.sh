@@ -120,10 +120,19 @@ swift run --package-path Examples/SQLite DatabaseBlog > "$tmp_dir/database-blog.
 cmp "$tmp_dir/database-blog.txt" Examples/SQLite/expected-database-blog.txt
 swift run --package-path Examples/SQLite DatabaseRecords > "$tmp_dir/database-records.txt"
 cmp "$tmp_dir/database-records.txt" Examples/SQLite/expected-database-records.txt
+# The same queries built with Swift-SQL, in a graph of their own.
+swift test --package-path Examples/SQLiteBuilder
+swift run --package-path Examples/SQLiteBuilder BuiltRecords > "$tmp_dir/built-records.txt"
+cmp "$tmp_dir/built-records.txt" Examples/SQLiteBuilder/expected-built-records.txt
+if grep -q '"identity" : "swift-sql"' Examples/SQLite/Package.resolved; then
+  echo 'the plain SQLite example resolved Swift-SQL' >&2; exit 1
+fi
 if grep -Eq '"identity" : "swift-sql(ite)?"' Package.resolved Examples/{Basics,Blog,CoreOnly,Publication,Website}/Package.resolved; then
   echo 'a package without SQLite resolved it' >&2; exit 1
 fi
-grep -A 6 '"identity" : "swift-json"' Examples/SQLite/Package.resolved | grep -q '"version" : "2\.'
+for example in SQLite SQLiteBuilder; do
+  grep -A 6 '"identity" : "swift-json"' "Examples/$example/Package.resolved" | grep -q '"version" : "2\.'
+done
 swift build --package-path Examples/Website
 swift test --package-path Examples/Website
 swift run --package-path Examples/Website --skip-build Website --render-static > "$tmp_dir/static.html"

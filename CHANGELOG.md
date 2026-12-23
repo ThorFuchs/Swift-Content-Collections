@@ -14,6 +14,8 @@ products is stable within a major version.
 - `Examples/SQLite` captures a content project from a SQLite database in one bounded read transaction and loads it with
   the unchanged loader. Records can also come from declared queries whose rows become JSON array files, with exact
   integers and decimals. The root package has no database dependency (ADR 0026).
+- `Examples/SQLiteBuilder` builds the same queries with Swift-SQL and compares them with handwritten SQL. Swift-SQL is
+  pinned to a revision there and is in no other graph (ADR 0027).
 - The lockfiles of the package and its examples select Swift-JSON 2.0.1. The minimum stays
   2.0.0. With 2.0.1, a nested `$schema` that repeats the dialect in effect loads instead of
   failing with `invalidSchema`.
