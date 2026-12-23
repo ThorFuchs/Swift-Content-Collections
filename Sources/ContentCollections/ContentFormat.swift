@@ -54,6 +54,8 @@ public struct ContentLineMap: Sendable {
     private let sourceMap: JSONSourceMap
     private let prefix: [JSONLocationComponent]
     private let lineStarts: [UInt64]
+    /// The entries of `sourceMap` that describe this item. A lookup never scans the rest of the file.
+    private let entries: Range<Int>
 
     /// - Parameters:
     ///   - sourceMap: Source map of the whole parsed file.
@@ -64,21 +66,36 @@ public struct ContentLineMap: Sendable {
         var starts: [UInt64] = [0]
         for (offset, byte) in bytes.enumerated() where byte == 0x0A { starts.append(UInt64(offset + 1)) }
         lineStarts = starts
+        entries = sourceMap.entries.indices
     }
 
-    private init(sourceMap: JSONSourceMap, prefix: [JSONLocationComponent], lineStarts: [UInt64]) {
-        self.sourceMap = sourceMap; self.prefix = prefix; self.lineStarts = lineStarts
+    private init(sourceMap: JSONSourceMap, prefix: [JSONLocationComponent], lineStarts: [UInt64], entries: Range<Int>) {
+        self.sourceMap = sourceMap; self.prefix = prefix; self.lineStarts = lineStarts; self.entries = entries
     }
 
-    func element(_ component: JSONLocationComponent) -> ContentLineMap {
-        ContentLineMap(sourceMap: sourceMap, prefix: prefix + [component], lineStarts: lineStarts)
+    /// One map per direct element of this array, in one pass.
+    ///
+    /// The source map is in parser order: the entries of an element are contiguous and end with the element's own value.
+    /// Looking up every element in the whole map instead would take quadratic time.
+    func elements() -> [ContentLineMap] {
+        var maps: [ContentLineMap] = []
+        var start = entries.lowerBound
+        for position in entries {
+            let entry = sourceMap.entries[position]
+            guard entry.kind == .value, entry.path.count == prefix.count + 1 else { continue }
+            maps.append(ContentLineMap(sourceMap: sourceMap, prefix: entry.path, lineStarts: lineStarts, entries: start..<position + 1))
+            start = position + 1
+        }
+        return maps
     }
 
     /// The line of the value at `path` (relative to the item), or of its nearest mapped ancestor.
     public func line(for path: [JSONLocationComponent]) -> Int? {
         var full = prefix + path
         while true {
-            if let span = try? sourceMap.span(at: full) { return line(forOffset: span.start) }
+            if let entry = sourceMap.entries[entries].last(where: { $0.kind == .value && $0.path == full }) {
+                return line(forOffset: entry.span.start)
+            }
             if full.count <= prefix.count { return nil }
             full.removeLast()
         }
@@ -132,8 +149,9 @@ public struct JSONContentFormat: ContentFormat {
             throw ContentError(.decode, "expected a top-level array (layout: array), found \(ContentPointer.kindName(document.root))",
                                location: ContentLocation(file: context.file, line: lines?.line(for: [])))
         }
+        let elementLines = lines?.elements()
         return elements.enumerated().map { index, element in
-            let itemLines = lines?.element(.index(index))
+            let itemLines = elementLines?[index]
             return ContentDecodedItem(data: element, line: itemLines?.line(for: []), index: index, lines: itemLines)
         }
     }

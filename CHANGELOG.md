@@ -4,6 +4,12 @@ Notable changes to Swift Content Collections. The project follows
 [Semantic Versioning](https://semver.org); from 1.0.0 on, the public API of the library
 products is stable within a major version.
 
+## Unreleased
+
+- Loading records from one JSON array file takes time proportional to its size. Finding the line of each record searched
+  the whole file again, so 5,000 records took about 1.2 seconds instead of 0.15. Results, generations and error
+  locations are unchanged.
+
 ## 1.1.0 (2026-12-23)
 
 Content from a database or another changing source, one captured revision per reload. Code written for 1.0 compiles
