@@ -13,6 +13,8 @@ products is stable within a major version.
   revisions, stale files and a publication that changes during the capture are refused.
 - `PublicationStore` in `Examples/Publication` works with any output and authorization. It moved to the target
   `PublicationControl`, and `DirectoryCapture` is a target as well.
+- `Examples/LiveReader` is an experiment that refreshes a publication when a database reports a commit. It pins an
+  unreleased revision of Swift-SQLite, in a graph of its own; the other examples stay on 1.7.0.
 
 ## 1.1.1 (2026-12-23)
 
