@@ -1,7 +1,5 @@
+import BlogPublication
 import ContentCollections
-import ContentCollectionsMarkdown
-import ContentCollectionsYAML
-import ContentCollectionsTOML
 import ContentCollectionsLiquid
 import Foundation
 import Liquid
@@ -12,17 +10,12 @@ import Darwin
 import Glibc
 #endif
 
-// A small Vapor site rendering Liquid templates from a content snapshot.
+// A small Vapor site rendering Liquid templates from the public snapshot of an editorial project.
 //
 //   swift run Website serve            # http://127.0.0.1:8080
 //
 // In the development environment a watcher reloads content when files change. A broken edit keeps the
-// previous snapshot online and shows the collected errors in a banner until the content is fixed.
-
-let exampleRoot = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../..").standardizedFileURL
-let contentRoot = ProcessInfo.processInfo.environment["CONTENT_ROOT"].map { URL(fileURLWithPath: $0) }
-    ?? exampleRoot.deletingLastPathComponent().appendingPathComponent("Blog/content")
-let templateRoot = exampleRoot.appendingPathComponent("templates")
+// previous output online, with the collected errors in a banner, as long as every record in it is still allowed.
 
 /// Reference-host URL admission, separate from HTML escaping and Markdown trust.
 func admittedAuthorURL(_ text: String) -> String? {
@@ -58,7 +51,10 @@ private enum PreparedArticleTemplates {
 }
 
 /// One fully admitted, immutable set of values used for an entire request.
-struct PreparedGeneration: Sendable {
+///
+/// It is prepared from the public blog alone, so no route, filter, descriptor or lookup can reach an editorial record.
+struct PreparedGeneration: PublishedOutput {
+    let served: PublicAuthorization
     let snapshot: ContentSnapshot
     let liquid: ContentLiquid
     let resident: LiquidSystemEnvironment
@@ -67,16 +63,14 @@ struct PreparedGeneration: Sendable {
     let articleTemplate: LiquidTemplate
     let articleRegistry: LiquidTemplateRegistry
 
-    init(snapshot: ContentSnapshot, templates: [String: String]) throws {
+    init(_ blog: PublicBlog, templates: [String: String]) throws {
+        let snapshot = blog.snapshot
         self.snapshot = snapshot
+        self.served = blog.served
         let liquid = try ContentLiquid(snapshot: snapshot)
         self.liquid = liquid
-        if snapshot.collectionNames.contains("articles") {
-            let markdown = try ContentLiquid.MarkdownPolicy.trustedLocalAuthors(collections: ["articles"])
-            self.resident = try liquid.residentEnvironment(descriptors: ["articles"], markdown: markdown)
-        } else {
-            self.resident = try liquid.residentEnvironment()
-        }
+        let markdown = try ContentLiquid.MarkdownPolicy.trustedLocalAuthors(collections: ["articles"])
+        self.resident = try liquid.residentEnvironment(descriptors: ["articles"], markdown: markdown)
         self.templates = templates
         let urlFilter = LiquidFilter("author_url") { value, _, _ in
             guard case .string(let text) = value, let safe = admittedAuthorURL(text) else { return .null }
@@ -101,50 +95,6 @@ struct PreparedGeneration: Sendable {
     }
 }
 
-/// The current renderable generation and separately managed development diagnostic.
-actor Site {
-    typealias Loader = @Sendable () async throws -> ContentSnapshot
-    typealias Preparation = @Sendable (ContentSnapshot) async throws -> PreparedGeneration
-    private let load: Loader
-    private let prepare: Preparation
-    private var started: UInt64 = 0
-    private var committed: UInt64 = 0
-    private(set) var current: PreparedGeneration?
-    private(set) var failure: String?
-
-    init(root: URL, templates: [String: String] = [:]) {
-        // content.json, re-read on reload, may use json, yaml and markdown (with yaml frontmatter).
-        let formats = ContentFormatRegistry.standard.registeringYAML().registeringTOML().registeringMarkdown(frontmatter: ["yaml": .yaml])
-        let store = ContentStore(root: root, formats: formats)
-        self.load = { try await store.reload() }
-        self.prepare = { snapshot in try PreparedGeneration(snapshot: snapshot, templates: templates) }
-    }
-
-    /// Dependency injection permits deterministic reload and admission tests.
-    init(load: @escaping Loader, prepare: @escaping Preparation) {
-        self.load = load; self.prepare = prepare
-    }
-
-    func reload() async {
-        started += 1
-        let ticket = started
-        do {
-            let snapshot = try await load()
-            let candidate = try await prepare(snapshot)
-            try Task.checkCancellation()
-            if ticket > committed {
-                committed = ticket
-                current = candidate
-                if ticket == started { failure = nil }
-            }
-        } catch {
-            if ticket == started { failure = String(describing: error) }
-        }
-    }
-
-    func capture() -> (PreparedGeneration?, String?) { (current, failure) }
-}
-
 /// Polls the content tree once a second and reloads when any path, size or modification time changes.
 func watch(_ root: URL, site: Site, logger: Logger) async {
     func fingerprint() -> String {
@@ -162,17 +112,9 @@ func watch(_ root: URL, site: Site, logger: Logger) async {
         let current = fingerprint()
         guard current != last else { continue }
         last = current
-        await site.reload()
+        await site.refresh()
         if let failure = await site.failure { logger.warning("content reload failed:\n\(failure)") } else { logger.info("content reloaded") }
     }
-}
-
-func loadTemplates() throws -> [String: String] {
-    var templates: [String: String] = [:]
-    for name in try FileManager.default.contentsOfDirectory(atPath: templateRoot.path) where name.hasSuffix(".liquid") {
-        templates[String(name.dropLast(".liquid".count))] = try String(contentsOf: templateRoot.appendingPathComponent(name), encoding: .utf8)
-    }
-    return templates
 }
 
 func html(_ text: String, status: HTTPResponseStatus = .ok) -> Response {
@@ -189,7 +131,7 @@ func visibleDiagnostic(_ failure: String?, development: Bool) -> String? {
 
 let templates = try loadTemplates()
 let site = Site(root: contentRoot, templates: templates)
-await site.reload()
+await site.refresh()
 if CommandLine.arguments.contains("--render-static") {
     guard let generation = await site.current else { throw Abort(.internalServerError) }
     print(try await generation.renderArticles(), terminator: "")
@@ -209,24 +151,24 @@ func page(_ name: String, generation: PreparedGeneration?, failure: String?, _ v
 }
 
 app.get { _ in
-    let (generation, failure) = await site.capture()
+    let (generation, failure) = await site.state()
     return try await page("index", generation: generation, failure: failure)
 }
 
 app.get("articles") { _ in
-    let (generation, _) = await site.capture()
+    let (generation, _) = await site.state()
     guard let generation else { throw Abort(.serviceUnavailable) }
     return html(try await generation.renderArticles())
 }
 
 app.get("posts", ":id") { request in
-    let (generation, failure) = await site.capture()
+    let (generation, failure) = await site.state()
     guard let id = request.parameters.get("id"), let post = generation?.liquid.entry("posts", id: id) else { throw Abort(.notFound) }
     return try await page("post", generation: generation, failure: failure, [.init("post", post)])
 }
 
 app.get("tags", ":slug") { request in
-    let (generation, failure) = await site.capture()
+    let (generation, failure) = await site.state()
     guard let slug = request.parameters.get("slug"), let liquid = generation?.liquid,
           let tag = liquid.entry("tags", id: slug) else { throw Abort(.notFound) }
     let group = try liquid.snapshot.view("postsByTag").groups?.first { $0.key == .string(slug) }

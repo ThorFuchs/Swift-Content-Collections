@@ -6,11 +6,13 @@ let package = Package(
     platforms: [.macOS(.v15)],
     dependencies: [
         .package(name: "Swift-Content-Collections", path: "../.."),
+        .package(name: "Publication", path: "../Publication"),
         .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "4.0.2"),
         .package(url: "https://github.com/vapor/vapor.git", from: "4.115.0"),
     ],
     targets: [
         .executableTarget(name: "Website", dependencies: [
+            .product(name: "BlogPublication", package: "Publication"),
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
             .product(name: "ContentCollectionsMarkdown", package: "Swift-Content-Collections"),
             .product(name: "ContentCollectionsYAML", package: "Swift-Content-Collections"),
@@ -21,6 +23,8 @@ let package = Package(
         ]),
         .testTarget(name: "WebsiteTests", dependencies: [
             "Website",
+            .product(name: "BlogPublication", package: "Publication"),
+            .product(name: "EditorialFixture", package: "Publication"),
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
             .product(name: "ContentCollectionsLiquid", package: "Swift-Content-Collections"),
             .product(name: "Liquid", package: "Swift-Liquid"),
