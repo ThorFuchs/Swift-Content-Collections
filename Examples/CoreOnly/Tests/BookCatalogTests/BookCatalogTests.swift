@@ -1,5 +1,6 @@
 import BookCatalog
 import ContentCollections
+import Foundation
 import Synchronization
 import Testing
 
@@ -103,6 +104,37 @@ struct BookCatalogTests {
         await gate.release()
         let late = try await older.value
         #expect(await store.current === late)      // the older content is current again
+    }
+
+    @Test("exact prices and large integers reach the typed model; a price as text is refused and the prices stay")
+    func exactPrices() async throws {
+        struct Product: Decodable, Equatable { let sku: String, price: Decimal, stock: Int64 }
+        func tree(_ price: String) throws -> ContentMemoryFileTree {
+            try ContentMemoryFileTree(texts: [
+                "content.json": #"""
+                    {"version":1,"collections":{"products":{"mode":"records","sources":[{"file":"products.json"}],
+                     "format":{"json":{"layout":"array"}},"schema":"product.json","id":{"field":"/sku"}}}}
+                    """#,
+                "product.json": #"""
+                    {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","required":["sku","price","stock"],
+                     "properties":{"sku":{"type":"string"},"price":{"type":"number"},"stock":{"type":"integer"}}}
+                    """#,
+                "products.json": #"[{"sku":"A-1","price":\#(price),"stock":9007199254740993}]"#,
+            ])
+        }
+        // The stock and the last price are values that a detour through Double would change.
+        let trees = Mutex([try tree("19.90"), try tree(#""19.90""#), try tree("12345678901234567.89")])
+        let host = try CatalogHost { trees.withLock { $0.removeFirst() } }
+        func product(_ snapshot: ContentSnapshot) throws -> Product? { try snapshot.entry("products", id: "A-1")?.decode(Product.self) }
+
+        let first = try await host.refresh()
+        #expect(try product(first) == Product(sku: "A-1", price: Decimal(string: "19.90")!, stock: 9_007_199_254_740_993))
+        let failure = await #expect(throws: ContentLoadFailure.self) { try await host.refresh() }
+        #expect(failure?.errors.map(\.code) == [.schemaViolation])
+        #expect(failure?.errors.first?.pointer == "/price")
+        #expect(await host.store.current === first)
+        let third = try await host.refresh()
+        #expect(try product(third)?.price == Decimal(string: "12345678901234567.89")!)
     }
 
     @Test("a cancelled or failed refresh keeps the current snapshot and lets the next one run")

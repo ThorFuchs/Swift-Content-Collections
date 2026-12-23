@@ -1,0 +1,7 @@
+author ann: Ann Example, authors.json:2 [item 0]
+author 007: Bo Sample, authors.json:3 [item 1]
+post p1 by Ann Example
+post p2 by Bo Sample
+other ID inside: authors.json:3 [item 1] [authors]: invalidID: '007' has a field 'slug' of its own; the key is the ID
+same ID inside : authors.json:2 [item 0] [authors]: invalidID: 'ann' has a field 'slug' of its own; the key is the ID
+repeated key   : authors.json:3 [authors]: decode: invalid JSON: duplicate object key

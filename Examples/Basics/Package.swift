@@ -25,6 +25,10 @@ let package = Package(
         .executableTarget(name: "IncompletePages", dependencies: [
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
         ]),
+        .executableTarget(name: "ObjectKeys", dependencies: [
+            .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+            .product(name: "JSON", package: "Swift-JSON"),
+        ]),
         .executableTarget(name: "SourceRevisions", dependencies: [
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
         ]),

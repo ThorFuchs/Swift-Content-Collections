@@ -1,3 +1,4 @@
+import BlogRecords
 import ContentCollections
 import ContentDatabase
 import EditorialFixture
@@ -66,6 +67,54 @@ import Testing
         #expect(try allFiles(first.files) == ["a.txt": [1], "old.txt": [1]])
         #expect(second.revision == "r2")
         #expect(try allFiles(second.files) == ["a.txt": [2], "new.txt": [2]])
+    }
+
+    /// Settings (a file), authors and posts (rows) change together in R2 while the read of R1 is open.
+    @Test func concurrentCommitOfFilesAndRows() async throws {
+        let scratch = try Scratch(), editor = try await ContentDatabase.open(path: scratch.path("c.sqlite"))
+        func files(_ title: String) throws -> [String: [UInt8]] {
+            var files = BlogRecords.files
+            let manifest = String(decoding: try #require(files["content.json"]), as: UTF8.self)
+            files["content.json"] = Array(manifest.replacingOccurrences(of: #""collections":{"#, with: #"""
+                "collections":{"site":{"mode":"document","sources":[{"file":"site.json"}],"schema":"schemas/site.schema.json"},
+                """#).utf8)
+            files["schemas/site.schema.json"] = Array(#"{"type":"object","required":["title"]}"#.utf8)
+            files["site.json"] = Array(#"{"title":"\#(title)"}"#.utf8)
+            return files
+        }
+        try await editor.commit(revision: "r1", files: try files("One"), changes: [
+            .author("ann", "Ann One"), .post("p1", "Post One", date: "2026-01-01", author: "ann")])
+        let capture = BlogRecords.capture()
+        let source = try await SQLiteSource.open(capture.configuration(path: scratch.path("c.sqlite"), mode: .live))
+        let started = Signal(), committed = Signal(), second = try files("Two")
+        let writer = Task {
+            #expect(started.wait())
+            try await editor.commit(revision: "r2", files: second, changes: [
+                .author("ann", "Ann Two"), .author("bo", "Bo Two"), .post("p1", "Post Two", date: "2026-01-01", author: "bo"),
+                .post("p2", "Second Post", date: "2026-01-02", author: "ann")])
+            committed.raise()
+        }
+        let rows = try await source.read(limits: SQLiteOperationLimits(timeout: .seconds(30), maxInstructions: 1_000_000)) { (tx) throws(SQLiteError) in
+            _ = try tx.queryRaw(ContentCapture.revisionSQL)
+            started.raise()
+            let didCommit = committed.wait()
+            return (didCommit, try capture.read(tx))
+        }
+        try await writer.value
+        #expect(rows.0)
+        let trees = [try capture.content(from: rows.1).files, try await capture.capture(from: source).files]
+        await source.close(); await editor.close()
+
+        var found: [[String]] = []
+        for tree in trees {
+            let snapshot = try await ContentStore(files: tree).reload()
+            found.append(["\(try snapshot.document("site").data)"] + (try snapshot.records("articles").map { "\($0.data)" }))
+        }
+        #expect(found == [
+            [#"{"title":"One"}"#, #"{"headline":"Post One","date":"2026-01-01","authorName":"Ann One","tagLabels":[]}"#],
+            [#"{"title":"Two"}"#, #"{"headline":"Post Two","date":"2026-01-01","authorName":"Bo Two","tagLabels":[]}"#,
+             #"{"headline":"Second Post","date":"2026-01-02","authorName":"Ann Two","tagLabels":[]}"#],
+        ])
     }
 
     @Test func failedCaptureKeepsTheActiveGeneration() async throws {
