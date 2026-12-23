@@ -36,6 +36,11 @@ REFERENCES = {
     'results/website-static.html': 'Examples/Blog/expected-materialized.html',
     'results/website-route.html': 'Examples/Blog/expected-materialized.html',
 }
+# Only if the documented source has the reference file (since 1.1).
+OPTIONAL_REFERENCES = {
+    'results/database-catalog.txt': 'Examples/SQLite/expected-database-catalog.txt',
+    'results/incomplete-pages.txt': 'Examples/Basics/expected-incomplete-pages.txt',
+}
 LEAKS = re.compile(r'/Users/|/home/[a-z]|/root/|/__w/|/tmp/|file://|localhost:'
                    r'|gh[pousr]_[A-Za-z0-9]{30}|github_pat_|PRIVATE KEY')
 
@@ -156,7 +161,8 @@ class Checker:
                 self.expect(label in read(path), 'version', f'{os.path.relpath(path, self.site)}: the header names another version')
 
     def results(self):
-        for output, reference in REFERENCES.items():
+        optional = {o: r for o, r in OPTIONAL_REFERENCES.items() if os.path.isfile(os.path.join(self.args.source, r))}
+        for output, reference in {**REFERENCES, **optional}.items():
             with open(os.path.join(self.site, output), 'rb') as a, open(os.path.join(self.args.source, reference), 'rb') as b:
                 self.expect(a.read() == b.read(), 'results', f'{output} differs from {reference}')
         for revision in (1, 2, 3):
