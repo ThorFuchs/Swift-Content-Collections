@@ -3,6 +3,7 @@ import ContentCollections
 import ContentCollectionsLiquid
 import Foundation
 import Liquid
+import PublicationControl
 import Vapor
 #if canImport(Darwin)
 import Darwin
@@ -54,6 +55,8 @@ private enum PreparedArticleTemplates {
 ///
 /// It is prepared from the public blog alone, so no route, filter, descriptor or lookup can reach an editorial record.
 struct PreparedGeneration: PublishedOutput {
+    typealias Source = any ContentFileTree
+
     let served: PublicAuthorization
     let snapshot: ContentSnapshot
     let liquid: ContentLiquid

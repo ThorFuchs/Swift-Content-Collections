@@ -1,6 +1,7 @@
 import BlogPublication
 import ContentCollections
 import EditorialFixture
+import PublicationControl
 import Synchronization
 import Testing
 
@@ -59,6 +60,8 @@ struct PublicationStoreTests {
         live.edit { $0["schemas/post.schema.json"] = "{"; $0["posts/archive.md"] = withdrawnArchive }
         await store.refresh()
         #expect(await store.current == nil)
+        // The complete output of before is still there for operators, but nothing serves it.
+        #expect(try await store.lastPrepared?.snapshot.entry("posts", id: "archive") != nil)
         let repaired = try EditorialFixture.files()["schemas/post.schema.json"]
         live.edit { $0["schemas/post.schema.json"] = repaired }
         await store.refresh()

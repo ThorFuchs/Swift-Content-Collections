@@ -8,6 +8,11 @@ extension ContentMemoryFileTree {
     /// This does not make a directory atomic: if something writes while the copy is made, the copy can mix two
     /// states. Switch between complete directories if that matters.
     public static func capture(_ directory: URL, limits: ContentLimits = .default) throws -> ContentMemoryFileTree {
+        try ContentMemoryFileTree(captureFiles(directory, limits: limits))
+    }
+
+    /// The same copy as bytes by path, for a host that checks or combines files before it builds a tree.
+    public static func captureFiles(_ directory: URL, limits: ContentLimits = .default) throws -> [String: [UInt8]] {
         var files: [String: [UInt8]] = [:]
         var pending = [(url: directory, path: "")]
         var total = 0, visited = 0
@@ -43,6 +48,6 @@ extension ContentMemoryFileTree {
                 }
             }
         }
-        return try ContentMemoryFileTree(files)
+        return files
     }
 }
