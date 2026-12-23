@@ -124,6 +124,37 @@ struct ErrorTests {
         #expect(layout.codes == [.decode])
     }
 
+    @Test("array records: every element reports its own lines, also for nested, repeated and missing values")
+    func arrayLines() async throws {
+        let schema = #"""
+            {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","required":["a"],
+             "properties":{"a":{"type":"array","items":{"type":"object","properties":{"b":{"type":"string"}}}}}}
+            """#
+        // Elements 0, 1 and 3 have the same paths inside; element 1 repeats the shape of the file itself.
+        let text = """
+            [
+              {"a": [{"b": "x"},
+                     {"b": 1}]},
+              {
+                "a": [
+                  {"b": 2}, {"b": "y"},
+                  {"b":
+                    3}
+                ]
+              },
+              {
+                "c": []
+              },
+              {"a": [], "c": {"a": [{"b": 4}]}}, {"a": 5},
+              6
+            ]
+            """
+        let content = try TempContent(["schema.json": schema, "items.json": text])
+        let failure = try #require(await content.failure(records(sources: [.file("items.json")], format: .json(layout: .array))))
+        let found = failure.errors.map { "\($0.location?.index ?? -1) \($0.pointer ?? "-") \($0.location?.line ?? -1)" }
+        #expect(found == ["0 /a/1/b 3", "1 /a/0/b 6", "1 /a/2/b 8", "2  11", "4 /a 14", "5  15"])
+    }
+
     @Test("invalidSchema: schema that is not JSON or not a valid Draft 2020-12 schema")
     func invalidSchema() async throws {
         let content = try TempContent([
