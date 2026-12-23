@@ -4,11 +4,14 @@ Notable changes to Swift Content Collections. The project follows
 [Semantic Versioning](https://semver.org); from 1.0.0 on, the public API of the library
 products is stable within a major version.
 
-## Unreleased
+## 1.1.1 (2026-12-23)
+
+Faster loading of large JSON array files. API, results, generations and error locations are the same as in 1.1.0.
 
 - Loading records from one JSON array file takes time proportional to its size. Finding the line of each record searched
-  the whole file again, so 5,000 records took about 1.2 seconds instead of 0.15. Results, generations and error
-  locations are unchanged.
+  the whole file again. In a measurement with 5,000 small records, a load takes 0.14 seconds instead of 1.25. Rows
+  captured from a database, as in `Examples/SQLite`, are loaded from such files.
+- `Examples/Basics` shows how a host turns the keys of a JSON object into record IDs (`ObjectKeys`).
 
 ## 1.1.0 (2026-12-23)
 
