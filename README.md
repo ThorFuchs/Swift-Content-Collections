@@ -21,7 +21,7 @@ an app. A failed load changes nothing: the previous snapshot stays in place.
 
 **[Website and API reference](https://thorfuchs.github.io/Swift-Content-Collections/)** · [Try the book catalog](https://thorfuchs.github.io/Swift-Content-Collections/#catalog) · [Get started](https://thorfuchs.github.io/Swift-Content-Collections/#get-started)
 
-> **Status:** 1.1.0, stable. See [CHANGELOG.md](CHANGELOG.md).
+> **Status:** 1.1.1, stable. See [CHANGELOG.md](CHANGELOG.md).
 > [SPEC.md](Documentation/SPEC.md) is the binding specification.
 
 ## Products
@@ -54,7 +54,7 @@ Add the package to your `Package.swift`:
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/ThorFuchs/Swift-Content-Collections.git", from: "1.1.0"),
+    .package(url: "https://github.com/ThorFuchs/Swift-Content-Collections.git", from: "1.1.1"),
 ],
 targets: [
     .target(name: "App", dependencies: [
@@ -71,7 +71,7 @@ and `CLI`, both on by default. A package that only loads content turns them off 
 resolves neither Swift-Liquid nor swift-argument-parser:
 
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-Content-Collections.git", from: "1.1.0", traits: []),
+.package(url: "https://github.com/ThorFuchs/Swift-Content-Collections.git", from: "1.1.1", traits: []),
 ```
 
 See [Examples/CoreOnly](Examples/CoreOnly) and
