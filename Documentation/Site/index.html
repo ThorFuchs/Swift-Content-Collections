@@ -170,7 +170,7 @@
         </div>
         <div>
           <p>In the <em>live read</em>, the source moves from A to B after the first item. The result has the old price of <code>a</code> in the new format, and matches neither revision. The <em>captured</em> tree gives exactly revision A, although the same change arrives.</p>
-          <p>The book catalog does this with <a href="{{src:Examples/CoreOnly/Sources/BookCatalog/Catalog.swift}}"><code>RevisionedSource</code></a>, which swaps the whole tree between two reloads.</p>
+          <p>The <a href="{{src:Examples/CoreOnly/Sources/BookCatalog/Catalog.swift}}">book catalog</a> does this too: each reload gets a complete copy of one revision.</p>
           <p class="links"><a href="{{src:Examples/Basics/Sources/SourceRevisions/main.swift}}">Program with its input</a> · <a href="results/source-revisions.txt">Output</a> · <a href="{{symbol:ContentCollections/contentfiletree}}">ContentFileTree (DocC)</a> · <a href="{{src:Documentation/SPEC.md}}#41-file-trees">Specification</a></p>
         </div>
       </div>

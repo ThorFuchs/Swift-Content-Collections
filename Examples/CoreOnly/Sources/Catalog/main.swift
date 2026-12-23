@@ -1,6 +1,7 @@
 import BookCatalog
 import ContentCollections
 import Foundation
+import Synchronization
 
 // A native Swift client: typed reads from immutable snapshots, no template engine, no server.
 // Usage: swift run Catalog
@@ -15,28 +16,31 @@ func fail(_ message: String) -> Never {
     exit(1)
 }
 
-let source = RevisionedSource(try CatalogContent.revision1())
-let store = ContentStore(files: source)
+// The app's data. In practice a database, a download or a directory; the host copies one revision per refresh.
+let source = Mutex(try CatalogContent.revision1())
+let host = try CatalogHost { source.withLock { $0 } }
 
 // Revision 1: a valid generation.
-let first = try await store.reload()
+let first = try await host.refresh()
 show("revision 1", try CatalogPage(first))
 
 // Revision 2: a book refers to an author that does not exist. Nothing is published.
-source.publish(try CatalogContent.revision2())
+let broken = try CatalogContent.revision2()
+source.withLock { $0 = broken }
 do {
-    _ = try await store.reload()
+    _ = try await host.refresh()
     fail("revision 2 unexpectedly loaded")
 } catch let failure as ContentLoadFailure {
     print("revision 2 rejected:")
     for error in failure.errors { print("  \(error)") }
 }
-guard await store.current === first else { fail("the failed reload replaced the current snapshot") }
+guard await host.store.current === first else { fail("the failed reload replaced the current snapshot") }
 print("current generation unchanged after the failed reload: true")
 
 // Revision 3: the author exists. A new generation is published; the old snapshot stays readable.
-source.publish(try CatalogContent.revision3())
-let third = try await store.reload()
-guard await store.current === third, third.generation != first.generation else { fail("revision 3 was not published") }
+let repaired = try CatalogContent.revision3()
+source.withLock { $0 = repaired }
+let third = try await host.refresh()
+guard await host.store.current === third, third.generation != first.generation else { fail("revision 3 was not published") }
 show("revision 3", try CatalogPage(third))
 show("revision 1, still readable", try CatalogPage(first))

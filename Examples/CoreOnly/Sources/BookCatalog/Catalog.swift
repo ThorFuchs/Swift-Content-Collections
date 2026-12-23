@@ -1,5 +1,4 @@
 import ContentCollections
-import Synchronization
 
 /// Typed models a native client decodes from validated entries. The schemas guarantee the shapes.
 public struct Book: Decodable, Sendable, Equatable {
@@ -43,23 +42,36 @@ public struct CatalogPage: Sendable, Equatable {
     }
 }
 
-/// A host-side source whose current revision can be replaced between reloads.
+/// Owns the catalog's snapshots: captures the source, reloads, and does both strictly one after the other.
 ///
-/// The tree is swapped as a whole, never file by file. This stands in for a host that owns the persistent
-/// data (a directory, a database, a download) and decides when a new revision is complete. Publish only
-/// between reloads: a load reads many files, and a swap in the middle of one could mix two revisions.
-public final class RevisionedSource: ContentFileTree {
-    private let current: Mutex<ContentMemoryFileTree>
+/// `capture` returns an immutable copy of one source revision. It may suspend, for example to read a database. The
+/// place in the queue is taken before the first suspension, and a refresh starts to capture only when the one before it
+/// has published or failed. An older capture can therefore never reach the store after a newer one. The actor alone
+/// would not ensure that: while one `refresh` awaits, another can enter.
+public actor CatalogHost {
+    public typealias Capture = @Sendable () async throws -> ContentMemoryFileTree
 
-    public init(_ tree: ContentMemoryFileTree) { current = Mutex(tree) }
+    /// The current snapshot, its history of publications and the rules for failed reloads.
+    public nonisolated let store: ContentStore
+    private let capture: Capture
+    private var last: Task<Void, Never>?
 
-    public func publish(_ tree: ContentMemoryFileTree) { current.withLock { $0 = tree } }
-
-    public func entries(inDirectory path: [String], maximumEntries: Int) throws -> [ContentFileTreeEntry] {
-        try current.withLock { $0 }.entries(inDirectory: path, maximumEntries: maximumEntries)
+    public init(capture: @escaping Capture) throws {
+        // Every reload brings its own files, so the store's own tree stays empty.
+        store = ContentStore(files: try ContentMemoryFileTree([:]))
+        self.capture = capture
     }
 
-    public func readFile(at path: [String], maximum: Int) throws -> [UInt8] {
-        try current.withLock { $0 }.readFile(at: path, maximum: maximum)
+    /// Captures one revision and publishes it. A failure or cancellation keeps the current snapshot.
+    @discardableResult
+    public func refresh() async throws -> ContentSnapshot {
+        let previous = last
+        let refresh = Task { [store, capture] in
+            await previous?.value
+            try Task.checkCancellation()
+            return try await store.reload(files: try await capture())
+        }
+        last = Task { _ = await refresh.result }
+        return try await withTaskCancellationHandler { try await refresh.value } onCancel: { refresh.cancel() }
     }
 }

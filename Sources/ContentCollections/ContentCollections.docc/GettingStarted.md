@@ -67,3 +67,31 @@ A server keeps one ``ContentStore``. ``ContentStore/reload()`` builds a new snap
 and publishes it only when it is complete; readers keep the snapshot they started with.
 Compare ``ContentSnapshot/generation`` values to tell whether content changed, for
 example for an `ETag`.
+
+### Give each reload one revision of the source
+
+A load reads files one after another. If the source changes meanwhile, the result can mix two states. A host
+therefore captures the source first and passes the copy to ``ContentStore/reload(files:)``:
+
+```swift
+let store = ContentStore(files: try capture())
+try await store.reload()
+// Later, when the source has changed:
+try await store.reload(files: try capture())
+```
+
+Three things are easy to confuse:
+
+- The **source revision** is your name for a state of the source, for example a commit or a database transaction. The
+  library never sees it.
+- The **generation** identifies content. Equal configuration and equal bytes give an equal
+  ``ContentSnapshot/generation``, so going back to old content goes back to an old generation. Generations have no order.
+- The **publication order** is the order in which the store admits reloads. A reload that was admitted earlier and
+  finishes later does not replace a newer snapshot; it still returns its own.
+
+Returning a snapshot is therefore not the same as publishing it. Read ``ContentStore/current`` or
+``ContentStore/snapshots()`` for the active one.
+
+If capturing is asynchronous, two captures can overlap and the older one can reach the store last. The store cannot
+tell. Run capture and reload one after the other, as `CatalogHost` in `Examples/CoreOnly` does, or number the attempts
+before the first `await` and check the number before activating a result.
