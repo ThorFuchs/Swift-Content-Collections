@@ -111,6 +111,8 @@ cmp "$tmp_dir/prepared.txt" Examples/Blog/expected-prepared.txt
 swift test --package-path Examples/Blog
 swift run --package-path Examples/Basics DirectoryMetadata > "$tmp_dir/directory-metadata.txt"
 cmp "$tmp_dir/directory-metadata.txt" Examples/Basics/expected-directory-metadata.txt
+swift run --package-path Examples/Basics IncompletePages > "$tmp_dir/incomplete-pages.txt"
+cmp "$tmp_dir/incomplete-pages.txt" Examples/Basics/expected-incomplete-pages.txt
 # The public read model: no private value in any output, and what a failed refresh keeps or drops.
 swift run --package-path Examples/Publication PublicBlog > "$tmp_dir/public-blog.txt"
 cmp "$tmp_dir/public-blog.txt" Examples/Publication/expected-public-blog.txt
@@ -125,6 +127,11 @@ swift run --package-path Examples/SQLite DatabaseBlog > "$tmp_dir/database-blog.
 cmp "$tmp_dir/database-blog.txt" Examples/SQLite/expected-database-blog.txt
 swift run --package-path Examples/SQLite DatabaseRecords > "$tmp_dir/database-records.txt"
 cmp "$tmp_dir/database-records.txt" Examples/SQLite/expected-database-records.txt
+swift run --package-path Examples/SQLite DatabaseCatalog > "$tmp_dir/database-catalog.txt"
+cmp "$tmp_dir/database-catalog.txt" Examples/SQLite/expected-database-catalog.txt
+if grep -Eq '"identity" : "(swift-liquid|swift-argument-parser|vapor)"' Examples/SQLite/Package.resolved; then
+  echo 'the native catalog resolved a template engine, the CLI or a server' >&2; exit 1
+fi
 # The same queries built with Swift-SQL, in a graph of their own.
 swift test --package-path Examples/SQLiteBuilder
 swift run --package-path Examples/SQLiteBuilder BuiltRecords > "$tmp_dir/built-records.txt"
@@ -132,7 +139,7 @@ cmp "$tmp_dir/built-records.txt" Examples/SQLiteBuilder/expected-built-records.t
 if grep -q '"identity" : "swift-sql"' Examples/SQLite/Package.resolved; then
   echo 'the plain SQLite example resolved Swift-SQL' >&2; exit 1
 fi
-if grep -Eq '"identity" : "swift-sql(ite)?"' Package.resolved Examples/{Basics,Blog,CoreOnly,Publication,Website}/Package.resolved; then
+if grep -Eq '"identity" : "swift-sql(ite)?"' Package.resolved Examples/{Basics,Blog,CoreOnly,Publication}/Package.resolved; then
   echo 'a package without SQLite resolved it' >&2; exit 1
 fi
 for example in SQLite SQLiteBuilder; do
@@ -140,41 +147,53 @@ for example in SQLite SQLiteBuilder; do
 done
 swift build --package-path Examples/Website
 swift test --package-path Examples/Website
-swift run --package-path Examples/Website --skip-build Website --render-static > "$tmp_dir/static.html"
-cmp "$tmp_dir/static.html" Examples/Blog/expected-materialized.html
-swift run --package-path Examples/Website --skip-build Website serve --hostname 127.0.0.1 --port 18081 > "$tmp_dir/website.log" 2>&1 &
-website_pid=$!
-for attempt in {1..30}; do
-  if { exec 3<>/dev/tcp/127.0.0.1/18081; } 2>/dev/null; then
-    printf 'GET / HTTP/1.0\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3
-    cat <&3 > "$tmp_dir/response"
-    exec 3>&-
-    break
-  fi
-  if ! kill -0 "$website_pid" 2>/dev/null; then
+# The site twice: from the content directory and from a database that holds the same project.
+swift run --package-path Examples/SQLite ImportBlog "$tmp_dir/blog.sqlite"
+# check_website PORT [NAME=VALUE...]: static output and HTTP response are the reference, byte for byte.
+check_website() {
+  local port="$1"; shift
+  rm -f "$tmp_dir/response"
+  env "$@" swift run --package-path Examples/Website --skip-build Website --render-static > "$tmp_dir/static.html"
+  cmp "$tmp_dir/static.html" Examples/Blog/expected-materialized.html
+  env "$@" swift run --package-path Examples/Website --skip-build Website serve --hostname 127.0.0.1 --port "$port" > "$tmp_dir/website.log" 2>&1 &
+  website_pid=$!
+  for attempt in {1..30}; do
+    if { exec 3<>"/dev/tcp/127.0.0.1/$port"; } 2>/dev/null; then
+      printf 'GET / HTTP/1.0\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3
+      cat <&3 > "$tmp_dir/response"
+      exec 3>&-
+      break
+    fi
+    if ! kill -0 "$website_pid" 2>/dev/null; then
+      cat "$tmp_dir/website.log" >&2
+      exit 1
+    fi
+    sleep 1
+  done
+  if [[ ! -f "$tmp_dir/response" ]] ||
+     ! head -n 1 "$tmp_dir/response" | grep -Eq '^HTTP/1\.[01] 200' ||
+     ! grep -q 'Hello, collections' "$tmp_dir/response"; then
     cat "$tmp_dir/website.log" >&2
+    if [[ -f "$tmp_dir/response" ]]; then cat "$tmp_dir/response" >&2; fi
+    echo 'Website did not render the expected post' >&2
     exit 1
   fi
-  sleep 1
-done
-if [[ ! -f "$tmp_dir/response" ]] ||
-   ! head -n 1 "$tmp_dir/response" | grep -Eq '^HTTP/1\.[01] 200' ||
-   ! grep -q 'Hello, collections' "$tmp_dir/response"; then
-  cat "$tmp_dir/website.log" >&2
-  if [[ -f "$tmp_dir/response" ]]; then cat "$tmp_dir/response" >&2; fi
-  echo 'Website did not render the expected post' >&2
-  exit 1
-fi
-exec 4<>/dev/tcp/127.0.0.1/18081
-printf 'GET /articles HTTP/1.0\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&4
-IFS= read -r response_status <&4
-if [[ ! "$response_status" =~ ^HTTP/1\.[01][[:space:]]200 ]]; then
-  echo "Unexpected articles response: $response_status" >&2
-  exit 1
-fi
-while IFS= read -r response_header <&4; do
-  [[ "$response_header" == $'\r' ]] && break
-done
-cat <&4 > "$tmp_dir/http-articles.html"
-exec 4>&-
-cmp "$tmp_dir/static.html" "$tmp_dir/http-articles.html"
+  exec 4<>"/dev/tcp/127.0.0.1/$port"
+  printf 'GET /articles HTTP/1.0\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&4
+  IFS= read -r response_status <&4
+  if [[ ! "$response_status" =~ ^HTTP/1\.[01][[:space:]]200 ]]; then
+    echo "Unexpected articles response: $response_status" >&2
+    exit 1
+  fi
+  while IFS= read -r response_header <&4; do
+    [[ "$response_header" == $'\r' ]] && break
+  done
+  cat <&4 > "$tmp_dir/http-articles.html"
+  exec 4>&-
+  cmp "$tmp_dir/static.html" "$tmp_dir/http-articles.html"
+  kill "$website_pid" 2>/dev/null || true
+  wait "$website_pid" 2>/dev/null || true
+  website_pid=""
+}
+check_website 18081
+check_website 18082 CONTENT_DATABASE="$tmp_dir/blog.sqlite"

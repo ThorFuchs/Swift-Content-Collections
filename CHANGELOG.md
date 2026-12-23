@@ -20,6 +20,8 @@ products is stable within a major version.
   locations and pointers are unchanged.
 - A new DocC article explains the difference between preparing, listing and publishing records. `Examples/Blog` shows a
   prepared article in Swift and Liquid, and `Examples/Basics` shows directory metadata as host code.
+- `Examples/Website` can read its project from a SQLite database (`CONTENT_DATABASE`), and `Examples/SQLite` runs the
+  native catalog of `Examples/CoreOnly` on tables. `Examples/Basics` shows why a host must check a paged download itself.
 - The lockfiles of the package and its examples select Swift-JSON 2.0.1. The minimum stays
   2.0.0. With 2.0.1, a nested `$schema` that repeats the dialect in effect loads instead of
   failing with `invalidSchema`.

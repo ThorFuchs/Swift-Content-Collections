@@ -1,0 +1,4 @@
+complete source : published; 4 products
+failed page     : refused, page 2 cannot be fetched; 4 products
+changed source  : refused, the source changed between two pages; 4 products
+lenient capture : published without any error; 2 products

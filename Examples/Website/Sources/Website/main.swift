@@ -95,9 +95,15 @@ struct PreparedGeneration: PublishedOutput {
     }
 }
 
-/// Polls the content tree once a second and reloads when any path, size or modification time changes.
-func watch(_ root: URL, site: Site, logger: Logger) async {
+/// Polls the content once a second and reloads when any path, size or modification time changes.
+func watch(_ root: URL, database: String?, site: Site, logger: Logger) async {
     func fingerprint() -> String {
+        if let database {   // a commit changes the database file or its write-ahead log
+            return [database, database + "-wal"].map { path in
+                let attributes = try? FileManager.default.attributesOfItem(atPath: path)
+                return "\(attributes?[.size] ?? -1)|\((attributes?[.modificationDate] as? Date)?.timeIntervalSince1970 ?? 0)"
+            }.joined(separator: "\n")
+        }
         guard let walker = FileManager.default.enumerator(at: root, includingPropertiesForKeys: [.contentModificationDateKey, .fileSizeKey]) else { return "" }
         var lines: [String] = []
         for case let url as URL in walker {
@@ -130,7 +136,7 @@ func visibleDiagnostic(_ failure: String?, development: Bool) -> String? {
 }
 
 let templates = try loadTemplates()
-let site = Site(root: contentRoot, templates: templates)
+let site = contentDatabase.map { Site(database: $0, templates: templates) } ?? Site(root: contentRoot, templates: templates)
 await site.refresh()
 if CommandLine.arguments.contains("--render-static") {
     guard let generation = await site.current else { throw Abort(.internalServerError) }
@@ -176,7 +182,7 @@ app.get("tags", ":slug") { request in
     return try await page("tag", generation: generation, failure: failure, [.init("tag", tag), .init("posts", .array(posts))])
 }
 
-let watcher = isDevelopment ? Task { await watch(contentRoot, site: site, logger: app.logger) } : nil
+let watcher = isDevelopment ? Task { await watch(contentRoot, database: contentDatabase, site: site, logger: app.logger) } : nil
 try await app.execute()
 watcher?.cancel()
 try await app.asyncShutdown()

@@ -112,3 +112,11 @@ jobs:
           for scheme in ContentCollections ContentCollectionsMarkdown ContentCollectionsYAML ContentCollectionsTOML ContentCollectionsCSV ContentCollectionsLiquid; do
             xcodebuild -scheme "$scheme" -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/ios" build -quiet
           done
+      # SQLite comes from the system here and is compiled from source on Linux, so these tests run on both.
+      - name: SQLite examples on macOS
+        run: |
+          swift test --package-path Examples/SQLite --force-resolved-versions
+          swift test --package-path Examples/SQLiteBuilder --force-resolved-versions
+      - name: Build the SQLite capture for iOS
+        working-directory: Examples/SQLite
+        run: xcodebuild -scheme SQLiteContent -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/ios-sqlite" build -quiet

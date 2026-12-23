@@ -10,6 +10,7 @@ swift run IDLookup               # how ID values become lookup keys and referenc
 swift run SourceRevisions        # a source that changes during a load vs a captured tree (SPEC §4.1)
 swift run ResidentLiquid         # the same validated data in Liquid's closed-system profile
 swift run DirectoryMetadata      # fields inherited from directories, as host code; output: expected-directory-metadata.txt
+swift run IncompletePages        # why a host must check a paged download itself; output: expected-incomplete-pages.txt
 swift run TabSeparated           # tab-separated records from ./catalog, configured in Swift and in a manifest
 ```
 
@@ -22,5 +23,7 @@ swift run TabSeparated           # tab-separated records from ./catalog, configu
 - Whole fields are inherited. Nested objects and arrays are not merged.
 - An error in an inherited value names the post, not the `_meta.json` it came from.
 - The schema describes the merged record. The library does not report which file a field came from.
+
+`IncompletePages` downloads products from a simulated paged source. If a page is missing, the rest is still valid content, and the loader publishes it without an error. The host has to collect every page of one revision first and compare the count. Only then does it call `reload(files:)`.
 
 Break a file (for example set `"name": 7` in `content/authors/ada.json`) to see the collected errors with file, line, JSON Pointer and schema location. No snapshot is produced while any error remains.

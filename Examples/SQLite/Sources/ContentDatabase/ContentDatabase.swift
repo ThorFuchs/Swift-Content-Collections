@@ -31,6 +31,9 @@ public struct ContentDatabase: Sendable {
             ) STRICT;
             CREATE TABLE products (sku TEXT PRIMARY KEY, name TEXT NOT NULL, price TEXT NOT NULL, stock INTEGER, note TEXT) STRICT;
             """),
+        SQLiteMigration(version: 3, name: "books", sql: """
+            CREATE TABLE books (id TEXT PRIMARY KEY, title TEXT NOT NULL, author TEXT NOT NULL, year INTEGER NOT NULL, shelf_note TEXT) STRICT;
+            """),
     ]
 
     /// One statement of a commit, with its values bound in order.
