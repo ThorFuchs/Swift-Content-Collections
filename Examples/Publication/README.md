@@ -52,6 +52,9 @@ ID. A draft is found by neither.
 
 `PublicationStore` compares what it serves with what is allowed now:
 
+`PublicationStore` is a target of its own (`PublicationControl`) and does not know the blog. [Examples/Reader](../Reader/README.md)
+uses it with another output and another permission.
+
 | The refresh fails, and … | Then |
 |---|---|
 | the flags were read and still allow every served record | the last output stays |

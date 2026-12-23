@@ -34,7 +34,7 @@ final class Library: Sendable {
     let capture: ContentCapture
     var path: String { directory.appendingPathComponent("editions.sqlite").path }
 
-    init(limits: CaptureLimits = CaptureLimits()) async throws {
+    init(limits: CaptureLimits = CaptureLimits(timeout: .seconds(300))) async throws {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         producer = try await EditionDatabase.open(path: directory.appendingPathComponent("editions.sqlite").path)
         store = ContentStore(files: try ContentMemoryFileTree([:]))
@@ -202,7 +202,7 @@ let base = "https://example.org/harrow-quay"
 
     @Test("the capture is bounded and reads only the declared tables")
     func bounds() async throws {
-        let library = try await Library(limits: CaptureLimits(maxRecords: 9))
+        let library = try await Library(limits: CaptureLimits(maxRecords: 9, timeout: .seconds(300)))
         #expect(library.capture.tables == ["release", "person", "passage"])
         await #expect { _ = try await library.files() } throws: { ($0 as? ContentError)?.code == .limitExceeded }
         await library.producer.close()

@@ -1,11 +1,14 @@
 import ContentCollections
 import JSON
+import PublicationControl
 
 /// The public read model: a second, complete snapshot that holds nothing but permitted records and fields.
 ///
 /// Lists, groups, detail pages, ID lookups, references, Liquid and exports all read `snapshot`. There is no path
 /// back to the editorial snapshot, because the public one was loaded from files that never contained the rest.
 public struct PublicBlog: PublishedOutput {
+    public typealias Source = any ContentFileTree
+
     public let snapshot: ContentSnapshot
     public let served: PublicAuthorization
 
