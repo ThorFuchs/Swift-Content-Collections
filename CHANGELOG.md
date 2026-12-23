@@ -4,25 +4,37 @@ Notable changes to Swift Content Collections. The project follows
 [Semantic Versioning](https://semver.org); from 1.0.0 on, the public API of the library
 products is stable within a major version.
 
-## Unreleased
+## 1.1.0 (2026-12-23)
+
+Content from a database or another changing source, one captured revision per reload. Code written for 1.0 compiles
+unchanged, and the dependencies and platforms are the same.
+
+### Library
 
 - `ContentStore.reload(files:)` loads one reload from a file tree that the host captured for it. The next `reload()`
   uses the store's own files again (ADR 0025).
-- `Examples/Publication` derives one public snapshot from an editorial project and `Examples/Website` serves only
-  that: lists, detail pages, references, prepared articles and exports apply the same rule. Drafts and withdrawn posts
-  no longer have a detail page in the example site. The library and the CLI are unchanged.
+- Errors in a prepared record also name the source collection and entry: `(prepared from 'posts' entry 'hello')`. Codes,
+  locations and pointers are unchanged. Code that compares whole messages has to be adapted.
+- A new DocC article explains the difference between preparing, listing and publishing records.
+
+### Examples
+
+These are packages to read and copy, not products. The library has no database dependency.
+
 - `Examples/SQLite` captures a content project from a SQLite database in one bounded read transaction and loads it with
   the unchanged loader. Records can also come from declared queries whose rows become JSON array files, with exact
-  integers and decimals. The root package has no database dependency (ADR 0026).
+  integers and decimals (ADR 0026). It also runs the native catalog of `Examples/CoreOnly` on tables.
 - `Examples/SQLiteBuilder` builds the same queries with Swift-SQL and compares them with handwritten SQL. Swift-SQL is
   pinned to a revision there and is in no other graph (ADR 0027).
-- Errors in a prepared record also name the source collection and entry: `(prepared from 'posts' entry 'hello')`. Codes,
-  locations and pointers are unchanged.
-- A new DocC article explains the difference between preparing, listing and publishing records. `Examples/Blog` shows a
-  prepared article in Swift and Liquid, and `Examples/Basics` shows directory metadata as host code.
-- `Examples/Website` can read its project from a SQLite database (`CONTENT_DATABASE`), and `Examples/SQLite` runs the
-  native catalog of `Examples/CoreOnly` on tables. `Examples/Basics` shows why a host must check a paged download itself.
-- The website shows the SQLite examples once the documented release contains them.
+- `Examples/Publication` derives one public snapshot from an editorial project and `Examples/Website` serves only
+  that: lists, detail pages, references, prepared articles and exports apply the same rule. Drafts and withdrawn posts
+  no longer have a detail page in the example site.
+- `Examples/Website` can read its project from a SQLite database (`CONTENT_DATABASE`).
+- `Examples/Blog` shows a prepared article in Swift and Liquid. `Examples/Basics` shows directory metadata as host code
+  and why a host must check a paged download itself.
+
+### Dependencies
+
 - The lockfiles of the package and its examples select Swift-JSON 2.0.1. The minimum stays
   2.0.0. With 2.0.1, a nested `$schema` that repeats the dialect in effect loads instead of
   failing with `invalidSchema`.

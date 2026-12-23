@@ -11,7 +11,7 @@ resolves neither Swift-Liquid nor swift-argument-parser:
 ```swift
 dependencies: [
     .package(url: "https://github.com/ThorFuchs/Swift-Content-Collections.git",
-             from: "1.0.0", traits: []),
+             from: "1.1.0", traits: []),
 ],
 targets: [
     .target(name: "App", dependencies: [
