@@ -1,0 +1,12 @@
+r1 on line 1: 9007199254740993 at Harrow Quay
+r2 on line 2: 9007199254740994 at Alte Mühle
+r3 on line 3: 9007199254740995 at Harrow Quay
+a cut-off line: readings.ndjson:4 [item 3] [readings]: decode: invalid JSON (unexpectedEOF)
+  still served: true
+a negative level: readings.ndjson:4 [item 3] [readings]: schemaViolation: number is out of range (at /level) (schema /properties/level/minimum)
+  still served: true
+an unknown station: readings.ndjson:4 [item 3] [readings]: danglingReference: no entry with ID 'pier' in collection 'stations' (at /station)
+  still served: true
+a blank line: readings.ndjson:4 [item 3] [readings]: decode: a line without a record
+  still served: true
+a good line: 4 readings

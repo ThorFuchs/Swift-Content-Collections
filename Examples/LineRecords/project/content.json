@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "collections": {
+    "stations": {
+      "mode": "records", "sources": [{"file": "stations.json"}], "format": {"json": {"layout": "array"}},
+      "schema": "schemas/station.schema.json", "id": {"field": "/id"}
+    },
+    "readings": {
+      "mode": "records", "sources": [{"file": "readings.ndjson"}], "format": "lineRecords",
+      "schema": "schemas/reading.schema.json", "id": {"field": "/id"}, "references": {"/station": "stations"}
+    }
+  }
+}
