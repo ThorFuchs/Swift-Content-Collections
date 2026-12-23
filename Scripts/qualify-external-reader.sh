@@ -44,22 +44,19 @@ else
 fi
 
 # Prints the packages of a graph and fails unless it holds the one Content Collections that was asked for.
+# The containers that run this have no Python.
 show_graph() {
-  swift package --package-path "$1" show-dependencies --format json > "$1/graph.json"
-  python3 - "$1/graph.json" "$release" "$checkout" <<'EOF'
-import json, os, sys
-graph, release, checkout = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3]
-found = {}
-def visit(package):
-    for child in package["dependencies"]:
-        found.setdefault(child["identity"], set()).add((child["version"], child["url"]))
-        visit(child)
-visit(graph)
-for identity, places in sorted(found.items()):
-    print(" ", identity, ", ".join(sorted(version for version, _ in places)))
-(version, url), = found["swift-content-collections"]
-assert version == release if release else os.path.realpath(url) == os.path.realpath(checkout), (version, url)
-EOF
+  local found expected
+  found=$(swift package --package-path "$1" show-dependencies --format text | sed -nE 's/^[^A-Za-z0-9]*([a-z0-9-]+)<(.*)@([^@>]+)>.*$/\1 \3 \2/p' | sort -u)
+  awk '{ print "  " $1 " " $2 }' <<< "$found"
+  if [[ -n "$release" ]]; then
+    expected="swift-content-collections $release https://github.com/ThorFuchs/Swift-Content-Collections.git"
+  else
+    expected="swift-content-collections unspecified $(cd "$checkout" && pwd -P)"
+  fi
+  if [[ "$(grep '^swift-content-collections ' <<< "$found")" != "$expected" ]]; then
+    printf 'expected: %s\nfound:\n%s\n' "$expected" "$found" >&2; return 1
+  fi
 }
 
 swift --version 2>&1 | grep -E 'Swift version|Target'
