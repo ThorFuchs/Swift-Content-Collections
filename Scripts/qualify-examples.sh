@@ -138,6 +138,8 @@ fi
 swift test --package-path Examples/Reader
 swift run --package-path Examples/Reader Reader > "$tmp_dir/reader.txt"
 cmp "$tmp_dir/reader.txt" Examples/Reader/expected-reader.txt
+swift run --package-path Examples/Reader PublishEditions > "$tmp_dir/publish-editions.txt"
+cmp "$tmp_dir/publish-editions.txt" Examples/Reader/expected-publish-editions.txt
 bash Scripts/qualify-external-reader.sh --checkout .
 # The same queries built with Swift-SQL, in a graph of their own.
 swift test --package-path Examples/SQLiteBuilder

@@ -90,7 +90,8 @@ swift run --package-path "$client" --skip-build ReadFiles "$examples/Reader/proj
 
 capture="$work/capture"
 mkdir -p "$capture/Sources" "$capture/Tests"
-cp -R "$examples/Reader/Sources/." "$examples/SQLite/Sources/SQLiteContent" "$examples/Publication/Sources/DirectoryCapture" "$capture/Sources/"
+cp -R "$examples/Reader/Sources/." "$examples/SQLite/Sources/SQLiteContent" \
+  "$examples/Publication/Sources/DirectoryCapture" "$examples/Publication/Sources/PublicationControl" "$capture/Sources/"
 cp -R "$examples/Reader/Tests/." "$capture/Tests/"
 cp -R "$examples/Reader/project" "$examples/Reader/expected-reading.json" "$capture/"
 cat > "$capture/Package.swift" <<EOF
@@ -113,13 +114,21 @@ let package = Package(
         .target(name: "SQLiteContent", dependencies: [content, sqlite, json]),
         .target(name: "EditionReader", dependencies: [content]),
         .target(name: "EditionRecords", dependencies: [content, "SQLiteContent"]),
+        .target(name: "PublicationControl"),
+        .target(name: "EditionPublication", dependencies: [
+            content, json, "DirectoryCapture", "EditionReader", "EditionRecords", "PublicationControl", "SQLiteContent",
+        ]),
         .target(name: "EditionFixture", dependencies: [sqlite]),
         .executableTarget(name: "ReadFiles", dependencies: [content, "EditionReader"]),
         .executableTarget(name: "Reader", dependencies: [
             content, "DirectoryCapture", "EditionReader", "EditionRecords", "EditionFixture",
         ]),
+        .executableTarget(name: "PublishEditions", dependencies: [
+            content, "EditionReader", "EditionPublication", "EditionFixture", "PublicationControl",
+        ]),
         .testTarget(name: "EditionReaderTests", dependencies: [
-            content, "DirectoryCapture", "EditionReader", "EditionRecords", "EditionFixture", "SQLiteContent",
+            content, "DirectoryCapture", "EditionReader", "EditionRecords", "EditionPublication", "EditionFixture", "PublicationControl",
+            "SQLiteContent",
         ]),
     ]
 )

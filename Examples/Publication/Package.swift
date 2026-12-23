@@ -8,6 +8,7 @@ let package = Package(
     platforms: [.macOS(.v15), .iOS(.v18)],
     products: [
         .library(name: "DirectoryCapture", targets: ["DirectoryCapture"]),
+        .library(name: "PublicationControl", targets: ["PublicationControl"]),
         .library(name: "BlogPublication", targets: ["BlogPublication"]),
         .library(name: "EditorialFixture", targets: ["EditorialFixture"]),
     ],
@@ -20,7 +21,10 @@ let package = Package(
         .target(name: "DirectoryCapture", dependencies: [
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
         ]),
+        // What a refresh may replace, keep or drop. It knows neither files nor records.
+        .target(name: "PublicationControl"),
         .target(name: "BlogPublication", dependencies: [
+            "PublicationControl",
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
             .product(name: "JSON", package: "Swift-JSON"),
         ]),
@@ -32,9 +36,9 @@ let package = Package(
             .product(name: "ContentCollectionsTOML", package: "Swift-Content-Collections"),
             .product(name: "ContentCollectionsYAML", package: "Swift-Content-Collections"),
         ]),
-        .executableTarget(name: "PublicBlog", dependencies: ["BlogPublication", "EditorialFixture"]),
+        .executableTarget(name: "PublicBlog", dependencies: ["BlogPublication", "EditorialFixture", "PublicationControl"]),
         .testTarget(name: "BlogPublicationTests", dependencies: [
-            "BlogPublication", "EditorialFixture",
+            "BlogPublication", "EditorialFixture", "PublicationControl",
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
             .product(name: "JSON", package: "Swift-JSON"),
         ]),

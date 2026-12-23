@@ -1,12 +1,13 @@
 import ContentCollections
 import JSON
+import PublicationControl
 
 /// Which records of the editorial project may be public.
 ///
 /// The rule is positive: a record is listed only if its flags say so exactly. A post needs `draft: false`
 /// (the manifest's default supplies it), and no record may carry a `withdrawn` value other than `false`.
 /// Any other value, including one of the wrong kind, keeps the record private.
-public struct PublicAuthorization: Sendable, Equatable {
+public struct PublicAuthorization: PublicationAuthorization, Equatable {
     public let posts: Set<JSONKey>
     public let authors: Set<JSONKey>
     public let tags: Set<JSONKey>
