@@ -133,6 +133,41 @@ struct CSVFormatTests {
     }
 }
 
+@Suite("Rows and settings as they were written")
+struct AuthoredTextTests {
+    @Test("CSV rows without an ID: text columns keep 00123 and true, and equal rows stay separate records without an ID", arguments: [CSVContentFormat.csv(typing: .schema), .csv()])
+    func anonymousRows(format: CSVContentFormat) async throws {
+        let schema = #"{"type":"object","properties":{"code":{"type":"string"},"flag":{"type":"string"}},"additionalProperties":false}"#
+        let content = try Content(["schema.json": schema, "rows.csv": "code,flag\n00123,true\n00123,true\n"])
+        let rows = try await content.load(ContentConfiguration(collections: [
+            .records("rows", sources: [.file("rows.csv")], format: format, schema: "schema.json", id: .none),
+        ])).records("rows")
+        #expect(rows.count == 2)
+        for row in rows {
+            #expect(try row.value(at: "/code") == .value("00123"))
+            #expect(try row.value(at: "/flag") == .value("true"))
+            #expect(row.id == nil)
+        }
+        #expect(rows.map(\.location.index) == [0, 1])            // a position for messages, not an identity
+        #expect(rows[id: "0"] == nil && rows[id: "1"] == nil)
+    }
+
+    @Test("TOML local dates and times keep their text: no time zone is added")
+    func localTimes() async throws {
+        let files = try ContentMemoryFileTree(texts: ["schema.json": anySchema, "site.toml": """
+            opens = 07:32:00
+            day = 2026-12-23
+            launch = 2026-12-23T07:32:00
+            """])
+        let site = try await ContentLoader(files: files, configuration: ContentConfiguration(collections: [
+            .document("site", sources: [.file("site.toml")], format: .toml, schema: "schema.json"),
+        ])).load().document("site")
+        #expect(try site.value(at: "/opens") == .value("07:32:00"))
+        #expect(try site.value(at: "/day") == .value("2026-12-23"))
+        #expect(try site.value(at: "/launch") == .value("2026-12-23T07:32:00"))
+    }
+}
+
 @Suite("TOML format")
 struct TOMLFormatTests {
     @Test("a TOML document keeps exact numbers, date-time text and table order")

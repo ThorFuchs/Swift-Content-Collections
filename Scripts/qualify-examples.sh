@@ -113,6 +113,8 @@ swift run --package-path Examples/Basics DirectoryMetadata > "$tmp_dir/directory
 cmp "$tmp_dir/directory-metadata.txt" Examples/Basics/expected-directory-metadata.txt
 swift run --package-path Examples/Basics IncompletePages > "$tmp_dir/incomplete-pages.txt"
 cmp "$tmp_dir/incomplete-pages.txt" Examples/Basics/expected-incomplete-pages.txt
+swift run --package-path Examples/Basics ObjectKeys > "$tmp_dir/object-keys.txt"
+cmp "$tmp_dir/object-keys.txt" Examples/Basics/expected-object-keys.txt
 # The public read model: no private value in any output, and what a failed refresh keeps or drops.
 swift run --package-path Examples/Publication PublicBlog > "$tmp_dir/public-blog.txt"
 cmp "$tmp_dir/public-blog.txt" Examples/Publication/expected-public-blog.txt
