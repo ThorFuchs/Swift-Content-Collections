@@ -85,7 +85,7 @@ Errors name the query, the row (`item`, from 0) and the column as a JSON Pointer
 The queries in `BlogRecords` read drafts and private fields as well. What readers may see is decided by
 [`PublicBlog`](../Publication/README.md), the same code as for files, and a test compares the two.
 
-## Two consumers
+## Consumers in this repository
 
 **A native client.** `DatabaseCatalog` runs the client of [Examples/CoreOnly](../CoreOnly/README.md) on tables. The
 client's code is unchanged; only its capture is new. The graph has no template engine, CLI or server.
@@ -102,8 +102,8 @@ Both use the same `ContentCapture`, `RecordQuery` and path checks. Their queries
 
 ## Limits of the example
 
-`resources` and `meta` are this example's tables. Another project has its own schema and changes the three statements in
-`ContentCapture`. The producer must change `revision` in the same transaction as the content: the marker is trusted, not
+`resources` and `meta` are this example's tables. Another project has its own schema and passes a `CaptureLayout` with
+its statements, and `files` for what is not in the database. [Examples/Reader](../Reader/README.md) does so. The producer must change `revision` in the same transaction as the content: the marker is trusted, not
 computed. Compare generations to find out whether the content really changed. Overlapping captures need an order; see
 SPEC §4.1.
 

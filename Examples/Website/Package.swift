@@ -14,6 +14,7 @@ let package = Package(
     targets: [
         .executableTarget(name: "Website", dependencies: [
             .product(name: "BlogPublication", package: "Publication"),
+            .product(name: "DirectoryCapture", package: "Publication"),
             .product(name: "BlogImport", package: "SQLite"),
             .product(name: "SQLiteContent", package: "SQLite"),
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
@@ -27,6 +28,7 @@ let package = Package(
         .testTarget(name: "WebsiteTests", dependencies: [
             "Website",
             .product(name: "BlogPublication", package: "Publication"),
+            .product(name: "DirectoryCapture", package: "Publication"),
             .product(name: "EditorialFixture", package: "Publication"),
             .product(name: "BlogImport", package: "SQLite"),
             .product(name: "ContentDatabase", package: "SQLite"),

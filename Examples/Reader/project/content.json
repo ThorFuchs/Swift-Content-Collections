@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "collections": {
+    "work": {"mode": "document", "sources": [{"file": "work.json"}], "schema": "schemas/work.schema.json"},
+    "people": {
+      "mode": "records", "sources": [{"file": "people.json"}], "format": {"json": {"layout": "array"}},
+      "schema": "schemas/person.schema.json", "id": {"field": "/id"}
+    },
+    "passages-en": {
+      "mode": "records", "sources": [{"file": "editions/en.json"}], "format": {"json": {"layout": "array"}},
+      "schema": "schemas/passage-en.schema.json", "id": {"field": "/id"}, "references": {"/person": "people"}
+    },
+    "passages-de": {
+      "mode": "records", "sources": [{"file": "editions/de.json"}], "format": {"json": {"layout": "array"}},
+      "schema": "schemas/passage-de.schema.json", "id": {"field": "/id"}, "references": {"/person": "people"}
+    }
+  },
+  "views": {
+    "reading-en": {"from": "passages-en", "sort": [{"pointer": "/position"}]},
+    "reading-de": {"from": "passages-de", "sort": [{"pointer": "/position"}]}
+  }
+}

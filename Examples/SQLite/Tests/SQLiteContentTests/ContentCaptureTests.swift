@@ -54,7 +54,7 @@ import Testing
             committed.raise()
         }
         let rows = try await source.read(limits: SQLiteOperationLimits(timeout: .seconds(30), maxInstructions: 1_000_000)) { (tx) throws(SQLiteError) in
-            _ = try tx.queryRaw(ContentCapture.revisionSQL)
+            _ = try tx.queryRaw(CaptureLayout.resources.revisionSQL)
             started.raise()
             let didCommit = committed.wait()
             return (didCommit, try capture.read(tx))
@@ -95,7 +95,7 @@ import Testing
             committed.raise()
         }
         let rows = try await source.read(limits: SQLiteOperationLimits(timeout: .seconds(30), maxInstructions: 1_000_000)) { (tx) throws(SQLiteError) in
-            _ = try tx.queryRaw(ContentCapture.revisionSQL)
+            _ = try tx.queryRaw(CaptureLayout.resources.revisionSQL)
             started.raise()
             let didCommit = committed.wait()
             return (didCommit, try capture.read(tx))
@@ -200,6 +200,47 @@ import Testing
         let error = await contentError { _ = try await ContentCapture().capture(from: database) }
         #expect(error?.code == .readFailed)
         await database.close()
+    }
+
+    // MARK: Another schema
+
+    @Test("a layout reads other tables, and host files share the path checks and limits")
+    func layoutAndHostFiles() async throws {
+        let scratch = try Scratch()
+        let database = try await SQLiteDatabase.open(SQLiteConfiguration(path: scratch.path("other.sqlite")), migrations: [
+            SQLiteMigration(version: 1, name: "other", sql: """
+                CREATE TABLE edition (label TEXT NOT NULL) STRICT;
+                CREATE TABLE asset (name TEXT NOT NULL, content BLOB NOT NULL) STRICT;
+                INSERT INTO edition VALUES ('spring');
+                INSERT INTO asset VALUES ('a.txt', x'0102');
+                """)])
+        await database.close()
+        let revision = "SELECT label FROM edition"
+        let stored = CaptureLayout(
+            revisionSQL: revision,
+            storedFiles: .init(largestSQL: "SELECT max(length(content)) FROM asset", filesSQL: "SELECT name, content FROM asset ORDER BY name"),
+            tables: ["edition", "asset"], functions: ["length", "max"])
+        func capture(_ layout: CaptureLayout, _ files: [String: [UInt8]], limits: CaptureLimits = CaptureLimits()) async throws -> CapturedContent {
+            try await ContentCapture(limits: limits, layout: layout, files: files).capture(contentsOf: scratch.path("other.sqlite"), mode: .live)
+        }
+        let both = try await capture(stored, ["host.txt": [3]])
+        #expect(both.revision == "spring")
+        #expect(try allFiles(both.files) == ["a.txt": [1, 2], "host.txt": [3]])
+        // Without stored files, only the revision's table may be read.
+        let recordsOnly = CaptureLayout(revisionSQL: revision, tables: ["edition"])
+        #expect(try await allFiles(capture(recordsOnly, ["host.txt": [3]]).files) == ["host.txt": [3]])
+
+        // 2 files, 7 + 9 bytes with their paths.
+        #expect(try await allFiles(capture(stored, ["host.txt": [3]], limits: CaptureLimits(maxFiles: 2, maxFileBytes: 2, maxTotalBytes: 16)).files).count == 2)
+        for limits in [CaptureLimits(maxFiles: 1), CaptureLimits(maxFileBytes: 0), CaptureLimits(maxTotalBytes: 15)] {
+            #expect(await contentError { _ = try await capture(stored, ["host.txt": [3]], limits: limits) }?.code == .limitExceeded)
+        }
+        let largeHostFile = await contentError { _ = try await capture(recordsOnly, ["host.txt": [3, 4]], limits: CaptureLimits(maxFileBytes: 1)) }
+        #expect(largeHostFile?.code == .limitExceeded && largeHostFile?.location?.file == "host.txt")
+        for path in ["a.txt", "a.txt/b", "/host.txt", "../host.txt"] {
+            let error = await contentError { _ = try await capture(stored, [path: [3]]) }
+            #expect(error?.code == (path.hasPrefix("/") ? .pathOutsideRoot : .configuration), "\(path)")
+        }
     }
 
     // MARK: Limits, cancellation, authority

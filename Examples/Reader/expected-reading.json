@@ -1,0 +1,18 @@
+{
+  "en": [
+    {"id": "tide", "text": "The tide had left the quay before anyone noticed the lamp.", "source": "https://example.org/harrow-quay/en/#tide"},
+    {"id": "lamp", "text": "Ilse had lit it at noon, “so that it learns the hour”.", "source": "https://example.org/harrow-quay/en/#lamp",
+     "personName": "Ilse Varn", "personSource": "https://example.org/harrow-quay/people/#ilse"},
+    {"id": "door", "text": "A door closed somewhere below the water line.", "source": "https://example.org/harrow-quay/en/#door"},
+    {"id": "answer", "text": "Tomás counted to nine and answered it.", "source": "https://example.org/harrow-quay/en/#answer",
+     "personName": "Tomás Reed", "personSource": "https://example.org/harrow-quay/people/#tomas"}
+  ],
+  "de": [
+    {"id": "lamp", "text": "Mittags hatte Ilse sie angezündet, „damit sie die Stunde lernt“.", "source": "https://example.org/harrow-quay/de/#lamp",
+     "personName": "Ilse Varn", "personSource": "https://example.org/harrow-quay/people/#ilse"},
+    {"id": "tide", "text": "Das Wasser war fort, bevor jemand die Lampe über dem Kai bemerkte.", "source": "https://example.org/harrow-quay/de/#tide"},
+    {"id": "door", "text": "Unter der Wasserlinie fiel eine Tür ins Schloss.", "source": "https://example.org/harrow-quay/de/#door"},
+    {"id": "answer", "text": "Tomás zählte bis neun und antwortete ihr.", "source": "https://example.org/harrow-quay/de/#answer",
+     "personName": "Tomás Reed", "personSource": "https://example.org/harrow-quay/people/#tomas"}
+  ]
+}

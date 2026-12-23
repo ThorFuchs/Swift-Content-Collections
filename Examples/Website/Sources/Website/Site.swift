@@ -4,6 +4,7 @@ import ContentCollections
 import ContentCollectionsMarkdown
 import ContentCollectionsTOML
 import ContentCollectionsYAML
+import DirectoryCapture
 import Foundation
 import SQLiteContent
 

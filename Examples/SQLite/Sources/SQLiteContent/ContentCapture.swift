@@ -10,30 +10,28 @@ public struct CapturedContent: Sendable {
 
 /// Copies one revision of a content project out of a SQLite database.
 ///
-/// The database has two tables. `meta(key, value)` holds the text `revision`. `resources(path, bytes, published)` holds
-/// the files; only rows with `published = 1` are read.
-///
-/// the files; only rows with `published = 1` are read. `queries` add files whose records come from other tables.
+/// `layout` says where the database keeps its revision and its files. `queries` add files whose records come from
+/// other tables, and `files` adds what the host supplies itself, such as the manifest and the schemas.
 ///
 /// A capture has two steps. `read` runs inside one bounded read transaction and returns owned values. `content(from:)`
 /// checks them after the transaction has ended. Nothing is parsed, rendered or loaded while the database is held, and
 /// the `ContentFileTree` that comes out never touches it.
 public struct ContentCapture: Sendable {
-    static let revisionSQL = "SELECT value FROM meta WHERE key = 'revision'"
-    static let largestSQL = "SELECT max(length(bytes)) FROM resources WHERE published = 1"
-    static let filesSQL = "SELECT path, bytes FROM resources WHERE published = 1 ORDER BY path"
-
     public var limits: CaptureLimits
+    public var layout: CaptureLayout
+    /// Files that do not come from the database. The host must not change them between reading the rows and loading.
+    public var files: [String: [UInt8]]
     /// Each adds one file. A resource at, above or below that path rejects the capture.
     public var queries: [RecordQuery]
 
-    public init(limits: CaptureLimits = CaptureLimits(), queries: [RecordQuery] = []) {
-        self.limits = limits; self.queries = queries
+    public init(limits: CaptureLimits = CaptureLimits(), layout: CaptureLayout = .resources,
+                files: [String: [UInt8]] = [:], queries: [RecordQuery] = []) {
+        self.limits = limits; self.layout = layout; self.files = files; self.queries = queries
     }
 
     /// What the capture reads and calls. A source opened by `capture(contentsOf:mode:)` permits nothing else.
-    public var tables: Set<String> { queries.reduce(["meta", "resources"]) { $0.union($1.tables) } }
-    public var functions: Set<String> { queries.reduce(["length", "max"]) { $0.union($1.functions) } }
+    public var tables: Set<String> { queries.reduce(layout.tables) { $0.union($1.tables) } }
+    public var functions: Set<String> { queries.reduce(layout.functions) { $0.union($1.functions) } }
 
     /// The unchecked result of one read transaction.
     public struct Rows: Sendable {
@@ -52,11 +50,13 @@ public struct ContentCapture: Sendable {
     public func read(_ transaction: SQLiteTransaction) throws(SQLiteError) -> Rows {
         var rows = Rows()
         let hardLimit = transaction.limits.hardMaxResultBytes
-        rows.revision = try transaction.queryRaw(Self.revisionSQL, limits: SQLiteQueryLimits(maxRows: 2, maxBytes: min(1024, hardLimit)))
-        // `length` of a BLOB comes from the row header, so an oversized file is refused without loading it.
-        rows.largestFile = try transaction.queryRaw(Self.largestSQL).first?.values.first ?? .null
-        if case .integer(let bytes) = rows.largestFile, bytes > limits.maxFileBytes { return rows }
-        rows.files = try transaction.queryRaw(Self.filesSQL, limits: SQLiteQueryLimits(maxRows: limits.maxFiles, maxBytes: min(limits.maxTotalBytes, hardLimit)))
+        rows.revision = try transaction.queryRaw(layout.revisionSQL, limits: SQLiteQueryLimits(maxRows: 2, maxBytes: min(1024, hardLimit)))
+        if let stored = layout.storedFiles {
+            // `length` of a BLOB comes from the row header, so an oversized file is refused without loading it.
+            rows.largestFile = try transaction.queryRaw(stored.largestSQL).first?.values.first ?? .null
+            if case .integer(let bytes) = rows.largestFile, bytes > limits.maxFileBytes { return rows }
+            rows.files = try transaction.queryRaw(stored.filesSQL, limits: SQLiteQueryLimits(maxRows: limits.maxFiles, maxBytes: min(limits.maxTotalBytes, hardLimit)))
+        }
         // Every query gets what the ones before it left. SQLiteSwift wants at least 1; `content` checks the sums.
         var bytes = limits.maxTotalBytes - Self.byteCount(rows.files), records = limits.maxRecords
         for query in queries {
@@ -100,8 +100,20 @@ public struct ContentCapture: Sendable {
         }
         var paths = PathSet()
         for query in queries { try paths.insert(Array(query.file.utf8), origin: "the output of query '\(query.name)'") }
-        var files: [String: [UInt8]] = [:]
+        var files = self.files
         var total = 0
+        // Sorted, so that the first problem reported does not depend on dictionary order.
+        for (path, bytes) in self.files.sorted(by: { $0.key < $1.key }) {
+            guard bytes.count <= limits.maxFileBytes else {
+                throw ContentError(.limitExceeded, "a host file has \(bytes.count) bytes; the limit is \(limits.maxFileBytes)",
+                                   location: ContentLocation(file: path))
+            }
+            try paths.insert(Array(path.utf8), origin: "a host file")
+            total += path.utf8.count + bytes.count
+        }
+        guard self.files.count + rows.files.count <= limits.maxFiles, total <= limits.maxTotalBytes else {
+            throw ContentError(.limitExceeded, "the host's files and the stored files exceed the limits of the capture")
+        }
         for (index, row) in rows.files.enumerated() {
             try Task.checkCancellation()
             guard case .text(let path) = row.values[0] else {
@@ -114,6 +126,7 @@ public struct ContentCapture: Sendable {
             files[key] = bytes
             total += path.count + bytes.count
         }
+        guard total <= limits.maxTotalBytes else { throw ContentError(.limitExceeded, "the capture exceeds maxTotalBytes") }
         for (query, records) in zip(queries, rows.records) {
             let bytes = try query.project(records, maxBytes: limits.maxTotalBytes - total)
             files[query.file] = bytes
