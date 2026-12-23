@@ -149,6 +149,12 @@ grep -A 6 '"identity" : "swift-sqlite"' Examples/LiveReader/Package.resolved | g
 for example in SQLite SQLiteBuilder Reader; do
   grep -A 6 '"identity" : "swift-sqlite"' "Examples/$example/Package.resolved" | grep -q '"version" : "1\.'
 done
+# One JSON object per line, as a format of the host.
+swift test --package-path Examples/LineRecords
+swift run --package-path Examples/LineRecords ReadLines > "$tmp_dir/read-lines.txt"
+cmp "$tmp_dir/read-lines.txt" Examples/LineRecords/expected-read-lines.txt
+# Generated records: equal content from every source, and what the limits refuse. Times are measured elsewhere.
+swift test --package-path Examples/Load
 # The same queries built with Swift-SQL, in a graph of their own.
 swift test --package-path Examples/SQLiteBuilder
 swift run --package-path Examples/SQLiteBuilder BuiltRecords > "$tmp_dir/built-records.txt"

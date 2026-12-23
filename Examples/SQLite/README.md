@@ -98,13 +98,42 @@ swift run --package-path Examples/SQLite ImportBlog /tmp/blog.sqlite
 CONTENT_DATABASE=/tmp/blog.sqlite swift run --package-path Examples/Website Website serve
 ```
 
-Both use the same `ContentCapture`, `RecordQuery` and path checks. Their queries, permissions and refresh rules differ.
+**A reader of editions.** [Examples/Reader](../Reader/README.md) has tables of its own and no files in the database. It
+also builds in a package outside this repository.
+
+| | Website | Native catalog | Reader |
+|---|---|---|---|
+| Tables | `meta`, `resources`, `authors`, `tags` | `meta`, `resources`, `authors`, `books` | `release`, `person`, `passage` |
+| Manifest and schemas | in the database | in the database | from the host |
+| Revision | `meta` | `meta` | `release.label`, compared with a descriptor |
+| Permission | `PublicBlog`, after the capture | the columns and rows that the SQL selects | a set of editions, read after the content |
+| Transaction | opens the file for one read | opens the file, or the app's own connection | opens the file for one read |
+| Column rules | booleans, missing text | text and integers | missing text as an absent member |
+| Order | unique `slug` | `year, id` | `ordinal, passage_id` |
+| Publication | prepared HTML; dropped if no longer allowed | newest requested snapshot | files and rows of one publication only |
+| Limits | defaults | defaults | defaults |
+| Used unchanged | all of `SQLiteContent` | all of `SQLiteContent` | all of `SQLiteContent`, after `CaptureLayout` was added for it |
+| Written by the host | import, queries, permission | queries | layout, queries, descriptor |
+
+The capture, its limits, the path checks and the diagnostics are shared. Everything else belongs to the host.
+[ADR 0028](../../Documentation/Decisions/0028-sqlite-capture-stays-an-example.md) explains why this is still an example and
+not a package.
+
+| Package graph | adds to the core |
+|---|---|
+| `Examples/CoreOnly` | nothing |
+| `Examples/SQLite`, `Examples/Reader` | Swift-SQLite 1.7.0 |
+| `Examples/LiveReader` | Swift-SQLite, pinned to a revision after 1.7.0 |
+| `Examples/SQLiteBuilder` | Swift-SQLite 1.7.0 and Swift-SQL, pinned to a revision |
+
+The core is Content Collections without traits: Swift-JSON 2.0.1 and the format packages, one version each.
 
 ## Limits of the example
 
 `resources` and `meta` are this example's tables. Another project has its own schema and passes a `CaptureLayout` with
-its statements, and `files` for what is not in the database. [Examples/Reader](../Reader/README.md) does so. The producer must change `revision` in the same transaction as the content: the marker is trusted, not
-computed. Compare generations to find out whether the content really changed. Overlapping captures need an order; see
+its statements, and `files` for what is not in the database. [Examples/Reader](../Reader/README.md) does so.
+
+The producer must change `revision` in the same transaction as the content: the marker is trusted, not computed. Compare generations to find out whether the content really changed. Overlapping captures need an order; see
 SPEC §4.1.
 
 Use `.immutable` only for a sealed file, such as the copy `ContentDatabase.seal(into:)` writes. SQLite does not lock it

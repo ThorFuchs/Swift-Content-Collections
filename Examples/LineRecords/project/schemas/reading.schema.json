@@ -1,0 +1,3 @@
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "required": ["id", "station", "level", "serial"], "additionalProperties": false,
+ "properties": {"id": {"type": "string"}, "station": {"type": "string"}, "level": {"type": "number", "minimum": 0}, "serial": {"type": "integer"},
+                "note": {"type": ["string", "null"]}}}
