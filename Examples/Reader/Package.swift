@@ -9,6 +9,7 @@ let package = Package(
     platforms: [.macOS(.v15), .iOS(.v18)],
     products: [
         .library(name: "EditionReader", targets: ["EditionReader"]),
+        .library(name: "EditionRecords", targets: ["EditionRecords"]),
         .library(name: "EditionFixture", targets: ["EditionFixture"]),
     ],
     dependencies: [
@@ -18,8 +19,15 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-SQLite.git", from: "1.7.0"),
     ],
     targets: [
-        // The client: typed passages over a snapshot, and the queries that read them from tables.
+        // The client: typed passages over a snapshot. It needs nothing but the published library.
         .target(name: "EditionReader", dependencies: [
+            .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+        ]),
+        .executableTarget(name: "ReadFiles", dependencies: [
+            "EditionReader", .product(name: "ContentCollections", package: "Swift-Content-Collections"),
+        ]),
+        // The queries that read the same records from tables, with the capture of ../SQLite.
+        .target(name: "EditionRecords", dependencies: [
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
             .product(name: "SQLiteContent", package: "SQLite"),
         ]),
@@ -28,12 +36,12 @@ let package = Package(
             .product(name: "SQLiteSwift", package: "Swift-SQLite"),
         ]),
         .executableTarget(name: "Reader", dependencies: [
-            "EditionReader", "EditionFixture",
+            "EditionReader", "EditionRecords", "EditionFixture",
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
             .product(name: "DirectoryCapture", package: "Publication"),
         ]),
         .testTarget(name: "EditionReaderTests", dependencies: [
-            "EditionReader", "EditionFixture",
+            "EditionReader", "EditionRecords", "EditionFixture",
             .product(name: "ContentCollections", package: "Swift-Content-Collections"),
             .product(name: "DirectoryCapture", package: "Publication"),
             .product(name: "SQLiteContent", package: "SQLite"),

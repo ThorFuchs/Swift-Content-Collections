@@ -40,18 +40,25 @@ checks it.
 
 ## Outside this repository
 
-An example that builds next to its library proves little about a real client. This script puts the sources into a
-package elsewhere that depends on Content Collections either by release or by checkout:
+An example that builds next to its library proves little about a real client. This script writes two packages elsewhere
+and runs them against a release or a checkout:
 
 ```bash
 Scripts/qualify-external-reader.sh --release 1.1.1
 Scripts/qualify-external-reader.sh --checkout .
 ```
 
-| Run | Swift | Platform | Content Collections | Swift-JSON | Swift-SQLite | Result |
-|---|---|---|---|---|---|---|
-| Release | 6.4.2 | Linux x86_64 | 1.1.1 | 2.0.1 | 1.7.0 | 9 tests, same output |
-| Checkout | 6.4.2 | Linux x86_64 | this version | 2.0.1 | 1.7.0 | 9 tests, same output |
+- **client** has the published library as its only dependency. It reads the files and compares them with
+  `expected-reading.json`.
+- **capture** adds SQLite. The capture is example code and no product of any release, so the script copies
+  `SQLiteContent` and `DirectoryCapture` into the package. This tests the reuse, not a published adapter.
+
+`swift package show-dependencies` has to list the requested Content Collections, once.
+
+| Run | Swift | Platform | Content Collections | Swift-JSON | Swift-SQLite | client | capture |
+|---|---|---|---|---|---|---|---|
+| Release | 6.4.2 | Linux x86_64 | 1.1.1 | 2.0.1 | 1.7.0 | as expected | 9 tests, same output |
+| Checkout | 6.4.2 | Linux x86_64 | this version | 2.0.1 | 1.7.0 | as expected | 9 tests, same output |
 
 There is no difference between the two: this reader needs nothing newer than 1.1.1. CI repeats the checkout run on Linux
 and tests this package on macOS.

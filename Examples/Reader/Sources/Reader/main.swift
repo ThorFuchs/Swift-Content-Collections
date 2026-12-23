@@ -2,6 +2,7 @@ import ContentCollections
 import DirectoryCapture
 import EditionFixture
 import EditionReader
+import EditionRecords
 import Foundation
 
 // Reads the same small work from files and from a database, then follows one bad and one corrected release.

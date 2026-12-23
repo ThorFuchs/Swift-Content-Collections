@@ -2,6 +2,7 @@ import ContentCollections
 import DirectoryCapture
 import EditionFixture
 import EditionReader
+import EditionRecords
 import Foundation
 import SQLiteContent
 import Testing
