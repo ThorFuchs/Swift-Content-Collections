@@ -126,7 +126,7 @@ not a package.
 | `Examples/LiveReader` | Swift-SQLite, pinned to a revision after 1.7.0 |
 | `Examples/SQLiteBuilder` | Swift-SQLite 1.7.0 and Swift-SQL, pinned to a revision |
 
-The core is Content Collections without traits: Swift-JSON 2.0.1 and the format packages, one version each.
+The core is Content Collections without traits: Swift-JSON 2.0.2 and the format packages, one version each.
 
 ## Limits of the example
 

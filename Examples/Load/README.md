@@ -31,13 +31,15 @@ macOS), including about 17 MiB for the process itself.
 
 ## What it showed
 
-On a shared Linux machine with 4 CPUs (Swift 6.4.2, December 2026; the numbers are in the pull request that added this):
+On a shared Linux machine with 4 CPUs (Swift 6.4.2, Swift-JSON 2.0.2, December 2026; the numbers are in the pull
+request that raised Swift-JSON):
 
-- **Loading takes about 90 percent, not SQLite.** 25,000 rows hold the read transaction for about 45 ms. Writing them as
-  JSON takes about 230 ms, the load a little over 2 s. The time grows with the number of records, not faster.
-- **Half of the load is parsing with positions.** Parsing for values alone takes a tenth of that. The positions give
-  errors their line.
-- The schema rules take about a quarter of a load. Prepared records double it.
+- **Loading takes more than 80 percent, not SQLite.** 25,000 rows hold the read transaction for about 55 ms. Writing them
+  as JSON takes about 330 ms, the load about 2 s. The time grows with the number of records, not faster.
+- **Parsing with positions is about a tenth of a load.** With Swift-JSON 2.0.1 it was half: on the same machine a load of
+  25,000 records then takes about 3 s. The positions give errors their line.
+- The schema rules are now the largest part, about half of a load of 5,000 records. With prepared records
+  a load takes 2.5 to 3 times as long.
 - About 25 ms do not depend on the number of records.
 - Activation cannot be told apart from noise. While a new snapshot is prepared and the old one is still served, the peak
   is between 1.5 and 2 times as high.

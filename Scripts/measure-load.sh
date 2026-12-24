@@ -44,7 +44,7 @@ let package = Package(
     platforms: [.macOS(.v15)],
     dependencies: [
         $library,
-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "2.0.1"),
+        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "2.0.2"),
         .package(url: "https://github.com/ThorFuchs/Swift-SQLite.git", exact: "1.7.0"),
     ],
     targets: [

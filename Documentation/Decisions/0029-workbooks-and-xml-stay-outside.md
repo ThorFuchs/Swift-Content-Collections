@@ -1,6 +1,6 @@
 # 0029 — Workbooks and XML stay outside for now
 
-**Status:** Proposed for 1.2 (issue #78). No format, dependency or manifest change.
+**Status:** Accepted for 1.2 (issue #78). No format, dependency or manifest change.
 
 | Format | Recommendation | Missing |
 |---|---|---|
