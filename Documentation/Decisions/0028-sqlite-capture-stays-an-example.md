@@ -1,6 +1,6 @@
 # 0028 — The SQLite capture stays an example
 
-**Status:** Proposed for 1.2 (issue #76). No library change, no new package.
+**Status:** Accepted for 1.2 (issue #76). No library change, no new package.
 
 ADR 0026 asked for a consumer outside this repository before deciding on a packaged adapter. `Examples/Reader` now has a
 schema of its own, builds in a package outside the repository and uses the capture unchanged. The comparison of the three

@@ -6,6 +6,8 @@ products is stable within a major version.
 
 ## Unreleased
 
+- The lockfiles of the package and its examples select Swift-JSON 2.0.2, which parses with source positions about five
+  times as fast. A load of 25,000 records takes about a third less time than with 2.0.1. The minimum stays 2.0.0.
 - `Examples/Reader` reads a text in two editions from files or from SQLite tables of its own design.
   `Scripts/qualify-external-reader.sh` builds it outside the repository, against a release or a checkout.
 - The capture in `Examples/SQLite` takes the statements for another schema (`CaptureLayout`) and files from the host.

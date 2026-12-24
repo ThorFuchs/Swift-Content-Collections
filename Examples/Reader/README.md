@@ -98,8 +98,8 @@ Scripts/qualify-external-reader.sh --checkout .
 
 | Run | Swift | Platform | Content Collections | Swift-JSON | Swift-SQLite | client | capture |
 |---|---|---|---|---|---|---|---|
-| Release | 6.4.2 | Linux x86_64 | 1.1.1 | 2.0.1 | 1.7.0 | as expected | 18 tests, same output |
-| Checkout | 6.4.2 | Linux x86_64 | this version | 2.0.1 | 1.7.0 | as expected | 18 tests, same output |
+| Release | 6.4.2 | Linux x86_64 | 1.1.1 | 2.0.2 | 1.7.0 | as expected | 18 tests, same output |
+| Checkout | 6.4.2 | Linux x86_64 | this version | 2.0.2 | 1.7.0 | as expected | 18 tests, same output |
 
 There is no difference between the two: this reader needs nothing newer than 1.1.1. CI repeats the checkout run on Linux
 and tests this package on macOS.

@@ -14,8 +14,8 @@ This is host code, not a feature of the library. `ContentStore` watches nothing.
 
 | | Swift-SQLite | Swift-JSON |
 |---|---|---|
-| This package | revision `88fdcc7f1a3167ed36d3918547cec30abb379a89`, not released | 2.0.1 |
-| Reader, SQLite, SQLiteBuilder | 1.7.0 | 2.0.1 |
+| This package | revision `88fdcc7f1a3167ed36d3918547cec30abb379a89`, not released | 2.0.2 |
+| Reader, SQLite, SQLiteBuilder | 1.7.0 | 2.0.2 |
 
 `SQLiteModelStore.projection` and `requestResync()` are missing in 1.7.0. The pinned revision replaces the version that
 the reused packages ask for, so there is one Swift-SQLite and one Swift-JSON in this graph. The other packages do not see
