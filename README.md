@@ -91,6 +91,8 @@ library cannot notice a missing page of a download.
   catalog and for the website. It is an example to copy, not a product.
 - [Examples/Reader](Examples/Reader) reads two editions of a text from files or from tables with another schema.
 - [Examples/LiveReader](Examples/LiveReader) keeps that reader current when the database reports a commit (experimental).
+- [Examples/Search](Examples/Search) searches the entries of a snapshot by text, with typing errors and the filters of
+  the views (experimental).
 - [Examples/Load](Examples/Load) measures loads of up to 25,000 records from files and from tables.
 - [Examples/LineRecords](Examples/LineRecords) reads one JSON object per line (NDJSON) with a format of the host.
 - [Examples/SQLiteBuilder](Examples/SQLiteBuilder) builds the same queries with Swift-SQL.
@@ -209,7 +211,7 @@ The earlier S00–S15 implementation remains at tag `archive/spec-v0-implementat
 - [Liquid adapter](Documentation/Liquid-Adapter.md)
 - [Dependency policy](Documentation/PORTFOLIO-DEPENDENCY-POLICY.md): how version ranges are chosen
 - [CHANGELOG.md](CHANGELOG.md): notable changes per release
-- [Examples](Examples/): Basics, Blog, CoreOnly, LineRecords, LiveReader, Load, Publication, Reader, SQLite, SQLiteBuilder, Website
+- [Examples](Examples/): Basics, Blog, CoreOnly, LineRecords, LiveReader, Load, Publication, Reader, Search, SQLite, SQLiteBuilder, Website
 - [Archive](Documentation/Archive/README.md): earlier specification packets, no longer binding
 - [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md): how to build, test and propose changes
 - [SECURITY.md](SECURITY.md): how to report a vulnerability

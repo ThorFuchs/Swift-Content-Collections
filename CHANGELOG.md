@@ -16,7 +16,9 @@ products is stable within a major version.
 - `PublicationStore` in `Examples/Publication` works with any output and authorization. It moved to the target
   `PublicationControl`, and `DirectoryCapture` is a target as well.
 - `Examples/LiveReader` is an experiment that refreshes a publication when a database reports a commit. It pins an
-  unreleased revision of Swift-SQLite, in a graph of its own; the other examples stay on 1.7.0.
+  unreleased revision of Swift-SQLite, in a graph of its own; the examples it builds on stay on 1.7.0.
+- `Examples/Search` searches the entries of a snapshot by text, with typing errors, and translates `ContentFilter` to SQL.
+  It pins an unreleased revision of Swift-SQLite, in a graph of its own.
 - `Examples/Load` and `Scripts/measure-load.sh` measure loads of generated records from files, stored files and rows.
 - `Examples/LineRecords` reads one JSON object per line (NDJSON) with a format of the host. The library has no such format.
 

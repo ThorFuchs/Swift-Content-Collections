@@ -119,6 +119,7 @@ jobs:
           swift test --package-path Examples/SQLiteBuilder --force-resolved-versions
           swift test --package-path Examples/Reader --force-resolved-versions
           swift test --package-path Examples/LiveReader --force-resolved-versions
+          swift test --package-path Examples/Search --force-resolved-versions
           swift test --package-path Examples/Load --force-resolved-versions
       - name: Build the SQLite capture for iOS
         working-directory: Examples/SQLite

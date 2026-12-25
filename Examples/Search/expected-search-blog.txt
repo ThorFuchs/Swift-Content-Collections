@@ -1,0 +1,11 @@
+collections
+  hello (word): Welcome to **Swift Content Collections**. Every…
+frontmater
+  hello (corrected): …its YAML frontmatter is validated against…
+  correction: frontmatter
+group
+  views (beginning): …posts | | postsByTag | posts grouped by tag | 
+  completion: grouped
+content where equals(/author, "grace", exclude)
+  views (word): Views are declared in `content.json…
+draft

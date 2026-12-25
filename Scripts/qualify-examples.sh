@@ -141,7 +141,7 @@ cmp "$tmp_dir/reader.txt" Examples/Reader/expected-reader.txt
 swift run --package-path Examples/Reader PublishEditions > "$tmp_dir/publish-editions.txt"
 cmp "$tmp_dir/publish-editions.txt" Examples/Reader/expected-publish-editions.txt
 bash Scripts/qualify-external-reader.sh --checkout .
-# The same reader kept current by commits. Only this package uses a Swift-SQLite newer than the release.
+# The same reader kept current by commits. It pins a Swift-SQLite newer than the release.
 swift test --package-path Examples/LiveReader
 swift run --package-path Examples/LiveReader FollowEditions > "$tmp_dir/follow-editions.txt"
 cmp "$tmp_dir/follow-editions.txt" Examples/LiveReader/expected-follow-editions.txt
@@ -149,6 +149,10 @@ grep -A 6 '"identity" : "swift-sqlite"' Examples/LiveReader/Package.resolved | g
 for example in SQLite SQLiteBuilder Reader; do
   grep -A 6 '"identity" : "swift-sqlite"' "Examples/$example/Package.resolved" | grep -q '"version" : "1\.'
 done
+# Full-text search with the filters of the views. This package pins an unreleased Swift-SQLite, too.
+swift test --package-path Examples/Search
+swift run --package-path Examples/Search SearchBlog > "$tmp_dir/search-blog.txt"
+cmp "$tmp_dir/search-blog.txt" Examples/Search/expected-search-blog.txt
 # One JSON object per line, as a format of the host.
 swift test --package-path Examples/LineRecords
 swift run --package-path Examples/LineRecords ReadLines > "$tmp_dir/read-lines.txt"
@@ -165,7 +169,7 @@ fi
 if grep -Eq '"identity" : "swift-sql(ite)?"' Package.resolved Examples/{Basics,Blog,CoreOnly,Publication}/Package.resolved; then
   echo 'a package without SQLite resolved it' >&2; exit 1
 fi
-for example in SQLite SQLiteBuilder Reader LiveReader; do
+for example in SQLite SQLiteBuilder Reader LiveReader Search; do
   grep -A 6 '"identity" : "swift-json"' "Examples/$example/Package.resolved" | grep -q '"version" : "2\.'
 done
 swift build --package-path Examples/Website
