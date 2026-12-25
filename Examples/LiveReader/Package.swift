@@ -2,8 +2,8 @@
 import PackageDescription
 
 // An experiment: ../Reader kept current by the commit notifications of Swift-SQLite's model store.
-// `SQLiteModelStore.projection` is newer than release 1.7.0, so this package pins a revision. Nothing else in the
-// repository does; the other SQLite examples stay on the release.
+// `SQLiteModelStore.projection` is newer than release 1.7.0, so this package pins a revision. The SQLite
+// examples it builds on stay on the release.
 let package = Package(
     name: "LiveReader",
     platforms: [.macOS(.v15), .iOS(.v18)],
