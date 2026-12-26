@@ -2,8 +2,7 @@
 import PackageDescription
 
 // Full-text search over the entries of a snapshot, with Swift-SQLite's `SQLiteSwiftSearch`.
-// That product is newer than release 1.8.0, so this package pins a revision, like ../LiveReader. The library itself has
-// no database dependency (ADR 0026).
+// The library itself has no database dependency (ADR 0026).
 let package = Package(
     name: "Search",
     platforms: [.macOS(.v15), .iOS(.v18)],
@@ -11,7 +10,7 @@ let package = Package(
     dependencies: [
         .package(name: "Swift-Content-Collections", path: "../..", traits: []),
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-SQLite.git", revision: "e88ab152ea86d2dde22b378f1377632dbb26f276"),
+        .package(url: "https://github.com/ThorFuchs/Swift-SQLite.git", from: "1.9.0"),
     ],
     targets: [
         .target(name: "ContentSearch", dependencies: [

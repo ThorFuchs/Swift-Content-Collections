@@ -47,15 +47,15 @@ import Testing
         try await editor.commit(revision: "r1", files: ["a.txt": [1], "old.txt": [1]])
         let capture = ContentCapture()
         let source = try await SQLiteSource.open(capture.configuration(path: scratch.path("c.sqlite"), mode: .live))
-        let started = Signal(), committed = Signal()
+        let (started, start) = AsyncStream<Void>.makeStream(), committed = Signal()
         let writer = Task {
-            #expect(started.wait())
+            for await _ in started { break }
             try await editor.commit(revision: "r2", files: ["a.txt": [2], "new.txt": [2]], removing: ["old.txt"])
             committed.raise()
         }
         let rows = try await source.read(limits: SQLiteOperationLimits(timeout: .seconds(30), maxInstructions: 1_000_000)) { (tx) throws(SQLiteError) in
             _ = try tx.queryRaw(CaptureLayout.resources.revisionSQL)
-            started.raise()
+            start.yield()
             let didCommit = committed.wait()
             return (didCommit, try capture.read(tx))
         }
@@ -86,9 +86,9 @@ import Testing
             .author("ann", "Ann One"), .post("p1", "Post One", date: "2026-01-01", author: "ann")])
         let capture = BlogRecords.capture()
         let source = try await SQLiteSource.open(capture.configuration(path: scratch.path("c.sqlite"), mode: .live))
-        let started = Signal(), committed = Signal(), second = try files("Two")
+        let (started, start) = AsyncStream<Void>.makeStream(), committed = Signal(), second = try files("Two")
         let writer = Task {
-            #expect(started.wait())
+            for await _ in started { break }
             try await editor.commit(revision: "r2", files: second, changes: [
                 .author("ann", "Ann Two"), .author("bo", "Bo Two"), .post("p1", "Post Two", date: "2026-01-01", author: "bo"),
                 .post("p2", "Second Post", date: "2026-01-02", author: "ann")])
@@ -96,7 +96,7 @@ import Testing
         }
         let rows = try await source.read(limits: SQLiteOperationLimits(timeout: .seconds(30), maxInstructions: 1_000_000)) { (tx) throws(SQLiteError) in
             _ = try tx.queryRaw(CaptureLayout.resources.revisionSQL)
-            started.raise()
+            start.yield()
             let didCommit = committed.wait()
             return (didCommit, try capture.read(tx))
         }
@@ -276,19 +276,19 @@ import Testing
         let scratch = try Scratch()
         let editor = try await ContentDatabase.open(path: scratch.path("c.sqlite"))
         try await editor.commit(revision: "r1", files: try blogBytes())
-        let started = Signal(), cancelled = Signal()
+        let (started, start) = AsyncStream<Void>.makeStream(), cancelled = Signal()
         let capture = ContentCapture()
         // Cancelled while the read transaction is open.
         let running = Task {
             try await ContentCapture.mappingErrors { () async throws(SQLiteError) in
                 try await editor.database.read { (tx) throws(SQLiteError) in
-                    started.raise()
+                    start.yield()
                     _ = cancelled.wait()
                     return try capture.read(tx)
                 }
             }
         }
-        #expect(started.wait())
+        for await _ in started { break }
         running.cancel()
         cancelled.raise()
         await #expect(throws: CancellationError.self) { _ = try await running.value }
