@@ -28,7 +28,7 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-YAML.git", from: "1.0.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-TOML.git", from: "1.0.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-CSV.git", from: "1.0.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "4.0.2"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "4.1.0"),
         .package(url: "https://github.com/apple/swift-argument-parser.git", "1.6.0"..<"2.0.0"),
     ],
     targets: [

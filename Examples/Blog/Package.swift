@@ -6,7 +6,7 @@ let package = Package(
     platforms: [.macOS(.v15)],
     dependencies: [
         .package(name: "Swift-Content-Collections", path: "../.."),
-        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "4.0.2"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "4.1.0"),
     ],
     targets: [
         .executableTarget(name: "Blog", dependencies: [

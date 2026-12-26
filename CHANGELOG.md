@@ -6,6 +6,11 @@ products is stable within a major version.
 
 ## Unreleased
 
+- `content_ref` and `content_refs` declare where their result came from, so Swift-Liquid's output origins
+  (`LiquidReportOptions(recordOrigins:)`) name the looked-up entry: `{{ author.name }}` reports
+  `collections.authors[0].name` instead of an unknown origin. Output is unchanged. The `Liquid` trait now needs
+  Swift-Liquid 4.1.0, the first release with output origins.
+
 - The lockfiles of the package and its examples select Swift-JSON 2.0.2, which parses with source positions about five
   times as fast. A load of 25,000 records takes about a third less time than with 2.0.1. The minimum stays 2.0.0.
 - `Examples/Reader` reads a text in two editions from files or from SQLite tables of its own design.

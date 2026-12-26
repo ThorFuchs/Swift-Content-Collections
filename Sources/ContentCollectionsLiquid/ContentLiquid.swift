@@ -137,7 +137,8 @@ public struct ContentLiquid: Sendable {
     /// The root context: `collections` and `views`.
     public let context: LiquidObject
     /// Projected records by collection and ID, used by the lookup filters.
-    private let byID: [String: [JSONKey: LiquidValue]]
+    /// Records by ID, with their place in `collections.<name>` so lookups can declare where their result came from.
+    private let byID: [String: [JSONKey: (index: Int, value: LiquidValue)]]
 
     /// Projects the whole snapshot.
     /// - Throws: `ContentLiquidError` for a projection or limit failure, or `CancellationError`.
@@ -147,7 +148,7 @@ public struct ContentLiquid: Sendable {
         var counts = try ProjectionCounts(options.projectionLimits)
         try counts.admit(nodes: 2, slots: 2, textBytes: 16, collection: "projection")
         var collections: [LiquidObject.Entry] = []
-        var byID: [String: [JSONKey: LiquidValue]] = [:]
+        var byID: [String: [JSONKey: (index: Int, value: LiquidValue)]] = [:]
         // Views and groups reuse the entries already projected for their collection.
         var shared: [EntryKey: LiquidValue] = [:]
         func project(_ entry: ContentEntry) throws -> LiquidValue {
@@ -162,13 +163,13 @@ public struct ContentLiquid: Sendable {
             if let records = try? snapshot.records(name) {
                 try counts.admit(nodes: 1, slots: records.count, collection: name)
                 var items: [LiquidValue] = []
-                var ids: [JSONKey: LiquidValue] = [:]
+                var ids: [JSONKey: (index: Int, value: LiquidValue)] = [:]
                 for entry in records {
                     let value = try project(entry)
                     items.append(value)
                     if let id = entry.id {
                         try counts.admit(slots: 1, textBytes: id.utf8.count, collection: name, location: entry.location)
-                        ids[JSONKey(id)] = value
+                        ids[JSONKey(id)] = (items.count - 1, value)
                     }
                 }
                 try counts.admit(slots: 1, textBytes: name.utf8.count, collection: name)
@@ -201,7 +202,7 @@ public struct ContentLiquid: Sendable {
     }
 
     /// The projected entry with this ID, or nil.
-    public func entry(_ collection: String, id: String) -> LiquidValue? { byID[collection]?[JSONKey(id)] }
+    public func entry(_ collection: String, id: String) -> LiquidValue? { byID[collection]?[JSONKey(id)]?.value }
 
     /// Builds the resident environment for Liquid's closed-system profile.
     ///
@@ -302,29 +303,34 @@ public struct ContentLiquid: Sendable {
     /// - `{{ post.tags | content_refs: "tags" }}` → an array of entries
     ///
     /// An unknown collection or ID is a `LiquidFilterFailure`; references were already checked at load time.
+    ///
+    /// Both declare the origin of their result for Swift-Liquid's output origins: the entry is
+    /// `collections.authors[2]`, so `{{ author.name }}` reports `collections.authors[2].name`.
     public var filters: [LiquidFilter] {
         let lookup = byID
-        @Sendable func resolve(_ value: LiquidValue, _ arguments: [LiquidValue], filter: String) throws -> LiquidValue {
+        @Sendable func resolve(_ value: LiquidValue, _ arguments: [LiquidValue], filter: String) throws -> LiquidFilterResult {
             guard arguments.count == 1, case .string(let collection) = arguments[0] else {
                 throw LiquidFilterFailure("\(filter) needs one collection name argument")
             }
             guard let entries = lookup[collection] else { throw LiquidFilterFailure("\(filter): unknown records collection '\(collection)'") }
             let id: String
             switch value {
-            case .null: return .null
+            case .null: return LiquidFilterResult(.null, origin: .none)
             case .string(let text): id = text
             case .integer(let number): id = String(number)
             default: throw LiquidFilterFailure("\(filter) expects an ID string or integer")
             }
             guard let entry = entries[JSONKey(id)] else { throw LiquidFilterFailure("\(filter): no entry '\(id)' in '\(collection)'") }
-            return entry
+            return LiquidFilterResult(entry.value, origin: .path(LiquidFieldPath("collections", .key(collection), .index(Int64(entry.index)))))
         }
         return [
-            LiquidFilter("content_ref") { value, arguments, _ in try resolve(value, arguments, filter: "content_ref") },
-            LiquidFilter("content_refs") { value, arguments, _ in
+            LiquidFilter.resolving("content_ref") { value, arguments, _ in try resolve(value, arguments, filter: "content_ref") },
+            LiquidFilter.resolving("content_refs") { value, arguments, _ in
                 switch value {
-                case .null: return .array([])
-                case .array(let items): return .array(try items.map { try resolve($0, arguments, filter: "content_refs") })
+                case .null: return LiquidFilterResult(.array([]), origin: .none)
+                case .array(let items):
+                    let results = try items.map { try resolve($0, arguments, filter: "content_refs") }
+                    return LiquidFilterResult(.array(results.map(\.value)), origin: .elements(results.map(\.origin)))
                 default: throw LiquidFilterFailure("content_refs expects an array of IDs")
                 }
             },
