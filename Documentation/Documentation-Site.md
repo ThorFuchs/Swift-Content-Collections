@@ -21,6 +21,7 @@ The page describes only what the documented release contains. The section about 
 | File | Purpose |
 | --- | --- |
 | `Documentation/Site/index.html`, `site.css`, `site.js` | the page; `{{…}}` is filled from sources and results |
+| `Documentation/Site/theme-settings.json`, `docc.css`, `docc-header.html` | colors and header bar of the DocC pages |
 | `Documentation/Site/QuickStart/` | the two programs under "Get started", built and run as shown |
 | `Scripts/Docs/site.sh` | runs all steps: `docc.sh`, `results.py`, `site.py`, `check-site.py` |
 | `Scripts/Docs/browser-check.js` | tries the finished site in Chromium and takes screenshots |

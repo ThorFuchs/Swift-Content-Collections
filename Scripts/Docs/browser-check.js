@@ -125,6 +125,28 @@ async function landing(browser, width, colorScheme) {
   passed(`landing page ${name}: three states, ${copied} copy buttons, keyboard, no sideways scrolling`);
 }
 
+// The title and the line above it, against the banner or, on pages without one, against the page.
+async function readableTitle(page, name) {
+  const contrasts = await page.evaluate(() => {
+    const numbers = color => color.match(/[\d.]+/g).map(Number);
+    const luminance = color => numbers(color).slice(0, 3)
+      .map(c => c / 255).map(c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
+      .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+    const hero = document.querySelector('.documentation-hero');
+    const banner = !hero.classList.contains('documentation-hero--disabled');
+    // Of the banner's gradient, the color that is closest to the light text.
+    const behind = banner
+      ? Math.max(...getComputedStyle(hero, '::before').backgroundImage.match(/rgba?\([^)]*\)/g).map(luminance))
+      : luminance(getComputedStyle(document.body).backgroundColor);
+    return [...hero.querySelectorAll('h1, .eyebrow')].map(node => {
+      const text = luminance(getComputedStyle(node).color);
+      return [node.className || node.tagName, (Math.max(text, behind) + 0.05) / (Math.min(text, behind) + 0.05)];
+    });
+  });
+  assert.ok(contrasts.length > 0, `${name}: no title`);
+  for (const [part, contrast] of contrasts) assert.ok(contrast >= 4.5, `${name}: ${part} has a contrast of ${contrast.toFixed(2)}`);
+}
+
 async function module(browser, name, width, colorScheme) {
   const route = `${base}${info.modules[name]}`;
   const page = await open(browser, { viewport: { width, height: 900 }, colorScheme }, route);
@@ -132,11 +154,14 @@ async function module(browser, name, width, colorScheme) {
   assert.ok((await page.locator('.scc-bar').first().innerText()).includes(`Documentation for ${info.version}`));
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, `${name} scrolls sideways`);
 
+  await readableTitle(page, `${name} in ${colorScheme}`);
+
   await page.goto(`${route}${details[name]}/`, { waitUntil: 'networkidle' });
   await page.reload({ waitUntil: 'networkidle' });
   const heading = page.locator('h1');
   await heading.waitFor();
   assert.equal((await heading.innerText()).replace(/\s|\u200b/g, '').toLowerCase(), details[name]);
+  await readableTitle(page, `${details[name]} in ${colorScheme}`);
   const source = await page.locator(`a[href*="/blob/${info.commit}/Sources/${name}/"]`).count();
   assert.ok(source > 0, `${name}: no link to the source`);
   if (width > 1000) {
@@ -147,7 +172,7 @@ async function module(browser, name, width, colorScheme) {
   await page.screenshot({ path: path.join(shots, `docc-${name}-${width}-${colorScheme}.png`) });
   assert.deepEqual(page.problems, []);
   await page.context().close();
-  passed(`${name} at ${width} px in ${colorScheme}: detail page reloaded, source link${width > 1000 ? ', search' : ''}`);
+  passed(`${name} at ${width} px in ${colorScheme}: detail page reloaded, readable titles, source link${width > 1000 ? ', search' : ''}`);
 }
 
 async function withoutScript(browser) {

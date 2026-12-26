@@ -297,6 +297,7 @@ class Site:
         if sorted(built) != sorted(names):
             raise SiteError(f'archives {built} differ from the modules of site.json')
         theme = read(os.path.join(DESIGN, 'theme-settings.json'))
+        style = f'<style>{read(os.path.join(DESIGN, "docc.css"))}</style>'
         header = render(read(os.path.join(DESIGN, 'docc-header.html')), set(), self.resolve)
         for name in names:
             target = os.path.join(self.out, name)
@@ -309,6 +310,9 @@ class Site:
                                       read(page), count=1)
                 if count != 1 or text.count('id="custom-header"') != 1:
                     raise SiteError(f'{page}: cannot add the header bar')
+                if text.count('</head>') != 1:
+                    raise SiteError(f'{page}: cannot add the styles')
+                text = text.replace('</head>', f'{style}</head>')
                 write(page, text)
             # DocC serves nothing useful at the archive root.
             route = f'{self.base}{name}/documentation/{name.lower()}/'
