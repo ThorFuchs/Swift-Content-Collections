@@ -121,5 +121,24 @@ struct ContentLiquidTests {
         await #expect(throws: (any Error).self) { try await render("{{ 'ada' | content_ref: 'people' }}", liquid) }
         await #expect(throws: (any Error).self) { try await render("{{ 'ada' | content_ref }}", liquid) }
     }
+
+    @Test("lookup filters declare the looked-up entry as the origin of their result")
+    func lookupOrigins() async throws {
+        let liquid = try ContentLiquid(snapshot: try await load(blogFiles, blogConfiguration))
+        let engine = try liquid.engine()
+        let template = try engine.compile("""
+        {% for post in collections.posts %}{% assign author = post.author | content_ref: "authors" %}{{ author.name }}|\
+        {% assign tags = post.tags | content_refs: "tags" %}{% for t in tags %}{{ t.label }}{% endfor %};{% endfor %}
+        """)
+        let report = try await engine.renderReport(template, context: liquid.context, options: .init(recordOrigins: LiquidOriginRecording()))
+        #expect(report.output == "Ada|SwiftWeb;Grace|Web;")
+        let values = try #require(report.origins).segments.compactMap { segment -> String? in
+            guard case .value(let path) = segment.inputs else { return nil }
+            return path.description
+        }
+        // Authors are ordered by file name (ada, grace), tags by their place in tags.json (swift, web).
+        #expect(values == ["collections.authors[0].name", "collections.tags[0].label", "collections.tags[1].label",
+                           "collections.authors[1].name", "collections.tags[1].label"])
+    }
 }
 #endif

@@ -881,6 +881,7 @@ Liquid 4.0 uses `Int64` and `Double`, so the adapter needs an explicit policy:
 - `{{ post.author | content_ref: "authors" }}` returns the referenced entry from the captured snapshot. `nil` input returns `nil`.
 - `{{ post.tags | content_refs: "tags" }}` maps an array of IDs to entries.
 - An unknown collection or ID is a `LiquidFilterFailure`; references were already checked at load time.
+- Both filters declare the origin of their result for Swift-Liquid's output origins: the entry `collections.authors[i]`, where `i` is its place in that collection, and for `content_refs` one such origin per element. Reads from the result continue that path, so `{{ author.name }}` reports `collections.authors[i].name`. `nil` input has no origin.
 
 Projection is in memory. Rendering does no I/O and never touches another generation. The host is responsible for escaping data fields and reviewing HTML placement.
 
@@ -925,7 +926,7 @@ The executable is `swift-content` (target `ContentCLI` holds the logic; ADR 0006
 - macOS 15+, iOS 18+ and Linux, the same floors as Swift-JSON and the format packages (ADR 0019). Linux is required for Vapor deployment. The package has no C dependencies.
 - WASI (`wasm32-unknown-wasip1`), static Linux (Musl) and Android (aarch64, API 28+) are supported (ADR 0023) with every product and trait. `Scripts/cross-platform.sh wasi|musl|android` installs the pinned Swift SDKs and tools. On WASI the file-system root works within the host's preopened directories; Ctrl-C handling in `swift-content` is not available. Tests that need threads, FIFOs, sockets, permissions or symbolic links leaving a preopen are compiled out on WASI.
 - CI runs `swift build` and `swift test` on macOS and Linux, every test target under wasmtime for WASI, and builds for Musl and Android (their SDKs ship no Swift Testing runtime, or no device to run on).
-- The minimum versions are Swift-JSON 2.0.0, Swift-GFM 1.3.0 and 1.0.0 for Swift-YAML, Swift-TOML and Swift-CSV. The `Liquid` trait adds Swift-Liquid from 4.0.2 and the `CLI` trait adds swift-argument-parser from 1.6.0. Every dependency stays within its major version. Lockfiles record the concrete qualified graph (ADR 0024).
+- The minimum versions are Swift-JSON 2.0.0, Swift-GFM 1.3.0 and 1.0.0 for Swift-YAML, Swift-TOML and Swift-CSV. The `Liquid` trait adds Swift-Liquid from 4.1.0 (the first release with output origins) and the `CLI` trait adds swift-argument-parser from 1.6.0. Every dependency stays within its major version. Lockfiles record the concrete qualified graph (ADR 0024).
 - Swift-Liquid 4.0.2 is the first Swift-Liquid release that admits Swift-JSON 2, so the whole graph resolves one Swift-JSON 2 copy. Parsed number spellings and `JSONSHA256` are unchanged, so manifest-configured generations and exports of authored data are byte-identical to the Swift-JSON 1.14.0 graph. Numbers built in Swift or computed by transforms take Swift-JSON 2's spelling (ADR 0024).
 
 ---

@@ -8,7 +8,7 @@ let package = Package(
         .package(name: "Swift-Content-Collections", path: "../.."),
         .package(name: "Publication", path: "../Publication"),
         .package(name: "SQLite", path: "../SQLite"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "4.0.2"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "4.1.0"),
         .package(url: "https://github.com/vapor/vapor.git", from: "4.115.0"),
     ],
     targets: [
