@@ -6,18 +6,26 @@ products is stable within a major version.
 
 ## Unreleased
 
+## 1.2.0 (2026-12-26)
+
+Lookups that declare where their result came from, for Swift-Liquid 4.1's output origins. Code written for 1.1
+compiles unchanged and renders the same output; the `Liquid` trait now needs Swift-Liquid 4.1.0.
+
+### Library
+
 - `content_ref` and `content_refs` declare where their result came from, so Swift-Liquid's output origins
   (`LiquidReportOptions(recordOrigins:)`) name the looked-up entry: `{{ author.name }}` reports
-  `collections.authors[0].name` instead of an unknown origin. Output is unchanged. The `Liquid` trait now needs
-  Swift-Liquid 4.1.0, the first release with output origins.
+  `collections.authors[0].name` instead of an unknown origin. Output and failures are unchanged.
 
-- The lockfiles of the package and its examples select Swift-JSON 2.0.2, which parses with source positions about five
-  times as fast. A load of 25,000 records takes about a third less time than with 2.0.1. The minimum stays 2.0.0.
+### Examples
+
+These are packages to read and copy, not products.
+
 - `Examples/Reader` reads a text in two editions from files or from SQLite tables of its own design.
   `Scripts/qualify-external-reader.sh` builds it outside the repository, against a release or a checkout.
-- The capture in `Examples/SQLite` takes the statements for another schema (`CaptureLayout`) and files from the host.
 - `Examples/Reader` also binds a file export and a database release to one publication (`PublishEditions`): mixed
   revisions, stale files and a publication that changes during the capture are refused.
+- The capture in `Examples/SQLite` takes the statements for another schema (`CaptureLayout`) and files from the host.
 - `PublicationStore` in `Examples/Publication` works with any output and authorization. It moved to the target
   `PublicationControl`, and `DirectoryCapture` is a target as well.
 - `Examples/LiveReader` is an experiment that refreshes a publication when a database reports a commit. It pins an
@@ -26,6 +34,13 @@ products is stable within a major version.
   It needs Swift-SQLite 1.9.0, in a graph of its own.
 - `Examples/Load` and `Scripts/measure-load.sh` measure loads of generated records from files, stored files and rows.
 - `Examples/LineRecords` reads one JSON object per line (NDJSON) with a format of the host. The library has no such format.
+
+### Dependencies
+
+- The `Liquid` trait needs Swift-Liquid 4.1.0 (was 4.0.2), the first release with output origins. A package that turns
+  the trait off resolves no Swift-Liquid, as before.
+- The lockfiles of the package and its examples select Swift-JSON 2.0.2, which parses with source positions about five
+  times as fast. A load of 25,000 records takes about a third less time than with 2.0.1. The minimum stays 2.0.0.
 
 ## 1.1.1 (2026-12-23)
 
