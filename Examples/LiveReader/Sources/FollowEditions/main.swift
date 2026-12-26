@@ -13,8 +13,10 @@ defer { try? FileManager.default.removeItem(at: root) }
 let press = try await LivePress(project: examples.appendingPathComponent("Reader/project"), root: root)
 let publications = PublicationStore<PublishedEditions>(press.source)
 let (reports, reported) = AsyncStream.makeStream(of: RefreshReport.self)
-// Without a timer the output is the same in every run. A server keeps the default.
-let live = LiveRefresh(publications, following: press.database.releases(), policy: RefreshPolicy(maximumAge: nil), report: { reported.yield($0) })
+// Without a timer the output is the same in every run: no longest age, and a retry after the refused C that comes long
+// after D. A server keeps the default.
+let policy = RefreshPolicy(maximumAge: nil, firstRetry: .seconds(30))
+let live = LiveRefresh(publications, following: press.database.releases(), policy: policy, report: { reported.yield($0) })
 
 func nextReport() async -> RefreshReport? { await reports.first { _ in true } }
 
