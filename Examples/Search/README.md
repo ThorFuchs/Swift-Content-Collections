@@ -9,7 +9,7 @@ swift run --package-path Examples/Search SearchBlog    # the posts of ../Blog; o
 swift test --package-path Examples/Search
 ```
 
-This package pins an unreleased revision of Swift-SQLite, in a graph of its own, like [../LiveReader](../LiveReader/README.md).
+It needs Swift-SQLite 1.9.0 or later.
 
 ## How it works
 

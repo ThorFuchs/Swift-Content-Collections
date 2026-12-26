@@ -146,10 +146,10 @@ swift test --package-path Examples/LiveReader
 swift run --package-path Examples/LiveReader FollowEditions > "$tmp_dir/follow-editions.txt"
 cmp "$tmp_dir/follow-editions.txt" Examples/LiveReader/expected-follow-editions.txt
 grep -A 6 '"identity" : "swift-sqlite"' Examples/LiveReader/Package.resolved | grep -q '88fdcc7f1a3167ed36d3918547cec30abb379a89'
-for example in SQLite SQLiteBuilder Reader; do
+for example in SQLite SQLiteBuilder Reader Search; do
   grep -A 6 '"identity" : "swift-sqlite"' "Examples/$example/Package.resolved" | grep -q '"version" : "1\.'
 done
-# Full-text search with the filters of the views. This package pins an unreleased Swift-SQLite, too.
+# Full-text search with the filters of the views.
 swift test --package-path Examples/Search
 swift run --package-path Examples/Search SearchBlog > "$tmp_dir/search-blog.txt"
 cmp "$tmp_dir/search-blog.txt" Examples/Search/expected-search-blog.txt
