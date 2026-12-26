@@ -14,7 +14,8 @@ final class Scratch: Sendable {
     func path(_ name: String) -> String { url.appendingPathComponent(name).path }
 }
 
-/// Lets a test act at a fixed point inside a synchronous read transaction.
+/// Holds a synchronous read transaction open until a test has acted.
+/// `wait` blocks its thread, so call it only on SQLite's own thread: in a task it would take a thread from every other test.
 final class Signal: @unchecked Sendable {
     private let condition = NSCondition()
     private var raised = false

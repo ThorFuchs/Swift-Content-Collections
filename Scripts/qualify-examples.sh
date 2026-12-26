@@ -124,7 +124,8 @@ if grep -q PRIVATE "$tmp_dir/public-blog.json"; then
 fi
 swift test --package-path Examples/Publication
 # Content captured from SQLite. The database stays outside the root graph, and one Swift-JSON 2 serves the example.
-swift test --package-path Examples/SQLite
+# One test at a time: a capture has five seconds, which parallel tests can use up on a slow machine.
+swift test --no-parallel --package-path Examples/SQLite
 swift run --package-path Examples/SQLite DatabaseBlog > "$tmp_dir/database-blog.txt"
 cmp "$tmp_dir/database-blog.txt" Examples/SQLite/expected-database-blog.txt
 swift run --package-path Examples/SQLite DatabaseRecords > "$tmp_dir/database-records.txt"
