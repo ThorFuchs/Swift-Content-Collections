@@ -4,8 +4,6 @@
     "color": {
       "documentation-intro-fill": "radial-gradient(circle at top, #566f1b 0%, #3b510d 45%, #1f2b07 100%)",
       "documentation-intro-accent": "#d3e99c",
-      "documentation-intro-title": "#ffffff",
-      "documentation-intro-eyebrow": "#e6eed2",
       "documentation-intro-figure": "#ffffff",
       "link": {"light": "#47610f", "dark": "#bcd775"},
       "nav-link-color": {"light": "#47610f", "dark": "#bcd775"},

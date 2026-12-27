@@ -1,0 +1,6 @@
+/* DocC uses the intro colors of theme-settings.json for every title, but draws the green banner only behind
+   modules and articles. These light colors therefore belong to the banner; plain symbol pages keep DocC's own. */
+.documentation-hero:not(.documentation-hero--disabled) {
+  --color-documentation-intro-title: #ffffff;
+  --color-documentation-intro-eyebrow: #e6eed2;
+}
