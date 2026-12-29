@@ -34,7 +34,8 @@ swift test --package-path Examples/CoreOnly
   generation. Revision 3 adds the author, and a new generation is published. The revision 1
   snapshot is still readable and answers exactly as before.
 
-[Examples/SQLite](../SQLite/README.md#two-consumers) runs the same client on a database.
+`CatalogHost` does not care where the files come from. For a catalog in a SQLite database, start with
+[Examples/Magazine](https://github.com/ThorFuchs/Swift-Content-Engine/tree/main/Examples/Magazine) of Swift Content Engine.
 
 A native client can use Content Collections directly because the snapshot already holds validated,
 exact JSON with resolved IDs, references and views. Rendering, if any, is the client's own code.

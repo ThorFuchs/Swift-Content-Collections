@@ -15,8 +15,10 @@ starts and compares them with the reference files next to the examples. The thre
 `Documentation/Site/CatalogStates`, a small package that loads the book catalog of `Examples/CoreOnly` and
 records its generations and diagnostics as JSON.
 
-The page describes only what the documented release contains. The section about SQLite and its links stand between
-`<!-- if:database -->` and `<!-- endif:database -->` and appear once the release has `Examples/SQLite` (1.1).
+The page describes only what the documented release contains. The section about databases and incomplete downloads stands
+between `<!-- if:sources -->` and `<!-- endif:sources -->` and appears once the release has the example `IncompletePages`
+(1.1). It links to Swift Content Engine for SQLite and runs nothing from `Examples/SQLite`, so it builds for releases with
+and without that directory.
 
 | File | Purpose |
 | --- | --- |

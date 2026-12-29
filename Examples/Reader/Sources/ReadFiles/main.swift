@@ -2,7 +2,7 @@ import ContentCollections
 import EditionReader
 import Foundation
 
-// The smallest client: the published library, a directory and the typed reader. No database and no other example code.
+// The smallest client: the published library, a directory and the typed reader. No other example code.
 //
 //   ReadFiles PROJECT EXPECTED     compares every passage with a reading that was written by hand
 

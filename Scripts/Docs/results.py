@@ -144,12 +144,10 @@ class Results:
         self.save('website-route.html', body, reference)
         self.commands['route'] = {'status': status, 'contentType': kind, 'bytes': len(body), 'identical': body == static}
 
-    def database(self):
-        """Since 1.1. An older source has no such examples, and its page no such section."""
-        if not os.path.isdir(os.path.join(self.source, 'Examples/SQLite')):
-            return
-        self.save('database-catalog.txt', self.example('SQLite', 'DatabaseCatalog'), 'Examples/SQLite/expected-database-catalog.txt')
-        self.save('incomplete-pages.txt', self.example('Basics', 'IncompletePages'), 'Examples/Basics/expected-incomplete-pages.txt')
+    def paging(self):
+        """Since 1.1. An older source has no such example, and its page no such section."""
+        if os.path.isfile(os.path.join(self.source, 'Examples/Basics/expected-incomplete-pages.txt')):
+            self.save('incomplete-pages.txt', self.example('Basics', 'IncompletePages'), 'Examples/Basics/expected-incomplete-pages.txt')
 
     def cli(self):
         self.swift('swift-content', ['build', LOCKED, '--product', 'swift-content'])
@@ -181,7 +179,7 @@ class Results:
         self.save('published-articles.json', self.commands['export']['stdout'].encode())
 
     def run(self):
-        for part in (self.cli, self.catalog, self.quick_starts, self.basics, self.blog, self.website, self.database):
+        for part in (self.cli, self.catalog, self.quick_starts, self.basics, self.blog, self.website, self.paging):
             part()
         with open(self.path('results.json'), 'w', encoding='utf-8') as f:
             json.dump({'break': BREAK, 'commands': self.commands}, f, indent=2, ensure_ascii=False)

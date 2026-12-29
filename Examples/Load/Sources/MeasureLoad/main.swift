@@ -2,7 +2,6 @@ import ContentCollections
 import Foundation
 import JSON
 import LoadCases
-import SQLiteSwift
 
 #if canImport(Glibc)
 import Glibc
@@ -13,9 +12,9 @@ import Darwin
 // MeasureLoad environment
 // MeasureLoad generate DIRECTORY COUNT [--shards SIZE]
 // MeasureLoad verify   DIRECTORY COUNT [--shards SIZE] [--raised]
-// MeasureLoad time     DIRECTORY COUNT SOURCE [--shards SIZE] [--raised] [--prepared | --unchecked] --repeats N
-// MeasureLoad compare  DIRECTORY COUNT SOURCE [same options] --repeats N
-// MeasureLoad memory   DIRECTORY COUNT SOURCE [same options] [--retain | --idle]
+// MeasureLoad time     DIRECTORY COUNT [--shards SIZE] [--raised] [--prepared | --unchecked] --repeats N
+// MeasureLoad compare  DIRECTORY COUNT [same options] --repeats N
+// MeasureLoad memory   DIRECTORY COUNT [same options] [--retain | --idle]
 //
 // Each call measures one case, so that the peak memory belongs to that case alone. `Scripts/measure-load.sh` makes the calls.
 
@@ -62,43 +61,31 @@ let retains = flag("--retain"), isIdle = flag("--idle")
 
 guard let mode = arguments.first else { fail("missing mode") }
 if mode == "environment" {
-    let database = try await SQLiteDatabase.open(.inMemory(), migrations: [])
-    let version = try await database.read { (tx) throws(SQLiteError) in
-        try tx.queryOne("SELECT sqlite_version()").map { (row) throws(SQLiteError) in try row.text(0) }
-    }
-    await database.close()
-    print("SQLite \(version ?? "?"), \(ProcessInfo.processInfo.operatingSystemVersionString), \(ProcessInfo.processInfo.activeProcessorCount) CPUs")
+    print("\(ProcessInfo.processInfo.operatingSystemVersionString), \(ProcessInfo.processInfo.activeProcessorCount) CPUs")
     exit(0)
 }
 guard arguments.count >= 3, let count = Int(arguments[2]), count > 0 else { fail("expected MODE DIRECTORY COUNT") }
 let directory = URL(fileURLWithPath: arguments[1], isDirectory: true), dataset = Dataset(count: count, shardSize: shardSize)
 
 if mode == "generate" {
-    try await dataset.write(to: directory)
+    try dataset.write(to: directory)
     let files = dataset.recordFiles()
     print("\(count) passages and \(dataset.authors.count) authors, \(files.count) files, \(files.values.reduce(0) { $0 + $1.count }) bytes, largest file \(files.values.map(\.count).max() ?? 0)")
     exit(0)
 }
 if mode == "verify" {
-    // Equal bytes give equal generations, so this also compares the snapshots with each other.
-    var generations = Set<ContentGeneration>()
-    for source in LoadSource.allCases {
-        for prepares in [false, true] {
-            var checked = options
-            checked.prepares = prepares
-            let test = LoadCase(dataset, source: source, options: checked, in: directory)
-            do {
-                let snapshot = try await test.run().snapshot
-                try test.verify(snapshot)
-                if !prepares { generations.insert(snapshot.generation) }
-            } catch {
-                guard let reason = rejection(error) else { throw error }
-                print("  \(source.rawValue)\(prepares ? ", prepared" : ""): rejected, \(reason)")
-            }
+    for prepares in [false, true] {
+        var checked = options
+        checked.prepares = prepares
+        let test = LoadCase(dataset, options: checked, in: directory)
+        do {
+            try test.verify(try await test.run().snapshot)
+            print("  \(prepares ? "prepared" : "plain"): equal to the generator")
+        } catch {
+            guard let reason = rejection(error) else { throw error }
+            print("  \(prepares ? "prepared" : "plain"): rejected, \(reason)")
         }
     }
-    guard generations.count <= 1 else { fail("the sources give different content") }
-    print("  equal content from every source that loads: \(generations.isEmpty ? "nothing loads" : "yes")")
     exit(0)
 }
 
@@ -108,10 +95,9 @@ func rejection(_ error: any Error) -> String? {
     return errors.first { $0.code == .limitExceeded }.map { "\($0)" }
 }
 
-guard arguments.count == 4, let source = LoadSource(rawValue: arguments[3]) else { fail("expected a source: directory, stored or query") }
-let test = LoadCase(dataset, source: source, options: options, in: directory)
+let test = LoadCase(dataset, options: options, in: directory)
 let profile = (shardSize == nil ? "one file" : "files of \(shardSize ?? 0)") + (options.raisesLimits ? ", raised limits" : "")
-let name = "\(count) | \(profile) | \(source.rawValue)\(options.prepares ? ", prepared" : "")\(options.validates ? "" : ", unchecked")"
+let name = "\(count) | \(profile) | \(options.prepares ? "prepared" : "plain")\(options.validates ? "" : ", unchecked")"
 
 do {
     switch mode {
@@ -120,12 +106,12 @@ do {
         let first = try await test.run().phases
         var phases: [LoadCase.Phases] = []
         for _ in 0..<repeats { phases.append(try await test.run().phases) }
-        print("| \(name) | \(text(milliseconds(first.total))) | \(spread(phases.map(\.total))) | \(spread(phases.map(\.read))) | \(spread(phases.map(\.transaction))) | \(spread(phases.map(\.project))) | \(spread(phases.map(\.load))) |")
+        print("| \(name) | \(text(milliseconds(first.total))) | \(spread(phases.map(\.total))) | \(spread(phases.map(\.read))) | \(spread(phases.map(\.load))) |")
     case "compare":
         // Paired, because the library does not report its steps: the record files parsed for their values only, parsed
         // with the position of every value as a load does it, a load, and a load with activation by `reload`.
         var unused = LoadCase.Phases()
-        let files = try await test.capture(&unused), configuration = try ContentConfiguration.manifest(files: files), clock = ContinuousClock()
+        let files = try test.capture(&unused), configuration = try ContentConfiguration.manifest(files: files), clock = ContinuousClock()
         let store = ContentStore(files: files, configuration: configuration)
         try await store.reload()
         let records = dataset.recordFiles().values.map { Data($0) }

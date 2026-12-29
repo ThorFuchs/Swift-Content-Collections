@@ -1,6 +1,7 @@
 # 0027 — Swift-SQL in a separate example graph
 
 **Status:** Accepted for 1.1 (issue #57). No library change.
+**Superseded** by [ADR 0030](0030-the-engine-owns-the-sqlite-capture.md): the example is gone. The text below is history.
 
 Hosts can write the record queries of ADR 0026 with the Swift-SQL builder. `Examples/SQLiteBuilder` shows it and
 compares the result with SQL written by hand: same bindings, raw values, labels, order, projected bytes and generation.

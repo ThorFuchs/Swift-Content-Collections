@@ -1,10 +1,11 @@
 # 0028 — The SQLite capture stays an example
 
 **Status:** Accepted for 1.2 (issue #76). No library change, no new package.
+**Superseded** by [ADR 0030](0030-the-engine-owns-the-sqlite-capture.md) as far as it concerns the location of the capture. The text below is history.
 
 ADR 0026 asked for a consumer outside this repository before deciding on a packaged adapter. `Examples/Reader` now has a
 schema of its own, builds in a package outside the repository and uses the capture unchanged. The comparison of the three
-consumers is in [Examples/SQLite](../../Examples/SQLite/README.md#consumers-in-this-repository).
+consumers is in [Examples/SQLite at 1.2.0](https://github.com/ThorFuchs/Swift-Content-Collections/blob/1.2.0/Examples/SQLite/README.md#consumers-in-this-repository).
 
 **What the evidence says.** The boundary holds: one read transaction, bounds, path checks and exact columns are the same
 for all three, about 400 lines. Tables, queries, permission, refresh and publication differ each time and stay with the

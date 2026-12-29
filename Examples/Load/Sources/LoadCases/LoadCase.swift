@@ -1,101 +1,41 @@
 import ContentCollections
 import DirectoryCapture
 import Foundation
-import SQLiteContent
-import SQLiteSwift
 
-/// Where the records come from.
-public enum LoadSource: String, Sendable, CaseIterable {
-    /// Record files in a directory.
-    case directory
-    /// The same files as BLOBs in a table.
-    case stored
-    /// Rows, turned into the same files by `RecordQuery`.
-    case query
-}
-
-/// One way from a source to a snapshot, in steps that follow each other and never overlap.
+/// One way from a directory to a snapshot, in steps that follow each other and never overlap.
 public struct LoadCase: Sendable {
-    public let dataset: Dataset, source: LoadSource, options: Dataset.Options
+    public let dataset: Dataset, options: Dataset.Options
+    /// The bounds of the copy. The load has the limits of the manifest.
+    public let limits: ContentLimits
     let directory: URL
 
     /// `directory` was written by the same `dataset`.
-    public init(_ dataset: Dataset, source: LoadSource, options: Dataset.Options = .init(), in directory: URL) {
-        self.dataset = dataset; self.source = source; self.options = options; self.directory = directory
+    public init(_ dataset: Dataset, options: Dataset.Options = .init(), limits: ContentLimits? = nil, in directory: URL) {
+        self.dataset = dataset; self.options = options; self.directory = directory
+        self.limits = limits ?? (options.raisesLimits ? ContentLimits(maxFileBytes: Dataset.raisedBytes) : .default)
     }
 
     public struct Phases: Sendable {
         public init() {}
-        /// Opening the source, the transaction and closing, or reading the directory.
+        /// Listing and copying the directory.
         public var read = Duration.zero
-        /// The part of `read` inside the read transaction. Zero for a directory.
-        public var transaction = Duration.zero
-        /// Checking the rows and writing them as JSON.
-        public var project = Duration.zero
         /// Parsing, validation, references, preparation and the generation. The library runs these as one step.
         public var load = Duration.zero
-        public var total: Duration { read + project + load }
-    }
-
-    /// The limits that the capture has by default, or larger ones.
-    public var captureLimits: CaptureLimits {
-        options.raisesLimits
-            ? CaptureLimits(maxFileBytes: Dataset.raisedBytes, maxRecords: 1_000_000, maxTotalBytes: Dataset.raisedBytes, timeout: .seconds(60),
-                            maxInstructions: 1_000_000_000)
-            : CaptureLimits()
-    }
-
-    /// The queries for the rows: one for the authors and one for each file of passages.
-    public var queries: [RecordQuery] {
-        [RecordQuery("authors", file: "authors.json", sql: "SELECT id, name FROM author ORDER BY id",
-                     columns: [.init("id", .text), .init("name", .text)], tables: ["author"])]
-        + dataset.shards.enumerated().map { index, shard in
-            RecordQuery("passages-\(index + 1)", file: dataset.file(ofShard: index),
-                        sql: "SELECT id, position, author, title, weight, serial, body FROM passage WHERE position BETWEEN ? AND ? ORDER BY position",
-                        bindings: [.integer(Int64(shard.lowerBound)), .integer(Int64(shard.upperBound))],
-                        columns: [.init("id", .text), .init("position", .integer), .init("author", .text), .init("title", .text),
-                                  .init("weight", .json), .init("serial", .integer), .init("body", .text)],
-                        tables: ["passage"])
-        }
+        public var total: Duration { read + load }
     }
 
     /// Copies the content into memory. Nothing here parses a record.
-    public func capture(_ phases: inout Phases) async throws -> ContentMemoryFileTree {
-        let clock = ContinuousClock(), project = dataset.projectFiles(options)
-        if source == .directory {
-            let start = clock.now
-            let limits = options.raisesLimits ? ContentLimits(maxFileBytes: Dataset.raisedBytes) : .default
-            let files = try ContentMemoryFileTree.captureFiles(directory.appendingPathComponent("content"), limits: limits)
-            phases.read = start.duration(to: clock.now)
-            return try ContentMemoryFileTree(files.merging(project) { _, new in new })
-        }
-        let capture = source == .stored
-            ? ContentCapture(limits: captureLimits, files: project)
-            : ContentCapture(limits: captureLimits, layout: CaptureLayout(revisionSQL: CaptureLayout.resources.revisionSQL, tables: ["meta"]),
-                             files: project, queries: queries)
-        var start = clock.now
-        let database = try await SQLiteSource.open(capture.configuration(path: directory.appendingPathComponent("content.sqlite").path, mode: .immutable))
-        let result: Result<(ContentCapture.Rows, Duration), SQLiteError>
-        do throws(SQLiteError) {
-            result = .success(try await database.read { (tx) throws(SQLiteError) in
-                let begin = clock.now
-                return (try capture.read(tx), begin.duration(to: clock.now))
-            })
-        } catch { result = .failure(error) }
-        await database.close()
-        let (rows, transaction) = try result.get()
+    public func capture(_ phases: inout Phases) throws -> ContentMemoryFileTree {
+        let clock = ContinuousClock(), start = clock.now
+        let files = try ContentMemoryFileTree.captureFiles(directory.appendingPathComponent("content"), limits: limits)
         phases.read = start.duration(to: clock.now)
-        phases.transaction = transaction
-        start = clock.now
-        let content = try capture.content(from: rows)
-        phases.project = start.duration(to: clock.now)
-        return content.files
+        return try ContentMemoryFileTree(files.merging(dataset.projectFiles(options)) { _, new in new })
     }
 
     /// Captures and loads once.
     public func run() async throws -> (snapshot: ContentSnapshot, phases: Phases) {
         var phases = Phases()
-        let files = try await capture(&phases)
+        let files = try capture(&phases)
         let clock = ContinuousClock(), start = clock.now
         let snapshot = try await ContentLoader(files: files, configuration: .manifest(files: files)).load()
         phases.load = start.duration(to: clock.now)

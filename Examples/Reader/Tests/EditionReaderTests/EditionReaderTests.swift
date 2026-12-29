@@ -2,9 +2,7 @@ import ContentCollections
 import DirectoryCapture
 import EditionFixture
 import EditionReader
-import EditionRecords
 import Foundation
-import SQLiteContent
 import Testing
 
 let package = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
@@ -26,37 +24,40 @@ extension Expected {
     }
 }
 
-/// A database in a directory that is removed when the test ends.
+/// The project as files in memory. Each reload gets a complete changed copy.
 final class Library: Sendable {
-    let directory = FileManager.default.temporaryDirectory.appendingPathComponent("edition-reader-\(UUID().uuidString)")
-    let producer: EditionDatabase
+    let files: [String: [UInt8]]
     let store: ContentStore
-    let capture: ContentCapture
-    var path: String { directory.appendingPathComponent("editions.sqlite").path }
 
-    init(limits: CaptureLimits = CaptureLimits(timeout: .seconds(300))) async throws {
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        producer = try await EditionDatabase.open(path: directory.appendingPathComponent("editions.sqlite").path)
-        store = ContentStore(files: try ContentMemoryFileTree([:]))
-        capture = try EditionRecords.capture(project: try ContentMemoryFileTree.capture(project), limits: limits)
-        try await producer.commit(release: "R1", try EditionDatabase.rows(of: project))
+    init() throws {
+        files = try Publisher.files(of: project, title: "The Lamp at Harrow Quay")
+        store = ContentStore(files: try ContentMemoryFileTree(files))
     }
 
-    deinit { try? FileManager.default.removeItem(at: directory) }
+    func refresh(_ changes: [String: [UInt8]] = [:]) async throws -> EditionReader {
+        try EditionReader(try await store.reload(files: try ContentMemoryFileTree(files.merging(changes) { $1 })))
+    }
 
-    func files() async throws -> ContentMemoryFileTree { try await capture.capture(contentsOf: path, mode: .live).files }
-    func refresh() async throws -> EditionReader { try EditionReader(try await store.reload(files: try await files())) }
-
-    /// Commits a release that must be refused as a whole, and returns why.
-    func rejected(_ changes: [EditionDatabase.Change]) async throws -> [ContentError] {
+    /// Loads a revision that must be refused as a whole, and returns why.
+    func rejected(_ changes: [String: [UInt8]]) async throws -> [ContentError] {
         let before = await store.current
-        try await producer.commit(release: "bad", changes)
         var errors: [ContentError] = []
-        do { _ = try await refresh(); Issue.record("the release was accepted") }
+        do { _ = try await refresh(changes); Issue.record("the revision was accepted") }
         catch let failure as ContentLoadFailure { errors = failure.errors }
         #expect(await store.current === before)
         return errors
     }
+}
+
+/// A changed record file of one edition.
+func edition(_ name: String, _ change: (inout [Publisher.Passage]) -> Void) throws -> [String: [UInt8]] {
+    ["editions/\(name).json": try Publisher.passages(in: name, of: project, change)]
+}
+
+func people(_ tomas: String?) -> [String: [UInt8]] {
+    let ilse = #"{"id":"ilse","name":"Ilse Varn","source":"\#(base)/people/#ilse"}"#
+    let other = tomas.map { #",{"id":"tomas","name":"\#($0)","source":"\#(base)/people/#tomas"}"# } ?? ""
+    return ["people.json": Array("[\(ilse)\(other)]".utf8)]
 }
 
 func reading(_ reader: EditionReader) throws -> [String: [Expected]] {
@@ -66,41 +67,26 @@ func reading(_ reader: EditionReader) throws -> [String: [Expected]] {
 let base = "https://example.org/harrow-quay"
 
 @Suite struct EditionReaderTests {
-    @Test("files and rows both give the hand-written reading")
-    func filesAndRows() async throws {
-        let library = try await Library(), expected = try Expected.all()
-        let files = try EditionReader(try await ContentStore(files: try ContentMemoryFileTree.capture(project)).reload())
-        let rows = try await library.refresh()
-        await library.producer.close()
-        // From here on, no connection is open.
-        for reader in [files, rows] {
+    @Test("a directory, its captured copy and the files in memory give the hand-written reading")
+    func handWrittenReading() async throws {
+        let expected = try Expected.all()
+        let directory = try EditionReader(try await ContentStore(root: project).reload())
+        let copy = try EditionReader(try await ContentStore(files: try ContentMemoryFileTree.capture(project)).reload())
+        let memory = try await Library().refresh()
+        for reader in [directory, copy, memory] {
             #expect(try reading(reader) == expected)
             for (edition, passages) in expected {
                 for passage in passages { #expect(try reader.passage(passage.id, in: edition).map(Expected.init) == passage) }
             }
         }
-        // The files are formatted differently, so their generation is another one although the content is equal.
-        #expect(files.snapshot.generation != rows.snapshot.generation)
-    }
-
-    @Test("the same bytes on disk have the same generation as the captured rows")
-    func sameInputsSameGeneration() async throws {
-        let library = try await Library(), files = try await library.files()
-        let copy = library.directory.appendingPathComponent("copy")
-        for path in EditionRecords.hostFiles + ["people.json", "editions/en.json", "editions/de.json"] {
-            let url = copy.appendingPathComponent(path)
-            try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-            try Data(try files.readFile(at: path.split(separator: "/").map(String.init), maximum: .max)).write(to: url)
-        }
-        let rows = try await library.refresh()
-        #expect(try await ContentStore(root: copy).reload().generation == rows.snapshot.generation)
-        await library.producer.close()
+        // Equal bytes have an equal generation. The files in memory are formatted differently, so theirs is another one.
+        #expect(directory.snapshot.generation == copy.snapshot.generation)
+        #expect(directory.snapshot.generation != memory.snapshot.generation)
     }
 
     @Test("one logical passage has another text, address and position in each edition")
     func onePassageTwoEditions() async throws {
-        let library = try await Library(), reader = try await library.refresh()
-        await library.producer.close()
+        let reader = try await Library().refresh()
         let en = try #require(try reader.passage("lamp", in: "en")), de = try #require(try reader.passage("lamp", in: "de"))
         #expect(en.id == de.id && en.text != de.text && en.person == de.person)
         #expect(en.source == base + "/en/#lamp" && de.source == base + "/de/#lamp")
@@ -112,11 +98,8 @@ let base = "https://example.org/harrow-quay"
 
     @Test("moving a passage changes the order and not its identity")
     func orderIsNotIdentity() async throws {
-        let library = try await Library(), before = try await library.refresh()
-        try await library.producer.commit(release: "R2", [
-            .init("UPDATE passage SET ordinal = 5 WHERE edition_code = 'en' AND passage_id = 'answer'")])
-        let after = try await library.refresh()
-        await library.producer.close()
+        let library = try Library(), before = try await library.refresh()
+        let after = try await library.refresh(try edition("en") { $0[3].position = 5 })
         #expect(try before.passages(in: "en").map(\.id) == ["tide", "lamp", "door", "answer"])
         #expect(try after.passages(in: "en").map(\.id) == ["answer", "tide", "lamp", "door"])
         #expect(try after.passages(in: "de") == before.passages(in: "de"))
@@ -125,14 +108,12 @@ let base = "https://example.org/harrow-quay"
 
     @Test("a missing person rejects R2, R3 recovers, and R1 stays readable")
     func rejectAndRecover() async throws {
-        let library = try await Library(), first = try await library.refresh(), reading1 = try reading(first)
-        let errors = try await library.rejected([.init("DELETE FROM person WHERE person_id = 'tomas'")])
+        let library = try Library(), first = try await library.refresh(), reading1 = try reading(first)
+        let errors = try await library.rejected(people(nil))
         #expect(errors.map(\.code) == [.danglingReference, .danglingReference])
         #expect(errors.map { $0.location?.file } == ["editions/en.json", "editions/de.json"])
         #expect(errors.allSatisfy { $0.pointer == "/person" && $0.location?.index == 3 && $0.message.contains("tomas") })
-        try await library.producer.commit(release: "R3", [.person("tomas", "Tomás R.", source: base + "/people/#tomas")])
-        let third = try await library.refresh()
-        await library.producer.close()
+        let third = try await library.refresh(people("Tomás R."))
         #expect(try third.passage("answer", in: "de")?.person?.name == "Tomás R.")
         #expect(try reading(first) == reading1)
         #expect(try reading1 == Expected.all())
@@ -140,10 +121,11 @@ let base = "https://example.org/harrow-quay"
 
     @Test("the same ID twice in one edition is refused with both places")
     func duplicateID() async throws {
-        let library = try await Library()
+        let library = try Library()
         _ = try await library.refresh()
-        let errors = try await library.rejected([.passage("en", "lamp", at: 50, "Another lamp.", source: base + "/en/#lamp")])
-        await library.producer.close()
+        let errors = try await library.rejected(try edition("en") {
+            $0.append(.init(id: "lamp", edition: "en", position: 50, text: "Another lamp.", source: base + "/en/#lamp"))
+        })
         let error = try #require(errors.first)
         #expect(errors.count == 1 && error.code == .duplicateID && error.collection == "passages-en")
         #expect(error.location?.file == "editions/en.json" && error.location?.index == 4 && error.message.contains("lamp"))
@@ -173,38 +155,15 @@ let base = "https://example.org/harrow-quay"
 
     @Test("a passage of the wrong edition is refused, by its edition and by its address")
     func wrongEdition() async throws {
-        let library = try await Library()
-        _ = try await library.refresh()
-        // The row says English, but its address belongs to the German edition.
-        let address = try await library.rejected([
-            .init("UPDATE passage SET canonical_url = '\(base)/de/#door' WHERE edition_code = 'en' AND passage_id = 'door'")])
+        let library = try Library(), current = try await library.refresh()
+        // The record says English, but its address belongs to the German edition.
+        let address = try await library.rejected(try edition("en") { $0[2].source = base + "/de/#door" })
         #expect(address.map(\.code) == [.schemaViolation])
         #expect(address.first?.pointer == "/source" && address.first?.location?.file == "editions/en.json")
-        try await library.producer.commit(release: "R3", [
-            .init("UPDATE passage SET canonical_url = '\(base)/en/#door' WHERE edition_code = 'en' AND passage_id = 'door'")])
-        let current = try await library.refresh()
 
-        // The host reads the wrong edition into a file: every row says so.
-        var wrong = library.capture
-        let german = EditionRecords.passages(in: "de")
-        wrong.queries[1] = RecordQuery("passages-en", file: "editions/en.json", sql: german.sql, bindings: german.bindings,
-                                       columns: german.columns, tables: german.tables)
-        let files = try await wrong.capture(contentsOf: library.path, mode: .live).files
-        do {
-            _ = try await library.store.reload(files: files)
-            Issue.record("the wrong edition was accepted")
-        } catch let failure as ContentLoadFailure {
-            #expect(failure.errors.contains { $0.pointer == "/edition" && $0.code == .schemaViolation && $0.collection == "passages-en" })
-        }
+        // The whole German file lies at the path of the English one: every record says so.
+        let swapped = try await library.rejected(["editions/en.json": try #require(library.files["editions/de.json"])])
+        #expect(swapped.contains { $0.pointer == "/edition" && $0.code == .schemaViolation && $0.collection == "passages-en" })
         #expect(await library.store.current === current.snapshot)
-        await library.producer.close()
-    }
-
-    @Test("the capture is bounded and reads only the declared tables")
-    func bounds() async throws {
-        let library = try await Library(limits: CaptureLimits(maxRecords: 9, timeout: .seconds(300)))
-        #expect(library.capture.tables == ["release", "person", "passage"])
-        await #expect { _ = try await library.files() } throws: { ($0 as? ContentError)?.code == .limitExceeded }
-        await library.producer.close()
     }
 }

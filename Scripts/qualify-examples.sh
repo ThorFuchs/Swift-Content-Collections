@@ -123,33 +123,13 @@ if grep -q PRIVATE "$tmp_dir/public-blog.json"; then
   echo 'the public export contains a private value' >&2; exit 1
 fi
 swift test --package-path Examples/Publication
-# Content captured from SQLite. The database stays outside the root graph, and one Swift-JSON 2 serves the example.
-# One test at a time: a capture has five seconds, which parallel tests can use up on a slow machine.
-swift test --no-parallel --package-path Examples/SQLite
-swift run --package-path Examples/SQLite DatabaseBlog > "$tmp_dir/database-blog.txt"
-cmp "$tmp_dir/database-blog.txt" Examples/SQLite/expected-database-blog.txt
-swift run --package-path Examples/SQLite DatabaseRecords > "$tmp_dir/database-records.txt"
-cmp "$tmp_dir/database-records.txt" Examples/SQLite/expected-database-records.txt
-swift run --package-path Examples/SQLite DatabaseCatalog > "$tmp_dir/database-catalog.txt"
-cmp "$tmp_dir/database-catalog.txt" Examples/SQLite/expected-database-catalog.txt
-if grep -Eq '"identity" : "(swift-liquid|swift-argument-parser|vapor)"' Examples/SQLite/Package.resolved; then
-  echo 'the native catalog resolved a template engine, the CLI or a server' >&2; exit 1
-fi
-# A reader with its own tables, next to the library and as a package elsewhere.
+# A reader for two editions, next to the library and as a package elsewhere.
 swift test --package-path Examples/Reader
 swift run --package-path Examples/Reader Reader > "$tmp_dir/reader.txt"
 cmp "$tmp_dir/reader.txt" Examples/Reader/expected-reader.txt
 swift run --package-path Examples/Reader PublishEditions > "$tmp_dir/publish-editions.txt"
 cmp "$tmp_dir/publish-editions.txt" Examples/Reader/expected-publish-editions.txt
 bash Scripts/qualify-external-reader.sh --checkout .
-# The same reader kept current by commits. It pins a Swift-SQLite newer than the release.
-swift test --package-path Examples/LiveReader
-swift run --package-path Examples/LiveReader FollowEditions > "$tmp_dir/follow-editions.txt"
-cmp "$tmp_dir/follow-editions.txt" Examples/LiveReader/expected-follow-editions.txt
-grep -A 6 '"identity" : "swift-sqlite"' Examples/LiveReader/Package.resolved | grep -q '88fdcc7f1a3167ed36d3918547cec30abb379a89'
-for example in SQLite SQLiteBuilder Reader Search; do
-  grep -A 6 '"identity" : "swift-sqlite"' "Examples/$example/Package.resolved" | grep -q '"version" : "1\.'
-done
 # Full-text search with the filters of the views.
 swift test --package-path Examples/Search
 swift run --package-path Examples/Search SearchBlog > "$tmp_dir/search-blog.txt"
@@ -158,32 +138,23 @@ cmp "$tmp_dir/search-blog.txt" Examples/Search/expected-search-blog.txt
 swift test --package-path Examples/LineRecords
 swift run --package-path Examples/LineRecords ReadLines > "$tmp_dir/read-lines.txt"
 cmp "$tmp_dir/read-lines.txt" Examples/LineRecords/expected-read-lines.txt
-# Generated records: equal content from every source, and what the limits refuse. Times are measured elsewhere.
+# Generated records: equal content, and what the limits refuse. Times are measured elsewhere.
 swift test --package-path Examples/Load
-# The same queries built with Swift-SQL, in a graph of their own.
-swift test --package-path Examples/SQLiteBuilder
-swift run --package-path Examples/SQLiteBuilder BuiltRecords > "$tmp_dir/built-records.txt"
-cmp "$tmp_dir/built-records.txt" Examples/SQLiteBuilder/expected-built-records.txt
-if grep -q '"identity" : "swift-sql"' Examples/SQLite/Package.resolved; then
-  echo 'the plain SQLite example resolved Swift-SQL' >&2; exit 1
+if grep -Eq '"identity" : "swift-(sql|sqlite|content-engine)"' Package.resolved Examples/{Basics,Blog,CoreOnly,LineRecords,Load,Publication,Reader,Website}/Package.resolved; then
+  echo 'a package without a database resolved one' >&2; exit 1
 fi
-if grep -Eq '"identity" : "swift-sql(ite)?"' Package.resolved Examples/{Basics,Blog,CoreOnly,Publication}/Package.resolved; then
-  echo 'a package without SQLite resolved it' >&2; exit 1
-fi
-for example in SQLite SQLiteBuilder Reader LiveReader Search; do
+grep -A 6 '"identity" : "swift-sqlite"' Examples/Search/Package.resolved | grep -q '"version" : "1\.'
+for example in Reader Search; do
   grep -A 6 '"identity" : "swift-json"' "Examples/$example/Package.resolved" | grep -q '"version" : "2\.'
 done
 swift build --package-path Examples/Website
 swift test --package-path Examples/Website
-# The site twice: from the content directory and from a database that holds the same project.
-swift run --package-path Examples/SQLite ImportBlog "$tmp_dir/blog.sqlite"
-# check_website PORT [NAME=VALUE...]: static output and HTTP response are the reference, byte for byte.
+# Static output and HTTP response are the reference, byte for byte.
 check_website() {
-  local port="$1"; shift
-  rm -f "$tmp_dir/response"
-  env "$@" swift run --package-path Examples/Website --skip-build Website --render-static > "$tmp_dir/static.html"
+  local port="$1"
+  swift run --package-path Examples/Website --skip-build Website --render-static > "$tmp_dir/static.html"
   cmp "$tmp_dir/static.html" Examples/Blog/expected-materialized.html
-  env "$@" swift run --package-path Examples/Website --skip-build Website serve --hostname 127.0.0.1 --port "$port" > "$tmp_dir/website.log" 2>&1 &
+  swift run --package-path Examples/Website --skip-build Website serve --hostname 127.0.0.1 --port "$port" > "$tmp_dir/website.log" 2>&1 &
   website_pid=$!
   for attempt in {1..30}; do
     if { exec 3<>"/dev/tcp/127.0.0.1/$port"; } 2>/dev/null; then
@@ -224,4 +195,3 @@ check_website() {
   website_pid=""
 }
 check_website 18081
-check_website 18082 CONTENT_DATABASE="$tmp_dir/blog.sqlite"

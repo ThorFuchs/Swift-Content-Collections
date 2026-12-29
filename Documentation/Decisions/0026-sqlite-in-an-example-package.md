@@ -1,6 +1,7 @@
 # 0026 — SQLite in an example package
 
 **Status:** Accepted for 1.1 (issue #55). No library change.
+**Superseded** by [ADR 0030](0030-the-engine-owns-the-sqlite-capture.md) as far as it concerns the location of the capture. The text below is history.
 
 Content that lives in a SQLite database can be loaded today: a host copies one revision into a `ContentMemoryFileTree`
 (ADR 0022) and reloads from it (ADR 0025). What is easy to get wrong is the copy: one transaction, finite limits, exact

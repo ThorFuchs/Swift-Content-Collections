@@ -35,7 +35,7 @@ public enum ReaderError: Error, Equatable, CustomStringConvertible {
     }
 }
 
-/// Reads passages from one immutable snapshot. It does not know whether files or a database supplied the content.
+/// Reads passages from one immutable snapshot. It does not know where the content came from.
 public struct EditionReader: Sendable {
     public let snapshot: ContentSnapshot
     public let title: String

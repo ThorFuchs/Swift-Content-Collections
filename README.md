@@ -81,21 +81,29 @@ Generation identities use the versioned `configuration.v2` encoding. Values prod
 earlier development builds differ; consumers that persist them as cache keys must
 recompute them. Generation values remain 64-character hexadecimal strings.
 
-## Content from a database or an API
+## Which package do I need?
 
-The library reads file trees and has no database dependency. A host copies one revision of its source into a
-`ContentMemoryFileTree` and passes it to `ContentStore.reload(files:)` (since 1.1). The tree must be complete; the
-library cannot notice a missing page of a download.
+| You want to | Use |
+|---|---|
+| load a directory, or files that you already have in memory, into a validated snapshot | Swift Content Collections alone |
+| load from SQLite, Excel or a Git commit, combine several sources, or lead an entry back to its row | [Swift Content Engine](https://github.com/ThorFuchs/Swift-Content-Engine), which uses this library |
+| search, filter or page while somebody types | a query against a database of your app, for example with [Swift-SQLite](https://github.com/ThorFuchs/Swift-SQLite) |
 
-- [Examples/SQLite](Examples/SQLite) captures rows and stored files in one bounded read transaction, for a native
-  catalog and for the website. It is an example to copy, not a product.
-- [Examples/Reader](Examples/Reader) reads two editions of a text from files or from tables with another schema.
-- [Examples/LiveReader](Examples/LiveReader) keeps that reader current when the database reports a commit (experimental).
+A view is computed once, while content loads, and is the same for every reader. It does not replace an interactive query.
+
+**Content in a SQLite database:** start with [Examples/Magazine](https://github.com/ThorFuchs/Swift-Content-Engine/tree/main/Examples/Magazine) of
+Swift Content Engine. The former `Examples/SQLite` of this repository is gone; if you copied it, read the
+[migration note](Documentation/Decisions/0030-the-engine-owns-the-sqlite-capture.md#if-you-copied-the-example).
+
+**Files from an API or another place:** copy one revision of the source into a `ContentMemoryFileTree` and pass it to
+`ContentStore.reload(files:)` (since 1.1). The tree must be complete; the library cannot notice a missing page of a
+download.
+
+- [Examples/Reader](Examples/Reader) reads two editions of a text and publishes only the announced, permitted state.
 - [Examples/Search](Examples/Search) searches the entries of a snapshot by text, with typing errors and the filters of
   the views (experimental).
-- [Examples/Load](Examples/Load) measures loads of up to 25,000 records from files and from tables.
+- [Examples/Load](Examples/Load) measures loads of up to 25,000 records.
 - [Examples/LineRecords](Examples/LineRecords) reads one JSON object per line (NDJSON) with a format of the host.
-- [Examples/SQLiteBuilder](Examples/SQLiteBuilder) builds the same queries with Swift-SQL.
 - [Examples/Publication](Examples/Publication) keeps drafts and private fields out of everything that is served.
 
 ## A declarative content project
@@ -211,7 +219,7 @@ The earlier S00–S15 implementation remains at tag `archive/spec-v0-implementat
 - [Liquid adapter](Documentation/Liquid-Adapter.md)
 - [Dependency policy](Documentation/PORTFOLIO-DEPENDENCY-POLICY.md): how version ranges are chosen
 - [CHANGELOG.md](CHANGELOG.md): notable changes per release
-- [Examples](Examples/): Basics, Blog, CoreOnly, LineRecords, LiveReader, Load, Publication, Reader, Search, SQLite, SQLiteBuilder, Website
+- [Examples](Examples/): Basics, Blog, CoreOnly, LineRecords, Load, Publication, Reader, Search, Website
 - [Archive](Documentation/Archive/README.md): earlier specification packets, no longer binding
 - [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md): how to build, test and propose changes
 - [SECURITY.md](SECURITY.md): how to report a vulnerability
