@@ -6,6 +6,16 @@ products is stable within a major version.
 
 ## Unreleased
 
+No change to the library products.
+
+### Examples
+
+- `Examples/SQLite` is gone. The maintained capture is `ContentEngineSQLite` of
+  [Swift Content Engine](https://github.com/ThorFuchs/Swift-Content-Engine), with `Examples/Magazine` as the example to
+  start from. [ADR 0030](Documentation/Decisions/0030-the-engine-owns-the-sqlite-capture.md) has a note for copies.
+- `Examples/SQLiteBuilder` and `Examples/LiveReader` are gone with it.
+- `Examples/Reader` and `Examples/Load` work on files only. `Examples/Website` no longer reads `CONTENT_DATABASE`.
+
 ## 1.2.0 (2026-12-26)
 
 Lookups that declare where their result came from, for Swift-Liquid 4.1's output origins. Code written for 1.1

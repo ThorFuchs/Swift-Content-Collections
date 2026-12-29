@@ -6,8 +6,6 @@ import PackageDescription
 let package = Package(
     name: "CoreOnly",
     platforms: [.macOS(.v15), .iOS(.v18)],
-    // Used by Examples/SQLite, which runs the same client on a database.
-    products: [.library(name: "BookCatalog", targets: ["BookCatalog"])],
     dependencies: [
         .package(name: "Swift-Content-Collections", path: "../..", traits: []),
     ],

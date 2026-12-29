@@ -1,17 +1,16 @@
 A is announced
   serves A: The Lamp at Harrow Quay / Ilse had lit it at noon, “so that it learns the hour”.
-B: the rows are committed, the descriptor is still A
+B: the export is written, the descriptor is still A
   serves A: The Lamp at Harrow Quay / Ilse had lit it at noon, “so that it learns the hour”.
-  refused: the publication needs database revision 'rows-a', but 'rows-b' was read
 B is announced
   serves B: The Lamp at Harrow Quay, revised / Ilse lit it at noon, to teach it the hour.
-C: the rows are committed, the permission is unchanged
+C is announced with a file of A, the permission is unchanged
   serves B: The Lamp at Harrow Quay, revised / Ilse lit it at noon, to teach it the hour.
-  refused: the publication needs database revision 'rows-b', but 'rows-c' was read
+  refused: 'editions/en.json' of export 'files-c' is not the file that the descriptor names
 C: the German edition is withdrawn as well
   serves -: - / nothing
-  refused: the publication needs database revision 'rows-b', but 'rows-c' was read
+  refused: 'editions/en.json' of export 'files-c' is not the file that the descriptor names
   pages in the cache: 2, served: none
-C is announced
+C is announced with a complete export
   serves C: The Lamp at Harrow Quay, revised / Ilse lit it at noon, to teach it the hour.
   German edition: not served

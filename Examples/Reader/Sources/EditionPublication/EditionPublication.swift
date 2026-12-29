@@ -1,10 +1,8 @@
 import ContentCollections
 import DirectoryCapture
 import EditionReader
-import EditionRecords
 import Foundation
 import PublicationControl
-import SQLiteContent
 
 /// Which editions may be served now. This changes on its own, without a new publication.
 public struct EditionPermission: PublicationAuthorization, Codable, Equatable {
@@ -13,33 +11,30 @@ public struct EditionPermission: PublicationAuthorization, Codable, Equatable {
     public func covers(_ other: Self) -> Bool { other.editions.isSubset(of: editions) }
 }
 
-/// The captured inputs of one publication. They are plain memory and have been checked against each other.
+/// The captured files of one publication. They are plain memory and have been checked against the descriptor.
 public struct CapturedPublication: Sendable {
     public let descriptor: PublicationDescriptor
     public let files: ContentMemoryFileTree
 }
 
-/// Where the parts of a publication come from.
+/// Where a publication comes from.
 public struct PublicationSource: Sendable {
     /// Returns the descriptor that is announced now, or nil if there is none.
     public var descriptor: @Sendable () async throws -> PublicationDescriptor?
     /// Copies the export of this name.
     public var export: @Sendable (String) async throws -> [String: [UInt8]]
-    /// Reads one revision of the rows and closes the transaction. The files are the checked export.
-    public var database: @Sendable (_ export: ContentMemoryFileTree) async throws -> CapturedContent
     /// Reads the current permission. It throws if nobody can say what is allowed.
     public var permission: @Sendable () async throws -> EditionPermission
 
     public init(descriptor: @escaping @Sendable () async throws -> PublicationDescriptor?,
                 export: @escaping @Sendable (String) async throws -> [String: [UInt8]],
-                database: @escaping @Sendable (ContentMemoryFileTree) async throws -> CapturedContent,
                 permission: @escaping @Sendable () async throws -> EditionPermission) {
-        self.descriptor = descriptor; self.export = export; self.database = database; self.permission = permission
+        self.descriptor = descriptor; self.export = export; self.permission = permission
     }
 
-    /// The layout of the example: `publication.json`, `permission.json` and `exports/<name>/` in one directory, and a
-    /// database file. The publisher replaces the two JSON files by an atomic rename and never changes an export.
-    public static func directory(_ root: URL, database path: String, limits: CaptureLimits = CaptureLimits()) -> PublicationSource {
+    /// The layout of the example: `publication.json`, `permission.json` and `exports/<name>/` in one directory. The
+    /// publisher replaces the two JSON files by an atomic rename and never changes an export.
+    public static func directory(_ root: URL) -> PublicationSource {
         PublicationSource(
             descriptor: {
                 let url = root.appendingPathComponent("publication.json")
@@ -52,26 +47,22 @@ public struct PublicationSource: Sendable {
                 guard !name.isEmpty, !name.hasPrefix("."), !name.contains("/") else { throw BindingError.unreadableDescriptor }
                 return try ContentMemoryFileTree.captureFiles(root.appendingPathComponent("exports").appendingPathComponent(name))
             },
-            database: { try await EditionRecords.capture(project: $0, limits: limits).capture(contentsOf: path, mode: .live) },
             permission: { try JSONDecoder().decode(EditionPermission.self, from: Data(contentsOf: root.appendingPathComponent("permission.json"))) })
     }
 
-    /// Captures one publication, or throws if its parts do not belong together.
+    /// Captures one publication, or throws if it is not the announced one.
     ///
-    /// The export cannot change, so it needs no transaction. The rows and their revision come from one read transaction,
-    /// which has ended when `database` returns. The descriptor is read again at the end: content that was coherent but
-    /// has been replaced meanwhile is not activated.
+    /// Every file is compared with its digest. The descriptor is read again at the end: content that was complete but has
+    /// been replaced meanwhile is not activated.
     public func capture() async throws -> CapturedPublication {
         guard let announced = try await descriptor() else { throw BindingError.missingDescriptor }
         let files = try await export(announced.export)
         try announced.check(files: files)
-        let captured = try await database(try ContentMemoryFileTree(files))
-        try announced.check(databaseRevision: captured.revision)
         guard let latest = try await descriptor() else { throw BindingError.missingDescriptor }
         guard latest == announced else {
             throw BindingError.publicationChanged(from: announced.publication, to: latest.publication)
         }
-        return CapturedPublication(descriptor: announced, files: captured.files)
+        return CapturedPublication(descriptor: announced, files: try ContentMemoryFileTree(files))
     }
 }
 

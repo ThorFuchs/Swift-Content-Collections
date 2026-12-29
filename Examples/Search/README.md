@@ -1,8 +1,8 @@
 # Search: full text over the entries of a snapshot
 
 Searches entries by words, beginnings and parts of words, and with typing errors. It takes the same `ContentFilter` as a
-view. The search is Swift-SQLite's `SQLiteSwiftSearch`; the library itself has no database dependency
-([ADR 0026](../../Documentation/Decisions/0026-sqlite-in-an-example-package.md)).
+view. This is the interactive query that a view does not replace. The search is Swift-SQLite's `SQLiteSwiftSearch`; the
+library itself has no database dependency ([ADR 0026](../../Documentation/Decisions/0026-sqlite-in-an-example-package.md)).
 
 ```bash
 swift run --package-path Examples/Search SearchBlog    # the posts of ../Blog; output: expected-search-blog.txt

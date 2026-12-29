@@ -1,15 +1,12 @@
 import ContentCollections
-import DirectoryCapture
 import EditionFixture
 import EditionReader
-import EditionRecords
 import Foundation
 
-// Reads the same small work from files and from a database, then follows one bad and one corrected release.
+// Reads a small work in two editions, then follows one bad and one corrected revision of its files.
 //
-//   Reader                                 the synthetic project next to this package and a temporary database
-//   Reader --project DIR                   only the files of DIR
-//   Reader --project DIR --database FILE   the files of DIR, with people and passages from FILE (opened read-only)
+//   Reader                  the synthetic project next to this package
+//   Reader --project DIR    only the files of DIR
 
 func fail(_ message: String) -> Never { FileHandle.standardError.write(Data((message + "\n").utf8)); exit(1) }
 
@@ -20,52 +17,20 @@ func show(_ label: String, _ reader: EditionReader) throws {
     }
 }
 
-func same(_ left: EditionReader, _ right: EditionReader) throws -> Bool {
-    try left.editions == right.editions && left.editions.allSatisfy { try left.passages(in: $0) == right.passages(in: $0) }
-}
-
-var options: [String: String] = [:]
-var arguments = CommandLine.arguments.dropFirst()
-while let name = arguments.popFirst() {
-    guard ["--project", "--database"].contains(name), let value = arguments.popFirst() else {
-        fail("usage: Reader [--project DIR [--database FILE]]")
-    }
-    options[name] = value
-}
-guard options["--database"] == nil || options["--project"] != nil else { fail("--database needs --project") }
-
-let example = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-let project = options["--project"].map { URL(fileURLWithPath: $0, isDirectory: true) } ?? example.appendingPathComponent("project")
-let captured = try ContentMemoryFileTree.capture(project)
-let store = ContentStore(files: captured)
-let fromFiles = try EditionReader(try await store.reload())
-try show("files", fromFiles)
-
-if options["--project"] != nil {
-    if let path = options["--database"] {
-        let files = try await EditionRecords.capture(project: captured).capture(contentsOf: path, mode: .live).files
-        let fromRows = try EditionReader(try await store.reload(files: files))
-        try show("database", fromRows)
-        print("same passages: \(try same(fromFiles, fromRows))")
-    }
+let arguments = Array(CommandLine.arguments.dropFirst())
+if !arguments.isEmpty {
+    guard arguments.count == 2, arguments[0] == "--project" else { fail("usage: Reader [--project DIR]") }
+    try show("files", try EditionReader(try await ContentStore(root: URL(fileURLWithPath: arguments[1], isDirectory: true)).reload()))
     exit(0)
 }
 
-let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("reader-\(UUID().uuidString)")
-try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
-defer { try? FileManager.default.removeItem(at: scratch) }
-let path = scratch.appendingPathComponent("editions.sqlite").path
-let capture = try EditionRecords.capture(project: captured)
-/// The database is closed again before the captured files are loaded.
-func refresh() async throws -> ContentSnapshot {
-    try await store.reload(files: try await capture.capture(contentsOf: path, mode: .live).files)
-}
-
-let producer = try await EditionDatabase.open(path: path)
-try await producer.commit(release: "R1", try EditionDatabase.rows(of: project))
-let first = try EditionReader(try await refresh())
-try show("database R1", first)
-print("same passages as files: \(try same(fromFiles, first))")
+let project = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+    .appendingPathComponent("project")
+// Each revision is a complete set of files in memory.
+let one = try Publisher.files(of: project, title: "The Lamp at Harrow Quay")
+let store = ContentStore(files: try ContentMemoryFileTree(one))
+let first = try EditionReader(try await store.reload())
+try show("R1", first)
 
 for edition in first.editions {
     guard let passage = try first.passage("lamp", in: edition), let person = passage.person else { fail("lamp is missing") }
@@ -73,17 +38,21 @@ for edition in first.editions {
 }
 do { _ = try first.passage("lamp") } catch { print("without an edition: \(error)") }
 
-try await producer.commit(release: "R2", [.init("DELETE FROM person WHERE person_id = 'tomas'")])
+func people(_ others: String) -> [UInt8] {
+    Array(#"[{"id":"ilse","name":"Ilse Varn","source":"https://example.org/harrow-quay/people/#ilse"}\#(others)]"#.utf8)
+}
+var two = one
+two["people.json"] = people("")
 do {
-    _ = try await refresh()
+    _ = try await store.reload(files: try ContentMemoryFileTree(two))
     fail("R2 was accepted")
 } catch let failure as ContentLoadFailure {
     for error in failure.errors { print("R2 rejected: \(error)") }
 }
 print("still R1: \(await store.current === first.snapshot)")
 
-try await producer.commit(release: "R3", [.person("tomas", "Tomás Reed-Varn", source: "https://example.org/harrow-quay/people/#tomas")])
-let third = try EditionReader(try await refresh())
-await producer.close()
+var three = one
+three["people.json"] = people(#",{"id":"tomas","name":"Tomás Reed-Varn","source":"https://example.org/harrow-quay/people/#tomas"}"#)
+let third = try EditionReader(try await store.reload(files: try ContentMemoryFileTree(three)))
 print("R3: \(try third.passage("answer", in: "en")?.person?.name ?? "-")")
 print("R1, kept by a reader: \(try first.passage("answer", in: "en")?.person?.name ?? "-")")

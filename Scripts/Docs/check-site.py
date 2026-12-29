@@ -38,7 +38,6 @@ REFERENCES = {
 }
 # Only if the documented source has the reference file (since 1.1).
 OPTIONAL_REFERENCES = {
-    'results/database-catalog.txt': 'Examples/SQLite/expected-database-catalog.txt',
     'results/incomplete-pages.txt': 'Examples/Basics/expected-incomplete-pages.txt',
 }
 LEAKS = re.compile(r'/Users/|/home/[a-z]|/root/|/__w/|/tmp/|file://|localhost:'

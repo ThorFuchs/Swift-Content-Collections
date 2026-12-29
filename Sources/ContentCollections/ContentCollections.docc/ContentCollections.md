@@ -14,6 +14,7 @@ inputs give equal generations on every machine.
 
 The package is a general content provider. Rendering with Swift-Liquid and the
 `swift-content` tool are optional parts behind package traits; see <doc:UsingWithoutLiquid>.
+For content in SQLite, Excel or a Git commit, and for a comparison with database queries, see <doc:ChoosingAPackage>.
 
 ```swift
 import ContentCollections
@@ -34,6 +35,7 @@ for author in try snapshot.records("authors") {
 ### Essentials
 
 - <doc:GettingStarted>
+- <doc:ChoosingAPackage>
 - <doc:UsingWithoutLiquid>
 - <doc:PreparedCollectionsAndViews>
 - <doc:PreparedViewedPublished>

@@ -1,5 +1,5 @@
 {
-  "originHash" : "815d94a6cf72b1bc6a70b94e1aa691b822a5d0290480e77620d4dbec718d9357",
+  "originHash" : "84c75743d3a0f328c02067118ae574c9040174e1854b8001c2a7e7704fae366a",
   "pins" : [
     {
       "identity" : "swift-csv",
@@ -26,15 +26,6 @@
       "state" : {
         "revision" : "c88c9d070bd10121c0c618d2d7bd8df2c8dc8b77",
         "version" : "2.0.2"
-      }
-    },
-    {
-      "identity" : "swift-sqlite",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/ThorFuchs/Swift-SQLite.git",
-      "state" : {
-        "revision" : "290b00d50041cbb4c7679a2eac36f07dce13e185",
-        "version" : "1.7.0"
       }
     },
     {

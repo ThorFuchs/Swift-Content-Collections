@@ -31,27 +31,24 @@ else
 fi
 
 rm -rf "$build/package/Sources"; mkdir -p "$build/package/Sources"
-cp -R "$examples/Load/Sources/." "$examples/SQLite/Sources/SQLiteContent" "$examples/Publication/Sources/DirectoryCapture" "$build/package/Sources/"
+cp -R "$examples/Load/Sources/." "$examples/Publication/Sources/DirectoryCapture" "$build/package/Sources/"
 cat > "$build/package/Package.swift" <<EOF
 // swift-tools-version: 6.4
 import PackageDescription
 
 let content = Target.Dependency.product(name: "ContentCollections", package: "Swift-Content-Collections")
 let json = Target.Dependency.product(name: "JSON", package: "Swift-JSON")
-let sqlite = Target.Dependency.product(name: "SQLiteSwift", package: "Swift-SQLite")
 let package = Package(
     name: "MeasureLoad",
     platforms: [.macOS(.v15)],
     dependencies: [
         $library,
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "2.0.2"),
-        .package(url: "https://github.com/ThorFuchs/Swift-SQLite.git", exact: "1.7.0"),
     ],
     targets: [
         .target(name: "DirectoryCapture", dependencies: [content]),
-        .target(name: "SQLiteContent", dependencies: [content, sqlite, json]),
-        .target(name: "LoadCases", dependencies: [content, sqlite, "DirectoryCapture", "SQLiteContent"]),
-        .executableTarget(name: "MeasureLoad", dependencies: [content, json, sqlite, "LoadCases"]),
+        .target(name: "LoadCases", dependencies: [content, "DirectoryCapture"]),
+        .executableTarget(name: "MeasureLoad", dependencies: [content, json, "LoadCases"]),
     ]
 )
 EOF
@@ -80,27 +77,23 @@ for count in "${sizes[@]}"; do
 done
 
 echo; echo 'Milliseconds: median (smallest-largest) of the repeated runs in one process; the first run separately'
-echo '| Passages | Limits and files | Source | First run | Total | Read | of it in the transaction | Rows to JSON | Load |'
-echo '|---:|---|---|---:|---:|---:|---:|---:|---:|'
+echo '| Passages | Limits and files | Records | First run | Total | Read | Load |'
+echo '|---:|---|---|---:|---:|---:|---:|'
 for count in "${sizes[@]}"; do
   n=$(repeats "$count")
-  for source in directory stored query; do measure time "one-$count" "$count" "$source" --repeats "$n"; done
-  measure time "one-$count" "$count" query --prepared --repeats "$n"
-  measure time "one-$count" "$count" query --unchecked --repeats "$n"
-  if (( count > 1000 )); then
-    for source in directory stored query; do measure time "shards-$count" "$count" "$source" --shards 1000 --repeats "$n"; done
-    measure time "shards-$count" "$count" query --shards 1000 --prepared --repeats "$n"
-    measure time "one-$count" "$count" stored --raised --repeats "$n"
-    if (( count > 5000 )); then measure time "one-$count" "$count" query --raised --repeats "$n"; fi
-  fi
+  if (( count > 1000 )); then data=shards-$count options=(--shards 1000); else data=one-$count options=(); fi
+  for records in "" --prepared --unchecked; do
+    measure time "$data" "$count" ${options[@]+"${options[@]}"} ${records:+"$records"} --repeats "$n"
+  done
+  if (( count > 1000 )); then measure time "one-$count" "$count" --raised --repeats "$n"; fi
 done
 
 echo; echo 'Milliseconds in turn, with the same bytes: parsing the record files, a load, and `ContentStore.reload`'
-echo '| Passages | Limits and files | Source | Parse, values | Parse with positions | Load | Load and activate |'
+echo '| Passages | Limits and files | Records | Parse, values | Parse with positions | Load | Load and activate |'
 echo '|---:|---|---|---:|---:|---:|---:|'
 for count in "${sizes[@]}"; do
-  if (( count > 1000 )); then measure compare "shards-$count" "$count" query --shards 1000 --repeats "$(repeats "$count")"
-  else measure compare "one-$count" "$count" query --repeats "$(repeats "$count")"; fi
+  if (( count > 1000 )); then measure compare "shards-$count" "$count" --shards 1000 --repeats "$(repeats "$count")"
+  else measure compare "one-$count" "$count" --repeats "$(repeats "$count")"; fi
 done
 
 # Three processes for each case; prints the smallest and the largest peak.
@@ -110,12 +103,12 @@ memory() {
   echo "$(head -n 1 <<< "$lines")-$(tail -n 1 <<< "$lines" | sed 's/.*| //') |"
 }
 echo; echo 'Largest resident memory of a process that does only this, in MiB (smallest-largest of three processes)'
-echo '| Passages | Limits and files | Source | MiB |'
+echo '| Passages | Limits and files | Records | MiB |'
 echo '|---:|---|---|---:|'
-memory one-20 20 query --idle
+memory one-20 20 --idle
 for count in "${sizes[@]}"; do
   if (( count > 1000 )); then data=shards-$count options=(--shards 1000); else data=one-$count options=(); fi
-  for source in directory stored query; do memory "$data" "$count" "$source" ${options[@]+"${options[@]}"}; done
-  memory "$data" "$count" query ${options[@]+"${options[@]}"} --retain
-  memory "$data" "$count" query ${options[@]+"${options[@]}"} --prepared
+  memory "$data" "$count" ${options[@]+"${options[@]}"}
+  memory "$data" "$count" ${options[@]+"${options[@]}"} --retain
+  memory "$data" "$count" ${options[@]+"${options[@]}"} --prepared
 done

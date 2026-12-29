@@ -95,3 +95,6 @@ Returning a snapshot is therefore not the same as publishing it. Read ``ContentS
 If capturing is asynchronous, two captures can overlap and the older one can reach the store last. The store cannot
 tell. Run capture and reload one after the other, as `CatalogHost` in `Examples/CoreOnly` does, or number the attempts
 before the first `await` and check the number before activating a result.
+
+For a database, a Git commit or several sources, [Swift Content Engine](https://github.com/ThorFuchs/Swift-Content-Engine)
+already does all of this; see <doc:ChoosingAPackage>.

@@ -186,9 +186,9 @@
       <li><a href="#blog">Blog from four formats</a></li>
       <li><a href="#numbers">Exact numbers from a table</a></li>
       <li><a href="#website">Static page and Vapor route</a></li>
-<!-- if:database -->
-      <li><a href="#database">Content from SQLite</a></li>
-<!-- endif:database -->
+<!-- if:sources -->
+      <li><a href="#database">Content from a database</a></li>
+<!-- endif:sources -->
     </ul>
 
     <article class="example" id="blog" aria-labelledby="blog-title">
@@ -233,7 +233,7 @@
         </div>
       </div>
       <p class="trust"><strong>Trust is your decision.</strong> The article body goes into the page as HTML only because this example names its own local authors with <a href="{{symbol:ContentCollectionsLiquid/contentliquid/markdownpolicy}}"><code>MarkdownPolicy.trustedLocalAuthors</code></a>. Neither the policy nor Markdown rendering is an HTML sanitizer. Do not use it for content from people you do not trust, and escape every other value.</p>
-      <p class="links"><a href="{{tree:Examples/Blog/content}}">Input</a> · <a href="{{src:Examples/Blog/Sources/MaterializedArticles/main.swift}}">Program</a> · <a href="results/published-articles.json">Exported JSON</a> · <a href="results/articles.html">HTML</a> · <a href="{{article:ContentCollections/preparedcollectionsandviews}}">References, views and prepared collections (DocC)</a><!-- if:database --> · <a href="{{article:ContentCollections/preparedviewedpublished}}">Prepared, viewed, published (DocC)</a><!-- endif:database --></p>
+      <p class="links"><a href="{{tree:Examples/Blog/content}}">Input</a> · <a href="{{src:Examples/Blog/Sources/MaterializedArticles/main.swift}}">Program</a> · <a href="results/published-articles.json">Exported JSON</a> · <a href="results/articles.html">HTML</a> · <a href="{{article:ContentCollections/preparedcollectionsandviews}}">References, views and prepared collections (DocC)</a><!-- if:sources --> · <a href="{{article:ContentCollections/preparedviewedpublished}}">Prepared, viewed, published (DocC)</a><!-- endif:sources --></p>
     </article>
 
     <article class="example" id="numbers" aria-labelledby="numbers-title">
@@ -264,25 +264,34 @@
       </div>
       <p class="links"><a href="{{tree:Examples/Blog/content}}">Input</a> · <a href="{{src:Examples/Website/Sources/Website/main.swift}}">Program</a> · <a href="{{tree:Examples/Website/templates}}">Templates</a> · <a href="results/website-static.html">Static output</a> · <a href="results/website-route.html">Route output</a> · <a href="{{doc:ContentCollectionsLiquid}}">Liquid adapter (DocC)</a></p>
     </article>
-<!-- if:database -->
+<!-- if:sources -->
 
     <article class="example" id="database" aria-labelledby="database-title">
-      <h3 id="database-title">Content from a SQLite database</h3>
-      <p>The library reads file trees and knows no database. This example package copies one revision out of SQLite in a single read transaction, rows as JSON records and stored files as they are, and closes the database. Then the usual checks run: a row with an unknown author is rejected, and readers keep the last valid catalog.</p>
+      <h3 id="database-title">Content from a database, and which package you need</h3>
+      <p>This library reads files, from a directory or from memory. It knows no database. If your content lives in one, <a href="https://github.com/ThorFuchs/Swift-Content-Engine">Swift Content Engine</a> captures it and hands the files to this library.</p>
       <div class="pair">
         <div>
-          {{terminal|database-catalog|swift run --package-path Examples/SQLite DatabaseCatalog|database-catalog.txt}}
+          <table class="facts-table">
+            <caption>Which package do I need?</caption>
+            <thead><tr><th scope="col">You want to</th><th scope="col">Use</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Load a directory, or files you already have</th><td>Swift Content Collections alone</td></tr>
+              <tr><th scope="row">Load from SQLite, Excel or a Git commit, or combine sources</th><td><a href="https://github.com/ThorFuchs/Swift-Content-Engine">Swift Content Engine</a>, which uses this library</td></tr>
+              <tr><th scope="row">Search, filter or page while somebody types</th><td>A query against a database of your app, for example with <a href="https://github.com/ThorFuchs/Swift-SQLite">Swift-SQLite</a></td></tr>
+            </tbody>
+          </table>
+          <p>A view here is computed once, while content loads, and is the same for every reader. It does not replace a query.</p>
+          <p>The engine's <a href="https://github.com/ThorFuchs/Swift-Content-Engine/tree/main/Examples/Magazine">Magazine example</a> reads Markdown files and SQLite rows of one release. It refuses files and rows that do not belong together, and keeps the last valid state.</p>
         </div>
         <div>
-          <p>The client is the <a href="#catalog">book catalog</a> from above. Only its source is new. The website example can read its content from such a database too and prints the same bytes.</p>
           <h4>What the library cannot notice</h4>
-          <p>If a page of a download is missing, the rest can still be valid. The host has to check that it got everything before it reloads.</p>
+          <p>If you supply the files yourself and a page of a download is missing, the rest can still be valid. Your code has to check that it got everything before it reloads.</p>
           {{terminal|incomplete-pages|swift run --package-path Examples/Basics IncompletePages|incomplete-pages.txt}}
         </div>
       </div>
-      <p class="links"><a href="{{src:Examples/SQLite/README.md}}">How the capture works</a> · <a href="{{src:Examples/SQLite/Sources/DatabaseCatalog/main.swift}}">Program</a> · <a href="results/database-catalog.txt">Output</a> · <a href="{{src:Examples/Basics/Sources/IncompletePages/main.swift}}">Paged source</a> · <a href="{{symbol:ContentCollections/contentstore}}">ContentStore (DocC)</a></p>
+      <p class="links"><a href="https://github.com/ThorFuchs/Swift-Content-Engine/tree/main/Examples/Magazine">SQLite example of the engine</a> · <a href="{{src:Examples/Basics/Sources/IncompletePages/main.swift}}">Paged source</a> · <a href="results/incomplete-pages.txt">Output</a> · <a href="{{symbol:ContentCollections/contentmemoryfiletree}}">ContentMemoryFileTree (DocC)</a> · <a href="{{symbol:ContentCollections/contentstore}}">ContentStore (DocC)</a></p>
     </article>
-<!-- endif:database -->
+<!-- endif:sources -->
   </div>
 </section>
 

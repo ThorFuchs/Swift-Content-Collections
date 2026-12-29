@@ -1,10 +1,9 @@
 import Foundation
-import SQLiteSwift
 
 /// Generated passages with an author each. The same count always gives the same bytes.
 ///
-/// The JSON text is written here by hand, not by the library or by the capture. So equal generations of the files and
-/// of the rows mean that both sides agree on every byte.
+/// The JSON text is written here by hand, not by the library, so that a comparison with the
+/// generator tests something.
 public struct Dataset: Sendable {
     public struct Author: Sendable { public let id: String, name: String }
     public struct Passage: Sendable {
@@ -83,7 +82,7 @@ public struct Dataset: Sendable {
         }
     }
 
-    /// The manifest, the schemas and the transform. They never come from the tables.
+    /// The manifest, the schemas and the transform. They are the same for every directory.
     public func projectFiles(_ options: Options = Options()) -> [String: [UInt8]] {
         let sources = shards.indices.map { #"{"file":"\#(file(ofShard: $0))"}"# }.joined(separator: ",")
         let format = #""format":{"json":{"layout":"array"}},"id":{"field":"/id"}"#
@@ -113,42 +112,12 @@ public struct Dataset: Sendable {
     }
     static let raisedBytes = 256 << 20
 
-    // MARK: Database
-
-    static let migrations = [SQLiteMigration(version: 1, name: "load", sql: """
-        CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL) STRICT;
-        CREATE TABLE resources (path TEXT PRIMARY KEY, bytes BLOB NOT NULL, published INTEGER NOT NULL) STRICT;
-        CREATE TABLE author (id TEXT PRIMARY KEY, name TEXT NOT NULL) STRICT;
-        CREATE TABLE passage (
-            position INTEGER PRIMARY KEY, id TEXT NOT NULL UNIQUE, author TEXT NOT NULL, title TEXT NOT NULL,
-            weight TEXT NOT NULL, serial INTEGER NOT NULL, body TEXT NOT NULL
-        ) STRICT;
-        """)]
-
-    /// Writes the record files below `directory/content` and a sealed database with the same files as resources and the
-    /// same records as rows. The rows are inserted in reverse, so that a query without an order would show.
-    public func write(to directory: URL) async throws {
-        let files = recordFiles(), content = directory.appendingPathComponent("content")
-        for (path, bytes) in files {
-            let url = content.appendingPathComponent(path)
+    /// Writes the record files below `directory/content`.
+    public func write(to directory: URL) throws {
+        for (path, bytes) in recordFiles() {
+            let url = directory.appendingPathComponent("content").appendingPathComponent(path)
             try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
             try Data(bytes).write(to: url)
         }
-        let working = directory.appendingPathComponent("writing.sqlite").path
-        let database = try await SQLiteDatabase.open(SQLiteConfiguration(path: working), migrations: Self.migrations)
-        try await database.write { (tx) throws(SQLiteError) in
-            try tx.execute("INSERT INTO meta VALUES ('revision', 'R1')")
-            for (path, bytes) in files { try tx.execute("INSERT INTO resources VALUES (?, ?, 1)", [.text(path), .blob(bytes)]) }
-            for author in authors.reversed() { try tx.execute("INSERT INTO author VALUES (?, ?)", [.text(author.id), .text(author.name)]) }
-            for position in (1...count).reversed() {
-                let passage = passage(position)
-                try tx.execute("INSERT INTO passage VALUES (?, ?, ?, ?, ?, ?, ?)", [
-                    .integer(Int64(position)), .text(passage.id), .text(passage.author), .text(passage.title), .text(passage.weight),
-                    .integer(passage.serial), .text(passage.body)])
-            }
-        }
-        try await database.vacuum(into: directory.appendingPathComponent("content.sqlite").path)
-        await database.close()
-        for suffix in ["", "-wal", "-shm"] { try? FileManager.default.removeItem(atPath: working + suffix) }
     }
 }
